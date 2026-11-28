@@ -9,6 +9,148 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="matematicke-pismo-grafu-2026-11-28"></a>
+
+## Matematické písmo symbolů v grafech (2026-11-28, R89)
+
+Na autorův dotaz, proč popisky grafů většinou nesázejí statistické symboly
+kurzivou, a jeho požadavek, aby symboly v grafech vypadaly jako v rovnicích.
+Volby a jejich schválení dokládá
+[R89](../docs/rozhodnuti/spolecne-konvence.md#r89-matematicke-pismo-grafu).
+Práce je ve větvi `codex/cross-chapter`; sloučená větev `codex/chapter-09`
+(PR #241, bez neodeslaných commitů a bez rozdílu proti `main`) byla smazána
+lokálně i na GitHubu.
+
+**Provedeno:**
+
+- Písmo STIX Two Math 2.13 (`scripts/fonts/STIXTwoMath-Regular.otf` a `OFL.txt`)
+  staženo z oficiálního repozitáře `stipub/stixfonts`, značka v2.13, poslední
+  verze s hotovými soubory písma. Otisk souboru (`git hash-object`) se shoduje
+  s originálem. Se souhlasem autora je písmo nainstalované pro jeho uživatelský
+  účet ve Windows. R zde kreslí přes cairo bez fontconfig, takže soubor
+  v repozitáři nestačí. Workflow `book.yml` písmo instaluje před `quarto render`
+  a ověřuje ho přes `fc-list`.
+  - Ruční zápis do registru (`… (OpenType)`) spolu s `AddFontResource` platil
+    jen do restartu. Po restartu 2026-11-28 zastavila `fl_check_font()`
+    vykreslování, protože písmo chybělo. Písmo je proto znovu nainstalované
+    příkazem Windows „Nainstalovat“ (záznam `… (TrueType)`), jak to popisuje
+    provozní návod. Že tato instalace přežije další restart, zatím ověřeno
+    nebylo.
+- Nový pomocník `scripts/figure-labels.R`: funkce `fl_text()`, `fl_mtext()`,
+  `fl_title()`, `fl_legend()`, `fl_axis()` a `fl_strwidth()` kreslí popisek se
+  značkami `*r*`, `_{…}` a `^{…}` po úsecích; symboly sází písmem STIX Two Math.
+  - Polohy počítají podle pravidel R změřených na zařízení `svg()`:
+    - účaří `text()` při `adj`, `pos` a `offset` (posun podle `par('cex')`);
+    - přesné svislé centrování podle výšky a hloubky znaků (z `grid`, které je
+      součástí R);
+    - linky okrajů včetně `ylbias` a vnějších okrajů;
+    - umístění `title()` s parametrem `line` i bez něj;
+    - šířky sloupců legendy.
+  - Popisek bez značek a řeckých písmen jde beze změny do základní funkce.
+  - `fl_check_font()` zastaví vykreslování, když písmo chybí: R by jinak tiše
+    nakreslilo prázdné obdélníky, ověřeno.
+  - V tučném popisku dostávají latinská písmena tučnou matematickou kurzivu
+    a řecká písmena tučný stojatý řez.
+  - Kontrolní skript `scripts/check-figure-labels.R` (zařazený i do CI)
+    porovnává 35 případů v jednom grafu a v mřížce s `cex` 0,75, tedy 70
+    srovnání. Polohy znaků se shodují se základními funkcemi do 0,01 px.
+- Grafy kapitol 3–10: asi 110 míst ve skriptech `scripts/kapitola_03.R` až
+  `kapitola_10.R` převedeno na pomocníka, včetně sdílených funkcí `ch5_bars`,
+  `ch6_hist`, `ch6_curve` a pomocníků `boxed` a `box_label` v kapitole 4.
+  - Veškerý plotmath (`expression()`, `bquote()`, `italic()`) zanikl, takže
+    `symbolfamily` zařízení měnit nebylo třeba (odchylka od plánu). Nepoužívané
+    `ch10_lab_rs` a `ch10_lab_tb` jsou odstraněné.
+  - Kapitoly 1 a 2 symboly v grafech nemají. Změnilo se 74 obrázků.
+  - Obrázek 8.3 (`korelace-rozdily`) má místo „SD rozdílů“ $s_D$ v grafu
+    i v záznamu pro tutora.
+  - Hodnota *p* v obrázku `zmeny-skupin` je kurzivou jen u písmene, ne celá.
+  - Popisky *H*₀/*H*₁ v obrázku hypotéz ekvivalence (kap. 7) jsou nově tučně,
+    jak je zdroj zadával (`font = 2`); plotmath tučný řez ignoroval.
+  - Záznamy pro tutora zůstávají prostým textem; sdílené tituly v kapitole 10
+    převádí `fl_plain()`.
+- Popisky pod obrázky (kap. 7, 9 a 10, sedm míst): *m*, *s*, *p*-hodnota
+  a *r* kurzivou, hodnoty jako `$r=0{,}54$` podle převažujícího zápisu
+  v kapitole 10. Řecká písmena zůstávají prostými znaky jako v souvislém textu.
+  `fig-alt` je beze změny. `assets/lightbox-captions.js` přebírá do titulku
+  lightboxu vykreslený popisek i tehdy, když obsahuje jen kurzívu (`em`),
+  nejen matematiku.
+- Vizualizace a aplikace: nový skript `assets/viz-labels.js` (v
+  `assets/after-body.html`) sází symboly v SVG grafech matematickým písmem
+  prohlížeče, tedy jako rovnice MathML na daném zařízení.
+  - Latinské symboly se značí `window.vizSym`: 40 míst na 14 stránkách.
+    Řecká písmena a číselné indexy za symbolem převádí skript sám.
+  - Značky jsou znaky ze soukromé oblasti Unicode, takže popisky ze vstupů
+    aplikací se nikdy neformátují.
+  - V nadpisu panelu binomické vizualizace bylo doplněno chybějící `<i>k</i>`.
+  - HTML texty vizualizací (legendy, poznámky, tabulky, ovládání), asi 700
+    výskytů `<i>…</i>` a řecká písmena: autor na dotaz zvolil matematické
+    písmo („Maths font“). Stejný skript je za běhu převádí na inline MathML,
+    zdroje stránek se nemění.
+    - Krátký symbol v `<i>` (i s indexem `<sub>`/`<sup>` nebo ₀) se sází
+      kurzivou, řecká písmena stojatě.
+    - Indexy se sázejí jako v rovnicích: čísla, kurzivní písmenné indexy,
+      stojatá slova a zachované mezery.
+    - Číselné indexy Unicode (₀, ²) zůstávají znaky, aby se text stránky pro
+      kontroly nezměnil.
+- Dokumentace: řádek a doklad R89, provozní návod
+  ([Symboly v grafech](../docs/PROVOZ.md#symboly-v-grafech) a návod
+  k vizualizacím), pravidlo v AGENTS.md, písmo v `LICENSE-TEXT.md`.
+
+**Kontroly:**
+
+- `Rscript --vanilla scripts/render-figures.R` proběhl bez chyb. Kontroly
+  kapitol 2–7 (`quarto/_verification/check-chapter-0N.R`) prošly.
+- Záznamy pro tutora prošly `scripts/tutor/check-figure-data.cjs` u kapitol
+  3–10 a nezůstaly v nich žádné značky.
+- Načtení `kapitola_10.R` bez obrázků (`CH10_NOFIG`) i
+  `scripts/viz-korelace.R` prošlo. Sestavení sešitů v Excelu spuštěno nebylo;
+  změnou v něm je jen jedno `source()` s definicemi funkcí.
+- Všech 74 změněných obrázků bylo porovnáno po pixelech s dosavadní podobou
+  a výřezy rozdílných oblastí (dosud/nově) vizuálně prošel samostatný agent.
+  - Nenašel zbytky značek, prázdné znaky, chybějící text, překryvy ani oříznutí.
+  - Jedinou vadu, slabé ² v tučných popiscích, opravuje tučná horní číslice.
+  - ² za závorkou výrazu se symboly je nově také ve STIX.
+- Kalibrační test viz výše.
+- Celá kniha vykreslena (Quarto 1.9.38, R 4.5.1).
+- `check-html.cjs` dostal tři nové kontroly:
+  - kurzivní *r* v titulku lightboxu obrázku 10.x;
+  - matematické *z* a *t* v grafech vizualizace *t*-rozdělení;
+  - žádné značky na stránkách vizualizací a aplikací a matematické písmo
+    v grafech čtyř vizualizací.
+- Snímky grafů vizualizace *t*-rozdělení (desktop a 375 px), binomického
+  rozdělení a statistické síly byly vizuálně prohlédnuty.
+- HTML texty jako MathML: na všech 19 stránkách vizualizací a aplikací
+  - žádné chyby v konzoli;
+  - žádný symbol v `<i>` ani řecké písmeno v prostém textu bloku `.viz`
+    nezůstal;
+  - 10 až 118 převedených symbolů na stránku.
+
+  Ovládání, tabulky a poznámky vizualizace *t*-rozdělení a přínosu párování
+  byly prohlédnuty ve zvětšení (indexy jako $t_{0{,}9995\ (v=4)}$, $\mathrm{μ}_D$,
+  *s*₁).
+- `check-html.cjs` k tomu:
+  - nově kontroluje, že na žádné stránce nezůstal symbol v `<i>` a že
+    stránky obsahují inline MathML;
+  - z kontroly desetinných čárek vyjímá MathML ze skriptu, které nemá
+    zdroj v TeXu;
+  - `innerText` testy čtou s touto MathML vrácenou na prostý text.
+    Chrome jinak vrací písmena matematické kurzivy na samostatných
+    řádcích, kvůli čemuž selhávalo 40 textových testů, přestože stránky
+    byly v pořádku.
+
+  Celá kontrola pak prošla bez chyby.
+
+**Omezení:**
+
+- Grafy kapitol byly vizuálně prohlédnuty jen z lokálního vykreslení ve Windows.
+  V prvním běhu CI k PR #242 na Ubuntu prošly instalace písma (fontconfig,
+  Pango), `quarto render`, kalibrační test i `check-html.cjs`. Build tehdy
+  selhal jen na přetékání kapitoly 9, které opravil PR #243. Obrázky z Ubuntu
+  vizuálně prohlédnuty nebyly.
+- Matematické písmo vizualizací závisí na prohlížeči. Ověřeno v Chromiu na
+  Windows (Cambria Math), jiné prohlížeče a zařízení ne.
+- Prezentace, PDF a balíčky tutora zůstávají beze změny.
+
 <a id="kapitola-09-preteceni-2026-11-28"></a>
 
 ## Kapitola 9: přetékání řešení na mobilu (2026-11-28)

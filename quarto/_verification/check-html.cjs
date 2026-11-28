@@ -24,6 +24,21 @@ const server = http.createServer((req, res) => {
   const base = `http://127.0.0.1:${server.address().port}${prefix}`;
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+  // R89: assets/viz-labels.js turns symbols in the HTML of visualizations into inline MathML.
+  // Chrome's innerText renders each <mi> as a math-italic letter on a line of its own, so the
+  // tests read innerText with that MathML (math.viz-math) put back as its plain text, i.e. the
+  // text the page source writes; the swap is undone in the same task.
+  const locatorProto = Object.getPrototypeOf(page.locator('body'));
+  locatorProto.innerText = async function (options) {
+    return this.evaluate(el => {
+      const maths = [...el.querySelectorAll('math.viz-math')];
+      if (!maths.length) return el.innerText;
+      const swaps = maths.map(m => { const t = document.createTextNode(m.textContent); m.replaceWith(t); return [m, t]; });
+      const text = el.innerText;
+      swaps.forEach(([m, t]) => t.replaceWith(m));
+      return text;
+    }, null, options);
+  };
   const errors = [];
   page.on('pageerror', e => errors.push(`${page.url()}: ${e.stack || e.message}`));
   page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
@@ -50,7 +65,8 @@ const server = http.createServer((req, res) => {
       const undeclined = (await page.locator('main').textContent()).match(/(?<!\p{L})(?:[Vv]e?|[Nn]a|[Zz]e?|[Kk]e?|[Oo]|[Pp]o|část[iy]?|řad[aěy]|řád(?:ek|ku)|panel[u]?|grafu|odpovídá)\s+(?:Obrázek|Tabulka)\s+\d+\.\d+/gu) || [];
       assert.deepEqual(undeclined, [], `Undeclined figure/table reference: ${file}`);
       // Decimal commas written as {,} must stay inside one <mn>, never become a spaced <mo>,</mo>.
-      const decimalCommas = await page.evaluate(() => [...document.querySelectorAll('math')].map(m => {
+      // Inline MathML built by assets/viz-labels.js (math.viz-math) has no TeX source; its numbers are whole <mn>.
+      const decimalCommas = await page.evaluate(() => [...document.querySelectorAll('math:not(.viz-math)')].map(m => {
         const tex = m.querySelector('annotation[encoding="application/x-tex"]')?.textContent || '';
         const marked = (tex.match(/\{,\}/g) || []).length;
         const inNumbers = [...m.querySelectorAll('mn')].reduce((sum, n) => sum + (n.textContent.match(/,/g) || []).length, 0);
@@ -297,6 +313,15 @@ const server = http.createServer((req, res) => {
         assert(!/\\mathrm/.test(await lb10Title.innerText()) && (await lb10Title.innerText()).includes('720 přiřazení'),'Lightbox caption renders math instead of TeX source');
         await page.waitForTimeout(600);
         await page.screenshot({path:'tmp/verification/ch10-lightbox-math-desktop.png'});
+        await page.keyboard.press('Escape');
+        await page.locator('.glightbox-container').waitFor({state:'detached'});
+        // R89: a caption with an italic symbol but no math (figure 10.x, Pearsonovo *r*) keeps the italic in the lightbox.
+        const lbR=page.locator('#fig-vyberove-r a.lightbox');
+        await lbR.scrollIntoViewIfNeeded();
+        await lbR.click();
+        const lbRTitle=page.locator('.glightbox-container .gslide.current .gslide-title');
+        await lbRTitle.locator('em').first().waitFor();
+        assert.equal(await lbRTitle.locator('em').first().innerText(),'r','Lightbox caption keeps the italic symbol r');
         await page.keyboard.press('Escape');
         await page.locator('.glightbox-container').waitFor({state:'detached'});
         const main10=await page.locator('main').innerText();
@@ -1290,6 +1315,13 @@ const server = http.createServer((req, res) => {
     const tdPlots = td.locator('.viz-plots svg[aria-label]');
     await tdPlots.nth(3).waitFor();
     assert.equal(await tdPlots.count(), 4, 'Densities, Q–Q plot and two error charts');
+    // R89: symbols in chart labels are math-italic letters in the browser's math font (assets/viz-labels.js).
+    const tdSym = await td.evaluate(el => [...el.querySelectorAll('.viz-plots svg text tspan.viz-math')].map(t => ({t: t.textContent, f: getComputedStyle(t).fontFamily, s: getComputedStyle(t).fontStyle})));
+    const mathZ = String.fromCodePoint(0x1D467), mathT = String.fromCodePoint(0x1D461);
+    assert(tdSym.some(x => x.t === mathZ && /math/.test(x.f) && x.s === 'normal'), 'Math-italic z in the Q–Q axis label');
+    assert(tdSym.some(x => x.t === mathT), 'Math-italic t in "Kvantil t-rozdělení"');
+    // The degrees-of-freedom control label reads "Stupně volnosti v" with v as MathML <mi>.
+    assert.equal(await td.locator('math.viz-math mi', {hasText: 'v'}).first().textContent(), 'v', 'Control label symbol v as MathML');
     assert.equal(await page.locator('pre.sourceCode:visible, .code-copy-button:visible, .observablehq--error').count(), 0, 'Visualization code, copy button or OJS error visible');
     const tdState = () => td.evaluate(el => el.vizCheck.state());
     const tdNear = (a, b, msg) => assert(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), `${msg}: ${a} vs ${b}`);
@@ -3100,6 +3132,25 @@ const server = http.createServer((req, res) => {
       await page.locator('.ref-controls input').fill('nenalezitelnypojem');
       await page.evaluate(id=>location.hash=id,id);
       await page.locator('#'+id).waitFor({state:'visible'});
+    }
+    // R89: the private-use marks of assets/viz-labels.js never reach the text or aria attributes of a page.
+    const markRe = '[' + String.fromCharCode(0xE000) + '-' + String.fromCharCode(0xE003) + ']';
+    for (const file of fs.readdirSync(path.join(root, 'quarto')).filter(f => /^(viz|app)_.*[.]html$/.test(f))) {
+      await page.goto(base + 'quarto/' + file, { waitUntil: 'networkidle' });
+      await page.locator('.viz').first().waitFor();
+      await page.waitForTimeout(300);
+      const left = await page.evaluate(re => { const r = new RegExp(re); return r.test(document.body.innerText) || [...document.querySelectorAll('svg text, [aria-label], title')].some(e => r.test(e.textContent) || r.test(e.getAttribute('aria-label') || '')); }, markRe);
+      assert(!left, `Symbol marks left on ${file}`);
+      const symbols = await page.locator('.viz svg tspan.viz-math').count();
+      if (/^viz_(t_rozdeleni|binomicke_rozdeleni|normalni_rozdeleni|chi_kvadrat)/.test(file)) assert(symbols > 0, `Chart symbols in the math font on ${file}`);
+      // HTML texts of the visualization: every short symbol in <i> became inline MathML.
+      const html = await page.evaluate(() => {
+        const viz = [...document.querySelectorAll('.viz')];
+        const leftI = viz.flatMap(v => [...v.querySelectorAll('i')]).filter(i => !i.closest('svg, option, select') && /^[A-Za-z]{1,2}$/.test([...i.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('')));
+        return {leftI: leftI.map(i => i.outerHTML).slice(0, 3), math: viz.reduce((k, v) => k + v.querySelectorAll('math.viz-math').length, 0)};
+      });
+      assert.deepEqual(html.leftI, [], `Symbols in <i> not converted to MathML on ${file}`);
+      assert(html.math > 0, `Inline MathML symbols in the HTML texts of ${file}`);
     }
     assert(!fs.existsSync(path.join(root, 'sources')), 'Private sources copied to web');
     assert(!fs.existsSync(path.join(root, 'quarto/README.md')), 'Author documentation copied to web');
