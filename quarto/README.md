@@ -9,6 +9,54 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="overeni-mezi-wilsona-2026-11-28"></a>
+
+## Kapitola 9: ověření mezí Wilsonova intervalu dosazením (2026-11-28)
+
+Na podnět autora, aby výklad názorně ukázal, že výběrový podíl leží od mezí
+Wilsonova intervalu právě ±1,96 směrodatné chyby spočítané z těchto mezí,
+a připomněl 2,5 % normovaného normálního rozdělení pod −1,96 a nad 1,96.
+Jde o realizaci v rámci schváleného rozsahu
+[R68](../docs/rozhodnuti/kapitola-09.md#r68-rozsah-kapitoly-9) bez nových pojmů
+a značení; nové rozhodnutí se neeviduje. Větev `codex/chapter-09`
+(nově z `origin/main`).
+
+**Provedeno** v pododdílu `sec-wilson` za výpočtem mezí, před odkazem na
+nepovinné odvození a obrázek `fig-wald-wilson`:
+
+- dosazení obou mezí 10 z 20: (0,50 − 0,299)/√(0,299 × 0,701/20) =
+  0,201/0,1024 ≈ 1,96 a pro horní mez ≈ −1,96 (rovnice bez popisků řádků,
+  aby se vešla na mobil); pro srovnání π = 0,40 uvnitř (0,91) a π = 0,25 vně
+  (2,58, odkaz na test jednoho podílu);
+- srovnání s Waldovou směrodatnou chybou 0,1118 z *p* a vysvětlení, proč je
+  zde Wilsonův interval užší;
+- horní mez 0 z 15: 0,204/0,1040 ≈ 1,96; dolní mez 0 (vzdálenost nulová,
+  záporný podíl nemožný), proto nesouměrnost kolem *p*;
+- blok „Připomenutí: prostředních 95 % normovaného normálního rozdělení“
+  s odkazem na `kapitola_04.qmd#sec-centralni-podil` a odstavec „Proč právě
+  1,96?“: meze jako π, při nichž by výsledek ležel na hranici nejvyšších,
+  resp. nejnižších 2,5 % výběrových podílů (normální přiblížení).
+
+Mapa: [karta kapitoly 9](../docs/kapitoly/09-podily-kategorialni-data.md),
+řádek „Jak přesně odhadneme podíl“ a datum kontroly souladu.
+
+**Kontroly:**
+
+- Čísla nezávisle spočítána v Pythonu a nově ověřována v
+  `quarto/_verification/check-chapter-09.R` (poměry ±1,96 přesně k `qnorm(.975)`
+  pro nezaokrouhlené meze, zaokrouhlené hodnoty textu na zobrazenou přesnost);
+  kontrola prošla.
+- Kapitola 9 vykreslena (Quarto 1.9.38) a prohlédnuta v prohlížeči: rovnice
+  v MathML se stojatým π a desetinnými čárkami bez mezer, blok připomenutí,
+  odkazy; při šířce 375 px se rovnice vejde (325 px) a stránka nepřetéká.
+- Didaktická revize dotčeného místa autorem změny (návaznost úloha → vzorec →
+  meze → ověření → připomenutí → interpretace), ne samostatným agentem
+  v roli studenta.
+- `check-table-layout.cjs`, `check-html.cjs` a `check-doc-maps.cjs` prošly
+  bez chyb. Celá kniha nebyla znovu vykreslena; ostatní stránky v `_book/`
+  pocházejí z dřívějšího renderu. Sešit, vizualizace, aplikace, PDF ani
+  balíček tutora se neměnily a nebyly znovu sestaveny.
+
 <a id="matematicke-pismo-grafu-2026-11-28"></a>
 
 ## Matematické písmo symbolů v grafech (2026-11-28, R89)

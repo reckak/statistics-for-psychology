@@ -31,6 +31,14 @@ rq(c(ch9_stres_dvoj['p'],ch9_stres_dvoj['dolni'],ch9_stres_dvoj['horni']),c(.036
 rq(ch9_t20_wald[c('se','dolni','horni')],c(.112,.28,.72),c(3,2,2)); rq(ch9_t20_wald[c('dolni','horni')],c(.281,.719),3)
 rq(ch9_t20_wil[c('stred','pul','dolni','horni')],c(.500,.201,.299,.701),3); rq(ch9_t20_wil[c('dolni','horni')],c(.30,.70),2)
 rq(ch9_n15_wil[c('stred','horni')],c(.102,.20),c(3,2)); rq(ch9_t80_wil[c('dolni','horni')],c(.39,.61),2)
+# Check of the limits by substitution (sec-wilson): p lies exactly z standard errors, computed from the limit, from each limit;
+# the text rounds the limits to 0.299/0.701 and 0.204, the standard errors to 4 places and the ratios to 1.96.
+z975 <- qnorm(.975); se_pi <- function(pi,n) sqrt(pi*(1-pi)/n)
+L <- ch9_t20_wil[c('dolni','horni')]; eq((.5-L)/se_pi(L,20),c(z975,-z975),1e-9); rq(se_pi(L,20),c(.1024,.1024),4); rq(abs(.5-L),c(.201,.201),3)
+rq(se_pi(c(.299,.701),20),c(.1024,.1024),4); rq(.201/.1024,1.96,2); rq((.5-c(.299,.701))/se_pi(c(.299,.701),20),c(1.96,-1.96),2)
+rq(se_pi(.40,20),.1095,4); rq(.10/se_pi(.40,20),.91,2); rq(sqrt(.25*.75/20)^-1*.25,2.58,2); rq(se_pi(.5,20),.1118,4)
+H <- ch9_n15_wil[['horni']]; eq((0-H)/se_pi(H,15),-z975,1e-9); rq(H,.204,3); rq(se_pi(H,15),.1040,4); rq(se_pi(.204,15),.1040,4); rq(.204/.1040,1.96,2)
+stopifnot(abs(ch9_n15_wil[['dolni']])<1e-12)
 rq(ch9_t20_score,c(2.58,.0098),c(2,4)); rq(sqrt(.25*.75/20),.0968,4); rq(ch9_t20_binom,.014,3)
 rq(c(ch9_ganz['p'],ch9_ganz['dolni'],ch9_ganz['horni'],ch9_ganz['p_binom']),c(.322,.274,.374,.002),3)
 # Sections 4-5: goodness of fit and the simulated distribution.

@@ -85,7 +85,25 @@ kde $p$ je výběrový podíl, $n$ počet pokusů nebo lidí a $z$ kvantil normo
 - Pod odmocninou je k odhadu rozptylu přičtena kladná hodnota $z^2/(4n^2)$. Interval proto nemá nulovou šířku ani při $p=0$ nebo $p=1$.
 - U velkých výběrů jsou zlomky se $z^2$ zanedbatelné (blížící se 0) a Wilsonův interval se blíží Waldovu. Rozdíl je důležitý právě u malých výběrů a krajních podílů.
 
-Pro 10 z 20 je střed 0,500 a polovina šířky 0,201, takže **95% Wilsonův interval je (0,30; 0,70)**. Pro 0 z 15 je střed 0,102 a interval (0; 0,20). Jak vzorec z úlohy plyne, ukazuje [nepovinné rozšíření](#rozsireni-wilson-odvozeni) na konci tohoto pododdílu. Obrázek [-@fig-wald-wilson] oba postupy porovnává.
+Pro 10 z 20 je střed 0,500 a polovina šířky 0,201, takže **95% Wilsonův interval je (0,30; 0,70)**. Pro 0 z 15 je střed 0,102 a interval (0; 0,20).
+
+Že vypočtené meze opravdu řeší úlohu z úvodu pododdílu, ověříme dosazením. U každé meze spočítáme směrodatnou chybu z této hodnoty $\mathrm{π}$ a zjistíme, kolik takových směrodatných chyb dělí výběrový podíl 0,50 od dolní meze 0,299 (první řádek) a od horní meze 0,701 (druhý řádek):
+
+$$\begin{aligned}\dfrac{0{,}50-0{,}299}{\sqrt{0{,}299\times0{,}701/20}}&=\dfrac{0{,}201}{0{,}1024}\approx1{,}96,\\[1ex]\dfrac{0{,}50-0{,}701}{\sqrt{0{,}701\times0{,}299/20}}&=\dfrac{-0{,}201}{0{,}1024}\approx-1{,}96.\end{aligned}$$
+
+Výsledek tedy leží právě 1,96 směrodatné chyby nad dolní mezí a právě 1,96 směrodatné chyby pod horní mezí; znaménko udává směr. Pro hodnoty uvnitř intervalu vychází vzdálenost menší, například pro $\mathrm{π}=0{,}40$ je to $0{,}10/0{,}1095\approx0{,}91$ směrodatné chyby. Pro hodnoty vně intervalu je větší: pro $\mathrm{π}=0{,}25$ vychází 2,58, jak spočítáme u [testu jednoho podílu](#sec-interval-a-test-podilu).
+
+Waldův interval naproti tomu počítá obě meze se stejnou směrodatnou chybou 0,1118, spočítanou z $p=0{,}50$. U mezí Wilsonova intervalu je směrodatná chyba menší, protože součin $\mathrm{π}(1-\mathrm{π})$ je největší při $\mathrm{π}=0{,}5$ a směrem k okrajům klesá. Proto je zde Wilsonův interval o něco užší než Waldův.
+
+U výsledku 0 z 15 je rozdíl obou postupů zřetelnější. Z $p=0$ by vyšla nulová směrodatná chyba, z horní meze 0,204 však vychází $\sqrt{0{,}204\times0{,}796/15}=0{,}1040$. Výsledek 0 leží $0{,}204/0{,}1040\approx1{,}96$ směrodatné chyby pod touto mezí. Dolní mezí je 0: pro $\mathrm{π}=0$ je vzdálenost výsledku nulová, takže podmínka „nejvýše 1,96 směrodatné chyby“ platí, a menší hodnotu podíl mít nemůže. Interval proto kolem $p$ není souměrný.
+
+::: {.callout-tip title="Připomenutí: prostředních 95 % normovaného normálního rozdělení"}
+V normovaném normálním rozdělení leží 2,5 % hodnot pod −1,96 a 2,5 % hodnot nad 1,96; mezi −1,96 a 1,96 leží prostředních 95 %. Podrobněji viz [výklad prostředního podílu](kapitola_04.qmd#sec-centralni-podil).
+:::
+
+Proč právě 1,96? Wilsonův interval vychází z přiblížení výběrového rozdělení podílu normálním rozdělením se směrodatnou chybou spočítanou z $\mathrm{π}$. Kdyby byl populační podíl roven dolní mezi 0,299, ležel by výsledek 0,50 právě na hranici nejvyšších 2,5 % výběrových podílů, které bychom při takovém $\mathrm{π}$ čekali. Kdyby byl roven horní mezi 0,701, ležel by výsledek na hranici nejnižších 2,5 %. Wilsonův interval tedy tvoří ta $\mathrm{π}$, pro která náš výsledek patří mezi prostředních 95 % výběrových podílů.
+
+Jak vzorec z úlohy plyne, ukazuje [nepovinné rozšíření](#rozsireni-wilson-odvozeni) na konci tohoto pododdílu. Obrázek [-@fig-wald-wilson] oba postupy porovnává.
 
 ::: {.teaching-figure role="region" aria-label="Waldův a Wilsonův interval pro dva příklady" tabindex="0"}
 
