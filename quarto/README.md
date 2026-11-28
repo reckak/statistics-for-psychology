@@ -30,6 +30,12 @@ lokálně i na GitHubu.
   účet ve Windows. R zde kreslí přes cairo bez fontconfig, takže soubor
   v repozitáři nestačí. Workflow `book.yml` písmo instaluje před `quarto render`
   a ověřuje ho přes `fc-list`.
+  - Ruční zápis do registru (`… (OpenType)`) spolu s `AddFontResource` platil
+    jen do restartu. Po restartu 2026-11-28 zastavila `fl_check_font()`
+    vykreslování, protože písmo chybělo. Písmo je proto znovu nainstalované
+    příkazem Windows „Nainstalovat“ (záznam `… (TrueType)`), jak to popisuje
+    provozní návod. Že tato instalace přežije další restart, zatím ověřeno
+    nebylo.
 - Nový pomocník `scripts/figure-labels.R`: funkce `fl_text()`, `fl_mtext()`,
   `fl_title()`, `fl_legend()`, `fl_axis()` a `fl_strwidth()` kreslí popisek se
   značkami `*r*`, `_{…}` a `^{…}` po úsecích; symboly sází písmem STIX Two Math.
@@ -76,9 +82,16 @@ lokálně i na GitHubu.
   - Značky jsou znaky ze soukromé oblasti Unicode, takže popisky ze vstupů
     aplikací se nikdy neformátují.
   - V nadpisu panelu binomické vizualizace bylo doplněno chybějící `<i>k</i>`.
-  - HTML texty vizualizací (legendy, poznámky, tabulky, ovládání) dál sázejí
-    symboly kurzivou `<i>`, jako souvislý text (přes 700 výskytů). Plán
-    počítal s inline MathML. Tato odchylka čeká na rozhodnutí autora.
+  - HTML texty vizualizací (legendy, poznámky, tabulky, ovládání), asi 700
+    výskytů `<i>…</i>` a řecká písmena: autor na dotaz zvolil matematické
+    písmo („Maths font“). Stejný skript je za běhu převádí na inline MathML,
+    zdroje stránek se nemění.
+    - Krátký symbol v `<i>` (i s indexem `<sub>`/`<sup>` nebo ₀) se sází
+      kurzivou, řecká písmena stojatě.
+    - Indexy se sázejí jako v rovnicích: čísla, kurzivní písmenné indexy,
+      stojatá slova a zachované mezery.
+    - Číselné indexy Unicode (₀, ²) zůstávají znaky, aby se text stránky pro
+      kontroly nezměnil.
 - Dokumentace: řádek a doklad R89, provozní návod
   ([Symboly v grafech](../docs/PROVOZ.md#symboly-v-grafech) a návod
   k vizualizacím), pravidlo v AGENTS.md, písmo v `LICENSE-TEXT.md`.
@@ -106,6 +119,26 @@ lokálně i na GitHubu.
     v grafech čtyř vizualizací.
 - Snímky grafů vizualizace *t*-rozdělení (desktop a 375 px), binomického
   rozdělení a statistické síly byly vizuálně prohlédnuty.
+- HTML texty jako MathML: na všech 19 stránkách vizualizací a aplikací
+  - žádné chyby v konzoli;
+  - žádný symbol v `<i>` ani řecké písmeno v prostém textu bloku `.viz`
+    nezůstal;
+  - 10 až 118 převedených symbolů na stránku.
+
+  Ovládání, tabulky a poznámky vizualizace *t*-rozdělení a přínosu párování
+  byly prohlédnuty ve zvětšení (indexy jako $t_{0{,}9995\ (v=4)}$, $\mathrm{μ}_D$,
+  *s*₁).
+- `check-html.cjs` k tomu:
+  - nově kontroluje, že na žádné stránce nezůstal symbol v `<i>` a že
+    stránky obsahují inline MathML;
+  - z kontroly desetinných čárek vyjímá MathML ze skriptu, které nemá
+    zdroj v TeXu;
+  - `innerText` testy čtou s touto MathML vrácenou na prostý text.
+    Chrome jinak vrací písmena matematické kurzivy na samostatných
+    řádcích, kvůli čemuž selhávalo 40 textových testů, přestože stránky
+    byly v pořádku.
+
+  Celá kontrola pak prošla bez chyby.
 
 **Omezení:**
 

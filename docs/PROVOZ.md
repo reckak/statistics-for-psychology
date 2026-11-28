@@ -36,7 +36,7 @@ Desetinná čísla v matematice zapisujte s čárkou ve složených závorkách,
 
 Písmo musí být nainstalované v systému, ze kterého R kreslí; soubor `scripts/fonts/STIXTwoMath-Regular.otf` (verze 2.13, licence `scripts/fonts/OFL.txt`) není součástí webu. Ve Windows ho otevřete a zvolte **Instalovat** (stačí pro aktuálního uživatele); GitHub Actions ho instaluje krokem ve `.github/workflows/book.yml`. Když písmo chybí, `fl_check_font()` vykreslování zastaví s návodem; R by jinak místo symbolů tiše nakreslilo prázdné obdélníky.
 
-Vizualizace a aplikace sázejí symboly v SVG grafech matematickým písmem prohlížeče (viz [návod k vizualizacím](provoz/vizualizace-a-aplikace.md#interaktivni-vizualizace)).
+Vizualizace a aplikace sázejí symboly v SVG grafech matematickým písmem prohlížeče a v HTML textech jako inline MathML (viz [návod k vizualizacím](provoz/vizualizace-a-aplikace.md#interaktivni-vizualizace)).
 
 Z kořene projektu vykreslete celou učebnici:
 

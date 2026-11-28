@@ -44,9 +44,20 @@ a dolní či horní číselné indexy za symbolem převede skript v SVG sám. Zn
 jsou znaky ze soukromé oblasti Unicode, které uživatel nenapíše, takže popisky
 převzaté ze vstupů aplikací se nikdy neformátují. Skript je zpracuje
 `MutationObserver`em i po každém překreslení a odstraní je z `<title>`
-a atributů `aria-*`, které zůstávají prostým textem. HTML texty vizualizací
-(legendy, poznámky, tabulky, ovládací prvky) sázejí symboly kurzivou `<i>`
-jako souvislý text.
+a atributů `aria-*`, které zůstávají prostým textem.
+
+V HTML textech bloku `.viz` (legendy, poznámky, tabulky, ovládací prvky)
+pište symboly jako dosud kurzivou `<i>n</i>`, s indexem `<i>s<sub>D</sub></i>`
+nebo `<i>t</i><sub>0,975</sub>`, a řecká písmena přímo (μ₀, σ). Skript je za
+běhu převede na inline MathML: krátký symbol v `<i>` (jedno či dvě latinská
+písmena) na kurzivní `<mi>`, řecké písmeno na stojaté `<mi>`. Index
+v `<sub>`/`<sup>` se sází jako v rovnicích (čísla `<mn>`, jedno- a dvoupísmenné
+indexy kurzivou, delší slova stojatě) a zachovává mezery. Dolní a horní číselné
+indexy (₀, ²) zůstávají znaky Unicode, aby se text stránky pro kontroly nezměnil.
+Slova v `<i>`, položky `<select>`, formulářová pole, kód a SVG se nemění.
+Výsledek vypadá jako rovnice v kapitolách a čtečky obrazovky ho čtou jako
+matematiku. `check-html.cjs` hlídá, že na žádné stránce vizualizace či
+aplikace nezůstal symbol v `<i>`.
 
 Stránka se vykreslí s celou knihou (`quarto render`) i samostatně
 (`quarto render quarto/viz_<tema>.qmd`). Pro náhled ji otevřete přes
