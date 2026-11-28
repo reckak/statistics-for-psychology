@@ -85,7 +85,25 @@ kde $p$ je výběrový podíl, $n$ počet pokusů nebo lidí a $z$ kvantil normo
 - Pod odmocninou je k odhadu rozptylu přičtena kladná hodnota $z^2/(4n^2)$. Interval proto nemá nulovou šířku ani při $p=0$ nebo $p=1$.
 - U velkých výběrů jsou zlomky se $z^2$ zanedbatelné (blížící se 0) a Wilsonův interval se blíží Waldovu. Rozdíl je důležitý právě u malých výběrů a krajních podílů.
 
-Pro 10 z 20 je střed 0,500 a polovina šířky 0,201, takže **95% Wilsonův interval je (0,30; 0,70)**. Pro 0 z 15 je střed 0,102 a interval (0; 0,20). Jak vzorec z úlohy plyne, ukazuje [nepovinné rozšíření](#rozsireni-wilson-odvozeni) na konci tohoto pododdílu. Obrázek [-@fig-wald-wilson] oba postupy porovnává.
+Pro 10 z 20 je střed 0,500 a polovina šířky 0,201, takže **95% Wilsonův interval je (0,30; 0,70)**. Pro 0 z 15 je střed 0,102 a interval (0; 0,20).
+
+Že vypočtené meze opravdu řeší úlohu z úvodu pododdílu, ověříme dosazením. U každé meze spočítáme směrodatnou chybu z této hodnoty $\mathrm{π}$ a zjistíme, kolik takových směrodatných chyb dělí výběrový podíl 0,50 od dolní meze 0,299 (první řádek) a od horní meze 0,701 (druhý řádek):
+
+$$\begin{aligned}\dfrac{0{,}50-0{,}299}{\sqrt{0{,}299\times0{,}701/20}}&=\dfrac{0{,}201}{0{,}1024}\approx1{,}96,\\[1ex]\dfrac{0{,}50-0{,}701}{\sqrt{0{,}701\times0{,}299/20}}&=\dfrac{-0{,}201}{0{,}1024}\approx-1{,}96.\end{aligned}$$
+
+Výsledek tedy leží právě 1,96 směrodatné chyby nad dolní mezí a právě 1,96 směrodatné chyby pod horní mezí; znaménko udává směr. Pro hodnoty uvnitř intervalu vychází vzdálenost menší, například pro $\mathrm{π}=0{,}40$ je to $0{,}10/0{,}1095\approx0{,}91$ směrodatné chyby. Pro hodnoty vně intervalu je větší: pro $\mathrm{π}=0{,}25$ vychází 2,58, jak spočítáme u [testu jednoho podílu](#sec-interval-a-test-podilu).
+
+Waldův interval naproti tomu počítá obě meze se stejnou směrodatnou chybou 0,1118, spočítanou z $p=0{,}50$. U mezí Wilsonova intervalu je směrodatná chyba menší, protože součin $\mathrm{π}(1-\mathrm{π})$ je největší při $\mathrm{π}=0{,}5$ a směrem k okrajům klesá. Proto je zde Wilsonův interval o něco užší než Waldův.
+
+U výsledku 0 z 15 je rozdíl obou postupů zřetelnější. Z $p=0$ by vyšla nulová směrodatná chyba, z horní meze 0,204 však vychází $\sqrt{0{,}204\times0{,}796/15}=0{,}1040$. Výsledek 0 leží $0{,}204/0{,}1040\approx1{,}96$ směrodatné chyby pod touto mezí. Dolní mezí je 0: pro $\mathrm{π}=0$ je vzdálenost výsledku nulová, takže podmínka „nejvýše 1,96 směrodatné chyby“ platí, a menší hodnotu podíl mít nemůže. Interval proto kolem $p$ není souměrný.
+
+::: {.callout-tip title="Připomenutí: prostředních 95 % normovaného normálního rozdělení"}
+V normovaném normálním rozdělení leží 2,5 % hodnot pod −1,96 a 2,5 % hodnot nad 1,96; mezi −1,96 a 1,96 leží prostředních 95 %. Podrobněji viz [výklad prostředního podílu](kapitola_04.qmd#sec-centralni-podil).
+:::
+
+Proč právě 1,96? Wilsonův interval vychází z přiblížení výběrového rozdělení podílu normálním rozdělením se směrodatnou chybou spočítanou z $\mathrm{π}$. Kdyby byl populační podíl roven dolní mezi 0,299, ležel by výsledek 0,50 právě na hranici nejvyšších 2,5 % výběrových podílů, které bychom při takovém $\mathrm{π}$ čekali. Kdyby byl roven horní mezi 0,701, ležel by výsledek na hranici nejnižších 2,5 %. Wilsonův interval tedy tvoří ta $\mathrm{π}$, pro která náš výsledek patří mezi prostředních 95 % výběrových podílů.
+
+Jak vzorec z úlohy plyne, ukazuje [nepovinné rozšíření](#rozsireni-wilson-odvozeni) na konci tohoto pododdílu. Obrázek [-@fig-wald-wilson] oba postupy porovnává.
 
 ::: {.teaching-figure role="region" aria-label="Waldův a Wilsonův interval pro dva příklady" tabindex="0"}
 
@@ -569,23 +587,48 @@ $$\frac{f_{jl}-e_{jl}}{\sqrt{e_{jl}\left(1-\dfrac{f_{j+}}{n}\right)\left(1-\dfra
 
 Proč dvě verze? Četnosti v tabulce jsou svázány pevnými řádkovými a sloupcovými součty, a Pearsonovo reziduum proto při platnosti nulové hypotézy kolísá méně než veličina s normovaným normálním rozdělením. Standardizované reziduum tento rozdíl opravuje dělením přesnějším odhadem směrodatné odchylky rozdílu $f_{jl}-e_{jl}$. Při platnosti nulové hypotézy má přibližně normované normální rozdělení, takže hodnoty za ±1,96 jsou u jedné předem vybrané buňky neobvyklé na hladině 0,05. Pearsonova rezidua se takto číst nemají, i když to některé učebnice uvádějí. Názvy se v programech liší: některé, například SPSS, označují slovem *standardized* Pearsonovo reziduum a reziduum popsané v tomto odstavci nazývají *adjusted*. Rozhoduje vzorec, ne název.
 
-::: {.table-scroll role="region" aria-label="Pearsonova a standardizovaná rezidua tabulky věk a zvládání" tabindex="0"}
+Čím přesně se oba jmenovatele liší? Pod odmocninou ve jmenovateli standardizovaného rezidua je očekávaná četnost vynásobená dvěma činiteli. Činitel $1-f_{j+}/n$ je **podíl případů v ostatních řádcích** tabulky, tedy mimo řádek dané buňky. Činitel $1-f_{+l}/n$ je obdobně podíl případů v ostatních sloupcích. Oba podíly jsou menší než 1, proto je jmenovatel standardizovaného rezidua menší a standardizované reziduum je v absolutní hodnotě vždy větší než Pearsonovo.
 
-| Věková skupina | Řešení problému | Vyhýbání | Sociální opora |
-|---|---:|---:|---:|
-| Mladí | 1,43 / 2,09 | 0,15 / 0,22 | −1,57 / −2,30 |
-| Dospělí | 0,50 / 0,82 | −0,65 / −1,03 | 0,12 / 0,20 |
-| Senioři | −2,03 / −2,97 | 0,63 / 0,91 | 1,43 / 2,09 |
+Proč právě podíly ostatních řádků a sloupců? Součty řádků a sloupců jsou dané. Když v buňce přibude případ, musí jeden případ ubýt v jiné buňce jejího řádku a jeden v jiné buňce jejího sloupce. Prostor pro odchylku buňky proto vytvářejí případy mimo její řádek a mimo její sloupec. Kdyby skoro všichni lidé patřili do řádku buňky, byl by podíl ostatních řádků blízko nule: četnost buňky by byla téměř určena součtem jejího sloupce a od očekávané hodnoty by se skoro nemohla odchýlit. U malého řádku a malého sloupce jsou naopak oba činitele blízko 1 a obě rezidua se liší málo.
 
-: Pearsonovo / standardizované reziduum v každé buňce {#tbl-k09-07}
+Ukažme výpočet na buňce senioři × řešení problému, kde je odchylka největší. Pozorovaná četnost je 10, očekávaná $55\times65/190=18{,}816$ a rozdíl $10-18{,}816=-8{,}816$. Mimo řádek seniorů je $1-55/190=135/190=0{,}711$ všech lidí (mladí a dospělí), mimo sloupec řešení problému $1-65/190=125/190=0{,}658$ (vyhýbání a sociální opora). Pearsonovo reziduum je $-8{,}816/\sqrt{18{,}816}=-8{,}816/4{,}338\approx-2{,}03$. Standardizované reziduum je
+
+$$\frac{-8{,}816}{\sqrt{18{,}816\times0{,}711\times0{,}658}}=\frac{-8{,}816}{2{,}967}\approx-2{,}97.$$
+
+Tabulka [-@tbl-k09-07] ukazuje všechny mezikroky pro každou buňku, podobně jako výstup statistických programů. Kromě četností, rozdílů a reziduí uvádí [řádkový podíl](#sec-radkove-podily) $f_{jl}/f_{j+}$ a **sloupcový podíl** (*column proportion*) $f_{jl}/f_{+l}$, tedy četnost buňky dělenou součtem jejího sloupce. Sloupcový podíl ukazuje, jak se lidé se stejnou strategií rozdělují mezi věkové skupiny.
+
+::: {.table-scroll .chapter-09-wide role="region" aria-label="Četnosti, podíly a rezidua v buňkách tabulky věk a zvládání" tabindex="0"}
+
+| Věková skupina | Statistika | Řešení problému | Vyhýbání | Sociální opora | Celkem |
+|---|---|---:|---:|---:|---:|
+| Mladí (18–30) | Pozorovaná / očekávaná četnost | 25&nbsp;/&nbsp;18,82 | 18&nbsp;/&nbsp;17,37 | 12&nbsp;/&nbsp;18,82 | 55&nbsp;/&nbsp;55 |
+| | Řádkový / sloupcový podíl | 0,455&nbsp;/&nbsp;0,385 | 0,327&nbsp;/&nbsp;0,300 | 0,218&nbsp;/&nbsp;0,185 | 1,000&nbsp;/&nbsp;0,289 |
+| | Rozdíl $f-e$ / jeho čtverec | 6,18&nbsp;/&nbsp;38,24 | 0,63&nbsp;/&nbsp;0,40 | −6,82&nbsp;/&nbsp;46,45 | 0 |
+| | Příspěvek ke $\mathrm{χ}^2$ | 2,03 | 0,02 | 2,47 | 4,52 |
+| | Pearsonovo / standardizované reziduum | 1,43&nbsp;/&nbsp;2,09 | 0,15&nbsp;/&nbsp;0,22 | −1,57&nbsp;/&nbsp;−2,30 | |
+| Dospělí (31–60) | Pozorovaná / očekávaná četnost | 30&nbsp;/&nbsp;27,37 | 22&nbsp;/&nbsp;25,26 | 28&nbsp;/&nbsp;27,37 | 80&nbsp;/&nbsp;80 |
+| | Řádkový / sloupcový podíl | 0,375&nbsp;/&nbsp;0,462 | 0,275&nbsp;/&nbsp;0,367 | 0,350&nbsp;/&nbsp;0,431 | 1,000&nbsp;/&nbsp;0,421 |
+| | Rozdíl $f-e$ / jeho čtverec | 2,63&nbsp;/&nbsp;6,93 | −3,26&nbsp;/&nbsp;10,65 | 0,63&nbsp;/&nbsp;0,40 | 0 |
+| | Příspěvek ke $\mathrm{χ}^2$ | 0,25 | 0,42 | 0,01 | 0,69 |
+| | Pearsonovo / standardizované reziduum | 0,50&nbsp;/&nbsp;0,82 | −0,65&nbsp;/&nbsp;−1,03 | 0,12&nbsp;/&nbsp;0,20 | |
+| Senioři (60+) | Pozorovaná / očekávaná četnost | 10&nbsp;/&nbsp;18,82 | 20&nbsp;/&nbsp;17,37 | 25&nbsp;/&nbsp;18,82 | 55&nbsp;/&nbsp;55 |
+| | Řádkový / sloupcový podíl | 0,182&nbsp;/&nbsp;0,154 | 0,364&nbsp;/&nbsp;0,333 | 0,455&nbsp;/&nbsp;0,385 | 1,000&nbsp;/&nbsp;0,289 |
+| | Rozdíl $f-e$ / jeho čtverec | −8,82&nbsp;/&nbsp;77,72 | 2,63&nbsp;/&nbsp;6,93 | 6,18&nbsp;/&nbsp;38,24 | 0 |
+| | Příspěvek ke $\mathrm{χ}^2$ | 4,13 | 0,40 | 2,03 | 6,56 |
+| | Pearsonovo / standardizované reziduum | −2,03&nbsp;/&nbsp;−2,97 | 0,63&nbsp;/&nbsp;0,91 | 1,43&nbsp;/&nbsp;2,09 | |
+| Celkem | Pozorovaná / očekávaná četnost | 65&nbsp;/&nbsp;65 | 60&nbsp;/&nbsp;60 | 65&nbsp;/&nbsp;65 | 190&nbsp;/&nbsp;190 |
+| | Řádkový / sloupcový podíl | 0,342&nbsp;/&nbsp;1,000 | 0,316&nbsp;/&nbsp;1,000 | 0,342&nbsp;/&nbsp;1,000 | 1,000&nbsp;/&nbsp;1,000 |
+| | Příspěvek ke $\mathrm{χ}^2$ | 6,42 | 0,84 | 4,52 | 11,78 |
+
+: Četnosti, podíly a rezidua v jednotlivých buňkách tabulky věk a zvládání {#tbl-k09-07 tbl-colwidths="[14,28,15,14,15,14]"}
 
 :::
 
 ::: {.table-note}
-*Poznámka.* Kladné reziduum: v buňce je více lidí, než bychom čekali při nezávislosti; záporné: méně. Standardizovaná rezidua jsou v absolutní hodnotě vždy větší než Pearsonova.
+*Poznámka.* Kladný rozdíl a kladná rezidua: v buňce je více lidí, než bychom čekali při nezávislosti; záporné: méně. Ve sloupci Celkem je sloupcový podíl roven podílu řádku $f_{j+}/n$ a v řádku Celkem je řádkový podíl roven podílu sloupce $f_{+l}/n$; jejich doplňky do 1 jsou činitele ve jmenovateli standardizovaného rezidua. Součet všech příspěvků je statistika $\mathrm{χ}^2=11{,}78$. Součty jsou spočítány z nezaokrouhlených hodnot, a proto se zaokrouhlená čísla nemusejí sečíst přesně.
 :::
 
-Obě verze ukazují tentýž vzorec. Kladná rezidua mají mladí u řešení problému a senioři u sociální opory, záporná mladí u sociální opory a senioři u řešení problému. Dospělí a vyhýbání mají rezidua malá. **Věcná interpretace testu:** v této studii souvisí preferovaná strategie s věkovou skupinou; mladí uvádějí častěji řešení problému a méně často sociální oporu, senioři naopak. Souvislost je slabá (Cramérovo V = 0,18, viz [oddíl o velikosti souvislosti](#sec-phi-v)). Jde o průřezové srovnání tří věkových skupin; rozdíl může souviset s věkem, ale i se zkušenostmi celé generace, a nedokládá, že strategie se s věkem mění u jednotlivých lidí.
+Řádkové podíly, rozdíly i obě rezidua v tabulce [-@tbl-k09-07] ukazují tentýž vzorec. Nejvíce ke statistice $\mathrm{χ}^2$ přispívá buňka senioři × řešení problému (4,13 z 11,78). Kladná rezidua mají mladí u řešení problému a senioři u sociální opory, záporná mladí u sociální opory a senioři u řešení problému. Dospělí a vyhýbání mají rezidua malá. **Věcná interpretace testu:** v této studii souvisí preferovaná strategie s věkovou skupinou; mladí uvádějí častěji řešení problému a méně často sociální oporu, senioři naopak. Souvislost je slabá (Cramérovo V = 0,18, viz [oddíl o velikosti souvislosti](#sec-phi-v)). Jde o průřezové srovnání tří věkových skupin; rozdíl může souviset s věkem, ale i se zkušenostmi celé generace, a nedokládá, že strategie se s věkem mění u jednotlivých lidí.
 
 Rezidua tu slouží **k popisu** vzorce odchylek, nikoli jako devět samostatných testů. Kdybychom každou buňku se standardizovaným reziduem za ±1,96 prohlásili za statisticky významnou, provedli bychom devět testů najednou a pravděpodobnost aspoň jednoho falešného „významného“ výsledku by byla mnohem vyšší než 0,05 ([více testů najednou](kapitola_06.qmd#sec-vice-testu)). Samotné konstatování, že nejde o nezávislé testy, tento problém neřeší. Chceme-li o jednotlivých buňkách rozhodovat, musíme vícenásobné testování ošetřit, například Holmovou korekcí v následujícím rozšíření.
 
@@ -629,7 +672,7 @@ V [interaktivní vizualizaci](viz_chi_kvadrat.qmd) měníte četnosti v tabulce 
 
 ### Výpočet v Excelu {#sec-tabulka-excel}
 
-List `Tabulka` má v oblasti B3:D5 žluté vstupy s výchozími četnostmi z listu `Zvladani`; do nich můžete zadat i jinou tabulku 3 × 3. List doplní součty a počítá očekávané četnosti, příspěvky, test, řádkové podíly a obě rezidua. Klíčové vzorce:
+List `Tabulka` má v oblasti B3:D5 žluté vstupy s výchozími četnostmi z listu `Zvladani`; do nich můžete zadat i jinou tabulku 3 × 3. List doplní součty a počítá očekávané četnosti, příspěvky, test, řádkové podíly a obě rezidua; pod Holmovou korekcí (od řádku 52) jsou sloupcové podíly, rozdíly $f-e$ a jejich čtverce z tabulky [-@tbl-k09-07]. Klíčové vzorce:
 
 ::: {.table-scroll .chapter-09-wide role="region" aria-label="Excel: test nezávislosti a rezidua na listu Tabulka" tabindex="0"}
 
@@ -646,13 +689,16 @@ List `Tabulka` má v oblasti B3:D5 žluté vstupy s výchozími četnostmi z lis
 | B24 | Řádkový podíl | `=B3/$E3` | 0,455 |
 | B28 | Pearsonovo reziduum | `=(B3-B9)/ODMOCNINA(B9)` | 1,43 |
 | B32 | Standardizované reziduum | `=(B3-B9)/ODMOCNINA(B9*(1-$E3/$E$6)*(1-B$6/$E$6))` | 2,09 |
+| B53 | Sloupcový podíl | `=B3/B$6` | 0,385 |
+| B58 | Rozdíl $f-e$ | `=B3-B9` | 6,18 |
+| B63 | Čtverec rozdílu | `=(B3-B9)^2` | 38,24 |
 
 : Test nezávislosti a rezidua v Excelu {#tbl-k09-08}
 
 :::
 
 ::: {.table-note}
-*Poznámka.* Vzorce v řádcích 9, 14, 24, 28 a 32 se kopírují do sloupců C a D a do dalších dvou řádků každé oblasti; dolary drží odkaz na součty. Funkce **ŘÁDKY** (anglicky ROWS) a **SLOUPCE** (anglicky COLUMNS) vracejí počet řádků a sloupců oblasti.
+*Poznámka.* Vzorce v řádcích 9, 14, 24, 28, 32, 53, 58 a 63 se kopírují do sloupců C a D a do dalších dvou řádků každé oblasti; dolary drží odkaz na součty. Funkce **ŘÁDKY** (anglicky ROWS) a **SLOUPCE** (anglicky COLUMNS) vracejí počet řádků a sloupců oblasti.
 :::
 
 ## Kdy se na test chí-kvadrát nelze spolehnout a co použít místo něj? {#sec-predpoklady-09}

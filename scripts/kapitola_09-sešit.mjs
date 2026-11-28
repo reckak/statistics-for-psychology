@@ -16,6 +16,7 @@ for(let r=0;r<3;r++){
  const R=3+r;
  grid.push(L(`A${R}`,['mladí (18–30)','dospělí (31–60)','senioři (60+)'][r]),C(`E${R}`,`=SUMA(B${R}:D${R})`,'0'));
  grid.push(L(`A${9+r}`,`=A${R}`),L(`A${14+r}`,`=A${R}`),L(`A${24+r}`,`=A${R}`),L(`A${28+r}`,`=A${R}`),L(`A${32+r}`,`=A${R}`),L(`A${37+r}`,`=A${R}`));
+ grid.push(L(`A${53+r}`,`=A${R}`),L(`A${58+r}`,`=A${R}`),L(`A${63+r}`,`=A${R}`));
  cols.forEach((c,j)=>{
   grid.push(I(`${c}${R}`,[[25,18,12],[30,22,28],[10,20,25]][r][j],'0'));
   grid.push(C(`${c}${9+r}`,`=$E${R}*${c}$6/$E$6`,'0.00'));
@@ -24,10 +25,14 @@ for(let r=0;r<3;r++){
   grid.push(C(`${c}${28+r}`,`=(${c}${R}-${c}${9+r})/ODMOCNINA(${c}${9+r})`,'0.00'));
   grid.push(C(`${c}${32+r}`,`=(${c}${R}-${c}${9+r})/ODMOCNINA(${c}${9+r}*(1-$E${R}/$E$6)*(1-${c}$6/$E$6))`,'0.00'));
   grid.push(C(`${c}${37+r}`,`=2*(1-NORM.S.DIST(ABS(${c}${32+r});PRAVDA))`,'0.0000'));
+  // Intermediate steps shown cell by cell in the chapter table: column proportions, f − e and its square.
+  grid.push(C(`${c}${53+r}`,`=${c}${R}/${c}$6`,'0.000'));
+  grid.push(C(`${c}${58+r}`,`=${c}${R}-${c}${9+r}`,'0.00'));
+  grid.push(C(`${c}${63+r}`,`=(${c}${R}-${c}${9+r})^2`,'0.00'));
  });
 }
 cols.forEach((c,j)=>{grid.push(L(`${c}2`,['Řešení problému','Vyhýbání','Sociální opora'][j]),C(`${c}6`,`=SUMA(${c}3:${c}5)`,'0'));
- for(const h of [8,13,23,27,31,36])grid.push(L(`${c}${h}`,`=${c}$2`));});
+ for(const h of [8,13,23,27,31,36,52,57,62])grid.push(L(`${c}${h}`,`=${c}$2`));});
 // Holm: ordered p-values of the nine cells, thresholds alpha/(m-k+1) and the step-down decision.
 const holm=[];
 for(let k=1;k<=9;k++){
@@ -115,7 +120,7 @@ const sheets=[
   L('A13','Kontrola: součet podílů π₀ (musí být 1)'),C('B13','=SUMA(C2:C5)','0.000'),
   N('G2','Výchozí vstupy: volba pozice čaje (list Pozice).'),N('G3','Žlutě: četnosti a podíly podle nulové hypotézy; lze je změnit.'),
   N('G8','Všechny očekávané četnosti mají být alespoň 5.')]},
- {name:'Tabulka',widths:{A:36,B:16,C:16,D:16,E:14,F:3,G:56},cells:[
+ {name:'Tabulka',widths:{A:36,B:16,C:16,D:16,E:14,F:3,G:56},rows:66,cells:[
   H('A1','Test nezávislosti a rezidua'),H('B1','Pozorované četnosti'),H('E1','Součet'),
   L('A2','Kategorie'),L('A6','Součet'),C('E6','=SUMA(B3:D5)','0'),
   H('A8','Očekávané četnosti'),H('A13','Příspěvky ke statistice'),
@@ -128,11 +133,14 @@ const sheets=[
   H('A36','Nepovinně: p-hodnoty standardizovaných reziduí'),
   H('A40','Pořadí k'),H('B40','Seřazená p-hodnota'),H('C40','Holmova hranice'),H('D40','Rozhodnutí'),
   L('A50','Hladina α pro Holmovu korekci'),I('B50',.05,'0.00'),
+  H('A52','Sloupcové podíly'),H('A57','Rozdíly f − e'),H('A62','Čtverce rozdílů (f − e)²'),
   ...grid,...holm,
   N('G3','Výchozí vstupy: věk a strategie zvládání (list Zvladani); žluté buňky lze změnit.'),N('G9','e = řádkový součet × sloupcový součet / n.'),
   N('G17','Všechny očekávané četnosti mají být alespoň 5.'),N('G24','Řádkové podíly porovnávají skupiny různé velikosti.'),
   N('G32','Standardizovaná rezidua: přibližně N(0, 1) při H₀.'),N('G33','Bez korekce jen popisují vzorec, nejsou to samostatné testy.'),
-  N('G41','Holmova korekce: zamítáme postupně, dokud p-hodnota nepřekročí hranici α/(m − k + 1).')]},
+  N('G41','Holmova korekce: zamítáme postupně, dokud p-hodnota nepřekročí hranici α/(m − k + 1).'),
+  N('G53','Sloupcový podíl: četnost buňky dělená součtem jejího sloupce.'),N('G58','Rozdíl pozorované a očekávané četnosti; součet v řádku i ve sloupci je 0.'),
+  N('G63','Čtverec rozdílu dělený očekávanou četností je příspěvek buňky (B14:D16).')]},
  {name:'Mira_souvislosti',widths:{A:56,B:16,C:16,D:3,E:58},cells:[
   H('A1','Míry velikosti souvislosti v tabulce 2 × 2'),H('B1','Jev nastal'),H('C1','Jev nenastal'),
   L('A2','První skupina (sexualizované fotografie)'),I('B2',56,'0'),I('C2',84,'0'),
@@ -202,7 +210,8 @@ const sheets=[
 const wb=new ExcelWorkbook();wb.worksheets.add('Prehled');
 for(const spec of sheets){
  const sh=wb.worksheets.add(spec.name);sh.showGridLines=true;
- sh.getRange('A1:I50').format={font:{name:'Arial',size:11,color:'#223744'},verticalAlignment:'center'};
+ // Base font for the declared area; spec.rows extends it on sheets that use rows below 50.
+ sh.getRange(`A1:I${spec.rows??50}`).format={font:{name:'Arial',size:11,color:'#223744'},verticalAlignment:'center'};
  for(const [col,width] of Object.entries(spec.widths))sh.getRange(`${col}1`).format.columnWidth=width;
  for(const [address,kind,value,format] of spec.cells){
   const r=sh.getRange(address);

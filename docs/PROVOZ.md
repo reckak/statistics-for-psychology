@@ -244,7 +244,8 @@ skrytém Excelu uložené výsledky všech osmi výpočtových listů včetně H
 rozhodnutí, prázdné buňky nemožných hodnot listu `Fisher`, české vzorce z textu
 a řešení, chybové hodnoty u nepřípustných argumentů, přepočet při dosazení dat
 ze cvičení (včetně případu bez neshodných dvojic s textovým výsledkem „nelze“)
-a zápis patnácti vzorců listů v češtině. Změny neukládá. Od revize 2026-11-16
+a zápis sedmnácti vzorců listů v češtině (od 2026-11-28 včetně sloupcového podílu
+a čtverce rozdílu listu `Tabulka`). Změny neukládá. Od revize 2026-11-16
 `check-chapter-09.R` ověřuje také přesné pokrytí Waldova a Wilsonova intervalu
 (nezávislým výpočtem s `prop.test`), tabulku Holmovy korekce proti `p.adjust`,
 znaménkový test proti `binom.test`, φ se znaménkem proti korelaci kódů 0/1
