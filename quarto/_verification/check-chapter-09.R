@@ -39,6 +39,16 @@ rq(se_pi(c(.299,.701),20),c(.1024,.1024),4); rq(.201/.1024,1.96,2); rq((.5-c(.29
 rq(se_pi(.40,20),.1095,4); rq(.10/se_pi(.40,20),.91,2); rq(sqrt(.25*.75/20)^-1*.25,2.58,2); rq(se_pi(.5,20),.1118,4)
 H <- ch9_n15_wil[['horni']]; eq((0-H)/se_pi(H,15),-z975,1e-9); rq(H,.204,3); rq(se_pi(H,15),.1040,4); rq(se_pi(.204,15),.1040,4); rq(.204/.1040,1.96,2)
 stopifnot(abs(ch9_n15_wil[['dolni']])<1e-12)
+# Cell-by-cell table tbl-k09-07 (age x coping): observed/expected, row/column proportions, f - e and its square,
+# contributions with row and column sums, both residuals; worked cell seniors x problem solving.
+fz <- ch9_zvl; ez <- ch9_zvl_tab$e; dz <- fz-ez; cz <- dz^2/ez; rsz <- rowSums(fz); csz <- colSums(fz)
+rq(fz/rsz,matrix(c(.455,.375,.182,.327,.275,.364,.218,.350,.455),3),3); rq(t(t(fz)/csz),matrix(c(.385,.462,.154,.300,.367,.333,.185,.431,.385),3),3)
+rq(dz,matrix(c(6.18,2.63,-8.82,.63,-3.26,2.63,-6.82,.63,6.18),3),2); rq(dz^2,matrix(c(38.24,6.93,77.72,.40,10.65,6.93,46.45,.40,38.24),3),2)
+rq(cz,matrix(c(2.03,.25,4.13,.02,.42,.40,2.47,.01,2.03),3),2); rq(rowSums(cz),c(4.52,.69,6.56),2); rq(colSums(cz),c(6.42,.84,4.52),2)
+eq(rowSums(dz),rep(0,3),1e-9); eq(colSums(dz),rep(0,3),1e-9); rq(rsz/190,c(.289,.421,.289),3); rq(csz/190,c(.342,.316,.342),3)
+rq(ch9_zvl_tab$pearson,matrix(c(1.43,.50,-2.03,.15,-.65,.63,-1.57,.12,1.43),3),2); rq(ch9_zvl_tab$upravena,matrix(c(2.09,.82,-2.97,.22,-1.03,.91,-2.30,.20,2.09),3),2)
+rq(c(ez[3,1],dz[3,1]),c(18.816,-8.816),3); rq(c(135/190,125/190),c(.711,.658),3); rq(sqrt(18.816),4.338,3); rq(-8.816/4.338,-2.03,2)
+rq(sqrt(18.816*.711*.658),2.967,3); rq(-8.816/2.967,-2.97,2); rq(cz[3,1],4.13,2); stopifnot(which.max(cz)==3)
 rq(ch9_t20_score,c(2.58,.0098),c(2,4)); rq(sqrt(.25*.75/20),.0968,4); rq(ch9_t20_binom,.014,3)
 rq(c(ch9_ganz['p'],ch9_ganz['dolni'],ch9_ganz['horni'],ch9_ganz['p_binom']),c(.322,.274,.374,.002),3)
 # Sections 4-5: goodness of fit and the simulated distribution.

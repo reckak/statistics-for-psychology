@@ -337,7 +337,8 @@ nad 400 pokusů textový výsledek „n nad 400“), `Dva_podily` (Wilsonovy int
 interval, test se společným podílem a jeho χ² = z²), `Dobra_shoda` (vstupy
 B2:C5, CHISQ.DIST.RT, CHISQ.INV.RT a kontrola CHISQ.TEST), `Tabulka` (vstupy
 B3:D5; očekávané četnosti, příspěvky, test, V, řádkové podíly, Pearsonova
-a standardizovaná rezidua, nepovinně Holm A36:D50), `Mira_souvislosti` (rizika, šance,
+a standardizovaná rezidua, nepovinně Holm A36:D50; od 2026-11-28 sloupcové podíly
+A52:D55, rozdíly f − e A57:D60 a jejich čtverce A62:D65 pro tabulku 9.8), `Mira_souvislosti` (rizika, šance,
 poměry, χ², φ s absolutní hodnotou i se znaménkem, nepovinně intervaly B20:B25),
 `McNemar` (přesně binomicky i aproximací; bez neshodných dvojic textový výsledek
 „nelze“), `Znamenkovy` (vstupy D2:E21 až pro 20 dvojic; rozdíly, počty kladných,

@@ -9,6 +9,63 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="rezidua-po-bunkach-2026-11-28"></a>
+
+## Kapitola 9: úplný výpočet po buňkách v tabulce 9.8 a jmenovatel standardizovaného rezidua (2026-11-28)
+
+Na podnět autora: v příkladu věk × strategie zvládání ukázat všechny veličiny
+(pozorované a očekávané četnosti, podíly řádků a sloupců, rozdíl f − e, jeho
+čtverec, Pearsonovo a standardizované reziduum) a důrazněji vysvětlit, že
+$(1-f_{j+}/n)(1-f_{+l}/n)$ je součin podílů v ostatních řádcích a sloupcích.
+Dohoda s autorem téhož dne (otázky v konverzaci): tabulka 9.7 (`tbl-k09-06`)
+zůstává kompaktním zadáním dat; tabulku 9.8 (`tbl-k09-07`, dříve jen obě
+rezidua) nahrazuje souhrnná tabulka za vzorcem standardizovaného rezidua, aby
+každá veličina byla vysvětlena před použitím; podíly obojí (řádkový i sloupcový);
+podoba jako kontingenční tabulka SPSS (statistiky v řádcích pod sebou) a příbuzné
+statistiky v jednom řádku oddělené lomítkem. Realizace v rámci R68; nové
+rozhodnutí se neeviduje. Větev `codex/chapter-09`, PR #244.
+
+**Provedeno:**
+
+- `sec-pearson-upravena`: dva odstavce o jmenovateli (činitele jako podíly
+  případů v ostatních řádcích a sloupcích; proč: při pevných součtech vytvářejí
+  prostor pro odchylku buňky případy mimo její řádek a sloupec; krajní případ
+  velkého řádku) a výpočet pro senioři × řešení problému (−8,816; 0,711 a 0,658;
+  −2,03 a −2,97). Buňka zvolena místo mladí × řešení problému, protože tam by
+  mezivýsledky zaokrouhlené na tři místa vedly k 2,08 místo 2,09.
+- Tabulka 9.8 se stabilním ID: pro každou věkovou skupinu pět řádků
+  (pozorovaná/očekávaná četnost, řádkový/sloupcový podíl, rozdíl a jeho čtverec,
+  příspěvek ke χ², Pearsonovo/standardizované reziduum) a skupina Celkem;
+  dvojice hodnot spojené nezlomitelnými mezerami, šířky sloupců
+  `tbl-colwidths`. Zaveden termín sloupcový podíl (*column proportion*) jako
+  obdoba řádkového podílu; pro f − e se používá „rozdíl“, protože holé
+  „reziduum“ je ve slovníku vyhrazeno regresní vizualizaci.
+- Poznámka pod tabulkou: Celkem u sloupcového podílu = $f_{j+}/n$, u řádkového
+  = $f_{+l}/n$ (doplňky jsou činitele jmenovatele), součet příspěvků 11,78,
+  zaokrouhlené součty (4,52 + 0,69 + 6,56).
+- Sešit: list `Tabulka` doplněn o sloupcové podíly A52:D55, rozdíly A57:D60
+  a jejich čtverce A62:D65 (stávající adresy beze změny), základní písmo listu
+  rozšířeno na řádky do 66 (`rows` v deklaraci listu), přehled listu `Prehled`
+  A1:E65. Tabulka Excelu `tbl-k09-08` má tři nové řádky (B53, B58, B63).
+
+Mapa: [karta kapitoly 9](../docs/kapitoly/09-podily-kategorialni-data.md),
+[DATA.md](../docs/DATA.md), počet kontrolovaných vzorců v [PROVOZ.md](../docs/PROVOZ.md).
+
+**Kontroly:**
+
+- `check-chapter-09.R` rozšířen o všechny hodnoty tabulky 9.8, součty a výpočet
+  pro senioři × řešení problému; prošel. Hodnoty nezávisle spočítány také
+  v Pythonu.
+- `build-workbooks.ps1 -Chapter 9 -Verify` prošel; `check-chapter-09-excel.json`
+  obnoven z nezávislého skriptu (nové buňky ve výchozích datech i v datech
+  cvičení 7, dva nové české vzorce, celkem 17). List `Tabulka` má o 45 vzorců
+  víc, ostatní listy stejný počet; list prohlédnut v PDF exportu z Excelu.
+- Kapitola 9 vykreslena a tabulka prohlédnuta v prohlížeči při 1280 px;
+  `check-table-layout.cjs` (bez přetékání stránky při všech šířkách),
+  `check-html.cjs` a `check-doc-maps.cjs` prošly. Celá kniha nebyla znovu
+  vykreslena; PDF, tutor a vizualizace se neměnily.
+- Didaktická revize dotčeného pododdílu autorem změny, ne samostatným agentem.
+
 <a id="overeni-mezi-wilsona-2026-11-28"></a>
 
 ## Kapitola 9: ověření mezí Wilsonova intervalu dosazením (2026-11-28)

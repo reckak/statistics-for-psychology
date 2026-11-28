@@ -111,6 +111,7 @@ def table_cells(f):
             adj = (f[i][j] - e) / math.sqrt(e * (1 - rs[i] / n) * (1 - cs[j] / n)); padj = 2 * (1 - norm_cdf(abs(adj)))
             out[f'{c}{9+i}'] = e; out[f'{c}{14+i}'] = contr; out[f'{c}{24+i}'] = f[i][j] / rs[i]
             out[f'{c}{28+i}'] = (f[i][j] - e) / math.sqrt(e); out[f'{c}{32+i}'] = adj; out[f'{c}{37+i}'] = padj; adjp.append(padj)
+            out[f'{c}{53+i}'] = f[i][j] / cs[j]; out[f'{c}{58+i}'] = f[i][j] - e; out[f'{c}{63+i}'] = (f[i][j] - e) ** 2
     for j, c in enumerate('BCD'): out[f'{c}6'] = cs[j]
     out.update({'B17': x, 'B18': 4, 'B19': chi_rt(x, 4), 'B20': chi_rt(x, 4), 'B21': math.sqrt(x / (n * 2))})
     srt = sorted(adjp); labels = {}; go = True
@@ -231,6 +232,8 @@ out = {
                {'sheet': 'Tabulka', 'cell': 'B9', 'formula': '=$E3*B$6/$E$6'},
                {'sheet': 'Tabulka', 'cell': 'B32', 'formula': '=(B3-B9)/ODMOCNINA(B9*(1-$E3/$E$6)*(1-B$6/$E$6))'},
                {'sheet': 'Tabulka', 'cell': 'B21', 'formula': '=ODMOCNINA(B17/(E6*(MIN(ŘÁDKY(B3:D5);SLOUPCE(B3:D5))-1)))'},
+               {'sheet': 'Tabulka', 'cell': 'B53', 'formula': '=B3/B$6'},
+               {'sheet': 'Tabulka', 'cell': 'B63', 'formula': '=(B3-B9)^2'},
                {'sheet': 'Fisher', 'cell': 'B11', 'formula': '=SUMIF(E2:E22;"<="&B10*(1+0,0000001))'},
                {'sheet': 'Znamenkovy', 'cell': 'B2', 'formula': '=COUNTIFS(F2:F21;">0")'},
                {'sheet': 'Znamenkovy', 'cell': 'B7', 'formula': '=KDYŽ(B5=0;"nelze: žádný nenulový rozdíl";MIN(1;2*BINOM.DIST(B6;B5;0,5;PRAVDA)))'}],
