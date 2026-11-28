@@ -9,6 +9,36 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="kapitola-09-preteceni-2026-11-28"></a>
+
+## Kapitola 9: přetékání řešení na mobilu (2026-11-28)
+
+Na autorův dotaz, proč sestavení selhává. Od sloučení PR #241 končil workflow
+„Ověřit a publikovat učebnici“ na `main` chybou `check-table-layout.cjs`
+(„kapitola_09.html/390: whole-page overflow“), takže se web nenasazoval.
+
+**Příčina:** v řešení cvičení s volbou tahů dětí (část e) stojí dvě dlouhé
+řádkové rovnice ve vnořeném těsném seznamu: skórový test
+a chí-kvadrát pro dvě kategorie. Položky těsného seznamu nemají odstavec `<p>`,
+a proto na ně nedopadá pravidlo `.callout-body p:has(> math[display="inline"])`,
+které dlouhý výpočet v řešení jinak posouvá lokálně. MathML se samo
+nezalomí. Při šířce 390 px rozšířily obsah stránky o 89 px.
+
+Chybové hlášení vypisuje jako první prvky rovnici Waldova intervalu na začátku
+kapitoly. Ta ale v odstavci přetéká jen místně a příčinou nebyla.
+
+**Oprava:** obě rovnice jsou rozdělené na dvě sousední části, mezi kterými
+se řádek může zalomit:
+- `$z=…/\sqrt{(1/3)\times(2/3)/75}$ $=0{,}0667/0{,}0544\approx1{,}22$`;
+- obdobně u χ² před „= 1,00 + 0,50 …“.
+
+Text ani hodnoty se nemění.
+
+**Kontroly:** kapitola 9 vykreslena (Quarto 1.9.38). `check-table-layout.cjs`
+prošel celý: kapitola 9 bez přetékání při všech šesti šířkách a žádné
+přetékání stránky nikde v knize. Žádná kontrola na upravený zápis neodkazuje.
+`check-html.cjs` nebyl kvůli této úpravě spuštěn znovu, poběží v CI.
+
 <a id="jeden-podil-tri-rozdeleni"></a>
 
 ## Kapitola 9: jeden podíl třemi rozděleními (2026-11-27, doplnění R68)
