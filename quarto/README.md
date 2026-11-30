@@ -9,6 +9,46 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="kapitola-10-tvary-obdelniky-dvojice"></a>
+
+## 2026-11-30 — Kapitola 10: tvary souvislosti, kovarianční obdélníky a obrázek dvojic
+
+Na žádost autora (po prezentaci ke kapitole 10) převzala kapitola tři druhy grafů z prezentace. Plán schválil
+autor 2026-11-30, včetně tří voleb: obrázek tvarů rozdělit na tři obrázky podle typu vztahu a čtvrtý se
+zvláštnostmi; lineární obrázek ukáže směr i těsnost; méně běžné tvary jen popisně, bez nových hesel ve
+slovníku. Nové ID rozhodnutí se nezakládá (realizace požadavku autora bez obecné konvence).
+
+- **Tvary souvislosti** (`#sec-tvary-souvislosti`): šestipanelový obrázek `fig-tvary` nahradily
+  `fig-tvary-linearni` (2 × 2: kladný těsný *r* = 0,79, kladný volný 0,39, záporný −0,79 jako svislé
+  převrácení prvního, bez souvislosti 0,00), `fig-tvary-monotonni` (rostoucí a klesající ±0,87, dole jen
+  křivky zrychlující se růst, S-křivka, prahový vztah), `fig-tvary-nemonotonni` (obrácené U −0,15 a U 0,11,
+  dole křivky J, obrácené J, cyklický) a `fig-tvary-zvlastnosti` (odlehlý bod 0,54, dvě skupiny 0,88,
+  beze změny dat). U každého typu krátký odstavec, kde ho čekat (test–retest, úzkost a výkon, učení a plató,
+  reakční doba, zapomínání, strop snadného testu, zachycení tónu podle hlasitosti, prahový vztah, aktivace
+  a výkon, délka spánku, denní rytmus); příklady jsou ilustrační, bez nových empirických čísel a citací.
+  Nová lineární data (seedy 62022, 62054, 62110) a tvar U (62023) jsou v `scripts/kapitola_10.R`; původní
+  lineární panely seedu 2010 se stáčely nahoru. Losování seedu 2010 zůstalo beze změny, ostatní panely
+  si hodnoty zachovaly; seed 3010 za blokem proud znovu nastavuje. Odkazy na `fig-tvary` (Pearsonovo *r*
+  a zúžení mraku, obrácené U u *r*, *r*<sub>s</sub> a testu nezávislosti, odlehlý bod) přesměrovány.
+- **Obrázek kvadrantů** (`fig-kvadranty`) má druhou řadu s kovariančními obdélníky od průsečíku průměrů
+  k bodům: plocha = součin odchylek, modře kladné, oranžově záporné, čísla v části obdélníku, kterou nesdílí
+  s jiným (obdélník studenta 5 leží celý uvnitř obdélníku 6, jeho číslo je proto ve středu). Text doplněn
+  o čtení obdélníků a o kovarianci jako téměř průměrnou plochu se znaménkem.
+- **Kendallovo τ** (`#sec-konkordantni`): nový obrázek `fig-dvojice` — 15 dvojic šesti studentů jako
+  úsečky, 2 konkordantní (stoupají) a 13 diskordantních (klesají), τ<sub>a</sub> = −0,733.
+- Prezentační skript `scripts/kapitola_10-prezentace-grafy.R` přebírá data tvarů z kapitoly místo vlastní
+  kopie; čísla slidů se nezměnila (kontrola prezentace: 90 skupin čísel, 0 rozdílů). Čísla obrázků kapitoly
+  se posunula (Anscombův kvartet 10.6, kvadranty 10.8, přesné permutační rozdělení 10.15); opraveny
+  testovací dotazy tutora v `scripts/tutor/smoke-prompts.md`, historické záznamy ponechány.
+
+**Ověření:** `scripts/kapitola_10.R` vykreslil všechny obrázky a data pro tutora; nové SVG prohlédnuty.
+`check-chapter-10.R` prošel a nově ověřuje koeficienty všech deseti panelů tvarů (včetně zrcadlení
+a nevýznamného kvadratického členu lineárních souborů), monotonii křivek, součiny a vnoření obdélníků
+a dvojice 1–2 a 3–4 jako jediné konkordantní. `check-figure-labels.R` prošel (70 porovnání). Kapitola
+vykreslena bez varování; `check-html.cjs` (nově 22 obrázků kapitoly 10 a pět nových ID) prošel; stránka
+prohlédnuta v prohlížeči. `check-doc-maps.cjs` bez chyb. Karta kapitoly aktualizována. **Omezení:**
+didaktická revize nových odstavců jen autorským čtením, bez studentů; PDF kapitoly nevytvořeno.
+
 <a id="prezentace-kapitoly-10"></a>
 
 ## 2026-11-30 — Prezentace ke kapitole 10, sešity a scénář zvukového doprovodu

@@ -20,7 +20,22 @@ eq(ch10_phi,(40*70-60*30)/sqrt(100*100*70*130))
 rq(ch10_k8_r,.95,2); rq(ch10_k8_r,.948,3); rq(ch10_k8_sd,c(7.34,6.42,2.39),2); eq(ch10_k8_sd_vzorec,ch10_k8_sd[3]); rq(ch10_k8_sd_nez,9.75,2)
 rq(mean(ch10_k8$bezny-ch10_k8$kratky),3.5,1); rq(sqrt(4+36-24),4,0)
 # 10.2 figures.
-rq(ch10_uz_r,-.52,2); rq(ch10_forms_r['r',],c(.85,-.84,.87,-.15,.54,.88),2); rq(ch10_forms_r['rs',],c(.87,-.87,.88,-.19,-.12,.71),2)
+rq(ch10_uz_r,-.52,2)
+# Forms of relationship (revision 2026-11-30): four linear, two monotonic, two non-monotonic panels and two special cases.
+local({ k <- c('kladny','volny','zaporny','nula','monotonni','monotonni_kles','obraceneU','U','odlehly','skupiny')
+  stopifnot(identical(names(ch10_forms),k),all(sapply(ch10_forms[1:8],nrow)==60))
+  rq(ch10_forms_r['r',k],c(.79,.39,-.79,0,.87,-.87,-.15,.11,.54,.88),2); rq(ch10_forms_r['rs',k],c(.79,.37,-.79,-.01,.88,-.88,-.19,.17,-.12,.71),2)
+  eq(ch10_forms_r[,'zaporny'],-ch10_forms_r[,'kladny']); eq(ch10_forms_r[,'monotonni_kles'],-ch10_forms_r[,'monotonni'])
+  for (j in c('kladny','volny','nula')) stopifnot(summary(lm(y~x+I(x^2),ch10_forms[[j]]))$coefficients[3,4]>.5)  # no visible curvature
+  stopifnot(all(diff(ch10_curves$monotonni[['Zrychlující se růst']](0:10))>0),all(diff(ch10_curves$monotonni[['S-křivka']](0:10))>0),
+    all(diff(ch10_curves$monotonni[['Prahový vztah']](0:10))>=0),any(diff(ch10_curves$nemonotonni[['J-křivka']](0:10))<0),
+    any(diff(ch10_curves$nemonotonni[['J-křivka']](0:10))>0)) })
+# Covariance rectangles of figure kvadranty: signed areas are the products, sum −138; rectangle 5 lies inside 6.
+local({ d <- ch10_m6; w <- d$uzkost-23; h <- d$vykon-19; eq(w*h,c(-33,-30,6,2,-28,-55)); eq(sum(w*h),-138)
+  stopifnot(w[5]>0,w[5]<w[6],h[5]<0,h[5]>h[6]) })
+# Figure dvojice: 2 concordant and 13 discordant pairs, tau_a = -0.733.
+local({ d <- ch10_m6; ij <- combn(6,2); s <- sign(d$uzkost[ij[1,]]-d$uzkost[ij[2,]])*sign(d$vykon[ij[1,]]-d$vykon[ij[2,]])
+  stopifnot(sum(s>0)==2,sum(s<0)==13); stopifnot(setequal(apply(ij[,s>0],2,paste,collapse='-'),c('1-2','3-4'))); rq((2-13)/15,-.733,3) })
 # Anscombe's quartet (revision 2026-11-20): same means, SDs and r; claims about sets II-IV.
 local({ a <- datasets::anscombe
   rq(ch10_same_r,rep(.82,4),2); rq(sapply(ch10_same,function(d) mean(d$x)),rep(9,4),2); rq(sapply(ch10_same,function(d) mean(d$y)),rep(7.5,4),2)

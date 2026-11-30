@@ -119,6 +119,20 @@ local({
     odlehly=rbind(data.frame(x=x[1:29],y=5+rnorm(29,0,1.5)),data.frame(x=25,y=16)),
     skupiny=rbind(data.frame(x=runif(30,1,4),y=rnorm(30,3,1)),data.frame(x=runif(30,6,9),y=rnorm(30,8,1))))
 })
+# The linear panels drawn above with seed 2010 happen to curve upwards, so the figures use new authored linear data
+# (seeds chosen for a negligible quadratic term). The negative linear and the decreasing monotonic clouds mirror Y of
+# the positive ones (same x and noise), so they have exactly the opposite r and r_s. The draws for seed 2010 stay
+# unchanged, so the other panels keep their values; seed 3010 below restarts the stream.
+local({
+  set.seed(62022); x <- runif(60,0,10); tesny <- data.frame(x=x,y=2+.6*x+rnorm(60,0,1.3))
+  set.seed(62054); x <- runif(60,0,10); volny <- data.frame(x=x,y=3+.25*x+rnorm(60,0,1.8))
+  set.seed(62110); x <- runif(60,0,10); nula <- data.frame(x=x,y=5+rnorm(60,0,1.5))
+  set.seed(62023); x <- runif(60,0,10); U <- data.frame(x=x,y=2+.3*(x-5)^2+rnorm(60,0,.9))
+  f <- ch10_forms
+  ch10_forms <<- list(kladny=tesny,volny=volny,zaporny=transform(tesny,y=12-y),nula=nula,
+    monotonni=f$monotonni,monotonni_kles=transform(f$monotonni,y=11-y),obraceneU=f$obraceneU,U=U,
+    odlehly=f$odlehly,skupiny=f$skupiny)
+})
 ch10_forms_r <- sapply(ch10_forms,function(d) c(r=ch10_r(d$x,d$y),rs=ch10_rs(d$x,d$y)))
 # Monotone curved relationship: practice (hours) and reaction time (ms) for Pearson vs Spearman.
 set.seed(3010)
@@ -264,17 +278,51 @@ ch10_quadrants <- function(x,y,lab=TRUE) {
     text(u[1],u[4],'X pod, Y nad průměrem\nsoučin záporný',adj=c(-.05,1.25),cex=.72,col=ch10_orange) }
 }
 ch10_draw('kvadranty', {
-  par(mar=c(4.6,4.7,2.8,.8)); d <- ch10_m6
-  plot(d$uzkost,d$vykon,xlim=c(8,38),ylim=c(11,28),pch=21,bg=ifelse(ch10_m6_dx*ch10_m6_dy>0,ch10_blue,ch10_orange),col=ch10_ink,cex=1.6,
+  par(mfrow=c(2,1),mar=c(4.6,4.7,2.8,.8)); d <- ch10_m6; s <- ch10_m6_dx*ch10_m6_dy; col <- ifelse(s>0,ch10_blue,ch10_orange)
+  plot(d$uzkost,d$vykon,xlim=c(8,38),ylim=c(11,28),pch=21,bg=col,col=ch10_ink,cex=1.6,
        xlab='Úzkost před testem X (body)',ylab='Výkon v testu Y (body)',main='Šest studentů: součiny odchylek od průměrů',bty='l')
   ch10_quadrants(d$uzkost,d$vykon)
-  text(d$uzkost,d$vykon,paste0('student ',d$id,': ',ch10_num(ch10_m6_dx*ch10_m6_dy,0)),pos=c(4,4,4,4,2,2),cex=.76)
+  text(d$uzkost,d$vykon,paste0('student ',d$id,': ',ch10_num(s,0)),pos=c(4,4,4,4,2,2),cex=.76)
   text(mean(d$uzkost),11.3,'průměr X = 23',pos=4,cex=.72,col=ch10_gray); text(37.5,mean(d$vykon),'průměr Y = 19',adj=c(1,-.4),cex=.72,col=ch10_gray)
-},width=8.6,height=5)
-ch10_fig('kvadranty','data',note='Body s kladným součinem odchylek jsou modré, se záporným oranžové; u každého bodu je popisek „student i: součin“. V rozích jsou popisky kvadrantů: vpravo nahoře a vlevo dole „součin kladný“, vpravo dole a vlevo nahoře „součin záporný“.',panels=list(
+  # Covariance rectangles: from the point of the two means to each student; the area is the product of the deviations.
+  # Each number sits in the part of its rectangle that no other rectangle covers; rectangle 5 lies wholly inside 6,
+  # so its number is in its centre and that of 6 in the strip right of point 5.
+  mx <- mean(d$uzkost); my <- mean(d$vykon)
+  plot(d$uzkost,d$vykon,type='n',xlim=c(8,38),ylim=c(11,28),xlab='Úzkost před testem X (body)',ylab='Výkon v testu Y (body)',
+       main='Plocha obdélníku = součin odchylek; součet −138',bty='l')
+  rect(mx,my,d$uzkost,d$vykon,col=adjustcolor(col,.22),border=adjustcolor(col,.8),lwd=1.3)
+  abline(v=mx,h=my,lty=2,col=ch10_gray)
+  points(d$uzkost,d$vykon,pch=21,bg=col,col=ch10_ink,cex=1.6)
+  stopifnot(identical(d$id,1:6))
+  text(c(15,20.5,21.5,23.5,26.5,32),c(20.5,23.5,18,20,17,16.5),ch10_num(s,0),cex=c(.85,.85,.85,.7,.85,.85),font=2,col=col)
+  text(c(36,10,36,10),c(27,12,12,27),c('+','+','−','−'),cex=1.8,font=2,col=c(ch10_blue,ch10_blue,ch10_orange,ch10_orange))
+},width=8.6,height=9.6)
+ch10_fig('kvadranty','data',note='Dva grafy nad sebou se stejnými osami. Nahoře: body s kladným součinem odchylek jsou modré, se záporným oranžové; u každého bodu je popisek „student i: součin“. V rozích jsou popisky kvadrantů: vpravo nahoře a vlevo dole „součin kladný“, vpravo dole a vlevo nahoře „součin záporný“. Dole: od průsečíku průměrů (23; 19) vede ke každému bodu poloprůhledný obdélník, jehož plocha je součinem odchylek; modré obdélníky kladné, oranžové záporné, číslo součinu uvnitř obdélníku; v rozích znaménka + (vpravo nahoře, vlevo dole) a − (vlevo nahoře, vpravo dole). Obdélník studenta 5 leží celý uvnitř obdélníku studenta 6.',panels=list(
   tf_panel('Šest studentů: součiny odchylek od průměrů','bodový graf','Úzkost před testem X (body)','Výkon v testu Y (body)',xlim=c(8,38),ylim=c(11,28),
     guides=list(tf_guide('x',mean(ch10_m6$uzkost),'průměr X = 23'),tf_guide('y',mean(ch10_m6$vykon),'průměr Y = 19')),
-    series=list(tf_series('Studenti',data.frame(student=ch10_m6$id,x=ch10_m6$uzkost,y=ch10_m6$vykon,soucin_odchylek=ch10_m6_dx*ch10_m6_dy))))))
+    series=list(tf_series('Studenti',data.frame(student=ch10_m6$id,x=ch10_m6$uzkost,y=ch10_m6$vykon,soucin_odchylek=ch10_m6_dx*ch10_m6_dy)))),
+  tf_panel('Plocha obdélníku = součin odchylek; součet −138','bodový graf','Úzkost před testem X (body)','Výkon v testu Y (body)',xlim=c(8,38),ylim=c(11,28),
+    guides=list(tf_guide('x',mean(ch10_m6$uzkost),'průměr X = 23'),tf_guide('y',mean(ch10_m6$vykon),'průměr Y = 19')),
+    note='Každý obdélník má jeden roh v průsečíku průměrů (23; 19) a protější roh v bodě studenta; šířka = odchylka úzkosti, výška = odchylka výkonu.',
+    series=list(tf_series('Obdélníky',data.frame(student=ch10_m6$id,x_od=23,x_do=ch10_m6$uzkost,y_od=19,y_do=ch10_m6$vykon,plocha_se_znamenkem=ch10_m6_dx*ch10_m6_dy))))))
+# Kendall: the 15 pairs of the six students as line segments, concordant solid blue, discordant dashed orange.
+ch10_draw('dvojice', {
+  par(mar=c(4.6,4.7,2.8,.8)); d <- ch10_m6; ij <- combn(6,2)
+  conc <- sign(d$uzkost[ij[1,]]-d$uzkost[ij[2,]])*sign(d$vykon[ij[1,]]-d$vykon[ij[2,]])>0
+  plot(d$uzkost,d$vykon,type='n',xlim=c(9,37),ylim=c(12,27),xlab='Úzkost před testem X (body)',ylab='Výkon v testu Y (body)',main='',bty='l')
+  o <- order(conc)
+  segments(d$uzkost[ij[1,o]],d$vykon[ij[1,o]],d$uzkost[ij[2,o]],d$vykon[ij[2,o]],
+           col=ifelse(conc[o],ch10_blue,adjustcolor(ch10_orange,.75)),lwd=ifelse(conc[o],3.5,1.5),lty=ifelse(conc[o],1,2))
+  points(d$uzkost,d$vykon,pch=21,bg='white',col=ch10_ink,cex=3.2); text(d$uzkost,d$vykon,d$id,font=2,cex=.9,col=ch10_ink)
+  legend('topright',legend=c(paste0('konkordantní: ',sum(conc)),paste0('diskordantní: ',sum(!conc))),col=c(ch10_blue,ch10_orange),
+         lwd=c(3.5,1.5),lty=c(1,2),bty='n',cex=.85,seg.len=3)
+  fl_title(main=paste0('15 dvojic šesti studentů: τ_{*a*} = ',ch10_num((sum(conc)-sum(!conc))/15,3)))
+},width=7.4,height=5.2)
+ch10_fig('dvojice','data',note='Každá ze 15 dvojic studentů je úsečkou mezi jejich body; konkordantní dvojice (úsečka stoupá) jsou plné modré, diskordantní (úsečka klesá) přerušované oranžové. Body jsou bílá kolečka s číslem studenta.',panels=list(
+  tf_panel('15 dvojic šesti studentů: τ_a = −0,733','bodový graf','Úzkost před testem X (body)','Výkon v testu Y (body)',xlim=c(9,37),ylim=c(12,27),
+    series=list(tf_series('Studenti',data.frame(student=ch10_m6$id,x=ch10_m6$uzkost,y=ch10_m6$vykon)),
+      tf_series('Dvojice',local({ d <- ch10_m6; ij <- combn(6,2); s <- sign(d$uzkost[ij[1,]]-d$uzkost[ij[2,]])*sign(d$vykon[ij[1,]]-d$vykon[ij[2,]])
+        data.frame(student_a=ij[1,],student_b=ij[2,],druh=ifelse(s>0,'konkordantní','diskordantní')) }),mark='usecky')))))
 ch10_uz_jit <- local({ set.seed(1); x <- jitter(ch10_uz$uzkost,.4); list(x=x,y=jitter(ch10_uz$vykon,.4)) })
 ch10_draw('uzkost-vykon', {
   par(mar=c(4.6,4.7,2.8,.8)); d <- ch10_uz
@@ -315,17 +363,51 @@ ch10_fig('prekryvani','simulace',note=paste0('Mřížka 2 × 2 se stejnými osam
     tf_panel(sub('\n',', ',ch10_ov_titles[['velky']],fixed=TRUE),'bodový graf','Kvalita spánku (1–7)','Únava během dne (1–7)',xlim=c(.4,7.6),ylim=c(.4,7.6),
       note='Posunutí nejvýš o 0,45, takže body sousedních hodnot na sebe téměř navazují a mřížka celých hodnot mizí.',
       series=list(tf_series('Vykreslené polohy (prvních 60 z 500)',head(ch10_ov_jit$velky,60))))) }))
-ch10_form_titles <- c(kladny='Kladný lineární',zaporny='Záporný lineární',monotonni='Monotónní, zakřivený',obraceneU='Obrácené U',odlehly='Jedno odlehlé pozorování',skupiny='Dvě oddělené skupiny')
-ch10_draw('tvary', {
-  par(mfrow=c(2,3),mar=c(3,3,3.6,.6),mgp=c(1.6,.5,0))
-  for (k in names(ch10_forms)) { d <- ch10_forms[[k]]
-    plot(d$x,d$y,pch=21,bg=ch10_fill,col=ch10_blue,cex=1.05,xlab='X',ylab='Y',xaxt='n',yaxt='n',bty='l',main='')
-    title(main=ch10_form_titles[[k]],line=2.2,cex.main=.98,font.main=2)
-    fl_title(main=paste0('*r* = ',ch10_num(ch10_forms_r['r',k]),', *r*_{*s*} = ',ch10_num(ch10_forms_r['rs',k])),line=.8,cex.main=.92,font.main=1) }
-},width=9,height=6.2)
-ch10_fig('tvary','simulace',note='Šest panelů ve dvou řadách po třech; osy X a Y jsou bez číselných popisků.',panels=lapply(names(ch10_forms),function(k)
-  tf_panel(paste0(ch10_form_titles[[k]],' (r = ',ch10_num(ch10_forms_r['r',k]),', r_s = ',ch10_num(ch10_forms_r['rs',k]),')'),'bodový graf','X','Y',
-    series=list(tf_series('Body',data.frame(x=ch10_forms[[k]]$x,y=ch10_forms[[k]]$y))))))
+ch10_form_titles <- c(kladny='Kladný, těsný',volny='Kladný, volný',zaporny='Záporný, těsný',nula='Bez lineární souvislosti',
+  monotonni='Rostoucí monotónní',monotonni_kles='Klesající monotónní',obraceneU='Obrácené U',U='Tvar U',
+  odlehly='Jedno odlehlé pozorování',skupiny='Dvě oddělené skupiny')
+# Shapes of less common forms, drawn as curves only (no data, no coefficients) in the small row of two figures.
+ch10_curves <- list(
+  monotonni=list('Zrychlující se růst'=function(x) exp(.45*x),'S-křivka'=function(x) 1/(1+exp(-1.3*(x-5))),'Prahový vztah'=function(x) pmax(0,x-5)),
+  nemonotonni=list('J-křivka'=function(x) (x-3.5)^2,'Obrácené J'=function(x) -(x-3.5)^2,'Cyklický vztah'=function(x) sin(2*pi*x/5)))
+ch10_form_panel <- function(k,cex.pt=1.05) {
+  d <- ch10_forms[[k]]
+  plot(d$x,d$y,pch=21,bg=ch10_fill,col=ch10_blue,cex=cex.pt,xlab='X',ylab='Y',xaxt='n',yaxt='n',bty='l',main='')
+  title(main=ch10_form_titles[[k]],line=2.2,cex.main=.98,font.main=2)
+  fl_title(main=paste0('*r* = ',ch10_num(ch10_forms_r['r',k]),', *r*_{*s*} = ',ch10_num(ch10_forms_r['rs',k])),line=.8,cex.main=.92,font.main=1)
+}
+ch10_curve_panel <- function(f,label) {
+  x <- seq(0,10,length.out=300)
+  plot(x,f(x),type='l',lwd=2.5,col=ch10_blue,xlab='X',ylab='Y',xaxt='n',yaxt='n',bty='l',main='')
+  title(main=label,line=.6,cex.main=.9,font.main=2)
+}
+# Two scatterplots of the common forms on top, the curves of three less common forms in a small row below.
+ch10_forms_with_curves <- function(k,curves) {
+  layout(matrix(c(1,1,1,2,2,2,3,3,4,4,5,5),2,byrow=TRUE),heights=c(2.4,1))
+  par(mar=c(2.4,2.4,3.6,1.2),mgp=c(1,.5,0)); ch10_form_panel(k[1],1.2); ch10_form_panel(k[2],1.2)
+  par(mar=c(1.6,2,2,1),mgp=c(.6,.5,0)); for (nm in names(curves)) ch10_curve_panel(curves[[nm]],nm)
+}
+ch10_form_tf <- function(k) tf_panel(paste0(ch10_form_titles[[k]],' (r = ',ch10_num(ch10_forms_r['r',k]),', r_s = ',ch10_num(ch10_forms_r['rs',k]),')'),'bodový graf','X','Y',
+  series=list(tf_series('Body',data.frame(x=ch10_forms[[k]]$x,y=ch10_forms[[k]]$y))))
+ch10_curve_tf <- function(curves) lapply(names(curves),function(nm) tf_panel(paste0(nm,' (jen tvar, bez dat)'),'čárový graf','X','Y',
+  series=list(tf_curve(nm,curves[[nm]],0,10,n=21))))
+ch10_draw('tvary-linearni', {
+  par(mfrow=c(2,2),mar=c(2.4,2.4,3.6,.8),mgp=c(1,.5,0))
+  for (k in c('kladny','volny','zaporny','nula')) ch10_form_panel(k)
+},width=7.4,height=6.4)
+ch10_fig('tvary-linearni','simulace',note='Čtyři panely v mřížce 2 × 2 (kladný těsný a kladný volný nahoře, záporný a bez souvislosti dole); osy X a Y jsou bez číselných popisků. Záporný panel je svislým převrácením prvního (stejná těsnost, opačný směr).',
+  panels=lapply(c('kladny','volny','zaporny','nula'),ch10_form_tf))
+ch10_draw('tvary-monotonni', ch10_forms_with_curves(c('monotonni','monotonni_kles'),ch10_curves$monotonni),width=8.6,height=5.4)
+ch10_fig('tvary-monotonni','simulace',note='Nahoře dva bodové grafy, dole menší řada tří křivek bez dat; osy bez číselných popisků. Klesající panel je svislým převrácením rostoucího.',
+  panels=c(lapply(c('monotonni','monotonni_kles'),ch10_form_tf),ch10_curve_tf(ch10_curves$monotonni)))
+ch10_draw('tvary-nemonotonni', ch10_forms_with_curves(c('obraceneU','U'),ch10_curves$nemonotonni),width=8.6,height=5.4)
+ch10_fig('tvary-nemonotonni','simulace',note='Nahoře dva bodové grafy, dole menší řada tří křivek bez dat; osy bez číselných popisků.',
+  panels=c(lapply(c('obraceneU','U'),ch10_form_tf),ch10_curve_tf(ch10_curves$nemonotonni)))
+ch10_draw('tvary-zvlastnosti', {
+  par(mfrow=c(1,2),mar=c(2.4,2.4,3.6,.8),mgp=c(1,.5,0))
+  for (k in c('odlehly','skupiny')) ch10_form_panel(k)
+},width=6.4,height=3.1)
+ch10_fig('tvary-zvlastnosti','simulace',note='Dva panely vedle sebe; osy X a Y jsou bez číselných popisků.',panels=lapply(c('odlehly','skupiny'),ch10_form_tf))
 ch10_draw('stejne-r', {
   par(mfrow=c(1,4),mar=c(3.4,3.2,3.4,.5),mgp=c(1.9,.5,0))
   tt <- c(linearni='I: přibližně lineární',zakriveny='II: zakřivený',odlehly_y='III: jeden bod mimo přímku',odlehly_x='IV: jeden vzdálený bod')
