@@ -17,8 +17,8 @@ názvy, které jsou součástí výkladu: Enskomův kvartet a Fišerovu transfor
 Korekci na atenuaci jen zmiňuje jako nepovinné rozšíření kapitoly, stejně
 jako poznámky.
 
-Text má **8 182 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
-**65–78 minutám** bez dalších pauz. Odhad vychází jen z počtu slov; čísla
+Text má **8 249 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
+**66–79 minutám** bez dalších pauz. Odhad vychází jen z počtu slov; čísla
 vyslovená slovy tvoří podstatnou část textu. Syntéza nebyla vyžádána ani
 provedena; projektová volba hlasu pro pokračování nahrávek je v
 [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).

@@ -119,6 +119,27 @@ slide_png('kvadranty', {
   text(mean(d$uzkost), 11.4, '23', pos = 4, cex = .85, col = ch10_gray); text(37.8, mean(d$vykon), '19', adj = c(1, -.4), cex = .85, col = ch10_gray)
   fl_title(main = 'Součiny odchylek: součet −138')
 })
+# Covariance slide: the same six students with their covariance rectangles. Each rectangle spans from the point of
+# the two means to the student's point, so its area is the product of the deviations; blue = positive, orange =
+# negative. Rectangles are semi-transparent, so overlaps stay visible.
+slide_png('kovariance', {
+  d <- ch10_m6; s <- ch10_m6_dx * ch10_m6_dy; mx <- mean(d$uzkost); my <- mean(d$vykon)
+  plot(d$uzkost, d$vykon, type = 'n', xlim = c(8, 38), ylim = c(11, 28), bty = 'l', main = '',
+       xlab = 'Úzkost X (body)', ylab = 'Výkon Y (body)')
+  col <- ifelse(s > 0, ch10_blue, ch10_orange)
+  rect(mx, my, d$uzkost, d$vykon, col = adjustcolor(col, .22), border = adjustcolor(col, .8), lwd = 1.5)
+  abline(v = mx, h = my, lty = 2, col = ch10_gray)
+  points(d$uzkost, d$vykon, pch = 21, bg = col, col = ch10_ink, cex = 2)
+  # each product inside its own rectangle, in the part no other rectangle covers (rectangle 5 lies inside 6, so its
+  # label sits in its centre and the label of 6 in the part right of point 5); sign symbols in the quadrants
+  stopifnot(identical(d$id, 1:6))
+  lx <- c(15, 20.5, 21.5, 23.5, 26.5, 32); ly <- c(20.5, 23.5, 18, 20, 17, 16.5)
+  text(lx, ly, num(s, 0), cex = c(1, 1, 1, .85, 1, 1), font = 2, col = col)
+  text(c(36, 10, 36, 10), c(27, 12, 12, 27), c('+', '+', '−', '−'), cex = 2.2, font = 2,
+       col = c(ch10_blue, ch10_blue, ch10_orange, ch10_orange))
+  text(mx, 11.4, '23', pos = 4, cex = .85, col = ch10_gray); text(37.8, my, '19', adj = c(1, -.4), cex = .85, col = ch10_gray)
+  fl_title(main = 'Plocha obdélníku = součin odchylek; součet −138')
+}, 'square')
 
 # 3. Rank coefficients ----------------------------------------------------------------------------------
 slide_png('stres-spanek', {

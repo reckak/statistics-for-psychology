@@ -31,11 +31,11 @@ včetně překrývání bodů; permutační test a bootstrap jako princip s graf
 korelační matice, simulace pokrytí bootstrapu a hvězdičky jen v poznámkách; všechna nepovinná rozšíření
 vynechána. Poznámky mají dvě podoby podle
 [R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky): heslovité v PPTX a podrobné v DOCX
-(asi 11 500 slov, 26 stran), bez času a odkazu na oddíl
+(asi 11 600 slov, 26 stran), bez času a odkazu na oddíl
 ([R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu)); organizační pokyny
 u úloh jsou v DOCX v samostatné odrážce bez časového údaje.
 
-Grafy slidů (24 souborů) kreslí nový skript `scripts/kapitola_10-prezentace-grafy.R`: načte data a výpočty
+Grafy slidů (25 souborů) kreslí nový skript `scripts/kapitola_10-prezentace-grafy.R`: načte data a výpočty
 ze `scripts/kapitola_10.R` (bez jeho obrázků, stejné seedy) a obrázky kapitoly vykreslí ve formátu slidu (tvary a histogramy po jednom panelu; Anscombův kvartet,
 překrývání, pořadí, model, odlehlá pozorování, omezení rozsahu se sloučením skupin a chyba měření jako
 vícepanelové obrázky na jednom slidu) se symboly matematickým písmem podle
@@ -76,7 +76,7 @@ aktuální relaci (`AddFontResource`, bez změny registru). Do `.gitattributes` 
 (konce řádků LF kvůli SHA-256 v manifestu). Starší prezentace ke korelaci v `sources/` (P10, P11) se při
 přípravě nepoužily, prezentace vychází z aktuálního znění kapitoly; karty zdrojů se nemění.
 
-Scénář (8 182 slov, odhad 65–78 minut) pokrývá snímky 1–47 včetně oddělovacích; procvičování, otázky
+Scénář (8 249 slov, odhad 66–79 minut) pokrývá snímky 1–47 včetně oddělovacích; procvičování, otázky
 k zamyšlení, organizační pokyny a jména citovaných autorů vynechává podle [TEXT2SPEECH.md](../docs/TEXT2SPEECH.md).
 Připravil jej samostatný pomocný agent z podrobných poznámek; u grafových snímků popisuje osy a závěr.
 Oproti poznámkám zkracuje několik vedlejších příkladů (výčet je v průvodním dokumentu). Desetinná čísla
@@ -105,7 +105,11 @@ monotónní mrak jsou svislým převrácením kladného, resp. rostoucího (stej
 znaménkem), tvar U jsou nová modelová data (seed 62023, *r* = 0,11, *r*<sub>s</sub> = 0,17). Na slidech 7 a 8
 je pod bodovými grafy malý řádek se samotnými křivkami méně běžných tvarů bez dat a koeficientů (zrychlující
 se růst, S-křivka, prahový vztah; J-křivka, obrácené J, cyklický vztah). Poznámky a scénář byly doplněny,
-`check.R` ověřuje všech šest dvojic koeficientů. Všechny kontroly níže se týkají upravené verze.
+`check.R` ověřuje všech šest dvojic koeficientů. Slide 13 s rovnicí kovariance má nově graf šesti studentů
+s kovariančními obdélníky od průsečíku průměrů k bodům (plocha = součin odchylek, modře kladné, oranžově
+záporné, poloprůhledné kvůli překryvům); každé číslo leží v části obdélníku, kterou nesdílí s jiným, jen
+obdélník studenta 5 leží celý uvnitř obdélníku studenta 6, a jeho číslo je proto v jeho středu. Rovnice je
+rozdělena na definici a dosazení. Všechny kontroly níže se týkají upravené verze.
 
 **Ověření:** všech 55 slidů vykresleno v PowerPointu a prohlédnuto v náhledech (opraveno zalamování
 „*r* =“ a rozsahů škál, šířky sloupců tabulky volby postupu); každý slide má poznámky, všech 41 výkladových
@@ -115,7 +119,7 @@ oddílů kapitoly existuje. 90 skupin čísel ze slidů, poznámek, úloh a seš
 základními funkcemi R (`cor`, `cor.test`, `t.test`, přesný permutační test všech 720 přiřazení; `check.R`
 v tmp), bez rozdílu. Sešit cvičení přepočítán v českém Excelu 16: 0 chybových buněk, všech 7 kontrol „Shoda
 s kroky“ = ano, 13 rovnic, prázdné pracovní buňky; listy prohlédnuty z exportu do PDF (U4 ve zvětšení). DOCX
-otevřen ve Wordu: 55 nadpisů „Slide N: titulek“, 26 stran, čeština. Všech 24 grafů slidů a 4 strany grafů
+otevřen ve Wordu: 55 nadpisů „Slide N: titulek“, 26 stran, čeština. Všech 25 grafů slidů a 4 strany grafů
 cvičení prohlédnuty. Scénář: 47 oznámení snímků v pořadí, žádné číslice, značky, adresy ani původní
 rizikové podoby slov, 309 zbývajících slov s di/ti/ni posouzeno (strojová kontrola v `scenar-manifest.cjs`).
 Sešit z výkladu přepočítán v českém Excelu 16 (po ukončení agenta znovu): 0 chybových buněk, 76 kontrol

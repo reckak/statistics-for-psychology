@@ -116,6 +116,8 @@ Součet součinů by s více lidmi rostl. Podobně jako u rozptylu jej proto vyd
 
 Vzorec na snímku říká: od každé hodnoty iks odečteme průměr em iks, od hodnoty ypsilon průměr em ypsilon a obě odchylky vynásobíme. Součiny všech lidí sečteme a vydělíme číslem en minus jedna, kde en je počet úplných dvojic. Pro šest studentů je to minus sto třicet osm děleno pěti, tedy minus dvacet sedm celých šest. Záporné znaménko říká, že vyšší úzkost doprovází spíš nižší výkon.
 
+Graf ukazuje součiny odchylek jako plochy. Od průsečíku obou průměrů vede ke každému studentovi obdélník. Jeho šířka je odchylka úzkosti, výška odchylka výkonu, a plocha je tedy jejich součin. Modré obdélníky vpravo nahoře a vlevo dole se počítají kladně, oranžové vlevo nahoře a vpravo dole záporně. Oranžové plochy jsou mnohem větší než modré, proto je součet výrazně záporný. Kovariance je tak téměř průměrná plocha obdélníků se znaménkem.
+
 Kovariance je příbuzná rozptylu: dosadíme-li místo ypsilon znovu iks, dostaneme rozptyl.
 
 Kovariance má ale jednotky obou proměnných, zde body úzkosti krát body výkonu. Kdybychom výkon vyjádřili v procentech, vynásobili bychom každou jeho hodnotu číslem sto děleno třiceti. Kovariance by pak činila minus devadesát dva, ačkoli se vztah vůbec nezměnil. Znaménko kovariance je tedy užitečné, její velikost sama ne.
