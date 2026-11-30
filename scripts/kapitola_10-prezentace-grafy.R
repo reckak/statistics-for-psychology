@@ -17,7 +17,8 @@ num <- ch10_num
 
 # One PNG per slide graph. 'scatter' fits the right-hand graph area of a slide, 'wide' the area below the text.
 slide_png <- function(name, code, shape = 'scatter') {
-  wh <- switch(shape, scatter = c(7.4, 5.8), square = c(6.6, 6.0), wide = c(11, 4.7), task = c(8.4, 6.6))
+  wh <- switch(shape, scatter = c(7.4, 5.8), square = c(6.6, 6.0), wide = c(11, 4.7), task = c(8.4, 6.6),
+               pair = c(11.6, 5.4), row3 = c(13, 4.9), row4 = c(13, 4.2), grid = c(8.8, 6.8))
   # svg() is the cairo device that finds the per-user STIX Two Math font; it stores glyphs as paths, so the
   # SVG converts to PNG without the font (tmp/chapter10-presentation/svg2png.cjs).
   svg(file.path(out_dir, paste0(name, '.svg')), width = wh[1], height = wh[2], family = 'sans', bg = '#FAFAF7', pointsize = 15)
@@ -43,6 +44,11 @@ slide_png('spanek-k8', {
   pts(d$bezny, d$kratky, cex = 1.7)
   fl_title(main = paste0('12 studentů: *r* = ', num(ch10_k8_r), ', průměrná změna −3,5 bodu'))
 })
+# Slide 6 needs a clearly linear cloud; the chapter's 'kladny' panel happens to curve upwards, so the presentation
+# uses its own authored data (seed 62022, chosen for a negligible quadratic term).
+set.seed(62022)
+lin <- local({ x <- runif(60, 0, 10); data.frame(x = x, y = 2 + .6 * x + rnorm(60, 0, 1.3)) })
+ch10_forms$kladny <- lin; ch10_forms_r[, 'kladny'] <- c(cor(lin$x, lin$y), cor(lin$x, lin$y, method = 'spearman'))
 for (k in c('kladny', 'monotonni', 'obraceneU')) {
   slide_png(paste0('tvar-', k), {
     d <- ch10_forms[[k]]
@@ -51,26 +57,26 @@ for (k in c('kladny', 'monotonni', 'obraceneU')) {
     fl_title(main = paste0('*r* = ', num(ch10_forms_r['r', k]), ', *r*_{*s*} = ', num(ch10_forms_r['rs', k])))
   })
 }
-for (k in seq_along(ch10_same)) {
-  slide_png(paste0('anscombe-', k), {
-    d <- ch10_same[[k]]
+slide_png('anscombe', {
+  par(mfrow = c(1, 4), mar = c(4, 3.6, 3, .6), mgp = c(2.2, .6, 0)); par(cex = 1.2)
+  for (k in seq_along(ch10_same)) { d <- ch10_same[[k]]
     plot(d$x, d$y, type = 'n', xlab = 'X', ylab = 'Y', xlim = c(3, 20), ylim = c(3, 13), bty = 'l', main = '')
-    pts(d$x, d$y, cex = 1.9)
-    fl_title(main = paste0(c('I', 'II', 'III', 'IV')[k], ': *r* = ', num(ch10_same_r[[k]]), ', 11 bodů'))
-  })
-}
+    pts(d$x, d$y, cex = 1.7)
+    fl_title(main = paste0(c('I', 'II', 'III', 'IV')[k], ': *r* = ', num(ch10_same_r[[k]]))) }
+}, 'row4')
 ov_axes <- function(main) { axis(1, at = 1:7); axis(2, at = 1:7); fl_title(main = main) }
-slide_png('prekryvani-a', {
+p_prekryvani_a <- function() {
   u <- unique(ch10_ov)
   plot(u$spanek, u$unava, xlim = c(.4, 7.6), ylim = c(.4, 7.6), xaxt = 'n', yaxt = 'n', bty = 'l', main = '',
        xlab = 'Kvalita spánku (1–7)', ylab = 'Únava během dne (1–7)', pch = 21, bg = ch10_fill, col = ch10_blue, cex = 1.5)
-  ov_axes(paste0('500 studentů, ale jen ', ch10_ov_cells, ' viditelných bodů'))
-}, 'square')
-slide_png('prekryvani-c', {
+  ov_axes(paste0('Bez úpravy: jen ', ch10_ov_cells, ' viditelných bodů'))
+}
+p_prekryvani_c <- function() {
   plot(ch10_ov_jit$maly$x, ch10_ov_jit$maly$y, xlim = c(.4, 7.6), ylim = c(.4, 7.6), xaxt = 'n', yaxt = 'n', bty = 'l', main = '',
        xlab = 'Kvalita spánku (1–7)', ylab = 'Únava během dne (1–7)', pch = 16, col = adjustcolor(ch10_blue, .25), cex = 1.25)
   ov_axes(paste0('Jitter ±0,2 a průhlednost: *r* = ', num(ch10_ov_r)))
-}, 'square')
+}
+slide_png('prekryvani', { par(mfrow = c(1, 2), cex = 1); p_prekryvani_a(); p_prekryvani_c() }, 'pair')
 
 # 2. Covariance and Pearson r -----------------------------------------------------------------------
 slide_png('kvadranty', {
@@ -95,14 +101,15 @@ slide_png('stres-spanek', {
          bty = 'n', cex = .85, y.intersp = 1.5, x.intersp = 1.5)
   fl_title(main = paste0('30 studentů: *r*_{*s*} = ', num(ch10_ss_rs)))
 })
-slide_png('poradi-hodnoty', {
+p_poradi_hodnoty <- function() {
   d <- ch10_rt; plot(d$hodiny, d$ms, type = 'n', xlab = 'Trénink (hodiny)', ylab = 'Reakční doba (ms)', main = '', bty = 'l')
   pts(d$hodiny, d$ms, cex = 1.6); fl_title(main = paste0('Původní hodnoty: *r* = ', num(ch10_rt_r)))
-})
-slide_png('poradi-poradi', {
+}
+p_poradi_poradi <- function() {
   d <- ch10_rt; plot(rank(d$hodiny), rank(d$ms), type = 'n', xlab = 'Pořadí tréninku', ylab = 'Pořadí reakční doby', main = '', bty = 'l')
   pts(rank(d$hodiny), rank(d$ms), cex = 1.6); fl_title(main = paste0('Pořadí: *r*_{*s*} = ', num(ch10_rt_rs)))
-})
+}
+slide_png('poradi', { par(mfrow = c(1, 2), cex = 1); p_poradi_hodnoty(); p_poradi_poradi() }, 'pair')
 slide_png('dvojice', {
   d <- ch10_m6; ij <- combn(6, 2); conc <- sign(d$uzkost[ij[1, ]] - d$uzkost[ij[2, ]]) * sign(d$vykon[ij[1, ]] - d$vykon[ij[2, ]]) > 0
   plot(d$uzkost, d$vykon, type = 'n', xlim = c(9, 37), ylim = c(12.5, 26.5), bty = 'l', main = '',
@@ -117,16 +124,17 @@ slide_png('dvojice', {
 })
 
 # 4. From sample to population ---------------------------------------------------------------------
-slide_png('model-normalni', {
+p_model_normalni <- function() {
   plot(ch10_bvn$x, ch10_bvn$y, pch = 16, col = adjustcolor(ch10_blue, .45), cex = 1, xlab = '', ylab = '', main = '', bty = 'l',
        xlim = c(-3.2, 3.2), ylim = c(-5, 5))
-  fl_title(main = 'Elipsa: stejná rozptýlenost Y v celém rozsahu X', xlab = 'X (*z*-skór)', ylab = 'Y (*z*-skór)')
-})
-slide_png('model-hetero', {
+  fl_title(main = 'Homoskedasticita: všude stejná šířka', xlab = 'X (*z*-skór)', ylab = 'Y (*z*-skór)')
+}
+p_model_hetero <- function() {
   plot(ch10_bvn$x2, ch10_bvn$y2, pch = 16, col = adjustcolor(ch10_orange, .45), cex = 1, xlab = '', ylab = '', main = '', bty = 'l',
        xlim = c(-3.2, 3.2), ylim = c(-5, 5))
-  fl_title(main = 'Heteroskedasticita: rozptýlenost Y roste s X', xlab = 'X (*z*-skór)', ylab = 'Y (*z*-skór)')
-})
+  fl_title(main = 'Heteroskedasticita: šířka roste s X', xlab = 'X (*z*-skór)', ylab = 'Y (*z*-skór)')
+}
+slide_png('model', { par(mfrow = c(1, 2), cex = 1); p_model_normalni(); p_model_hetero() }, 'pair')
 hist_r <- function(v, br, main, xlab, mark, lines = NULL) {
   hist(v, breaks = br, col = ch10_fill, border = 'white', main = '', xlab = '', ylab = 'Počet výběrů z 10 000')
   fl_title(main = main, xlab = xlab); abline(v = mark, col = ch10_orange, lwd = 3)
@@ -181,43 +189,49 @@ slide_png('bootstrap', {
 }, 'wide')
 
 # 5. What changes a correlation --------------------------------------------------------------------------
-otit <- c(zaklad = '20 bodů', krajni_x = 'A: krajní X ve směru vztahu', kombinace = 'B: neobvyklá kombinace', obe = 'C: krajní X i Y proti směru')
-for (k in names(ch10_otypes)) {
-  slide_png(paste0('odlehle-', k), {
+otit <- c(zaklad = '20 bodů', krajni_x = 'A: krajní X, ve směru vztahu', kombinace = 'B: neobvyklá kombinace', obe = 'C: krajní X i Y, proti směru')
+slide_png('odlehle', {
+  par(mfrow = c(2, 2), mar = c(3.8, 4, 3.4, .8), mgp = c(2.4, .6, 0), cex = .95)
+  for (k in names(ch10_otypes)) {
     d <- ch10_otypes[[k]]; n <- nrow(d); new <- k != 'zaklad' & seq_len(n) == n; s <- ch10_otypes_stat[, k]
     plot(d$x, d$y, type = 'n', xlim = c(25, 105), ylim = c(15, 85), xlab = 'X', ylab = 'Y', bty = 'l', main = '')
     points(d$x, d$y, pch = 21, bg = ifelse(new, ch10_orange, ch10_fill), col = ifelse(new, ch10_ink, ch10_blue), cex = ifelse(new, 2.4, 1.6))
-    fl_title(main = paste0(otit[[k]], ': *r* = ', num(s[['r']]), ', *r*_{*s*} = ', num(s[['rs']])))
-  })
-}
-slide_png('omezeni-rozsahu', {
+    title(main = otit[[k]], line = 1.9, cex.main = 1, font.main = 2)
+    fl_title(main = paste0('*r* = ', num(s[['r']]), ', *r*_{*s*} = ', num(s[['rs']])), line = .5, cex.main = 1)
+  }
+}, 'grid')
+p_omezeni <- function() {
   d <- ch10_rr; adm <- d$test >= ch10_rr_cut
   plot(d$test, d$prospech, pch = 16, col = ifelse(adm, ch10_blue, adjustcolor(ch10_mute, .8)), cex = 1.1, bty = 'l', main = '',
        xlab = 'Přijímací test (body)', ylab = 'Výsledky v 1. ročníku (body)')
   abline(v = ch10_rr_cut, lty = 2, col = ch10_gray)
-  fl_title(main = paste0('Všech 200: *r* = ', num(ch10_rr_r[['vse']]), '; 62 přijatých: *r* = ', num(ch10_rr_r[['prijati']])))
-})
-slide_png('krajni-skupiny', {
+  title(main = 'Omezení rozsahu', line = 1.9, cex.main = 1, font.main = 2)
+  fl_title(main = paste0('všech 200: *r* = ', num(ch10_rr_r[['vse']]), '; 62 přijatých: ', num(ch10_rr_r[['prijati']])), line = .5, cex.main = .85)
+}
+p_krajni <- function() {
   d <- ch10_rr; ext <- d$test <= quantile(d$test, .15) | d$test >= quantile(d$test, .85)
   plot(d$test, d$prospech, pch = 16, col = ifelse(ext, ch10_orange, adjustcolor(ch10_mute, .8)), cex = 1.1, bty = 'l', main = '',
        xlab = 'Přijímací test (body)', ylab = 'Výsledky v 1. ročníku (body)')
-  fl_title(main = paste0('Jen krajní skupiny (64 uchazečů): *r* = ', num(ch10_rr_r[['extremy']])))
-})
-slide_png('slouceni', {
+  title(main = 'Krajní skupiny', line = 1.9, cex.main = 1, font.main = 2)
+  fl_title(main = paste0('64 uchazečů: *r* = ', num(ch10_rr_r[['extremy']])), line = .5, cex.main = 1)
+}
+p_slouceni <- function() {
   g <- ch10_cg; m <- g$trida == 'mladší'
   plot(g$slova, g$rychlost, pch = ifelse(m, 21, 24), bg = ifelse(m, ch10_fill, ch10_sand), col = ifelse(m, ch10_blue, ch10_orange), cex = 1.5,
        bty = 'l', main = '', xlab = 'Slovní zásoba (body)', ylab = 'Rychlost čtení (slov za minutu)')
   legend('bottomright', legend = c('mladší třída', 'starší třída'), pch = c(21, 24), pt.bg = c(ch10_fill, ch10_sand), col = c(ch10_blue, ch10_orange), bty = 'n', cex = .9, pt.cex = 1.5)
-  fl_title(main = paste0('Celkem *r* = ', num(ch10_cg_r[['vse']]), '; uvnitř tříd ', num(ch10_cg_r[['mladsi']]), ' a ', num(ch10_cg_r[['starsi']])))
-})
+  title(main = 'Sloučení skupin', line = 1.9, cex.main = 1, font.main = 2)
+  fl_title(main = paste0('celkem *r* = ', num(ch10_cg_r[['vse']]), '; uvnitř ', num(ch10_cg_r[['mladsi']]), ' a ', num(ch10_cg_r[['starsi']])), line = .5, cex.main = .85)
+}
+slide_png('faktory', { par(mfrow = c(1, 3), mar = c(4.4, 4.6, 3.6, .8)); par(cex = 1.1); p_omezeni(); p_krajni(); p_slouceni() }, 'row3')
 rel_plot <- function(x, y, col, xl, yl, main) {
   plot(x, y, pch = 16, col = adjustcolor(col, .5), cex = 1.05, xlim = c(-4.2, 4.2), ylim = c(-4.2, 4.2), xlab = xl, ylab = yl, bty = 'l', main = '')
   fl_title(main = main)
 }
-slide_png('reliabilita-prave', rel_plot(ch10_rel_sim$tx, ch10_rel_sim$ty, ch10_blue, 'Pravý skór X', 'Pravý skór Y',
-  paste0('200 lidí, pravé skóry: *r* = ', num(ch10_rel_sim_r[['prave']]))), 'square')
-slide_png('reliabilita-namerene', rel_plot(ch10_rel_sim$x, ch10_rel_sim$y, ch10_orange, 'Naměřený skór X', 'Naměřený skór Y',
-  paste0('Reliabilita obou měření 0,6: *r* = ', num(ch10_rel_sim_r[['namerene']]))), 'square')
+slide_png('reliabilita', { par(mfrow = c(1, 2), cex = 1)
+  rel_plot(ch10_rel_sim$tx, ch10_rel_sim$ty, ch10_blue, 'Pravý skór X', 'Pravý skór Y', paste0('Pravé skóry: *r* = ', num(ch10_rel_sim_r[['prave']])))
+  rel_plot(ch10_rel_sim$x, ch10_rel_sim$y, ch10_orange, 'Naměřený skór X', 'Naměřený skór Y', paste0('Reliabilita 0,6: *r* = ', num(ch10_rel_sim_r[['namerene']])))
+}, 'pair')
 slide_png('shoda-hodnot', {
   d <- ch10_rat
   plot(d$A, d$B, type = 'n', xlim = c(8, 24), ylim = c(8, 24), asp = 1, xlab = 'Hodnotitelka A (body)', ylab = 'Hodnotitel B (body)', main = '', bty = 'l')
@@ -254,6 +268,7 @@ u6 <- local({ n <- 25; z <- rnorm(n)
 u6_s <- rbind(vsichni = c(ch10_pearson(ch10_r(u6$hodiny, u6$osamelost), 25), rs = ch10_rs(u6$hodiny, u6$osamelost)),
               bez = c(ch10_pearson(ch10_r(u6$hodiny[-25], u6$osamelost[-25]), 24), rs = ch10_rs(u6$hodiny[-25], u6$osamelost[-25])))
 options(OutDec = '.')
+cat('Linear example (slide 6): r and r_s', round(ch10_forms_r[, 'kladny'], 3), '\n')
 cat('Task 1: r and r_s by panel\n'); print(round(u1_stat, 3)); cat('D within groups (2nd, 6th grade):', round(u1_d_in, 3), '\n')
 cat('Task 6: 25 students, hours on social networks per week and loneliness; person 25 = 300 h\n')
 print(round(u6_s[, c('r', 'n', 't', 'p', 'dolni', 'horni', 'rs')], 4))

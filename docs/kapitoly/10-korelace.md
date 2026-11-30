@@ -169,22 +169,23 @@ intervaly pro *r*<sub>s</sub> a τ ze vzorců směrodatných chyb, test ekvivale
 ### Prezentace a doprovodný scénář
 
 Prezentace ke kapitole (2026-11-30) je v [presentations/kapitola_10/](../../presentations/kapitola_10/):
-jedna výuka (45 minut výkladu, 45 minut procvičování), 67 slidů, z toho 52 obsahových v pěti oddílech; podle
-pokynu autora má grafový slide jeden graf a krátký komentář (35 grafových slidů), výklad nesou poznámky
+jedna výuka (45 minut výkladu, 45 minut procvičování), 55 slidů, z toho 40 obsahových v pěti oddílech; podle
+pokynu autora má grafový slide graf a krátký komentář (23 grafových slidů; související panely jako Anscombův kvartet,
+odlehlá pozorování nebo omezení rozsahu a sloučení skupin jsou na jednom slidu), výklad nesou poznámky
 (heslovité v PPTX, podrobné v [DOCX](../../presentations/kapitola_10/kapitola_10_poznamky.docx)).
 Vykládá povinnou část kapitoly včetně překrývání bodů, permutačního testu a percentilového bootstrapového
 intervalu (bez excelových vzorců převzorkování); nepovinná rozšíření (meze *r*, BCa, korekce na atenuaci,
 převod *d* na *r*<sub>pb</sub>, dvě korelace) vynechává, korelační matici a simulaci pokrytí zmiňuje jen v poznámkách.
-Grafy jsou panely obrázků kapitoly vykreslené jednotlivě skriptem `scripts/kapitola_10-prezentace-grafy.R`
-ze stejných dat a seedů; nové jsou graf spánku z kapitoly 8 s čarou shodných hodnot a graf 15 dvojic šesti
+Grafy jsou obrázky kapitoly vykreslené ve formátu slidu skriptem `scripts/kapitola_10-prezentace-grafy.R`
+ze stejných dat a seedů; nové jsou modelová data lineárního vztahu na slidu 6, graf spánku z kapitoly 8 s čarou shodných hodnot a graf 15 dvojic šesti
 studentů (konkordantní a diskordantní), bez nových pojmů. Šest úloh bez Excelu a
 [sešit cvičení](../../presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx) se čtyřmi listy (U1_pearson,
 U2_spearman, U3_kendall, U4_test_interval) mají nová modelová data, která nejsou součástí kapitoly ani
 `data/kapitola_10.xlsx`. Druhý sešit
 [s daty a výpočty z výkladu](../../presentations/kapitola_10/kapitola_10_korelace_vyklad.xlsx) má list pro každou
-studii ze slidů 4–59; data se shodují s výkladem kapitoly, výsledky převzorkování jsou pevné hodnoty
+studii ze slidů 4–47; data se shodují s výkladem kapitoly, výsledky převzorkování jsou pevné hodnoty
 z `data/kapitola_10.xlsx`. Na výslovnou žádost autora připraven také
-[scénář pro syntézu řeči](../../presentations/kapitola_10/kapitola_10_korelace_scenar.txt) ke snímkům 1–59
+[scénář pro syntézu řeči](../../presentations/kapitola_10/kapitola_10_korelace_scenar.txt) ke snímkům 1–47
 s [průvodním dokumentem](../../presentations/kapitola_10/kapitola_10_korelace_scenar_podklady.md)
 a [manifestem](../../presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json); nahrávka nevznikla.
 Rozsah kapitoly se nemění; postup a kontroly jsou v

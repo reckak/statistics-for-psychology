@@ -5,19 +5,19 @@ Připraveno 2026-11-30. Pro syntézu použijte pouze
 Tento dokument ani [manifest](kapitola_10_korelace_scenar_manifest.json)
 se nepředčítají.
 
-Scénář doprovází **snímky 1–59** aktuální
+Scénář doprovází **snímky 1–47** aktuální
 [prezentace](kapitola_10_korelace.pptx), včetně titulku, obsahu, pěti předělů
-(snímky 3, 15, 21, 29 a 45) a řešených příkladů. Vychází z podrobných
+(snímky 3, 11, 17, 24 a 39) a řešených příkladů. Vychází z podrobných
 [poznámek v DOCX](kapitola_10_poznamky.docx). Vynechává závěrečné
-procvičování na snímcích 60–67 (předěl, šest úloh a práce v Excelu), otázky
+procvičování na snímcích 48–55 (předěl, šest úloh a práce v Excelu), otázky
 k zamyšlení a jejich odpovědi, organizační pokyny a bibliografické zápisy.
 Jména autorů citovaných učebnic neuvádí; kde poznámky přebírají jejich
-příklad (škála vůdcovství na snímku 39), říká „v literatuře“. Ponechává jen
+příklad (škála vůdcovství na snímku 33), říká „v literatuře“. Ponechává jen
 názvy, které jsou součástí výkladu: Enskomův kvartet a Fišerovu transformaci.
 Korekci na atenuaci jen zmiňuje jako nepovinné rozšíření kapitoly, stejně
 jako poznámky.
 
-Text má **7 988 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
+Text má **7 992 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
 **64–76 minutám** bez dalších pauz. Odhad vychází jen z počtu slov; čísla
 vyslovená slovy tvoří podstatnou část textu. Syntéza nebyla vyžádána ani
 provedena; projektová volba hlasu pro pokračování nahrávek je v
@@ -27,13 +27,13 @@ provedena; projektová volba hlasu pro pokračování nahrávek je v
 
 Pořadí a nadpisy snímků odpovídají zdroji prezentace
 (`tmp/chapter10-presentation/content.cjs`) a byly ověřeny proti PPTX
-(67 snímků, nadpisy předělů a snímku 59). Pracovní textová podoba poznámek
-(`poznamky.json`) byla porovnána s DOCX: všech 291 odstavců je v DOCX
+(55 snímků, nadpisy předělů a snímku 47). Pracovní textová podoba poznámek
+(`poznamky.json`) byla porovnána s DOCX: všech 279 odstavců je v DOCX
 nalezeno.
 
-Všech 35 grafových snímků bylo prohlédnuto v obrázcích vložených do
+Všech 23 grafových snímků bylo prohlédnuto v obrázcích vložených do
 prezentace. Scénář u každého pojmenuje osy, barvy či vyznačené čáry a závěr,
-který z grafu plyne. Tabulky (snímky 20, 23, 28, 40, 43 a 58) nečte buňku po
+který z grafu plyne. Tabulky (snímky 16, 19, 23, 34, 37 a 46) nečte buňku po
 buňce, ale vybírá řádky, které nesou výklad. U vzorců (kovariance, Pearsonovo
 *r* z kovariance i ze *z*-skórů, τ*a*, τ*b*, statistika *t*, Fisherova
 transformace a interval, *p*-hodnota permutačního testu) popisuje význam
@@ -44,9 +44,9 @@ Výklad odpovídá [kapitole 10](../../quarto/kapitola_10.qmd), její
 [terminologickému registru](../../docs/SLOVNIK.md) a dohodám
 [R71–R73, R84 a R86](../../docs/rozhodnuti/kapitola-10.md) i obecným
 konvencím R53, R74 a R82. Názvy funkcí Excelu zaznívají jen tam, kde je
-uvádějí poznámky: CORREL, PEARSON a COVARIANCE.S (snímek 18), RANK.AVG
-(snímek 23), T.DIST.2T (snímek 34), LN, FISHER a FISHERINV (snímky 36
-a 38) a PERCENTIL.INC (snímek 44).
+uvádějí poznámky: CORREL, PEARSON a COVARIANCE.S (snímek 14), RANK.AVG
+(snímek 19), T.DIST.2T (snímek 28), LN, FISHER a FISHERINV (snímky 30
+a 32) a PERCENTIL.INC (snímek 38).
 
 Desetinná čísla jsou při přípravě tohoto scénáře zvolena tak, že jsou vyslovena číslicemi za
 desetinnou čárkou („minus nula celá pět set dvacet tři“, „nula celá nula
@@ -56,29 +56,27 @@ nikoli o změnu hodnot.
 
 Kvůli délce scénář proti poznámkám vynechává několik doplňujících údajů,
 které nenesou hlavní výklad snímku: příklad hodnot 2, 4, 6 a 6, 12, 18
-(snímek 5), poznámku o zjednodušeném vzorci z rozdílů pořadí (snímek 23),
-počty 93 a 239 dvojic (snímek 28), mezivýsledek čitatele −3,226 a příklad
-s 400 studenty (snímek 34), hodnotu 0,006 pro *r*s při 9 999 přeskupeních
-(snímek 42), procenta pokrytí ze simulace (snímek 44), literární příklad
-s 12 dvojicemi (snímek 46) a vztah φ = √(χ²/*n*) (snímek 57). U snímku 59
+(snímek 5), poznámku o zjednodušeném vzorci z rozdílů pořadí (snímek 19),
+počty 93 a 239 dvojic (snímek 23), mezivýsledek čitatele −3,226 a příklad
+s 400 studenty (snímek 28), hodnotu 0,006 pro *r*s při 9 999 přeskupeních
+(snímek 36), procenta pokrytí ze simulace (snímek 38), literární příklad
+s 12 dvojicemi (snímek 40) a vztah φ = √(χ²/*n*) (snímek 45). U snímku 47
 shrnuje ukázku zprávy pro Spearmanův koeficient bez čísel.
 
-## Zjištěné nesrovnalosti v podkladech
+## Zjištěné nesrovnalosti v podkladech a pozdější úpravy
 
-Podklady nebyly upravovány; scénář se nejasným místům vyhýbá.
+Při přípravě scénáře se ukázaly čtyři drobné nesrovnalosti poznámek: zaokrouhlený
+mezivýpočet čitatele statistiky *t*, odkaz na graf oddělených skupin, který mezi tvary
+souvislosti není, a rozdílné znaménko a název školy ve dvou otázkách k zamyšlení.
+Poznámky byly opraveny (dnešní snímky 28 a 42); scénář uvádí jen hodnoty shodné s R.
 
-- Snímek 34: podrobné poznámky uvádějí mezivýpočet −3,226 / 0,852 = −3,79,
-  heslovité poznámky −0,523 × 6,164 / 0,852. Dosazení zaokrouhleného
-  *r* = −0,523 dává čitatel −3,224 a *t* ≈ −3,78; hodnoty −3,226 a −3,79
-  odpovídají nezaokrouhlenému *r*. Scénář uvádí jen jmenovatel 0,852
-  a výsledek −3,79 (shodný s R).
-- Snímek 53: poznámky odkazují na „dvě oddělené skupiny, které jsme viděli
-  mezi tvary souvislosti“, prezentace však mezi tvary (snímky 6–8) takový
-  graf nemá; oddělené skupiny jsou jen zmíněny jako zvláštnost na snímku 6.
-  Scénář odkazuje na tuto zmínku.
-- Otázky k zamyšlení (ve scénáři vynechány): u snímku 52 uvádějí heslovité
-  poznámky *r* = 0,6, podrobné −0,6; u snímku 51 heslovité „elitní škola“,
-  podrobné „výběrová škola“.
+Po připomínce autora (2026-11-30) byly sloučeny související grafové snímky: Anscombův
+kvartet (dříve 4 snímky), překrývání bodů, převod na pořadí, homo- a heteroskedasticita,
+tři druhy odlehlého pozorování, omezení rozsahu s krajními a sloučenými skupinami a pravé
+a naměřené skóre. Úseky scénáře k původním snímkům byly spojeny beze změny výkladu,
+oznámení přečíslována a odkazy na „další snímky“ nahrazeny odkazy na levý, pravý či
+prostřední graf. Příklad lineárního vztahu na snímku 6 má nová modelová data (*r* = 0,79);
+scénář uvádí novou hodnotu.
 
 ## Číselná kontrola
 
@@ -144,7 +142,7 @@ ponechaných slov je v manifestu.
 ## Kontroly textu
 
 Manifest vytváří skript `tmp/chapter10-presentation/scenar-manifest.cjs`
-(spouští se z kořene projektu). Ověřuje všech 59 oznámení snímků právě
+(spouští se z kořene projektu). Ověřuje všech 47 oznámení snímků právě
 jednou a ve správném pořadí a skončí chybou, pokud text obsahuje číslici,
 matematickou či typografickou značku, řecké písmeno, URL, samostatné písmeno
 latinky jako nepřepsaný symbol nebo původní rizikovou podobu slova ze
