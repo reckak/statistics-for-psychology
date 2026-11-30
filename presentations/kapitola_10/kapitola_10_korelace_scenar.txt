@@ -70,7 +70,7 @@ Tento snímek ukazuje slavný příklad toho, že jedno číslo nezachytí všec
 
 Všechny čtyři soubory mají stejný průměr proměnné iks, devět, i proměnné ypsilon, sedm celých pět. Mají téměř stejné směrodatné odchylky a stejný Pírsonův koeficient nula celá osmdesát dva. Přesto popisují úplně odlišné situace.
 
-Čtyři grafy čteme zleva doprava. První soubor odpovídá tomu, co si pod hodnotou nula celá osmdesát dva obvykle představíme. Body se drží kolem stoupající přímky a jsou kolem ní přiměřeně rozptýlené.
+Čtyři grafy čteme po řádcích, zleva doprava. První soubor odpovídá tomu, co si pod hodnotou nula celá osmdesát dva obvykle představíme. Body se drží kolem stoupající přímky a jsou kolem ní přiměřeně rozptýlené.
 
 Ve druhém souboru leží body téměř přesně na hladkém oblouku, který kolem hodnoty iks rovné jedenácti začíná klesat. Hodnoty ypsilon jsou tedy téměř přesnou funkcí hodnot iks, ale ne lineární. Pírsonův koeficient měří jen to, jak těsně body sledují přímku. Souvislost, která je ve skutečnosti téměř dokonalá, proto podceňuje. Číslo nula celá osmdesát dva by vyvolalo dojem jen poměrně silné a rozptýlené souvislosti.
 

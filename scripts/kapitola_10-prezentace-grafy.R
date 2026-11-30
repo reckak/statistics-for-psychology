@@ -58,12 +58,12 @@ for (k in c('kladny', 'monotonni', 'obraceneU')) {
   })
 }
 slide_png('anscombe', {
-  par(mfrow = c(1, 4), mar = c(4, 3.6, 3, .6), mgp = c(2.2, .6, 0)); par(cex = 1.2)
+  par(mfrow = c(2, 2), mar = c(3.6, 3.6, 2.6, .8), mgp = c(2.2, .6, 0)); par(cex = 1.1)
   for (k in seq_along(ch10_same)) { d <- ch10_same[[k]]
     plot(d$x, d$y, type = 'n', xlab = 'X', ylab = 'Y', xlim = c(3, 20), ylim = c(3, 13), bty = 'l', main = '')
     pts(d$x, d$y, cex = 1.7)
     fl_title(main = paste0(c('I', 'II', 'III', 'IV')[k], ': *r* = ', num(ch10_same_r[[k]]))) }
-}, 'row4')
+}, 'grid')
 ov_axes <- function(main) { axis(1, at = 1:7); axis(2, at = 1:7); fl_title(main = main) }
 p_prekryvani_a <- function() {
   u <- unique(ch10_ov)
@@ -218,8 +218,10 @@ p_krajni <- function() {
 p_slouceni <- function() {
   g <- ch10_cg; m <- g$trida == 'mladší'
   plot(g$slova, g$rychlost, pch = ifelse(m, 21, 24), bg = ifelse(m, ch10_fill, ch10_sand), col = ifelse(m, ch10_blue, ch10_orange), cex = 1.5,
-       bty = 'l', main = '', xlab = 'Slovní zásoba (body)', ylab = 'Rychlost čtení (slov za minutu)')
-  legend('bottomright', legend = c('mladší třída', 'starší třída'), pch = c(21, 24), pt.bg = c(ch10_fill, ch10_sand), col = c(ch10_blue, ch10_orange), bty = 'n', cex = .9, pt.cex = 1.5)
+       bty = 'l', main = '', xlab = 'Slovní zásoba (body)', ylab = 'Rychlost čtení (slov za minutu)', ylim = c(28, 118))
+  # direct labels instead of a legend, placed in the empty corners of the plot
+  text(min(g$slova), 31, 'mladší třída', adj = c(0, .5), col = ch10_blue, cex = .95, font = 2)
+  text(max(g$slova), 115, 'starší třída', adj = c(1, .5), col = ch10_orange, cex = .95, font = 2)
   title(main = 'Sloučení skupin', line = 1.9, cex.main = 1, font.main = 2)
   fl_title(main = paste0('celkem *r* = ', num(ch10_cg_r[['vse']]), '; uvnitř ', num(ch10_cg_r[['mladsi']]), ' a ', num(ch10_cg_r[['starsi']])), line = .5, cex.main = .85)
 }

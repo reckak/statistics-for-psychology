@@ -76,7 +76,7 @@ aktuální relaci (`AddFontResource`, bez změny registru). Do `.gitattributes` 
 (konce řádků LF kvůli SHA-256 v manifestu). Starší prezentace ke korelaci v `sources/` (P10, P11) se při
 přípravě nepoužily, prezentace vychází z aktuálního znění kapitoly; karty zdrojů se nemění.
 
-Scénář (7 992 slov, odhad 64–76 minut) pokrývá snímky 1–47 včetně oddělovacích; procvičování, otázky
+Scénář (7 994 slov, odhad 64–76 minut) pokrývá snímky 1–47 včetně oddělovacích; procvičování, otázky
 k zamyšlení, organizační pokyny a jména citovaných autorů vynechává podle [TEXT2SPEECH.md](../docs/TEXT2SPEECH.md).
 Připravil jej samostatný pomocný agent z podrobných poznámek; u grafových snímků popisuje osy a závěr.
 Oproti poznámkám zkracuje několik vedlejších příkladů (výčet je v průvodním dokumentu). Desetinná čísla
@@ -97,7 +97,9 @@ heteroskedasticita, tři druhy odlehlého pozorování (mřížka 2 × 2), omeze
 skupiny a pravé a naměřené skóry. Prezentace tak má 55 místo 67 slidů. Podrobné i heslovité poznámky byly
 spojeny (z otázek k zamyšlení zůstala vždy jedna), scénář přečíslován spojením úseků a odkazy na další
 snímky nahrazeny odkazy na levý, pravý či prostřední graf; sešit z výkladu přestavěn s novými čísly slidů.
-Všechny kontroly níže se týkají upravené verze.
+Ve druhém kole je Anscombův kvartet uspořádán v mřížce 2 × 2 (scénář a poznámky čtou grafy po řádcích)
+a v grafu sloučení skupin nahradily legendu přímé popisky „mladší třída“ vlevo dole a „starší třída“ vpravo
+nahoře mimo body (osa Y rozšířena na 28–118). Všechny kontroly níže se týkají upravené verze.
 
 **Ověření:** všech 55 slidů vykresleno v PowerPointu a prohlédnuto v náhledech (opraveno zalamování
 „*r* =“ a rozsahů škál, šířky sloupců tabulky volby postupu); každý slide má poznámky, všech 41 výkladových

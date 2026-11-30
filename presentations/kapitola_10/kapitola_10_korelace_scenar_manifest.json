@@ -1,10 +1,10 @@
 {
   "date": "2026-11-30",
   "script": "presentations/kapitola_10/kapitola_10_korelace_scenar.txt",
-  "script_sha256": "3350607df0dcec31135e1245d95ce1226f8ddedf7ef8d833ba3c32ff538a81ee",
+  "script_sha256": "44d96ed9a2f56c6e7c7881868a7692f4c53cc9d9c09e611213425761652d4a67",
   "encoding": "UTF-8",
-  "word_count": 7992,
-  "character_count": 52449,
+  "word_count": 7994,
+  "character_count": 52461,
   "offset_convention": "Zero-based Unicode BMP character offsets, end exclusive; offsets include separating whitespace.",
   "scope": {
     "included_slides": [
@@ -40,7 +40,7 @@
     },
     {
       "path": "scripts/kapitola_10-prezentace-grafy.R",
-      "sha256": "c2b9775e3fdee22dcc6ec79224c2db072653db2b282badae90fe2fa7bb45fd16"
+      "sha256": "f6fd267db99b747919a68e50101e66579f8034038d6e83e3f7d1887f17a9876c"
     },
     {
       "path": "docs/TEXT2SPEECH.md",
@@ -135,16 +135,16 @@
       "title": "Stejné r, různá data: Anscombův kvartet",
       "announcement": "Snímek devět.",
       "start_character": 7029,
-      "end_character": 8965,
-      "word_count": 297,
+      "end_character": 8977,
+      "word_count": 299,
       "graph": "anscombe.png"
     },
     {
       "number": 10,
       "title": "Když se body překrývají: jitter a průhlednost",
       "announcement": "Snímek deset.",
-      "start_character": 8965,
-      "end_character": 10909,
+      "start_character": 8977,
+      "end_character": 10921,
       "word_count": 311,
       "graph": "prekryvani.png"
     },
@@ -152,8 +152,8 @@
       "number": 11,
       "title": "Kovariance a Pearsonovo r",
       "announcement": "Snímek jedenáct.",
-      "start_character": 10909,
-      "end_character": 11117,
+      "start_character": 10921,
+      "end_character": 11129,
       "word_count": 30,
       "kind": "section"
     },
@@ -161,8 +161,8 @@
       "number": 12,
       "title": "Čtyři části grafu: součiny odchylek",
       "announcement": "Snímek dvanáct.",
-      "start_character": 11117,
-      "end_character": 12249,
+      "start_character": 11129,
+      "end_character": 12261,
       "word_count": 180,
       "graph": "kvadranty.png"
     },
@@ -170,40 +170,40 @@
       "number": 13,
       "title": "Kovariance: průměrný součin odchylek",
       "announcement": "Snímek třináct.",
-      "start_character": 12249,
-      "end_character": 13238,
+      "start_character": 12261,
+      "end_character": 13250,
       "word_count": 152
     },
     {
       "number": 14,
       "title": "Pearsonovo r: kovariance vydělená směrodatnými odchylkami",
       "announcement": "Snímek čtrnáct.",
-      "start_character": 13238,
-      "end_character": 14604,
+      "start_character": 13250,
+      "end_character": 14616,
       "word_count": 201
     },
     {
       "number": 15,
       "title": "Jak číst Pearsonovo r",
       "announcement": "Snímek patnáct.",
-      "start_character": 14604,
-      "end_character": 15855,
+      "start_character": 14616,
+      "end_character": 15867,
       "word_count": 188
     },
     {
       "number": 16,
       "title": "Kdy je korelace velká?",
       "announcement": "Snímek šestnáct.",
-      "start_character": 15855,
-      "end_character": 16894,
+      "start_character": 15867,
+      "end_character": 16906,
       "word_count": 164
     },
     {
       "number": 17,
       "title": "Pořadové korelační koeficienty",
       "announcement": "Snímek sedmnáct.",
-      "start_character": 16894,
-      "end_character": 17146,
+      "start_character": 16906,
+      "end_character": 17158,
       "word_count": 38,
       "kind": "section"
     },
@@ -211,8 +211,8 @@
       "number": 18,
       "title": "Pořadová data: stres a kvalita spánku",
       "announcement": "Snímek osmnáct.",
-      "start_character": 17146,
-      "end_character": 17876,
+      "start_character": 17158,
+      "end_character": 17888,
       "word_count": 114,
       "graph": "stres-spanek.png"
     },
@@ -220,16 +220,16 @@
       "number": 19,
       "title": "Spearmanův korelační koeficient: Pearsonova korelace pořadí",
       "announcement": "Snímek devatenáct.",
-      "start_character": 17876,
-      "end_character": 18974,
+      "start_character": 17888,
+      "end_character": 18986,
       "word_count": 169
     },
     {
       "number": 20,
       "title": "Převod na pořadí odstraní zakřivení",
       "announcement": "Snímek dvacet.",
-      "start_character": 18974,
-      "end_character": 20459,
+      "start_character": 18986,
+      "end_character": 20471,
       "word_count": 226,
       "graph": "poradi.png"
     },
@@ -237,8 +237,8 @@
       "number": 21,
       "title": "Kendallovo τ: souhlasně a opačně seřazené dvojice",
       "announcement": "Snímek dvacet jedna.",
-      "start_character": 20459,
-      "end_character": 21768,
+      "start_character": 20471,
+      "end_character": 21780,
       "word_count": 195,
       "graph": "dvojice.png"
     },
@@ -246,24 +246,24 @@
       "number": 22,
       "title": "Kendallovo τa: rozdíl dvou pravděpodobností",
       "announcement": "Snímek dvacet dva.",
-      "start_character": 21768,
-      "end_character": 23099,
+      "start_character": 21780,
+      "end_character": 23111,
       "word_count": 197
     },
     {
       "number": 23,
       "title": "Shody, τb a tři koeficienty vedle sebe",
       "announcement": "Snímek dvacet tři.",
-      "start_character": 23099,
-      "end_character": 24805,
+      "start_character": 23111,
+      "end_character": 24817,
       "word_count": 273
     },
     {
       "number": 24,
       "title": "Od výběru k populaci: test a interval",
       "announcement": "Snímek dvacet čtyři.",
-      "start_character": 24805,
-      "end_character": 25041,
+      "start_character": 24817,
+      "end_character": 25053,
       "word_count": 37,
       "kind": "section"
     },
@@ -271,16 +271,16 @@
       "number": 25,
       "title": "Spočítat, popsat, zobecnit",
       "announcement": "Snímek dvacet pět.",
-      "start_character": 25041,
-      "end_character": 25856,
+      "start_character": 25053,
+      "end_character": 25868,
       "word_count": 119
     },
     {
       "number": 26,
       "title": "Model pro Pearsonovo r: dvourozměrné normální rozdělení",
       "announcement": "Snímek dvacet šest.",
-      "start_character": 25856,
-      "end_character": 27366,
+      "start_character": 25868,
+      "end_character": 27378,
       "word_count": 219,
       "graph": "model.png"
     },
@@ -288,8 +288,8 @@
       "number": 27,
       "title": "Výběrové r kolísá",
       "announcement": "Snímek dvacet sedm.",
-      "start_character": 27366,
-      "end_character": 27945,
+      "start_character": 27378,
+      "end_character": 27957,
       "word_count": 92,
       "graph": "vyberove-r-0.png"
     },
@@ -297,16 +297,16 @@
       "number": 28,
       "title": "Test nulové korelace",
       "announcement": "Snímek dvacet osm.",
-      "start_character": 27945,
-      "end_character": 29479,
+      "start_character": 27957,
+      "end_character": 29491,
       "word_count": 233
     },
     {
       "number": 29,
       "title": "Při ρ = 0,8 je rozdělení r šikmé",
       "announcement": "Snímek dvacet devět.",
-      "start_character": 29479,
-      "end_character": 30109,
+      "start_character": 29491,
+      "end_character": 30121,
       "word_count": 96,
       "graph": "vyberove-r-08.png"
     },
@@ -314,8 +314,8 @@
       "number": 30,
       "title": "Fisherova transformace natahuje okraje stupnice",
       "announcement": "Snímek třicet.",
-      "start_character": 30109,
-      "end_character": 31180,
+      "start_character": 30121,
+      "end_character": 31192,
       "word_count": 167,
       "graph": "fisher-krivka.png"
     },
@@ -323,8 +323,8 @@
       "number": 31,
       "title": "Po transformaci je rozdělení přibližně normální",
       "announcement": "Snímek třicet jedna.",
-      "start_character": 31180,
-      "end_character": 31878,
+      "start_character": 31192,
+      "end_character": 31890,
       "word_count": 101,
       "graph": "fisher-z.png"
     },
@@ -332,32 +332,32 @@
       "number": 32,
       "title": "Fisherův interval ve třech krocích",
       "announcement": "Snímek třicet dva.",
-      "start_character": 31878,
-      "end_character": 33228,
+      "start_character": 31890,
+      "end_character": 33240,
       "word_count": 215
     },
     {
       "number": 33,
       "title": "Statisticky významná korelace ještě není dostatečně velká",
       "announcement": "Snímek třicet tři.",
-      "start_character": 33228,
-      "end_character": 34333,
+      "start_character": 33240,
+      "end_character": 34345,
       "word_count": 179
     },
     {
       "number": 34,
       "title": "Permutační test: co kdyby hodnoty k sobě nepatřily?",
       "announcement": "Snímek třicet čtyři.",
-      "start_character": 34333,
-      "end_character": 35450,
+      "start_character": 34345,
+      "end_character": 35462,
       "word_count": 165
     },
     {
       "number": 35,
       "title": "Přesný test pro šest studentů",
       "announcement": "Snímek třicet pět.",
-      "start_character": 35450,
-      "end_character": 36418,
+      "start_character": 35462,
+      "end_character": 36430,
       "word_count": 146,
       "graph": "permutace-presna.png"
     },
@@ -365,8 +365,8 @@
       "number": 36,
       "title": "Náhodný výběr přeskupení pro 30 studentů",
       "announcement": "Snímek třicet šest.",
-      "start_character": 36418,
-      "end_character": 38219,
+      "start_character": 36430,
+      "end_character": 38231,
       "word_count": 267,
       "graph": "permutace.png"
     },
@@ -374,16 +374,16 @@
       "number": 37,
       "title": "Bootstrap: výběr z výběru",
       "announcement": "Snímek třicet sedm.",
-      "start_character": 38219,
-      "end_character": 39529,
+      "start_character": 38231,
+      "end_character": 39541,
       "word_count": 187
     },
     {
       "number": 38,
       "title": "Percentilový bootstrapový interval",
       "announcement": "Snímek třicet osm.",
-      "start_character": 39529,
-      "end_character": 41030,
+      "start_character": 39541,
+      "end_character": 41042,
       "word_count": 225,
       "graph": "bootstrap.png"
     },
@@ -391,8 +391,8 @@
       "number": 39,
       "title": "Co mění korelaci, volba postupu a sdělení",
       "announcement": "Snímek třicet devět.",
-      "start_character": 41030,
-      "end_character": 41290,
+      "start_character": 41042,
+      "end_character": 41302,
       "word_count": 45,
       "kind": "section"
     },
@@ -400,8 +400,8 @@
       "number": 40,
       "title": "Jedno odlehlé pozorování: tři různé účinky",
       "announcement": "Snímek čtyřicet.",
-      "start_character": 41290,
-      "end_character": 43289,
+      "start_character": 41302,
+      "end_character": 43301,
       "word_count": 320,
       "graph": "odlehle.png"
     },
@@ -409,16 +409,16 @@
       "number": 41,
       "title": "Co s odlehlým pozorováním",
       "announcement": "Snímek čtyřicet jedna.",
-      "start_character": 43289,
-      "end_character": 44226,
+      "start_character": 43301,
+      "end_character": 44238,
       "word_count": 145
     },
     {
       "number": 42,
       "title": "Omezení rozsahu, krajní skupiny, sloučení skupin",
       "announcement": "Snímek čtyřicet dva.",
-      "start_character": 44226,
-      "end_character": 46229,
+      "start_character": 44238,
+      "end_character": 46241,
       "word_count": 310,
       "graph": "faktory.png"
     },
@@ -426,8 +426,8 @@
       "number": 43,
       "title": "Chyba měření korelaci oslabuje",
       "announcement": "Snímek čtyřicet tři.",
-      "start_character": 46229,
-      "end_character": 47513,
+      "start_character": 46241,
+      "end_character": 47525,
       "word_count": 192,
       "graph": "reliabilita.png"
     },
@@ -435,8 +435,8 @@
       "number": 44,
       "title": "Vysoká korelace není shoda",
       "announcement": "Snímek čtyřicet čtyři.",
-      "start_character": 47513,
-      "end_character": 48455,
+      "start_character": 47525,
+      "end_character": 48467,
       "word_count": 145,
       "graph": "shoda-hodnot.png"
     },
@@ -444,24 +444,24 @@
       "number": 45,
       "title": "Korelace s dichotomickou proměnnou",
       "announcement": "Snímek čtyřicet pět.",
-      "start_character": 48455,
-      "end_character": 49752,
+      "start_character": 48467,
+      "end_character": 49764,
       "word_count": 206
     },
     {
       "number": 46,
       "title": "Který postup?",
       "announcement": "Snímek čtyřicet šest.",
-      "start_character": 49752,
-      "end_character": 50876,
+      "start_character": 49764,
+      "end_character": 50888,
       "word_count": 159
     },
     {
       "number": 47,
       "title": "Jak výsledek sdělit",
       "announcement": "Snímek čtyřicet sedm.",
-      "start_character": 50876,
-      "end_character": 52449,
+      "start_character": 50888,
+      "end_character": 52461,
       "word_count": 221
     }
   ],
