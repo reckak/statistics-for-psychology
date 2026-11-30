@@ -9,6 +9,23 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="kapitola-10-mrizky-heteroskedasticita"></a>
+
+## 2026-11-30 — Kapitola 10: Anscombův kvartet v mřížce a tři podoby heteroskedasticity
+
+Na žádost autora je obrázek Anscombova kvartetu (`fig-stejne-r`) uspořádán v mřížce 2 × 2 místo řady 1 × 4.
+Obrázek `fig-dvourozmerne` ukazuje v mřížce 2 × 2 všechny tři podoby heteroskedasticity, které text zmiňuje:
+k elipse a rozšiřujícímu se mraku přibyl mrak zužující se doprava a mrak širší uprostřed než na okrajích
+(400 bodů, směrnice 0,6; směrodatná odchylka Y kolem přímky 0,2(3,3 − X), resp. 0,1 + 1,5 exp(−X²/1,2)). Nová data
+se losují ve stejném seedu 9010 až po původních dvou mracích, které se proto nezměnily (prezentace je
+používá beze změny). Text odkazuje na jednotlivé grafy (vpravo nahoře, vlevo dole, vpravo dole). Panel lineárního
+vztahu s r = 0,39 se po dohodě s autorem jmenuje „Kladný, méně těsný“ místo „Kladný, volný“, aby zůstal u pojmu
+těsnost, který kapitola používá pro popis grafu; „slabý“ autor zvážil a nezvolil, protože „silný vztah“ kapitola
+používá u obráceného U pro závislost Y na X.
+
+**Ověření:** `check-chapter-10.R` prošel a nově ověřuje rozptýlenost kolem přímky ve třetinách X u všech čtyř
+mraků. Obrázky prohlédnuty; kapitola vykreslena a `check-html.cjs` prošel.
+
 <a id="kapitola-10-tvary-obdelniky-dvojice"></a>
 
 ## 2026-11-30 — Kapitola 10: tvary souvislosti, kovarianční obdélníky a obrázek dvojic

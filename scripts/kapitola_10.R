@@ -363,7 +363,7 @@ ch10_fig('prekryvani','simulace',note=paste0('Mřížka 2 × 2 se stejnými osam
     tf_panel(sub('\n',', ',ch10_ov_titles[['velky']],fixed=TRUE),'bodový graf','Kvalita spánku (1–7)','Únava během dne (1–7)',xlim=c(.4,7.6),ylim=c(.4,7.6),
       note='Posunutí nejvýš o 0,45, takže body sousedních hodnot na sebe téměř navazují a mřížka celých hodnot mizí.',
       series=list(tf_series('Vykreslené polohy (prvních 60 z 500)',head(ch10_ov_jit$velky,60))))) }))
-ch10_form_titles <- c(kladny='Kladný, těsný',volny='Kladný, volný',zaporny='Záporný, těsný',nula='Bez lineární souvislosti',
+ch10_form_titles <- c(kladny='Kladný, těsný',volny='Kladný, méně těsný',zaporny='Záporný, těsný',nula='Bez lineární souvislosti',
   monotonni='Rostoucí monotónní',monotonni_kles='Klesající monotónní',obraceneU='Obrácené U',U='Tvar U',
   odlehly='Jedno odlehlé pozorování',skupiny='Dvě oddělené skupiny')
 # Shapes of less common forms, drawn as curves only (no data, no coefficients) in the small row of two figures.
@@ -395,7 +395,7 @@ ch10_draw('tvary-linearni', {
   par(mfrow=c(2,2),mar=c(2.4,2.4,3.6,.8),mgp=c(1,.5,0))
   for (k in c('kladny','volny','zaporny','nula')) ch10_form_panel(k)
 },width=7.4,height=6.4)
-ch10_fig('tvary-linearni','simulace',note='Čtyři panely v mřížce 2 × 2 (kladný těsný a kladný volný nahoře, záporný a bez souvislosti dole); osy X a Y jsou bez číselných popisků. Záporný panel je svislým převrácením prvního (stejná těsnost, opačný směr).',
+ch10_fig('tvary-linearni','simulace',note='Čtyři panely v mřížce 2 × 2 (kladný těsný a kladný méně těsný nahoře, záporný a bez souvislosti dole); osy X a Y jsou bez číselných popisků. Záporný panel je svislým převrácením prvního (stejná těsnost, opačný směr).',
   panels=lapply(c('kladny','volny','zaporny','nula'),ch10_form_tf))
 ch10_draw('tvary-monotonni', ch10_forms_with_curves(c('monotonni','monotonni_kles'),ch10_curves$monotonni),width=8.6,height=5.4)
 ch10_fig('tvary-monotonni','simulace',note='Nahoře dva bodové grafy, dole menší řada tří křivek bez dat; osy bez číselných popisků. Klesající panel je svislým převrácením rostoucího.',
@@ -409,14 +409,14 @@ ch10_draw('tvary-zvlastnosti', {
 },width=6.4,height=3.1)
 ch10_fig('tvary-zvlastnosti','simulace',note='Dva panely vedle sebe; osy X a Y jsou bez číselných popisků.',panels=lapply(c('odlehly','skupiny'),ch10_form_tf))
 ch10_draw('stejne-r', {
-  par(mfrow=c(1,4),mar=c(3.4,3.2,3.4,.5),mgp=c(1.9,.5,0))
+  par(mfrow=c(2,2),mar=c(3.4,3.2,3.4,.5),mgp=c(1.9,.5,0))
   tt <- c(linearni='I: přibližně lineární',zakriveny='II: zakřivený',odlehly_y='III: jeden bod mimo přímku',odlehly_x='IV: jeden vzdálený bod')
   for (k in names(ch10_same)) { d <- ch10_same[[k]]
     plot(d$x,d$y,pch=21,bg=ch10_fill,col=ch10_blue,cex=1.3,xlab='X',ylab='Y',xlim=c(3,20),ylim=c(3,13),bty='l',
          main='')
     fl_title(main=paste0(tt[[k]],'\n*r* = ',ch10_num(ch10_same_r[[k]])),cex.main=.95,font.main=1) }
-},width=10,height=3.5)
-ch10_fig('stejne-r','data',note='Anscombův kvartet: čtyři panely vedle sebe se stejnými osami.',panels=lapply(names(ch10_same),function(k)
+},width=7.4,height=6.6)
+ch10_fig('stejne-r','data',note='Anscombův kvartet: čtyři panely v mřížce 2 × 2 (I a II nahoře, III a IV dole) se stejnými osami.',panels=lapply(names(ch10_same),function(k)
   tf_panel(paste0(c(linearni='I: přibližně lineární',zakriveny='II: zakřivený',odlehly_y='III: jeden bod mimo přímku',odlehly_x='IV: jeden vzdálený bod')[[k]],' (r = ',ch10_num(ch10_same_r[[k]]),')'),
     'bodový graf','X','Y',xlim=c(3,20),ylim=c(3,13),series=list(tf_series('Body',data.frame(x=ch10_same[[k]]$x,y=ch10_same[[k]]$y))))))
 ch10_draw('stres-spanek', {
@@ -441,18 +441,28 @@ ch10_draw('poradi', {
 ch10_fig('poradi','data',note='Dva panely vedle sebe: tytéž osoby v původních hodnotách a v pořadích.',panels=list(
   tf_panel(paste0('Původní hodnoty: r = ',ch10_num(ch10_rt_r)),'bodový graf','Trénink (hodiny)','Reakční doba (ms)',series=list(tf_series('Osoby',data.frame(x=ch10_rt$hodiny,y=ch10_rt$ms)))),
   tf_panel(paste0('Pořadí: r_s = ',ch10_num(ch10_rt_rs)),'bodový graf','Pořadí tréninku','Pořadí reakční doby',series=list(tf_series('Osoby',data.frame(x=rank(ch10_rt$hodiny),y=rank(ch10_rt$ms)))))))
-ch10_bvn <- local({ set.seed(9010); x <- rnorm(400); y <- .6*x+.8*rnorm(400); x2 <- rnorm(400); y2 <- .6*x2+.2*(x2+3.3)*rnorm(400); list(x=x,y=y,x2=x2,y2=y2) })
+ch10_bvn <- local({ set.seed(9010); x <- rnorm(400); y <- .6*x+.8*rnorm(400); x2 <- rnorm(400); y2 <- .6*x2+.2*(x2+3.3)*rnorm(400)
+  # further forms of heteroscedasticity (drawn after the first two clouds, which therefore stay unchanged):
+  # a narrowing cloud and a cloud wider in the middle than at the edges
+  x3 <- rnorm(400); y3 <- .6*x3+.2*(3.3-x3)*rnorm(400); x4 <- rnorm(400); y4 <- .6*x4+(.1+1.5*exp(-x4^2/1.2))*rnorm(400)
+  list(x=x,y=y,x2=x2,y2=y2,x3=x3,y3=y3,x4=x4,y4=y4) })
 ch10_draw('dvourozmerne', {
-  par(mfrow=c(1,2),mar=c(4.4,4.4,3.4,.8)); x <- ch10_bvn$x; y <- ch10_bvn$y
+  par(mfrow=c(2,2),mar=c(4.4,4.4,3.4,.8)); x <- ch10_bvn$x; y <- ch10_bvn$y
   plot(x,y,pch=16,col=adjustcolor(ch10_blue,.45),cex=.7,xlab='',ylab='',main='Dvourozměrné normální rozdělení:\nstejná rozptýlenost v celém rozsahu X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
   fl_title(xlab='X (*z*-skór)',ylab='Y (*z*-skór)')
   x2 <- ch10_bvn$x2; y2 <- ch10_bvn$y2
   plot(x2,y2,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='Y',main='Heteroskedasticita:\nrozptýlenost Y roste s X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
   fl_title(xlab='X (*z*-skór)')
-},width=9,height=4.4)
-ch10_fig('dvourozmerne','simulace',note='Dva panely se stejnými osami, v každém 400 poloprůhledných bodů.',panels=list(
+  plot(ch10_bvn$x3,ch10_bvn$y3,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='',main='Heteroskedasticita:\nrozptýlenost Y klesá s X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
+  fl_title(xlab='X (*z*-skór)',ylab='Y (*z*-skór)')
+  plot(ch10_bvn$x4,ch10_bvn$y4,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='',main='Heteroskedasticita:\nmrak širší uprostřed než na okrajích',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
+  fl_title(xlab='X (*z*-skór)')
+},width=8.6,height=8.4)
+ch10_fig('dvourozmerne','simulace',note='Čtyři panely v mřížce 2 × 2 se stejnými osami, v každém 400 poloprůhledných bodů: vlevo nahoře homoskedasticita, vpravo nahoře rozšiřující se mrak, vlevo dole zužující se mrak, vpravo dole mrak širší uprostřed.',panels=list(
   tf_panel('Dvourozměrné normální rozdělení: stejná rozptýlenost v celém rozsahu X','bodový graf','X (z-skór)','Y (z-skór)',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x,y=ch10_bvn$y)))),
-  tf_panel('Heteroskedasticita: rozptýlenost Y roste s X','bodový graf','X (z-skór)','Y',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x2,y=ch10_bvn$y2))))))
+  tf_panel('Heteroskedasticita: rozptýlenost Y roste s X','bodový graf','X (z-skór)','Y',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x2,y=ch10_bvn$y2)))),
+  tf_panel('Heteroskedasticita: rozptýlenost Y klesá s X','bodový graf','X (z-skór)','Y (z-skór)',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x3,y=ch10_bvn$y3)))),
+  tf_panel('Heteroskedasticita: mrak širší uprostřed než na okrajích','bodový graf','X (z-skór)','Y',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x4,y=ch10_bvn$y4))))))
 ch10_draw('vyberove-r', {
   par(mfrow=c(1,2),mar=c(4.4,4.4,3.2,.8)); br <- seq(-1,1,.025)
   for (j in 1:2) { v <- ch10_sim_r[,j]; rho <- c(0,.8)[j]

@@ -36,6 +36,10 @@ local({ d <- ch10_m6; w <- d$uzkost-23; h <- d$vykon-19; eq(w*h,c(-33,-30,6,2,-2
 # Figure dvojice: 2 concordant and 13 discordant pairs, tau_a = -0.733.
 local({ d <- ch10_m6; ij <- combn(6,2); s <- sign(d$uzkost[ij[1,]]-d$uzkost[ij[2,]])*sign(d$vykon[ij[1,]]-d$vykon[ij[2,]])
   stopifnot(sum(s>0)==2,sum(s<0)==13); stopifnot(setequal(apply(ij[,s>0],2,paste,collapse='-'),c('1-2','3-4'))); rq((2-13)/15,-.733,3) })
+# Figure dvourozmerne (revision 2026-11-30): spread of Y around the line in thirds of X matches each panel's description.
+local({ b <- ch10_bvn; sp <- function(x,y) { e <- y-.6*x; g <- cut(x,c(-Inf,-.8,.8,Inf)); tapply(e,g,sd) }
+  s1 <- sp(b$x,b$y); s2 <- sp(b$x2,b$y2); s3 <- sp(b$x3,b$y3); s4 <- sp(b$x4,b$y4)
+  stopifnot(max(s1)/min(s1)<1.3, s2[3]>2*s2[1], s3[1]>2*s3[3], s4[2]>1.8*s4[1], s4[2]>1.8*s4[3]) })
 # Anscombe's quartet (revision 2026-11-20): same means, SDs and r; claims about sets II-IV.
 local({ a <- datasets::anscombe
   rq(ch10_same_r,rep(.82,4),2); rq(sapply(ch10_same,function(d) mean(d$x)),rep(9,4),2); rq(sapply(ch10_same,function(d) mean(d$y)),rep(7.5,4),2)
