@@ -1,0 +1,441 @@
+Snímek jedna.
+
+Tento výklad doprovází prezentaci desáté kapitoly, Korelace: souvislost dvou proměnných, její velikost a nejistota. Otevřete si prezentaci a postupujte podle čísel snímků. Přehrávání můžete kdykoli pozastavit, zejména u výpočtů, tabulek a grafů, a potřebný krok si projít vlastním tempem.
+
+V minulých přednáškách jsme se ptali, zda se liší skupiny nebo podmínky. Porovnávali jsme průměry a v deváté kapitole podíly. Dnes nás zajímá jiný typ otázky. U každého člověka změříme dvě číselné nebo pořadové proměnné, například úzkost před testem a výkon v testu. Ptáme se, zda spolu souvisejí. Doprovází vyšší úzkost spíš horší, nebo lepší výkon? A jak těsně?
+
+Postup bude mít známou logiku. Nejprve si data prohlédneme v grafu a potom souvislost shrneme jedním číslem. Odhadneme, jak přesně toto číslo vypovídá o populaci, a nakonec se zeptáme, co může výsledek zkreslit. Poznáme tři korelační koeficienty: Pírsonův, Spírmanův a Kendalův.
+
+Snímek dva.
+
+Přednáška má šest částí. První vymezí, na jakou otázku korelace odpovídá, a ukáže, proč analýza souvislosti začíná bodovým grafem. Druhá a třetí část zavádějí tři koeficienty. Pírsonův měří těsnost lineární souvislosti, Spírmanův a Kendalův pracují jen s pořadím hodnot.
+
+Čtvrtá část se ptá, co nám koeficient z výběru řekne o populaci. Pro Pírsonovo er to bude test nulové korelace a interval spolehlivosti, pro pořadové koeficienty permutační test a bútstrepový interval. Pátá část ukáže, co může korelaci zkreslit, a shrne volbu postupu a sdělení výsledku. Závěrečné procvičování v této nahrávce zahrnuto není.
+
+Snímek tři.
+
+První část odpovídá na otázku, co přesně korelace popisuje a čím se liší od porovnávání průměrů. Uvidíme také, proč bez bodového grafu nelze žádný korelační koeficient spolehlivě vyložit.
+
+Snímek čtyři.
+
+Začneme příkladem. Učitelka u čtyřiceti studentů před testem změřila úzkost krátkým dotazníkem s rozsahem od deseti do čtyřiceti bodů. Vyšší skóre znamená větší úzkost. Po testu zaznamenala výkon od nuly do třiceti bodů. Každý student má tedy dvě hodnoty, které k sobě patří. Stejně jako u párových dat v osmé kapitole je nesmíme od sebe oddělit.
+
+Graf na snímku se nazývá bodový graf. Každý bod představuje jednoho studenta. Vodorovná osa ukazuje jeho úzkost, svislá jeho výkon. Přerušované čáry leží v průměrech obou proměnných. Body klesají zleva doprava, jde tedy o zápornou souvislost: studenti s vyšší úzkostí mají spíš nižší výkon. Souvislost ale není těsná. Při stejné úzkosti se výkon liší až o deset bodů. Číslo nad grafem, minus nula celá padesát dva, je korelační koeficient, který zavedeme ve druhé části.
+
+U souvislosti rozlišujeme dvě stránky. Směr říká, zda vyšším hodnotám jedné proměnné odpovídají spíš vyšší hodnoty druhé, tedy kladná souvislost, nebo spíš nižší, tedy záporná souvislost. Síla neboli těsnost říká, jak spolehlivě podle jedné hodnoty odhadneme, zda je druhá nadprůměrná, nebo podprůměrná.
+
+Směrem zde myslíme znaménko souvislosti, ne směr působení, tedy zda úzkost ovlivňuje výkon, nebo naopak. O příčině a následku korelace nic neříká, jak připomíná poslední řádek snímku. Korelace je navíc symetrická: souvislost úzkosti s výkonem je táž jako souvislost výkonu s úzkostí. Roli proměnných určuje otázka a uspořádání studyje, ne výpočet.
+
+Korelací v této učebnici rozumíme souvislost dvou proměnných popsanou jedním číslem, korelačním koeficientem. Odlišme ji od korelační studyje, které se říká též observační. V ní výzkumník proměnné jen měří a nepřiřazuje lidi k podmínkám.
+
+Snímek pět.
+
+Abychom si ujasnili, na co se korelace ptá, vraťme se k osmé kapitole. Dvanáct studentů absolvovalo test pozornosti po běžném a po krátkém spánku. Tehdy nás zajímala průměrná změna. Po krátkém spánku byl výkon v průměru o tři celé pět bodu nižší.
+
+Na tatáž data lze položit jinou otázku. Zachovávají si studenti své relatyvní postavení? Mají ti, kdo byli nad průměrem po běžném spánku, nadprůměrný výsledek i po krátkém? Na to odpovídá korelace. Pírsonův korelační koeficient zde vychází nula celá devadesát pět. Pořadí studentů se mezi měřeními téměř nemění.
+
+V grafu vidíme obě odpovědi zároveň. Vodorovná osa ukazuje pozornost po běžném spánku, svislá po krátkém. Body leží těsně podél stoupající přímky, což odpovídá vysoké korelaci. Přerušovaná úhlopříčka označuje stejný výsledek v obou měřeních. Jedenáct z dvanácti bodů leží pod ní. To je průměrná změna.
+
+Obě otázky jsou na sobě nezávislé. Všichni mohou ztratit tři až čtyři body a zachovat si pořadí. Korelace je pak vysoká a průměrná změna nenulová. Naopak průměr se nemusí změnit vůbec, a přesto se pořadí lidí může výrazně promíchat.
+
+Vysoká korelace také vysvětluje, proč párování v osmé kapitole tolik zpřesnilo odhad. Stabilní rozdíly mezi lidmi se při odečtení odstraní. Směrodatná odchylka rozdílů byla jen dvě celé třicet devět bodu. Kdyby měření spolu nesouvisela, byla by při jinak stejných směrodatných odchylkách devět celých sedmdesát pět bodu.
+
+Snímek šest.
+
+Než spočítáme jakýkoli koeficient, data si prohlédneme. Tento a dva následující snímky ukazují modelové soubory s různými tvary souvislosti, vždy dva typické vedle sebe. Osy nemají čísla, jde jen o tvar. Čísla nad grafy zatím jen čtěte, koeficienty zavedeme později.
+
+V levém grafu body rostou zleva doprava a drží se kolem pomyslné stoupající přímky. Takovému vztahu říkáme lineární, protože ho lze dobře popsat přímkou, a protože přímka stoupá, je kladný. Pravý graf ukazuje týž mrak převrácený. Body klesají kolem klesající přímky, jde o záporný lineární vztah. Těsnost je v obou grafech stejná a liší se jen směr. Pírsonovo er proto vychází nula celá sedmdesát devět a minus nula celá sedmdesát devět.
+
+Prvním krokem je vždy slovní popis grafu. Popíšeme směr a tvar, tedy zda body sledují přímku, nebo křivku. Dále těsnost a zvláštnosti, například odlehlá pozorování nebo oddělené skupiny. Popis nám řekne, zda vůbec má smysl souvislost shrnout jedním číslem a jakým.
+
+Snímek sedm.
+
+Levý graf ukazuje vztah, který stále roste, ale ne stejně rychle. Nejprve stoupá prudce, potom se zplošťuje. Takový vztah nazýváme monotónní. S rostoucí první proměnnou druhá jen roste, nebo jen klesá, i když ne stejně rychle v celém rozsahu.
+
+Psychologickým příkladem je učení. První hodiny trénynku výkon zlepšují hodně, další už méně, až se výkon ustálí na úrovni, které se říká plató. Pravý graf ukazuje klesající monotónní vztah. Příkladem je zapomínání. Hned po učení zapomínáme rychle, později stále pomaleji.
+
+Malý řádek dole ukazuje jen tvary tří méně běžných monotónních vztahů. Zrychlující se růst začíná pozvolna a stále se zrychluje. Křivka ve tvaru es začíná pomalu, uprostřed rychle stoupá a nakonec se ustálí. U prahového vztahu se ypsilon do určité hodnoty iks nemění a teprve potom začne růst. Žádný z nich nemění směr.
+
+Každý lineární vztah je zároveň monotónní, ale ne naopak. Monotónní vztah s ohybem, jako na těchto grafech, už přímkou dobře popsat nelze, i když se jeho směr nemění.
+
+Snímek osm.
+
+Levý graf ukazuje vztah ve tvaru obráceného ú. Body nejprve stoupají, uprostřed jsou nejvýš a potom klesají. Příkladem je vztah aktyvace a výkonu. Při velmi nízké i velmi vysoké aktyvaci bývá výkon nižší než při střední. Pravý graf ukazuje opačný tvar ú. Body nejprve klesají, uprostřed jsou nejníž a potom znovu stoupají.
+
+Hodnota ypsilon na hodnotě iks v obou grafech silně závisí. Přesto vychází u obráceného ú Pírsonovo er minus nula celá patnáct a Spírmanovo er es minus nula celá devatenáct. U tvaru ú vychází er nula celá jedenáct a er es nula celá sedmnáct. Pírsonův koeficient měří jen lineární složku souvislosti, Spírmanův jen monotónní složku. Vzestupná a sestupná část se v nich navzájem téměř vyruší.
+
+Malý řádek dole ukazuje jen tvary tří méně běžných vztahů, které také mění směr. Křivka ve tvaru jé nejprve mírně klesá a potom delší dobu výrazně stoupá. Obrácené jé je k ní zrcadlové. Cyklický vztah se opakuje jako vlna, například bdělost během dne a noci.
+
+Proto je chybné říct, že proměnné s korelací blízkou nule spolu nesouvisejí. Správně řekneme: mezi proměnnými není patrná lineární souvislost. Vztah, který mění směr, popíšeme slovy a grafem, ne jedním koeficientem.
+
+Snímek devět.
+
+Tento snímek ukazuje slavný příklad toho, že jedno číslo nezachytí všechny vlastnosti mraku bodů. Statystyk Enskom sestavil v roce tisíc devět set sedmdesát tři čtyři soubory po jedenácti dvojicích hodnot, dnes známé jako Enskomův kvartet. Jde o převzatá, skutečně publikovaná data.
+
+Všechny čtyři soubory mají stejný průměr proměnné iks, devět, i proměnné ypsilon, sedm celých pět. Mají téměř stejné směrodatné odchylky a stejný Pírsonův koeficient nula celá osmdesát dva. Přesto popisují úplně odlišné situace.
+
+Čtyři grafy čteme po řádcích, zleva doprava. První soubor odpovídá tomu, co si pod hodnotou nula celá osmdesát dva obvykle představíme. Body se drží kolem stoupající přímky a jsou kolem ní přiměřeně rozptýlené.
+
+Ve druhém souboru leží body téměř přesně na hladkém oblouku, který kolem hodnoty iks rovné jedenácti začíná klesat. Hodnoty ypsilon jsou tedy téměř přesnou funkcí hodnot iks, ale ne lineární. Pírsonův koeficient měří jen to, jak těsně body sledují přímku. Souvislost, která je ve skutečnosti téměř dokonalá, proto podceňuje. Číslo nula celá osmdesát dva by vyvolalo dojem jen poměrně silné a rozptýlené souvislosti.
+
+Ve třetím souboru leží deset bodů téměř přesně na přímce a jediný bod leží vysoko nad ní. Tento jediný bod korelaci snižuje. Bez něj by vyšla téměř jedna. Vidíme tu poprvé, jak velký vliv může mít jediné pozorování. K odlehlým pozorováním se vrátíme v páté části přednášky.
+
+Ve čtvrtém souboru mají všechny body kromě jednoho stejnou hodnotu iks, totiž osm. Mezi těmito deseti body tedy žádná souvislost s iks být nemůže. Celou korelaci nula celá osmdesát dva vytváří jediný vzdálený bod vpravo nahoře. Bez něj by korelaci nešlo spočítat vůbec, protože iks by nemělo žádnou variabilitu.
+
+Z Enskomova kvartetu plyne pravidlo pro celou kapitolu: bez bodového grafu korelační koeficient nevykládáme. Graf ale pomůže jen tehdy, když jsou v něm vidět všichni lidé. O tom je následující snímek.
+
+Snímek deset.
+
+Bodový graf předpokládá, že každý bod je vidět. To neplatí, když je lidí hodně nebo když proměnné nabývají jen několika hodnot, například na škále od jedné do sedmi. Lidé se stejnou kombinací hodnot leží v témže bodě a jejich body se zakryjí. Tomuto jevu říkáme překrývání bodů.
+
+Levý graf ukazuje příklad: pět set studentů ohodnotilo na sedmibodové škále kvalitu spánku, na vodorovné ose, a únavu během dne, na svislé ose. V datech se vyskytuje čtyřicet pět kombinací hodnot, a vidíme proto jen čtyřicet pět bodů. Za bodem s kvalitou spánku tři a únavou pět se skrývá třicet šest studentů, na čtyřech jiných místech jediný student, a přesto všechny body vypadají stejně. Graf připomíná pravidelnou mřížku bez tvaru a skryje zápornou souvislost, která v datech je.
+
+Jak graf opravit? Ukazuje to pravý graf. Při stovkách lidí se nejčastěji používá džitr. Každý bod náhodně posuneme o malou vzdálenost vodorovně i svisle. Body se stejnými hodnotami se rozprostřou do shluku kolem původního místa. Posunutí volíme výrazně menší než polovinu vzdálenosti sousedních hodnot, zde nejvýš nula celá dvě bodu škály. Mezi shluky tak zůstane mezera a je zřejmé, ke které hodnotě bod patří.
+
+Body se ale překrývají i po posunutí, a proto džitr spojujeme s průhledností. Kde se jich překrývá víc, je barva sytější. Teprve teď je vidět pás, který klesá od horšího spánku s větší únavou vlevo nahoře k lepšímu spánku s menší únavou vpravo dole. Tuto zápornou souvislost vyjadřuje Pírsonovo er minus nula celá čtyřicet tři.
+
+Džitr mění jen obrázek. Koeficienty i všechny další výpočty počítáme s původními hodnotami. Proto posunutí nesmí být příliš velké. Při posunutí až o nula celá čtyřicet pět bodu by shluky na sebe navazovaly a graf by předstíral, že proměnné mohou nabývat libovolných hodnot. Při desítkách lidí stačí jiné řešení: velikost bodu vyjádří, kolik lidí má danou kombinaci hodnot. Uvidíme ho v části o pořadových koeficientech.
+
+Snímek jedenáct.
+
+Druhá část odpovídá na otázku, jak převést mrak bodů na jedno číslo, které vyjadřuje směr a těsnost lineární souvislosti. Postupně zavedeme kovarianci a z ní Pírsonův korelační koeficient.
+
+Snímek dvanáct.
+
+Pro ruční výpočet vezmeme šest studentů z příkladu úzkosti a výkonu. Průměrná úzkost je dvacet tři bodů, průměrný výkon devatenáct bodů. Přerušované čáry v průměrech rozdělí graf na čtyři části. Pro každého studenta spočítáme odchylku od průměru v obou proměnných a obě odchylky vynásobíme. Čísla u bodů jsou tyto součiny.
+
+Je-li student nad průměrem v obou proměnných, jsou obě odchylky kladné a součin je kladný. Je-li pod průměrem v obou, jsou obě odchylky záporné a součin je opět kladný. Takové body leží vpravo nahoře a vlevo dole. Je-li v jedné proměnné nad průměrem a ve druhé pod ním, je součin záporný. Takové body leží vlevo nahoře a vpravo dole.
+
+Převažují-li kladné součiny, doprovázejí vyšší hodnoty jedné proměnné spíš vyšší hodnoty druhé. Převažují-li záporné, spíš nižší. Záleží i na velikosti. Student šest, daleko od obou průměrů, má součin minus padesát pět, student čtyři blízko středu jen dva.
+
+Čtyři oranžové body mají součiny záporné a velké, dva modré kladné a malé. Součet všech součinů je minus sto třicet osm. Samotné odchylky bychom sčítat nemohli, protože jejich součet je vždy nula.
+
+Snímek třináct.
+
+Součet součinů by s více lidmi rostl. Podobně jako u rozptylu jej proto vydělíme počtem lidí zmenšeným o jedna a dostaneme výběrovou kovarianci, značenou es iks ypsilon.
+
+Vzorec na snímku říká: od každé hodnoty iks odečteme průměr em iks, od hodnoty ypsilon průměr em ypsilon a obě odchylky vynásobíme. Součiny všech lidí sečteme a vydělíme číslem en minus jedna, kde en je počet úplných dvojic. Pro šest studentů je to minus sto třicet osm děleno pěti, tedy minus dvacet sedm celých šest. Záporné znaménko říká, že vyšší úzkost doprovází spíš nižší výkon.
+
+Graf ukazuje součiny odchylek jako plochy. Od průsečíku obou průměrů vede ke každému studentovi obdélník. Jeho šířka je odchylka úzkosti, výška odchylka výkonu, a plocha je tedy jejich součin. Modré obdélníky vpravo nahoře a vlevo dole se počítají kladně, oranžové vlevo nahoře a vpravo dole záporně. Oranžové plochy jsou mnohem větší než modré, proto je součet výrazně záporný. Kovariance je tak téměř průměrná plocha obdélníků se znaménkem.
+
+Kovariance je příbuzná rozptylu: dosadíme-li místo ypsilon znovu iks, dostaneme rozptyl.
+
+Kovariance má ale jednotky obou proměnných, zde body úzkosti krát body výkonu. Kdybychom výkon vyjádřili v procentech, vynásobili bychom každou jeho hodnotu číslem sto děleno třiceti. Kovariance by pak činila minus devadesát dva, ačkoli se vztah vůbec nezměnil. Znaménko kovariance je tedy užitečné, její velikost sama ne.
+
+Snímek čtrnáct.
+
+Závislost na jednotkách odstraníme, když kovarianci vydělíme směrodatnými odchylkami obou proměnných. Dostaneme Pírsonův korelační koeficient, krátce Pírsonovo er.
+
+Podle horního vzorce dělíme kovarianci součinem směrodatných odchylek es iks a es ypsilon. Pro šest studentů je směrodatná odchylka úzkosti osm celých nula sedmdesát pět bodu a výkonu čtyři celé tři sta třicet šest bodu. Jejich součin je asi třicet pět celých nula. Kovarianci minus dvacet sedm celých šest jím vydělíme a dostaneme er minus nula celá sedm set osmdesát osm. Korelaci v populaci označujeme řeckým písmenem ró.
+
+Kovariance roste s variabilitou obou proměnných a dělením se vliv jednotek i variability vyruší. Absolutní hodnota kovariance navíc nikdy nepřesáhne součin směrodatných odchylek. Proto er leží vždy mezi minus jednou a jednou a nemá jednotky.
+
+Dolní vzorec dává stejné číslo ze zed-skórů. Pro každého člověka vynásobíme jeho dva zed-skóry, součiny sečteme a vydělíme číslem en minus jedna. Součet je minus tři celé devět set čtyřicet dva a po vydělení pěti vychází opět minus nula celá sedm set osmdesát osm. Pírsonovo er je tedy kovariance zed-skórů.
+
+V Excelu spočítá Pírsonovo er funkce korel, jejímiž argumenty jsou oblasti hodnot obou proměnných ve stejném pořadí lidí. Funkce pírson vrací totéž a výběrovou kovarianci vrací funkce kovariance-tečka-es.
+
+Snímek patnáct.
+
+Jak Pírsonovo er číst? Znaménko udává směr souvislosti, o síle nic neříká. Korelace minus nula celá sedmdesát devět je stejně těsná jako nula celá sedmdesát devět. Absolutní hodnota udává, jak těsně body sledují přímku. Jedna nebo minus jedna znamená, že všechny body leží přesně na přímce. Neznamená to, že proměnné mají stejné hodnoty ani že měří totéž.
+
+Přičteme-li ke všem hodnotám konstantu nebo je vynásobíme kladným číslem, er se nezmění. Obrácení škály ale obrátí znaménko. Kdybychom místo úzkosti měřili klid před testem jako padesát minus úzkost, vyšlo by er plus nula celá sedm set osmdesát osm.
+
+Bez variability koeficient spočítat nelze. Kdyby všichni měli stejnou úzkost, dělili bychom nulovou směrodatnou odchylkou. Nejde o nulovou souvislost, v datech prostě není co porovnávat.
+
+Er také není procento souvislosti. Korelace nula celá šedesát není dvakrát silnější než nula celá třicet. S rostoucí absolutní hodnotou er se mrak bodů zužuje kolem přímky.
+
+Poslední řádek snímku upozorňuje na častý omyl. Nulové er neznamená, že proměnné spolu nesouvisejí. Pírsonovo er měří jen lineární složku. U obráceného ú bylo minus nula celá patnáct, ačkoli závislost byla silná. Správně řekneme: není patrná lineární souvislost.
+
+Snímek šestnáct.
+
+Kdy je korelace velká? Obecně platná odpověď neexistuje. Proto nepoužíváme slovní pásma slabá, střední a silná korelace, podobně jako u Kouenova dé. Kouen sice navrhl orientační hodnoty nula celá jedna, nula celá tři a nula celá pět, sám ale doporučoval úsudek v kontextu.
+
+Velikost posuzujeme podle účelu a podle toho, co je v oboru obvyklé, jak ukazuje tabulka. V přehledu výzkumů z psychologie práce měla polovina korelací absolutní hodnotu nejvýše nula celá šestnáct a tři čtvrtiny nejvýše nula celá třicet dva. Korelace nula celá třicet by tam byla spíš vysoká.
+
+Pro reliabilitu platí úplně jiná měřítka. Když titíž lidé vyplní stejný dotazník dvakrát, je korelace obou měření jedním z odhadů reliability. Zavedené testy dosahují hodnot nula celá devět i vyšších, nula celá šest by byla nedostatečná. Spíš vysoká by měla být i korelace dokládající validytu, tedy shodu nového dotazníku s osvědčeným měřením nebo s kritériem. Ke každému er se navíc ptáme, jak přesně je odhadnuto. K tomu se vrátíme ve čtvrté části.
+
+Snímek sedmnáct.
+
+Třetí část odpovídá na otázku, co dělat, když hodnoty nejsou měřeny na intervalové škále nebo když vztah sice stále roste, ale ne lineárně. Zavedeme dva koeficienty, které místo hodnot pracují s jejich pořadím: Spírmanův a Kendalův.
+
+Snímek osmnáct.
+
+Studenti často odpovídají na škálách, kde hodnoty vyjadřují jen uspořádání. U třiceti studentů jsme zjistili vnímaný stres dotazníkem od nuly do šestnácti bodů a kvalitu spánku na sedmibodové škále. Jednička znamená velmi špatný spánek, sedmička velmi dobrý. Rozdíl mezi odpověďmi tři a čtyři nemusí znamenat totéž co mezi šesti a sedmi. Víme jen, která odpověď odráží lepší spánek. Jde o ordynální úroveň měření a mnoho studentů má navíc stejnou hodnotu.
+
+V grafu je na vodorovné ose stres, na svislé kvalita spánku. Velikost bodu ukazuje počet studentů a větší body s číslem dvě představují dva studenty. Studenti s vyšším stresem uvádějí spíš horší spánek, ale při stejném stresu se kvalita spánku dost liší.
+
+Snímek devatenáct.
+
+Myšlenka pořadové korelace je jednoduchá. Hodnoty každé proměnné nahradíme jejich pořadím, nejmenší hodnota dostane pořadí jedna, další dvě a tak dále. Souvislost pak počítáme z pořadí.
+
+Mají-li některé hodnoty shodu, dostanou všechny průměrné pořadí, tedy průměr pořadí, která by obsadily, kdyby se lišily. V tabulce mají stres pět dva studenti. Obsadili by pořadí dvě a tři, a oba proto dostanou dvě celé pět. Stejně tak kvalita spánku tři u studentů pět a šest dává oběma pořadí jedna celá pět.
+
+Spírmanův korelační koeficient, značený er s indexem es, je Pírsonův koeficient spočítaný z pořadí. Nejde o nový vzorec, ale o známý výpočet použitý na pořadí. Pro šest studentů z tabulky vychází er es minus nula celá osm set padesát jedna, pro všech třicet studentů minus nula celá čtyřicet osm. Populační hodnotu značíme ró es.
+
+V Excelu převede hodnoty na pořadí funkce rank-tečka-á-vé-gé. Jejími argumenty jsou hodnota, oblast všech hodnot a směr řazení, kde jednička znamená vzestupně. Shodným hodnotám funkce přiřadí průměrné pořadí. Na pořadí pak použijeme funkci korel.
+
+Snímek dvacet.
+
+Druhým důvodem pro pořadový koeficient je tvar vztahu. Levý graf ukazuje dvacet pět lidí. Na vodorovné ose je délka trénynku v hodinách, na svislé reakční doba v milisekundách. Reakční doba zpočátku rychle klesá a pak se ustálí kolem tří set dvaceti až tří set čtyřiceti milisekund. Vztah je monotónní, protože s delším trénynkem reakční doba stále klesá. Body ale nesledují přímku, a Pírsonovo er minus nula celá osmdesát pět proto souvislost podhodnocuje.
+
+Pravý graf ukazuje táž data po převodu na pořadí, od jedné do dvaceti pěti na obou osách. Body leží mnohem blíž klesající přímce. Spírmanův koeficient vychází minus nula celá devadesát jedna. Neměří, jak dobře body sledují přímku, ale jak spolehlivě delší trénynk doprovází kratší reakční dobu, bez ohledu na tvar křivky. Je roven jedné, když s rostoucím iks vždy roste i ypsilon.
+
+Převod na pořadí zachová uspořádání, ale ne vzdálenosti. Velmi vzdálená hodnota dostane jen nejvyšší pořadí, a koeficient proto bývá méně citlivý na odlehlá pozorování. Úplnou ochranou ale není. U intervalových dat s lineárním vztahem bez odlehlých bodů naopak nese Pírsonovo er víc informace, protože využívá i vzdálenosti.
+
+Poslední řádek snímku varuje před častým omylem: data nejsou normální, tak použiji Spírmanův koeficient. Volbu koeficientu neurčuje test normality, ale otázka a data. Správná úvaha zní: zajímá nás, zda vyšší stres doprovází horší spánek, a škála spánku je pořadová, proto zvolíme pořadový koeficient.
+
+Snímek dvacet jedna.
+
+Kendalův korelační koeficient se ptá jinak. Když porovnáme dva lidi, má ten s vyšší hodnotou jedné proměnné vyšší hodnotu i ve druhé?
+
+Vezmeme šest studentů z příkladu úzkosti a výkonu a porovnáme každého s každým. Počet dvojic je počet lidí krát číslo o jedna menší, děleno dvěma. Šest krát pět děleno dvěma dává patnáct dvojic, každou v grafu spojuje úsečka.
+
+Dvojici seřazenou podle obou proměnných stejně nazýváme konkordantní neboli souhlasně seřazenou. Dvojici seřazenou opačně nazýváme dyskordantní neboli opačně seřazenou. Student jedna má úzkost dvanáct a výkon dvacet dva, student dva úzkost osmnáct a výkon dvacet pět. Student dva je vyšší v obou proměnných, dvojice je konkordantní. Student tři má úzkost dvacet a výkon sedmnáct. Oproti studentovi jedna má vyšší úzkost, ale nižší výkon, dvojice je dyskordantní.
+
+Konkordantní jsou jen dvě dvojice, studenti jedna a dva a studenti tři a čtyři, spojené plnými modrými úsečkami. Zbylých třináct dvojic, spojených přerušovanými oranžovými úsečkami, je dyskordantních. Jejich převaha odpovídá záporné souvislosti.
+
+Pozor na záměnu s neshodnými dvojicemi Meknemarova testu z deváté kapitoly, které se anglicky nazývají stejně. Tam šlo o dvě odlišné odpovědi téhož člověka, zde o dva různé lidi, které dvě proměnné seřadí opačně.
+
+Snímek dvacet dva.
+
+Počet konkordantních dvojic značíme en s indexem cé, počet dyskordantních en s indexem dé. Kendalův korelační koeficient, krátce Kendalovo tau, ve své nejjednodušší variantě tau á porovná jejich rozdíl s počtem všech dvojic. Podle vzorce odečteme od počtu konkordantních dvojic počet dyskordantních a rozdíl vydělíme počtem všech dvojic. Dva minus třináct je minus jedenáct a po vydělení patnácti vychází tau á minus nula celá sedm set třicet tři.
+
+Výklad je jednoduchý: jde o rozdíl dvou pravděpodobností. Vybereme-li náhodně dvojici studentů, budou seřazeni opačně s pravděpodobností třináct patnáctin, tedy nula celá osm set šedesát sedm. Souhlasně budou seřazeni s pravděpodobností dvě patnáctiny, tedy nula celá sto třicet tři. První pravděpodobnost je o nula celá sedm set třicet tři vyšší. Hodnota jedna znamená, že všechny dvojice jsou konkordantní, minus jedna, že všechny jsou dyskordantní.
+
+Kendalovo tau značíme řeckým písmenem, ačkoli jde o výběrovou charakteristyku. Je to stejná výjimka jako u chí-kvadrátu a koeficientu fí. Populační hodnotu proto píšeme slovy.
+
+Jak připomíná poslední řádek snímku, dvojic je mnoho, ale nejsou to nová pozorování. Ze třiceti lidí vznikne čtyři sta třicet pět dvojic, informaci ale nese jen třicet lidí. Při zobecňování proto vycházíme z počtu lidí, ne dvojic.
+
+Snímek dvacet tři.
+
+Co s dvojicí, v níž mají oba lidé stejnou hodnotu některé proměnné? Taková dvojice není ani konkordantní, ani dyskordantní. Šest studentů z příkladu stresu a spánku má jednu konkordantní a jedenáct dyskordantních dvojic. Jedna dvojice má shodu ve stresu, což zapisujeme jako té iks rovno jedné. Dvě dvojice mají shodu ve spánku, té ypsilon je tedy dvě.
+
+Tau á by vyšlo minus deset děleno patnácti, tedy minus nula celá šest set šedesát sedm. Ani při dokonale opačném seřazení by ale nedosáhlo minus jedné, protože tři dvojice se shodou nemohou být ani konkordantní, ani dyskordantní. Varianta tau bé proto ve jmenovateli bere pro každou proměnnou počet dvojic, které se v ní liší. Obě čísla zkombinuje geometrickým průměrem.
+
+Ve vzorci je en nula počet všech dvojic, tedy patnáct. Bez dvojice se shodou ve stresu zbude čtrnáct, bez dvou dvojic se shodou ve spánku třináct. Ze součinu čtrnácti a třinácti, tedy ze sto osmdesáti dvou, spočítáme odmocninu a vydělíme jí rozdíl minus deset. Tau bé vychází minus nula celá sedm set čtyřicet jedna.
+
+Bez shod je tau bé rovno tau á. Statystycké programy počítají obvykle tau bé a i v učebnici je to hlavní varianta. Pravděpodobnostní výklad ale platí přesně jen pro tau á.
+
+Tabulka porovnává tři koeficienty na dvou souborech. Kendalův koeficient vychází v absolutní hodnotě obvykle menší, v našich příkladech asi na třech čtvrtinách Spírmanova. U stresu a spánku třiceti studentů je to minus nula celá třicet osm proti minus nula celá čtyřicet osm. Neznamená to, že souvislost podceňuje. Oba měří monotónní souvislost, každý jinou veličinou. Obecný převod mezi nimi neexistuje, a proto ve zprávě vždy uvádíme, který koeficient jsme použili.
+
+Snímek dvacet čtyři.
+
+Dosud jsme koeficienty jen počítali a popisovali jimi data. Čtvrtá část odpovídá na otázku, co nám koeficient z výběru řekne o populaci: zda by souvislost mohla vzniknout náhodou a jak přesně známe její velikost.
+
+Snímek dvacet pět.
+
+Než přejdeme k testům, oddělíme tři kroky. Koeficient lze spočítat pro jakékoli dva sloupce čísel. Zda dobře popisuje data, rozhoduje tvar vztahu v bodovém grafu. A ani dobrý popis výběru nezaručuje, že koeficient popisuje vztah v populaci. K zobecnění potřebujeme výběr, který populaci dobře reprezentuje, a vhodný model.
+
+Záleží přitom na třech okolnostech. Lidé mají být navzájem nezávislí, takže deset týdnů měření téhož studenta nejsou nové případy. Dále záleží na cílové populaci. Výsledek z příležitostného výběru studentů psychologie platí hlavně pro podobné studenty. U korelace to platí zvlášť, protože omezený rozsah hodnot mění i její velikost. A konečně, máme-li data celé populace, která nás zajímá, například celé malé třídy, korelace ji popisuje přímo a interval nepotřebujeme.
+
+Snímek dvacet šest.
+
+Klasický test a interval pro Pírsonovo er vycházejí z modelu dvourozměrného normálního rozdělení, kterému se říká též bivariační. Mrak dvojic hodnot v populaci má tvar elipsy, nejhustší uprostřed a řídnoucí k okrajům. Levý graf ukazuje čtyři sta dvojic z takové populace a obě osy jsou v zed-skórech.
+
+Každá proměnná má v modelu normální rozdělení. Navíc pro každou pevnou hodnotu jedné proměnné má druhá normální rozdělení se stejnou směrodatnou odchylkou. Normalita každé proměnné zvlášť proto nestačí. Obě proměnné mohou být normální, a jejich společný mrak přesto může mít jiný tvar.
+
+Z grafu posoudíme dvě vlastnosti modelu. První je linearita: znatelné zakřivení mraku ukazuje, že předpoklad lineárního vztahu neplatí. Druhou je stejná variabilita: mrak je ve svislém směru všude přibližně stejně široký.
+
+Stejné šířce mraku ve svislém směru se říká homoskedastycita. Mění-li se šířka mraku podél vodorovné osy, mluvíme o heteroskedastycitě. V pravém grafu se mrak rozšiřuje doprava jako vějíř, rozptýlenost ypsilon tedy roste s iks. Heteroskedastycita ale nemusí mít tvar vějíře. Mrak se může také zužovat nebo být širší uprostřed než na okrajích.
+
+Při heteroskedastycitě zůstává klasický test platným testem nezávislosti obou proměnných. Jako test nulové korelace už ale spolehlivý není. Rozdíl mezi nezávislostí a nulovou korelací vysvětlíme u permutačního testu. Stejně jako u té-testů nerozhodujeme podle testu normality, ale podle grafu, velikosti výběru a povahy proměnných.
+
+Snímek dvacet sedm.
+
+Stejně jako průměr kolísá mezi výběry i korelace. Histogram ukazuje Pírsonovo er v deseti tisících výběrech po dvaceti lidech z modelové populace, v níž je korelace nulová, tedy ró je rovno nule. Na vodorovné ose je výběrové er, na svislé počet výběrů.
+
+Rozdělení je souměrné kolem nuly. Prostředních devadesát pět procent výběrových korelací leží mezi minus nula celá čtyřicet pět a nula celá čtyřicet tři, jak ukazují přerušované čáry. I v populaci bez jakékoli souvislosti tedy u dvaceti lidí snadno vznikne korelace kolem plus nebo minus nula celá tři.
+
+Snímek dvacet osm.
+
+Vypovídá souvislost úzkosti a výkonu u čtyřiceti studentů o populaci, nebo mohla vzniknout náhodou? Nulová hypotéza zní, že ró je rovno nule, alternatyvní hypotéza, že je různé od nuly. Ve výběru vyšlo er minus nula celá pět set dvacet tři.
+
+Za platnosti modelu a nulové hypotézy má statystyka té ze snímku té-rozdělení s en minus dva stupni volnosti, protože odhadujeme dva průměry. Ve vzorci vynásobíme er odmocninou z en minus dva a vydělíme odmocninou z rozdílu jedna minus er na druhou. Čitatel roste s velikostí korelace i výběru, jmenovatel se zmenšuje, když se absolutní hodnota er blíží jedné. Pro naše data vynásobíme korelaci odmocninou z třiceti osmi a vydělíme jmenovatelem nula celá osm set padesát dva. Vychází té minus tři celé sedmdesát devět s třiceti osmi stupni volnosti. Oboustranná pé-hodnota je nula celá nula nula nula pět. V Excelu ji vrátí funkce té-tečka-dyst-tečka-dva-té.
+
+Rozhodnutí testu: na hladině nula celá nula pět nulovou hypotézu zamítáme. Věcná interpretace: v populaci, kterou výběr reprezentuje, vyšší úzkost před testem nejspíš doprovází nižší výkon. O příčině test nic neříká. Obě proměnné může ovlivňovat společná příčina, například nedostatečná příprava.
+
+Pé-hodnota závisí i na velikosti výběru. Poslední řádek snímku ukazuje, že korelace nula celá patnáct má u padesáti lidí pé-hodnotu nula celá třicet, ale u tisíce lidí menší než nula celá nula nula jedna. Malá pé-hodnota tedy neznamená velkou souvislost. Pro posouzení velikosti a nejistoty potřebujeme interval.
+
+Snímek dvacet devět.
+
+Interval ve tvaru odhad plus minus kvantyl krát směrodatná chyba ze sedmé kapitoly pro er přímo použít nelze. Histogram ukazuje proč. Je to opět deset tisíc výběrů po dvaceti lidech, tentokrát z populace s korelací ró rovnou nula celá osm, kterou označuje oranžová čára.
+
+Prostředních devadesát pět procent výběrových korelací leží mezi nula celá padesát sedm a nula celá devadesát dva. Rozdělení je zešikmené doleva. Korelace nemůže překročit jedničku, hodnoty se proto hromadí pod touto hranicí a delší chvost se táhne směrem k nule. Souměrný interval kolem pozorovaného er by tuto šikmost nerespektoval.
+
+Snímek třicet.
+
+Řešení našel Fišer. Korelaci převedeme pomocí přirozeného logaritmu, který známe z poměru šancí, v Excelu funkcí el-en. Převedenou hodnotu značíme zed s indexem er a převodu říkáme Fišerova transformace. Podle vzorce k jedničce přičteme er, výsledek vydělíme rozdílem jedna minus er, z podílu spočítáme přirozený logaritmus a vynásobíme ho jednou polovinou.
+
+Graf ukazuje převodní křivku. Na vodorovné ose je korelace er od minus jedné do jedné, na svislé převedená hodnota zed er. U nuly křivka téměř kopíruje tečkovanou úhlopříčku, takže korelace blízké nule se téměř nezmění. Hodnoty blízké minus jedné nebo jedné se naopak rozprostřou daleko od nuly. Transformace tedy natahuje stupnici u krajů. V našem příkladu se er minus nula celá pět set dvacet tři převede na zed er minus nula celá pět set osmdesát jedna. Korelace nula celá osm se převede na jedna celá nula devadesát devět.
+
+Zed er nezaměňujte se zed-skórem ani s testovou statystykou zed. Jde jen o převedenou korelaci. V Excelu převod provede funkce fišer a zpětný převod funkce fišer-inv.
+
+Snímek třicet jedna.
+
+Histogram ukazuje tytéž výběrové korelace pro ró rovno nula celá osm jako na předminulém snímku, tentokrát po Fišerově transformaci. Šikmost zmizela. Hodnoty nahloučené pod jedničkou se rozprostřely a rozdělení je téměř souměrné. Překrytá křivka je normální rozdělení se směrodatnou chybou jedna děleno odmocninou ze sedmnácti, tedy z en minus tři pro en rovno dvaceti.
+
+Převedená korelace zed er má přibližně normální rozdělení se směrodatnou chybou jedna děleno odmocninou z en minus tři, a to pro jakoukoli populační korelaci. Na převedené stupnici proto můžeme použít obvyklý interval odhad plus minus kvantyl krát směrodatná chyba. Jak přesně, ukáže následující snímek.
+
+Snímek třicet dva.
+
+Interval spočítáme ve třech krocích. Nejprve převedeme er minus nula celá pět set dvacet tři na zed er minus nula celá pět set osmdesát jedna, v Excelu funkcí fišer.
+
+Ve druhém kroku sestrojíme interval na převedené stupnici. Směrodatná chyba je jedna děleno odmocninou z třiceti sedmi, tedy nula celá sto šedesát čtyři. Vynásobíme ji kvantylem jedna celá devadesát šest a dostaneme polovinu šířky nula celá tři sta dvacet dva. Tu od hodnoty minus nula celá pět set osmdesát jedna odečteme a přičteme. Interval sahá od minus nula celá devět set tři do minus nula celá dvě stě padesát devět.
+
+Ve třetím kroku převedeme meze zpět na korelace funkcí fišer-inv. Devadesátipětiprocentní interval pro korelaci sahá od minus nula celá sedmdesát dva do minus nula celá dvacet pět.
+
+Interval není kolem minus nula celá padesát dva souměrný. K nule sahá o nula celá dvacet sedm, k minus jedné jen o nula celá dvacet. To je důsledek šikmosti rozdělení er. Fišerův interval je přibližný a spoléhá na model dvourozměrného normálního rozdělení. To, zda interval obsahuje nulu, se proto nemusí vždy přesně shodovat s výsledkem té-testu.
+
+Věcná interpretace: s daty je slučitelná zřetelně záporná populační korelace. I horní mez minus nula celá dvacet pět znamená, že souvislost není zanedbatelně malá. Její přesná velikost ale zůstává nejistá.
+
+Snímek třicet tři.
+
+Pé-hodnota u korelace se téměř vždy vztahuje k nulové hypotéze, že ró je rovno nule, i když to autoři neuvedou. Taková hypotéza je ale někdy bezcenná.
+
+První příklad se týká reliability. Korelace opakovaného měření dotazníku úzkosti u padesáti lidí je nula celá osmdesát dva, s pé-hodnotou menší než nula celá nula nula jedna. Že dotazník souvisí sám se sebou, je ale samozřejmé. Důležité je, zda je reliabilita dostatečná, a na to odpovídá interval od nula celá sedmdesát do nula celá osmdesát devět.
+
+Druhý příklad se týká validyty. V literatuře je popsána nová škála vůdcovství, která u devadesáti dvou studentů korelovala s osvědčenou škálou nula celá třicet osm, s pé-hodnotou menší než nula celá nula jedna. Autoři z toho vyvodili, že je validní. Interval od nula celá devatenáct do nula celá padesát čtyři ale připouští korelaci kolem nula celá dvě. To je pro doklad validyty velmi málo a i horní mez je spíš nízká.
+
+Statystycky významná korelace tedy ještě není dostatečně velká. U reliability a validyty porovnáváme interval s hodnotami potřebnými pro daný účel, ne s nulou.
+
+Snímek třicet čtyři.
+
+Pro pořadové koeficienty nemáme tak jednoduchý model jako pro Pírsonovo er. Ukážeme proto postup bez předpokladu o tvaru rozdělení. Zda mohla souvislost vzniknout náhodou, zjistíme opakovaným přeskupením dat.
+
+Kdyby stres a spánek nesouvisely, bylo by jedno, ke kterému studentovi patří která hodnota spánku. Hodnoty stresu proto ponecháme a hodnoty spánku mezi studenty náhodně přeskupíme. Obě rozdělení zůstanou beze změny, mění se jen přiřazení.
+
+Tabulka to ukazuje na šesti studentech. Sloupec Pozorováno obsahuje skutečné hodnoty spánku, sloupce Á, Bé a Cé tři přeskupení týchž hodnot. Poslední řádek uvádí tau bé. Pozorovaná hodnota je minus nula celá sedm set čtyřicet jedna. Přeskupení Á dává dokonce silnější souvislost, minus nula celá osm set osmdesát devět. Bé dává nulu a Cé kladnou hodnotu nula celá tři sta sedmdesát jedna. I náhodné přiřazení tedy může vytvořit výraznou souvislost.
+
+Permutační test proto počítá pé-hodnotu jako podíl přeskupení, v nichž je koeficient alespoň tak vzdálený od nuly jako pozorovaný. Permutace je uspořádání všech prvků, jak víme z páté kapitoly.
+
+Snímek třicet pět.
+
+Pro šest studentů existuje šest faktoriál, tedy sedm set dvacet přiřazení, a můžeme projít všechna. Na vodorovné ose sloupcového grafu je tau bé, na svislé počet přiřazení, v nichž tato hodnota vyjde. Rozdělení je souměrné kolem nuly, jak čekáme, když hodnoty k sobě nepatří. Nejvyšší sloupec v nule odpovídá devadesáti šesti přiřazením.
+
+Pozorované tau bé je minus nula celá sedm set čtyřicet jedna. Hodnoty stejně nebo více vzdálené od nuly, v obou směrech, ukazují oranžové sloupce na okrajích. Je to osm plus šestnáct plus šestnáct plus osm, tedy čtyřicet osm přiřazení. Přesná oboustranná pé-hodnota je čtyřicet osm děleno sedmi sty dvaceti, tedy nula celá nula šedesát sedm. Pro Spírmanův koeficient vychází stejně.
+
+Rozhodnutí testu: na hladině nula celá nula pět nulovou hypotézu nezamítáme. Věcně: souvislost je u šesti studentů silná, ale tak malý výběr nestačí, abychom vyloučili náhodu. Nezamítnutí neznamená, že proměnné nesouvisejí.
+
+Snímek třicet šest.
+
+Pro třicet studentů je přiřazení třicet faktoriál, číslo s třiceti třemi číslicemi. Všechna projít nelze, a proto vezmeme náhodný výběr přeskupení, stejně jako u simulované pé-hodnoty v deváté kapitole. V doprovodném sešitu jich je tisíc devět set devadesát devět.
+
+Ve vzorci na snímku je velké bé počet přeskupení a ká počet přeskupení, v nichž je koeficient v absolutní hodnotě alespoň stejně velký jako pozorovaný. K oběma číslům přičteme jedničku a první vydělíme druhým. Jednička započítá i pozorované přiřazení, které je také jedním z možných, a pé-hodnota tak nikdy nevyjde nulová.
+
+Histogram ukazuje hodnoty tau bé po přeskupení a jejich rozdělení je souměrné kolem nuly. Plná oranžová čára označuje pozorovanou hodnotu minus nula celá třicet osm daleko vlevo, přerušovaná zrcadlovou hodnotu nula celá třicet osm. Stejně nebo více vzdálených od nuly je jen devět přeskupení. Pé-hodnota je deset děleno dvěma tisíci, tedy nula celá nula nula pět, pro Spírmanův koeficient nula celá nula nula sedm.
+
+Rozhodnutí testu: nulovou hypotézu nezávislosti zamítáme. Věcně: studenti s vyšším stresem uvádějí spíš horší spánek. Tak silná souvislost by za nezávislosti vznikla jen vzácně.
+
+Přeskupovat smíme jen tehdy, když nezáleží na tom, kdo má kterou hodnotu, tedy při nezávislosti. Nulovou hypotézou permutačního testu je proto nezávislost, ne jen nulová korelace. Proměnné s nulovou korelací totiž nemusí být nezávislé, jak ukázalo obrácené ú. Nezamítnutí nezávislost nedokazuje, protože test je citlivý hlavně na monotónní souvislost.
+
+S náhodným výběrem přeskupení vyjde výsledek pokaždé mírně jinak. S devíti tisíci devíti sty devadesáti devíti přeskupeními vychází pro tau bé nula celá nula nula čtyřicet osm. Rozdíly jsou až ve třetím desetinném místě a rozhodnutí nemění.
+
+Snímek třicet sedm.
+
+Permutační test říká, zda by souvislost mohla vzniknout při nezávislosti. Neříká ale, jak velký je koeficient v populaci a jak přesně jej známe. K tomu potřebujeme interval spolehlivosti, který získáme převzorkováním. Tak souhrnně označujeme postupy, které z pozorovaných dat opakovaně vytvářejí nové soubory. Patří k nim permutační test i bútstrep.
+
+Interval se opírá o to, jak by koeficient kolísal, kdybychom výběr opakovali. Další výběry nemáme, ale náš výběr nese o populaci nejlepší dostupnou informaci. Bútstrep proto zachází s výběrem, jako by to byla populace.
+
+Z našich třiceti studentů proto znovu a znovu losujeme třicet studentů s vracením. Každý může být vylosován jednou, víckrát, nebo vůbec. Každý takový bútstrepový výběr dá jinou hodnotu koeficientu. Bez vracení bychom dostali pokaždé tytéž studenty a koeficient by se neměnil. Losujeme celé dvojice, tedy studenty s oběma hodnotami, a tím souvislost zachováme. Kdybychom losovali stres a spánek zvlášť, souvislost bychom zrušili. Pořadí se v každém bútstrepovém výběru počítají znovu.
+
+Tabulka obě metody srovnává. Permutační test přeskupuje hodnoty jedné proměnné, napodobuje svět bez souvislosti a dává pé-hodnotu. Bútstrep losuje celé dvojice s vracením, napodobuje opakování výzkumu a dává interval spolehlivosti.
+
+Snímek třicet osm.
+
+Percentylový bútstrepový interval má dolní mez v percentylu dvě celé pět a horní mez v percentylu devadesát sedm celých pět bútstrepových hodnot. Mezi nimi leží prostředních devadesát pět procent hodnot. V Excelu je vrátí funkce percentyl-tečka-ink.
+
+Histogram ukazuje tau bé v tisíci devíti stech devadesáti devíti bútstrepových výběrech. Vrchol leží poblíž pozorované hodnoty minus nula celá třicet osm, kterou označuje oranžová čára. Modré přerušované čáry vyznačují meze intervalu, od minus nula celá šedesát jedna do minus nula celá deset. Pro Spírmanův koeficient je interval od minus nula celá sedmdesát tři do minus nula celá třináct. Věcně: s daty je slučitelná záporná souvislost stresu a spánku, ale její velikost odhadujeme jen hrubě.
+
+Interval závisí i na tom, které výběry náhodně padly. S devíti tisíci devíti sty devadesáti devíti opakováními vychází pro tau bé interval od minus nula celá šedesát tři do minus nula celá deset. Simulační kolísání je malé, ale nenulové, a ve zprávě proto uvádíme počet opakování.
+
+Bútstrep není bez předpokladů. Potřebuje nezávislé případy a výběr, který populaci dobře zastupuje. Nevhodný výběr bútstrep neopraví. U velmi malých výběrů, například deseti lidí, vycházejí intervaly tak široké, že o velikosti souvislosti téměř nic neříkají.
+
+Častým omylem je považovat interval bez nuly za provedený test nezávislosti. Interval a test odpovídají na různé otázky a jejich závěry se obvykle, ale ne vždy shodují. Proto uvádíme obojí.
+
+Snímek třicet devět.
+
+Korelace nezávisí jen na tom, jak spolu proměnné souvisejí, ale i na tom, koho jsme změřili a jak. Pátá část ukáže situace, kvůli nimž se korelace ve výběru liší od té, která nás zajímá. Potom shrne, jak zvolit postup a sdělit výsledek.
+
+Snímek čtyřicet.
+
+Začneme odlehlým pozorováním. Bod daleko od obou průměrů má velké odchylky v obou proměnných, a tedy velký součin odchylek. V malém souboru pak může korelaci dominovat.
+
+Záleží na tom, v čem je pozorování neobvyklé. Graf vlevo nahoře ukazuje výchozí soubor dvaceti modrých bodů s kladnou souvislostí. Pírsonovo er je nula celá šedesát sedm, Spírmanův koeficient nula celá šedesát šest. Ve zbylých třech grafech přidáme vždy jeden oranžový bod.
+
+V grafu vpravo nahoře má bod Á velmi vysokou hodnotu iks, ale leží vpravo nahoře, tam, kam vztah přirozeně pokračuje. Jeho součin odchylek je velký a kladný, a souvislost proto zesílí. Pírsonovo er vzroste z nula celá šedesát sedm na nula celá sedmdesát šest, Spírmanův koeficient z nula celá šedesát šest na nula celá sedmdesát.
+
+Krajní hodnota sama o sobě korelaci nezkazí. Rozhoduje, kde leží vůči trendu ostatních bodů. Výsledek ale na tomto jediném bodě stojí mnohem víc než na kterémkoli jiném.
+
+V grafu vlevo dole má bod Bé hodnoty iks i ypsilon v obvyklém rozsahu. Při pohledu na každou proměnnou zvlášť bychom si ho nevšimli. Neobvyklá je až jejich kombinace: vysoké iks s nízkým ypsilon jde proti směru vztahu. Pírsonovo er proto oslabí z nula celá šedesát sedm na nula celá padesát, Spírmanův koeficient je nula celá padesát jedna.
+
+Proto nestačí prohlížet každou proměnnou zvlášť, například v krabicovém grafu. Pozorování neobvyklé jen svou kombinací hodnot odhalí až bodový graf.
+
+V grafu vpravo dole leží bod Cé daleko vpravo dole. Je krajní v obou proměnných a zároveň leží proti směru vztahu. Takový bod může Pírsonovu korelaci úplně zrušit: er klesne z nula celá šedesát sedm na minus nula celá nula tři. Pořadové koeficienty se změní méně. Spírmanův klesne na nula celá čtyřicet tři, Kendalovo tau bé z nula celá padesát dva na nula celá třicet sedm.
+
+Pořadové koeficienty jsou tedy vůči odlehlým pozorováním odolnější, ale ne imunní. U velmi malého souboru může i jedna vzdálená dvojice změnit pořadí mnoha dalších.
+
+Snímek čtyřicet jedna.
+
+Představme si, že při přepisu dat čtyřiceti studentů někdo prvnímu studentovi omylem zapíše výkon tři sta místo šestnácti bodů. Pírsonovo er se změní z minus nula celá padesát dva na nula celá nula jedna, Spírmanův koeficient jen z minus nula celá padesát pět na minus nula celá čtyřicet devět. Chybná hodnota totiž dostane jen nejvyšší pořadí.
+
+Cílem není odlehlá pozorování najít a odstranit, ale porozumět jejich vlivu. Snímek uvádí tři kroky. Nejprve zjistíme původ pozorování a chybu v datech, jako je tři sta bodů v testu s maximem třicet, opravíme. Skutečnou hodnotu nemažeme jen proto, že kazí výsledek, protože může nést důležitou informaci o zkoumaných lidech. A provedeme analýzu citlivosti, tedy spočítáme výsledek s pozorováním i bez něj a uvedeme obojí. Shodují-li se závěry, výsledek na jednom bodě nestojí. Liší-li se, čtenář to musí vědět. Analýza citlivosti neslouží k výběru lepšího výsledku.
+
+Snímek čtyřicet dva.
+
+Fakulta chce vědět, jak dobře přijímací test předpovídá výsledky v prvním ročníku. Výsledky ale zná jen u přijatých uchazečů s vysokým skóre. V levém grafu je na vodorovné ose přijímací test, na svislé výsledky v prvním ročníku. Svislá přerušovaná čára leží u sto šesti bodů a modré body vpravo od ní jsou přijatí. Korelace mezi všemi dvěma sty uchazeči je nula celá padesát šest, mezi šedesáti dvěma přijatými jen nula celá třicet sedm.
+
+Test přitom u přijatých nefunguje hůř. V úzkém rozsahu hodnot je méně co vysvětlovat a převáží náhodné kolísání výsledků. Tomuto jevu říkáme omezení rozsahu. Korelaci obvykle zmenší, může ji ale i zvětšit, například když odstraní zakřivenou část vztahu. Hlavně se mění populace, ke které výsledek patří. Korelace mezi přijatými popisuje přijaté, ne všechny uchazeče.
+
+Opačný účinek má výběr krajních skupin. Do studyje zařadíme jen nejslabší a nejsilnější uchazeče, v prostředním grafu šedesát čtyři oranžové body na levém a pravém okraji. Korelace vzroste na nula celá sedmdesát dva, ačkoli se vztah v populaci vůbec nezměnil. Výběr krajních skupin uměle zvětší rozptyl proměnné iks. Studyje s krajními skupinami proto souvislost v běžné populaci přeceňují.
+
+Pravý graf ukazuje dvě třídy. Na vodorovné ose je slovní zásoba, na svislé rychlost čtení ve slovech za minutu. Kolečka patří mladší třídě, trojúhelníky starší. Uvnitř tříd slovní zásoba s rychlostí čtení téměř nesouvisí, korelace jsou minus nula celá dvacet a nula celá nula devět. Starší děti ale mají v průměru větší slovní zásobu i rychlejší čtení, a po sloučení obou tříd proto vychází korelace nula celá šedesát šest.
+
+Korelace sloučených dat tu vypovídá hlavně o rozdílu mezi skupinami, ne o vztahu u jednotlivých dětí. Oddělené skupiny jsme už zmínili mezi zvláštnostmi, které v bodovém grafu hledáme. Sloučení skupin může souvislost vytvořit, zesílit, zeslabit i obrátit. Liší-li se v datech nějaká skupina v obou proměnných, vyplatí se korelaci spočítat i uvnitř skupin.
+
+Snímek čtyřicet tři.
+
+Žádné psychologické měření není přesné. Nahodilá chyba měření, tedy nízká reliabilita, přidává k naměřeným hodnotám šum, který s ničím nesouvisí.
+
+Hodnotu, kterou by měření ukázalo bez nahodilé chyby, nazýváme pravý skór. Je to pojem modelu měření, nikoli skutečně naměřená hodnota. Levý graf ukazuje simulaci dvou set lidí. Na osách jsou jejich pravé skóry ve dvou proměnných s korelací nula celá šedesát dva. Mrak je zřetelně protáhlý a poměrně úzký.
+
+V pravém grafu jsou tíž lidé změřeni s nahodilou chybou a reliabilita obou měření je nula celá šest. Na osách jsou naměřené skóry. Mrak je širší a méně zřetelně stoupá. Korelace klesla na nula celá třicet pět, ačkoli vztah pravých skórů se nezměnil.
+
+Jsou-li chyby obou měření nahodilé a navzájem nezávislé, bývá korelace naměřených skórů v absolutní hodnotě nižší než korelace pravých skórů. Šum totiž zvětšuje rozptýlenost obou proměnných, ale k jejich společnému kolísání nic nepřidává. Tomuto oslabení korelace se říká atenuace.
+
+Nízká korelace dvou dotazníků proto ještě neznamená, že spolu měřené vlastnosti souvisejí slabě. Může odrážet i nízkou reliabilitu. Jak lze oslabení odhadnout a opravit, ukazuje nepovinné rozšíření kapitoly. Spolehlivé měření je ale vždy lepší cestou než dodatečná oprava.
+
+Snímek čtyřicet čtyři.
+
+Dva hodnotitelé bodovali osm esejí od nuly do dvaceti pěti bodů. Na vodorovné ose je hodnocení hodnotitelky Á, na svislé hodnotitele Bé. Hodnocení korelují nula celá devadesát sedm, hodnotitel Bé ale dává každé eseji o tři až pět bodů víc. Průměry jsou třináct celých pět a sedmnáct celých pět bodu. Body leží těsně podél přímky, ale všechny nad přerušovanou čarou shodných hodnot.
+
+Vysoká korelace říká, že oba seřadili eseje téměř stejně. O tom, zda dávají stejné body, neříká nic, protože Pírsonovo er se při posunu hodnot ani při jejich vynásobení kladným číslem nemění. Korelace tedy informuje o relatyvní shodě, tedy o stejném vzájemném postavení esejí. Neinformuje o absolutní shodě, tedy o stejných hodnotách.
+
+Kdybychom potřebovali shodu v bodech, například kvůli hranici pro splnění, museli bychom porovnat i rozdíly hodnot. Totéž platí pro dvě metody měření. Vysoká korelace nedokazuje, že je lze zaměnit.
+
+Snímek čtyřicet pět.
+
+Pírsonovo er lze spočítat i tehdy, když jedna nebo obě proměnné mají jen dvě hodnoty. Takovým proměnným říkáme dychotomické.
+
+V osmé kapitole jsme porovnávali pozornost třiceti studentů po běžném a dvanácti po krátkém spánku, s průměry padesát a čtyřicet dva bodů. Skupiny označíme kódy, nulou běžný a jedničkou krátký spánek. Pírsonova korelace kódu skupiny se skóre se nazývá bodově biseriální korelace. Značí se er s indexem pé bé a vychází minus nula celá třicet pět. Znaménko jen říká, že skupina s vyšším kódem má nižší průměr. Při opačném kódování by vyšlo plus nula celá třicet pět.
+
+Test nulové korelace je přesně klasický té-test dvou nezávislých skupin. Statystyka té vychází dvě celé třicet čtyři se čtyřiceti stupni volnosti, stejně jako v osmé kapitole. Výrok, že se skupiny liší průměrem, a výrok, že skóre souvisí se skupinou, jsou dvě formulace téže otázky.
+
+Jsou-li dychotomické obě proměnné, je korelace kódů rovna koeficientu fí z deváté kapitoly. Pro tabulku dvou set studentů s pohlavím a zvýšeným stresem vychází nula celá sto pět. Výpočet je ve všech případech stejný, mění se výklad. U dvou intervalových proměnných jde o lineární souvislost, u jedné dychotomické o rozdíl průměrů skupin a u dvou dychotomických o souvislost v tabulce dva krát dva.
+
+Snímek čtyřicet šest.
+
+Tabulka shrnuje volbu koeficientu a inferenčního postupu. Volíme podle otázky, úrovně měření a grafu, ne podle toho, co vyjde nejlépe. Kdybychom spočítali všechny tři koeficienty a uvedli ten s nejnižší pé-hodnotou, zvětšili bychom pravděpodobnost chyby prvního druhu, podobně jako při opakovaném testování.
+
+První řádek patří lineární souvislosti dvou intervalových proměnných, kdy graf ukazuje přibližně lineární vztah bez odlehlých bodů a s podobnou variabilitou. Použijeme Pírsonovo er, té-test s en minus dva stupni volnosti a Fišerův interval. Druhý řádek patří monotónní souvislosti, pořadovým datům nebo nestejně rychlému růstu. Použijeme Spírmanův koeficient nebo Kendalovo tau bé, permutační test nezávislosti a percentylový bútstrepový interval. U pořadových dat s mnoha shodami se podle třetího řádku hodí tau bé, protože má výklad přes dvojice.
+
+Poslední dva řádky popisují situace, kdy koeficient nestačí. Mění-li vztah směr, jako u obráceného ú, žádný koeficient jej nepopíše a popíšeme tvar vztahu. A jde-li o shodu dvou hodnotitelů nebo metod v hodnotách, musíme porovnat i rozdíly.
+
+Snímek čtyřicet sedm.
+
+Poslední snímek ukazuje zprávu pro Pírsonovo er podle normy á-pé-á, s nulou před desetinnou čárkou. Obsahuje počet úplných dvojic, tedy čtyřicet studentů, a slovní popis: vyšší úzkost souvisela s nižším výkonem. Dále koeficient minus nula celá padesát dva, za jehož písmenem je v závorce počet stupňů volnosti, třicet osm. Následuje devadesátipětiprocentní interval od minus nula celá sedmdesát dva do minus nula celá dvacet pět, pé-hodnota menší než nula celá nula nula jedna a metoda intervalu, Fišerova transformace. Na konci je věcné omezení: ze studyje nelze usuzovat, že úzkost výkon zhoršuje.
+
+U pořadového koeficientu by zpráva uvedla Spírmanovo er es, percentylový bútstrepový interval s počtem opakování a permutační test nezávislosti. U permutačního testu vždy pojmenujeme testovanou hypotézu a počet přeskupení.
+
+Při více proměnných uvádíme korelace všech dvojic v korelační matici, a to i s počty lidí, protože se kvůli chybějícím hodnotám mohou lišit. Hvězdičky u korelací problém mnoha testů neřeší, víc řeknou intervaly.
+
+Zvýrazněná věta dole připomíná to nejdůležitější: souvislost sama nedokládá příčinu. Úzkost může výkon zhoršovat, horší příprava může vyvolávat úzkost i horší výkon, nebo obojí může ovlivňovat třetí proměnná. O kauzálním závěru rozhoduje uspořádání studyje, především náhodné přiřazení k podmínkám. Kdybychom studentům náhodně přidělili počet relaxačních cvičení, mohli bychom jejich souvislost s úzkostí vyložit kauzálně, i když bychom ji vyjádřili korelačním koeficientem. Tím končí výkladová část prezentace.
