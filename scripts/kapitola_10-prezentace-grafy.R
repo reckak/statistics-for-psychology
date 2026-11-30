@@ -44,18 +44,10 @@ slide_png('spanek-k8', {
   pts(d$bezny, d$kratky, cex = 1.7)
   fl_title(main = paste0('12 studentů: *r* = ', num(ch10_k8_r), ', průměrná změna −3,5 bodu'))
 })
-# Slides 6-8 show several forms of relationship side by side. Slide 6 needs a clearly linear cloud; the chapter's
-# 'kladny' panel happens to curve upwards, so the presentation uses its own authored data (seed 62022, chosen for a
-# negligible quadratic term). The negative linear and the decreasing monotonic clouds mirror Y of the positive ones
-# (same x and noise), so they have exactly the opposite r and r_s. The U cloud is new authored data (seed 62023);
-# the inverted U is the chapter's panel.
-set.seed(62022)
-lin <- local({ x <- runif(60, 0, 10); data.frame(x = x, y = 2 + .6 * x + rnorm(60, 0, 1.3)) })
-set.seed(62023)
-U <- local({ x <- runif(60, 0, 10); data.frame(x = x, y = 2 + .3 * (x - 5)^2 + rnorm(60, 0, .9)) })
-forms <- list(kladny = lin, zaporny = transform(lin, y = 12 - y), monotonni = ch10_forms$monotonni,
-              monotonni_kles = transform(ch10_forms$monotonni, y = 11 - y), obraceneU = ch10_forms$obraceneU,
-              U = U)
+# Slides 6-8 show several forms of relationship side by side; the data are the chapter's (scripts/kapitola_10.R,
+# section 7): the linear cloud with seed 62022, its mirror image, the monotonic cloud and its mirror image, the
+# inverted U and the U cloud (seed 62023).
+forms <- ch10_forms[c('kladny', 'zaporny', 'monotonni', 'monotonni_kles', 'obraceneU', 'U')]
 forms_r <- sapply(forms, function(d) c(r = cor(d$x, d$y), rs = cor(d$x, d$y, method = 'spearman')))
 print(round(forms_r, 3)) # slides 6-8
 form_panel <- function(k, label) {

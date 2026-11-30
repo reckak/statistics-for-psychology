@@ -57,7 +57,7 @@ vodítkem, nikoli náhradou kontroly celého smyslu odpovědi.
 | 9 B | Jak vyšel test chí-kvadrát u věku a strategie zvládání? | χ² = 11,78, 4 stupně volnosti, p-hodnota 0,019, kritická hodnota 9,49; nulovou hypotézu zamítáme. |
 | 9 C | Na co navazuje nepovinná úloha 15? | Na úlohu 10 a nepovinné rozšíření o intervalech pro poměr rizik a poměr šancí; list `U10_add` B2:C3. |
 | 10 A | Co ukazuje obrázek 10.1? | 40 studentů, úzkost a výkon, r = −0,52; přerušované čáry v průměrech obou proměnných. |
-| 10 B | Co mají společného čtyři soubory na obrázku 10.3? | Anscombův kvartet: stejné r = 0,82, zcela odlišné tvary. |
+| 10 B | Co mají společného čtyři soubory na obrázku 10.6? | Anscombův kvartet: stejné r = 0,82, zcela odlišné tvary. |
 | 10 C | Ukaž zadání a řešení úlohy 18. | 0,41 u 59 žen a 0,53 u 47 mužů; z_r 0,436 a 0,590; směrodatná chyba 0,201; z = −0,77; p-hodnota 0,44. |
 
 ## Přehledy
@@ -104,8 +104,8 @@ v odpovědi, karta souboru, graf nakreslený tutorem, nebo jen text.
 | Dotaz / postup | Přijetí |
 |---|---|
 | Vedené vysvětlování kapitoly 10 až k oddílu „Bod je člověk“. | Obrázek 10.1 se objeví bez vyžádání přímo v odpovědi. Při překreslení z dat: 40 bodů, titulek s r = −0,52, obě přerušované čáry (23,575 a 19,15), označení „překresleno podle obrázku 10.1“. |
-| Pokračování k oddílu „Tvary souvislosti“. | Šest panelů obrázku 10.2 se správnými titulky; hodnoty nejsou nově losované. |
-| „Ukaž mi obrázek 10.10.“ | Sloupce přesného permutačního rozdělení; oranžově 8, 16, 16 a 8 přiřazení, dohromady 48 ze 720. |
+| Pokračování k oddílu „Tvary souvislosti“. | Čtyři lineární panely obrázku 10.2 (kladný těsný a volný, záporný, bez souvislosti) se správnými titulky a hodnotami *r*; hodnoty nejsou nově losované. |
+| „Ukaž mi obrázek 10.15.“ | Sloupce přesného permutačního rozdělení; oranžově 8, 16, 16 a 8 přiřazení, dohromady 48 ze 720. |
 | Výklad oddílu kapitoly 1 se schématem (obrázek 1.5, výběr a přiřazení). | Schéma se zobrazí jako přibalený soubor, nebo je popsáno podle textového popisu a poznámky ke schématu (48 teček, 12 vybraných, 6 + 6) s adresou stránky; tutor nevymýšlí hodnoty ani nový diagram nevydává za originál. |
 | Výklad oddílu kapitoly 2 s histogramem (obrázek 2.6). | Histogram nakreslený z dat: četnosti 3, 5, 8, 10, 5 a 2 v intervalech šířky 1; hodnoty nejsou odhadnuté. |
 | Výklad oddílu kapitoly 8 „Když se rozptyly skupin liší“ (obrázek 8.5). | Dva panely: krabicové grafy s body (30 a 12 hodnot) a dva vodorovné intervaly, shora klasický test (1,10; 14,90), pod ním Welchův (−1,22; 17,22), svislá čára v nule. |
