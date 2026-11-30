@@ -9,6 +9,112 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-kapitoly-10"></a>
+
+## 2026-11-30 — Prezentace ke kapitole 10, sešity a scénář zvukového doprovodu
+
+Vytvořeny soubory v `presentations/kapitola_10/`: `kapitola_10_korelace.pptx` (67 slidů) a jeho PDF,
+`kapitola_10_poznamky.docx`, `kapitola_10_korelace_cviceni.xlsx`, `kapitola_10_korelace_cviceni_grafy.pdf`,
+`kapitola_10_korelace_vyklad.xlsx` a scénář pro syntézu řeči (`_scenar.txt`, `_scenar_manifest.json`,
+`_scenar_podklady.md`). Rozsah dohodnut s autorem 2026-11-30: jedna výuka za celou kapitolu (45 minut výkladu,
+45 minut procvičování), navíc sešit s daty z výkladu a scénář, **bez spuštění syntézy**. Při schvalování plánu
+autor upřesnil, že kvůli grafické povaze korelace může být slidů víc, **s jedním grafem na slidu a kratším
+komentářem**; výklad proto má 52 obsahových slidů (35 grafových), nad orientačních 15–20 z
+[PREZENTACE.md](../docs/PREZENTACE.md). Jde o pokyn pro tuto prezentaci, nikoli o novou obecnou konvenci, a nové
+ID rozhodnutí se nezakládá. Kapitola 10, slovník, osnova ani `data/kapitola_10.xlsx` se neměnily; věcný rozpor
+mezi kapitolou a prezentací nebyl zjištěn.
+
+Pět oddílů podle [R50](../docs/rozhodnuti/postupy-a-dokumentace.md#r50-struktura-prezentaci): otázka a bodový
+graf; kovariance a Pearsonovo *r*; pořadové korelační koeficienty; od výběru k populaci (test a interval,
+permutační test, bootstrap); co mění korelaci, volba postupu a sdělení. Volby rozsahu: povinná část kapitoly
+včetně překrývání bodů; permutační test a bootstrap jako princip s grafy, bez excelových vzorců převzorkování;
+korelační matice, simulace pokrytí bootstrapu a hvězdičky jen v poznámkách; všechna nepovinná rozšíření
+vynechána. Poznámky mají dvě podoby podle
+[R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky): heslovité v PPTX a podrobné v DOCX
+(asi 11 800 slov, 27 stran), bez času a odkazu na oddíl
+([R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu)); organizační pokyny
+u úloh jsou v DOCX v samostatné odrážce bez časového údaje.
+
+Grafy slidů (36 souborů) kreslí nový skript `scripts/kapitola_10-prezentace-grafy.R`: načte data a výpočty
+ze `scripts/kapitola_10.R` (bez jeho obrázků, stejné seedy) a panely vícedílných obrázků kapitoly (tvary,
+Anscombův kvartet, překrývání, pořadí, model, výběrové *r* a Fisherova transformace, odlehlá pozorování,
+omezení rozsahu, chyba měření) vykreslí po jednom ve formátu slidu se symboly matematickým písmem podle
+[R89](../docs/rozhodnuti/spolecne-konvence.md#r89-matematicke-pismo-grafu). Nové jsou dva grafy bez nových
+pojmů: spánek z kapitoly 8 s čarou shodných hodnot (relativní postavení a průměrná změna) a 15 dvojic šesti
+studentů obarvených jako konkordantní a diskordantní. Skript vytváří také data úlohy 1 (čtyři grafy, seed
+61147) a úlohy 6 (seed 61002); `assets/chapter-10/` se nemění. Anscombův kvartet je na slidech označen
+jako převzatá data (Anscombe, 1973), ostatní data jsou modelová.
+
+Šest úloh bez Excelu (vlastní, řešení jen v poznámkách): co ukazuje graf (čtyři tvary), Kendallovo τ ručně,
+výstup programu s testem a intervalem, permutace, nebo bootstrap, najděte chybu, odlehlý údaj a zpráva.
+Doprovodný sešit cvičení podle
+[R33](../docs/rozhodnuti/postupy-a-dokumentace.md#r33-excelova-cviceni-prezentaci) má čtyři listy s novými
+modelovými daty: U1_pearson (8 studentů, *r* = 0,913), U2_spearman (10 studentů, pořadí se shodami,
+*r*<sub>s</sub> = −0,483 proti Pearsonovu *r* = 0,420 kvůli jednomu výpadku pozornosti), U3_kendall (6 dětí,
+tabulka 15 dvojic, τ<sub>a</sub> = 0,533, τ<sub>b</sub> = 0,593) a U4_test_interval (*r* = 0,30 u 30 a 120 lidí,
+test a Fisherův interval přes LN a EXP). Řešení po krocích, 7 kontrol funkcemi (COVARIANCE.S, CORREL, PRŮMĚR,
+FISHER, FISHERINV) a 13 nativních rovnic; pořadí vrací RANK.AVG, znaménka SIGN a počty dvojic COUNTIF.
+Navrhovaný pátý list s analýzou citlivosti byl sloučen do U2 (hotové hodnoty bez studenta 10 pro srovnání).
+Pomocné grafy (4 strany, 16 : 9) vytváří `scripts/kapitola_10-prezentace-cviceni-grafy.R` ze vstupů sešitu.
+
+Sešit [s daty a výpočty z výkladu](../presentations/kapitola_10/kapitola_10_korelace_vyklad.xlsx) sestavil
+samostatný pomocný agent podle vzoru kapitoly 9 (`vyklad.mjs`, `check-vyklad.R` v tmp). Má list `Prehled`
+a 15 listů pro studie ze slidů 4–59: Uzkost_vykon, Spanek_k8, Sest_studentu, Stres_spanek_6,
+Stres_spanek_30, Trenink, Anscombe, Prekryvani, Odlehle, Omezeni_rozsahu, Slouceni, Chyba_mereni,
+Hodnotitele, Dichotomicka a Fisher_souhrny. Data jsou totožná s daty `scripts/kapitola_10.R` (Anscombův
+kvartet označen jako převzatý); hotové výpočty po krocích se sloupcem „Na slidu“ a kontrolou funkcemi,
+bez pracovní oblasti (284 kroků, 76 kontrol, 63 rovnic, 3 291 vzorců). Výsledky převzorkování (permutační
+*p*-hodnoty, bootstrapové intervaly a přesný test 48/720) jsou pevné hodnoty s odkazem na studentský
+sešit `data/kapitola_10.xlsx`; simulace výběrového *r* (slidy 33, 35 a 37) sešit neobsahuje.
+
+Postup: generátor v ignorovaném `tmp/chapter10-presentation/` navazuje na generátor kapitoly 9 (stejná
+předloha a vzhled); nové jsou vzorce kapitoly 10, nezlomitelné mezery na slidech (kolem „=“, před „→“, za
+jednopísmennými předložkami), dolní indexy v heslovitých poznámkách a skloňování „minuty/minut“ v zápatí úloh.
+Sešity sestavuje desktopový Excel přes `scripts/excel-workbook.mjs`; sdílené skripty se neměnily. Písmo
+STIX Two Math bylo v relaci Windows nainstalované, ale nenačtené; před vykreslením grafů bylo načteno jen pro
+aktuální relaci (`AddFontResource`, bez změny registru). Do `.gitattributes` přidán scénář kapitoly 10
+(konce řádků LF kvůli SHA-256 v manifestu). Starší prezentace ke korelaci v `sources/` (P10, P11) se při
+přípravě nepoužily, prezentace vychází z aktuálního znění kapitoly; karty zdrojů se nemění.
+
+Scénář (7 988 slov, odhad 64–76 minut) pokrývá snímky 1–59 včetně oddělovacích; procvičování, otázky
+k zamyšlení, organizační pokyny a jména citovaných autorů vynechává podle [TEXT2SPEECH.md](../docs/TEXT2SPEECH.md).
+Připravil jej samostatný pomocný agent z podrobných poznámek; u 35 grafových snímků popisuje osy a závěr.
+Oproti poznámkám zkracuje několik vedlejších příkladů (výčet je v průvodním dokumentu). Desetinná čísla
+čte ve tvaru „nula celá pět set dvacet tři“, kdežto scénář kapitoly 9 ve tvaru „… tisícin“; oba zápisy
+zachovávají všechny číslice. Nové výslovnostní přepisy (Pírsonův, Spírmanův, Kendalův, Enskomův kvartet,
+bútstrep, džitr a tvrdé skupiny jako relatyvní, validyta, dyskordantní, heteroskedastycita) nejsou ověřeny
+poslechem; slovník, kontroly a omezení jsou v
+[průvodním dokumentu](../presentations/kapitola_10/kapitola_10_korelace_scenar_podklady.md). Kontrola
+scénáře upozornila na čtyři drobné nesoulady poznámek (zaokrouhlení čitatele *t* na slidu 34, odkaz na
+oddělené skupiny na slidu 53, znaménko a název školy v otázkách na slidech 51 a 52); poznámky byly opraveny
+a manifest přepočítán s novými otisky prezentace a poznámek.
+
+**Ověření:** všech 67 slidů vykresleno v PowerPointu a prohlédnuto v náhledech (opraveno zalamování
+„*r* =“ a rozsahů škál, šířky sloupců tabulky volby postupu); každý slide má poznámky, všech 53 výkladových
+slidů (včetně titulního) otázku v PPTX i DOCX; jazyk všech textových polí a poznámek je čeština; v textu PPTX
+ani DOCX nezůstala značka formátování; přehled obsahu se shoduje s oddělovacími slidy; všech 36 odkazovaných
+oddílů kapitoly existuje. 90 skupin čísel ze slidů, poznámek, úloh a sešitu cvičení přepočítáno nezávisle
+základními funkcemi R (`cor`, `cor.test`, `t.test`, přesný permutační test všech 720 přiřazení; `check.R`
+v tmp), bez rozdílu. Sešit cvičení přepočítán v českém Excelu 16: 0 chybových buněk, všech 7 kontrol „Shoda
+s kroky“ = ano, 13 rovnic, prázdné pracovní buňky; listy prohlédnuty z exportu do PDF (U4 ve zvětšení). DOCX
+otevřen ve Wordu: 67 nadpisů „Slide N: titulek“, 27 stran, čeština. Všech 36 grafů slidů a 4 strany grafů
+cvičení prohlédnuty. Scénář: 59 oznámení snímků v pořadí, žádné číslice, značky, adresy ani původní
+rizikové podoby slov, 309 zbývajících slov s di/ti/ni posouzeno (strojová kontrola v `scenar-manifest.cjs`).
+Sešit z výkladu přepočítán v českém Excelu 16 (po ukončení agenta znovu): 0 chybových buněk, 76 kontrol
+„ano“, 63 rovnic; 262 hodnot souhlasí s nezávislým přepočtem základními funkcemi R ze zdrojových dat a 270
+hodnot s čísly na slidech (`check-vyklad.R`).
+
+**Omezení:** 52 obsahových slidů za 45 minut je hodně; orientační minutáž (součet 47 minut, grafové slidy
+po 0,5–1 minutě) nebyla vyzkoušena. Popisky os v grafech jsou menší než text slidů. Didaktická revize byla
+jen vlastním čtením autora generátoru, bez samostatného čtenáře v roli studenta a bez ověření na studentech.
+Heslovité poznámky v PPTX nebyly exportovány jako stránky s poznámkami (export přes objektový model
+PowerPointu selhal); jejich text, jazyk a nepřítomnost značek ověřily strojové kontroly. Starší verze Excelu
+a PowerPointu, Excel pro Mac ani webový Excel nebyly zkoušeny. Zvuk nevznikl; výslovnost přepisů není
+ověřena poslechem a délka nahrávky je jen odhad z počtu slov. Pomocný agent sešitu z výkladu uvázl po
+úspěšném sestavení na skryté instanci Excelu (závěrečný export); instance byla ukončena a kontroly zopakovány,
+listy sešitu z výkladu jsou ale prohlédnuty jen v přehledovém náhledu exportu do PDF, ne jednotlivě ve zvětšení. Studentský web se nemění, render knihy nebyl
+potřeba.
+
 <a id="rezidua-po-bunkach-2026-11-28"></a>
 
 ## Kapitola 9: úplný výpočet po buňkách v tabulce 9.8 a jmenovatel standardizovaného rezidua (2026-11-28)
