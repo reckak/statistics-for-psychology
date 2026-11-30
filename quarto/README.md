@@ -31,7 +31,7 @@ včetně překrývání bodů; permutační test a bootstrap jako princip s graf
 korelační matice, simulace pokrytí bootstrapu a hvězdičky jen v poznámkách; všechna nepovinná rozšíření
 vynechána. Poznámky mají dvě podoby podle
 [R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky): heslovité v PPTX a podrobné v DOCX
-(asi 11 300 slov, 25 stran), bez času a odkazu na oddíl
+(asi 11 500 slov, 26 stran), bez času a odkazu na oddíl
 ([R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu)); organizační pokyny
 u úloh jsou v DOCX v samostatné odrážce bez časového údaje.
 
@@ -76,7 +76,7 @@ aktuální relaci (`AddFontResource`, bez změny registru). Do `.gitattributes` 
 (konce řádků LF kvůli SHA-256 v manifestu). Starší prezentace ke korelaci v `sources/` (P10, P11) se při
 přípravě nepoužily, prezentace vychází z aktuálního znění kapitoly; karty zdrojů se nemění.
 
-Scénář (7 994 slov, odhad 64–76 minut) pokrývá snímky 1–47 včetně oddělovacích; procvičování, otázky
+Scénář (8 182 slov, odhad 65–78 minut) pokrývá snímky 1–47 včetně oddělovacích; procvičování, otázky
 k zamyšlení, organizační pokyny a jména citovaných autorů vynechává podle [TEXT2SPEECH.md](../docs/TEXT2SPEECH.md).
 Připravil jej samostatný pomocný agent z podrobných poznámek; u grafových snímků popisuje osy a závěr.
 Oproti poznámkám zkracuje několik vedlejších příkladů (výčet je v průvodním dokumentu). Desetinná čísla
@@ -99,7 +99,13 @@ spojeny (z otázek k zamyšlení zůstala vždy jedna), scénář přečíslová
 snímky nahrazeny odkazy na levý, pravý či prostřední graf; sešit z výkladu přestavěn s novými čísly slidů.
 Ve druhém kole je Anscombův kvartet uspořádán v mřížce 2 × 2 (scénář a poznámky čtou grafy po řádcích)
 a v grafu sloučení skupin nahradily legendu přímé popisky „mladší třída“ vlevo dole a „starší třída“ vpravo
-nahoře mimo body (osa Y rozšířena na 28–118). Všechny kontroly níže se týkají upravené verze.
+nahoře mimo body (osa Y rozšířena na 28–118). Ve třetím kole ukazují slidy 6–8 vždy dva běžné tvary vedle
+sebe: kladný a záporný lineární, rostoucí a klesající monotónní, obrácené U a U; záporný lineární a klesající
+monotónní mrak jsou svislým převrácením kladného, resp. rostoucího (stejné *x* i šum, koeficienty s opačným
+znaménkem), tvar U jsou nová modelová data (seed 62023, *r* = 0,11, *r*<sub>s</sub> = 0,17). Na slidech 7 a 8
+je pod bodovými grafy malý řádek se samotnými křivkami méně běžných tvarů bez dat a koeficientů (zrychlující
+se růst, S-křivka, prahový vztah; J-křivka, obrácené J, cyklický vztah). Poznámky a scénář byly doplněny,
+`check.R` ověřuje všech šest dvojic koeficientů. Všechny kontroly níže se týkají upravené verze.
 
 **Ověření:** všech 55 slidů vykresleno v PowerPointu a prohlédnuto v náhledech (opraveno zalamování
 „*r* =“ a rozsahů škál, šířky sloupců tabulky volby postupu); každý slide má poznámky, všech 41 výkladových
@@ -109,14 +115,14 @@ oddílů kapitoly existuje. 90 skupin čísel ze slidů, poznámek, úloh a seš
 základními funkcemi R (`cor`, `cor.test`, `t.test`, přesný permutační test všech 720 přiřazení; `check.R`
 v tmp), bez rozdílu. Sešit cvičení přepočítán v českém Excelu 16: 0 chybových buněk, všech 7 kontrol „Shoda
 s kroky“ = ano, 13 rovnic, prázdné pracovní buňky; listy prohlédnuty z exportu do PDF (U4 ve zvětšení). DOCX
-otevřen ve Wordu: 55 nadpisů „Slide N: titulek“, 25 stran, čeština. Všech 24 grafů slidů a 4 strany grafů
+otevřen ve Wordu: 55 nadpisů „Slide N: titulek“, 26 stran, čeština. Všech 24 grafů slidů a 4 strany grafů
 cvičení prohlédnuty. Scénář: 47 oznámení snímků v pořadí, žádné číslice, značky, adresy ani původní
 rizikové podoby slov, 309 zbývajících slov s di/ti/ni posouzeno (strojová kontrola v `scenar-manifest.cjs`).
 Sešit z výkladu přepočítán v českém Excelu 16 (po ukončení agenta znovu): 0 chybových buněk, 76 kontrol
 „ano“, 63 rovnic; 262 hodnot souhlasí s nezávislým přepočtem základními funkcemi R ze zdrojových dat a 270
 hodnot s čísly na slidech (`check-vyklad.R`).
 
-**Omezení:** 40 obsahových slidů za 45 minut je stále hodně; orientační minutáž (součet 46 minut) nebyla
+**Omezení:** 40 obsahových slidů za 45 minut je stále hodně; orientační minutáž (součet 46,5 minuty) nebyla
 vyzkoušena. Popisky os v grafech jsou menší než text slidů. Didaktická revize byla
 jen vlastním čtením autora generátoru, bez samostatného čtenáře v roli studenta a bez ověření na studentech.
 Heslovité poznámky v PPTX nebyly exportovány jako stránky s poznámkami (export přes objektový model

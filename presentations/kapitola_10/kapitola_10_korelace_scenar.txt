@@ -42,25 +42,29 @@ Vysoká korelace také vysvětluje, proč párování v osmé kapitole tolik zp�
 
 Snímek šest.
 
-Než spočítáme jakýkoli koeficient, data si prohlédneme. Tento a dva následující snímky ukazují modelové soubory s různými tvary souvislosti. Osy nemají čísla, jde jen o tvar. Čísla nad grafy zatím jen čtěte, koeficienty zavedeme později.
+Než spočítáme jakýkoli koeficient, data si prohlédneme. Tento a dva následující snímky ukazují modelové soubory s různými tvary souvislosti, vždy dva typické vedle sebe. Osy nemají čísla, jde jen o tvar. Čísla nad grafy zatím jen čtěte, koeficienty zavedeme později.
 
-Zde body rostou zleva doprava a drží se kolem pomyslné stoupající přímky. Takovému vztahu říkáme lineární, protože ho lze dobře popsat přímkou. Kdyby přímka klesala, šlo by o záporný lineární vztah. Pírsonovo er zde vychází nula celá sedmdesát devět.
+V levém grafu body rostou zleva doprava a drží se kolem pomyslné stoupající přímky. Takovému vztahu říkáme lineární, protože ho lze dobře popsat přímkou, a protože přímka stoupá, je kladný. Pravý graf ukazuje týž mrak převrácený. Body klesají kolem klesající přímky, jde o záporný lineární vztah. Těsnost je v obou grafech stejná a liší se jen směr. Pírsonovo er proto vychází nula celá sedmdesát devět a minus nula celá sedmdesát devět.
 
 Prvním krokem je vždy slovní popis grafu. Popíšeme směr a tvar, tedy zda body sledují přímku, nebo křivku. Dále těsnost a zvláštnosti, například odlehlá pozorování nebo oddělené skupiny. Popis nám řekne, zda vůbec má smysl souvislost shrnout jedním číslem a jakým.
 
 Snímek sedm.
 
-Druhý graf ukazuje vztah, který stále roste, ale ne stejně rychle. Nejprve stoupá prudce, potom se zplošťuje. Takový vztah nazýváme monotónní. S rostoucí první proměnnou druhá jen roste, nebo jen klesá, i když ne stejně rychle v celém rozsahu.
+Levý graf ukazuje vztah, který stále roste, ale ne stejně rychle. Nejprve stoupá prudce, potom se zplošťuje. Takový vztah nazýváme monotónní. S rostoucí první proměnnou druhá jen roste, nebo jen klesá, i když ne stejně rychle v celém rozsahu.
 
-Psychologickým příkladem je učení. První hodiny trénynku výkon zlepšují hodně, další už méně, až se výkon ustálí na úrovni, které se říká plató.
+Psychologickým příkladem je učení. První hodiny trénynku výkon zlepšují hodně, další už méně, až se výkon ustálí na úrovni, které se říká plató. Pravý graf ukazuje klesající monotónní vztah. Příkladem je zapomínání. Hned po učení zapomínáme rychle, později stále pomaleji.
 
-Každý lineární vztah je zároveň monotónní, ale ne naopak. Monotónní vztah s ohybem, jako na tomto grafu, už přímkou dobře popsat nelze, i když se jeho směr nemění.
+Malý řádek dole ukazuje jen tvary tří méně běžných monotónních vztahů. Zrychlující se růst začíná pozvolna a stále se zrychluje. Křivka ve tvaru es začíná pomalu, uprostřed rychle stoupá a nakonec se ustálí. U prahového vztahu se ypsilon do určité hodnoty iks nemění a teprve potom začne růst. Žádný z nich nemění směr.
+
+Každý lineární vztah je zároveň monotónní, ale ne naopak. Monotónní vztah s ohybem, jako na těchto grafech, už přímkou dobře popsat nelze, i když se jeho směr nemění.
 
 Snímek osm.
 
-Třetí graf ukazuje vztah ve tvaru obráceného ú. Body nejprve stoupají, uprostřed jsou nejvýš a potom klesají. Příkladem je vztah aktyvace a výkonu. Při velmi nízké i velmi vysoké aktyvaci bývá výkon nižší než při střední.
+Levý graf ukazuje vztah ve tvaru obráceného ú. Body nejprve stoupají, uprostřed jsou nejvýš a potom klesají. Příkladem je vztah aktyvace a výkonu. Při velmi nízké i velmi vysoké aktyvaci bývá výkon nižší než při střední. Pravý graf ukazuje opačný tvar ú. Body nejprve klesají, uprostřed jsou nejníž a potom znovu stoupají.
 
-Hodnota ypsilon na hodnotě iks silně závisí. Přesto vychází Pírsonovo er minus nula celá patnáct a Spírmanovo er es minus nula celá devatenáct. Pírsonův koeficient měří jen lineární složku souvislosti, Spírmanův jen monotónní složku. Vzestupná a sestupná část se v nich navzájem téměř vyruší.
+Hodnota ypsilon na hodnotě iks v obou grafech silně závisí. Přesto vychází u obráceného ú Pírsonovo er minus nula celá patnáct a Spírmanovo er es minus nula celá devatenáct. U tvaru ú vychází er nula celá jedenáct a er es nula celá sedmnáct. Pírsonův koeficient měří jen lineární složku souvislosti, Spírmanův jen monotónní složku. Vzestupná a sestupná část se v nich navzájem téměř vyruší.
+
+Malý řádek dole ukazuje jen tvary tří méně běžných vztahů, které také mění směr. Křivka ve tvaru jé nejprve mírně klesá a potom delší dobu výrazně stoupá. Obrácené jé je k ní zrcadlové. Cyklický vztah se opakuje jako vlna, například bdělost během dne a noci.
 
 Proto je chybné říct, že proměnné s korelací blízkou nule spolu nesouvisejí. Správně řekneme: mezi proměnnými není patrná lineární souvislost. Vztah, který mění směr, popíšeme slovy a grafem, ne jedním koeficientem.
 

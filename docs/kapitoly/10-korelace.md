@@ -177,7 +177,7 @@ Vykládá povinnou část kapitoly včetně překrývání bodů, permutačního
 intervalu (bez excelových vzorců převzorkování); nepovinná rozšíření (meze *r*, BCa, korekce na atenuaci,
 převod *d* na *r*<sub>pb</sub>, dvě korelace) vynechává, korelační matici a simulaci pokrytí zmiňuje jen v poznámkách.
 Grafy jsou obrázky kapitoly vykreslené ve formátu slidu skriptem `scripts/kapitola_10-prezentace-grafy.R`
-ze stejných dat a seedů; nové jsou modelová data lineárního vztahu na slidu 6, graf spánku z kapitoly 8 s čarou shodných hodnot a graf 15 dvojic šesti
+ze stejných dat a seedů; nové jsou modelová data lineárního vztahu a tvaru U a jejich převrácené protějšky na slidech 6–8 (s malým řádkem samotných křivek méně běžných tvarů), graf spánku z kapitoly 8 s čarou shodných hodnot a graf 15 dvojic šesti
 studentů (konkordantní a diskordantní), bez nových pojmů. Šest úloh bez Excelu a
 [sešit cvičení](../../presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx) se čtyřmi listy (U1_pearson,
 U2_spearman, U3_kendall, U4_test_interval) mají nová modelová data, která nejsou součástí kapitoly ani

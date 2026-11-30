@@ -17,8 +17,8 @@ názvy, které jsou součástí výkladu: Enskomův kvartet a Fišerovu transfor
 Korekci na atenuaci jen zmiňuje jako nepovinné rozšíření kapitoly, stejně
 jako poznámky.
 
-Text má **7 994 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
-**64–76 minutám** bez dalších pauz. Odhad vychází jen z počtu slov; čísla
+Text má **8 182 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
+**65–78 minutám** bez dalších pauz. Odhad vychází jen z počtu slov; čísla
 vyslovená slovy tvoří podstatnou část textu. Syntéza nebyla vyžádána ani
 provedena; projektová volba hlasu pro pokračování nahrávek je v
 [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
@@ -75,8 +75,8 @@ kvartet (dříve 4 snímky), překrývání bodů, převod na pořadí, homo- a 
 tři druhy odlehlého pozorování, omezení rozsahu s krajními a sloučenými skupinami a pravé
 a naměřené skóre. Úseky scénáře k původním snímkům byly spojeny beze změny výkladu,
 oznámení přečíslována a odkazy na „další snímky“ nahrazeny odkazy na levý, pravý či
-prostřední graf. Příklad lineárního vztahu na snímku 6 má nová modelová data (*r* = 0,79);
-scénář uvádí novou hodnotu.
+prostřední graf. Snímky 6–8 ukazují vždy dva tvary vedle sebe (kladný a záporný lineární, rostoucí a klesající
+monotónní, obrácené U a U) a na snímcích 7 a 8 malý řádek křivek méně běžných tvarů; čísla ve scénáři odpovídají R.
 
 ## Číselná kontrola
 

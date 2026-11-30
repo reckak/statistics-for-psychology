@@ -18,7 +18,7 @@ num <- ch10_num
 # One PNG per slide graph. 'scatter' fits the right-hand graph area of a slide, 'wide' the area below the text.
 slide_png <- function(name, code, shape = 'scatter') {
   wh <- switch(shape, scatter = c(7.4, 5.8), square = c(6.6, 6.0), wide = c(11, 4.7), task = c(8.4, 6.6),
-               pair = c(11.6, 5.4), row3 = c(13, 4.9), row4 = c(13, 4.2), grid = c(8.8, 6.8))
+               pair = c(11.6, 5.4), row3 = c(13, 4.9), row4 = c(13, 4.2), grid = c(8.8, 6.8), nelin = c(11.6, 6.8))
   # svg() is the cairo device that finds the per-user STIX Two Math font; it stores glyphs as paths, so the
   # SVG converts to PNG without the font (tmp/chapter10-presentation/svg2png.cjs).
   svg(file.path(out_dir, paste0(name, '.svg')), width = wh[1], height = wh[2], family = 'sans', bg = '#FAFAF7', pointsize = 15)
@@ -44,19 +44,49 @@ slide_png('spanek-k8', {
   pts(d$bezny, d$kratky, cex = 1.7)
   fl_title(main = paste0('12 studentů: *r* = ', num(ch10_k8_r), ', průměrná změna −3,5 bodu'))
 })
-# Slide 6 needs a clearly linear cloud; the chapter's 'kladny' panel happens to curve upwards, so the presentation
-# uses its own authored data (seed 62022, chosen for a negligible quadratic term).
+# Slides 6-8 show several forms of relationship side by side. Slide 6 needs a clearly linear cloud; the chapter's
+# 'kladny' panel happens to curve upwards, so the presentation uses its own authored data (seed 62022, chosen for a
+# negligible quadratic term). The negative linear and the decreasing monotonic clouds mirror Y of the positive ones
+# (same x and noise), so they have exactly the opposite r and r_s. The U cloud is new authored data (seed 62023);
+# the inverted U is the chapter's panel.
 set.seed(62022)
 lin <- local({ x <- runif(60, 0, 10); data.frame(x = x, y = 2 + .6 * x + rnorm(60, 0, 1.3)) })
-ch10_forms$kladny <- lin; ch10_forms_r[, 'kladny'] <- c(cor(lin$x, lin$y), cor(lin$x, lin$y, method = 'spearman'))
-for (k in c('kladny', 'monotonni', 'obraceneU')) {
-  slide_png(paste0('tvar-', k), {
-    d <- ch10_forms[[k]]
-    plot(d$x, d$y, type = 'n', xlab = 'X', ylab = 'Y', xaxt = 'n', yaxt = 'n', bty = 'l', main = '')
-    pts(d$x, d$y, cex = 1.45)
-    fl_title(main = paste0('*r* = ', num(ch10_forms_r['r', k]), ', *r*_{*s*} = ', num(ch10_forms_r['rs', k])))
-  })
+set.seed(62023)
+U <- local({ x <- runif(60, 0, 10); data.frame(x = x, y = 2 + .3 * (x - 5)^2 + rnorm(60, 0, .9)) })
+forms <- list(kladny = lin, zaporny = transform(lin, y = 12 - y), monotonni = ch10_forms$monotonni,
+              monotonni_kles = transform(ch10_forms$monotonni, y = 11 - y), obraceneU = ch10_forms$obraceneU,
+              U = U)
+forms_r <- sapply(forms, function(d) c(r = cor(d$x, d$y), rs = cor(d$x, d$y, method = 'spearman')))
+print(round(forms_r, 3)) # slides 6-8
+form_panel <- function(k, label) {
+  d <- forms[[k]]
+  plot(d$x, d$y, type = 'n', xlab = 'X', ylab = 'Y', xaxt = 'n', yaxt = 'n', bty = 'l', main = '')
+  pts(d$x, d$y, cex = 1.45)
+  title(main = label, line = 1.9, cex.main = 1, font.main = 2)
+  fl_title(main = paste0('*r* = ', num(forms_r['r', k]), ', *r*_{*s*} = ', num(forms_r['rs', k])), line = .5, cex.main = 1)
 }
+slide_png('tvar-linearni', { par(mfrow = c(1, 2), mar = c(2.2, 2.2, 3.8, 1.5), mgp = c(.8, .5, 0), cex = 1)
+  form_panel('kladny', 'Kladný lineární'); form_panel('zaporny', 'Záporný lineární') }, 'pair')
+# Slides 7 and 8: two scatterplots of the common forms, below them a small row with only the curves of less common
+# forms of the same kind (no data, no coefficients).
+curve_panel <- function(f, label) {
+  x <- seq(0, 10, length.out = 300)
+  plot(x, f(x), type = 'l', lwd = 3, col = ch10_blue, xlab = 'X', ylab = 'Y', xaxt = 'n', yaxt = 'n', bty = 'l', main = '')
+  title(main = label, line = .6, cex.main = .95, font.main = 2)
+}
+forms_with_curves <- function(k, labels, curves) {
+  layout(matrix(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5), 2, byrow = TRUE), heights = c(2.5, 1))
+  par(mar = c(2.2, 2.2, 3.8, 1.5), mgp = c(.8, .5, 0), cex = 1)
+  form_panel(k[1], labels[1]); form_panel(k[2], labels[2])
+  par(mar = c(1.6, 1.8, 2.2, 1.2), mgp = c(.5, .5, 0), cex = .85)
+  for (nm in names(curves)) curve_panel(curves[[nm]], nm)
+}
+slide_png('tvar-monotonni', forms_with_curves(c('monotonni', 'monotonni_kles'), c('Rostoucí monotónní', 'Klesající monotónní'),
+  list('Zrychlující se růst' = function(x) exp(.45 * x), 'S-křivka' = function(x) 1 / (1 + exp(-1.3 * (x - 5))),
+       'Prahový' = function(x) pmax(0, x - 5))), 'nelin')
+slide_png('tvar-nelinearni', forms_with_curves(c('obraceneU', 'U'), c('Obrácené U', 'Tvar U'),
+  list('J-křivka' = function(x) (x - 3.5)^2, 'Obrácené J' = function(x) -(x - 3.5)^2,
+       'Cyklický' = function(x) sin(2 * pi * x / 5))), 'nelin')
 slide_png('anscombe', {
   par(mfrow = c(2, 2), mar = c(3.6, 3.6, 2.6, .8), mgp = c(2.2, .6, 0)); par(cex = 1.1)
   for (k in seq_along(ch10_same)) { d <- ch10_same[[k]]
@@ -270,7 +300,7 @@ u6 <- local({ n <- 25; z <- rnorm(n)
 u6_s <- rbind(vsichni = c(ch10_pearson(ch10_r(u6$hodiny, u6$osamelost), 25), rs = ch10_rs(u6$hodiny, u6$osamelost)),
               bez = c(ch10_pearson(ch10_r(u6$hodiny[-25], u6$osamelost[-25]), 24), rs = ch10_rs(u6$hodiny[-25], u6$osamelost[-25])))
 options(OutDec = '.')
-cat('Linear example (slide 6): r and r_s', round(ch10_forms_r[, 'kladny'], 3), '\n')
+cat('Forms of relationship (slides 6-8): r and r_s printed above\n')
 cat('Task 1: r and r_s by panel\n'); print(round(u1_stat, 3)); cat('D within groups (2nd, 6th grade):', round(u1_d_in, 3), '\n')
 cat('Task 6: 25 students, hours on social networks per week and loneliness; person 25 = 300 h\n')
 print(round(u6_s[, c('r', 'n', 't', 'p', 'dolni', 'horni', 'rs')], 4))
