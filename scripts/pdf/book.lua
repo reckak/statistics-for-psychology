@@ -191,15 +191,37 @@ function Pandoc(doc)
       end
     end,
     Div = function(div)
-      -- Long optional explanations must be able to break across PDF pages.
+      -- Ordinary notes remain inline. Optional explanations use a breakable box.
       if div.classes:includes('callout-note') then
         local blocks = pandoc.List()
-        if div.attributes.title then
-          local parsed = pandoc.read(div.attributes.title, 'markdown').blocks
-          local title = #parsed > 0 and parsed[1].content or {pandoc.Str(div.attributes.title)}
-          blocks:insert(pandoc.Para({pandoc.Strong(title)}))
+        local title = div.attributes.title
+        local optional = div.attributes.collapse == 'true'
+        if optional then
+          blocks:insert(raw('#pdf-optional['))
+          if title then
+            -- Two older notes use different title prefixes.
+            title = title:gsub('^Rozšíření: ', 'Nepovinné rozšíření: ')
+            if title:match('^Podrobněji: ') then
+              title = title:gsub('^Podrobněji: ', 'Nepovinné rozšíření: ')
+              local first = div.content[1]
+              if first and first.t == 'Para' and first.content[1] and first.content[1].t == 'Strong'
+                and pandoc.utils.stringify(first.content[1]) == 'Nepovinné rozšíření.' then
+                first.content:remove(1)
+                if first.content[1] and first.content[1].t == 'Space' then first.content:remove(1) end
+                div.content[1] = first
+              end
+            end
+            blocks:insert(raw('#block(sticky: true)['))
+          end
+        end
+        if title then
+          local parsed = pandoc.read(title, 'markdown').blocks
+          local inlines = #parsed > 0 and parsed[1].content or {pandoc.Str(title)}
+          blocks:insert(pandoc.Para({pandoc.Strong(inlines)}))
+          if optional then blocks:insert(raw(']')) end
         end
         blocks:extend(div.content)
+        if optional then blocks:insert(raw(']')) end
         return pandoc.Div(blocks, pandoc.Attr(div.identifier))
       end
     end

@@ -90,6 +90,19 @@ for (const [chapter, total] of Object.entries(expected)) {
 }
 assert(!nodes(after, 'Div').some(b => b.c[0][2].some(([k, v]) => k === 'title' && v === 'Ukázat řešení')));
 
+// Only optional exposition uses the breakable box. Ordinary notes and exercises keep their layout.
+const noteAttribute = (div, key) => div.c[0][2].find(([name]) => name === key)?.[1];
+const optional = nodes(before, 'Div').filter(b => b.c[0][1].includes('callout-note') &&
+  noteAttribute(b, 'collapse') === 'true' && noteAttribute(b, 'title') !== 'Ukázat řešení');
+const boxed = nodes(after, 'Div').filter(b => b.c[1][0]?.t === 'RawBlock' &&
+  b.c[1][0].c[1] === '#pdf-optional[');
+assert.deepEqual(boxed.map(b => b.c[0][0]), optional.map(b => b.c[0][0]), 'Optional box coverage or anchors changed');
+for (const box of boxed) {
+  const [, sticky, title] = box.c[1];
+  assert.equal(sticky.c[1], '#block(sticky: true)[');
+  assert.deepEqual(title.c[0].c.slice(0, 3).map(x => x.c ?? ' '), ['Nepovinné', ' ', 'rozšíření:']);
+}
+
 // Internal links resolve; relative links to web pages or workbooks are gone.
 const ids = new Set();
 const collect = value => {
@@ -128,4 +141,4 @@ const duplicates = headers.map(h => h.c[1][0]).filter((id, i, all) => id && all.
 assert.equal(duplicates.length, 0, `Duplicate heading identifiers: ${duplicates}`);
 console.log(`Book PDF transformation: ${beforeSolutions.length} solutions moved within chapters ${chapters.join(', ')} ` +
   `with reciprocal links; math, code, images and citations preserved; ${links.size} link targets checked; ` +
-  `${omitted.length} overview paragraphs about chapters outside the PDF omitted.`);
+  `${boxed.length} optional boxes; ${omitted.length} overview paragraphs about chapters outside the PDF omitted.`);
