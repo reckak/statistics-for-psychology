@@ -9,6 +9,12 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+## 2026-12-01 — Nulová mezera místo spojovníku v syntéze řeči
+
+Po připomínce autora k pauzám v nahrávce používá výslovnostní zápis
+uvnitř mluvených celků znak U+200B. Změnu dokládá
+[doplnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01-bez-spojovniku).
+
 ## 2026-12-01 — Prezentace ke kapitole 10: podoby heteroskedasticity a zpětný Fisherův převod
 
 Na pokyn autora ukazuje slide 26 místo dvou mraků všechny čtyři mraky obrázku

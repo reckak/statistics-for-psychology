@@ -62,20 +62,19 @@ a před generováním doprovodného audia. Platí společně s
   mluveným názvem: „verze testu Á a Bé“, „iks s indexem í“, „písmeno es“.
   Hláskování používej tam, kde jde o název písmene; velká písmena sama
   nejsou důvodem hláskovat celý výraz.
-- Výrazy tvořící jeden mluvený celek spojuj v podkladu pro syntézu
-  spojovníky, aby mezi částmi nevznikaly nežádoucí dlouhé pauzy:
-  „zed-skór“, „té-skór“, „í-kvé-skór“, „kvé-kvé-graf“ a
-  „v kvé-kvé-grafu“. Zápis zachovej i v dalších skloňovaných tvarech.
-  Spojovník není univerzální záruka správného přednesu.
+- Ve výslovnostních přepisech pro syntézu nahraď každý spojovník uvnitř
+  jednoho mluveného celku skutečnou nulovou mezerou U+200B, například
+  `pé​hodnota`, `zed​skór`, `té​test`, `í​kvé​skór` a `kvé​kvé​graf`.
+  Stejně zapisuj skloňované tvary, například `pé​hodnoty` a
+  `v kvé​kvé​grafu`. Mezi samostatnými slovy zůstává běžná mezera.
+  Řetězec `\u200B` označuje kód znaku. Do vstupu vlož samotný znak.
 
 ## Názvy funkcí Excelu
 
 - Názvy funkcí nehláskuj celé po jednotlivých písmenech. Souvislé části
   čti jako slova, samostatné písmeno jeho názvem a oddělující tečky vyslov.
-  Používej stručný výslovnostní zápis se spojovníky.
-- Pro `NORM.S.DIST` použij „norm-tečka-es-tečka-dyst“, například:
-  „Funkce na snímku se zapisuje norm-tečka-es-tečka-dyst.“ Nepoužívej
-  rozvláčné „en ó er em, tečka, es, tečka, dé í es té“.
+  Mezi vyslovované části názvu vkládej nulovou mezeru U+200B.
+- Pro `NORM.S.DIST` použij `norm​tečka​es​tečka​dyst`.
 - U dalších funkcí postupuj obdobně a jednotně; výslovnostní přepis
   nesmí měnit skutečný název funkce. Podrobnosti zadání, význam argumentů
   a vracený výsledek vysvětli přirozenou řečí. Logické hodnoty jako
@@ -132,8 +131,9 @@ a před generováním doprovodného audia. Platí společně s
   a výpočty proti podkladům, srozumitelnost textu pro poslech, mluvený zápis,
   konzistenci termínů a použití výslovnostních přepisů podle slovníku.
   Vyhledej zbylé číslice, matematické značky, zkratky, nerozepsaná písmena
-  a původní rizikové podoby slov; nálezy posuď v kontextu. Kontrola čísel
-  a značek sama nenahrazuje kontrolu požadovaných výslovnostních přepisů.
+  a původní rizikové podoby slov. Ve výslovnostních přepisech ověř, že
+  na místě spojovníků je znak U+200B. Nálezy posuď v kontextu. Kontrola
+  čísel a značek sama nenahrazuje kontrolu výslovnostních přepisů.
 - Použij hlas a nastavení zadané uživatelem. Aktuálně dohodnutá volba
   pro pokračování dosavadních nahrávek je Creative Claw, hlas Adam,
   model `speech/heygen-voice-1`, veřejné `voice_id`
