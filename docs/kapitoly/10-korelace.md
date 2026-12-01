@@ -196,7 +196,7 @@ Scénář byl 2026-12-01 zkrácen při zachování pokrytí všech 47 výkladov�
 snímků. Téhož dne vznikl místní soubor `kapitola_10_korelace_Adam.mp3`
 se 47 značkami snímků.
 Od 2026-12-01 ukazuje slide 26 všechny čtyři mraky obrázku `dvourozmerne` z kapitoly (homoskedasticita a tři
-podoby heteroskedasticity) a slide 32 má u třetího kroku rovnici zpětného převodu
+podoby heteroskedasticity) v mřížce 2 × 2 vpravo od textu a slide 32 má u třetího kroku rovnici zpětného převodu
 *r* = (e<sup>2*z*<sub>*r*</sub></sup> − 1)/(e<sup>2*z*<sub>*r*</sub></sup> + 1) s dosazením dolní meze; kapitola
 tento převod uvádí jen jako funkci FISHERINV. Scénář a nahrávka k těmto dvěma slidům tuto změnu nezachycují.
 Rozsah kapitoly se nemění; postup a kontroly jsou v
