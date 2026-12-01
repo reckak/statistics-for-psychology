@@ -191,7 +191,10 @@ studii ze slidů 4–47; data se shodují s výkladem kapitoly, výsledky převz
 z `data/kapitola_10.xlsx`. Na výslovnou žádost autora připraven také
 [scénář pro syntézu řeči](../../presentations/kapitola_10/kapitola_10_korelace_scenar.txt) ke snímkům 1–47
 s [průvodním dokumentem](../../presentations/kapitola_10/kapitola_10_korelace_scenar_podklady.md)
-a [manifestem](../../presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json); nahrávka nevznikla.
+a [manifestem](../../presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json).
+Scénář byl 2026-12-01 zkrácen při zachování pokrytí všech 47 výkladových
+snímků. Téhož dne vznikl místní soubor `kapitola_10_korelace_Adam.mp3`
+se 47 značkami snímků.
 Rozsah kapitoly se nemění; postup a kontroly jsou v
 [autorské historii](../../quarto/README.md#prezentace-kapitoly-10). Soulad tohoto doplnění s prezentací
 zkontrolován 2026-11-30; datum kontroly výkladu kapitoly výše se tím nemění.

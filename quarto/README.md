@@ -9,6 +9,29 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+## 2026-12-01 — Nahrávka výkladu kapitoly 10 hlasem Adam
+
+Creative Claw vytvořil nahrávku všech 47 výkladových snímků pomocí
+ElevenLabs v4. Místní MP3 má délku 35 minut 11 sekund. Nastavení,
+výslovnostní úpravy a ověření uvádějí
+[podklady scénáře](../presentations/kapitola_10/kapitola_10_korelace_scenar_podklady.md#nahrávka-2026-12-01).
+
+## 2026-12-01 — Doplnění pravidel výslovnosti pro syntézu řeči
+
+Pravidla pro české skupiny sh/sch a pro výrazy vyslovované anglicky
+jsou ve [slovníku výslovnosti](../docs/TEXT2SPEECH.md#slovník-výslovnosti).
+Požadavek autora dokládá [doplnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01).
+
+## 2026-12-01 — Zkrácení scénáře ke kapitole 10
+
+[Scénář pro syntézu řeči](../presentations/kapitola_10/kapitola_10_korelace_scenar.txt)
+má po revizi 4 172 slov a pokrývá všech 47 výkladových snímků. Podle
+pokynu autora používá původní zápis uvedených anglických jmen a termínů
+a ponechává ověřený přepis „kvantyl“. Zpřesnění výkladu, slovník
+výslovnosti a výsledky kontrol uvádějí
+[podklady scénáře](../presentations/kapitola_10/kapitola_10_korelace_scenar_podklady.md).
+Syntéza ani poslech nové verze neproběhly.
+
 <a id="kapitola-10-mrizky-heteroskedasticita"></a>
 
 ## 2026-11-30 — Kapitola 10: Anscombův kvartet v mřížce a tři podoby heteroskedasticity
