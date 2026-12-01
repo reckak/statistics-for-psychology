@@ -11,6 +11,11 @@ Původní adresy přesunutých záznamů zachovává [rejstřík na konci soubor
 
 ## 2026-12-01 — Boxy pro nepovinná rozšíření v PDF učebnice
 
+Dva běhy webového sestavení v PR #253 vyčerpaly limit při instalaci
+systémových balíčků v kroku `setup-r`. Workflow přepíná zdroj balíčků Ubuntu
+z regionálních zrcadel na hlavní archiv. Vlastní sestavení Quarta v obou
+neúspěšných bězích nezačalo.
+
 Souhrnné PDF používá u nepovinného výkladu zalamovatelné boxy podle
 [doplnění R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-01).
 Převod ověřil 44 boxů, 134 řešení a 733 různých cílů odkazů. Sestavení
