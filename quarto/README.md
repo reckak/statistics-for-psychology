@@ -9,6 +9,22 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+## 2026-12-01 — Boxy pro nepovinná rozšíření v PDF učebnice
+
+Dva běhy webového sestavení v PR #253 vyčerpaly limit při instalaci
+systémových balíčků v kroku `setup-r`. Workflow přepíná zdroj balíčků Ubuntu
+z regionálních zrcadel na hlavní archiv. Vlastní sestavení Quarta v obou
+neúspěšných bězích nezačalo.
+
+Souhrnné PDF používá u nepovinného výkladu zalamovatelné boxy podle
+[doplnění R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-01).
+Převod ověřil 44 boxů, 134 řešení a 733 různých cílů odkazů. Sestavení
+v Quartu 1.10.19 (Typst 0.15.1) má 467 stran. V PDF byly ověřeny
+velikosti tabulkových poznámek a linky tabulek. Vizuální kontrola vybraných
+stran zahrnula pokračování boxu přes více stran, grafy, rovnice a dělenou
+tabulku. Kontrola sazby poznámek byla spuštěna samostatně pro knihu,
+protože společný běh se zastavil u místního PDF kapitoly 3.
+
 ## 2026-12-01 — AI tutoři 0.4.2 s aktuálními kapitolami 9 a 10
 
 Standardní export sestavil archivy pro ChatGPT, Claude a Gemini z aktuálních

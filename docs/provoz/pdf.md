@@ -111,6 +111,11 @@ přidá sama), literaturu, slovníček, přehled značení a přehled funkcí Ex
 s obousměrnými odkazy. Obrázky a tabulky se číslují podle kapitol, odkazy
 mezi kapitolami vedou uvnitř PDF.
 
+Nepovinná rozšíření ve výkladu mají světle šedý podklad, svislou linku vlevo
+a tučný titulek. Podklad i linka pokračují po zalomení na další stranu.
+Nepovinná cvičení zůstávají označená u čísla. Toto nastavení patří jen
+souhrnnému PDF ([doplnění R80](../rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-01)).
+
 Pokud by v PDF některá kapitola chyběla, přehledy vynechají řádky
 a úvodní odstavce vysvětlené jen v ní a odkazy na ni vedou na veřejný web;
 s celou knihou se nevynechá nic. Odkazy na interaktivní vizualizace a sešity
@@ -140,7 +145,8 @@ node scripts/check-book-pdf.cjs
 
 Kontrola ověří počet a umístění řešení v každé kapitole (počty čte ze
 zdrojových kapitol), zpětné odkazy, zachování rovnic, kódu, obrázků
-a citací, existenci cílů vnitřních odkazů a omezení přehledů na kapitoly
+a citací, existenci cílů vnitřních odkazů, pokrytí nepovinných rozšíření
+boxy a omezení přehledů na kapitoly
 obsažené v PDF. Skutečné PDF prověří také `py scripts/check-rendered-pdf.py`,
 pokud soubor existuje. Prohlédnutí výsledného PDF nenahrazuje.
 
