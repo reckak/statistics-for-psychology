@@ -235,14 +235,26 @@ Rozptyl rozdílů lze vyjádřit pomocí rozptylů obou měření a jejich korel
 $$s_D^2=s_1^2+s_2^2-2\,r\,s_1s_2.$$
 
 - $s_1$ a $s_2$ jsou výběrové směrodatné odchylky prvního a druhého měření v úplných dvojicích.
-- Člen $2\,r\,s_1s_2$ se při kladné korelaci odečítá: čím těsnější souvislost, tím víc se stabilní rozdíly mezi lidmi v rozdílech odstraní.
-- Při $r=0$ zbývá $s_1^2+s_2^2$, tedy totéž sčítání rozptylů jako u [dvou nezávislých průměrů](#sec-rozdil-nezavislych). Při záporné korelaci se člen přičítá a rozdíly kolísají víc než při nulové.
+- $s_D^2$ je výběrový rozptyl rozdílů a $r$ je Pearsonův korelační koeficient pro obě měření.
+- Zůstanou-li $s_1$ a $s_2$ pevné, s rostoucí kladnou korelací se odečítá větší hodnota a rozptyl rozdílů klesá.
+- Při nulové lineární korelaci ($r=0$) je rozptyl rozdílů $s_1^2+s_2^2$. Při záporné korelaci je $-2\,r\,s_1s_2$ kladné a rozdíly kolísají víc než při nulové korelaci.
+
+Mají-li obě měření stejnou kladnou směrodatnou odchylku, dosadíme $s_1=s_2=s$ a vytkneme $2s^2$. Směrodatnou odchylku rozdílů pak získáme odmocněním:
+
+$$
+s_D^2=s^2+s^2-2rs^2=2s^2(1-r),
+\qquad s_D=s\sqrt{2(1-r)}.
+$$
+
+Při pevném $s$ tedy rozptyl rozdílů s rostoucí korelací klesá. Při nulové lineární korelaci ($r=0$) je rozptyl rozdílů $2s^2$. Při $r=0{,}5$ je roven rozptylu každého měření ($s^2$) a při $r>0{,}5$ je menší. Při $r=1$ je rozptyl rozdílů nulový: všechny osoby mají stejný rozdíl, třeba pokles o tři body.
 
 Pro dvanáct studentů z varianty A je $s_1=7{,}34$ bodu (po běžném spánku), $s_2=6{,}42$ bodu (po krátkém spánku) a $r=0{,}948$:
 
 $$s_D=\sqrt{7{,}34^2+6{,}42^2-2\times0{,}948\times7{,}34\times6{,}42}\approx2{,}40\ \text{bodu}.$$
 
-S nezaokrouhlenými vstupy vyjde přesně směrodatná odchylka rozdílů spočítaná přímo, 2,39 bodu; nepatrný rozdíl způsobuje zaokrouhlení korelace. Kdyby obě měření spolu nesouvisela ($r=0$), bylo by $s_D=\sqrt{7{,}34^2+6{,}42^2}\approx9{,}75$ bodu, tedy čtyřikrát víc. Výsledek závisí i na tom, jak podobné jsou obě směrodatné odchylky. Pro hodnoty 2, 4, 6 a 6, 12, 18 je $s_1=2$, $s_2=6$ a $r=1$, a přesto $s_D=\sqrt{4+36-24}=4$: dokonalá korelace odstraní variabilitu rozdílů úplně jen tehdy, když jsou obě směrodatné odchylky stejné.
+S nezaokrouhlenými vstupy vyjde stejná směrodatná odchylka jako při přímém výpočtu z rozdílů, po zaokrouhlení 2,39 bodu. Při nulové lineární korelaci a stejných hodnotách $s_1$ a $s_2$ jako ve variantě A by bylo $s_D=\sqrt{7{,}34^2+6{,}42^2}\approx9{,}75$ bodu, tedy přibližně čtyřikrát víc.
+
+Výsledek závisí i na tom, jak podobné jsou obě směrodatné odchylky. Pro hodnoty 2, 4, 6 a 6, 12, 18 je $s_1=2$, $s_2=6$ a $r=1$. Z obecného vzorce vychází $s_D=\sqrt{4+36-24}=4$. Při $r=1$ jsou tedy rozdíly stejné u všech osob pouze při shodných směrodatných odchylkách obou měření.
 
 ::: {.teaching-figure role="region" aria-label="Směrodatná odchylka rozdílů podle korelace obou měření" tabindex="0"}
 
