@@ -42,6 +42,15 @@ stran zahrnula pokračování boxu přes více stran, grafy, rovnice a dělenou
 tabulku. Kontrola sazby poznámek byla spuštěna samostatně pro knihu,
 protože společný běh se zastavil u místního PDF kapitoly 3.
 
+## 2026-12-01 — Zkrácení výkladových poznámek k prezentaci 10
+
+V [poznámkách ke korelaci](../presentations/kapitola_10/kapitola_10_poznamky.docx)
+byl zkrácen výklad a otázky s odpověďmi u 41 snímků. Celkový rozsah včetně
+nadpisů klesl z 12 088 na 5 624 slov při počítání podle mezer. Porovnání
+odstavců potvrdilo původní znění dalších 14 oddílů včetně všech řešení úloh.
+V exportu z Wordu bylo zkontrolováno stránkování (14 stran) a pořadí všech
+55 nadpisů.
+
 ## 2026-12-01 — AI tutoři 0.4.2 s aktuálními kapitolami 9 a 10
 
 Standardní export sestavil archivy pro ChatGPT, Claude a Gemini z aktuálních
