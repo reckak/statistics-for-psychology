@@ -40,10 +40,21 @@ V [kapitole 8](kapitola_08.qmd#sec-parova-data) jsme u 12 studentů měřili poz
 
 Obě otázky jsou nezávislé. Všichni mohou ztratit 3 až 4 body, a přitom si zachovat pořadí; korelace je pak vysoká a průměrná změna nenulová. Naopak průměr se nemusí změnit vůbec, a přesto se pořadí lidí může výrazně promíchat. Vysoká korelace tedy neříká nic o tom, zda se hodnoty změnily, a nulový průměrný rozdíl neříká nic o tom, zda si lidé zachovali své relativní postavení.
 
-Korelace obou měření vysvětluje, proč párování v kapitole 8 tolik zpřesnilo odhad. Když si lidé zachovávají postavení, jejich stabilní rozdíly se při odečtení odstraní a rozdíly kolísají málo: jejich směrodatná odchylka byla jen 2,39 bodu. Kdyby obě měření spolu nesouvisela ($r = 0$), měly by rozdíly za jinak stejných směrodatných odchylek obou měření směrodatnou odchylku 9,75 bodu. Samotné zachování pořadí ale nestačí. Jak jsme viděli v [kapitole 8](kapitola_08.qmd#sec-kdy-parovani), u hodnot 2, 4, 6 a 6, 12, 18 je pořadí zachováno dokonale ($r = 1$), a přesto rozdíly kolísají víc než hodnoty prvního měření, protože druhé měření má trojnásobný rozptyl.
+Vysoká kladná korelace obou měření pomáhá vysvětlit, proč byl párový odhad průměrné změny pozornosti v kapitole 8 tak přesný. Směrodatná odchylka rozdílů byla jen 2,39 bodu. Pokud bychom zachovali směrodatnou odchylku každého měření a dosadili nulovou lineární korelaci ($r=0$), směrodatná odchylka rozdílů by byla 9,75 bodu.
+
+Záleží i na tom, jak moc kolísají hodnoty v každém měření. V [příkladu z kapitoly 8](kapitola_08.qmd#sec-kdy-parovani) s hodnotami 2, 4, 6 a 6, 12, 18 má druhé měření trojnásobnou směrodatnou odchylku (6 oproti 2) a devítinásobný rozptyl (36 oproti 4). Pořadí osob je zachováno dokonale ($r=1$), přesto rozdíly 4, 8 a 12 kolísají víc než hodnoty prvního měření: jejich směrodatná odchylka je 4 oproti 2.
 
 ::: {.callout-tip title="Připomenutí: variabilita rozdílů a korelace obou měření" #rozsireni-rozptyl-rozdilu}
-Jak přesně závisí směrodatná odchylka rozdílů párových dat na korelaci obou měření, $s_D^2=s_1^2+s_2^2-2\,r\,s_1s_2$, ukazuje i s grafem [nepovinné rozšíření kapitoly 8](kapitola_08.qmd#rozsireni-rozptyl-rozdilu-08). Pro data spánku vychází $r=0{,}948$ a $s_D=2{,}39$ bodu. Výpočet s funkcí CORREL je na listu `Parova_korelace`.
+Rozptyl rozdílů párových dat vyjadřuje obecný vztah $s_D^2=s_1^2+s_2^2-2\,r\,s_1s_2$, kde $s_1$ a $s_2$ jsou výběrové směrodatné odchylky obou měření. Mají-li obě měření stejnou kladnou směrodatnou odchylku $s_1=s_2=s$, po dosazení a vytknutí dostaneme:
+
+$$
+s_D^2=2s^2(1-r),
+\qquad s_D=s\sqrt{2(1-r)}.
+$$
+
+Při $r=0{,}5$ mají rozdíly stejný rozptyl jako každé z měření. Při vyšší korelaci kolísají méně a při $r=1$ je rozdíl u všech osob stejný, například pokles o tři body.
+
+V příkladu se spánkem se směrodatné odchylky měření liší (7,34 a 6,42 bodu). Použijeme proto obecný vzorec: s nezaokrouhlenými vstupy ($r\approx0{,}948$) vychází $s_D\approx2{,}39$ bodu. Mezikroky a graf jsou v [nepovinném rozšíření kapitoly 8](kapitola_08.qmd#rozsireni-rozptyl-rozdilu-08). Výpočet s funkcí CORREL je na listu `Parova_korelace`.
 :::
 
 ## Co poznáme z bodového grafu? {#sec-bodovy-graf}

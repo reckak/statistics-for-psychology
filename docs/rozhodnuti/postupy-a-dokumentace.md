@@ -739,6 +739,17 @@ odkaz vést, zvolil „Celá kniha“ a po upozornění na kapitolu 10 „Ano,
 kapitoly 1–10“; na otázku, jak PDF zveřejnit, zvolil „Vydání na GitHubu“.
 Plán úpravy schválil téhož dne.
 
+<a id="r80-doplneni-2026-12-01"></a>
+
+### Doplnění R80 z 2026-12-01
+
+Autor schválil zvýraznění nepovinného výkladu v souhrnném PDF světle šedým
+boxem s levou linkou a nadpisem „Nepovinné rozšíření“. Box se může zalomit
+mezi stranami, aby se u delších rozšíření netvořila prázdná místa. Stejná
+velikost písma usnadňuje čtení a linka vyznačuje hranice bloku i při
+černobílém tisku. U nepovinných cvičení stačí označení u čísla.
+Sazbu popisuje [provozní návod](../provoz/pdf.md#pdf-cele-ucebnice).
+
 <a id="r82-poznamky-bez-casu-a-odkazu"></a>
 
 ## R82 — Poznámky k prezentacím bez času a odkazu na oddíl kapitoly

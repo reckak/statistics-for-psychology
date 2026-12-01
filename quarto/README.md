@@ -9,6 +9,39 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+## 2026-12-01 — Rozptyl rozdílů při shodných směrodatných odchylkách
+
+V [úvodu kapitoly 10](kapitola_10.qmd#sec-postaveni-zmena) je u dvojic
+2, 4, 6 a 6, 12, 18 opraven poměr výběrových rozptylů na 9 a doplněn
+poměr směrodatných odchylek 3. [Rozšíření kapitoly 8](kapitola_08.qmd#rozsireni-rozptyl-rozdilu-08)
+odvozuje zjednodušený vztah při shodných směrodatných odchylkách.
+[Připomenutí v kapitole 10](kapitola_10.qmd#rozsireni-rozptyl-rozdilu)
+uvádí zjednodušený vztah a použití obecného vzorce v příkladu se spánkem.
+Doplněny jsou kapitolové karty a tematická návaznost.
+
+Stávající kontroly kapitol 8 a 10 v R 4.5.1 prošly. Přímý výpočet potvrdil
+rozptyly 4, 36 a 16 a zjednodušený vztah na dvojicích se shodnými
+směrodatnými odchylkami při korelacích −1, 0, 0,5, 0,75 a 1.
+Ve webových výstupech obou kapitol z Quarta jsou rovnice vykresleny
+v MathML a vzájemné odkazy míří na existující kotvy. Kontrola
+dokumentačních map prošla bez chyb.
+
+## 2026-12-01 — Boxy pro nepovinná rozšíření v PDF učebnice
+
+Dva běhy webového sestavení v PR #253 vyčerpaly limit při instalaci
+systémových balíčků v kroku `setup-r`. Workflow přepíná zdroj balíčků Ubuntu
+z regionálních zrcadel na hlavní archiv. Vlastní sestavení Quarta v obou
+neúspěšných bězích nezačalo.
+
+Souhrnné PDF používá u nepovinného výkladu zalamovatelné boxy podle
+[doplnění R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-01).
+Převod ověřil 44 boxů, 134 řešení a 733 různých cílů odkazů. Sestavení
+v Quartu 1.10.19 (Typst 0.15.1) má 467 stran. V PDF byly ověřeny
+velikosti tabulkových poznámek a linky tabulek. Vizuální kontrola vybraných
+stran zahrnula pokračování boxu přes více stran, grafy, rovnice a dělenou
+tabulku. Kontrola sazby poznámek byla spuštěna samostatně pro knihu,
+protože společný běh se zastavil u místního PDF kapitoly 3.
+
 ## 2026-12-01 — Zkrácení výkladových poznámek k prezentaci 10
 
 V [poznámkách ke korelaci](../presentations/kapitola_10/kapitola_10_poznamky.docx)
