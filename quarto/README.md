@@ -21,7 +21,9 @@ mraky na slidu vyšší. Slide 32 má pod třetím krokem editovatelnou rovnici
 *r* = (e<sup>2*z*<sub>*r*</sub></sup> − 1)/(e<sup>2*z*<sub>*r*</sub></sup> + 1)
 s dosazením dolní meze (−0,903 → −0,718); horní mez −0,259 → −0,253 je v poznámkách.
 Rovnice je složená jen z matematických běhů (bez textových běhů `m:nor`), takže
-exponenty jsou skutečné horní indexy.
+exponenty jsou skutečné horní indexy. Stejně byla převedena i dřívější rovnice
+druhého kroku na témže slidu; kolem znaku × jsou ponechány mezery, protože jej
+matematický režim PowerPointu sází bez mezer.
 Výsledky souhlasí s funkcí FISHERINV v tabulce kapitoly (−0,718; −0,253).
 Heslovité poznámky v PPTX i podrobné v
 [DOCX](../presentations/kapitola_10/kapitola_10_poznamky.docx) jsou upravené,
