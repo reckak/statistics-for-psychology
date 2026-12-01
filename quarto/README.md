@@ -9,6 +9,28 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+## 2026-12-01 — Prezentace ke kapitole 10: podoby heteroskedasticity a zpětný Fisherův převod
+
+Na pokyn autora ukazuje slide 26 místo dvou mraků všechny čtyři mraky obrázku
+kapitoly `dvourozmerne` (stejná data, seed 9010) v mřížce 2 × 2 v pravé části
+slidu: homoskedasticitu a heteroskedasticitu rozšiřující se, zužující se a širší
+uprostřed; text je ve sloupci vlevo. Graf kreslí
+`scripts/kapitola_10-prezentace-grafy.R` (graf `model`); rozsah osy Y je oproti
+kapitole zúžen na −3,6 až 4 (skript ověřuje, že všechny body leží uvnitř), aby byly
+mraky na slidu vyšší. Slide 32 má pod třetím krokem editovatelnou rovnici
+*r* = (e<sup>2*z*<sub>*r*</sub></sup> − 1)/(e<sup>2*z*<sub>*r*</sub></sup> + 1)
+s dosazením dolní meze (−0,903 → −0,718); horní mez −0,259 → −0,253 je v poznámkách.
+Rovnice je složená jen z matematických běhů (bez textových běhů `m:nor`), takže
+exponenty jsou skutečné horní indexy. Stejně byla převedena i dřívější rovnice
+druhého kroku na témže slidu; kolem znaku × jsou ponechány mezery, protože jej
+matematický režim PowerPointu sází bez mezer.
+Výsledky souhlasí s funkcí FISHERINV v tabulce kapitoly (−0,718; −0,253).
+Heslovité poznámky v PPTX i podrobné v
+[DOCX](../presentations/kapitola_10/kapitola_10_poznamky.docx) jsou upravené,
+PDF prezentace je znovu exportované. Slidy 26 a 32 byly vykresleny v PowerPointu
+a vizuálně zkontrolovány. Scénář syntézy řeči a nahrávka se neměnily, a proto
+tuto úpravu nezachycují.
+
 ## 2026-12-01 — Nahrávka výkladu kapitoly 10 hlasem Adam
 
 Creative Claw vytvořil nahrávku všech 47 výkladových snímků pomocí

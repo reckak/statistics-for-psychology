@@ -18,7 +18,7 @@ num <- ch10_num
 # One PNG per slide graph. 'scatter' fits the right-hand graph area of a slide, 'wide' the area below the text.
 slide_png <- function(name, code, shape = 'scatter') {
   wh <- switch(shape, scatter = c(7.4, 5.8), square = c(6.6, 6.0), wide = c(11, 4.7), task = c(8.4, 6.6),
-               pair = c(11.6, 5.4), row3 = c(13, 4.9), row4 = c(13, 4.2), grid = c(8.8, 6.8), nelin = c(11.6, 6.8))
+               pair = c(11.6, 5.4), row3 = c(13, 4.9), row4 = c(13, 4.2), model4 = c(8.2, 8.2), grid = c(8.8, 6.8), nelin = c(11.6, 6.8))
   # svg() is the cairo device that finds the per-user STIX Two Math font; it stores glyphs as paths, so the
   # SVG converts to PNG without the font (tmp/chapter10-presentation/svg2png.cjs).
   svg(file.path(out_dir, paste0(name, '.svg')), width = wh[1], height = wh[2], family = 'sans', bg = '#FAFAF7', pointsize = 15)
@@ -167,17 +167,26 @@ slide_png('dvojice', {
 })
 
 # 4. From sample to population ---------------------------------------------------------------------
-p_model_normalni <- function() {
-  plot(ch10_bvn$x, ch10_bvn$y, pch = 16, col = adjustcolor(ch10_blue, .45), cex = 1, xlab = '', ylab = '', main = '', bty = 'l',
-       xlim = c(-3.2, 3.2), ylim = c(-5, 5))
-  fl_title(main = 'Homoskedasticita: všude stejná šířka', xlab = 'X (*z*-skór)', ylab = 'Y (*z*-skór)')
+# Slide 26: the four clouds of the chapter figure 'dvourozmerne' (same data, seed 9010) in a 2 x 2 grid on the right
+# of the slide: the bivariate normal cloud and three forms of heteroscedasticity (widening, narrowing, wider in the
+# middle). Axis titles only on the outer panels (y on the left column, x on the bottom row); all panels have the same
+# margins, so the plot regions are equally large. The y range is narrower than in the chapter (all points lie within
+# it), so the clouds are taller on the slide.
+p_model_panel <- function(x, y, col, main, xlab = TRUE, ylab = TRUE) {
+  par(mar = c(3.4, 4.4, 3.4, .8))
+  plot(x, y, pch = 16, col = adjustcolor(col, .45), cex = .75, xlab = '', ylab = '', main = '', bty = 'l',
+       xlim = c(-3.2, 3.2), ylim = c(-3.6, 4))
+  fl_title(main = main, ylab = if (ylab) 'Y (*z*-skór)')
+  if (xlab) fl_title(xlab = 'X (*z*-skór)', line = 2.2)
 }
-p_model_hetero <- function() {
-  plot(ch10_bvn$x2, ch10_bvn$y2, pch = 16, col = adjustcolor(ch10_orange, .45), cex = 1, xlab = '', ylab = '', main = '', bty = 'l',
-       xlim = c(-3.2, 3.2), ylim = c(-5, 5))
-  fl_title(main = 'Heteroskedasticita: šířka roste s X', xlab = 'X (*z*-skór)', ylab = 'Y (*z*-skór)')
-}
-slide_png('model', { par(mfrow = c(1, 2), cex = 1); p_model_normalni(); p_model_hetero() }, 'pair')
+local({ y <- unlist(ch10_bvn[c('y', 'y2', 'y3', 'y4')]); stopifnot(min(y) > -3.6, max(y) < 4) })
+slide_png('model', {
+  par(mfrow = c(2, 2), cex = 1)
+  p_model_panel(ch10_bvn$x, ch10_bvn$y, ch10_blue, 'Homoskedasticita:\nvšude stejná šířka', FALSE, TRUE)
+  p_model_panel(ch10_bvn$x2, ch10_bvn$y2, ch10_orange, 'Heteroskedasticita:\nšířka roste s X', FALSE, FALSE)
+  p_model_panel(ch10_bvn$x3, ch10_bvn$y3, ch10_orange, 'Heteroskedasticita:\nšířka klesá s X', TRUE, TRUE)
+  p_model_panel(ch10_bvn$x4, ch10_bvn$y4, ch10_orange, 'Heteroskedasticita:\nširší uprostřed', TRUE, FALSE)
+}, 'model4')
 hist_r <- function(v, br, main, xlab, mark, lines = NULL) {
   hist(v, breaks = br, col = ch10_fill, border = 'white', main = '', xlab = '', ylab = 'Počet výběrů z 10 000')
   fl_title(main = main, xlab = xlab); abline(v = mark, col = ch10_orange, lwd = 3)
