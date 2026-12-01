@@ -304,7 +304,7 @@ ch10_fig('kvadranty','data',note='Dva grafy nad sebou se stejnými osami. Nahoř
   tf_panel('Plocha obdélníku = součin odchylek; součet −138','bodový graf','Úzkost před testem X (body)','Výkon v testu Y (body)',xlim=c(8,38),ylim=c(11,28),
     guides=list(tf_guide('x',mean(ch10_m6$uzkost),'průměr X = 23'),tf_guide('y',mean(ch10_m6$vykon),'průměr Y = 19')),
     note='Každý obdélník má jeden roh v průsečíku průměrů (23; 19) a protější roh v bodě studenta; šířka = odchylka úzkosti, výška = odchylka výkonu.',
-    series=list(tf_series('Obdélníky',data.frame(student=ch10_m6$id,x_od=23,x_do=ch10_m6$uzkost,y_od=19,y_do=ch10_m6$vykon,plocha_se_znamenkem=ch10_m6_dx*ch10_m6_dy))))))
+    series=list(tf_series('Obdélníky',data.frame(student=ch10_m6$id,x_od=23,x_do=ch10_m6$uzkost,y_od=19,y_do=ch10_m6$vykon,plocha_se_znamenkem=ch10_m6_dx*ch10_m6_dy),'tabulka')))))
 # Kendall: the 15 pairs of the six students as line segments, concordant solid blue, discordant dashed orange.
 ch10_draw('dvojice', {
   par(mar=c(4.6,4.7,2.8,.8)); d <- ch10_m6; ij <- combn(6,2)
@@ -322,7 +322,8 @@ ch10_fig('dvojice','data',note='Každá ze 15 dvojic studentů je úsečkou mezi
   tf_panel('15 dvojic šesti studentů: τ_a = −0,733','bodový graf','Úzkost před testem X (body)','Výkon v testu Y (body)',xlim=c(9,37),ylim=c(12,27),
     series=list(tf_series('Studenti',data.frame(student=ch10_m6$id,x=ch10_m6$uzkost,y=ch10_m6$vykon)),
       tf_series('Dvojice',local({ d <- ch10_m6; ij <- combn(6,2); s <- sign(d$uzkost[ij[1,]]-d$uzkost[ij[2,]])*sign(d$vykon[ij[1,]]-d$vykon[ij[2,]])
-        data.frame(student_a=ij[1,],student_b=ij[2,],druh=ifelse(s>0,'konkordantní','diskordantní')) }),mark='usecky')))))
+        data.frame(student_a=ij[1,],student_b=ij[2,],x0=d$uzkost[ij[1,]],y0=d$vykon[ij[1,]],
+                   x1=d$uzkost[ij[2,]],y1=d$vykon[ij[2,]],druh=ifelse(s>0,'konkordantní','diskordantní')) }),mark='usecky')))))
 ch10_uz_jit <- local({ set.seed(1); x <- jitter(ch10_uz$uzkost,.4); list(x=x,y=jitter(ch10_uz$vykon,.4)) })
 ch10_draw('uzkost-vykon', {
   par(mar=c(4.6,4.7,2.8,.8)); d <- ch10_uz

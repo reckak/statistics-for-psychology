@@ -85,7 +85,9 @@ Kontrola mimo jiné ověřuje věrnost převodu každého odstavce, vzorce a tab
 začátek i konec každého rozsahu řádků, oddělení zadání od řešení, shodu SVG
 v pluginu se zdrojem, jedno platné PNG ke každému obrázku ve variantě pro
 Claude, shodu rejstříků a bloků dat s exportovanými daty, strukturu dat podle
-značek a jejich rozsah (nejvýše 800 řádků na obrázek, 300 kB na rejstřík), přítomnost každé interaktivní stránky knihy ve
+značek a jejich rozsah (nejvýše 800 řádků na obrázek a 300 kB na rejstřík,
+u obrázku dvourozměrného normálního rozdělení v kapitole 10 až 1 600 řádků
+kvůli zachování všech čtyř panelů po 400 bodech), přítomnost každé interaktivní stránky knihy ve
 `VIZUALIZACE.md` a rozdíly variant proti společnému zdroji. Dne 2026-11-20 se
 při jednom z běhů v exportované kapitole 8 tiše ztratila část odstavce; kontrola
 věrnosti běh zastavila a chyba se v dalších bězích neopakovala. Dne 2026-11-21

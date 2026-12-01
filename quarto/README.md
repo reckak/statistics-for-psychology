@@ -9,6 +9,47 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+## 2026-12-01 — AI tutoři 0.4.2 s aktuálními kapitolami 9 a 10
+
+Standardní export sestavil archivy pro ChatGPT, Claude a Gemini z aktuálních
+zdrojů učebnice. Zahrnují například ověření mezí Wilsonova intervalu
+dosazením, podrobnější výpočet a výklad reziduí, graf Kendallových dvojic
+a všechny tři podoby heteroskedasticity. Zobrazení grafů se řídí pravidly
+z verze 0.4.1.
+
+Lokální kontrola ověřila 10 kapitol, 10 plánů, 152 obrázků a 1 525 řádkových
+rozsahů. Ve všech třech ZIPech byla ověřena verze 0.4.2 a přítomnost změn
+v kapitolách 9 a 10. Archivy v `ai-tutor/` jsou připravené k ručnímu nahrání.
+Funkčnost v klientech ověří autor.
+
+### Samostatná zkouška pravidel pro grafy v Gemini
+
+V přepisu testu od autora Gemini po pokynu „Dál“ přeskočil pododdíly s obrázky
+kapitoly 10 a na dotaz po chybějících grafech nabídl jejich vykreslení.
+Pokyny varianty pro Gemini proto vyžadují kontrolu nejbližší neprobrané
+pasáže v plánu, vykreslení přiřazeného grafu před ověřovací otázkou a reakci
+na chybějící graf ještě před pokračováním. Ruční kandidát zachovává katalog
+0.4.2 a oproti standardnímu ZIPu pro Gemini mění pouze `SKILL.md`.
+Autor po vyzkoušení upraveného balíčku potvrdil, že se tutor v Gemini
+chová podle očekávání, a požádal o jeho použití jako ostré verze. Ověřený
+archiv byl převzat do standardní složky `ai-tutor/gemini/` se shodným
+otiskem SHA-256. Záznam o ověření byl aktualizován a otisky archivů ChatGPT
+a Claude se shodují s původním exportem.
+
+## 2026-12-01 — Pilot webových grafů kapitoly 10 v ChatGPT tutorovi
+
+Pilotní balíček pro ChatGPT zkoušel vložit původní webové SVG kapitoly 10
+přímo do odpovědi. Na hlášení, že graf není vidět, měl tutor reagovat
+překreslením z dat. V datech pro překreslení byly doplněny souřadnice konců
+Kendallových úseček a použito stávající značení tabulky pro souřadnice
+kovariančních obdélníků. Kontrola dat prošla pro všech 22 grafů kapitoly 10.
+Kontrola exportu a následná kontrola 49 souborů v ZIPu prošly. V obou
+manifestech a katalogu je verze 0.4.2 a všech 22 adres SVG odpovídá místním
+souborům učebnice. Otisky dřívějších archivů pro Claude a Gemini i přehledu
+vydání se při pilotním exportu shodovaly. Podle autora tutor při ručním
+testu webové grafy nepřečetl. Pilot skončil a přepínač pro jeho sestavení
+byl odstraněn.
+
 ## 2026-12-01 — Nulová mezera místo spojovníku v syntéze řeči
 
 Po připomínce autora k pauzám v nahrávce používá výslovnostní zápis
