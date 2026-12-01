@@ -631,6 +631,16 @@ U+200B a výrazy určené k anglické výslovnosti si zachovaly původní
 pravopis. Rozsah, umístění znaku a příklady udržuje
 [slovník výslovnosti](../TEXT2SPEECH.md#slovník-výslovnosti).
 
+<a id="r53-doplneni-2026-12-01-bez-spojovniku"></a>
+
+### Upřesnění 2026-12-01 — Nulové mezery ve výslovnostních přepisech
+
+Autor při poslechu zaznamenal nepřirozené pauzy uvnitř výslovnostních
+přepisů, například u „pé-hodnota“ a „zed-skór“. Výslovně určil, že
+spojovník uvnitř mluveného celku má nahradit znak U+200B. Tím se mění
+původní pravidlo R53 o spojovnících. Aktuální zápis a příklady udržuje
+[TEXT2SPEECH.md](../TEXT2SPEECH.md#úplný-mluvený-zápis).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace
