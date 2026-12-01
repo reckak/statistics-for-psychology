@@ -1,10 +1,10 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "script": "presentations/kapitola_10/kapitola_10_korelace_scenar.txt",
-  "script_sha256": "cd9040a76ebe09ef7568fc7a08ef937ce3a291d68db8e6910953cb85a019cfc3",
+  "script_sha256": "5ea89ce74160b4eb58616f39c85cc526e9e7c78f49798531e28c3a1d20bfdef9",
   "encoding": "UTF-8",
-  "word_count": 8249,
-  "character_count": 54031,
+  "word_count": 4172,
+  "character_count": 27783,
   "offset_convention": "Zero-based Unicode BMP character offsets, end exclusive; offsets include separating whitespace.",
   "scope": {
     "included_slides": [
@@ -15,16 +15,16 @@
       48,
       55
     ],
-    "exclusions": "Závěrečné procvičování (úlohy a práce v Excelu), jeho řešení, otázky k zamyšlení, organizační a bibliografické pokyny; jména autorů citovaných zdrojů kromě Enskomova kvartetu a Fišerovy transformace."
+    "exclusions": "Závěrečné procvičování (úlohy a práce v Excelu), jeho řešení, otázky k zamyšlení, organizační a bibliografické pokyny; bibliografická identifikace citovaných zdrojů."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    66,
-    79
+    33,
+    40
   ],
   "sources": [
     {
       "path": "presentations/kapitola_10/kapitola_10_korelace.pptx",
-      "sha256": "4ac988b2f95cfc5dd54c30533e71078b5a36393f4efebe8dee39b2673accf2fc"
+      "sha256": "fcb0fd62cba947db041fbbca8c428cfb369c9ae04fcefa4ba4fad58525cafdb3"
     },
     {
       "path": "presentations/kapitola_10/kapitola_10_poznamky.docx",
@@ -32,19 +32,19 @@
     },
     {
       "path": "quarto/kapitola_10.qmd",
-      "sha256": "075adbd1850900428be592b273bad846946f1ade0c2bdc7a729a6b2f2654933b"
+      "sha256": "6f663b6362727d79d183704938d8b7bbd9bce9008bf910e33d43044ac7db3f45"
     },
     {
       "path": "scripts/kapitola_10.R",
-      "sha256": "0d55e1dd74a34b62ee8f38b38b00a927073688263af4a380d853f6742bf7a99d"
+      "sha256": "f4bb0af2f3f5beefba011886a2bce17db4d039f21e4e87e01bec140e886aeade"
     },
     {
       "path": "scripts/kapitola_10-prezentace-grafy.R",
-      "sha256": "d2785684cfad676b56dfed2589fd886e83122ac95c53f90ec23be0e928532638"
+      "sha256": "588bc7d2c21676249cfd68f12dd0b7d732c90fba1aa7f034b74b6275cd8f58dc"
     },
     {
       "path": "docs/TEXT2SPEECH.md",
-      "sha256": "818f640300f786979983228fc9e0402706e0d6689ffae259e03d330cfec210f5"
+      "sha256": "7caf53386f284c525773a7270adc7ec4cd69cf0e6b5c66bbcf6a2d8d6a503d28"
     },
     {
       "path": "docs/PREZENTACE.md",
@@ -65,416 +65,421 @@
       "title": "Korelace: souvislost dvou proměnných, její velikost a nejistota",
       "announcement": "Snímek jedna.",
       "start_character": 0,
-      "end_character": 950,
-      "word_count": 141
+      "end_character": 378,
+      "word_count": 58
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
       "announcement": "Snímek dva.",
-      "start_character": 950,
-      "end_character": 1578,
-      "word_count": 93
+      "start_character": 378,
+      "end_character": 692,
+      "word_count": 41
     },
     {
       "number": 3,
       "title": "Otázka a bodový graf",
       "announcement": "Snímek tři.",
-      "start_character": 1578,
-      "end_character": 1780,
-      "word_count": 30,
+      "start_character": 692,
+      "end_character": 801,
+      "word_count": 19,
       "kind": "section"
     },
     {
       "number": 4,
       "title": "Dvě hodnoty u každého člověka",
       "announcement": "Snímek čtyři.",
-      "start_character": 1780,
-      "end_character": 3508,
-      "word_count": 259,
+      "start_character": 801,
+      "end_character": 1492,
+      "word_count": 105,
       "graph": "uzkost-vykon.png"
     },
     {
       "number": 5,
       "title": "Relativní postavení, nebo průměrná změna?",
       "announcement": "Snímek pět.",
-      "start_character": 3508,
-      "end_character": 4941,
-      "word_count": 221,
+      "start_character": 1492,
+      "end_character": 2130,
+      "word_count": 99,
       "graph": "spanek-k8.png"
     },
     {
       "number": 6,
       "title": "Lineární vztah: body kolem přímky",
       "announcement": "Snímek šest.",
-      "start_character": 4941,
-      "end_character": 5928,
-      "word_count": 154,
+      "start_character": 2130,
+      "end_character": 2535,
+      "word_count": 59,
       "graph": "tvar-linearni.png"
     },
     {
       "number": 7,
       "title": "Monotónní vztah: stále roste, nebo stále klesá",
       "announcement": "Snímek sedm.",
-      "start_character": 5928,
-      "end_character": 6949,
-      "word_count": 162,
+      "start_character": 2535,
+      "end_character": 3009,
+      "word_count": 70,
       "graph": "tvar-monotonni.png"
     },
     {
       "number": 8,
       "title": "Obrácené U a U: silný vztah, koeficient blízko nuly",
       "announcement": "Snímek osm.",
-      "start_character": 6949,
-      "end_character": 8155,
-      "word_count": 194,
+      "start_character": 3009,
+      "end_character": 3475,
+      "word_count": 76,
       "graph": "tvar-nelinearni.png"
     },
     {
       "number": 9,
       "title": "Stejné r, různá data: Anscombův kvartet",
       "announcement": "Snímek devět.",
-      "start_character": 8155,
-      "end_character": 10103,
-      "word_count": 299,
+      "start_character": 3475,
+      "end_character": 4189,
+      "word_count": 109,
       "graph": "anscombe.png"
     },
     {
       "number": 10,
       "title": "Když se body překrývají: jitter a průhlednost",
       "announcement": "Snímek deset.",
-      "start_character": 10103,
-      "end_character": 12047,
-      "word_count": 311,
+      "start_character": 4189,
+      "end_character": 4937,
+      "word_count": 122,
       "graph": "prekryvani.png"
     },
     {
       "number": 11,
       "title": "Kovariance a Pearsonovo r",
       "announcement": "Snímek jedenáct.",
-      "start_character": 12047,
-      "end_character": 12255,
-      "word_count": 30,
+      "start_character": 4937,
+      "end_character": 5057,
+      "word_count": 18,
       "kind": "section"
     },
     {
       "number": 12,
       "title": "Čtyři části grafu: součiny odchylek",
       "announcement": "Snímek dvanáct.",
-      "start_character": 12255,
-      "end_character": 13387,
-      "word_count": 180,
+      "start_character": 5057,
+      "end_character": 5658,
+      "word_count": 94,
       "graph": "kvadranty.png"
     },
     {
       "number": 13,
       "title": "Kovariance: průměrný součin odchylek",
       "announcement": "Snímek třináct.",
-      "start_character": 13387,
-      "end_character": 14820,
-      "word_count": 219,
+      "start_character": 5658,
+      "end_character": 6323,
+      "word_count": 94,
       "graph": "kovariance.png"
     },
     {
       "number": 14,
       "title": "Pearsonovo r: kovariance vydělená směrodatnými odchylkami",
       "announcement": "Snímek čtrnáct.",
-      "start_character": 14820,
-      "end_character": 16186,
-      "word_count": 201
+      "start_character": 6323,
+      "end_character": 7052,
+      "word_count": 108
     },
     {
       "number": 15,
       "title": "Jak číst Pearsonovo r",
       "announcement": "Snímek patnáct.",
-      "start_character": 16186,
-      "end_character": 17437,
-      "word_count": 188
+      "start_character": 7052,
+      "end_character": 7586,
+      "word_count": 82
     },
     {
       "number": 16,
       "title": "Kdy je korelace velká?",
       "announcement": "Snímek šestnáct.",
-      "start_character": 17437,
-      "end_character": 18476,
-      "word_count": 164
+      "start_character": 7586,
+      "end_character": 8121,
+      "word_count": 82
     },
     {
       "number": 17,
       "title": "Pořadové korelační koeficienty",
       "announcement": "Snímek sedmnáct.",
-      "start_character": 18476,
-      "end_character": 18728,
-      "word_count": 38,
+      "start_character": 8121,
+      "end_character": 8296,
+      "word_count": 23,
       "kind": "section"
     },
     {
       "number": 18,
       "title": "Pořadová data: stres a kvalita spánku",
       "announcement": "Snímek osmnáct.",
-      "start_character": 18728,
-      "end_character": 19458,
-      "word_count": 114,
+      "start_character": 8296,
+      "end_character": 8733,
+      "word_count": 63,
       "graph": "stres-spanek.png"
     },
     {
       "number": 19,
       "title": "Spearmanův korelační koeficient: Pearsonova korelace pořadí",
       "announcement": "Snímek devatenáct.",
-      "start_character": 19458,
-      "end_character": 20556,
-      "word_count": 169
+      "start_character": 8733,
+      "end_character": 9370,
+      "word_count": 93
     },
     {
       "number": 20,
       "title": "Převod na pořadí odstraní zakřivení",
       "announcement": "Snímek dvacet.",
-      "start_character": 20556,
-      "end_character": 22041,
-      "word_count": 226,
+      "start_character": 9370,
+      "end_character": 10152,
+      "word_count": 119,
       "graph": "poradi.png"
     },
     {
       "number": 21,
       "title": "Kendallovo τ: souhlasně a opačně seřazené dvojice",
       "announcement": "Snímek dvacet jedna.",
-      "start_character": 22041,
-      "end_character": 23350,
-      "word_count": 195,
+      "start_character": 10152,
+      "end_character": 10927,
+      "word_count": 108,
       "graph": "dvojice.png"
     },
     {
       "number": 22,
       "title": "Kendallovo τa: rozdíl dvou pravděpodobností",
       "announcement": "Snímek dvacet dva.",
-      "start_character": 23350,
-      "end_character": 24681,
-      "word_count": 197
+      "start_character": 10927,
+      "end_character": 11417,
+      "word_count": 69
     },
     {
       "number": 23,
       "title": "Shody, τb a tři koeficienty vedle sebe",
       "announcement": "Snímek dvacet tři.",
-      "start_character": 24681,
-      "end_character": 26387,
-      "word_count": 273
+      "start_character": 11417,
+      "end_character": 12162,
+      "word_count": 110
     },
     {
       "number": 24,
       "title": "Od výběru k populaci: test a interval",
       "announcement": "Snímek dvacet čtyři.",
-      "start_character": 26387,
-      "end_character": 26623,
-      "word_count": 37,
+      "start_character": 12162,
+      "end_character": 12339,
+      "word_count": 25,
       "kind": "section"
     },
     {
       "number": 25,
       "title": "Spočítat, popsat, zobecnit",
       "announcement": "Snímek dvacet pět.",
-      "start_character": 26623,
-      "end_character": 27438,
-      "word_count": 119
+      "start_character": 12339,
+      "end_character": 12914,
+      "word_count": 85
     },
     {
       "number": 26,
       "title": "Model pro Pearsonovo r: dvourozměrné normální rozdělení",
       "announcement": "Snímek dvacet šest.",
-      "start_character": 27438,
-      "end_character": 28948,
-      "word_count": 219,
+      "start_character": 12914,
+      "end_character": 13777,
+      "word_count": 121,
       "graph": "model.png"
     },
     {
       "number": 27,
       "title": "Výběrové r kolísá",
       "announcement": "Snímek dvacet sedm.",
-      "start_character": 28948,
-      "end_character": 29527,
-      "word_count": 92,
+      "start_character": 13777,
+      "end_character": 14284,
+      "word_count": 82,
       "graph": "vyberove-r-0.png"
     },
     {
       "number": 28,
       "title": "Test nulové korelace",
       "announcement": "Snímek dvacet osm.",
-      "start_character": 29527,
-      "end_character": 31061,
-      "word_count": 233
+      "start_character": 14284,
+      "end_character": 15232,
+      "word_count": 139
     },
     {
       "number": 29,
       "title": "Při ρ = 0,8 je rozdělení r šikmé",
       "announcement": "Snímek dvacet devět.",
-      "start_character": 31061,
-      "end_character": 31691,
-      "word_count": 96,
+      "start_character": 15232,
+      "end_character": 15712,
+      "word_count": 73,
       "graph": "vyberove-r-08.png"
     },
     {
       "number": 30,
       "title": "Fisherova transformace natahuje okraje stupnice",
       "announcement": "Snímek třicet.",
-      "start_character": 31691,
-      "end_character": 32762,
-      "word_count": 167,
+      "start_character": 15712,
+      "end_character": 16189,
+      "word_count": 75,
       "graph": "fisher-krivka.png"
     },
     {
       "number": 31,
       "title": "Po transformaci je rozdělení přibližně normální",
       "announcement": "Snímek třicet jedna.",
-      "start_character": 32762,
-      "end_character": 33460,
-      "word_count": 101,
+      "start_character": 16189,
+      "end_character": 16660,
+      "word_count": 70,
       "graph": "fisher-z.png"
     },
     {
       "number": 32,
       "title": "Fisherův interval ve třech krocích",
       "announcement": "Snímek třicet dva.",
-      "start_character": 33460,
-      "end_character": 34810,
-      "word_count": 215
+      "start_character": 16660,
+      "end_character": 17433,
+      "word_count": 124
     },
     {
       "number": 33,
       "title": "Statisticky významná korelace ještě není dostatečně velká",
       "announcement": "Snímek třicet tři.",
-      "start_character": 34810,
-      "end_character": 35915,
-      "word_count": 179
+      "start_character": 17433,
+      "end_character": 17985,
+      "word_count": 85
     },
     {
       "number": 34,
       "title": "Permutační test: co kdyby hodnoty k sobě nepatřily?",
       "announcement": "Snímek třicet čtyři.",
-      "start_character": 35915,
-      "end_character": 37032,
-      "word_count": 165
+      "start_character": 17985,
+      "end_character": 18741,
+      "word_count": 104
     },
     {
       "number": 35,
       "title": "Přesný test pro šest studentů",
       "announcement": "Snímek třicet pět.",
-      "start_character": 37032,
-      "end_character": 38000,
-      "word_count": 146,
+      "start_character": 18741,
+      "end_character": 19294,
+      "word_count": 83,
       "graph": "permutace-presna.png"
     },
     {
       "number": 36,
       "title": "Náhodný výběr přeskupení pro 30 studentů",
       "announcement": "Snímek třicet šest.",
-      "start_character": 38000,
-      "end_character": 39801,
-      "word_count": 267,
+      "start_character": 19294,
+      "end_character": 20142,
+      "word_count": 126,
       "graph": "permutace.png"
     },
     {
       "number": 37,
       "title": "Bootstrap: výběr z výběru",
       "announcement": "Snímek třicet sedm.",
-      "start_character": 39801,
-      "end_character": 41111,
-      "word_count": 187
+      "start_character": 20142,
+      "end_character": 20928,
+      "word_count": 112
     },
     {
       "number": 38,
       "title": "Percentilový bootstrapový interval",
       "announcement": "Snímek třicet osm.",
-      "start_character": 41111,
-      "end_character": 42612,
-      "word_count": 225,
+      "start_character": 20928,
+      "end_character": 21804,
+      "word_count": 138,
       "graph": "bootstrap.png"
     },
     {
       "number": 39,
       "title": "Co mění korelaci, volba postupu a sdělení",
       "announcement": "Snímek třicet devět.",
-      "start_character": 42612,
-      "end_character": 42872,
-      "word_count": 45,
+      "start_character": 21804,
+      "end_character": 21936,
+      "word_count": 17,
       "kind": "section"
     },
     {
       "number": 40,
       "title": "Jedno odlehlé pozorování: tři různé účinky",
       "announcement": "Snímek čtyřicet.",
-      "start_character": 42872,
-      "end_character": 44871,
-      "word_count": 320,
+      "start_character": 21936,
+      "end_character": 22553,
+      "word_count": 99,
       "graph": "odlehle.png"
     },
     {
       "number": 41,
       "title": "Co s odlehlým pozorováním",
       "announcement": "Snímek čtyřicet jedna.",
-      "start_character": 44871,
-      "end_character": 45808,
-      "word_count": 145
+      "start_character": 22553,
+      "end_character": 23115,
+      "word_count": 90
     },
     {
       "number": 42,
       "title": "Omezení rozsahu, krajní skupiny, sloučení skupin",
       "announcement": "Snímek čtyřicet dva.",
-      "start_character": 45808,
-      "end_character": 47811,
-      "word_count": 310,
+      "start_character": 23115,
+      "end_character": 24187,
+      "word_count": 173,
       "graph": "faktory.png"
     },
     {
       "number": 43,
       "title": "Chyba měření korelaci oslabuje",
       "announcement": "Snímek čtyřicet tři.",
-      "start_character": 47811,
-      "end_character": 49095,
-      "word_count": 192,
+      "start_character": 24187,
+      "end_character": 24768,
+      "word_count": 87,
       "graph": "reliabilita.png"
     },
     {
       "number": 44,
       "title": "Vysoká korelace není shoda",
       "announcement": "Snímek čtyřicet čtyři.",
-      "start_character": 49095,
-      "end_character": 50037,
-      "word_count": 145,
+      "start_character": 24768,
+      "end_character": 25373,
+      "word_count": 90,
       "graph": "shoda-hodnot.png"
     },
     {
       "number": 45,
       "title": "Korelace s dichotomickou proměnnou",
       "announcement": "Snímek čtyřicet pět.",
-      "start_character": 50037,
-      "end_character": 51334,
-      "word_count": 206
+      "start_character": 25373,
+      "end_character": 26228,
+      "word_count": 133
     },
     {
       "number": 46,
       "title": "Který postup?",
       "announcement": "Snímek čtyřicet šest.",
-      "start_character": 51334,
-      "end_character": 52458,
-      "word_count": 159
+      "start_character": 26228,
+      "end_character": 26988,
+      "word_count": 102
     },
     {
       "number": 47,
       "title": "Jak výsledek sdělit",
       "announcement": "Snímek čtyřicet sedm.",
-      "start_character": 52458,
-      "end_character": 54031,
-      "word_count": 221
+      "start_character": 26988,
+      "end_character": 27783,
+      "word_count": 118
     }
   ],
   "intended_synthesis": {
-    "status": "not_requested",
-    "note": "Scénář byl připraven bez syntézy; nahrávka vznikne jen na výslovnou žádost. Projektová volba pro pokračování nahrávek je v docs/TEXT2SPEECH.md; dostupnost služby nebyla ověřována."
+    "status": "completed",
+    "service": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice": "Adam – Velvety and Conversational",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "pronunciation_source": "Zápis ve scénáři a doplnění U+200B ve vstupu pro syntézu."
   },
   "pronunciation_dictionary": [
     {
       "term": "kvantil",
       "spoken": "kvantyl",
-      "origin": "Závazný požadavek autora podle R53.",
+      "origin": "Závazný požadavek autora podle R53; přednes potvrdil autor dne 2026-12-01.",
       "text_check": "applied"
     },
     {
@@ -544,69 +549,33 @@
       "text_check": "applied"
     },
     {
-      "term": "charakteristika",
-      "spoken": "charakteristyka a tvary",
-      "origin": "Tvrdé ti; jazykové posouzení.",
-      "text_check": "applied"
-    },
-    {
       "term": "trénink",
       "spoken": "trénynk a tvary",
       "origin": "Tvrdé ni v přejatém slově; jazykové posouzení.",
       "text_check": "applied"
     },
     {
-      "term": "Pearsonův",
-      "spoken": "Pírsonův, Pírsonovo, Pírsonova a tvary",
-      "origin": "Výslovnostní přepis příjmení; bez poslechového ověření.",
-      "text_check": "applied"
-    },
-    {
-      "term": "Spearmanův",
-      "spoken": "Spírmanův, Spírmanovo a tvary",
-      "origin": "Výslovnostní přepis příjmení; bez poslechového ověření.",
-      "text_check": "applied"
-    },
-    {
-      "term": "Kendallův",
-      "spoken": "Kendalův, Kendalovo a tvary",
-      "origin": "Zjednodušený zápis příjmení s jedním l; bez poslechového ověření.",
+      "term": "Pearson, Spearman, Kendall",
+      "spoken": "Pearsonův, Spearmanův, Kendallův a další české tvary",
+      "origin": "Původní pravopis jmen podle pokynu autora ze dne 2026-12-01.",
       "text_check": "applied"
     },
     {
       "term": "Anscombe, Anscombův kvartet",
-      "spoken": "Enskom, Enskomův kvartet a tvary",
-      "origin": "Výslovnostní přepis příjmení; bez poslechového ověření, nejistý.",
+      "spoken": "Anscombe, Anscombův kvartet",
+      "origin": "Původní pravopis podle pokynu autora ze dne 2026-12-01.",
       "text_check": "applied"
     },
     {
-      "term": "Fisherova transformace, Fisherův interval",
-      "spoken": "Fišerova transformace, Fišerův interval a tvary",
-      "origin": "Návaznost na scénář kapitoly 9; bez poslechového ověření.",
+      "term": "Fisher, McNemar, Cohen",
+      "spoken": "Fisherův, McNemarův, Cohenův a další české tvary",
+      "origin": "Původní pravopis jmen podle pokynu autora ze dne 2026-12-01.",
       "text_check": "applied"
     },
     {
-      "term": "McNemarův",
-      "spoken": "Meknemarův a tvary",
-      "origin": "Návaznost na scénář kapitoly 9; bez poslechového ověření.",
-      "text_check": "applied"
-    },
-    {
-      "term": "Cohen, Cohenovo d",
-      "spoken": "Kouen, Kouenovo dé",
-      "origin": "Návaznost na scénář kapitoly 8; bez poslechového ověření.",
-      "text_check": "applied"
-    },
-    {
-      "term": "bootstrap, bootstrapový",
-      "spoken": "bútstrep, bútstrepový a tvary",
-      "origin": "Výslovnostní přepis anglického termínu; bez poslechového ověření.",
-      "text_check": "applied"
-    },
-    {
-      "term": "jitter",
-      "spoken": "džitr",
-      "origin": "Výslovnostní přepis anglického termínu; bez poslechového ověření.",
+      "term": "bootstrap, jitter",
+      "spoken": "bootstrap, jitter",
+      "origin": "Původní anglický zápis podle pokynu autora ze dne 2026-12-01.",
       "text_check": "applied"
     },
     {
@@ -616,8 +585,8 @@
       "text_check": "applied"
     },
     {
-      "term": "r, r_s, r_pb, ρ, ρ_s",
-      "spoken": "er, er s indexem es (dále er es), er s indexem pé bé, ró, ró es",
+      "term": "r, r_s, ρ",
+      "spoken": "er, er s indexem es, ró",
       "origin": "Názvy písmen a mluvené indexy.",
       "text_check": "applied"
     },
@@ -628,38 +597,20 @@
       "text_check": "applied"
     },
     {
-      "term": "n, n_c, n_d, n_0, t_x, t_y",
-      "spoken": "en, en s indexem cé, en s indexem dé, en nula, té iks, té ypsilon",
-      "origin": "Názvy písmen a mluvené indexy.",
-      "text_check": "applied"
-    },
-    {
-      "term": "s_xy, s_x, s_y, m_x, m_y",
-      "spoken": "es iks ypsilon, es iks, es ypsilon, em iks, em ypsilon",
-      "origin": "Názvy písmen a mluvené indexy.",
-      "text_check": "applied"
-    },
-    {
       "term": "z_r, z",
       "spoken": "zed s indexem er (dále zed er), zed",
       "origin": "Mluvený zápis podle scénáře kapitoly 9 (zed).",
       "text_check": "applied"
     },
     {
-      "term": "X, Y, t, k, B",
-      "spoken": "iks, ypsilon, té, ká, velké bé",
-      "origin": "Názvy písmen.",
+      "term": "φ",
+      "spoken": "fí",
+      "origin": "Mluvená značka podle kapitoly 9.",
       "text_check": "applied"
     },
     {
-      "term": "φ, χ²",
-      "spoken": "fí, chí-kvadrát",
-      "origin": "Mluvené značky; návaznost na kapitolu 9.",
-      "text_check": "applied"
-    },
-    {
-      "term": "A, B, C (body, sloupce tabulky, hodnotitelé)",
-      "spoken": "Á, Bé, Cé",
+      "term": "A, B (hodnotitelé)",
+      "spoken": "Á, Bé",
       "origin": "Názvy písmen.",
       "text_check": "applied"
     },
@@ -670,15 +621,15 @@
       "text_check": "applied"
     },
     {
-      "term": "6!, 30!",
-      "spoken": "šest faktoriál, třicet faktoriál",
-      "origin": "Mluvený zápis.",
+      "term": "CORREL",
+      "spoken": "korel",
+      "origin": "Čtení souvislého názvu funkce podle TEXT2SPEECH.",
       "text_check": "applied"
     },
     {
-      "term": "CORREL, PEARSON, COVARIANCE.S",
-      "spoken": "korel, pírson, kovariance-tečka-es",
-      "origin": "Pravidlo pro čtení souvislých částí funkcí (TEXT2SPEECH).",
+      "term": "FISHER, FISHERINV",
+      "spoken": "Fisher, Fisher-inv",
+      "origin": "Původní pravopis jména a mluvené členění druhé funkce podle TEXT2SPEECH.",
       "text_check": "applied"
     },
     {
@@ -694,22 +645,16 @@
       "text_check": "applied"
     },
     {
-      "term": "LN, FISHER, FISHERINV",
-      "spoken": "el-en, fišer, fišer-inv",
-      "origin": "Pravidlo pro čtení souvislých částí funkcí.",
-      "text_check": "applied"
-    },
-    {
       "term": "PERCENTIL.INC",
       "spoken": "percentyl-tečka-ink",
       "origin": "Tvrdé ti a čtení souvislých částí funkce; bez poslechového ověření.",
       "text_check": "applied"
     },
     {
-      "term": "APA",
-      "spoken": "á-pé-á",
-      "origin": "Mluvená zkratka; návaznost na předchozí scénáře.",
-      "text_check": "applied"
+      "term": "Česká slova na sh/sch a nesh/nesch s výslovností souhláskové skupiny",
+      "spoken": "U+200B za s ve skutečném vstupu pro syntézu",
+      "origin": "R53, doplnění z 2026-12-01",
+      "text_check": "12 výskytů v odeslaném textu"
     }
   ],
   "remaining_di_ti_ni_words_reviewed": [
@@ -717,322 +662,247 @@
     "alternatyvní",
     "ani",
     "biseriální",
-    "bivariační",
     "citlivosti",
-    "cvičení",
     "části",
-    "částí",
-    "činila",
     "čtení",
-    "čtrnácti",
-    "čtvrtinách",
-    "čtvrtiny",
     "čtyřiceti",
-    "dělením",
+    "dělení",
     "deseti",
-    "desetinném",
-    "desetinnou",
-    "děti",
-    "dětí",
+    "desetin",
+    "desetiny",
     "devadesáti",
     "devadesátipětiprocentní",
     "devíti",
+    "díky",
+    "díváme",
     "dolní",
-    "dosadíme-li",
-    "dotazník",
+    "dosadili",
+    "dosažení",
     "dotazníkem",
-    "dotazníku",
-    "dotazníků",
     "dvaceti",
-    "dvanácti",
     "dyskordantní",
     "dyskordantních",
+    "eliptický",
     "hladině",
-    "hlavní",
+    "hlavních",
     "hodí",
-    "hodinách",
     "hodiny",
     "hodnocení",
+    "hodnocením",
+    "hodnotilo",
     "hodnotitel",
     "hodnotitele",
-    "hodnotitelé",
     "hodnotitelky",
     "hodnotitelů",
     "horní",
-    "horního",
-    "hranici",
-    "hranicí",
+    "hranice",
     "hromadí",
-    "hvězdičky",
-    "imunní",
-    "inferenčního",
     "jedenácti",
+    "jediná",
     "jediné",
-    "jediném",
     "jediný",
     "jedničce",
-    "jednička",
     "jedničkou",
     "jedničku",
+    "jedničky",
     "jedním",
-    "kauzálním",
-    "kódování",
+    "jiní",
     "kolísání",
     "konkordantní",
     "konkordantních",
+    "konkrétní",
     "korelační",
+    "korelačního",
     "korelačním",
     "krajní",
     "krajních",
-    "krajními",
     "lidi",
     "lidí",
     "lineární",
     "lineárního",
-    "lineárním",
-    "matici",
     "mění",
     "mění-li",
     "měření",
-    "měřeních",
     "měřením",
-    "měřeními",
+    "mocniny",
     "monotónní",
     "monotónních",
-    "nahodilá",
+    "možností",
     "nahodilé",
-    "nahodilou",
     "nahradíme",
-    "nejníž",
-    "nejnižší",
-    "nemění",
-    "neměnil",
     "není",
-    "neplatí",
-    "nezachytí",
-    "nezamítnutí",
     "nezávislosti",
-    "nezávislostí",
     "nezmění",
     "nezměnil",
     "ní",
-    "nic",
-    "ničím",
     "nich",
     "nichž",
-    "nikdy",
-    "nikoli",
-    "nim",
     "ním",
     "nimi",
-    "nimž",
-    "nízká",
-    "nízké",
     "nízkou",
-    "nízkým",
     "níž",
     "nižší",
     "nižším",
     "normální",
     "normálního",
-    "obdélník",
-    "obdélníků",
-    "obdélníky",
-    "oblasti",
+    "obdélníku",
+    "oblastí",
     "obrácení",
     "obrátí",
-    "obrátit",
-    "obsadili",
-    "obsadily",
-    "observační",
-    "odečtení",
+    "obtížně",
     "odmocninou",
     "odmocninu",
     "odpovědi",
-    "odstraní",
+    "odpovědí",
     "odstraníme",
-    "odstranit",
-    "ohodnotilo",
+    "okolností",
     "omezení",
     "opakování",
-    "opakováními",
     "oproti",
     "ordynální",
     "orientační",
     "oslabení",
-    "osmdesáti",
+    "ostatní",
     "ostatních",
+    "ovlivnit",
     "padesáti",
     "párování",
     "patnácti",
-    "patnáctin",
-    "patnáctiny",
     "permutační",
     "permutačního",
+    "permutačním",
     "pěti",
-    "platí",
     "platnosti",
-    "podíl",
     "podílu",
     "podíly",
+    "podíváme",
+    "podívat",
+    "pokračování",
     "populační",
-    "porovnávání",
+    "porovnání",
     "pořadí",
     "pořadím",
     "poslední",
+    "posledního",
+    "posledním",
     "posoudíme",
+    "posoudit",
     "posouzení",
     "postavení",
-    "posunutí",
     "pozornosti",
     "pozorování",
-    "pozorováním",
     "pravděpodobností",
-    "pravděpodobnostní",
     "procvičování",
+    "prostřední",
     "prostředních",
-    "prostředním",
     "proti",
-    "průhledností",
     "první",
-    "prvního",
     "prvním",
     "prvnímu",
-    "předstíral",
-    "přehrávání",
-    "překrývání",
+    "překročení",
     "přeskupení",
-    "přeskupením",
-    "přeskupeními",
+    "přeskupeních",
+    "převádí",
     "převodní",
-    "převzorkováním",
-    "přijatí",
+    "přičtení",
+    "přidání",
     "připouští",
     "přiřadí",
     "přiřazení",
-    "přiřazením",
-    "působení",
+    "původní",
     "původního",
-    "původními",
+    "původních",
     "reakční",
     "relatyvní",
-    "relaxačních",
+    "relatyvního",
     "ročníku",
     "rozdělení",
     "rozdíl",
     "rozdílem",
     "rozdílu",
-    "rozdílů",
     "rozdíly",
-    "rozhodnutí",
-    "rozšíření",
-    "ruční",
-    "rychlostí",
+    "rozptýlenosti",
     "řazení",
-    "řešení",
-    "sdělení",
-    "sedmnácti",
-    "seřadí",
-    "seřadili",
-    "seřazeni",
-    "seřazení",
-    "simulační",
-    "skutečnosti",
     "sloučení",
     "slovní",
+    "složení",
+    "složením",
     "snímek",
     "snímku",
     "snímků",
-    "snímky",
-    "snižuje",
-    "sousedních",
+    "snižují",
+    "souřadnic",
+    "souřadnici",
     "souvislosti",
-    "souvislostí",
     "splnění",
     "spolehlivosti",
+    "srovnání",
     "stabilní",
-    "střední",
+    "stírat",
     "studenti",
     "stupni",
+    "stupnice",
     "stupnici",
-    "šedesáti",
     "šesti",
     "šestnácti",
-    "šikmosti",
     "té-rozdělení",
-    "testování",
-    "ti",
+    "těsnosti",
+    "těsností",
     "tím",
     "tisíc",
     "tisíce",
     "tisíci",
     "tisících",
-    "titíž",
-    "tíž",
     "totiž",
     "trojúhelníky",
     "třetí",
-    "třetího",
-    "třetím",
     "třiceti",
     "třinácti",
-    "učebnici",
     "učení",
-    "ujasnili",
     "úrovni",
     "uspořádání",
-    "uvádí",
-    "uvádíme",
-    "uvidíme",
     "uvnitř",
     "úzkosti",
-    "úzkostí",
-    "validní",
     "velikosti",
     "velikostí",
+    "vidí",
     "vidíme",
+    "viditelný",
     "vlastním",
     "vlastnosti",
     "vnímaný",
+    "vodítko",
     "volnosti",
     "vracení",
     "vracením",
-    "vrátí",
-    "vrátíme",
     "všichni",
     "vydělení",
-    "vynásobení",
-    "vyplatí",
-    "vyplní",
-    "vyvodili",
-    "výzkumník",
-    "vzdálenosti",
-    "vznikla",
+    "vykrátí",
+    "vystihne",
+    "vystihuje",
+    "vyvodit",
+    "vzdáleností",
+    "vzniklo",
     "vznikne",
-    "vzniknout",
-    "zakřivení",
-    "zaměnit",
+    "zachování",
+    "zaměnitelné",
+    "zamítnutí",
+    "zaokrouhlení",
     "zapomínání",
-    "zařadíme",
     "zatím",
-    "zjistili",
-    "zjistíme",
-    "změní",
-    "změnit",
-    "změřeni",
-    "zmínili",
-    "zní",
-    "zobecnění",
-    "zobecňování",
-    "zpřesnilo",
-    "ztratit",
-    "zvláštnosti"
+    "zatímco",
+    "závislosti",
+    "zčásti",
+    "zlepšení",
+    "změnila",
+    "znalosti",
+    "zobecnění"
   ],
-  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například rozdíl, podíl, tisíc, titíž, hodnotitel, hvězdičky, lineární, monotónní, konkordantní, absolutní, validní, imunní). Přepisy jsou textově ověřeny, přednes hlasu nikoli.",
+  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například rozdíl, podíl, tisíc, titíž, hodnotitel, hvězdičky, lineární, monotónní, konkordantní a absolutní). Autor již ověřil přednes zápisu kvantyl; tato verze scénáře nebyla syntetizována.",
   "numeric_verification": {
     "engine": "Base R 4.5.1",
     "script": "tmp/chapter10-presentation/check.R (ignorovaná pracovní složka)",
-    "result": "Přepočet hodnot slidů, poznámek, úloh a sešitu cvičení v R: 90 skupin kontrol, 0 zjištěných rozdílů (spuštěno znovu 2026-11-30)."
+    "result": "Přepočet 2026-12-01 v paměti s vypnutým vykreslováním: 90 skupin kontrol, 0 rozdílů. Samostatně přepočteny oba přesné permutační testy a obě znaménka testové statistiky na snímku 45."
   },
   "checks": {
     "announcements_present_once_in_order": true,
@@ -1046,8 +916,297 @@
     "bom": false
   },
   "limitations": [
-    "Zvuk nebyl vytvořen; skutečná výslovnost přepisů ani délka nahrávky nejsou ověřeny.",
-    "Odhad délky vychází jen z počtu slov.",
-    "Poslechová kontrola neproběhla."
-  ]
+    "Časování slov sleduje scénář. Ověření nepoužilo nezávislý přepis zvuku.",
+    "Poslechová kontrola skutečného přednesu neproběhla.",
+    "Zobrazení značek závisí na přehrávači."
+  ],
+  "audio": {
+    "path": "presentations/kapitola_10/kapitola_10_korelace_Adam.mp3",
+    "sha256": "090b035a98afa438e41f8242e1477a6ba5d940d6e823161a4c7c5ff155ffe7bf",
+    "duration_seconds": 2110.589387755102,
+    "sum_parts_seconds": 2110.56,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bitrate": 192000,
+    "embedded_chapters": 47,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Korelace: souvislost dvou proměnných, její velikost a nejistota",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 29.2
+      },
+      {
+        "slide": 3,
+        "title": "Otázka a bodový graf",
+        "start_seconds": 53.12
+      },
+      {
+        "slide": 4,
+        "title": "Dvě hodnoty u každého člověka",
+        "start_seconds": 62.32
+      },
+      {
+        "slide": 5,
+        "title": "Relativní postavení, nebo průměrná změna?",
+        "start_seconds": 117.36
+      },
+      {
+        "slide": 6,
+        "title": "Lineární vztah: body kolem přímky",
+        "start_seconds": 166.16
+      },
+      {
+        "slide": 7,
+        "title": "Monotónní vztah: stále roste, nebo stále klesá",
+        "start_seconds": 197.52
+      },
+      {
+        "slide": 8,
+        "title": "Obrácené U a U: silný vztah, koeficient blízko nuly",
+        "start_seconds": 233.36
+      },
+      {
+        "slide": 9,
+        "title": "Stejné r, různá data: Anscombův kvartet",
+        "start_seconds": 268.56
+      },
+      {
+        "slide": 10,
+        "title": "Když se body překrývají: jitter a průhlednost",
+        "start_seconds": 321.28
+      },
+      {
+        "slide": 11,
+        "title": "Kovariance a Pearsonovo r",
+        "start_seconds": 376.16
+      },
+      {
+        "slide": 12,
+        "title": "Čtyři části grafu: součiny odchylek",
+        "start_seconds": 384.96
+      },
+      {
+        "slide": 13,
+        "title": "Kovariance: průměrný součin odchylek",
+        "start_seconds": 429.76
+      },
+      {
+        "slide": 14,
+        "title": "Pearsonovo r: kovariance vydělená směrodatnými odchylkami",
+        "start_seconds": 477.76
+      },
+      {
+        "slide": 15,
+        "title": "Jak číst Pearsonovo r",
+        "start_seconds": 530.96
+      },
+      {
+        "slide": 16,
+        "title": "Kdy je korelace velká?",
+        "start_seconds": 570.64
+      },
+      {
+        "slide": 17,
+        "title": "Pořadové korelační koeficienty",
+        "start_seconds": 610.32
+      },
+      {
+        "slide": 18,
+        "title": "Pořadová data: stres a kvalita spánku",
+        "start_seconds": 623.36
+      },
+      {
+        "slide": 19,
+        "title": "Spearmanův korelační koeficient: Pearsonova korelace pořadí",
+        "start_seconds": 657.12
+      },
+      {
+        "slide": 20,
+        "title": "Převod na pořadí odstraní zakřivení",
+        "start_seconds": 707.68
+      },
+      {
+        "slide": 21,
+        "title": "Kendallovo τ: souhlasně a opačně seřazené dvojice",
+        "start_seconds": 768
+      },
+      {
+        "slide": 22,
+        "title": "Kendallovo τa: rozdíl dvou pravděpodobností",
+        "start_seconds": 826.7199999999999
+      },
+      {
+        "slide": 23,
+        "title": "Shody, τb a tři koeficienty vedle sebe",
+        "start_seconds": 863.5999999999999
+      },
+      {
+        "slide": 24,
+        "title": "Od výběru k populaci: test a interval",
+        "start_seconds": 920.9599999999999
+      },
+      {
+        "slide": 25,
+        "title": "Spočítat, popsat, zobecnit",
+        "start_seconds": 933.92
+      },
+      {
+        "slide": 26,
+        "title": "Model pro Pearsonovo r: dvourozměrné normální rozdělení",
+        "start_seconds": 977.3599999999999
+      },
+      {
+        "slide": 27,
+        "title": "Výběrové r kolísá",
+        "start_seconds": 1043.04
+      },
+      {
+        "slide": 28,
+        "title": "Test nulové korelace",
+        "start_seconds": 1081.6799999999998
+      },
+      {
+        "slide": 29,
+        "title": "Při ρ = 0,8 je rozdělení r šikmé",
+        "start_seconds": 1158.48
+      },
+      {
+        "slide": 30,
+        "title": "Fisherova transformace natahuje okraje stupnice",
+        "start_seconds": 1196.48
+      },
+      {
+        "slide": 31,
+        "title": "Po transformaci je rozdělení přibližně normální",
+        "start_seconds": 1235.1999999999998
+      },
+      {
+        "slide": 32,
+        "title": "Fisherův interval ve třech krocích",
+        "start_seconds": 1270.32
+      },
+      {
+        "slide": 33,
+        "title": "Statisticky významná korelace ještě není dostatečně velká",
+        "start_seconds": 1332
+      },
+      {
+        "slide": 34,
+        "title": "Permutační test: co kdyby hodnoty k sobě nepatřily?",
+        "start_seconds": 1375.6
+      },
+      {
+        "slide": 35,
+        "title": "Přesný test pro šest studentů",
+        "start_seconds": 1432.2399999999998
+      },
+      {
+        "slide": 36,
+        "title": "Náhodný výběr přeskupení pro 30 studentů",
+        "start_seconds": 1473.8399999999997
+      },
+      {
+        "slide": 37,
+        "title": "Bootstrap: výběr z výběru",
+        "start_seconds": 1538.7999999999997
+      },
+      {
+        "slide": 38,
+        "title": "Percentilový bootstrapový interval",
+        "start_seconds": 1597.4399999999998
+      },
+      {
+        "slide": 39,
+        "title": "Co mění korelaci, volba postupu a sdělení",
+        "start_seconds": 1663.6799999999998
+      },
+      {
+        "slide": 40,
+        "title": "Jedno odlehlé pozorování: tři různé účinky",
+        "start_seconds": 1673.7599999999998
+      },
+      {
+        "slide": 41,
+        "title": "Co s odlehlým pozorováním",
+        "start_seconds": 1719.2799999999997
+      },
+      {
+        "slide": 42,
+        "title": "Omezení rozsahu, krajní skupiny, sloučení skupin",
+        "start_seconds": 1761.9199999999998
+      },
+      {
+        "slide": 43,
+        "title": "Chyba měření korelaci oslabuje",
+        "start_seconds": 1840.5599999999997
+      },
+      {
+        "slide": 44,
+        "title": "Vysoká korelace není shoda",
+        "start_seconds": 1884.3199999999997
+      },
+      {
+        "slide": 45,
+        "title": "Korelace s dichotomickou proměnnou",
+        "start_seconds": 1929.2799999999997
+      },
+      {
+        "slide": 46,
+        "title": "Který postup?",
+        "start_seconds": 1995.7599999999998
+      },
+      {
+        "slide": 47,
+        "title": "Jak výsledek sdělit",
+        "start_seconds": 2051.04
+      }
+    ],
+    "parts": [
+      {
+        "slides": [
+          1,
+          19
+        ],
+        "duration_seconds": 707.68,
+        "sha256": "256fe6a8a7298cf4ac399ac3a907e78c40aad2b699810fa33c14d3a780c60440"
+      },
+      {
+        "slides": [
+          20,
+          34
+        ],
+        "duration_seconds": 724.56,
+        "sha256": "7c1ca5907cce72e5e369413e759a39cdae0f62bced5adee56f29d4b150f3b294"
+      },
+      {
+        "slides": [
+          35,
+          47
+        ],
+        "duration_seconds": 678.32,
+        "sha256": "07027484c7d393265225f46f1baf774ae82f4ef6a0266f8f1b6061fccdc812d1"
+      }
+    ],
+    "mean_volume_db": -26.8,
+    "peak_volume_db": -4.9,
+    "pauses_at_least_3_seconds": [],
+    "decode_errors": false,
+    "listening_performed": false,
+    "independent_transcription_performed": false,
+    "synthesis_input": "tmp/chapter10-audio-elevenlabs/kapitola_10_vstup_pro_syntezu.txt",
+    "synthesis_input_sha256": "4d0453d6dbd76aa394c7cbdbe631eaef81f50b4ab44118dfd44a20de3e8c64a3",
+    "assembly": "Tři dekódované úseky spojeny v pořadí bez prolínání a zakódovány do jednoho MP3.",
+    "timing_source": "Časování slov od služby a naměřené délky dekódovaných úseků.",
+    "presentation_sha256_at_synthesis": "4ac988b2f95cfc5dd54c30533e71078b5a36393f4efebe8dee39b2673accf2fc",
+    "presentation_alignment_review": {
+      "checked_on": "2026-12-01",
+      "presentation_sha256": "fcb0fd62cba947db041fbbca8c428cfb369c9ae04fcefa4ba4fad58525cafdb3",
+      "check": "Porovnáno s verzí při syntéze. Pořadí 55 snímků, text snímků a poznámek po vynechání mezer a všech 25 vložených médií souhlasí. Sazba a rozvržení se změnily."
+    }
+  }
 }

@@ -621,6 +621,16 @@ výrazy, kde se vyskytují dvojice ‚di‘, ‚ti‘ a ‚ni‘, je potřeba za
 jako ‚dy‘, ‚ty‘ a ‚ny‘, pokud se vyslovují s tvrdě.“ Dále požadoval odstranit
 část o poslechovém ověření, pokud skutečný poslech nahrávky není možný.
 
+<a id="r53-doplneni-2026-12-01"></a>
+
+### Upřesnění 2026-12-01 — České souhláskové skupiny a anglická výslovnost
+
+Po vytvoření kontrolní nahrávky ke kapitole 10 autor výslovně požádal,
+aby se pro příslušná česká slova včetně záporných tvarů používal znak
+U+200B a výrazy určené k anglické výslovnosti si zachovaly původní
+pravopis. Rozsah, umístění znaku a příklady udržuje
+[slovník výslovnosti](../TEXT2SPEECH.md#slovník-výslovnosti).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace

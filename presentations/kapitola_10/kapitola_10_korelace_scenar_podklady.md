@@ -1,96 +1,62 @@
 # Scénář k prezentaci kapitoly 10
 
-Připraveno 2026-11-30. Pro syntézu použijte pouze
+Připraveno 2026-11-30, zkráceno 2026-12-01. Pro syntézu použijte
 [mluvený text v UTF-8](kapitola_10_korelace_scenar.txt).
 Tento dokument ani [manifest](kapitola_10_korelace_scenar_manifest.json)
 se nepředčítají.
 
-Scénář doprovází **snímky 1–47** aktuální
-[prezentace](kapitola_10_korelace.pptx), včetně titulku, obsahu, pěti předělů
-(snímky 3, 11, 17, 24 a 39) a řešených příkladů. Vychází z podrobných
-[poznámek v DOCX](kapitola_10_poznamky.docx). Vynechává závěrečné
-procvičování na snímcích 48–55 (předěl, šest úloh a práce v Excelu), otázky
-k zamyšlení a jejich odpovědi, organizační pokyny a bibliografické zápisy.
-Jména autorů citovaných učebnic neuvádí; kde poznámky přebírají jejich
-příklad (škála vůdcovství na snímku 33), říká „v literatuře“. Ponechává jen
-názvy, které jsou součástí výkladu: Enskomův kvartet a Fišerovu transformaci.
-Korekci na atenuaci jen zmiňuje jako nepovinné rozšíření kapitoly, stejně
-jako poznámky.
+Scénář doprovází **snímky 1–47** [prezentace](kapitola_10_korelace.pptx),
+včetně titulku, obsahu, pěti předělů (snímky 3, 11, 17, 24 a 39) a řešených
+příkladů. Vychází z [poznámek v DOCX](kapitola_10_poznamky.docx).
+Vynechává závěrečné procvičování na snímcích 48–55, otázky k zamyšlení,
+organizační pokyny a bibliografické zápisy.
 
-Text má **8 249 slov**. Při tempu 105–125 slov za minutu odpovídá přibližně
-**66–79 minutám** bez dalších pauz. Odhad vychází jen z počtu slov; čísla
-vyslovená slovy tvoří podstatnou část textu. Syntéza nebyla vyžádána ani
-provedena; projektová volba hlasu pro pokračování nahrávek je v
+Text má **4 172 slov** oproti původním 8 249. Při tempu 105–125 slov za
+minutu vychází odhad na **33–40 minut** bez dalších pauz. Pro srovnání,
+scénáře kapitol 7–9 mají 4 827 až 5 002 slov. Kapitola 10 má více snímků,
+proto jsou úseky kratší. Hlas a nastavení popisuje
 [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
-## Podklady a obsahová kontrola
+## Rozsah a obsahová kontrola
 
-Pořadí a nadpisy snímků odpovídají zdroji prezentace
-(`tmp/chapter10-presentation/content.cjs`) a byly ověřeny proti PPTX
-(55 snímků, nadpisy předělů a snímku 47). Pracovní textová podoba poznámek
-(`poznamky.json`) byla porovnána s DOCX: všech 279 odstavců je v DOCX
-nalezeno.
+Zkrácený výklad zachovává orientaci v grafech, význam koeficientů a řešené
+výpočty kovariance, Pearsonova korelačního koeficientu, průměrných pořadí,
+Kendallova tau, testu nulové korelace, Fisherova intervalu, permutačního
+testu a percentilového intervalu metodou bootstrap. Druhé přepočty,
+doplňkové hodnoty z tabulek a podrobnosti jednotlivých grafů lze najít
+ve [snímcích](kapitola_10_korelace.pptx) a [poznámkách](kapitola_10_poznamky.docx).
+Návaznost na výklad, terminologii a schválené konvence uvádí
+[karta kapitoly](../../docs/kapitoly/10-korelace.md).
 
-Všech 23 grafových snímků bylo prohlédnuto v obrázcích vložených do
-prezentace. Scénář u každého pojmenuje osy, barvy či vyznačené čáry a závěr,
-který z grafu plyne. Tabulky (snímky 16, 19, 23, 34, 37 a 46) nečte buňku po
-buňce, ale vybírá řádky, které nesou výklad. U vzorců (kovariance, Pearsonovo
-*r* z kovariance i ze *z*-skórů, τ*a*, τ*b*, statistika *t*, Fisherova
-transformace a interval, *p*-hodnota permutačního testu) popisuje význam
-značek a pořadí operací.
+Při zkrácení se současně zpřesnil výklad heteroskedasticity (26), zadání
+absolutní hodnoty testové statistiky do Excelu (28), nulová hypotéza
+a interpretace permutačního testu (34–36) a znaménko testové statistiky
+podle pořadí skupin (45). Snímek 45 uvádí kladnou hodnotu pro skupinový
+kontrast z kapitoly 8. Narace vysvětluje i zápornou hodnotu při uvedeném
+kódování pro výpočet korelace. Původní prezentace a poznámky zůstávají
+jako samostatné podklady.
 
-Výklad odpovídá [kapitole 10](../../quarto/kapitola_10.qmd), její
-[kartě](../../docs/kapitoly/10-korelace.md),
-[terminologickému registru](../../docs/SLOVNIK.md) a dohodám
-[R71–R73, R84 a R86](../../docs/rozhodnuti/kapitola-10.md) i obecným
-konvencím R53, R74 a R82. Názvy funkcí Excelu zaznívají jen tam, kde je
-uvádějí poznámky: CORREL, PEARSON a COVARIANCE.S (snímek 14), RANK.AVG
-(snímek 19), T.DIST.2T (snímek 28), LN, FISHER a FISHERINV (snímky 30
-a 32) a PERCENTIL.INC (snímek 38).
-
-Desetinná čísla jsou při přípravě tohoto scénáře zvolena tak, že jsou vyslovena číslicemi za
-desetinnou čárkou („minus nula celá pět set dvacet tři“, „nula celá nula
-nula nula pět“), intervaly jako „od … do …“. Scénář kapitoly 9 používal
-zápis zlomkem („nula celých sto dvanáct tisícin“); jde o volbu zápisu,
-nikoli o změnu hodnot.
-
-Kvůli délce scénář proti poznámkám vynechává několik doplňujících údajů,
-které nenesou hlavní výklad snímku: příklad hodnot 2, 4, 6 a 6, 12, 18
-(snímek 5), poznámku o zjednodušeném vzorci z rozdílů pořadí (snímek 19),
-počty 93 a 239 dvojic (snímek 23), mezivýsledek čitatele −3,226 a příklad
-s 400 studenty (snímek 28), hodnotu 0,006 pro *r*s při 9 999 přeskupeních
-(snímek 36), procenta pokrytí ze simulace (snímek 38), literární příklad
-s 12 dvojicemi (snímek 40) a vztah φ = √(χ²/*n*) (snímek 45). U snímku 47
-shrnuje ukázku zprávy pro Spearmanův koeficient bez čísel.
-
-## Zjištěné nesrovnalosti v podkladech a pozdější úpravy
-
-Při přípravě scénáře se ukázaly čtyři drobné nesrovnalosti poznámek: zaokrouhlený
-mezivýpočet čitatele statistiky *t*, odkaz na graf oddělených skupin, který mezi tvary
-souvislosti není, a rozdílné znaménko a název školy ve dvou otázkách k zamyšlení.
-Poznámky byly opraveny (dnešní snímky 28 a 42); scénář uvádí jen hodnoty shodné s R.
-
-Po připomínce autora (2026-11-30) byly sloučeny související grafové snímky: Anscombův
-kvartet (dříve 4 snímky), překrývání bodů, převod na pořadí, homo- a heteroskedasticita,
-tři druhy odlehlého pozorování, omezení rozsahu s krajními a sloučenými skupinami a pravé
-a naměřené skóre. Úseky scénáře k původním snímkům byly spojeny beze změny výkladu,
-oznámení přečíslována a odkazy na „další snímky“ nahrazeny odkazy na levý, pravý či
-prostřední graf. Snímky 6–8 ukazují vždy dva tvary vedle sebe (kladný a záporný lineární, rostoucí a klesající
-monotónní, obrácené U a U) a na snímcích 7 a 8 malý řádek křivek méně běžných tvarů; čísla ve scénáři odpovídají R.
+Desetinná čísla se čtou po jednotlivých číslicích za desetinnou čárkou,
+například „nula celá nula šest sedm“. U jednoduchých množství a jednotek
+se používá přirozený zápis, například „tři a půl bodu“. Z funkcí Excelu
+zůstaly ve scénáři CORREL, RANK.AVG, T.DIST.2T, FISHER, FISHERINV
+a PERCENTIL.INC.
 
 ## Číselná kontrola
 
-Pracovní skript `check.R` v ignorované složce `tmp/chapter10-presentation/`
-byl 2026-11-30 znovu spuštěn v základním R 4.5.1: 90 skupin kontrol hodnot
-slidů, poznámek, úloh a sešitu cvičení, žádný zjištěný rozdíl. Každá hodnota
-ve scénáři byla ručně porovnána s poznámkami a se snímky (u grafů s jejich
-nadpisy a vyznačenými čarami). Desktopový Excel se pro scénář nespouštěl.
+Přepočet s daty prezentace v R 4.5.1 dne 2026-12-01 ověřil 90 skupin hodnot
+bez rozdílu. Kontrola používala `tmp/chapter10-presentation/check.R`;
+tvorba grafů byla při přepočtu v paměti vypnuta. Samostatný přepočet všech
+720 přiřazení u příkladu se šesti studenty potvrdil 48 krajních výsledků
+pro Kendallovo tau i Spearmanův korelační koeficient. Na snímku 45 vychází
+statistika pro korelaci −2,34275 a pro kontrast běžný minus krátký spánek
++2,34275. Oba testy mají oboustrannou pé-hodnotu 0,02420.
 
 ## Slovník výslovnosti
 
 | Odborný zápis | Zápis pro syntézu | Původ a stav |
 |---|---|---|
-| kvantil | kvantyl | Závazný požadavek autora podle R53. |
+| kvantil | kvantyl | Závazný požadavek autora podle R53. Správný přednes potvrdil autor dne 2026-12-01. |
 | statistika, statistik, statisticky, statistický | statystyka, statystyk, statystycky, statystycké a tvary | Tvrdé ti podle R53; textově ověřeno. |
 | studie | studyje, studyji | Tvrdé di; návaznost na předchozí scénáře. |
 | alternativní | alternatyvní | Tvrdé ti; návaznost na předchozí scénáře. |
@@ -102,40 +68,28 @@ nadpisy a vyznačenými čarami). Desktopový Excel se pro scénář nespouště
 | diskordantní | dyskordantní a tvary | Tvrdé di; měkká koncovka zachována. Konkordantní beze změny. |
 | dichotomická | dychotomická a tvary | Tvrdé di; jazykové posouzení. |
 | percentil, percentilový | percentyl, percentylový a tvary | Tvrdé ti; obdoba závazného přepisu kvantyl. |
-| charakteristika | charakteristyka a tvary | Tvrdé ti; jazykové posouzení. |
 | trénink | trénynk a tvary | Tvrdé ni v přejatém slově; jazykové posouzení. |
-| Pearsonův | Pírsonův, Pírsonovo, Pírsonova a tvary | Výslovnostní přepis příjmení; bez poslechového ověření. |
-| Spearmanův | Spírmanův, Spírmanovo a tvary | Výslovnostní přepis příjmení; bez poslechového ověření. |
-| Kendallův | Kendalův, Kendalovo a tvary | Zjednodušený zápis s jedním l; bez poslechového ověření. |
-| Anscombe, Anscombův kvartet | Enskom, Enskomův kvartet a tvary | Výslovnostní přepis příjmení; bez poslechového ověření, **nejistý**. |
-| Fisherova transformace, Fisherův interval | Fišerova transformace, Fišerův interval a tvary | Návaznost na scénář kapitoly 9; bez poslechového ověření. |
-| McNemarův | Meknemarův a tvary | Návaznost na scénář kapitoly 9; bez poslechového ověření. |
-| Cohen, Cohenovo d | Kouen, Kouenovo dé | Návaznost na scénář kapitoly 8; bez poslechového ověření. |
-| bootstrap, bootstrapový | bútstrep, bútstrepový a tvary | Výslovnostní přepis anglického termínu; bez poslechového ověření. |
-| jitter | džitr | Výslovnostní přepis anglického termínu; bez poslechového ověření. |
+| Pearson, Spearman, Kendall | Pearsonův, Spearmanův, Kendallův a další české tvary | Původní pravopis jmen podle pokynu autora z 2026-12-01. |
+| Anscombe, Anscombův kvartet | Anscombe, Anscombův kvartet | Původní pravopis podle pokynu autora. |
+| Fisher, McNemar, Cohen | Fisherův, McNemarův, Cohenův a další české tvary | Původní pravopis jmen podle pokynu autora. |
+| bootstrap, jitter | bootstrap, jitter | Původní anglický zápis podle pokynu autora. |
 | p-hodnota, t-test, t-rozdělení, z-skór | pé-hodnota, té-test, té-rozdělení, zed-skór | Mluvené názvy se spojovníky podle R53. |
-| *r*, *r*s, *r*pb, ρ, ρs | er, er s indexem es (dále er es), er s indexem pé bé, ró, ró es | Názvy písmen a mluvené indexy. |
+| *r*, *r*s, ρ | er, er s indexem es, ró | Mluvené názvy písmen a indexu. |
 | τ, τ*a*, τ*b* | tau, tau á, tau bé | Název řeckého písmene a indexu. |
-| *n*, *n*c, *n*d, *n*0, *t*x, *t*y | en, en s indexem cé, en s indexem dé, en nula, té iks, té ypsilon | Názvy písmen a mluvené indexy. |
-| *s*xy, *s*x, *s*y, *m*x, *m*y | es iks ypsilon, es iks, es ypsilon, em iks, em ypsilon | Názvy písmen a mluvené indexy. |
 | *z*r, *z* | zed s indexem er (dále zed er), zed | Mluvený zápis „zed“ jako ve scénáři kapitoly 9. |
-| X, Y, *t*, *k*, *B* | iks, ypsilon, té, ká, velké bé | Názvy písmen. |
-| φ, χ² | fí, chí-kvadrát | Návaznost na kapitolu 9. |
-| A, B, C (body, sloupce tabulky, hodnotitelé) | Á, Bé, Cé | Názvy písmen. |
+| φ | fí | Mluvená značka podle kapitoly 9. |
 | tvar obráceného U | tvar obráceného ú | Název písmene, aby nezaznělo jako předložka. |
-| 6!, 30! | šest faktoriál, třicet faktoriál | Mluvený zápis. |
-| CORREL, PEARSON, COVARIANCE.S | korel, pírson, kovariance-tečka-es | Pravidlo pro čtení souvislých částí funkcí. |
+| A, B (hodnotitelé) | Á, Bé | Názvy písmen. |
+| CORREL | korel | Čtení souvislého názvu funkce. |
+| FISHER, FISHERINV | Fisher, Fisher-inv | Původní pravopis jména a mluvené členění druhé funkce. |
 | RANK.AVG | rank-tečka-á-vé-gé | Zkratka AVG hláskována; projektová volba, bez poslechového ověření. |
 | T.DIST.2T | té-tečka-dyst-tečka-dva-té | Návaznost na scénáře kapitol 7 a 8. |
-| LN, FISHER, FISHERINV | el-en, fišer, fišer-inv | Pravidlo pro čtení souvislých částí funkcí. |
 | PERCENTIL.INC | percentyl-tečka-ink | Tvrdé ti a čtení souvislých částí; bez poslechového ověření. |
-| APA | á-pé-á | Návaznost na předchozí scénáře. |
 
 Zbývající výskyty di/ti/ni a dí/tí/ní byly posouzeny v kontextu. Ponechány
 jsou české měkké skupiny, například ve slovech rozdíl, podíl, tisíc, titíž,
 hodnotitel, hvězdičky, matici, hladině, nikoli a jejich tvarech, a měkké
-koncovky slov lineární, monotónní, normální, konkordantní, absolutní,
-korelační, permutační, validní a imunní. Slovo univerzální bylo nahrazeno
+koncovky slov lineární, monotónní, normální, konkordantní, absolutní, korelační a permutační. Slovo univerzální bylo nahrazeno
 obratem „obecně platná“. Nejde o plošnou náhradu skupin písmen. Výpis
 ponechaných slov je v manifestu.
 
@@ -145,15 +99,23 @@ Manifest vytváří skript `tmp/chapter10-presentation/scenar-manifest.cjs`
 (spouští se z kořene projektu). Ověřuje všech 47 oznámení snímků právě
 jednou a ve správném pořadí a skončí chybou, pokud text obsahuje číslici,
 matematickou či typografickou značku, řecké písmeno, URL, samostatné písmeno
-latinky jako nepřepsaný symbol nebo původní rizikovou podobu slova ze
-slovníku výslovnosti. Konce řádků jsou LF bez BOM (`.gitattributes`).
+latinky jako nepřepsaný symbol nebo nežádoucí variantu ze slovníku výslovnosti. Konce řádků jsou LF bez BOM (`.gitattributes`).
 Manifest uchovává SHA-256 scénáře a podkladů, rozsah znaků a počet slov
 každého snímku, soubor grafu u grafových snímků a slovník.
 
-## Omezení
+## Nahrávka 2026-12-01
 
-Zvuk nebyl vytvořen. Poslech ani automatický přepis zvuku neproběhly,
-takže skutečná výslovnost přepisů, zejména příjmení Anscombe, Pearson,
-Spearman a Kendall, názvů funkcí a označení er, er es a tau bé, zůstává
-neověřená. Délka nahrávky je jen odhadem z počtu slov. Interní didaktická
-kontrola textu nenahrazuje ověření na studentech.
+Soubor `kapitola_10_korelace_Adam.mp3` v této složce má délku 35 minut
+11 sekund a obsahuje značky pro všech 47 výkladových snímků. Vytvořil ho
+Creative Claw modelem ElevenLabs v4, hlasem Adam – Velvety and
+Conversational, s jazykem `cs`. Scénář se rozdělil před snímky 20 a 35.
+Do skutečného vstupu pro syntézu se podle
+[R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01)
+na 12 místech doplnil znak U+200B. Přesný vstup a pracovní výstupy
+jsou místně v `tmp/chapter10-audio-elevenlabs/`.
+
+Text vrácený službou a její časování slov pokrývají celý vstup.
+Délka MP3 odpovídá součtu délek úseků, dekódování proběhlo bez chyb
+a kontrola nezjistila úseky ticha o délce alespoň tří sekund pod
+hranicí −50 dB. Poslech ani nezávislý přepis neproběhly. Podrobné
+výsledky a časy značek jsou v [manifestu](kapitola_10_korelace_scenar_manifest.json).

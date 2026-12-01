@@ -84,12 +84,23 @@ a před generováním doprovodného audia. Platí společně s
 
 ## Slovník výslovnosti
 
-- Rozlišuj odborný pravopis od účelového zápisu pro syntézu. Cizí slova
-  a odborné výrazy se skupinami „di“, „ti“ a „ni“ zapisuj ve scénáři jako
+- Rozlišuj odborný pravopis od účelového zápisu pro syntézu. Ve slovech
+  vyslovovaných česky zapisuj „di“, „ti“ a „ni“ ve scénáři jako
   „dy“, „ty“ a „ny“, **pokud se daná skupina vyslovuje tvrdě**. Zachovej
   délku samohlásky také u „dí“, „tí“ a „ní“. Měkce vyslovované skupiny
   neměň; neprováděj plošnou náhradu bez posouzení konkrétního slova.
   Prověř také vlastní jména, zkratky a názvy funkcí.
+- U českých slov začínajících na „sh“ nebo „sch“, kde se tato skupina
+  nevyslovuje jako „š“, vlož ve vstupu pro syntézu mezi „s“ a následující
+  „h“ nebo „ch“ skutečnou nulovou mezeru U+200B. Stejně postupuj u
+  záporných tvarů začínajících na „nesh“ nebo „nesch“. Například
+  `s​hrnout`, `s​chéma`, `nes​hoda`, `nes​chopnost`. Při textové
+  kontrole ověř přímo kód znaku, protože ve scénáři není vidět.
+  Řetězec `\u200B` zde pouze označuje znak, který má vstup obsahovat.
+- U výrazů určených k anglické výslovnosti ponech původní zápis, například
+  `Pearson`, `jitter` a `bootstrap`. V české větě zachovej běžné skloňování
+  a odvozování, například „Pearsonův korelační koeficient“. Pro tyto
+  výrazy nepoužívej český fonetický přepis.
 - Pro projekt nahrávky udržuj jeden slovník: odborný výraz, zápis pro
   syntézu, poskytovatel/model/hlas, původ přepisu (požadavek autora nebo
   jazykové posouzení), stav textové kontroly a případná nejistota.
