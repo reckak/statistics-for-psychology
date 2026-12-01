@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {root, name, source, web, read, files, hash, quarto, pandoc, parseSource,
-  nodes, attr, text, documents, skillName, splitSkill, imageLine, pngName, textSkill, geminiSkill, geminiNote, geminiRenames, geminiAllowed, geminiNames,
-  headingLines, divEnd, solutionOpen, figuresLine, figureDataChapters, figureDataBlock, markColumns, hasData, dataLabel, registerPath} = require('./tutor/common.cjs');
+  nodes, attr, text, documents, skillName, splitSkill, imageLine, pngName, textSkill, geminiSkill, geminiRenames, geminiAllowed, geminiNames,
+  headingLines, divEnd, solutionOpen, figuresLine, figureDataChapters, figureRowLimit, figureDataBlock, markColumns, hasData, dataLabel, registerPath} = require('./tutor/common.cjs');
 const {bookChapters, scopes} = require('./tutor/plans.cjs');
 const args = process.argv.slice(2);
 const option = flag => args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined;
@@ -411,7 +411,7 @@ const pngSize = file => {
 };
 let registerFigures = 0, figuresWithData = 0, dataRows = 0, maxFigureRows = 0, maxRegisterBytes = 0;
 // Authoring guards: a tutor must be able to read one figure entry and one register.
-const figureRowLimit = 800, registerByteLimit = 300000;
+const registerByteLimit = 300000;
 for (const entry of bundled) {
   const source = parseSource(q, entry.source, false);
   const figs = nodes(source, 'Figure').filter(f => nodes(f, 'Image').length);
@@ -496,7 +496,7 @@ for (const entry of bundled) {
           }
         }
         maxFigureRows = Math.max(maxFigureRows, figureRows);
-        assert(figureRows <= figureRowLimit, `${label}: ${figureRows} data rows; bin or thin the series`);
+        assert(figureRows <= figureRowLimit(entry.id, path.basename(record.file, '.svg')), `${label}: ${figureRows} data rows; bin or thin the series`);
         figuresWithData++;
       }
     }
@@ -575,7 +575,6 @@ if (geminiRoot) {
   assert(Math.max(...geminiFiles.map(f => f.split('/').length)) <= 10, 'Gemini skill nesting depth');
   assert(!geminiFiles.some(f => /\.(svg|png)$/i.test(f) || f.includes('/assets/')), 'Gemini skill must not contain image files');
   assert.equal(read(path.join(geminiRoot, 'SKILL.md')), geminiSkill(read(path.join(claudeRoot, 'SKILL.md'))), 'Gemini SKILL.md');
-  assert(read(path.join(geminiRoot, 'SKILL.md')).includes(geminiNote));
   // The upload dialog accepts only CSV, PY, TXT and MD files.
   for (const f of geminiFiles) assert(geminiAllowed.test(f), `Gemini skill file type: ${f}`);
   const renamed = f => f.replace(/[^/]+$/, n => geminiRenames[n] || n);

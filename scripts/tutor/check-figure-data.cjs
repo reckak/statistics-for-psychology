@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const {root, read, figureDataBlock, markColumns} = require('./common.cjs');
+const {root, read, figureDataBlock, figureRowLimit, markColumns} = require('./common.cjs');
 const chapter = process.argv[2];
 assert(/^kapitola_\d+$/.test(chapter || ''), 'Chapter id required, e.g. kapitola_09');
 const dir = path.join(root, 'tmp/tutor-figures', chapter);
@@ -48,7 +48,7 @@ for (const name of images) {
         rows += s.data.rows.length;
       }
     }
-    assert(rows <= 800, `${name}: ${rows} data rows; bin or thin the series`);
+    assert(rows <= figureRowLimit(chapter, name), `${name}: ${rows} data rows; bin or thin the series`);
   }
   summary.push({figure: name, kind: fig.kind, panels: fig.panels?.length || 0, rows, bytes: Buffer.byteLength(figureDataBlock(fig).join('\n'))});
 }

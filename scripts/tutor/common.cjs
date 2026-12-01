@@ -107,11 +107,19 @@ function withoutImages(markdown) {
 // The text-only variant has no image files, so its SKILL.md replaces the list of ways to show a figure.
 const geminiStart = 'Cílem je obrázek **přímo v textu odpovědi**. Použij první možnost, kterou klient skutečně nabízí:\n';
 const geminiEnd = '\nHodnoty obrázku neodhaduj z popisu.';
-const geminiNote = [
+const textFigureOptions = [
   'Cílem je obrázek **přímo v textu odpovědi**. Soubory obrázků v této verzi přibalené nejsou:',
   '',
   '1. Má-li záznam obrázku blok „Data pro překreslení“, **překresli graf v odpovědi** podle oddílu o překreslení ve [VIZUALIZACE.md](references/VIZUALIZACE.md): stejné hodnoty, osy, popisky, vodicí čáry a značení. Uveď, že jde o překreslení obrázku učebnice s daným číslem. Graf z přibalených dat je ověřený obrázek učebnice, ne náhražka; popis ani adresa jej nenahrazují a adresu k němu nepřidávej.',
   '2. Je-li obrázek schéma bez dat nebo graf vykreslit nelze: popiš jej podle textového popisu a poznámky ke schématu, řekni, čeho si všimnout, a jednou připoj adresu „Stránka učebnice s obrázkem“ z rejstříku. U takového obrázku je popis s adresou úplným splněním pravidla o obrázku.',
+  ''
+].join('\n');
+const geminiFigureOptions = [
+  '**Při výkladu zařaď graf do samotného kroku.** Před každou odpovědí v režimu vysvětlování najdi v plánu nejbližší neprobranou pasáž ve zvoleném rozsahu. Přečti i pododdíly a jejich odkazy na obrázky. Jestliže úvod oddílu obrázek nemá, zkontroluj následující pododdíl. Při pokynu „Dál“ pokračuj nejbližším neprobraným krokem, včetně kroku s obrázkem před přechodem k dalšímu tématu.',
+  '',
+  '1. Je-li ke kroku přiřazen graf s daty, otevři uvedený rozsah rejstříku, načti blok „Data pro překreslení“ a **použij dostupný nástroj k vykreslení grafu v této odpovědi** podle [VIZUALIZACE.md](references/VIZUALIZACE.md). Zachovej hodnoty, osy, popisky a značení. Ukaž vykreslený graf před ověřovací otázkou, označ jej „Překresleno podle obrázku N.M učebnice“ a řekni, čeho si všimnout. Jednou větou připomeň už ukázaný graf, pokud se k němu výklad vrací.',
+  '2. Na žádost o konkrétní graf nebo při hlášení, že graf chybí, vyřeš zobrazení téhož grafu v této odpovědi před pokračováním výkladu. Pokud je grafů více a student žádný neurčil, začni prvním dosud neukázaným grafem relevantním k probírané pasáži. Pokyn použij bez dalšího dotazu na souhlas.',
+  '3. Pokud se vykreslení nezdaří, zkus dostupný jednodušší způsob zobrazení stejných dat. Při nedostupném vykreslení nebo u schématu bez dat stručně popiš obrázek a jednou připoj adresu „Stránka učebnice s obrázkem“ z rejstříku. Za zobrazený započítej jen skutečně vykreslený graf. Nabídku, kód ani odkaz na interaktivní stránku nepočítej jako zobrazení grafu.',
   ''
 ].join('\n');
 // Gemini accepts only CSV, PY, TXT and MD files in a skill, so its variant
@@ -120,12 +128,12 @@ const geminiRenames = {'KAPITOLY.json': 'KAPITOLY.txt', LICENSE: 'LICENSE.txt'};
 const geminiAllowed = /\.(csv|py|txt|md)$/i;
 const geminiNames = s => s.split('KAPITOLY.json').join('KAPITOLY.txt').split('](LICENSE)').join('](LICENSE.txt)');
 // SKILL.md of a variant without image files (ChatGPT, Gemini).
-function textSkill(fullText) {
+function textSkill(fullText, figureOptions = textFigureOptions) {
   const from = fullText.indexOf(geminiStart), to = fullText.indexOf(geminiEnd);
   if (from < 0 || to < from || fullText.indexOf(geminiStart, from + 1) >= 0) throw new Error('Figure options not found exactly once in SKILL.md');
-  return fullText.slice(0, from) + geminiNote + fullText.slice(to);
+  return fullText.slice(0, from) + figureOptions + fullText.slice(to);
 }
-const geminiSkill = claudeText => geminiNames(textSkill(claudeText));
+const geminiSkill = claudeText => geminiNames(textSkill(claudeText, geminiFigureOptions));
 const str = s => ({t: 'Str', c: s});
 const para = s => ({t: 'Para', c: [str(s)]});
 const link = (label, target) => ({t: 'Link', c: [['', [], []], [str(label)], [target, '']]});
@@ -168,6 +176,8 @@ function divEnd(lines, start) {
 const solutionOpen = (lines, i) => /^:{3,} callout-note$/.test(lines[i]) && lines[i + 1] === '**Ukázat řešení**';
 // Chapters whose figures ship with data for redrawing (scripts/tutor/figure-data.R).
 const figureDataChapters = documents.filter(d => d.kind === 'chapter').map(d => d.id);
+// Keep all 400 points in each of the four panels of this chapter 10 figure.
+const figureRowLimit = (chapter, file) => chapter === 'kapitola_10' && file === 'dvourozmerne' ? 1600 : 800;
 const dataNumber = v => v === null ? '' : String(v);
 // Columns every row of a mark must have; `kategorie` may stand for the position column.
 const markColumns = {body: ['x|kategorie', 'y'], sloupce: ['x|kategorie', 'y'], histogram: ['od', 'do', 'cetnost|hustota|podil'], cara: ['x', 'y'],
@@ -269,6 +279,6 @@ const figuresLine = withFiles => withFiles
   : 'Rejstřík obrázků každé kapitoly uvádí číslo, popisek, textový popis, webové adresy a data pro překreslení. Soubory obrázků nejsou přibalené.';
 
 module.exports = {root, name, source, web, posix, read, hash, files, run, quarto, pandoc, parseSource, nodes, attr, text, str, para, link, documents,
-  skillName, splitSkill, claudeSkill, imageLine, pngName, withoutImages, textSkill, geminiSkill, geminiNote,
+  skillName, splitSkill, claudeSkill, imageLine, pngName, withoutImages, textSkill, geminiSkill,
   geminiRenames, geminiAllowed, geminiNames, headingLines, divEnd, solutionOpen, figureRegister, figuresLine, inlineMd,
-  figureDataChapters, figureDataBlock, markColumns, hasData, dataLabel, registerPath, registerRanges, registerDataStarts};
+  figureDataChapters, figureRowLimit, figureDataBlock, markColumns, hasData, dataLabel, registerPath, registerRanges, registerDataStarts};
