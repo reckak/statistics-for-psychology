@@ -34,7 +34,14 @@ a na interval, párové a nezávislé uspořádání a velikost účinku z kapit
 [8](08-porovnani-dvou-prumeru.md#mapa-kapitola-08). Skutečný obsah eviduje
 [karta kapitoly 9](09-podily-kategorialni-data.md#mapa-kapitola-09), nikoli tento plán.
 
-**Stav k 2026-11-11: kapitola 10 je napsána; po ní není schválen žádný plán.** Skutečný obsah eviduje
+**Stav k 2026-12-04: směr kapitoly 11 je dohodnut, rozsah textu schválen není.** Kapitola 11 má ukázat
+základní analýzy a testy z kapitol 6–10 v programu JASP. Schváleny a vytvořeny jsou zatím jen datasety
+([R90](../rozhodnuti/kapitola-11.md#r90-datasety-jasp), [přehled](../DATA.md#datasety-jasp)). Kapitola vychází z JASP 0.99.10
+([upřesnění R90](../rozhodnuti/kapitola-11.md#r90-upresneni-2026-12-04)). Otevřené zůstávají
+cíle, členění, termíny, cvičení, způsob, jak vyložit odlišnosti výstupu od knihy,
+a zveřejnění souborů na webu.
+
+**Stav k 2026-11-11: kapitola 10 je napsána** (do 2026-12-04 po ní nebyl schválen žádný plán). Skutečný obsah eviduje
 [karta kapitoly 10](10-korelace.md#mapa-kapitola-10), nikoli tento plán. Historický stav k 2026-11-09
 (večer): pro kapitolu 10 byl schválen plán, text ještě neexistoval.
 Kapitola 10 „Korelace — souvislost dvou proměnných, její velikost a nejistota“
@@ -56,7 +63,7 @@ interval z [kapitoly 7](07-interval-t-test-ekvivalence.md#mapa-kapitola-07),
 párová data z [kapitoly 8](08-porovnani-dvou-prumeru.md#mapa-kapitola-08)
 a φ z [kapitoly 9](09-podily-kategorialni-data.md#mapa-kapitola-09).
 Jednoduchá regrese a koeficient determinace jsou vyřazeny z kapitoly 10;
-o jejich samostatné kapitole ani o pořadí dalších kapitol se nerozhodlo.
+o jejich samostatné kapitole ani o pořadí kapitol po kapitole 11 se nerozhodlo.
 
 **Mimo kapitoly 6–10 a bez schváleného umístění** (znaménkový test je od 2026-11-16 povinnou součástí kapitoly 9, [R81](../rozhodnuti/kapitola-09.md#r81-revize-kapitoly-9))**:**
 pořadové testy porovnání skupin, robustní alternativy porovnání průměrů, funkce Z.TEST,

@@ -9,6 +9,37 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="datasety-jasp"></a>
+
+## 2026-12-04 — Datasety JASP pro kapitolu 11
+
+Podle [R90](../docs/rozhodnuti/kapitola-11.md#r90-datasety-jasp) vzniklo osm souborů
+v `data/jasp/` a osm verzí s řešením; obsah, původ a odlišnosti výstupu JASP uvádí
+[přehled dat](../docs/DATA.md#datasety-jasp), příkazy [provozní návod](../docs/PROVOZ.md#datasety-jasp).
+Text kapitoly, `_quarto.yml` ani sešity se nezměnily.
+
+Ověřeno 2026-12-04:
+
+- Opakované sestavení dává stejné soubory; kontrola skriptu potvrdila hodnoty, typy, popisky a chybění
+  proti sešitům.
+- JASP při ukládání zapsal do všech osmi řešení místní cestu k souboru (pole `autoSaveDescription`
+  a `autoSaveFileName`). Pole byla vyprázdněna, ostatní obsah zůstal shodný; generátor to nyní dělá
+  sám a `--check` hlídá všechny části souborů. V žádném z 16 souborů už cesta ani osobní údaj není.
+- R 4.5.1 přepočítalo všechny testy z dat vyexportovaných ze souborů `.jasp`; výsledky souhlasí
+  s kapitolami 7–10 i s výsledky uloženými programem JASP v řešeních. Vzorce čtyř vypočítaných sloupců
+  dávají v R tytéž hodnoty.
+- Řešení spočítal JASP 0.99.10; všechny analýzy skončily bez chyby, grafy byly prohlédnuty.
+- V okně JASP 0.99.10 bylo prohlédnuto šest datových souborů (popisky, úrovně měření, chybění)
+  a zkušební kopie řešení `spanek_tiz_studenti` a `nazor_na_statistiku`, kde JASP znovu spočítal
+  sloupce `rozdil`, `znamenko` a `zmena_nazoru`.
+- JASP 0.95.4: datový soubor `ochutnavka_caje` se otevřel a načetl hodnoty i popisky.
+
+Neověřeno: ostatní datové soubory a výpočty v JASP 0.95.4. Zkušební soubor s analýzami
+přepsanými pro tuto verzi skončil pádem výpočetního jádra; příčina není určena, a nejsou proto
+ověřeny ani výpočty nad čistě datovým souborem. Řešení jsou ve formátu novější verze a v 0.95.4
+se jejich otevření nepředpokládá. Po vyprázdnění obou polí nebyla řešení znovu otevřena
+v okně JASP. Sloupec `zmena` ověřilo jen R.
+
 ## 2026-12-01 — Rozptyl rozdílů při shodných směrodatných odchylkách
 
 V [úvodu kapitoly 10](kapitola_10.qmd#sec-postaveni-zmena) je u dvojic

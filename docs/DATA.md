@@ -412,3 +412,48 @@ zobrazení a nic se z něj nepočítá.
 | 16 | `U16` A2:C41; student 17 má záměrně nevěrohodný údaj 900 minut |
 | 17 | Nepovinně; list `BCa` s výchozími daty |
 | 18 | Nepovinně; souhrny podle Cumminga (s. 338–339) na listu `Dve_korelace` |
+
+<a id="datasety-jasp"></a>
+
+## Datasety JASP pro kapitolu 11
+
+Osm souborů v `data/jasp/` a stejně pojmenované verze s řešením v `data/jasp/reseni/`
+(přípona `_reseni`) podle [R90](rozhodnuti/kapitola-11.md#r90-datasety-jasp). Kapitola 11
+zatím neexistuje a soubory nejsou na webu. Řádek je jeden člověk; kódy mají české popisky,
+proměnné titulky a popisy. Čísla čte generátor `scripts/jasp-datasety.py` ze sešitů kapitol 7–10
+a ověřuje je `quarto/_verification/check-jasp.R`. Kontrola proti kapitolám: 2026-12-04.
+
+| Soubor (*n*) | Proměnné | Původ (sešit, list) | Postup a výsledek shodný s knihou |
+|---|---|---|---|
+| `ochutnavka_caje` (80) | `volba` (4 pozice), `poznal` | kap. 9 `Pozice`; 30 z 80 z textu kap. 9 | Test jednoho podílu 30 z 80 proti 0,25, přesně *p* = 0,0136; dobrá shoda χ²(3) = 10,10, *p* = 0,018 |
+| `dotaznik_studentu` (200) | `pohlavi`, `rocnik`, `stres`, `strategie` (20 chybí) | kap. 9 `Stres`, `U07_uceni` | Dva nezávislé podíly a nezávislost χ²(1) = 2,198, *p* = 0,138; homogenita 3 × 3 χ²(4) = 13,17, *p* = 0,010, *V* = 0,19 |
+| `pilotni_studie` (20) | `skupina`, `uzkost_pred`, `zlepseni` | kap. 9 `Pilot`; kap. 7 `U07_uzkost` | Fisherův test *p* = 0,070; jednovýběrový *t*-test proti 20: *m* = 22,2, *t*(19) = 3,15, *p* = 0,005 |
+| `nazor_na_statistiku` (64) | `pred`, `po` (4 chybí); v řešení `zmena_nazoru` | kap. 9 `U11_nazor` | Závislé podíly, McNemarův test přesně 11 proti 3: *p* = 0,057 |
+| `spanek_tiz_studenti` (13) | `bezny`, `kratky` (1 chybí); v řešení `rozdil`, `znamenko` | kap. 8 `Spanek_par` | Párový *t*-test *t*(11) = 5,07, interval (1,98; 5,02); znaménkový test 11 proti 1: *p* = 0,006 |
+| `spanek_dve_skupiny` (42) | `skupina`, `pozornost` | kap. 8 `Spanek_skupiny` | Klasický *t*(40) = 2,34, *p* = 0,024; Welchův *t*(13,95) = 1,86, *p* = 0,084 |
+| `trenink_pozornosti` (32) | `skupina`, `pred`, `po`; v řešení `zmena` | kap. 8 `Trenink` | Rozdíl průměrných změn 2,0, *t*(30) = 0,90, *p* = 0,376, interval (−2,55; 6,55) |
+| `uzkost_a_vykon` (40) | `uzkost`, `vykon`, `stres` a `spanek` (10 chybí) | kap. 10 `Uzkost`, `Stres_spanek` | *r* = −0,523, interval (−0,72; −0,25); *r*<sub>s</sub> = −0,48 a τ<sub>b</sub> = −0,38 (*n* = 30) |
+
+**Nově vytvořené pro tyto soubory** (pevný seed 20261204): situace se čtyřmi šálky k výsledku
+30 z 80; spojení ročníku a strategie s pohlavím a stresem u týchž studentů (ročníky 67, 67 a 66,
+vedlejší souvislosti *p* > 0,4); přiřazení skórů úzkosti lidem pilotní studie; přiřazení 30 dvojic
+stres–spánek ke 40 dvojicím úzkost–výkon tak, aby úzkost a stres souvisely kladně
+(*r* mezi 0,40 a 0,48). Proto se z těchto souborů nemají vyvozovat závěry, které nejsou v tabulce.
+
+**Kódování:** ano/zvýšený = 1, ne/nízký = 0, protože analýza Two Proportions považuje za úspěch
+vyšší číselný kód; kódy skupin 1 a 2 odpovídají směru odečítání v knize.
+
+**V čem se výstup JASP 0.99.10 liší od knihy** (podklad pro budoucí výklad):
+
+- Test jednoho podílu má přesný interval (0,269; 0,490), kniha Wilsonův; testuje se zvlášť každá kategorie.
+- Rozdíl dvou podílů má Waldův interval (−0,031; 0,231), kniha Newcombův (−0,032; 0,227).
+- *r*<sub>s</sub> a τ<sub>b</sub> mají přibližné *p*-hodnoty 0,0073 a 0,0069 (kniha permutačně 0,0070 a 0,0050)
+  a intervaly (−0,72; −0,14) a (−0,63; −0,14) (kniha percentilovým bootstrapem (−0,73; −0,13) a (−0,61; −0,10)).
+- Tabulka Descriptives u párového testu počítá každou proměnnou ze všech jejích hodnot
+  (`bezny`: 13 osob, průměr 50,54), samotný test jen z 12 úplných dvojic.
+- Řádek Welchova testu uvádí *d* = 0,70 (odmocnina z průměru obou rozptylů), řádek klasického *d* = 0,80.
+- Poměr šancí ve Fisherově testu je v Two Proportions podmíněný odhad 8,15, v tabulce četností 9,33.
+- V tabulce 3 × 3 je místo φ údaj NaN; χ² a *V* se počítají běžně.
+- McNemarův a znaménkový test v nabídce 0.99.10 nejsou; modul Frequencies 0.96.5, který je v instalaci
+  jen jako závislost modulu Classical Tests, už volbu McNemarova testu má. Two Proportions je
+  v modulu Classical Tests, který se musí zapnout, a ve verzi 0.95.4 není. Výstup je anglicky.

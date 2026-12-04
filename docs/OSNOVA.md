@@ -4,8 +4,8 @@
 
 **Poslední kontrola mapy: 2026-11-11** (nová karta kapitoly 10 a dotčené řádky rozcestníku podle jejího textu; karta 9 naposledy 2026-11-09; karta 8 naposledy 2026-11-01 včetně odborné revize;
 karta 7 naposledy 2026-10-18, karty 1, 5 a 6 2026-10-12 a 2026-10-15, karty 2–4 2026-10-11). Dokument
-popisuje aktuální zdrojové texty deseti výkladových kapitol. Po kapitole 10
-není schválen žádný plán ([plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly)).
+popisuje aktuální zdrojové texty deseti výkladových kapitol. U kapitoly 11
+je od 2026-12-04 dohodnut jen směr, práce v programu JASP ([plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly)).
 Je autorskou pomůckou pro psaní, revize a plánování; není studentskou
 kapitolou ani potvrzením dokončení, odborné bezchybnosti nebo nasazení webu.
 
@@ -139,7 +139,7 @@ stabilní identifikátory Quarta.
 | [8. Porovnání dvou průměrů: párová data a nezávislé skupiny](kapitoly/08-porovnani-dvou-prumeru.md#mapa-kapitola-08) | Párová data a neúplné dvojice, párový t-test, podmíněný přínos párování; rozdíl dvou nezávislých průměrů, klasický a Welchův t-test (doporučení podle velikostí skupin, robustnost); Cohenovo *d*; intervaly vedle sebe; změna ve dvou skupinách s aktivní kontrolou; ekvivalence dvou skupin. Nepovinně korelace obou měření a variabilita rozdílů (přesunuto z kap. 10) a interval pro *d*. | 12 základních a 2 nepovinné úlohy; tři základní vyžadují Excel. |
 | [9. Podíly a kategoriální data](kapitoly/09-podily-kategorialni-data.md#mapa-kapitola-09) | Interval pro podíl (Wilson) a pro rozdíl podílů (Newcombe), dobrá shoda, test jednoho podílu přesně z binomického a přibližně z normálního a chí-kvadrát rozdělení, nezávislost a homogenita, řádkové podíly a rezidua, předpoklady, Fisherův test a simulovaná *p*-hodnota, rozdíl podílů, poměr rizik a šancí, φ a V, McNemarův a znaménkový test. | 13 základních a 2 nepovinné úlohy; sedm základních vyžaduje Excel. |
 | [10. Korelace](kapitoly/10-korelace.md#mapa-kapitola-10) | Bodový graf (včetně překrývání bodů, jitteru a průhlednosti), kovariance, Pearsonovo *r*, Spearmanův koeficient, Kendallovo τ<sub>a</sub> a τ<sub>b</sub>; test a Fisherův interval pro *r*; permutační test a percentilový bootstrapový interval pro pořadové koeficienty; vlivy na korelaci, volba a zpráva; *r*<sub>pb</sub> a φ. Vizualizace korelace v bodovém grafu (od 2026-11-23). | 16 základních a 2 nepovinné úlohy; osm vyžaduje Excel, dvě s dynamickými poli. |
-| [Plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly) | Po kapitole 10 není schválen směr, rozsah ani pořadí dalších kapitol. | — |
+| [Plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly) | Kapitola 11: dohodnut směr (základní testy v JASP) a hotové datasety; rozsah textu ani pořadí dalších kapitol schváleny nejsou. | — |
 
 <a id="tematicky-rozcestnik"></a>
 
