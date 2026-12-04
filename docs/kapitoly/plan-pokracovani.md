@@ -36,8 +36,9 @@ a na interval, párové a nezávislé uspořádání a velikost účinku z kapit
 
 **Stav k 2026-12-04: směr kapitoly 11 je dohodnut, rozsah textu schválen není.** Kapitola 11 má ukázat
 základní analýzy a testy z kapitol 6–10 v programu JASP. Schváleny a vytvořeny jsou zatím jen datasety
-([R90](../rozhodnuti/kapitola-11.md#r90-datasety-jasp), [přehled](../DATA.md#datasety-jasp)). Otevřené zůstávají
-cíle, členění, vstupní verze JASP, termíny, cvičení, způsob, jak vyložit odlišnosti výstupu od knihy,
+([R90](../rozhodnuti/kapitola-11.md#r90-datasety-jasp), [přehled](../DATA.md#datasety-jasp)). Kapitola vychází z JASP 0.99.10
+([upřesnění R90](../rozhodnuti/kapitola-11.md#r90-upresneni-2026-12-04)). Otevřené zůstávají
+cíle, členění, termíny, cvičení, způsob, jak vyložit odlišnosti výstupu od knihy,
 a zveřejnění souborů na webu.
 
 **Stav k 2026-11-11: kapitola 10 je napsána** (do 2026-12-04 po ní nebyl schválen žádný plán). Skutečný obsah eviduje

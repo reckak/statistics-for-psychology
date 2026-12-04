@@ -28,3 +28,9 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Doklad:** autor 2026-12-04 zadal výčet postupů a vzorový soubor a doplnil: „můžeš se inspirovat daty v učebnici“. Na otázky zvolil „Několik studií (doporučeno)“, „Shodné, kde to jde (doporučeno)“ a „Data + verze s řešením“ a k verzi s řešením dodal: „Pokud by nešla, vytvořím ji klidně já sám“. Plán s tabulkou osmi souborů, výjimkou ze sešitů a náhradou McNemarova a znaménkového testu schválil téhož dne. Provedení a výsledky kontrol eviduje [autorská historie](../../quarto/README.md#datasety-jasp); soubory, původ a cílové výsledky [přehled dat](../DATA.md#datasety-jasp).
 
 **Nahrazuje:** stav „po kapitole 10 není schválen žádný plán“ v [plánu pokračování](../kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly) jen v bodě směru kapitoly 11.
+
+<a id="r90-upresneni-2026-12-04"></a>
+
+### Upřesnění 2026-12-04: verze JASP
+
+**Stav:** schváleno 2026-12-04. Kapitola 11 vychází z JASP 0.99.10; řešení pro 0.95.4 se nepřipravují. **Důvod:** řešení jsou v 0.99.10 hotová a analýza Two Proportions, která v 0.95.4 chybí, dává přímo interval pro rozdíl podílů. **Doklad:** na otázku „Zůstaneme u 0.99.10?“ autor odpověděl „Ano, zůstat u 0.99.10“.
