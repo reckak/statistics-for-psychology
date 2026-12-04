@@ -42,7 +42,7 @@ ručně. Podrobné postupy a další závislosti jsou v [provozním návodu](doc
 | Umístění | Účel |
 |---|---|
 | `index.qmd`, `quarto/` | Úvod, výkladové kapitoly, literatura a studentské přehledy. |
-| `data/` | Studentské sešity `kapitola_NN.xlsx`; CSV slouží pouze interně a do webu se nekopírují. |
+| `data/` | Studentské sešity `kapitola_NN.xlsx`; datasety pro program JASP v `data/jasp/` (zatím mimo web); CSV slouží pouze interně a do webu se nekopírují. |
 | `scripts/`, `quarto/_verification/` | Generátory a kontrolní skripty. |
 | `plugins/` | Zdroj instrukcí, metadat a loga AI tutora; kapitoly se do instalačního archivu exportují ze zdrojů knihy. |
 | `_quarto.yml`, `assets/`, `references.bib` | Konfigurace knihy, vzhled a bibliografické údaje. |
