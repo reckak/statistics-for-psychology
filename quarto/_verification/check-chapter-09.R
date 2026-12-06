@@ -187,4 +187,15 @@ rq(ch9_t20_kor[c('dolni','horni')],c(.299,.701),3); rq(15+qnorm(.975)^2,18.8415,
 eq(ch9_n15_kor[c('C','dolni')],c(0,0)); eq(ch9_n15_kor['horni'],qnorm(.975)^2/(15+qnorm(.975)^2),1e-12); rq(ch9_n15_kor['horni'],.204,3)
 stopifnot(abs(max(qnorm(.975)^2*seq(0,1,.001)*(1-seq(0,1,.001))/20)-.048)<5e-4) # peak of the bound quoted in the alt text
 stopifnot(all(file.exists(file.path('assets/chapter-09/plots',paste0(c('wilson-odvozeni','pokryti-wald-wilson','newcombe-konstrukce','podil-tri-rozdeleni','fisher-tabulky','monte-carlo','kappa-shody'),'.svg')))))
+# Optional extension on retrospective sampling (tbl-k09-16, tbl-k09-17): invented population, every quoted number.
+pop <- matrix(c(400,1600,800,7200),2,byrow=TRUE); retro <- function(f) cbind(pop[,1],pop[,2]*f)
+rr <- function(m) (m[1,1]/sum(m[1,]))/(m[2,1]/sum(m[2,])); orr <- function(m) (m[1,1]/m[1,2])/(m[2,1]/m[2,2])
+eq(rowSums(pop),c(2000,8000)); eq(colSums(pop),c(1200,8800)); eq(pop[,1]/rowSums(pop),c(.20,.10)); eq(rr(pop),2); eq(orr(pop),2.25)
+rq(pop[,1]/pop[,2],c(.25,.111),c(2,3)); rq(.25/.111,2.25,2)
+s10 <- retro(.1); eq(s10,matrix(c(400,160,800,720),2,byrow=TRUE)); eq(rowSums(s10),c(560,1520)); eq(colSums(s10),c(1200,880)); eq(sum(s10),2080)
+rq(s10[,1]/rowSums(s10),c(.714,.526),3); rq(rr(s10),1.36,2); rq(.714/.526,1.36,2); rq(s10[,1]/s10[,2],c(2.5,1.11),c(1,2)); eq(orr(s10),2.25)
+eq(s10[,1]/s10[,2],10*pop[,1]/pop[,2])
+s50 <- retro(.5); eq(s50[,2],c(800,3600)); rq(s50[,1]/rowSums(s50),c(.333,.182),3); rq(rr(s50),1.83,2); eq(orr(s50),2.25)
+eq(c(400/800,160/720,1600/7200),c(.5,2/9,2/9)); rq(160/720,.222,3); rq(.50/.222,2.25,2); eq(orr(t(s10)),2.25); eq(orr(t(pop)),2.25)
+stopifnot(abs(fisher.test(pop)$estimate-2.25)<.01) # conditional estimate of R close to the sample odds ratio
 cat('Chapter 9 checks passed.\n')

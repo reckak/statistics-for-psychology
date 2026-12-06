@@ -17,7 +17,7 @@ Navazujeme na [kontingenční tabulku a nezávislé jevy](kapitola_05.qmd#sec-ko
 - Vyjádříte velikost souvislosti rozdílem podílů, poměrem rizik, poměrem šancí, koeficientem φ a Cramérovým V a vysvětlíte, čím se liší.
 - U párových údajů použijete McNemarův test a znaménkový test a výsledek sdělíte ve dvou krocích: rozhodnutí testu a věcná interpretace.
 
-Nepovinná rozšíření ukazují kritický rozbor souhrnu několika studií, důvod, proč má statistika přibližně chí-kvadrát rozdělení, Holmovu korekci pro více buněk, výpočet Fisherova testu v Excelu, intervaly pro poměr rizik a poměr šancí, Simpsonův paradox a Cohenovo kappa; nejsou součástí povinných dovedností ani základních cvičení.
+Nepovinná rozšíření ukazují kritický rozbor souhrnu několika studií, důvod, proč má statistika přibližně chí-kvadrát rozdělení, Holmovu korekci pro více buněk, výpočet Fisherova testu v Excelu, poměr rizik a poměr šancí v retrospektivní studii, intervaly pro oba poměry, Simpsonův paradox a Cohenovo kappa; nejsou součástí povinných dovedností ani základních cvičení.
 :::
 
 ## Od tabulky ve výběru k otázce o populaci {#sec-od-tabulky-k-populaci}
@@ -830,9 +830,45 @@ $$\text{poměr šancí}=\frac{56/84}{20/97}=\frac{0{,}667}{0{,}206}=3{,}23.$$
 
 Šance tématu je po sexualizovaných fotografiích 3,23krát vyšší. Poměr šancí **není** poměr rizik: oba poměry mají stejný směr a při nezávislosti se oba rovnají 1, ale jejich hodnoty se liší, zde 2,34 a 3,23. Číst poměr šancí jako „riziko je 3,23krát vyšší“ by bylo chybné.
 
-Proč tedy poměr šancí existuje? Lze ho spočítat i tam, kde rizika spočítat nelze. V retrospektivní studii (*case-control*) vybereme předem lidi, u nichž jev nastal, a lidi, u nichž nenastal, a zjišťujeme, kdo z nich byl vystaven určitému vlivu. Podíl lidí s jevem tu určil výzkumník, a podíl proto nevypovídá o riziku v populaci. Poměr šancí ale zůstává smysluplný [@howell, s. 162–163]. Používá se také v pokročilých modelech, které tato kapitola neprobírá.
+Proč tedy poměr šancí existuje? Lze ho spočítat i tam, kde rizika spočítat nelze. V retrospektivní studii (*case-control*) vybereme předem lidi, u nichž jev nastal, a lidi, u nichž nenastal, a zjišťujeme, kdo z nich byl vystaven určitému vlivu. Podíl lidí s jevem tu určil výzkumník, a podíl proto nevypovídá o riziku v populaci. Poměr šancí ale zůstává smysluplný [@howell, s. 162–163]; na číslech to ukazuje [nepovinné rozšíření](#rozsireni-retrospektivni) na konci tohoto pododdílu. Používá se také v pokročilých modelech, které tato kapitola neprobírá.
 
 U **vzácných jevů** se poměr šancí a poměr rizik téměř shodují. Ve známé studii o aspirinu prodělalo infarkt 189 z 11 034 mužů s placebem (1,71 %) a 104 z 11 037 mužů s aspirinem (0,94 %) [@howell, s. 160–162]. Poměr rizik je 1,82, poměr šancí 1,83: když jev nastává zřídka, je počet lidí bez jevu téměř stejný jako počet všech lidí a šance se téměř rovná riziku. Rozdíl rizik je ale jen 0,77 procentního bodu: z 1 000 mužů by infarkt prodělalo přibližně 17 s placebem a 9 s aspirinem. Poměr „1,8krát“ a rozdíl „8 z 1 000“ popisují tentýž výsledek; pro rozhodování potřebujeme obojí. U Danielsové, kde jev zdaleka vzácný není, se poměr šancí od poměru rizik liší výrazně.
+
+::: {.callout-note collapse="true" title="Nepovinné rozšíření: poměr rizik a poměr šancí v retrospektivní studii" #rozsireni-retrospektivni}
+Co se s oběma poměry stane, když výzkumník vybírá zvlášť lidi s jevem a lidi bez něj? Představme si populaci 10 000 dospívajících, o které výjimečně víme vše: kdo z nich zažil šikanu a u koho se později objevila deprese (tabulka [-@tbl-k09-16]).
+
+| Zkušenost se šikanou | S depresí | Bez deprese | Celkem |
+|---|---:|---:|---:|
+| Šikanovaní | 400 | 1 600 | 2 000 |
+| Nešikanovaní | 800 | 7 200 | 8 000 |
+| Celkem | 1 200 | 8 800 | 10 000 |
+
+: Šikana a deprese v celé populaci 10 000 dospívajících {#tbl-k09-16}
+
+Riziko deprese je u šikanovaných $400/2\,000=0{,}20$ a u nešikanovaných $800/8\,000=0{,}10$; poměr rizik je 2,00. Šance deprese jsou $400/1\,600=0{,}25$ a $800/7\,200=0{,}111$; poměr šancí je $0{,}25/0{,}111=2{,}25$.
+
+Sledovat 10 000 lidí by bylo nákladné. Výzkumnice proto postupuje retrospektivně: do studie zařadí všech 1 200 dospívajících s depresí a z 8 800 dospívajících bez deprese náhodně vybere desetinu, tedy 880. Všech se pak zeptá na zkušenost se šikanou. Kdyby výběr přesně odpovídal populaci, bylo by mezi vybranými lidmi bez deprese 160 šikanovaných a 720 nešikanovaných (tabulka [-@tbl-k09-17]).
+
+| Zkušenost se šikanou | S depresí | Bez deprese | Celkem |
+|---|---:|---:|---:|
+| Šikanovaní | 400 | 160 | 560 |
+| Nešikanovaní | 800 | 720 | 1 520 |
+| Celkem | 1 200 | 880 | 2 080 |
+
+: Retrospektivní výběr: všichni lidé s depresí a desetina lidí bez deprese {#tbl-k09-17}
+
+**Podíly ve výběru už nejsou rizika.** Ve výběru má depresi $400/560=0{,}714$ šikanovaných a $800/1\,520=0{,}526$ nešikanovaných, kdežto v populaci to bylo 0,20 a 0,10. Podíly jsou vysoké jen proto, že výzkumnice zařadila všechny lidi s depresí a jen málo lidí bez ní. Jinak vychází i jejich poměr: $0{,}714/0{,}526=1{,}36$ místo 2,00. Kdyby vybrala polovinu lidí bez deprese (800 šikanovaných a 3 600 nešikanovaných), vyšly by podíly 0,333 a 0,182 a jejich poměr 1,83. Poměr podílů tedy závisí na tom, kolik lidí bez jevu výzkumník zařadil, a o poměru rizik v populaci nevypovídá.
+
+**Poměr šancí se nezměnil.** Šance deprese jsou ve výběru $400/160=2{,}5$ a $800/720=1{,}11$ a jejich poměr je 2,25 jako v populaci. Důvod je vidět na zlomcích. Šance dělí četnost lidí s jevem četností lidí bez jevu. Výběr desetiny lidí bez deprese zmenšil oba jmenovatele desetkrát, z 1 600 na 160 a ze 7 200 na 720. Obě šance proto vzrostly desetkrát a v jejich poměru se desítka vykrátí:
+
+$$\frac{400/160}{800/720}=\frac{10\times(400/1\,600)}{10\times(800/7\,200)}=\frac{0{,}25}{0{,}111}=2{,}25.$$
+
+Podíl má naproti tomu ve jmenovateli součet obou četností. U šikanovaných klesl jmenovatel z 2 000 na 560, u nešikanovaných z 8 000 na 1 520, tedy každý v jiném poměru, a nic se nevykrátí.
+
+**Pohled po sloupcích.** Retrospektivní studie ve skutečnosti porovnává, jak často se šikana vyskytla u lidí s depresí a u lidí bez ní. Šance šikany je u lidí s depresí $400/800=0{,}50$ a u lidí bez deprese $160/720=0{,}222$. V populaci je to u lidí bez deprese stejně, $1\,600/7\,200=0{,}222$, protože z obou buněk sloupce zůstala desetina. Poměr těchto šancí je $0{,}50/0{,}222=2{,}25$. Poměr šancí tedy vyjde stejně, ať šance počítáme po řádcích, nebo po sloupcích. Proto ho lze z retrospektivního výběru určit, i když rizika deprese ani jejich rozdíl určit nelze.
+
+Četnosti ve výběru jsme pro názornost zvolili tak, aby přesně odpovídaly populaci; ve skutečném náhodném výběru by se od nich poněkud lišily a poměr šancí by kolem hodnoty 2,25 kolísal. Poměr šancí 2,25 zůstává něčím jiným než poměr rizik 2,00; obě hodnoty se sbližují jen u vzácných jevů. A ani zde souvislost sama neříká, že šikana depresi způsobuje.
+:::
 
 ### Koeficient φ a Cramérovo V {#sec-phi-v}
 
