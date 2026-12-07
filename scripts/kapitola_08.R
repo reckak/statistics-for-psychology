@@ -130,10 +130,12 @@ ch8_pomer <- within(ch8_pomer, {
   se_velka_var <- ch8_se_dif(20,n1,10,n2); se_velka_var_pool <- ch8_se_pool(20,n1,10,n2)
   df_shodne <- ch8_welch_df(10,n1,10,n2); df_mala_var <- ch8_welch_df(10,n1,20,n2); df_velka_var <- ch8_welch_df(20,n1,10,n2)
 })
-# Approximate CI for Cohen's d standardised by the control-group SD (Howell, 2013, p. 632) and the
-# exact noncentral-t interval for the pooled d (comparison only); paired d after Algina & Keselman (2003, pp. 544-545).
-ch8_d_ci <- function(d,n_kontrola,n_druha,level=.95) {
-  se <- sqrt((n_kontrola+n_druha)/(n_kontrola*n_druha)+d^2/(2*n_kontrola)); z <- qnorm(1-(1-level)/2)
+# Approximate CI for Cohen's d standardised by the control-group SD without assuming equal variances
+# (Bonett, 2008; same as statpsych::ci.stdmean2, group 1 standardizer), the exact noncentral-t interval for the
+# pooled d (comparison only) and the noncentral-t interval of Algina, Keselman & Penfield (2006, p. 5) for
+# unequal variances; paired d after Algina & Keselman (2003, pp. 544-545).
+ch8_d_ci <- function(d,s_kontrola,n_kontrola,s_druha,n_druha,level=.95) {
+  se <- sqrt(1/(n_kontrola-1)+s_druha^2/(s_kontrola^2*(n_druha-1))+d^2/(2*(n_kontrola-1))); z <- qnorm(1-(1-level)/2)
   c(d=d,se=se,dolni=d-z*se,horni=d+z*se)
 }
 ch8_nct_ci <- function(t,df,level=.95) {
@@ -142,10 +144,11 @@ ch8_nct_ci <- function(t,df,level=.95) {
   suppressWarnings(c(uniroot(function(l) pt(t,df,ncp=l)-(1-a),c(t-20,t+20),tol=1e-10)$root,
     uniroot(function(l) pt(t,df,ncp=l)-a,c(t-20,t+20),tol=1e-10)$root))
 }
-ch8_park_dci <- ch8_d_ci(unname(ch8_park['d']),100,100)
+ch8_park_dci <- ch8_d_ci(unname(ch8_park['d']),14.6,100,14.6,100)
 ch8_park_dci_presne <- ch8_nct_ci(unname(ch8_park['t']),198)*sqrt(1/100+1/100)
 ch8_sk_d <- unname(ch8_sk_pool['rozdil']/ch8_sk_b['s'])
-ch8_sk_dci <- ch8_d_ci(ch8_sk_d,30,12)
+ch8_sk_dci <- ch8_d_ci(ch8_sk_d,unname(ch8_sk_b['s']),30,unname(ch8_sk_k['s']),12)
+ch8_sk_akp <- local({ k <- sqrt(1/30+unname(ch8_sk_k['s'])^2/(12*unname(ch8_sk_b['s'])^2)); ch8_nct_ci(ch8_sk_d/k,29)*k })
 ch8_par_stdz <- sqrt((ch8_par_b[['s']]^2+ch8_par_k[['s']]^2)/2)
 ch8_par_dav <- unname(ch8_par_res['m'])/ch8_par_stdz
 ch8_par_dci <- ch8_nct_ci(unname(ch8_par_res['t']),11)*sqrt(2*unname(ch8_par_res['s'])^2/(12*(ch8_par_b[['s']]^2+ch8_par_k[['s']]^2)))

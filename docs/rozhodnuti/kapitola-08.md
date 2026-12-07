@@ -106,3 +106,24 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Důvod:** autor požadoval úplnější reportování velikosti účinku, názorné vysvětlení podmínek přínosu párování a praktické vodítko pro volbu klasického a Welchova testu.
 
 **Doklad:** autorovy připomínky ke kapitole 8 z 2026-11-14, mimo jiné: „V nepovinném rozšíření bych to ukázal, že to závisí na korelaci, která je představena v příští kapitole.“; „výpočet jeho intervalu spolehlivosti je složitější a v této kapitole jej neprovádíme. Ukázal by to přece jen v nepovinném rozšíření.“; „V reportu podle APA bych uváděl i Cohenovo d s intervalem spolehlivosti; u párového t-testu bych reportoval navíc i SD rozdílových skórů a případně i korelace mezi měřeními.“; „Nikde v kapitole není vysvětleno, že H0 nemusí nutně předpokládat nulový rozdíl“. V upřesňujících otázkách autor zvolil „Přesunout do kap. 8“, „Statické grafy v kap. 8“ a „Přibližný vzorec“; pro párové *d* doplnil do podkladů článek Alginy a Keselmana (2003). Plán úprav schválil týž den. Záznam v [historii](../../quarto/README.md#revize-kapitola-08-2026-11-14).
+
+<a id="r92-interval-d-nestejne-rozptyly"></a>
+
+## R92 — Kapitola 8: interval pro *d* vztažené k jedné skupině bez předpokladu shodných rozptylů
+
+*[Aktuální platnost a hlavní místo pravidla](../ROZHODNUTI.md#r92-interval-d-nestejne-rozptyly). Původní záznam dohody:*
+
+**Stav:** schváleno 2026-12-07. **Rozsah:** nepovinné rozšíření `#rozsireni-interval-d` kapitoly 8, ukázka zprávy pro variantu B, list `Klasicky_test` B22–B24 sešitu, řádek `znak-s-d` přehledu značení a kontroly kapitoly. Skutečný obsah eviduje [karta kapitoly 8](../kapitoly/08-porovnani-dvou-prumeru.md#mapa-kapitola-08).
+
+**Volba**
+
+- **Přibližná směrodatná chyba *d*** vztaženého ke směrodatné odchylce $s_1$ kontrolní nebo jiné srovnávací skupiny podle Bonetta (2008): $s_d=\sqrt{1/(n_1-1)+s_2^2/(s_1^2(n_2-1))+d^2/(2(n_1-1))}$ a interval $d\pm1{,}96\,s_d$. Vzorec nepředpokládá shodné rozptyly; výpočet v Excelu zůstává.
+- **Howellův vzorec** (2013, s. 632) zůstává jen jako jednodušší varianta pro shodné rozptyly; jeho interval pro variantu B (0,29; 1,72) slouží jako kontrast.
+- **Srovnání a omezení:** necentrální interval Alginy, Keselmana a Penfielda (2006, s. 5) bez předpokladu shodných rozptylů jako softwarové srovnání; omezení při nenormalitě podle téhož článku (s. 4, 7 a tab. 1 na s. 8). Citace Alginy a Keselmana (2003, s. 540–541) u nezávislých skupin se vypouští.
+- **Ukázka zprávy** pro variantu B uvádí *d* = 1,00 (95% CI [−0,13; 2,13]).
+
+**Nahrazuje:** částečně [R77](#r77-revize-kapitoly-8), v bodu o nepovinném rozšíření o intervalu pro Cohenovo *d* přibližný vzorec podle Howella (s. 632). Přesný interval jako srovnání, výpočet v Excelu a postup pro párová data platí dál.
+
+**Důvod:** Howellův vzorec předpokládá shodné rozptyly obou skupin. Ve variantě B proto vedl k intervalu, který nulu vylučuje, ačkoli Welchův interval pro rozdíl průměrů ji zahrnuje; v simulaci zachycoval populační hodnotu jen asi v 80 % případů. Bonettův vzorec má v témž uspořádání pokrytí blízko 95 % ([záznam historie zdrojů](../zdroje/HISTORIE.md#interval-d-2026-12-07)). Nesoulad se našel při revizi kapitoly 11, která proto uvádí *d* bez intervalu.
+
+**Doklad:** návrh z 2026-12-07 doporučil variantu A (Bonett) a jako alternativu uvedl variantu C (ponechat Howellův vzorec s výslovným omezením na shodné rozptyly a interval pro variantu B jen ze softwaru); v tabulce srovnal i Howellův vzorec s Welchovým prvním členem a necentrální interval. Varianta A zahrnovala i náhradu odstavce o Algině a Keselmanovi (2003). Autor odpověděl: „Ano, varianta A“. Tištěný text Bonetta (2008) zatím nebyl čten; vzorec dokládá autorova implementace a učebnice ([E12](../zdroje/E12-bonett-2008.md#e12-bonett-2008)). Záznam v [historii](../../quarto/README.md#revize-kapitola-08-2026-12-07).

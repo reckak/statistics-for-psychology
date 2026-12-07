@@ -9,6 +9,22 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="revize-kapitola-08-2026-12-07"></a>
+
+## 2026-12-07 — Kapitola 8: interval pro *d* bez předpokladu shodných rozptylů
+
+Při revizi kapitoly 11 se ukázalo, že přibližný interval pro *d* varianty B v [nepovinném rozšíření](kapitola_08.qmd#rozsireni-interval-d) (Howell, s. 632; (0,29; 1,72)) vylučuje nulu, ačkoli Welchův interval pro rozdíl průměrů ji zahrnuje. Howellův vzorec předpokládá shodné rozptyly obou skupin. Podle [R92](../docs/rozhodnuti/kapitola-08.md#r92-interval-d-nestejne-rozptyly) kapitola nově počítá směrodatnou chybu *d* vztaženého k jedné skupině vzorcem Bonetta (2008), který shodu rozptylů nepředpokládá. Nálezy a simulace pokrytí jsou v [historii zdrojů](../docs/zdroje/HISTORIE.md#interval-d-2026-12-07).
+
+- **Rozšíření:** nový vzorec s vysvětlením členů (první dva odpovídají Welchově směrodatné chybě rozdílu v jednotkách $s_1$), Howellův vzorec jen jako varianta pro shodné rozptyly s kontrastním intervalem (0,29; 1,72). Varianta B: $s_d\approx0{,}577$, interval (−0,13; 2,13); parkovací studie $s_d\approx0{,}146$, interval po zaokrouhlení beze změny (0,19; 0,76). Odstavec o přesnosti přepsán podle Alginy, Keselmana a Penfielda (2006): necentrální interval bez předpokladu shodných rozptylů pro variantu B (−0,09; 2,08) a omezení při nenormalitě. Citace Alginy a Keselmana (2003, s. 540–541) u nezávislých skupin vypuštěna, protože se týká Birdova intervalu bez členu $d^2$.
+- **Ukázka zprávy** pro variantu B: *d* = 1,00 (95% CI [−0,13; 2,13]).
+- **Sešit a tabulka 8.5:** `Klasicky_test` B22 `=ODMOCNINA(1/(B7-1)+B3^2/(B6^2*(B4-1))+B21^2/(2*(B7-1)))` (0,1460), poznámka D21; B23:B24 po zaokrouhlení beze změny. Generátor `scripts/kapitola_08-sešit.mjs`.
+- **Přehled značení** (řádek $s_d$), `scripts/kapitola_08.R` (`ch8_d_ci` se směrodatnými odchylkami obou skupin, nový `ch8_sk_akp`), kontroly `check-chapter-08.R`, `check-chapter-08-excel-expected.py` a obnovený `check-chapter-08-excel.json`.
+- **Evidence:** `bonett2008` a `algina2006` v `references.bib`; karty [D18](../docs/zdroje/D18-algina-keselman-penfield.md#d18) a [E12](../docs/zdroje/E12-bonett-2008.md#e12-bonett-2008), doplňky [U01](../docs/zdroje/U01-howell.md#revize-08-20261207) a [D14](../docs/zdroje/D14-algina-keselman.md#d14), inventář zdrojů (55 souborů), [DATA.md](../docs/DATA.md), [karta kapitoly 8](../docs/kapitoly/08-porovnani-dvou-prumeru.md#mapa-kapitola-08), registr (R92, R77 částečně nahrazeno).
+
+**Kontroly:** `check-chapter-08.R` prošel s novými kontrolami (mezivýpočty a interval varianty B, shoda prvních dvou členů s Welchovou směrodatnou chybou, reprodukce příkladu `ci.stdmean2`, Howellův kontrast, necentrální interval podle D18, parkovací studie); prošly i `check-chapter-07.R`, `check-chapter-09.R`, `check-chapter-10.R` a `check-chapter-11.R`. Sešit obnoven příkazem `scripts/build-workbooks.ps1 -Chapter 8 -Verify` v desktopovém Excelu 16 s českým rozhraním; kontroly Excelu všech kapitol prošly. Porovnání buněk s předchozím sešitem našlo jen zamýšlené změny (`Klasicky_test` B22–B24 a D21) a list byl vizuálně zkontrolován v exportu do PDF. Celá kniha vykreslena v Quartu 1.10.19, kapitola 8 po posledních úpravách znovu; `check-html.cjs` (36 stran) a `check-doc-maps.cjs --require-sources` bez chyb. Vykreslené rozšíření, citace (Bonett, 2008; Algina et al., 2006), položky seznamu literatury a tabulka 8.5 prohlédnuty na šířce 1360 a 390 px; dosazení pro variantu B rozděleno do dvou řádků, aby se na mobilu nemuselo posouvat. Simulace pokrytí a přepočty jsou mimo repozitář ([historie zdrojů](../docs/zdroje/HISTORIE.md#interval-d-2026-12-07)).
+
+**Omezení:** tištěný text Bonetta (2008) nebyl čten (placený přístup); vzorec doložen zdrojovým kódem autorovy funkce `statpsych::ci.stdmean2` 2.0.0 a jeho učebnicí (2021, s. 57–59) a ověřen reprodukcí příkladu z kódu; balík statpsych nebyl instalován. Kapitola proto cituje článek bez lokátoru. Simulace pokrytí zahrnuje jen normální data. Snímek 31 prezentace kapitoly 8 uvádí ve zprávě dosud interval (0,29; 1,72) a v této změně upraven není; kapitola 11 uvádí *d* pro variantu B bez intervalu.
+
 <a id="vytvoreni-kapitoly-11"></a>
 
 ## 2026-12-07 — Kapitola 11: vytvoření kapitoly Základy práce s JASP

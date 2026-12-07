@@ -110,10 +110,25 @@ pl <- function(a,b) sqrt(((n1-1)*a+(n2-1)*b)/88*(1/n1+1/n2));rq(pl(100,400),c(3.
 wd <- function(a,b) (a/n1+b/n2)^2/((a/n1)^2/(n1-1)+(b/n2)^2/(n2-1))
 rq(wd(100,100),c(88,58.1,26.2,11.4),1);rq(wd(100,400),c(64.7,36.4,19.2,9.6),1);rq(wd(400,100),c(64.7,88.0,54.9,19.7),1);eq(pmin(n1,n2)-1,c(44,29,17,9))
 stopifnot(all.equal(ch8_pomer$n1,n1),all.equal(ch8_pomer$n2,n2))
-dB <- 8/sd(ch8_sk_bezny);rq(dB,1.00,2);rq(c(42/360,dB^2/60),c(.1167,.0168),4);sB <- sqrt(42/360+dB^2/60);rq(sB,.365,3)
-rq(dB+c(-1,1)*qnorm(.975)*sB,c(.29,1.72),2)
-dP <- 6.88/14.6;sP <- sqrt(.02+dP^2/200);rq(sP,.145,3);rq(sP,.1453,4);rq(dP+c(-1,1)*qnorm(.975)*sP,c(.19,.76),2)
 nct <- function(t,v,p) suppressWarnings(uniroot(function(l) pt(t,v,ncp=l)-p,c(t-20,t+20),tol=1e-12)$root)
+# Revision 2026-12-07: d standardised by one group's SD without assuming equal variances (Bonett, 2008).
+s1B <- sd(ch8_sk_bezny);s2B <- sd(ch8_sk_kratky);rq(c(s1B,s2B),c(7.97,14.00),2)
+dB <- 8/s1B;rq(dB,1.00,2);rq(dB,1.004,3)
+rq(c(1/29,14^2/(7.97^2*11),1.004^2/58),c(.0345,.2805,.0174),4);rq(sqrt(.0345+.2805+.0174),.577,3)
+rq(sqrt(1/29+14^2/(7.97^2*11)+1.004^2/58),.577,3);rq(1.004+c(-1,1)*1.96*.577,c(-.13,2.13),2)
+sB <- sqrt(1/29+s2B^2/(s1B^2*11)+dB^2/58);rq(sB,.577,3);rq(dB+c(-1,1)*qnorm(.975)*sB,c(-.13,2.13),2)
+# The first two terms are the squared Welch standard error of the difference divided by s1^2, with n - 1 for n.
+eq(1/30+s2B^2/(s1B^2*12),(ch8_sk_welch['se']/s1B)^2,1e-12)
+# Same formula as statpsych::ci.stdmean2 (group 1 standardizer); the package example
+# ci.stdmean2(.05, 20.9, 19.1, 3.85, 3.19, 50, 50) prints 0.4675, SE 0.19144, CI 0.0923 to 0.8427.
+dE <- 1.8/3.85;sE <- sqrt(1/49+3.19^2/(3.85^2*49)+dE^2/98);rq(dE,.4675,4);rq(sE,.19144,5);rq(dE+c(-1,1)*qnorm(.975)*sE,c(.0923,.8427),4)
+# Howell (2013, p. 632) assumes equal variances: in variant B too narrow (0.29; 1.72), the Welch interval includes zero.
+sH <- sqrt(42/360+dB^2/60);rq(sH,.365,3);rq(dB+c(-1,1)*qnorm(.975)*sH,c(.29,1.72),2);stopifnot(ch8_sk_welch['dolni']<0)
+# Noncentral-t interval of Algina, Keselman & Penfield (2006, p. 5): n1 - 1 df, limits times sqrt(1/n1 + s2^2/(n2 s1^2)).
+kB <- sqrt(1/30+s2B^2/(12*s1B^2));aB <- c(nct(dB/kB,29,.975),nct(dB/kB,29,.025))*kB;rq(aB,c(-.09,2.08),2);eq(ch8_sk_akp,aB,1e-6)
+dP <- 6.88/14.6;sP <- sqrt(1/99+1/99+dP^2/198);rq(sP,.146,3);rq(sP,.1460,4);rq(dP+c(-1,1)*qnorm(.975)*sP,c(.19,.76),2)
+rq(sqrt(1/99+1/99+.47^2/198),.146,3);sPH <- sqrt(.02+dP^2/200);rq(sPH,.145,3);rq(dP+c(-1,1)*qnorm(.975)*sPH,c(.19,.76),2)
+eq(ch8_park_dci[c('se','dolni','horni')],c(sP,dP+c(-1,1)*qnorm(.975)*sP),1e-12)
 tP <- 6.88/(14.6*sqrt(.02));rq(c(nct(tP,198,.975),nct(tP,198,.025))*sqrt(.02),c(.19,.75),2)
 stz <- sqrt((s1^2+s2^2)/2);rq(stz,6.90,2);rq(3.5/stz,.51,2)
 tA <- 3.5/(sd(ch8_par_d)/sqrt(12));mA <- sqrt(2*sd(ch8_par_d)^2/(12*(s1^2+s2^2)))

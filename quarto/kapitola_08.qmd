@@ -390,7 +390,7 @@ List `Klasicky_test` počítá test ze souhrnů. Výchozí vstupy jsou souhrny p
 | B19 | Horní mez | `=B10+B17*B13` | 10,95 |
 | B20 | Cohenovo *d* | `=B10/B12` | 0,4712 |
 | B21 | Cohenovo *d* vůči směrodatné odchylce skupiny 2 | `=B10/B6` | 0,4712 |
-| B22 | Přibližná směrodatná chyba *d* | `=ODMOCNINA((B4+B7)/(B4*B7)+B21^2/(2*B7))` | 0,1453 |
+| B22 | Přibližná směrodatná chyba *d* | `=ODMOCNINA(1/(B7-1)+B3^2/(B6^2*(B4-1))+B21^2/(2*(B7-1)))` | 0,1460 |
 | B23 | Dolní mez přibližného 95% intervalu pro *d* | `=B21-NORM.S.INV(0,975)*B22` | 0,19 |
 | B24 | Horní mez přibližného 95% intervalu pro *d* | `=B21+NORM.S.INV(0,975)*B22` | 0,76 |
 
@@ -582,25 +582,27 @@ Ve jmenovateli je **směrodatná odchylka jednotlivých hodnot**, ne směrodatn�
 Smysl společné směrodatné odchylky stojí na předpokladu shodných rozptylů. Liší-li se rozptyly skupin výrazně, jako ve variantě B, je $s_p$ průměrem dvou různých čísel. Pak je lepší *d* vztáhnout k jedné zvolené skupině, nejčastěji kontrolní, a ve zprávě to výslovně uvést [@howell, s. 213]. Ve variantě B je přirozenou srovnávací skupinou skupina po běžném spánku: $d=8{,}00/7{,}97\approx1{,}00$. Průměr skupiny po krátkém spánku byl tedy nižší přibližně o jednu směrodatnou odchylku skóru běžně spících studentů.
 
 ::: {.callout-note collapse="true" title="Nepovinné rozšíření: interval spolehlivosti pro Cohenovo *d*" #rozsireni-interval-d}
-Přesný interval spolehlivosti pro populační hodnotu *d* se počítá pomocí takzvaného necentrálního *t*-rozdělení a je mírně nesouměrný; v praxi ho počítá statistický software [@cumming, s. 190]. Pro dvě nezávislé skupiny existuje jednoduchá přibližná varianta. Je-li *d* rozdíl průměrů vydělený směrodatnou odchylkou kontrolní skupiny o velikosti $n_1$ a druhá skupina má velikost $n_2$, je odhad směrodatné chyby *d* [@howell, s. 632]
+Přesný interval spolehlivosti pro populační hodnotu *d* se počítá pomocí takzvaného necentrálního *t*-rozdělení a je mírně nesouměrný; v praxi ho počítá statistický software [@cumming, s. 190]. Pro dvě nezávislé skupiny existuje jednoduchá přibližná varianta. Je-li *d* rozdíl průměrů vydělený směrodatnou odchylkou $s_1$ kontrolní nebo jiné zvolené srovnávací skupiny o velikosti $n_1$ a druhá skupina má směrodatnou odchylku $s_2$ a velikost $n_2$, je odhad směrodatné chyby *d* [@bonett2008]
 
-$$s_d=\sqrt{\frac{n_1+n_2}{n_1n_2}+\frac{d^2}{2n_1}}$$
+$$s_d=\sqrt{\frac{1}{n_1-1}+\frac{s_2^2}{s_1^2\,(n_2-1)}+\frac{d^2}{2(n_1-1)}}$$
 
 a přibližný 95% interval je $d\pm1{,}96\,s_d$.
 
-- První člen pod odmocninou se s rostoucími skupinami zmenšuje stejně jako u směrodatné chyby rozdílu průměrů; při stejné velikosti skupin je $2/n$.
-- Druhý člen vyjadřuje, že i směrodatná odchylka ve jmenovateli je odhadnutá: čím větší *d*, tím víc nejistota jmenovatele přispívá.
+- První dva členy vyjadřují nejistotu rozdílu průměrů převedenou do jednotek $s_1$. Odpovídají druhé mocnině směrodatné chyby rozdílu z [Welchova testu](#sec-welchuv-test) vydělené $s_1^2$, jen místo $n_1$ a $n_2$ obsahují $n_1-1$ a $n_2-1$, což interval u malých skupin mírně rozšíří. Rozptyl každé skupiny vstupuje do vzorce zvlášť, takže vzorec nepředpokládá jejich shodu.
+- Třetí člen vyjadřuje, že i směrodatná odchylka ve jmenovateli je odhadnutá: čím větší *d*, tím víc nejistota jmenovatele přispívá. Odhadnutá je jen $s_1$, proto v tomto členu vystupuje jen $n_1$.
 - 1,96 je kvantil $z_{0{,}975}$ normovaného normálního rozdělení z [kapitoly 4](kapitola_04.qmd#sec-hodnoty-zpameti).
 
-**Varianta B.** S $d=8{,}00/7{,}97\approx1{,}004$ vztaženým ke skupině po běžném spánku ($n_1=30$, $n_2=12$); ve výpočtu necháváme tři desetinná místa:
+Howell [-@howell, s. 632] uvádí jednodušší vzorec, v němž první dva členy nahrazuje výraz $(n_1+n_2)/(n_1n_2)$, tedy $1/n_1+1/n_2$. Ten předpokládá shodné rozptyly obou skupin, podobně jako klasický *t*-test. Při podobných rozptylech vedou oba vzorce k téměř stejnému intervalu, při výrazně rozdílných rozptylech může Howellův vzorec nejistotu podcenit.
 
-$$s_d=\sqrt{\frac{42}{360}+\frac{1{,}004^2}{60}}\approx\sqrt{0{,}1167+0{,}0168}\approx0{,}365,\qquad 1{,}004\pm1{,}96\times0{,}365=(0{,}29;\ 1{,}72).$$
+**Varianta B.** S $d=8{,}00/7{,}97\approx1{,}004$ vztaženým ke skupině po běžném spánku ($s_1=7{,}97$ a $n_1=30$; $s_2=14{,}00$ a $n_2=12$); ve výpočtu necháváme tři desetinná místa:
 
-Interval je velmi široký: s daty je slučitelný malý i mimořádně velký standardizovaný rozdíl průměrů.
+$$\begin{aligned}s_d&=\sqrt{\frac{1}{29}+\frac{14{,}00^2}{7{,}97^2\times11}+\frac{1{,}004^2}{58}}\\&\approx\sqrt{0{,}0345+0{,}2805+0{,}0174}\approx0{,}577.\end{aligned}$$
 
-**Parkovací studie.** Obě skupiny mají stejnou výběrovou směrodatnou odchylku 14,6 s, takže $d\approx0{,}47$ je zároveň vztaženo ke skupině bez čekajícího auta ($n_1=n_2=100$): $s_d=\sqrt{0{,}02+0{,}47^2/200}\approx0{,}145$ a interval je (0,19; 0,76). Přesný interval z necentrálního *t*-rozdělení vychází (0,19; 0,75). Na listu `Klasicky_test` je výpočet v buňkách B21:B24.
+Přibližný 95% interval je $1{,}004\pm1{,}96\times0{,}577=(-0{,}13;\ 2{,}13)$. Je velmi široký a zahrnuje nulu, stejně jako Welchův interval pro rozdíl průměrů (−1,22; 17,22) bodu. S daty je slučitelné, že se populační průměry neliší, i to, že je standardizovaný rozdíl mimořádně velký. Nejvíc k nejistotě přispívá druhý člen: menší skupina po krátkém spánku je mnohem variabilnější. Howellův vzorec by tento rozdíl rozptylů přehlédl a vedl k intervalu (0,29; 1,72), který nulu nezahrnuje. Nejistotu by tak podcenil ze stejného důvodu jako [klasický test](#sec-ruzne-rozptyly) u varianty B.
 
-Přibližný interval je u malých hodnot *d* a větších skupin velmi blízko přesnému. Algina a Keselman [-@algina2003, s. 540–541] však u obdobného přibližného intervalu pro dvě nezávislé skupiny ukázali, že s rostoucím *d* zachycuje populační hodnotu méně často, než deklaruje, a častěji leží celý nad ní. U velkých *d* a malých skupin proto dáváme přednost přesnému intervalu ze softwaru.
+**Parkovací studie.** Obě skupiny mají stejnou výběrovou směrodatnou odchylku 14,6 s, takže $d\approx0{,}47$ je zároveň vztaženo ke skupině bez čekajícího auta ($n_1=n_2=100$): $s_d=\sqrt{1/99+1/99+0{,}47^2/198}\approx0{,}146$ a interval je (0,19; 0,76). Howellův vzorec vede při shodných směrodatných odchylkách k téměř stejnému výsledku, $s_d\approx0{,}145$ a týž interval. Přesný interval z necentrálního *t*-rozdělení vychází (0,19; 0,75). Na listu `Klasicky_test` je výpočet v buňkách B21:B24.
+
+Přesný interval z necentrálního *t*-rozdělení předpokládá shodné rozptyly obou skupin. Při rozdílných rozptylech lze v softwaru spočítat přibližný interval z necentrálního *t*-rozdělení, který shodu rozptylů nepředpokládá [@algina2006, s. 5]; pro variantu B vychází (−0,09; 2,08), tedy podobně jako podle vzorce výše. Oba postupy vycházejí z normálního rozdělení v obou skupinách. Je-li rozdělení zešikmené, rozdíl průměrů a směrodatná odchylka ve jmenovateli spolu souvisejí, takže *d* bývá zkreslené a deklarovaná spolehlivost intervalu nemusí platit [@algina2006, s. 4]. V simulacích Alginy, Keselmana a Penfielda [-@algina2006, s. 7 a tab. 1 na s. 8] zachycoval necentrální interval populační hodnotu při normálním rozdělení blízko deklarovaných 95 %, u zešikmených rozdělení a rozdělení s častými odlehlými pozorováními však tím méně často, čím bylo *d* větší.
 
 **Párová data.** Interval pro párové *d* závisí také na korelaci obou měření, a jednoduchý vzorec pro něj proto nestačí. Algina a Keselman [-@algina2003, s. 544–545] navrhli přibližný postup pro *d* vztažené k odmocnině průměru rozptylů obou měření, $\sqrt{(s_1^2+s_2^2)/2}$. Postup vychází z párového *t*-testu a necentrálního *t*-rozdělení a počítá se softwarem. Tento jmenovatel je blízký průměru obou směrodatných odchylek z předchozího nepovinného bloku, ale není s ním totožný. Pro variantu A je $\sqrt{(7{,}34^2+6{,}42^2)/2}\approx6{,}90$ bodu (průměr směrodatných odchylek by byl 6,88 bodu), $d=3{,}50/6{,}90\approx0{,}51$ a 95% interval podle tohoto postupu (0,22; 0,79).
 :::
@@ -785,7 +787,7 @@ Ve zprávě podle APA 7 používáme stejné zkratky jako v [kapitole 7](kapitol
 
 Pro variantu B:
 
-> Studenti byli náhodně rozděleni do skupiny s běžnou dobou spánku (*n* = 30; *M* = 50,00; *SD* = 7,97) a s krátkou dobou spánku (*n* = 12; *M* = 42,00; *SD* = 14,00). Rozdíl průměrů 8,00 bodu (95% CI [−1,22; 17,22]) nebyl podle Welchova *t*-testu statisticky významný (*t*(13,95) = 1,86; *p* = 0,084). Rozdíl mezi průměry odpovídal jedné směrodatné odchylce skupiny s běžnou dobou spánku: *d* = 1,00 (95% CI [0,29; 1,72]). Odhad rozdílu je nicméně velmi nepřesný; výrazně větší variabilita ve skupině po krátkém spánku naznačuje, že krátký spánek působí na různé studenty různě.
+> Studenti byli náhodně rozděleni do skupiny s běžnou dobou spánku (*n* = 30; *M* = 50,00; *SD* = 7,97) a s krátkou dobou spánku (*n* = 12; *M* = 42,00; *SD* = 14,00). Rozdíl průměrů 8,00 bodu (95% CI [−1,22; 17,22]) nebyl podle Welchova *t*-testu statisticky významný (*t*(13,95) = 1,86; *p* = 0,084). Rozdíl mezi průměry odpovídal jedné směrodatné odchylce skupiny s běžnou dobou spánku: *d* = 1,00 (95% CI [−0,13; 2,13]). Odhad rozdílu je nicméně velmi nepřesný; výrazně větší variabilita ve skupině po krátkém spánku naznačuje, že krátký spánek působí na různé studenty různě.
 
 Zpráva obsahuje velikost rozdílu průměrů v původních jednotkách i jako Cohenovo *d*, nejistotu obou odhadů, výsledek testu a informaci o uspořádání. U párových dat navíc uvádíme směrodatnou odchylku rozdílů, protože na ní závisí přesnost párového odhadu. Pokud ji čtenář má umět posoudit, připojíme i korelaci obou měření: číslo od −1 do 1, které říká, nakolik si lidé v obou měřeních zachovávají své postavení; podrobněji ji vysvětluje [nepovinné rozšíření](#rozsireni-rozptyl-rozdilu-08) a kapitola 10. U Cohenova *d* vždy uvedeme, ke které směrodatné odchylce jsme rozdíl vztáhli. Intervaly pro *d* v ukázkách jsou spočítány postupy z [nepovinného rozšíření](#rozsireni-interval-d).
 
