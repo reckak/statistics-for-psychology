@@ -161,6 +161,8 @@ function rewriteTarget(target, d) {
   // Interactive visualizations, statistical apps and the tutor download page are not bundled; they live only on the web.
   if ((/^(viz|app)_[a-z0-9_]+$/.test(page) || page === 'ai_tutor') &&fs.existsSync(path.join(root, 'quarto', `${page}.qmd`))) return `${web}quarto/${page}.html${fragment ? '#' + fragment : ''}`;
   if (/\.xlsx$/i.test(part) && /(?:^|\/)data\//.test(part)) return `${web}data/${path.basename(part)}`;
+  // JASP data and solution files of chapter 11 are published on the web under data/jasp/ (R91).
+  if (/\.jasp$/i.test(part) && /(?:^|\/)data\/jasp\//.test(part)) return `${web}${part.slice(part.indexOf('data/jasp/'))}`;
   if (/\.md$/.test(part)) return target; // Already rewritten cross-reference.
   throw new Error(`${d.source || d.id}: unhandled relative link ${target}`);
 }

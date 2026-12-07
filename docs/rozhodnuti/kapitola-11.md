@@ -34,3 +34,43 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 ### Upřesnění 2026-12-04: verze JASP
 
 **Stav:** schváleno 2026-12-04. Kapitola 11 vychází z JASP 0.99.10; řešení pro 0.95.4 se nepřipravují. **Důvod:** řešení jsou v 0.99.10 hotová a analýza Two Proportions, která v 0.95.4 chybí, dává přímo interval pro rozdíl podílů. **Doklad:** na otázku „Zůstaneme u 0.99.10?“ autor odpověděl „Ano, zůstat u 0.99.10“.
+
+<a id="r91-kapitola-11"></a>
+
+## R91 — Kapitola 11 „Základy práce s JASP“
+
+*[Aktuální platnost a hlavní místo pravidla](../ROZHODNUTI.md#r91-kapitola-11). Původní záznam dohody:*
+
+**Stav:** schváleno 2026-12-07. **Rozsah:** text, snímky, soubory ke stažení a cvičení kapitoly 11; navazuje na datasety [R90](#r90-datasety-jasp).
+
+**Schválené vymezení**
+
+- **Název a cíl:** „Základy práce s JASP“. Student má podle kapitoly samostatně provést základní analýzy z kapitol 6–10 v JASP.
+- **Pořadí:** co je JASP a jeho okno → otevření, uložení a přenos výsledků → nastavení (Preferences) → proměnné, chybějící údaje a vypočítaný sloupec → popisné statistiky a grafy → analýzy v pořadí kapitol knihy, přičemž analýzy téhož datasetu zůstávají u sebe (Fisherův test hned po jednovýběrovém *t*-testu, znaménkový test s párovým *t*-testem).
+- **Struktura analýzy:** otázka a dataset, kde analýzu v JASP najít, význam voleb a zaškrtávacích políček, vysvětlení každého výstupu, interpretace a odlišnosti od knihy.
+- **Převzetí z podkladu [D17](../zdroje/D17-jasp-docx.md#d17):** úvod, části okna, otevření dat, vybraná nastavení, úroveň měření a metadata proměnných, Descriptives. Vynechává se rekódování položek, celkové skóry, filtry a logické operátory a Likert grafy.
+- **Chybějící údaje:** kapitola ukáže, že vyřazení případů kvůli chybění může zkreslit soubor. Při větším počtu chybějících údajů se pomocí `is.na()` vytvoří proměnná chybění a porovnají se lidé s chybějícími údaji a ostatní; při několika případech se jejich ostatní údaje prohlédnou přímo v datové matici. Formální typologie chybění se nezavádí.
+- **Leveneův a Shapirův–Wilkův test:** vysvětlí se jako **doplňková informace** k Q–Q grafům, histogramům, šikmosti a excesu. O variantě *t*-testu nerozhoduje předběžný test (výchozí je Welchův test podle kapitoly 8), normalitu posuzujeme hlavně z Q–Q grafu.
+- **Snímky obrazovky:** pořizuje je Claude v nainstalovaném JASP (anglické rozhraní, česká lokalizace neexistuje); důležité volby označuje červený rámeček, žlutá šipka s tmavým obrysem a číslo kroku. Snímky nesmějí ukazovat osobní údaje uživatele počítače.
+- **Názvy v rozhraní:** anglicky přesně podle JASP a tučně, při prvním výskytu s českým významem; desetinnou tečku výstupu kapitola vysvětlí jednou.
+- **Verze JASP:** kapitola vychází z instalovaného JASP 0.99.0 (sestavení 20. 10. 2026, okno About). Upřesnění R90 jmenovalo 0.99.10 podle tehdy nainstalovaného balíčku z Microsoft Store; autor řešení 2026-12-07 znovu uložil v 0.99.0 a kontroly výsledků prošly beze změny.
+- **Soubory ke stažení:** datové soubory a soubory s řešením `.jasp` se zveřejní s kapitolou; výstupy `.html` zůstávají jen v repozitáři.
+- **Názvy datasetů:** dvoumístná předpona podle pořadí použití v kapitole: `01_pilotni_studie`, `02_spanek_tiz_studenti`, `03_spanek_dve_skupiny`, `04_trenink_pozornosti`, `05_ochutnavka_caje`, `06_dotaznik_studentu`, `07_nazor_na_statistiku`, `08_uzkost_a_vykon` (dříve bez předpony).
+- **Cvičení:** 6–8 úloh na stejných datech s jinou volbou či proměnnou než v příkladech; řešení se sbaleným blokem, postupem v JASP a čísly ověřenými v R.
+
+**Důvody:** autor chce, aby student zvládl analýzy jen podle učebnice; snímky se značkami ukazují, co a kde zakliknout. Pořadí podle knihy navazuje na výklad, analýzy jednoho datasetu u sebe šetří přepínání souborů. Předpona v názvu souboru řadí soubory podle kapitoly.
+
+**Doklad:** autor 2026-12-07 zadal název, pořadí, strukturu analýzy, používání snímků se značkami a vynechání rekódování. Na otázky zvolil „Pořídím je já (doporučeno)“, „Data i řešení (doporučeno)“, „Ano, 6–8 cvičení (doporučeno)“, „Vysvětlit a zasadit (doporučeno)“ a „Podle kapitol knihy (doporučeno)“. K plánu doplnil přejmenování datasetů podle pořadí použití, zařazení Fisherova testu hned po jednovýběrovém *t*-testu, pojetí Leveneova a Shapirova–Wilkova testu jako doplňkové informace a kontrolu chybějících údajů s funkcí `is.na()`; upravený plán schválil týž den.
+
+**Nahrazuje:** v R90 bod „text kapitoly a zveřejnění na webu schváleny nejsou“ a v upřesnění R90 číslo verze 0.99.10; ostatní body R90 platí.
+
+<a id="r91-upresneni-2026-12-07"></a>
+
+### Upřesnění 2026-12-07: poznámky ve snímcích a přesné *p*-hodnoty
+
+**Stav:** schváleno 2026-12-07, po zápisu R91.
+
+- **Textové poznámky ve snímcích:** kromě rámečků, šipek a čísel kroků mohou snímky nést krátké textové poznámky se šipkou k prvku, k němuž se vztahují. Poznámka jen upozorní, čeho si všimnout; hodnoty a jejich výklad nese text kapitoly a textový popis obrázku.
+- **Přesné *p*-hodnoty:** kapitola nedoporučuje zapnout v Preferences volbu **Display exact p-values** a snímky ji mají vypnutou. JASP 0.99.0 s ní píše všechny *p*-hodnoty ve vědeckém zápisu (např. 8.155×10⁻¹ místo .816); bez ní je píše na tři desetinná místa a malé hodnoty jako < .001, tedy jako APA. Podklad [D17](../zdroje/D17-jasp-docx.md#d17) volbu doporučuje; kapitola uvádí, proč ji nechat vypnutou.
+
+**Doklad:** autor během pořizování snímků napsal: „ještě mě napadlo, že do screenshotů můžeš klidně psát i poznámky v textboxech se šipkami“. Na otázku, jaké nastavení přesných *p*-hodnot má kapitola doporučit, zvolil „Nechat vypnuté (doporučeno)“.

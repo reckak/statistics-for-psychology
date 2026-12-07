@@ -151,7 +151,7 @@ function subsequence(needle, haystack) {
 }
 const expectedSolutions = {kapitola_01: 9, kapitola_02: 10, kapitola_03: 16,
   kapitola_04: 10, kapitola_05: 12, kapitola_06: 16, kapitola_07: 14,
-  kapitola_08: 14, kapitola_09: 15, kapitola_10: 18};
+  kapitola_08: 14, kapitola_09: 15, kapitola_10: 18, kapitola_11: 7};
 for (const d of packagedChapters) assert(Number.isInteger(expectedSolutions[d.id]), `${d.id}: expected number of exercise solutions`);
 for (const d of documents.filter(d => d.kind !== 'overview')) {
   const before = parseSource(q, d.source, false);
@@ -557,7 +557,10 @@ if (claudeRoot) {
     const file = path.join(claudeRoot, 'references', png.file);
     assert.equal(hash(file), png.sha256, `${label}: PNG written by this export`);
     assert.deepEqual(pngSize(file), {width: png.width, height: png.height}, `${label}: PNG size`);
-    assert(png.width >= 500 && png.height >= 250, `${label}: PNG too small to read`);
+    // A wide screenshot strip (chapter 11, e.g. a one-row output table) keeps the screen text at 1.5 × its size;
+    // its height follows the content, so it needs a readable width and only a lower minimum height.
+    const strip = record.data?.kind === 'schema' && png.width >= 900 && png.height >= 180;
+    assert(png.width >= 500 && png.height >= 250 || strip, `${label}: PNG too small to read`);
   }
   claude = {skill: yamlName, files: actual.length, descriptionChars: yamlDescription.length};
 }

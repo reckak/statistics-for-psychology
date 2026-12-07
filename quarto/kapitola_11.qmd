@@ -1,0 +1,1400 @@
+# Základy práce s JASP {#sec-kapitola-11}
+
+V předchozích kapitolách jsme statistické postupy počítali ručně s kalkulačkou a v Excelu. Ruční výpočet ukazuje, odkud se výsledek bere; s vlastními daty se ale analýzy obvykle provádějí ve statistickém programu. Tato kapitola vás provede programem JASP. Ukáže, jak otevřít data, zkontrolovat proměnné, získat popisné statistiky a grafy a provést testy z kapitol 7–10. Nové statistické metody nezavádí: učí najít postup v nabídkách, nastavit jeho volby a ve výstupu rozpoznat čísla, která už znáte. Data pocházejí z příkladů a cvičení dřívějších kapitol, takže každý výsledek můžete porovnat s výkladem.
+
+Navazujeme na [datovou matici](kapitola_01.qmd#sec-datova-matice), [úrovně měření](kapitola_01.qmd#sec-urovne) a [chybějící údaje](kapitola_01.qmd#sec-chybejici) z kapitoly 1, na [histogram](kapitola_02.qmd#sec-histogram), [krabicový graf](kapitola_03.qmd#sec-boxplot), [šikmost a exces](kapitola_03.qmd#sec-ukazatele-tvaru), [normální Q–Q graf](kapitola_04.qmd#sec-qq-graf) a [jednovýběrový *t*-test](kapitola_07.qmd#sec-t-test). Další oddíly využijí postupy z kapitol 8–10.
+
+**Data k práci:** příklady i cvičení pracují s osmi soubory ve formátu JASP z tabulky [-@tbl-k11-01]. Soubor s daty si stáhněte a otevřete podle [oddílu o otevření dat](#sec-otevreni-dat). Soubor s řešením obsahuje tatáž data a navíc hotové analýzy z této kapitoly; otevřete jej až po vlastním pokusu, ke kontrole. Číslo na začátku názvu odpovídá pořadí, v jakém kapitola soubory používá.
+
+::: {.table-scroll role="region" aria-label="Datové soubory kapitoly 11" tabindex="0"}
+
+| Soubor s daty | *n* | Co obsahuje | Kde jej použijeme | Řešení |
+|---|---:|---|---|---|
+| [01_pilotni_studie](../data/jasp/01_pilotni_studie.jasp) | 20 | skupina, zkoušková úzkost a zlepšení v pilotní studii | popisné statistiky, jednovýběrový *t*-test, Fisherův test | [stáhnout](../data/jasp/reseni/01_pilotni_studie_reseni.jasp) |
+| [02_spanek_tiz_studenti](../data/jasp/02_spanek_tiz_studenti.jasp) | 13 | pozornost týchž studentů po běžném a po krátkém spánku | párový *t*-test, znaménkový test | [stáhnout](../data/jasp/reseni/02_spanek_tiz_studenti_reseni.jasp) |
+| [03_spanek_dve_skupiny](../data/jasp/03_spanek_dve_skupiny.jasp) | 42 | pozornost dvou skupin studentů po běžném a po krátkém spánku | *t*-test pro dva nezávislé výběry | [stáhnout](../data/jasp/reseni/03_spanek_dve_skupiny_reseni.jasp) |
+| [04_trenink_pozornosti](../data/jasp/04_trenink_pozornosti.jasp) | 32 | pozornost před tréninkem a po něm ve dvou skupinách | porovnání průměrných změn | [stáhnout](../data/jasp/reseni/04_trenink_pozornosti_reseni.jasp) |
+| [05_ochutnavka_caje](../data/jasp/05_ochutnavka_caje.jasp) | 80 | volba šálku při ochutnávce čaje | test jednoho podílu, test dobré shody | [stáhnout](../data/jasp/reseni/05_ochutnavka_caje_reseni.jasp) |
+| [06_dotaznik_studentu](../data/jasp/06_dotaznik_studentu.jasp) | 200 | pohlaví, ročník, stres a strategie učení | dva podíly, kontingenční tabulky, kontrola chybějících údajů | [stáhnout](../data/jasp/reseni/06_dotaznik_studentu_reseni.jasp) |
+| [07_nazor_na_statistiku](../data/jasp/07_nazor_na_statistiku.jasp) | 64 | názor na užitečnost statistiky před kurzem a po něm | McNemarův test | [stáhnout](../data/jasp/reseni/07_nazor_na_statistiku_reseni.jasp) |
+| [08_uzkost_a_vykon](../data/jasp/08_uzkost_a_vykon.jasp) | 40 | úzkost, výkon, stres a spánek | korelace | [stáhnout](../data/jasp/reseni/08_uzkost_a_vykon_reseni.jasp) |
+
+: Datové soubory kapitoly a soubory s řešením {#tbl-k11-01 tbl-colwidths="[30,6,27,24,13]"}
+
+:::
+
+::: {.callout-note title="Co budete po prostudování umět"}
+- Otevřete datový soubor v JASP, uložíte svou práci do souboru `.jasp` a přenesete tabulky a grafy do textu.
+- Zkontrolujete a opravíte úroveň měření, popisky kategorií a kódy chybějících údajů.
+- Získáte popisné statistiky, tabulku četností, histogram, krabicový a Q–Q graf, také odděleně pro skupiny.
+- Najdete v nabídkách testy z kapitol 7–10, nastavíte jejich volby a ve výstupu rozpoznáte hodnoty, které znáte z výkladu.
+- Poznáte, které údaje ve výstupu kniha počítá jinak nebo nevykládá, a výsledek sdělíte česky podle APA.
+- Zjistíte, kolik případů analýza vyřadila kvůli chybějícím údajům, a posoudíte, zda tím mohl vzniknout zkreslený soubor.
+:::
+
+## Co je JASP a jak vypadá jeho okno? {#sec-jasp-okno}
+
+Tento oddíl představuje program, jeho okno a moduly. Ukazuje také, jak budeme v textu zapisovat názvy voleb.
+
+### Statistický program bez psaní příkazů {#sec-co-je-jasp}
+
+**JASP** je bezplatný statistický program s otevřeným zdrojovým kódem, který vyvíjí tým Amsterodamské univerzity [@jasp2026]. Analýzu v něm zadáme výběrem z nabídky a zaškrtnutím voleb, příkazy psát nemusíme. Výpočty v pozadí provádí jazyk R, který ale k práci s JASP znát nepotřebujete. Výsledky se přepočítají hned po každé změně volby nebo dat. Můžete tak snadno sledovat, co která volba dělá.
+
+JASP nabízí klasické postupy, se kterými pracuje tato kniha, a k mnoha z nich také bayesovské varianty. Bayesovský přístup k inferenci kniha neprobírá, a v nabídkách proto budeme vždy volit skupinu **Classical** (klasické postupy).
+
+Instalační soubor pro Windows, macOS i Linux najdete na stránce [jasp-stats.org/download](https://jasp-stats.org/download/). Snímky v této kapitole pocházejí z verze 0.99.0 pro Windows. V jiné verzi se může vzhled nebo umístění některých voleb lišit; podle názvů voleb uvedených v textu je najdete i tam.
+
+JASP zatím nemá české rozhraní. **Prvky rozhraní** proto píšeme anglicky přesně tak, jak je uvidíte na obrazovce, a tučně: **Descriptives → Descriptive Statistics** znamená kliknout nejprve na **Descriptives** a pak na **Descriptive Statistics**. Při prvním výskytu připojíme český význam v závorce. Názvy proměnných z datových souborů píšeme strojovým písmem, například `uzkost_pred`. Přehled anglických názvů, se kterými se v kapitole setkáte, najdete také v jejím závěru.
+
+**Desetinná tečka.** JASP píše čísla s desetinnou tečkou. U hodnot, které nemohou překročit 1, například u *p*-hodnot, vynechává nulu před tečkou (`.005`), jak to předepisuje anglický styl APA. V českém textu píšeme desetinnou čárku a nulu: 0,005.
+
+### Tři části okna {#sec-casti-okna}
+
+Okno JASP během analýzy ukazuje obrázek [-@fig-jasp-okno].
+
+![Okno JASP s otevřenou analýzou. Nahoře je lišta s nabídkami analýz, vlevo volby analýzy a vpravo její výstup; datová matice je během analýzy skrytá.](../assets/chapter-11/okno-casti.svg){#fig-jasp-okno fig-alt="Snímek okna JASP. Červeně jsou orámovány čtyři části: lišta tlačítek analýz nahoře (1), panel voleb analýzy Descriptive Statistics vlevo (2), výstup s tabulkou popisných statistik vpravo (3) a malá šipka u levého okraje okna (4). Poznámka dole části pojmenovává."}
+
+1. **Lišta s nabídkami analýz.** Každé tlačítko, například **Descriptives** (popisné statistiky) nebo **T-Tests** (*t*-testy), otevře seznam analýz jedné oblasti. Tlačítko ☰ na levém konci lišty otevírá hlavní nabídku programu a tlačítko **+** na pravém konci seznam modulů.
+2. **Panel voleb.** Sem přesouváme proměnné a zaškrtáváme, co má analýza spočítat.
+3. **Výstup.** Zde se objevují tabulky a grafy všech analýz pod sebou.
+4. **Přepnutí na data.** Během analýzy je datová matice skrytá. Šipka u levého okraje okna ji zobrazí, šipka u pravého okraje vrátí zpět volby a výstup.
+
+### Zapnutí modulů {#sec-moduly}
+
+Analýzy jsou v JASP rozdělené do **modulů** (*modules*), skupin analýz jedné oblasti. Na liště jsou vidět jen zapnuté moduly. Pro postupy této kapitoly potřebujeme vedle výchozích modulů **Descriptives**, **T-Tests**, **Regression** a **Frequencies** také modul **Classical Tests**, který obsahuje například analýzu dvou podílů.
+
+![Zapnutí modulu: tlačítko + otevře seznam modulů a zaškrtnutím se modul objeví na liště.](../assets/chapter-11/moduly.svg){#fig-jasp-moduly fig-alt="Pravá část okna JASP. Orámované tlačítko plus na konci lišty (1) otevřelo seznam modulů, v němž je orámována zaškrtnutá položka Classical Tests (2). Žlutá poznámka se šipkou ukazuje na nové tlačítko Classical Tests na liště."}
+
+Klikněte na **+** na pravém konci lišty (obrázek [-@fig-jasp-moduly]) a zaškrtněte **Classical Tests**. Tlačítko modulu se objeví na liště a JASP si jej zapamatuje i pro příští spuštění. Moduly, které nepotřebujete, můžete stejným způsobem vypnout, aby byla lišta přehlednější.
+
+## Jak otevřít data, uložit práci a přenést výsledky? {#sec-jasp-soubory}
+
+Než začneme počítat, potřebujeme data dostat do programu a hotovou práci uložit. Tento oddíl ukazuje obě operace a také to, jak výsledky přenést do vlastního textu.
+
+### Otevření datového souboru {#sec-otevreni-dat}
+
+Stáhněte si soubor [01_pilotni_studie.jasp](../data/jasp/01_pilotni_studie.jasp) a otevřete jej v JASP takto (obrázek [-@fig-jasp-otevrit]):
+
+1. Klikněte na ☰ v levém horním rohu.
+2. Zvolte **Open** (otevřít).
+3. Zvolte **Computer** (tento počítač).
+4. Klikněte na **Browse** (procházet).
+
+![Otevření souboru: ☰ → Open → Computer → Browse.](../assets/chapter-11/otevrit-nabidka.svg){#fig-jasp-otevrit fig-alt="Horní část okna JASP s hlavní nabídkou. Číslované rámečky označují postupně tlačítko se třemi čárkami (1), položku Open (2), položku Computer (3) a tlačítko Browse (4). Poznámka vysvětluje, že Browse otevře okno pro výběr souboru."}
+
+Otevře se okno systému Windows pro výběr souboru (obrázek [-@fig-jasp-dialog]). Najděte složku se staženým souborem, například **Stažené soubory**, označte soubor a klikněte na **Otevřít**. Pod tlačítkem **Browse** JASP později nabídne i naposledy použité složky.
+
+![Výběr souboru v okně systému Windows; navigační panel se složkami je na snímku zakrytý.](../assets/chapter-11/otevrit-dialog.svg){#fig-jasp-dialog fig-alt="Okno Otevřít systému Windows se seznamem souborů .jasp. Orámován je řádek souboru 01_pilotni_studie (1) a tlačítko Otevřít (2). Levý navigační panel je zakrytý tmavou plochou. Poznámka uvádí, že soubor otevře také dvojklik."}
+
+JASP otevře nejen vlastní soubory `.jasp`, ale také data uložená jinde: textové soubory `.csv` a `.txt`, excelové sešity `.xlsx` a `.xls`, soubory programů SPSS (`.sav`), Stata a SAS a další. Data musí mít tvar [datové matice](kapitola_01.qmd#sec-datova-matice): v prvním řádku názvy proměnných, v každém dalším řádku jeden člověk.
+
+Po otevření vidíte datovou matici (obrázek [-@fig-jasp-data]). Záhlaví sloupce nese název proměnné a ikonu její úrovně měření (1). U kategoriálních proměnných JASP v buňkách ukazuje popisky kategorií, například „kontrola“, a vpravo šedě jejich číselné kódy (2). Tlačítko **+** za posledním sloupcem přidá novou proměnnou (3).
+
+![Datová matice souboru 01_pilotni_studie. Každý řádek je jeden člověk, každý sloupec jedna proměnná.](../assets/chapter-11/data-pohled.svg){#fig-jasp-data fig-alt="Datová matice v JASP se sloupci id, skupina, uzkost_pred a zlepseni a s prvními deseti řádky. Orámováno je záhlaví sloupců s ikonami (1), buňka s popiskem kontrola a šedým kódem 2 (2) a tlačítko plus za posledním sloupcem (3). Poznámka vpravo vysvětluje všechna tři čísla."}
+
+Soubor `01_pilotni_studie` pochází z malé pilotní studie programu proti zkouškové úzkosti. Dvacet studentů bylo náhodně rozděleno do skupiny s intervencí a do kontrolní skupiny (`skupina`, kód 1 intervence, 2 kontrola). Před začátkem studie vyplnili dotazník zkouškové úzkosti (`uzkost_pred`, body; vyšší skór znamená větší úzkost). Proměnná `zlepseni` zaznamenává, zda se student po studii zlepšil (kód 1 ano, 0 ne). Skóry úzkosti známe z [cvičení 7 kapitoly 7](kapitola_07.qmd#sec-cviceni-07), výsledky zlepšení z [Fisherova testu v kapitole 9](kapitola_09.qmd#sec-fisher).
+
+### Uložení práce v souboru .jasp {#sec-ulozeni-prace}
+
+**Soubor `.jasp` obsahuje data, nastavení všech analýz i jejich výstup.** Když jej později otevřete, uvidíte práci ve stavu, v jakém jste ji uložili, a můžete v ní pokračovat. Uložíte ji volbou ☰ → **Save** (uložit), případně ☰ → **Save As** (uložit jako) pod novým názvem nebo do jiné složky. Otevřeli-li jste data z jiného formátu, například z `.csv`, JASP vytvoří nový soubor `.jasp` a původní soubor nezmění.
+
+Ukládejte průběžně. Uložená analýza je zároveň záznamem toho, co přesně jste spočítali, s jakými daty a volbami. Kdokoli ji může otevřít a výpočet zkontrolovat nebo zopakovat.
+
+### Úpravy analýz a přenos výsledků {#sec-prenos-vysledku}
+
+Každá analýza má v panelu voleb vedle svého názvu řadu tlačítek (obrázek [-@fig-jasp-tlacitka]). Nejčastěji použijete tužku k přejmenování analýzy (výstižný název, například „Úzkost proti normě 20“, usnadní orientaci ve výstupu) a křížek k jejímu odstranění. Zelené tlačítko vytvoří kopii analýzy, kterou pak můžete upravit, a tlačítko **i** otevře anglickou nápovědu s popisem všech voleb. Tlačítko **R** ukazuje zápis analýzy v jazyce R, který nepotřebujeme.
+
+![Tlačítka u názvu analýzy v panelu voleb.](../assets/chapter-11/analyza-tlacitka.svg){#fig-jasp-tlacitka fig-alt="Horní část panelu voleb analýzy Descriptive Statistics. Orámována je řada pěti kulatých tlačítek vpravo od názvu: R, tužka, zelené tlačítko kopie, modré i a červený křížek. Poznámka se šipkou vysvětluje jejich význam."}
+
+Podobné možnosti nabízí také výstup. Když najedete myší na výstup analýzy, objeví se u nadpisu analýzy i u každé tabulky a každého grafu šipka ▼. Kliknutím na ni otevřete nabídku (obrázek [-@fig-jasp-vystup-nabidka]):
+
+- **Copy** zkopíruje výstup do schránky. Tabulku pak vložíte do textového editoru, například do Wordu, jako upravitelnou tabulku.
+- **Add Note** přidá k výstupu vlastní poznámku, například co analýza zjišťovala.
+- **Duplicate** a **Remove** vytvoří kopii analýzy, nebo ji odstraní.
+- U grafu nabídka obsahuje také **Save Image As**, kterým graf uložíte jako obrázek.
+
+![Nabídka u nadpisu výstupu se objeví po kliknutí na šipku ▼.](../assets/chapter-11/vystup-nabidka.svg){#fig-jasp-vystup-nabidka fig-alt="Výstup Descriptive Statistics s rozbalenou nabídkou. Žlutá šipka ukazuje na malý trojúhelník vedle nadpisu. Červeně je orámována nabídka s položkami Edit Title, Copy, Copy Citations, Export Results, Add Note, Duplicate a Remove. Poznámka vpravo vysvětluje Copy, Add Note, Duplicate a Remove."}
+
+Celý výstup najednou uložíte volbou ☰ → **Export Results** (export výsledků) → **Computer** → **Browse** (obrázek [-@fig-jasp-export]). V okně pro uložení zvolíte složku, název a formát: HTML (webová stránka) nebo PDF.
+
+![Hlavní nabídka: uložení práce (Save) a export výsledků (Export Results). Seznam naposledy použitých složek je na snímku zakrytý.](../assets/chapter-11/export-vysledku.svg){#fig-jasp-export fig-alt="Hlavní nabídka JASP. Orámována je položka Save s poznámkou, že ukládá data i analýzy do souboru .jasp. Číslované rámečky označují Export Results (1), Computer (2) a Browse (3); poznámka uvádí volbu složky, názvu a formátu HTML nebo PDF."}
+
+Zkopírovaná tabulka nebo exportovaný výstup je výsledkem anglického programu. Do české zprávy jej upravte: přeložte popisky, nahraďte desetinné tečky čárkami, zaokrouhlete podle [pravidel pro reportování](kapitola_03.qmd#sec-zaokrouhlovani-03) a ponechte jen čísla, o která se váš závěr opírá.
+
+## Která nastavení zkontrolovat před prací? {#sec-jasp-nastaveni}
+
+Některá nastavení JASP ovlivňují, co se ve výstupu objeví a jak program zachází s daty. Tento oddíl ukazuje tři, která je dobré zkontrolovat hned po instalaci. Nastavení otevřete volbou ☰ → **Preferences** (předvolby).
+
+**Kódy chybějících údajů** (obrázek [-@fig-jasp-pref-data]). V části **Data** je seznam **Missing Value List**, tedy hodnot, které JASP při otevření souboru považuje za [chybějící údaj](kapitola_01.qmd#sec-chybejici), například `NA` nebo tečka. Pokud v datech označujete chybění kódem, například −99, zkontrolujte, zda je v seznamu, a případně jej přidejte: napište jej do pole pod seznamem (4) a klikněte na **+**. Seznam platí pro soubory, které otevřete potom. Pro data, která už máte otevřená, jej použijete tlačítkem **Set current workspace with these values** (5).
+
+![Preferences → Data: seznam hodnot, které JASP považuje za chybějící údaj.](../assets/chapter-11/nastaveni-data.svg){#fig-jasp-pref-data fig-alt="Okno nastavení JASP, část Data. Číslované rámečky označují položku Preferences v hlavní nabídce (1), část Data (2), seznam Missing Value List s hodnotami minus 99, tečka, NA, NaN a nan (3), pole pro přidání nové hodnoty s tlačítkem plus (4) a tlačítko Set current workspace with these values (5)."}
+
+**Pokud kód chybění v seznamu chybí, JASP s ním počítá jako s obyčejným číslem.** Jediný záznam −99 v dotazníku se skóry 10 až 40 by tak výrazně snížil průměr a zvětšil směrodatnou odchylku. Po otevření cizích dat proto vždy zkontrolujte minimum a maximum každé proměnné.
+
+**Podoba výsledků** (obrázek [-@fig-jasp-pref-vysledky]). V části **Results** doporučujeme zaškrtnout **Fix the number of decimals** (pevný počet desetinných míst) s hodnotou 3, aby všechny tabulky měly stejný počet desetinných míst. Volbu **Display exact p-values** (přesné *p*-hodnoty) nechte vypnutou. JASP pak velmi malé *p*-hodnoty zapisuje jako `< .001`, což odpovídá [zvyklostem APA](kapitola_03.qmd#sec-reportovani-apa). Po zapnutí volby by je ve verzi 0.99 zapisoval v exponenciálním tvaru, který se do zprávy nehodí. **Custom PPI** (rozlišení grafů) nastavte na 300, aby uložené grafy byly ostré i v tisku.
+
+![Preferences → Results: počet desetinných míst, zápis p-hodnot a rozlišení grafů.](../assets/chapter-11/nastaveni-vysledky.svg){#fig-jasp-pref-vysledky fig-alt="Okno nastavení JASP, část Results. Číslované rámečky označují Preferences (1), část Results (2), nezaškrtnutou volbu Display exact p-values (3), zaškrtnutou volbu Fix the number of decimals s hodnotou 3 (4) a pole Custom PPI s hodnotou 300 (5)."}
+
+**Velikost písma** (obrázek [-@fig-jasp-pref-rozhrani]). V části **Interface** můžete volbou **Zoom** zvětšit celé rozhraní, což se hodí na malém displeji nebo při promítání.
+
+![Preferences → Interface: zvětšení rozhraní.](../assets/chapter-11/nastaveni-rozhrani.svg){#fig-jasp-pref-rozhrani fig-alt="Okno nastavení JASP, část Interface. Číslované rámečky označují Preferences (1), část Interface (2) a pole Zoom s hodnotou 100 procent a tlačítky minus a plus (3). Poznámka se šipkou u volby jazyka uvádí, že česká verze zatím není a volby i výstupy jsou anglicky."}
+
+Nastavení platí pro všechny soubory a JASP si je pamatuje. Stačí je proto zkontrolovat jednou.
+
+## Jak JASP pracuje s proměnnými? {#sec-jasp-promenne}
+
+Statistický program nepozná z čísel samotných, co znamenají. Tento oddíl ukazuje, jak mu to sdělit: nastavením úrovně měření, popisů a popisků kategorií a kódů chybějících údajů.
+
+### Úroveň měření určuje, co analýza nabídne {#sec-jasp-uroven}
+
+Dvojklikem na záhlaví sloupce v datové matici otevřete okno proměnné (obrázek [-@fig-jasp-promenna]). Volba **Column type** (typ sloupce) v něm určuje [úroveň měření](kapitola_01.qmd#sec-urovne). JASP rozlišuje jen tři úrovně (obrázek [-@fig-jasp-typ]):
+
+- **Nominal** pro kategorie bez pořadí, například skupinu nebo odpověď ano/ne;
+- **Ordinal** pro kategorie s pořadím, například ročník studia nebo odpověď na škále „vůbec ne – spíše ne – spíše ano – rozhodně ano“;
+- **Scale** pro číselné proměnné intervalové i poměrové úrovně, například skóry dotazníků nebo časy.
+
+![Volba Column type: tři úrovně měření v JASP.](../assets/chapter-11/promenna-typ.svg){#fig-jasp-typ fig-alt="Rozbalená nabídka Column type v okně proměnné se třemi položkami Scale, Ordinal a Nominal, každá se svou ikonou. Poznámka se šipkou vysvětluje: Scale je číselná proměnná, Ordinal kategorie s pořadím, Nominal kategorie bez pořadí."}
+
+Úroveň měření není jen popisek. **Rozhoduje o tom, jak s proměnnou analýzy zacházejí a co o ní vypíší.** Do *t*-testu patří proměnná typu **Scale**, do kontingenční tabulky kategoriální. U nominální proměnné popisné statistiky nevypíší průměr, i když jsou kategorie zapsané čísly. Každá úroveň má v rozhraní svou ikonu: pravítko pro **Scale**, sloupečky pro **Ordinal** a tři kroužky pro **Nominal**. Stejné ikony uvidíte v záhlaví datové matice i v seznamech proměnných v analýzách.
+
+Při otevření souboru jiného formátu JASP úroveň měření odhaduje. Textové hodnoty považuje za nominální. Číselné proměnné s malým počtem různých hodnot (méně, než udává mez **Threshold for Scale** v části **Data** nastavení) považuje za kategoriální, ostatní dostanou úroveň **Scale**. Odhad se často mýlí: kódy 1 a 2 pro dvě skupiny nejsou pořadím a pětibodová škála jedné otázky může být podle účelu analýzy pořadová. **Po otevření dat proto úroveň každé proměnné zkontrolujte a podle potřeby změňte.** Změna úrovně nemění hodnoty v datech, jen to, jak s nimi bude JASP zacházet.
+
+### Název, popis a popisky kategorií {#sec-jasp-metadata}
+
+Okno proměnné nese kromě úrovně měření i [popis proměnné](kapitola_01.qmd#sec-codebook), který by jinak byl jen v samostatném přehledu (obrázek [-@fig-jasp-promenna]):
+
+- **Name** (1) je krátký název bez mezer a diakritiky, pod kterým proměnná vystupuje v analýzách i ve výstupu;
+- **Long name** (2) je úplný název, který proměnnou srozumitelně pojmenuje; ve výstupu se ale objevuje krátký název;
+- **Column type** (3) je úroveň měření;
+- **Description** (4) je podrobný popis, například znění otázky nebo význam kódů;
+- tabulka **Label editor** (5) přiřazuje kódům (**Value**) popisky (**Label**), které se pak objevují v datové matici i ve výstupu;
+- záložka **Missing values** (6) umožňuje nastavit kódy chybění jen pro tuto proměnnou.
+
+![Okno proměnné skupina: název, úroveň měření, popis a popisky kategorií.](../assets/chapter-11/promenna-okno.svg){#fig-jasp-promenna fig-alt="Okno proměnné skupina v JASP. Číslované rámečky označují pole Name s hodnotou skupina (1), Long name s hodnotou Skupina (2), Column type s volbou Nominal (3), Description s textem Náhodně přiřazená skupina, 1 = intervence, 2 = kontrola (4), tabulku Label editor s kódy 1 a 2 a popisky intervence a kontrola (5) a záložku Missing values (6). Poznámka vpravo dole čísla vysvětluje."}
+
+V souborech této kapitoly jsou názvy, popisy i popisky vyplněné. Při práci s vlastními daty je vyplňte hned po jejich otevření. Popisky kategorií chrání před záměnou kódů a popis proměnné ocení každý, kdo s daty bude pracovat později, včetně vás samotných.
+
+### Chybějící údaje a vyřazené případy {#sec-jasp-chybejici}
+
+[Chybějící údaj](kapitola_01.qmd#sec-chybejici) je v JASP prázdná buňka nebo hodnota ze seznamu kódů chybění v nastavení či v záložce **Missing values** proměnné. V datových souborech této kapitoly jej JASP v datové matici zobrazuje jako tečku. Do výpočtů chybějící údaj nevstupuje.
+
+Statistické postupy potřebují úplné údaje, a proto analýza **případ s chybějícím údajem vyřadí**. Každá analýza přitom vypíše, s kolika případy počítala. Popisné statistiky uvádějí v řádku **Missing** (chybí) počet chybějících údajů každé proměnné. Testy mají ve volbách oddíl **Missing Values** (chybějící hodnoty), v němž určíte, zda se případy vyřazují pro každou proměnnou zvlášť, nebo pro celou analýzu najednou. Rozdíl ukážeme u analýz, kde na něm záleží.
+
+Vyřazení případů ale není jen technická věc. **Analýza pak popisuje jen ty, kdo mají údaje úplné, a ti se mohou od ostatních lišit.** Pokud například na druhé měření nepřišli právě studenti, kterým se nedařilo, vypadá průměrný výsledek lépe, než jaký skutečně byl. Stejnou situaci jsme řešili u [neúplných dvojic v kapitole 8](kapitola_08.qmd#sec-neuplne-dvojice). Před interpretací výsledku proto zjistěte, kolik případů analýza vyřadila, a posuďte, zda se mohou od ostatních systematicky lišit:
+
+- **Když chybí jen několik případů**, prohlédněte si jejich řádky přímo v datové matici. Jaké mají ostatní hodnoty? Jsou mezi nimi nápadně vysoké, nebo nízké?
+- **Když jich chybí víc**, vytvořte [vypočítanou proměnnou](#sec-jasp-vypocet), která rozliší případy s chybějícím údajem od ostatních, a porovnejte obě skupiny v ostatních proměnných popisnými statistikami nebo tabulkou.
+
+První postup ukážeme u [párových dat](#sec-jasp-parovy-data) a u [McNemarova testu](#sec-jasp-mcnemar-data), druhý u [kontingenční tabulky](#sec-jasp-chybejici-strategie) a u [korelace](#sec-jasp-chybejici-korelace). I když se skupiny ve sledovaných proměnných neliší, nevylučuje to rozdíl v proměnných, které jsme neměřili. Proto ve zprávě vždy uveďte, kolik případů a z jakého důvodu analýza vyřadila.
+
+## Jak získat popisné statistiky a grafy? {#sec-jasp-popis}
+
+Každá analýza začíná popisem dat. Tento oddíl ukazuje analýzu **Descriptive Statistics** (popisné statistiky): jak v ní zjistit polohu, variabilitu a tvar rozdělení číselné proměnné, nakreslit grafy a sestavit tabulku četností. Pracujeme se souborem `01_pilotni_studie` a popíšeme zkouškovou úzkost před studií v obou skupinách zvlášť.
+
+### Popisné statistiky odděleně pro skupiny {#sec-jasp-descriptives}
+
+Zvolte **Descriptives → Descriptive Statistics** (obrázek [-@fig-jasp-descriptives-nabidka]).
+
+![Nabídka Descriptives: analýza Descriptive Statistics.](../assets/chapter-11/descriptives-nabidka.svg){#fig-jasp-descriptives-nabidka fig-alt="Horní část okna JASP s datovou maticí. Orámované tlačítko Descriptives otevřelo nabídku, v níž je orámována první položka Descriptive Statistics; pod ní jsou Raincloud Plots, Time Series Descriptives, Flexplot a Plot Builder. Poznámka se šipkou uvádí cestu Descriptives, Descriptive Statistics."}
+
+V panelu voleb je vlevo seznam proměnných a vpravo pole, do kterých je přesouváme (obrázek [-@fig-jasp-descriptives-promenne]). Klikněte na `uzkost_pred` a šipkou ji přesuňte do pole **Variables** (proměnné). Proměnnou `skupina` přesuňte do pole **Split** (rozdělit). Výsledky se pak spočítají pro každou skupinu zvlášť. Proměnnou můžete do pole také přetáhnout myší.
+
+![Descriptive Statistics: proměnná uzkost_pred v poli Variables a skupina v poli Split.](../assets/chapter-11/descriptives-promenne.svg){#fig-jasp-descriptives-promenne fig-alt="Panel voleb Descriptive Statistics. Orámován je seznam proměnných s označenou proměnnou (1), tlačítko se šipkou (2), pole Variables s proměnnou uzkost_pred (3) a pole Split s proměnnou skupina (4). Poznámka vysvětluje, že proměnnou označíme kliknutím a přesuneme šipkou nebo přetažením myší."}
+
+Ve výchozím stavu tabulka obsahuje počet platných a chybějících údajů, průměr, směrodatnou odchylku, minimum a maximum. Další ukazatele zapnete v rozbalovacím oddílu **Statistics** (obrázek [-@fig-jasp-descriptives-statistiky]). Zaškrtněte **Median** (medián), **IQR** (mezikvartilové rozpětí), **Skewness** (šikmost) a **Kurtosis**. Pro úplnost zaškrtněte i **Shapiro-Wilk test**; jeho výsledek vysvětlíme níže jako doplněk ke grafům.
+
+![Rozbalený oddíl Statistics s ukazateli, které zapneme navíc.](../assets/chapter-11/descriptives-statistiky.svg){#fig-jasp-descriptives-statistiky fig-alt="Rozbalený oddíl Statistics analýzy Descriptive Statistics. Orámován je nadpis Statistics (1) a zaškrtnuté volby Median (2), IQR (3), Skewness a Kurtosis (4) a Shapiro-Wilk test (5). Poznámka uvádí, že Shapirův–Wilkův test je jen doplňkem ke grafům."}
+
+Výstup ukazuje obrázek [-@fig-jasp-descriptives-tabulka] a význam řádků tabulka [-@tbl-k11-02].
+
+![Výstup Descriptive Statistics pro zkouškovou úzkost ve skupině s intervencí a v kontrolní skupině. Obě skupiny mají stejný průměr 22,2 bodu, kontrolní skupina má větší rozptýlení prostředních hodnot (IQR 5,0 proti 3,5 bodu).](../assets/chapter-11/descriptives-tabulka.svg){#fig-jasp-descriptives-tabulka fig-alt="Tabulka Descriptive Statistics se sloupci intervence a kontrola. Valid 10 a 10, Missing 0 a 0, Median 22,5 a 21,5, Mean 22,2 a 22,2, Std. Deviation 3,120 a 3,293, IQR 3,5 a 5,0, Skewness minus 0,369 a 0,503, Std. Error of Skewness 0,687 a 0,687, Kurtosis minus 0,470 a minus 0,763, Std. Error of Kurtosis 1,334 a 1,334, Shapiro-Wilk 0,963 a 0,947 s p-hodnotami 0,816 a 0,628, Minimum 17 a 18, Maximum 27 a 28. Řádky Shapirova–Wilkova testu jsou orámované s poznámkou, že jde o doplňkovou informaci."}
+
+::: {.table-scroll role="region" aria-label="Řádky tabulky Descriptive Statistics" tabindex="0"}
+
+| Řádek v JASP | Význam | Intervence | Kontrola |
+|---|---|---:|---:|
+| Valid | počet platných údajů, *n* | 10 | 10 |
+| Missing | počet chybějících údajů | 0 | 0 |
+| Median | [medián](kapitola_03.qmd#sec-median) | 22,5 | 21,5 |
+| Mean (arithmetic) | [aritmetický průměr](kapitola_03.qmd#sec-prumer), *m* | 22,2 | 22,2 |
+| Std. Deviation | [výběrová směrodatná odchylka](kapitola_03.qmd#sec-smerodatna-odchylka), *s* (dělení $n-1$) | 3,120 | 3,293 |
+| IQR | [mezikvartilové rozpětí](kapitola_03.qmd#sec-rozpeti) | 3,5 | 5,0 |
+| Skewness | [šikmost](kapitola_03.qmd#sec-koeficient-sikmosti), stejná jako v Excelu (SKEW) | −0,369 | 0,503 |
+| Std. Error of Skewness | směrodatná chyba šikmosti; v knize ji nepoužíváme | 0,687 | 0,687 |
+| Kurtosis | [exces](kapitola_03.qmd#sec-spicatost), stejný jako v Excelu (KURT) | −0,470 | −0,763 |
+| Std. Error of Kurtosis | směrodatná chyba excesu; v knize ji nepoužíváme | 1,334 | 1,334 |
+| Shapiro-Wilk, P-value of Shapiro-Wilk | Shapirův–Wilkův test normality, jen doplněk ke grafům | 0,963; 0,816 | 0,947; 0,628 |
+| Minimum, Maximum | nejmenší a největší hodnota | 17; 27 | 18; 28 |
+
+: Řádky výstupu Descriptive Statistics a jejich význam {#tbl-k11-02}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Při nastavení z [oddílu o nastavení](#sec-jasp-nastaveni) uvádí JASP všechny hodnoty na tři desetinná místa, například 22.500 nebo 17.000; v tabulce jsou celé a poloviční hodnoty zapsány kratší.
+:::
+
+Dvě vlastnosti tabulky je dobré znát. Řádek **Kurtosis** obsahuje navzdory názvu **exces**, tedy špičatost zmenšenou o 3, stejně jako excelová funkce KURT. Normální rozdělení má proto v tomto řádku hodnotu 0. Kvartily a z nich IQR JASP ve výchozím stavu počítá [lineární interpolací](kapitola_03.qmd#sec-vypocet-kvantilu) jako tato kniha; v oddílu **Statistics** je to volba **Type 7 (R)** v části **Quantiles**.
+
+Co z tabulky vyčteme? Obě skupiny mají před začátkem studie stejný průměr úzkosti, 22,2 bodu, a podobné mediány. V kontrolní skupině jsou hodnoty o něco rozptýlenější, zejména v prostřední polovině (IQR 5,0 proti 3,5 bodu). Šikmost i exces jsou v obou skupinách malé, a u deseti hodnot jsou navíc [velmi nestabilní](kapitola_03.qmd#sec-excel-tvar). O tvaru rozdělení proto rozhodneme hlavně podle grafů.
+
+### Histogram, krabicový graf a Q–Q graf {#sec-jasp-grafy}
+
+Grafy zapnete ve dvou dalších rozbalovacích oddílech. V oddílu **Basic Plots** (základní grafy) zaškrtněte **Distribution plots** (grafy rozdělení), které u proměnné typu **Scale** nakreslí histogram, a **Q-Q plots** (obrázek [-@fig-jasp-grafy-volby]). V oddílu **Customizable Plots** (upravitelné grafy) zaškrtněte **Boxplots** (obrázek [-@fig-jasp-boxplot-volby]). Pod ní nechte zaškrtnutou volbu **Boxplot element**, která kreslí samotnou krabici; ostatní prvky, například **Violin element**, nepotřebujeme.
+
+![Basic Plots: histogram (Distribution plots) a Q–Q graf.](../assets/chapter-11/descriptives-grafy-volby.svg){#fig-jasp-grafy-volby fig-alt="Rozbalený oddíl Basic Plots. Orámována je zaškrtnutá volba Distribution plots (1) a zaškrtnutá volba Q-Q plots (2). Poznámka uvádí: 1 histogram, 2 Q–Q graf."}
+
+![Customizable Plots: krabicový graf.](../assets/chapter-11/descriptives-boxplot-volby.svg){#fig-jasp-boxplot-volby fig-alt="Rozbalený oddíl Customizable Plots. Orámován je jeho nadpis (1) a zaškrtnutá volba Boxplots (2); pod ní je zaškrtnutá volba Boxplot element. Poznámka uvádí, že Boxplots kreslí krabicový graf a Boxplot element má zůstat zaškrtnutý."}
+
+Ve výstupu se pod tabulkou objeví histogramy (obrázek [-@fig-jasp-histogram]). Na svislé ose **Counts** (četnosti) je počet lidí, jejichž hodnota padla do intervalu. Šířku intervalů JASP volí sám pravidlem uvedeným ve volbě **Bin width type**; jak volba intervalů mění obraz dat, ukázala [kapitola 2](kapitola_02.qmd#sec-volba-intervalu). U deseti hodnot v každé skupině histogram tvar rozdělení zachytí jen hrubě.
+
+![Histogramy zkouškové úzkosti ve skupině s intervencí (nahoře) a v kontrolní skupině (dole). U deseti hodnot dává histogram jen hrubou představu o tvaru rozdělení.](../assets/chapter-11/descriptives-histogram.svg){#fig-jasp-histogram fig-alt="Dva histogramy proměnné uzkost_pred. Nahoře skupina intervence s intervaly po dvou bodech od 16 do 28 a četnostmi 2, 1, 2, 3, 1, 1. Dole kontrolní skupina s intervaly od 18 do 28 a četnostmi 3, 3, 1, 2, 1. Poznámka se šipkou vysvětluje, že Counts udává, kolik lidí má hodnotu v intervalu."}
+
+Krabicové grafy (obrázek [-@fig-jasp-boxplot]) jsou sestrojené stejně jako v [kapitole 3](kapitola_03.qmd#sec-boxplot). Krabice sahá od 1. ke 3. kvartilu, čára v ní označuje medián a vousy sahají k nejzazším hodnotám, které leží nejvýše 1,5 IQR od krabice. Hodnoty za touto mezí by se zobrazily jako samostatné body; zde žádné nejsou. Krabicové grafy obou skupin vedle sebe ukazují totéž co tabulka: mediány jsou podobné, krabice kontrolní skupiny je vyšší.
+
+![Krabicové grafy zkouškové úzkosti podle skupiny. Mediány obou skupin jsou blízko 22 bodů, prostřední polovina hodnot kontrolní skupiny je rozptýlenější.](../assets/chapter-11/descriptives-boxplot.svg){#fig-jasp-boxplot fig-alt="Dva svislé krabicové grafy úzkosti, pro intervenci a kontrolu. Intervence: krabice od 20,5 do 24, medián 22,5, vousy od 17 do 27. Kontrola: krabice od 19,5 do 24,5, medián 21,5, vousy od 18 do 28. Poznámky se šipkami vysvětlují vous a krabici s mediánem."}
+
+Q–Q graf (obrázek [-@fig-jasp-qq]) porovnává seřazené hodnoty s normálním modelem jako v [kapitole 4](kapitola_04.qmd#sec-qq-graf). Na vodorovné ose **Theoretical quantiles** (teoretické kvantily) jsou kvantily normovaného normálního rozdělení. Na svislé ose **Standardized sample quantiles** jsou pozorované hodnoty převedené na [*z*-skóry](kapitola_04.qmd#sec-standardni-skory) pomocí průměru a směrodatné odchylky skupiny. Oproti kapitole 4 je tedy svislá osa jen v jiných jednotkách: nejvyšší úzkost 27 bodů ve skupině s intervencí odpovídá *z*-skóru $(27-22{,}2)/3{,}12\approx1{,}54$. Protože jsou obě osy v *z*-skórech, vede referenční přímka úhlopříčně. Čteme jej stejně: body ležící blízko přímky bez systematického oblouku jsou slučitelné s normálním tvarem.
+
+![Normální Q–Q graf zkouškové úzkosti ve skupině s intervencí. Body leží blízko přímky bez systematického zakřivení.](../assets/chapter-11/descriptives-qq.svg){#fig-jasp-qq fig-alt="Q–Q graf pro skupinu intervence. Vodorovně Theoretical quantiles od minus 2 do 2, svisle Standardized sample quantiles od minus 2 do 2. Deset bodů leží blízko úhlopříčné přímky. Poznámky uvádějí, že body blízko přímky neukazují výraznou odchylku od normálního tvaru a že obě osy jsou v z-skórech."}
+
+U malých souborů mohou programy volit podíly pro teoretické kvantily trochu jinak než vzorec $(i-0{,}5)/n$ z kapitoly 4. Body se tím nepatrně posunou vodorovně, způsob čtení grafu se ale nemění.
+
+**Shapirův–Wilkův test** (*Shapiro–Wilk test*) z tabulky je jen doplňkem ke grafům. Testuje nulovou hypotézu, že populace má normální rozdělení; jeho statistika *W* je tím blíž 1, čím těsněji seřazené hodnoty odpovídají normálnímu modelu. U malých výběrů má test malou sílu a často nezamítne ani výraznou odchylku. U velkých výběrů naopak zamítá i odchylky, na kterých pro *t*-test nezáleží. *p*-hodnoty 0,816 a 0,628 tedy normalitu nedokládají. Jen říkají, že deset hodnot v každé skupině neobsahuje dost informací, aby test odchylku odhalil. O tom, zda je tvar rozdělení pro zvolený postup problémem, rozhodujeme hlavně podle grafů a podle toho, jak velká a jakého druhu odchylka je, jak jsme to dělali v [kapitole 7](kapitola_07.qmd#sec-t-predpoklady).
+
+### Tabulka četností kategoriální proměnné {#sec-jasp-cetnosti}
+
+U kategoriální proměnné nás zajímají [četnosti](kapitola_02.qmd#sec-od-zaznamu-k-cetnostem) jednotlivých kategorií. Přidejte novou analýzu **Descriptives → Descriptive Statistics**, přesuňte do pole **Variables** proměnnou `zlepseni` (1) a v rozbalovacím oddílu **Tables** (tabulky) (2) zaškrtněte **Frequency tables** (tabulky četností) (3), jak ukazuje obrázek [-@fig-jasp-cetnosti-volby].
+
+![Tabulka četností: proměnná zlepseni v poli Variables a volba Tables → Frequency tables.](../assets/chapter-11/cetnosti-volby.svg){#fig-jasp-cetnosti-volby fig-alt="Panel voleb druhé analýzy Descriptive Statistics. Orámována je proměnná zlepseni v poli Variables (1), nadpis rozbaleného oddílu Tables (2) a zaškrtnutá volba Frequency tables (3)."}
+
+Tabulka četností (obrázek [-@fig-jasp-cetnosti]) uvádí pro každou kategorii četnost (**Frequency**) a tři druhy procent. **Percent** je podíl ze všech případů včetně těch s chybějícím údajem, **Valid Percent** podíl jen z případů s platnou hodnotou a **Cumulative Percent** [kumulativní](kapitola_02.qmd#sec-kumulativni-cetnosti) podíl z platných hodnot. Zde žádný údaj nechybí, a oba druhy procent jsou proto stejné: zlepšilo se 11 z 20 studentů, tedy 55 %. Kdyby údaje chyběly, liší se oba sloupce [jmenovatelem](kapitola_02.qmd#sec-jmenovatel). Pro popis odpovědí obvykle použijeme **Valid Percent** a uvedeme, kolik údajů chybí.
+
+![Tabulka četností proměnné zlepseni: 11 studentů se zlepšilo, 9 ne, žádný údaj nechybí.](../assets/chapter-11/cetnosti-tabulka.svg){#fig-jasp-cetnosti fig-alt="Tabulka Frequencies for zlepseni. Řádky ano: četnost 11, Percent 55, Valid Percent 55, Cumulative Percent 55; ne: 9, 45, 45, 100; Missing: 0, 0; Total: 20, 100. Orámovány a očíslovány jsou sloupce Percent (1) a Valid Percent (2); poznámka vysvětluje, že Percent je ze všech případů a Valid Percent jen z platných hodnot."}
+
+Nad tabulkou četností je i tabulka popisných statistik, v níž u nominální proměnné JASP vyplní jen počty platných a chybějících údajů. Pokud by se v ní objevil průměr kódů, například 0,55, je to znamení, že proměnná má chybně nastavenou úroveň měření **Scale**.
+
+## Liší se průměr od normy? Jednovýběrový *t*-test {#sec-jasp-t-jeden}
+
+První test, který v JASP provedeme, známe z [kapitoly 7](kapitola_07.qmd#sec-t-test). Tento oddíl ukazuje, kde jednovýběrový *t*-test najít, co znamenají jeho volby a jak číst výstup. Na jeho příkladu si také ukážeme postup, který se u dalších testů bude opakovat: otázka a data, nastavení, výstup, předpoklady a sdělení výsledku.
+
+### Otázka a data {#sec-jasp-t-jeden-data}
+
+Dotazník zkouškové úzkosti má podle norem pro studenty průměr 20 bodů. Liší se od této normy průměrná úzkost studentů pilotní studie před jejím začátkem? Pracujeme s proměnnou `uzkost_pred` souboru `01_pilotni_studie`; jde o stejných 20 skórů jako ve [cvičení 7 kapitoly 7](kapitola_07.qmd#sec-cviceni-07). Testujeme oboustranně na hladině 0,05 nulovou hypotézu $\mathrm{μ}=20$.
+
+::: {.callout-tip title="Připomenutí: jednovýběrový t-test"}
+Testová statistika $t=(m-\mathrm{μ}_0)/s_m$ porovnává rozdíl výběrového průměru a hodnoty z nulové hypotézy s odhadem směrodatné chyby $s_m=s/\sqrt{n}$. Při platnosti nulové hypotézy má *t*-rozdělení s $n-1$ stupni volnosti ([kapitola 7](kapitola_07.qmd#sec-t-test)).
+:::
+
+### Kde test najít a co nastavit {#sec-jasp-t-jeden-volby}
+
+Zvolte **T-Tests → One Sample T-Test** ve skupině **Classical** (obrázek [-@fig-jasp-ttest-nabidka]).
+
+![Nabídka T-Tests: klasický jednovýběrový t-test.](../assets/chapter-11/ttest-nabidka.svg){#fig-jasp-ttest-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko T-Tests otevřelo nabídku se skupinami Classical a Bayesian, obě obsahují Independent Samples T-Test, Paired Samples T-Test a One Sample T-Test. Orámována je položka One Sample T-Test ve skupině Classical; poznámka uvádí, že skupinu Bayesian nepoužíváme."}
+
+Přesuňte `uzkost_pred` do pole **Variables** a nastavte volby podle obrázku [-@fig-jasp-ttest1-volby]. Jejich význam shrnuje tabulka [-@tbl-k11-03]. Volby **Confidence interval** pod **Location estimate** a pod **Effect size** se nezapnou samy, každou je třeba zaškrtnout zvlášť; totéž platí u dalších *t*-testů.
+
+![Volby jednovýběrového t-testu; čísla odpovídají tabulce voleb.](../assets/chapter-11/ttest1-volby.svg){#fig-jasp-ttest1-volby fig-alt="Panel voleb One Sample T-Test. Číslované rámečky označují proměnnou uzkost_pred v poli Variables (1), pole Test value s hodnotou 20 (2), zaškrtnuté Location estimate s Confidence interval 95 procent (3), zaškrtnuté Effect size s Confidence interval 95 procent (4), zaškrtnuté Descriptives (5), zaškrtnuté Normality a Q-Q plot residuals (6) a zaškrtnuté Raincloud plots (7). Zaškrtnutý je také test Student a alternativa různé od Test value."}
+
+::: {.table-scroll role="region" aria-label="Volby jednovýběrového t-testu" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Variables** | proměnné, jejichž průměr testujeme; každá dostane vlastní řádek výsledků | `uzkost_pred` |
+| — | **Tests: Student** | klasický *t*-test z kapitoly 7 | zapnuto (výchozí) |
+| 2 | **Test value** | hodnota $\mathrm{μ}_0$ z nulové hypotézy | 20 |
+| — | **Alternative Hypothesis** | směr alternativní hypotézy: **≠ Test value** oboustranná, **> Test value** a **< Test value** [jednostranné](kapitola_06.qmd#sec-smer-testu) | ≠ (výchozí) |
+| 3 | **Location estimate** a **Confidence interval** | rozdíl průměru a testované hodnoty $m-\mathrm{μ}_0$ s intervalem spolehlivosti | zapnout, 95 % |
+| 4 | **Effect size** a **Confidence interval** | Cohenovo *d* s intervalem spolehlivosti | zapnout, 95 % |
+| 5 | **Descriptives** | tabulka s *n*, průměrem, směrodatnou odchylkou a směrodatnou chybou | zapnout |
+| 6 | **Normality** a **Q-Q plot residuals** | Shapirův–Wilkův test a normální Q–Q graf hodnot (odchylek od průměru) | zapnout |
+| 7 | **Raincloud plots** | raincloud graf hodnot s vyznačenou testovanou hodnotou | zapnout |
+| — | **Missing Values** | vyřazení případů s chybějícím údajem pro každou proměnnou zvlášť, nebo pro všechny proměnné analýzy | výchozí (per variable) |
+
+: Volby analýzy One Sample T-Test {#tbl-k11-03}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Pomlčka označuje volby, které ponecháváme ve výchozím stavu. Ostatní nabízené testy, **Wilcoxon signed-rank** a **Z Test**, kniha v této podobě nevykládá; *z*-test z [kapitoly 6](kapitola_06.qmd#sec-z-test) by vyžadoval znát populační směrodatnou odchylku.
+:::
+
+::: {.callout-warning title="Častý omyl: zapomenutá testovaná hodnota"}
+Pole **Test value** má výchozí hodnotu 0. Pokud ji nepřepíšete, JASP testuje, zda se průměrná úzkost liší od nuly. Výsledek $t=31{,}8$ s *p*-hodnotou menší než 0,001 pak jen potvrdí, že průměrný skór je větší než nula, což u dotazníku s kladnými skóry víme předem (obrázek [-@fig-jasp-ttest-vychozi]). Správně: do **Test value** zapíšeme hodnotu z nulové hypotézy, zde normu 20 bodů. Kontrolu nabízí i poznámka pod tabulkou výsledků, která testovanou hodnotu uvádí: „the mean is different from 20“.
+:::
+
+![Výchozí testovaná hodnota 0 vede k testu, který neodpovídá otázce.](../assets/chapter-11/ttest-vychozi.svg){#fig-jasp-ttest-vychozi fig-alt="Panel voleb One Sample T-Test s Test value 0 a vedle výstup s t rovno 31,8, df 19 a p menší než 0,001 a s poznámkou the mean is different from 0. Obojí je orámováno a žlutá šipka vede od poznámky ke Test value: průměr se porovnává s nulou, výsledek nedává smysl."}
+
+### Jak číst výstup {#sec-jasp-t-jeden-vystup}
+
+Hlavní tabulka (obrázek [-@fig-jasp-ttest1-tabulka]) obsahuje v jednom řádku tři skupiny údajů. Tabulka [-@tbl-k11-04] je přiřazuje k pojmům a značkám knihy.
+
+![Výstup jednovýběrového t-testu. Průměrná úzkost se od normy 20 liší o 2,2 bodu, *t*(19) = 3,15, *p* = 0,005.](../assets/chapter-11/ttest1-tabulka.svg){#fig-jasp-ttest1-tabulka fig-alt="Tabulka One Sample T-Test pro uzkost_pred: t 3,151, df 19, p 0,005, Mean Difference 2,200 s 95% intervalem od 0,739 do 3,661, Cohen's d 0,705, SE Cohen's d 0,250 a 95% interval pro d od 0,206 do 1,189. Tři skupiny sloupců jsou orámované a očíslované 1 až 3. Pod tabulkou je poznámka, že alternativní hypotéza tvrdí, že se průměr liší od 20."}
+
+::: {.table-scroll role="region" aria-label="Položky výstupu jednovýběrového t-testu" tabindex="0"}
+
+| | Položka v JASP | Význam a značka v knize | Hodnota |
+|---|---|---|---:|
+| 1 | t | testová statistika *t* | 3,151 |
+| 1 | df | počet stupňů volnosti, v knize $n-1$ | 19 |
+| 1 | p | oboustranná *p*-hodnota | 0,005 |
+| 2 | Mean Difference | rozdíl průměru a testované hodnoty, $m-\mathrm{μ}_0=22{,}2-20$ | 2,200 |
+| 2 | 95% CI for Mean Difference: Lower, Upper | 95% interval spolehlivosti pro rozdíl $\mathrm{μ}-\mathrm{μ}_0$ | 0,739; 3,661 |
+| 3 | Cohen's d | [Cohenovo *d*](kapitola_08.qmd#sec-cohenovo-d), $d=(m-\mathrm{μ}_0)/s=2{,}2/3{,}122$ | 0,705 |
+| 3 | SE Cohen's d | přibližná směrodatná chyba *d*; v knize ji nepoužíváme | 0,250 |
+| 3 | 95% CI for Cohen's d: Lower, Upper | [interval spolehlivosti pro *d*](kapitola_08.qmd#rozsireni-interval-d) | 0,206; 1,189 |
+
+: Položky výstupu One Sample T-Test {#tbl-k11-04}
+
+:::
+
+Hodnoty souhlasí s řešením cvičení 7 kapitoly 7: $t(19)=3{,}15$, $p=0{,}005$. Jediný rozdíl je v intervalu. JASP neuvádí interval pro populační průměr, ale pro **rozdíl** populačního průměru od testované hodnoty. Interval pro průměr získáme, když k oběma mezím přičteme 20: $(20{,}74;\ 23{,}66)$ bodu, což je interval z kapitoly 7. Obě podoby nesou stejnou informaci. Interval pro rozdíl přímo ukazuje, že všechny hodnoty v něm jsou kladné, takže nula, tedy shoda s normou, mezi hodnotami slučitelnými s daty není. To odpovídá zamítnutí nulové hypotézy na hladině 0,05 ([kapitola 7](kapitola_07.qmd#sec-interval-a-p)).
+
+Cohenovo *d* vyjadřuje rozdíl od normy v jednotkách směrodatné odchylky jednotlivých skórů: průměr studentů je o 0,7 směrodatné odchylky nad normou. Jeho interval (0,21; 1,19) je velmi široký, protože dvacet lidí nestačí k přesnému odhadu.
+
+Pod tabulkou výsledků je tabulka **Descriptives** (obrázek [-@fig-jasp-ttest1-popis]) s počtem hodnot (**N**), průměrem (**Mean**), směrodatnou odchylkou (**SD**) a [odhadem směrodatné chyby průměru](kapitola_06.qmd#sec-odhad-chyby) $s_m$ (**SE**, 0,698). Sloupec **Coefficient of variation** je podíl směrodatné odchylky a průměru; v knize jej nepoužíváme. **Raincloud graf** (*raincloud plot*) pod ní spojuje v jednom obrázku jednotlivé hodnoty (body), krabicový graf a hladkou křivku odhadu hustoty rozdělení; přerušovaná čára vyznačuje testovanou hodnotu 20. Většina skórů leží nad ní.
+
+![Popisné statistiky a raincloud graf zkouškové úzkosti. Většina skórů leží nad normou 20 bodů vyznačenou přerušovanou čarou.](../assets/chapter-11/ttest1-popis.svg){#fig-jasp-ttest1-popis fig-alt="Tabulka Descriptives: N 20, Mean 22,200, SD 3,122, SE 0,698, Coefficient of variation 0,141. Pod ní svislý raincloud graf proměnné uzkost_pred na ose od 10 do 35: vlevo body jednotlivých skórů od 17 do 28, uprostřed krabicový graf s mediánem 22 a vpravo křivka odhadu hustoty. Vodorovná přerušovaná čára na hodnotě 20. Poznámky vysvětlují body, krabici, křivku a přerušovanou čáru."}
+
+### Předpoklady {#sec-jasp-t-jeden-predpoklady}
+
+Jednovýběrový *t*-test předpokládá [nezávislé hodnoty a přibližně normální rozdělení v populaci, nebo dostatečně velký výběr](kapitola_07.qmd#sec-t-predpoklady). Nezávislost žádný výstup neověří; vyplývá ze způsobu, jakým data vznikla. K posouzení tvaru rozdělení slouží oddíl **Assumption Checks** (obrázek [-@fig-jasp-ttest1-predpoklady]). Q–Q graf reziduí má na svislé ose **Standardized residuals**, tedy odchylky hodnot od průměru vydělené směrodatnou odchylkou. U jednoho výběru jsou to tytéž *z*-skóry, jaké jsme viděli v Q–Q grafu popisných statistik.
+
+![Kontrola předpokladů: Shapirův–Wilkův test a Q–Q graf reziduí. Body leží blízko přímky.](../assets/chapter-11/ttest1-predpoklady.svg){#fig-jasp-ttest1-predpoklady fig-alt="Oddíl Assumption Checks s tabulkou Test of Normality (Shapiro-Wilk): W 0,974, p 0,843. Pod ní Q–Q graf s osou Standardized residuals od minus 2 do 2 proti Theoretical quantiles; dvacet bodů leží blízko přímky. Poznámky uvádějí, že Shapirův–Wilkův test je jen doplněk ke grafu a že body blízko přímky neukazují výraznou odchylku."}
+
+Body Q–Q grafu leží blízko přímky bez oblouku a bez vybočujících krajních bodů. Graf tedy neukazuje odchylku od normálního tvaru, která by výsledek *t*-testu zpochybnila; stejně jsme rozdělení posoudili v kapitole 7. Shapirův–Wilkův test ($W=0{,}974$; $p=0{,}843$) k tomu přidává jen doplňkovou informaci se stejnými výhradami jako v [oddílu o grafech](#sec-jasp-grafy): normalitu nedokládá a o použití testu nerozhoduje.
+
+### Sdělení výsledku {#sec-jasp-t-jeden-sdeleni}
+
+Ve zprávě uvedeme odhad s intervalem, výsledek testu a věcný závěr, jak jsme se naučili v [kapitole 7](kapitola_07.qmd#sec-ukazka-sdeleni). Čísla převezmeme z výstupu, desetinné tečky nahradíme čárkami a interval pro průměr dopočítáme z intervalu pro rozdíl:
+
+> Průměrná zkoušková úzkost studentů pilotní studie (*n* = 20; *M* = 22,2; *SD* = 3,12) byla statisticky významně vyšší než normová hodnota 20 bodů (*t*(19) = 3,15; *p* = 0,005; 95% CI [20,74; 23,66]; *d* = 0,70). Studenti se od normy liší přibližně o 2 body; s daty jsou slučitelné rozdíly od necelého bodu po 3,7 bodu.
+
+Zpráva neobsahuje řádky, které jsme nepotřebovali, ani výsledek Shapirova–Wilkova testu. Pokud je posouzení předpokladů pro závěr důležité, popíšeme je slovy, například „Q–Q graf neukazoval výraznou odchylku od normálního rozdělení“.
+
+## Liší se podíl zlepšených mezi skupinami? Fisherův exaktní test {#sec-jasp-fisher}
+
+Soubor `01_pilotni_studie` obsahuje ještě jednu otázku, kterou kniha řešila až v [kapitole 9](kapitola_09.qmd#sec-fisher). Abychom nemuseli soubor otevírat znovu, předbíháme. Tento oddíl ukazuje analýzu **Contingency Tables** (kontingenční tabulky), ve které JASP sestaví tabulku četností dvou kategoriálních proměnných a spočítá testy jejich souvislosti. Stejnou analýzu použijeme i v dalších oddílech o kategoriálních datech.
+
+### Otázka a data {#sec-jasp-fisher-data}
+
+Proměnná `skupina` určuje, zda student prošel intervencí, nebo byl v kontrolní skupině; proměnná `zlepseni` zaznamenává, zda se jeho úzkost do konce studie zlepšila (ano, nebo ne). Liší se podíl studentů se zlepšením mezi skupinami? V každé skupině je jen 10 studentů a dvě očekávané četnosti jsou menší než 5. Test chí-kvadrát se tu proto nehodí a použijeme Fisherův exaktní test.
+
+::: {.callout-tip title="Připomenutí: Fisherův exaktní test"}
+Fisherův exaktní test posuzuje v tabulce 2 × 2 nezávislost obou proměnných bez aproximace chí-kvadrát rozdělením. Při pevných řádkových a sloupcových součtech spočítá přesné pravděpodobnosti všech možných tabulek a sečte pravděpodobnosti tabulek, které jsou stejně nebo méně pravděpodobné než pozorovaná ([kapitola 9](kapitola_09.qmd#sec-fisher)). Hodí se zejména tehdy, když jsou [očekávané četnosti malé](kapitola_09.qmd#sec-male-cetnosti).
+:::
+
+### Kde test najít a co nastavit {#sec-jasp-fisher-volby}
+
+Zvolte **Frequencies → Contingency Tables** ve skupině **Classical** (obrázek [-@fig-jasp-kontingence-nabidka]). Na liště **Frequencies** (četnosti) najdete i další analýzy kategoriálních dat, které použijeme později.
+
+![Nabídka Frequencies: kontingenční tabulka.](../assets/chapter-11/kontingence-nabidka.svg){#fig-jasp-kontingence-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko Frequencies otevřelo nabídku se skupinou Classical (Binomial Test, Multinomial Test, Contingency Tables, Log-Linear Regression) a skupinou Bayesian. Orámována je položka Contingency Tables ve skupině Classical; poznámka se šipkou ji pojmenovává."}
+
+Proměnnou `skupina` přesuňte do pole **Rows** (řádky) a proměnnou `zlepseni` do pole **Columns** (sloupce), jak ukazuje obrázek [-@fig-jasp-kontingence-promenne]. Do řádků dáváme zpravidla vysvětlující proměnnou, tedy skupiny, které porovnáváme. Pole **Counts** (četnosti) a **Layers** (vrstvy) nechte prázdná. Counts slouží pro data, v nichž jeden řádek nese četnost celé buňky tabulky; v našich datech je jeden řádek jeden student. Layers by sestavily samostatnou tabulku pro každou kategorii další proměnné.
+
+![Contingency Tables: skupina v řádcích, zlepšení ve sloupcích.](../assets/chapter-11/kontingence-promenne.svg){#fig-jasp-kontingence-promenne fig-alt="Panel voleb Contingency Tables. Orámováno je pole Rows s proměnnou skupina (1) a pole Columns s proměnnou zlepseni (2). Pole Counts a Layers jsou prázdná. Poznámka v seznamu proměnných vysvětluje, že Rows určuje řádky a Columns sloupce tabulky."}
+
+Ve výchozím stavu JASP vypíše tabulku pozorovaných četností a test chí-kvadrát. Volby v rozbalovacích oddílech **Statistics** a **Cells** (buňky) upravte podle obrázku [-@fig-jasp-kontingence-volby] a tabulky [-@tbl-k11-05].
+
+![Volby kontingenční tabulky pro Fisherův test; čísla odpovídají tabulce voleb.](../assets/chapter-11/kontingence-volby.svg){#fig-jasp-kontingence-volby fig-alt="Rozbalené oddíly Statistics a Cells analýzy Contingency Tables. Číslované rámečky označují nezaškrtnutou volbu chí-kvadrát (1), zaškrtnutou volbu Odds ratio (2x2 only) (2), nezaškrtnutou volbu Log Odds Ratio (3), zvolenou alternativní hypotézu Group one různé od Group two (4), zaškrtnutou volbu Expected v části Counts (5) a zaškrtnutou volbu Row v části Percentages (6). Zaškrtnuté jsou také Observed a Show totals."}
+
+::: {.table-scroll role="region" aria-label="Volby kontingenční tabulky pro Fisherův test" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **χ²** | test chí-kvadrát nezávislosti | vypnout: očekávané četnosti jsou pod 5 |
+| — | **χ² continuity correction**, **Likelihood ratio**, **Vovk-Sellke maximum p-ratio** | další varianty testu a doplňkové ukazatele, které kniha nevykládá | vypnuto |
+| 2 | **Odds ratio (2x2 only)** | tabulka s [poměrem šancí](kapitola_09.qmd#sec-pomer-rizik-sanci), jeho intervalem spolehlivosti a s Fisherovým exaktním testem; jen pro tabulku 2 × 2 | zapnout |
+| 3 | **Log Odds Ratio** | uvádí místo poměru šancí jeho přirozený logaritmus | vypnout (po zaškrtnutí Odds ratio je zapnutá) |
+| — | **Confidence interval** | spolehlivost intervalu pro poměr šancí | 95 % |
+| 4 | **Alt. Hypothesis (Fisher's exact test)** | směr alternativní hypotézy Fisherova testu: **Group one ≠ Group two** je oboustranná, další dvě volby jsou jednostranné | ≠ (výchozí) |
+| — | **Nominal**, **Ordinal** | míry velikosti souvislosti | zatím vypnuto |
+| — | **Counts: Observed** | pozorované četnosti | zapnuto |
+| 5 | **Counts: Expected** | [očekávané četnosti](kapitola_09.qmd#sec-ocekavane-tabulka) při nezávislosti | zapnout |
+| — | **Residuals** | rezidua buněk | zatím vypnuto |
+| 6 | **Percentages: Row** | [řádková procenta](kapitola_09.qmd#sec-radkove-podily), tedy podíly v každé skupině | zapnout |
+| — | **Percentages: Column**, **Total** | procenta ze sloupcového součtu a z celkového počtu | vypnuto |
+| — | **Margin: Show totals** | řádkové a sloupcové součty | zapnuto |
+
+: Volby analýzy Contingency Tables pro Fisherův test {#tbl-k11-05}
+
+:::
+
+Fisherův exaktní test nemá v JASP vlastní zaškrtávací políčko. Výsledek uvádí tabulka poměru šancí, a proto zaškrtneme **Odds ratio (2x2 only)**. Pod ní se objeví volba **Log Odds Ratio**, která je ve výchozím stavu zaškrtnutá. Zaškrtnutí zrušte, jinak by tabulka místo poměru šancí 9,33 uváděla jeho logaritmus 2,23. Míry souvislosti v oddílech **Nominal** a **Ordinal** a rezidua použijeme v [oddílu o větších tabulkách](#sec-jasp-nezavislost).
+
+### Jak číst výstup {#sec-jasp-fisher-vystup}
+
+Kontingenční tabulka (obrázek [-@fig-jasp-kontingence-tabulka]) má pro každou skupinu tři řádky: pozorované četnosti (**Count**), očekávané četnosti (**Expected count**) a řádková procenta (**% within row**). Poslední blok **Total** uvádí sloupcové součty. Význam položek shrnuje tabulka [-@tbl-k11-06].
+
+![Kontingenční tabulka pilotní studie. Zlepšilo se 80 % studentů s intervencí a 30 % kontrolních; dvě očekávané četnosti jsou 4,5.](../assets/chapter-11/kontingence-tabulka.svg){#fig-jasp-kontingence-tabulka fig-alt="Kontingenční tabulka skupina krát zlepseni. Intervence: Count 8 ano a 2 ne, Expected count 5,5 a 4,5, procento v řádku 80 a 20. Kontrola: Count 3 a 7, Expected count 5,5 a 4,5, procento v řádku 30 a 70. Total: 11 a 9, celkem 20. Orámovány jsou obě očekávané četnosti 4,5 a řádková procenta 80 a 30. Poznámky vysvětlují Expected count a % within row."}
+
+Pod ní je tabulka **Odds Ratio** (obrázek [-@fig-jasp-kontingence-pomer-sanci]) se dvěma řádky. První uvádí poměr šancí spočítaný z četností tabulky, druhý výsledek Fisherova testu.
+
+![Poměr šancí a Fisherův exaktní test. *p*-hodnota 0,070 je stejná jako v kapitole 9.](../assets/chapter-11/kontingence-pomer-sanci.svg){#fig-jasp-kontingence-pomer-sanci fig-alt="Tabulka Odds Ratio se sloupci Estimate, dolní a horní mez 95% intervalu spolehlivosti a p. Řádek Odds Ratio: 9,333, interval od 1,193 do 72,991. Řádek Fisher's exact test: 8,153, interval od 0,882 do 127,056, p 0,070. Pod tabulkou poznámka, že poměr větší než 1 znamená, že kategorie ano je pravděpodobnější ve skupině intervence. Oba řádky jsou orámované a poznámky se šipkami je pojmenovávají."}
+
+::: {.table-scroll role="region" aria-label="Položky výstupu kontingenční tabulky a Fisherova testu" tabindex="0"}
+
+| Položka v JASP | Význam a výpočet | Hodnota |
+|---|---|---:|
+| Count | pozorovaná četnost buňky | 8; 2; 3; 7 |
+| Expected count | očekávaná četnost při nezávislosti: řádkový součet × sloupcový součet / celkový počet, např. $10\times9/20$ | 5,5; 4,5 |
+| % within row | podíl buňky z řádkového součtu, např. $8/10$ | 80 %; 30 % |
+| Total | řádkové a sloupcové součty | 10; 10; 11; 9; 20 |
+| Odds Ratio: Estimate | poměr šancí $(8/2)/(3/7)$ | 9,333 |
+| Odds Ratio: Lower, Upper | přibližný 95% interval spolehlivosti pro poměr šancí | 1,193; 72,991 |
+| Fisher's exact test: Estimate, Lower, Upper | podmíněný odhad poměru šancí a jeho 95% interval spolehlivosti | 8,153; 0,882; 127,056 |
+| Fisher's exact test: p | oboustranná *p*-hodnota Fisherova testu | 0,070 |
+
+: Položky výstupu Contingency Tables s poměrem šancí {#tbl-k11-06}
+
+:::
+
+**Kontingenční tabulka.** Četnosti a očekávané četnosti jsou stejné jako v kapitole 9. Řádková procenta ukazují, že se zlepšilo 80 % studentů s intervencí a 30 % kontrolních. Dvě očekávané četnosti 4,5 jsou menší než 5. Kdybychom zaškrtli **χ²**, JASP by test vypsal bez upozornění. Zda se na test chí-kvadrát lze spolehnout, proto musíme posoudit sami podle řádku **Expected count**.
+
+**Fisherův test.** Rozhodující je *p*-hodnota 0,070 v řádku **Fisher's exact test**, stejná jako v kapitole 9. Na hladině 0,05 nulovou hypotézu nezamítáme: rozdíl podílů, který jsme ve vzorku pozorovali, je slučitelný s náhodou. Malá pilotní studie nestačí k průkaznému závěru.
+
+**Poměr šancí.** Poznámka pod tabulkou říká, jak poměr číst: hodnota větší než 1 znamená, že kategorie „ano“ (zlepšení) je pravděpodobnější ve skupině „intervence“. JASP tedy dělí šanci zlepšení v prvním řádku tabulky šancí ve druhém řádku. Kontrolní skupina je referenční skupinou, stejně jako v [kapitole 9](kapitola_09.qmd#sec-pomer-rizik-sanci). Kdybychom pořadí řádků obrátili, dostali bychom převrácenou hodnotu.
+
+JASP uvádí dva odhady poměru šancí:
+
+- **Řádek Odds Ratio** obsahuje poměr šancí spočítaný z četností jako v kapitole 9: šance zlepšení je s intervencí $8/2=4$, v kontrolní skupině $3/7=0{,}43$ a jejich poměr 9,33. Interval spolehlivosti vychází z přibližného postupu popsaného v [nepovinném rozšíření kapitoly 9](kapitola_09.qmd#rozsireni-intervaly-pomeru). Ten stojí na aproximaci, která u tak malých četností (v jedné buňce jsou jen 2 studenti) není spolehlivá.
+- **Řádek Fisher's exact test** obsahuje **podmíněný odhad poměru šancí** (*conditional maximum likelihood estimate*). Ten vychází ze stejných pevných řádkových a sloupcových součtů jako Fisherův test. Zde je o něco menší, 8,15, a jeho interval spolehlivosti spočítaný stejně přesným postupem jako test sahá od 0,88 do 127,06.
+
+Oba intervaly vedou k odlišným závěrům. Přibližný interval (1,19; 72,99) hodnotu 1, tedy nezávislost, neobsahuje. Interval podmíněného odhadu ji obsahuje, a to ve shodě s *p*-hodnotou 0,070. U malých četností se řídíme přesným postupem, tedy druhým řádkem. Oba intervaly jsou ale hlavně velmi široké: data jsou slučitelná s téměř nulovou i s obrovskou souvislostí. To je další projev toho, že pilotní studie je pro průkazný závěr příliš malá.
+
+### Sdělení výsledku {#sec-jasp-fisher-sdeleni}
+
+Ve zprávě uvedeme podíly v obou skupinách, použitý test a jeho výsledek. Protože jsme místo testu chí-kvadrát použili Fisherův test, uvedeme to výslovně, jak doporučuje [kapitola 9](kapitola_09.qmd#sec-ukazka-sdeleni-09):
+
+> Zlepšení nastalo u 8 z 10 studentů s intervencí (80 %) a u 3 z 10 studentů kontrolní skupiny (30 %). Rozdíl nebyl podle Fisherova exaktního testu statisticky významný, *p* = 0,070; podmíněný odhad poměru šancí byl 8,15 (95% CI [0,88; 127,06]). Pilotní studie je příliš malá na průkazný závěr o účinku intervence.
+
+## Liší se pozornost po krátkém spánku? Párový *t*-test a znaménkový test {#sec-jasp-parovy}
+
+Tento oddíl se vrací k párovým datům z [kapitoly 8](kapitola_08.qmd#sec-parova-data): týž student byl testován dvakrát. Ukážeme, jak v JASP vytvořit novou proměnnou výpočtem z ostatních, jak zacházet s neúplnou dvojicí, jak provést párový *t*-test a jak k týmž datům spočítat znaménkový test z [kapitoly 9](kapitola_09.qmd#sec-znamenkovy-test).
+
+### Otázka a data {#sec-jasp-parovy-data}
+
+Uložte dosavadní práci (☰ → **Save**) a stejně jako v [oddílu o otevření dat](#sec-otevreni-dat) otevřete soubor [02_spanek_tiz_studenti](../data/jasp/02_spanek_tiz_studenti.jasp). Třináct studentů absolvovalo test pozornosti po noci s běžnou dobou spánku (proměnná `bezny`) a po noci s krátkým spánkem (`kratky`); vyšší skór znamená lepší pozornost. Liší se průměrný výkon po krátkém a po běžném spánku? Testujeme oboustranně na hladině 0,05 nulovou hypotézu $\mathrm{μ}_D=0$, že populační průměr rozdílů je nulový.
+
+Student 9 se druhého měření nezúčastnil. V jeho řádku je ve sloupci `kratky` tečka, kterou JASP označuje chybějící údaj (obrázek [-@fig-jasp-parovy-data]). Chybí jen jeden případ, a proto podle [pravidla z oddílu o chybějících údajích](#sec-jasp-chybejici) stačí prohlédnout jeho řádek. Po běžném spánku měl student 9 skór 53 bodů, tedy nad průměrem skupiny, ale nijak nápadně. Z dat nevíme, proč na druhé měření nepřišel. Pokud by důvodem byla například zvlášť špatná noc, mohl z dat vypadnout právě člověk s velkým poklesem; to v interpretaci uvedeme jako omezení, stejně jako v [kapitole 8](kapitola_08.qmd#sec-neuplne-dvojice).
+
+![Datová matice souboru 02_spanek_tiz_studenti. Student 9 nemá druhé měření; tlačítko + přidá nový sloupec.](../assets/chapter-11/parovy-data.svg){#fig-jasp-parovy-data fig-alt="Datová matice se sloupci id, bezny a kratky a třinácti řádky. Orámován je řádek studenta 9 s hodnotou 53 ve sloupci bezny a tečkou ve sloupci kratky; poznámka vysvětluje, že tečka značí chybějící údaj, protože student 9 nepřišel na druhé měření. Orámováno je také tlačítko plus za posledním sloupcem s poznámkou, že přidá nový sloupec."}
+
+::: {.callout-tip title="Připomenutí: párový t-test"}
+U každé úplné dvojice spočítáme rozdílové skóre a na řadu rozdílů použijeme jednovýběrový *t*-test: $t=m_D/(s_D/\sqrt{n})$, kde $m_D$ je průměr a $s_D$ směrodatná odchylka rozdílů a $n$ je počet úplných dvojic. Statistika má $n-1$ stupňů volnosti ([kapitola 8](kapitola_08.qmd#sec-parovy-t-test)).
+:::
+
+### Nová proměnná výpočtem: rozdíl a jeho znaménko {#sec-jasp-vypocet}
+
+Párový *t*-test spočítá rozdíly sám. Abychom si je ale mohli prohlédnout a popsat a abychom pro znaménkový test znali jejich znaménka, vytvoříme je jako nové proměnné. Proměnné, jejíž hodnoty JASP spočítá podle zadaného vzorce z jiných proměnných, říká **vypočítaný sloupec** (*computed column*).
+
+Klikněte na **+** za posledním sloupcem datové matice; je-li matice skrytá za výstupem analýz, nejprve ji zobrazte šipkou u levého okraje okna ([části okna](#sec-casti-okna)). Otevře se okno **Create Computed Column** (vytvořit vypočítaný sloupec), které ukazuje obrázek [-@fig-jasp-vypocet-dialog]:
+
+1. Do pole **Name** napište název nové proměnné, zde `rozdil`. Název bez mezer a bez diakritiky se v dalších vzorcích píše nejsnáze.
+2. Zvolte ikonu **R**: vzorec zapíšeme jako krátký výraz v jazyce R. Ikona ruky vedle ní nabízí sestavení vzorce přetahováním; tu nepoužijeme.
+3. Zvolte úroveň měření nové proměnné, zde **Scale**.
+4. Klikněte na **Create Column** (vytvořit sloupec).
+
+![Okno Create Computed Column: název, zápis vzorce v R a úroveň měření nové proměnné.](../assets/chapter-11/vypocet-dialog.svg){#fig-jasp-vypocet-dialog fig-alt="Malé okno Create Computed Column. Číslované rámečky označují pole Name s textem rozdil (1), zvolenou ikonu R (2), zvolené tlačítko Scale vedle tlačítek Ordinal a Nominal (3) a tlačítko Create Column (4). Vedle ikony R je nezvolená ikona ruky."}
+
+Nad datovou maticí se otevře panel nové proměnné (obrázek [-@fig-jasp-vypocet-rozdil]). Do bílé plochy **Computed column definition** (definice vypočítaného sloupce) napište vzorec `bezny - kratky` a klikněte na lištu **Compute column** (spočítat sloupec). JASP vyplní nový sloupec. Odečítáme ve stejném směru jako v kapitole 8: kladný rozdíl znamená nižší skór po krátkém spánku. Student 9 nemá druhé měření, a proto nemá ani rozdíl. Záhlaví vypočítaného sloupce nese značku *f*~x~, která jej odliší od zadaných dat. Panel nové proměnné zavřete šipkou ˄ v jeho pravém horním rohu.
+
+![Vypočítaný sloupec rozdil: vzorec bezny − kratky a výsledné hodnoty. U studenta 9 rozdíl chybí.](../assets/chapter-11/vypocet-rozdil.svg){#fig-jasp-vypocet-rozdil fig-alt="Panel proměnné rozdil nad datovou maticí. Číslované rámečky označují pole Name s hodnotou rozdil, Column type Scale a Computed type Computed with R code (1), vzorec bezny minus kratky v ploše Computed column definition (2), lištu Compute column (3) a nový sloupec rozdil v datové matici s hodnotami 5, 2, 6, 1, 7, 3, 4, minus 1, tečka a 5 (4). Poznámka čísla vysvětluje."}
+
+Vzorec je výraz v jazyce R, podobně jako je vzorec v buňce výrazem Excelu. Kromě názvů proměnných v něm použijeme jen několik značek: `+`, `-`, `*` a `/` pro početní operace, `>` a `<` pro porovnání a uvozovky pro text. Názvy proměnných musí být napsány přesně, včetně velkých a malých písmen.
+
+Pro znaménkový test potřebujeme proměnnou, která u každého studenta řekne, zda je rozdíl kladný, nebo záporný. Vytvořte stejným postupem sloupec `znamenko`, tentokrát s úrovní měření **Nominal**, a zapište vzorec (obrázek [-@fig-jasp-vypocet-znamenko]):
+
+`ifelse(bezny > kratky, "kladné", ifelse(bezny < kratky, "záporné", NA))`
+
+Funkce `ifelse` (anglicky *if else*, „jestliže, jinak“) má tři části oddělené čárkou: podmínku, hodnotu pro případ, že podmínka platí, a hodnotu pro případ, že neplatí. Vnější `ifelse` dá „kladné“ studentům s vyšším skórem po běžném spánku. Ostatní předá vnitřní `ifelse`, která dá „záporné“ studentům s vyšším skórem po krátkém spánku. Zbývají studenti se shodnými skóry, kteří dostanou `NA` (*not available*), tedy chybějící údaj. To odpovídá znaménkovému testu, do něhož nulové rozdíly nevstupují ([kapitola 9](kapitola_09.qmd#sec-znamenkovy-test)). V našich datech žádný nulový rozdíl není. U studenta 9 chybí vstupní hodnota, takže chybí i výsledek. Funkci `ifelse` můžeme použít i jinde, kde potřebujeme hodnoty roztřídit podle podmínky. Tak ji využijeme i v [oddílu o McNemarově testu](#sec-jasp-mcnemar).
+
+![Vypočítaný sloupec znamenko: funkce ifelse roztřídí rozdíly na kladné a záporné.](../assets/chapter-11/vypocet-znamenko.svg){#fig-jasp-vypocet-znamenko fig-alt="Panel proměnné znamenko. Číslované rámečky označují Column type Nominal (1), vzorec ifelse(bezny > kratky, kladné, ifelse(bezny < kratky, záporné, NA)) (2) a nový sloupec znamenko s hodnotami kladné, u studenta 8 záporné a u studenta 9 tečka (3). Poznámka vysvětluje: ifelse(podmínka, ano, jinak), kladné když bezny > kratky, jinak záporné když bezny < kratky, jinak NA, tedy chybějící údaj."}
+
+Nové proměnné nejprve popíšeme. Analýza **Descriptive Statistics** s proměnnými `bezny`, `kratky` a `rozdil` (obrázek [-@fig-jasp-parovy-descriptives]) ukazuje v řádku **Missing** jeden chybějící údaj u `kratky` i u `rozdil`. Průměr rozdílů 12 úplných dvojic je 3,500 bodu. Rozdíl průměrů obou sloupců je jiný, 3,705 bodu: průměr `bezny` totiž zahrnuje i studenta 9, a porovnává tedy jiné skupiny lidí. Na tento rozdíl upozorňovala už [kapitola 8](kapitola_08.qmd#sec-neuplne-dvojice).
+
+![Popisné statistiky obou měření a rozdílů. Průměr rozdílů úplných dvojic (3,5 bodu) se liší od rozdílu průměrů sloupců, protože sloupec bezny zahrnuje i studenta 9.](../assets/chapter-11/parovy-descriptives.svg){#fig-jasp-parovy-descriptives fig-alt="Tabulka Descriptive Statistics se sloupci bezny, kratky a rozdil. Valid 13, 12, 12; Missing 0, 1, 1; Mean 50,538, 46,833 a 3,500; Std. Deviation 7,067, 6,422 a 2,393; Minimum 39, 38 a minus 1; Maximum 62, 58 a 7. Orámovány jsou chybějící údaje u kratky a rozdil a průměry. Poznámky vysvětlují, že student 9 nemá kratky ani rozdil a že průměr rozdílů 3,500 není rozdíl průměrů 50,538 minus 46,833, tedy 3,705."}
+
+### Kde test najít a co nastavit {#sec-jasp-parovy-volby}
+
+Zvolte **T-Tests → Paired Samples T-Test** ve skupině **Classical** (obrázek [-@fig-jasp-parovy-nabidka]). Do pole **Variable Pairs** (dvojice proměnných) přesuňte nejprve `bezny` a potom `kratky`. Pořadí určuje směr rozdílu: JASP počítá **Measure 1** minus **Measure 2**, tedy běžný minus krátký spánek, stejně jako náš sloupec `rozdil`. Volby nastavte podle obrázku [-@fig-jasp-parovy-volby] a tabulky [-@tbl-k11-07].
+
+![Nabídka T-Tests: klasický párový t-test.](../assets/chapter-11/parovy-nabidka.svg){#fig-jasp-parovy-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko T-Tests otevřelo nabídku se skupinami Classical a Bayesian. Orámována je položka Paired Samples T-Test ve skupině Classical; poznámka se šipkou ji pojmenovává."}
+
+![Volby párového t-testu; čísla odpovídají tabulce voleb.](../assets/chapter-11/parovy-volby.svg){#fig-jasp-parovy-volby fig-alt="Panel voleb Paired Samples T-Test. Číslované rámečky označují dvojici bezny a kratky v poli Variable Pairs (1), zaškrtnuté Location parameter s Confidence interval 95 procent (2), zaškrtnuté Effect size s Confidence interval 95 procent (3), nezaškrtnuté Correct for correlation (4), zaškrtnuté Descriptives (5), zaškrtnuté Normality a Q-Q plot residuals (6), zaškrtnuté Raincloud plots a Raincloud difference plots (7) a zvolené Exclude cases listwise v části Missing Values (8). Zaškrtnutý je také test Student a alternativa Measure 1 různé od Measure 2."}
+
+::: {.table-scroll role="region" aria-label="Volby párového t-testu" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Variable Pairs** | dvojice proměnných; rozdíl se počítá jako první minus druhá | `bezny`, `kratky` |
+| — | **Tests: Student** | párový *t*-test z kapitoly 8 | zapnuto (výchozí) |
+| — | **Alternative Hypothesis** | **Measure 1 ≠ Measure 2** je oboustranná alternativa, další dvě volby jsou jednostranné | ≠ (výchozí) |
+| 2 | **Location parameter** a **Confidence interval** | průměrný rozdíl $m_D$ s intervalem spolehlivosti pro $\mathrm{μ}_D$ | zapnout, 95 % |
+| 3 | **Effect size** a **Confidence interval** | Cohenovo *d* vztažené ke směrodatné odchylce rozdílů, s intervalem | zapnout, 95 % |
+| 4 | **Correct for correlation** | jiná varianta *d*, přepočtená pomocí korelace obou měření na škálu jednotlivých skórů; kniha ji nevykládá | vypnuto |
+| 5 | **Descriptives** | *n*, průměr, směrodatná odchylka a směrodatná chyba obou měření | zapnout |
+| 6 | **Normality** a **Q-Q plot residuals** | Shapirův–Wilkův test a Q–Q graf rozdílů | zapnout |
+| 7 | **Raincloud plots** a **Raincloud difference plots** | raincloud graf obou měření a raincloud graf rozdílů | zapnout |
+| 8 | **Missing Values: Exclude cases listwise** | vyřadí celý řádek, kterému chybí kterákoli proměnná analýzy | zapnout |
+
+: Volby analýzy Paired Samples T-Test {#tbl-k11-07}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Pomlčka označuje volby, které ponecháváme ve výchozím stavu. Test **Wilcoxon signed-rank** kniha nevykládá.
+:::
+
+Volba 8 rozhoduje o tom, z jakých případů se počítají popisné statistiky. Samotný test pracuje vždy jen s úplnými dvojicemi. Při výchozí volbě **Exclude cases per variable** (vyřadit případy pro každou proměnnou zvlášť) by ale tabulka **Descriptives** počítala průměr skóru po běžném spánku ze 13 studentů a po krátkém spánku z 12. Volba **Exclude cases listwise** (vyřadit celé řádky) vyřadí studenta 9 z celé analýzy. Popisné statistiky pak popisují tytéž 12 dvojic jako test.
+
+### Jak číst výstup {#sec-jasp-parovy-vystup}
+
+Hlavní tabulka (obrázek [-@fig-jasp-parovy-tabulka]) má stejné tři skupiny údajů jako u jednovýběrového testu. Tabulka [-@tbl-k11-08] je přiřazuje ke značkám kapitoly 8.
+
+![Výstup párového t-testu. Po krátkém spánku byl skór v průměru o 3,5 bodu nižší, *t*(11) = 5,07, *p* < 0,001.](../assets/chapter-11/parovy-tabulka.svg){#fig-jasp-parovy-tabulka fig-alt="Tabulka Paired Samples T-Test pro dvojici bezny a kratky: t 5,066, df 11, p menší než 0,001, Mean Difference 3,500, SE Difference 0,691, 95% interval pro průměrný rozdíl od 1,979 do 5,021, Cohen's d 1,462, SE Cohen's d 0,134 a 95% interval pro d od 0,620 do 2,274. Tři skupiny sloupců jsou orámované a očíslované 1 až 3."}
+
+::: {.table-scroll role="region" aria-label="Položky výstupu párového t-testu" tabindex="0"}
+
+| | Položka v JASP | Význam a značka v knize | Hodnota |
+|---|---|---|---:|
+| 1 | t, df, p | testová statistika *t*, počet stupňů volnosti $n-1$ a oboustranná *p*-hodnota | 5,066; 11; < 0,001 |
+| 2 | Mean Difference | průměrný rozdíl $m_D$ | 3,500 |
+| 2 | SE Difference | odhad směrodatné chyby průměrného rozdílu $s_D/\sqrt{n}$ | 0,691 |
+| 2 | 95% CI for Mean Difference | 95% interval spolehlivosti pro $\mathrm{μ}_D$ | 1,979; 5,021 |
+| 3 | Cohen's d | průměrný rozdíl vydělený směrodatnou odchylkou rozdílů, $3{,}500/2{,}393$ | 1,462 |
+| 3 | SE Cohen's d | směrodatná chyba *d*, kterou JASP uvádí; s intervalem nesouhlasí (z jeho šířky by vyšla asi 0,42), v knize ji nepoužíváme | 0,134 |
+| 3 | 95% CI for Cohen's d | interval spolehlivosti pro toto *d* | 0,620; 2,274 |
+
+: Položky výstupu Paired Samples T-Test {#tbl-k11-08}
+
+:::
+
+Výsledek souhlasí s kapitolou 8: $t(11)=5{,}07$, *p*-hodnota 0,0004 se zobrazí jako `< .001` a interval spolehlivosti pro průměrný rozdíl je $(1{,}98;\ 5{,}02)$. Po krátkém spánku měli studenti v průměru o 3,5 bodu nižší pozornost; s daty jsou slučitelné průměrné poklesy přibližně od 2 do 5 bodů.
+
+**Cohenovo *d* je třeba číst opatrně.** JASP dělí průměrný rozdíl [směrodatnou odchylkou rozdílů](kapitola_08.qmd#sec-d-parova). Hodnota 1,46 proto říká, jak velký je průměrný pokles vzhledem k tomu, jak se liší poklesy jednotlivých studentů. Neříká, jak velký je vzhledem k rozdílům mezi studenty. Tato varianta bývá vysoká vždy, když spolu obě měření úzce souvisejí, a s Cohenovými orientačními hranicemi 0,2, 0,5 a 0,8 se srovnávat nedá. Kapitola 8 ve zprávě vztáhla rozdíl k odmocnině průměru rozptylů obou měření. To JASP nenabízí, ale z tabulky **Descriptives** je výpočet snadný: $3{,}50/\sqrt{(7{,}340^2+6{,}422^2)/2}\approx0{,}51$. Ve zprávě vždy uvedeme, kterou variantu jsme použili.
+
+Tabulka **Descriptives** (obrázek [-@fig-jasp-parovy-popis]) díky volbě **Exclude cases listwise** popisuje 12 úplných dvojic: po běžném spánku je průměr 50,33 bodu, po krátkém 46,83. Raincloud graf ukazuje hodnoty obou měření vedle sebe. Body téhož studenta spojuje čára a většina čar klesá. To je obrazem toho, co test shrnuje jedním číslem: téměř všichni studenti měli po krátkém spánku nižší skór.
+
+![Popisné statistiky úplných dvojic a raincloud graf obou měření. Čáry spojující hodnoty téhož studenta většinou klesají.](../assets/chapter-11/parovy-popis.svg){#fig-jasp-parovy-popis fig-alt="Tabulka Descriptives: bezny N 12, Mean 50,333, SD 7,340, SE 2,119; kratky N 12, Mean 46,833, SD 6,422, SE 1,854. Pod ní raincloud graf: vlevo body skórů po běžném a po krátkém spánku spojené šedými čarami, které většinou klesají, uprostřed dva krabicové grafy a vpravo dvě překrývající se křivky odhadu hustoty. Poznámka uvádí, že čáry spojují obě hodnoty téhož studenta."}
+
+Raincloud graf rozdílů (obrázek [-@fig-jasp-parovy-rozdily]) ukazuje přímo dvanáct rozdílových skórů. Všechny kromě jednoho jsou kladné, nejvyšší rozdíl je 7 bodů.
+
+![Raincloud graf rozdílů skóru po běžném a po krátkém spánku. Jediný záporný rozdíl je −1 bod.](../assets/chapter-11/parovy-rozdily.svg){#fig-jasp-parovy-rozdily fig-alt="Raincloud graf proměnné bezny minus kratky na ose od minus 5 do 15: vlevo dvanáct bodů rozdílů od minus 1 do 7, uprostřed krabicový graf s mediánem 3,5 a vpravo křivka odhadu hustoty. Poznámka uvádí, že každý bod je rozdíl jednoho studenta a krabice a křivka popisují rozdíly."}
+
+**Předpoklady.** Párový *t*-test předpokládá [nezávislé dvojice a přibližně normální rozdělení rozdílů v populaci](kapitola_08.qmd#sec-predpoklady-08). Q–Q graf v oddílu **Assumption Checks** (obrázek [-@fig-jasp-parovy-qq]) proto zobrazuje rozdíly převedené na *z*-skóry, nikoli skóry jednotlivých měření. Body leží blízko přímky; Shapirův–Wilkův test rozdílů ($W=0{,}957$; $p=0{,}740$) je opět jen doplňkem grafu.
+
+![Kontrola předpokladů párového t-testu: Shapirův–Wilkův test a Q–Q graf rozdílů. Body leží blízko přímky.](../assets/chapter-11/parovy-qq.svg){#fig-jasp-parovy-qq fig-alt="Oddíl Assumption Checks s tabulkou Test of Normality (Shapiro-Wilk) pro dvojici bezny a kratky: W 0,957, p 0,740. Pod ní Q–Q graf bezny minus kratky se svislou osou Standardized residuals od minus 2 do 2; dvanáct bodů leží blízko přímky. Poznámky uvádějí, že Shapirův–Wilkův test rozdílů je jen doplněk a že body blízko přímky neukazují výraznou odchylku."}
+
+V souboru s řešením najdete také korelaci obou měření, $r=0{,}95$, spočítanou postupem z [oddílu o korelaci](#sec-jasp-korelace). Tak úzká souvislost vysvětluje, proč rozdíly kolísají mnohem méně než samotné skóry a proč je párový test tak citlivý ([kapitola 8](kapitola_08.qmd#sec-proc-rozdily)).
+
+### Znaménkový test {#sec-jasp-znamenkovy}
+
+[Znaménkový test](kapitola_09.qmd#sec-znamenkovy-test) využije jen směr rozdílů: je kladných a záporných rozdílů v populaci stejně? JASP jej v nabídce nemá. Protože jde o binomický test s pravděpodobností 0,5, provedeme jej analýzou **Frequencies → Binomial Test** (binomický test) ve skupině **Classical** (obrázek [-@fig-jasp-binomicky-nabidka]) na proměnné `znamenko`.
+
+![Nabídka Frequencies: binomický test.](../assets/chapter-11/binomicky-nabidka.svg){#fig-jasp-binomicky-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko Frequencies otevřelo nabídku se skupinami Classical a Bayesian. Orámována je položka Binomial Test ve skupině Classical; poznámka se šipkou ji pojmenovává."}
+
+Přesuňte `znamenko` do pole **Variables** a nastavte volby podle obrázku [-@fig-jasp-znamenko-volby] a tabulky [-@tbl-k11-09].
+
+![Volby binomického testu pro znaménkový test; čísla odpovídají tabulce voleb.](../assets/chapter-11/znamenko-volby.svg){#fig-jasp-znamenko-volby fig-alt="Panel voleb Binomial Test. Číslované rámečky označují proměnnou znamenko v poli Variables (1), pole Test value s hodnotou 0,5 (2), zaškrtnuté Confidence interval s Interval 95 procent (3) a zaškrtnuté Descriptives plots s Confidence interval 95 procent (4). Zvolena je alternativa různé od Test value."}
+
+::: {.table-scroll role="region" aria-label="Volby binomického testu" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Variables** | kategoriální proměnná; JASP testuje podíl každé její kategorie | `znamenko` |
+| 2 | **Test value** | hodnota $\mathrm{π}_0$ z nulové hypotézy | 0,5 (výchozí) |
+| — | **Alt. Hypothesis** | **≠ Test value** je oboustranná alternativa, další dvě volby jsou jednostranné | ≠ (výchozí) |
+| 3 | **Confidence interval** | interval spolehlivosti pro podíl | zapnout, 95 % |
+| 4 | **Descriptives plots** | graf podílu každé kategorie s intervalem spolehlivosti | zapnout |
+
+: Volby analýzy Binomial Test {#tbl-k11-09}
+
+:::
+
+Výstup (obrázek [-@fig-jasp-znamenko-vystup]) má pro každou kategorii jeden řádek: **Counts** je četnost kategorie, **Total** počet platných hodnot, **Proportion** podíl kategorie a **p** oboustranná *p*-hodnota přesného binomického testu. Student 9 nemá znaménko, a proto se do celkového počtu 12 nezapočítá. Kladný rozdíl mělo 11 z 12 studentů, podíl 0,917, a *p*-hodnota 0,006 je stejná jako v kapitole 9. Řádek „záporné“ nese stejnou informaci z druhé strany: 1 z 12 a stejnou *p*-hodnotu. Graf pod tabulkou ukazuje oba podíly s intervaly spolehlivosti; přerušovaná čára vyznačuje testovanou hodnotu 0,5.
+
+![Znaménkový test jako binomický test. Kladný rozdíl mělo 11 z 12 studentů, *p* = 0,006.](../assets/chapter-11/znamenko-vystup.svg){#fig-jasp-znamenko-vystup fig-alt="Tabulka Binomial Test pro proměnnou znamenko. Řádek kladné: Counts 11, Total 12, Proportion 0,917, p 0,006, 95% interval od 0,615 do 0,998; tento řádek je orámovaný. Řádek záporné: 1, 12, 0,083, p 0,006, interval od 0,002 do 0,385. Pod ní graf podílu pro každou kategorii: bod s úsečkou intervalu, u kladné kolem 0,92, u záporné kolem 0,08, a přerušovaná čára na hodnotě 0,5. Poznámka graf vysvětluje."}
+
+Interval spolehlivosti pro podíl (0,615; 0,998) není Wilsonův interval z [kapitoly 9](kapitola_09.qmd#sec-wilson), který by vyšel (0,646; 0,985). JASP počítá **Clopperův–Pearsonův interval** (*Clopper–Pearson interval*), označovaný také jako přesný. Ten vychází přímo z binomického rozdělení bez aproximace a zaručuje spolehlivost nejméně 95 %, proto bývá o něco širší. Oba intervaly vedou k témuž závěru: hodnota 0,5 v nich není.
+
+Znaménkový test nevyužívá velikost rozdílů, jen jejich směr. Jeho *p*-hodnota 0,006 je proto větší než u párového *t*-testu, který rozdíly využívá celé. Na druhou stranu nepředpokládá normální rozdělení rozdílů ([kapitola 9](kapitola_09.qmd#sec-znamenkovy-test)).
+
+### Sdělení výsledku {#sec-jasp-parovy-sdeleni}
+
+Zpráva vychází z [ukázky v kapitole 8](kapitola_08.qmd#sec-ukazka-sdeleni-08). Uvedeme počet úplných dvojic a důvod vyřazení, popisné statistiky, průměrný rozdíl s intervalem, výsledek testu a velikost účinku s označením použité směrodatné odchylky:
+
+> Třináct studentů absolvovalo test pozornosti po běžném a po krátkém spánku; jeden student se druhého měření nezúčastnil, analýza proto zahrnuje 12 úplných dvojic. Po krátkém spánku byl průměrný skór nižší (*M* = 46,83; *SD* = 6,42) než po běžném spánku (*M* = 50,33; *SD* = 7,34). Průměrný pokles 3,50 bodu (95% CI [1,98; 5,02]; *SD* rozdílů = 2,39) byl statisticky významný (párový *t*-test, *t*(11) = 5,07; *p* < 0,001). Standardizovaný průměrný pokles vztažený k odmocnině průměru rozptylů obou měření činil *d* = 0,51. Nižší skór po krátkém spánku mělo 11 z 12 studentů (znaménkový test, *p* = 0,006).
+
+Hodnotu *d* = 0,51 jsme dopočítali z tabulky **Descriptives** jako v [pododdílu o výstupu](#sec-jasp-parovy-vystup); interval pro ni JASP nenabízí. Kdo místo ní uvede *d* = 1,46 z výstupu JASP, musí napsat, že je vztaženo ke směrodatné odchylce rozdílů, a nesmí je srovnávat s Cohenovými hranicemi.
+
+## Liší se pozornost dvou různých skupin? *t*-test pro dva nezávislé výběry {#sec-jasp-nezavisle}
+
+Tento oddíl ukazuje porovnání průměrů dvou nezávislých skupin z [kapitoly 8](kapitola_08.qmd#sec-rozdil-nezavislych). V jedné analýze spočítáme klasický i Welchův *t*-test a Cohenovo *d*. Vysvětlíme také Leveneův test shody rozptylů, který JASP nabízí jako doplňkovou informaci.
+
+### Otázka a data {#sec-jasp-nezavisle-data}
+
+Otevřete soubor `03_spanek_dve_skupiny`. Jde o variantu B studie spánku z [kapitoly 8](kapitola_08.qmd#sec-ruzne-rozptyly): výzkumnice náhodně rozdělila 42 studentů do dvou skupin, 30 k běžné době spánku a 12 ke krátkému spánku. Liší se populační průměry skóru pozornosti po běžném a po krátkém spánku? Testujeme oboustranně na hladině 0,05 nulovou hypotézu $\mathrm{μ}_1-\mathrm{μ}_2=0$.
+
+Data mají jiné uspořádání než v předchozím oddílu, stejné jako v [kapitole 8](kapitola_08.qmd#sec-matice-08). Každý student má jeden řádek a jediné měření. Do které skupiny patří, říká proměnná `skupina` s kódy 1 (běžný spánek) a 2 (krátký spánek), jeho skór obsahuje proměnná `pozornost` (obrázek [-@fig-jasp-nezavisle-data]). Žádný údaj nechybí.
+
+![Datová matice souboru 03_spanek_dve_skupiny: jeden řádek na studenta, skupinu určuje proměnná skupina.](../assets/chapter-11/nezavisle-data.svg){#fig-jasp-nezavisle-data fig-alt="Datová matice se sloupci id, skupina a pozornost, zobrazené řádky 17 až 42. Orámováno je záhlaví sloupců skupina a pozornost s poznámkou, že skupina říká, kam student patří (kód 1 nebo 2 s popiskem), a pozornost obsahuje jeho skór. Orámovány jsou také řádky 30 a 31: student 30 má běžný spánek s kódem 1 a skórem 41, student 31 krátký spánek s kódem 2 a skórem 52; poznámka uvádí, že zde končí skupina běžný spánek a začíná krátký spánek."}
+
+::: {.callout-tip title="Připomenutí: klasický a Welchův t-test"}
+Oba testy porovnávají rozdíl průměrů $m_1-m_2$ s jeho odhadnutou směrodatnou chybou. Klasický *t*-test ji počítá ze společného odhadu rozptylu a má $n_1+n_2-2$ stupňů volnosti ([kapitola 8](kapitola_08.qmd#sec-klasicky-t-test)). Welchův *t*-test odhaduje rozptyly obou skupin zvlášť a počet stupňů volnosti koriguje ([kapitola 8](kapitola_08.qmd#sec-welchuv-test)). Při výrazně rozdílných velikostech skupin je bezpečnější volbou Welchův test; variantu volíme předem, ne podle předběžného testu ([kapitola 8](kapitola_08.qmd#sec-volba-varianty)).
+:::
+
+### Kde test najít a co nastavit {#sec-jasp-nezavisle-volby}
+
+Zvolte **T-Tests → Independent Samples T-Test** ve skupině **Classical** (obrázek [-@fig-jasp-nezavisle-nabidka]). Proměnnou `pozornost` přesuňte do pole **Dependent Variables** (závislé proměnné) a proměnnou `skupina` šipkou ▶ do pole **Grouping Variable** (proměnná určující skupiny). Volby nastavte podle obrázku [-@fig-jasp-nezavisle-volby] a tabulky [-@tbl-k11-10].
+
+![Nabídka T-Tests: klasický t-test pro dva nezávislé výběry.](../assets/chapter-11/nezavisle-nabidka.svg){#fig-jasp-nezavisle-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko T-Tests otevřelo nabídku se skupinami Classical a Bayesian. Orámována je položka Independent Samples T-Test ve skupině Classical; poznámka se šipkou ji pojmenovává."}
+
+![Volby t-testu pro dva nezávislé výběry; čísla odpovídají tabulce voleb.](../assets/chapter-11/nezavisle-volby.svg){#fig-jasp-nezavisle-volby fig-alt="Panel voleb Independent Samples T-Test. Číslované rámečky označují proměnnou pozornost v poli Dependent Variables (1), proměnnou skupina v poli Grouping Variable (2), zaškrtnuté testy Student a Welch (3), zaškrtnuté Location parameter s Confidence interval 95 procent (4), zaškrtnuté Effect size se zvoleným Cohen's d a Confidence interval 95 procent (5), zaškrtnuté Descriptives (6), zaškrtnuté Normality, Equality of variances se zvolenou variantou Levene's a Q-Q plot residuals (7) a zaškrtnuté Raincloud plots (8). Mann-Whitney je nezaškrtnutý, zvolena je alternativa Group 1 různé od Group 2."}
+
+::: {.table-scroll role="region" aria-label="Volby t-testu pro dva nezávislé výběry" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Dependent Variables** | proměnná, jejíž průměry ve skupinách porovnáváme | `pozornost` |
+| 2 | **Grouping Variable** | proměnná, která rozděluje případy do dvou skupin | `skupina` |
+| 3 | **Tests: Student** a **Welch** | klasický *t*-test se společným odhadem rozptylu a Welchův *t*-test, každý v samostatném řádku výstupu | zapnout oba |
+| — | **Alternative Hypothesis** | **Group 1 ≠ Group 2** je oboustranná alternativa, další dvě jsou jednostranné; skupinou 1 je první kategorie proměnné `skupina`, zde běžný spánek | ≠ (výchozí) |
+| 4 | **Location parameter** a **Confidence interval** | rozdíl průměrů $m_1-m_2$ s intervalem spolehlivosti pro $\mathrm{μ}_1-\mathrm{μ}_2$ | zapnout, 95 % |
+| 5 | **Effect size**, **Cohen's d** a **Confidence interval** | Cohenovo *d* s intervalem spolehlivosti; varianty **Glass' delta** a **Hedges' g** vysvětluje text níže | zapnout, Cohen's d, 95 % |
+| 6 | **Descriptives** | *n*, průměr, směrodatná odchylka a směrodatná chyba průměru v každé skupině | zapnout |
+| 7 | **Normality**, **Equality of variances** a **Q-Q plot residuals** | Shapirův–Wilkův test a Q–Q graf reziduí; test shody rozptylů ve variantě **Brown-Forsythe** (výchozí), nebo **Levene's** | zapnout, Levene's |
+| 8 | **Raincloud plots** | raincloud graf obou skupin vedle sebe | zapnout |
+| — | **Missing Values** | vyřazení případů s chybějícím údajem pro každou závislou proměnnou zvlášť, nebo pro všechny proměnné analýzy | výchozí |
+
+: Volby analýzy Independent Samples T-Test {#tbl-k11-10}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Pomlčka označuje volby, které ponecháváme ve výchozím stavu. Test **Mann-Whitney** a volbu **Vovk-Sellke maximum p-ratio** kniha nevykládá; grafy **Descriptives plots** a **Bar plots** nepoužíváme.
+:::
+
+### Jak číst výstup {#sec-jasp-nezavisle-vystup}
+
+Hlavní tabulka (obrázek [-@fig-jasp-nezavisle-tabulka]) má pro každou zvolenou variantu testu jeden řádek. Sloupce jsou stejné jako u předchozích *t*-testů; tabulka [-@tbl-k11-11] je přiřazuje ke značkám kapitoly 8.
+
+![Výstup t-testu pro dva nezávislé výběry. Rozdíl průměrů je v obou řádcích 8 bodů, Welchův test má však větší směrodatnou chybu, méně stupňů volnosti a jeho interval zahrnuje nulu.](../assets/chapter-11/nezavisle-tabulka.svg){#fig-jasp-nezavisle-tabulka fig-alt="Tabulka Independent Samples T-Test pro proměnnou pozornost se dvěma řádky. Student: Statistic 2,343, df 40, p 0,024, Mean Difference 8,000, SE Difference 3,415, 95% interval od 1,098 do 14,902, Cohen's d 0,800, SE Cohen's d 0,357, interval pro d od 0,104 do 1,487. Welch: 1,862, df 13,948, p 0,084, 8,000, 4,295, interval od minus 1,216 do 17,216, Cohen's d 0,702, SE 0,353, interval pro d od minus 0,026 do 1,409. Orámované a očíslované jsou sloupec Test (1), sloupce Statistic, df a p (2), rozdíl průměrů se směrodatnou chybou a intervalem (3) a Cohenovo d s intervalem (4)."}
+
+::: {.table-scroll role="region" aria-label="Položky výstupu t-testu pro dva nezávislé výběry" tabindex="0"}
+
+| | Položka v JASP | Význam a značka v knize | Student | Welch |
+|---|---|---|---:|---:|
+| 1 | Test | varianta testu: Student je klasický *t*-test, Welch Welchův *t*-test | | |
+| 2 | Statistic | testová statistika *t* | 2,343 | 1,862 |
+| 2 | df | počet stupňů volnosti *v*: $n_1+n_2-2$, u Welchova testu korigovaný | 40 | 13,948 |
+| 2 | p | oboustranná *p*-hodnota | 0,024 | 0,084 |
+| 3 | Mean Difference | rozdíl průměrů $m_1-m_2$ | 8,000 | 8,000 |
+| 3 | SE Difference | odhad směrodatné chyby rozdílu průměrů $s_{m_1-m_2}$ | 3,415 | 4,295 |
+| 3 | 95% CI for Mean Difference | 95% interval spolehlivosti pro $\mathrm{μ}_1-\mathrm{μ}_2$ | 1,098; 14,902 | −1,216; 17,216 |
+| 4 | Cohen's d | rozdíl průměrů vydělený směrodatnou odchylkou; každý řádek používá jinou, viz text | 0,800 | 0,702 |
+| 4 | SE Cohen's d a 95% CI for Cohen's d | přibližná směrodatná chyba a interval spolehlivosti pro toto *d* | 0,357; 0,104; 1,487 | 0,353; −0,026; 1,409 |
+
+: Položky výstupu Independent Samples T-Test {#tbl-k11-11}
+
+:::
+
+Oba řádky vycházejí ze stejného rozdílu průměrů, 50,00 − 42,00 = 8,00 bodu. Liší se odhadem jeho směrodatné chyby. Klasický test ji počítá ze společné směrodatné odchylky $s_p\approx10{,}00$ bodu, která dává velkou váhu velké a málo variabilní skupině, a vychází 3,415 bodu. Welchův test počítá s rozptylem každé skupiny zvlášť a vychází 4,295 bodu, protože k nejistotě nejvíc přispívá malá a variabilní skupina po krátkém spánku. Proto se liší i *t*, stupně volnosti, *p*-hodnota a interval. Všechna čísla souhlasí s [kapitolou 8](kapitola_08.qmd#sec-welchuv-test).
+
+Skupiny jsou výrazně rozdílně velké, a proto jsme předem zvolili Welchův test. Ten nulovou hypotézu na hladině 0,05 nezamítá: $t(13{,}95)=1{,}86$, $p=0{,}084$. Skupina po krátkém spánku měla v průměru o 8 bodů nižší skór. S daty jsou ale slučitelné rozdíly populačních průměrů od přibližně 1 bodu ve prospěch krátkého spánku po 17 bodů ve prospěch běžného spánku. Řádek Student uvádíme jen pro srovnání. Jeho užší interval a *p*-hodnota pod 0,05 vznikly tím, že klasický test nejistotu podcenil.
+
+**Cohenovo *d*.** Řádky se liší i jmenovatelem *d*. V řádku Student je jím společná směrodatná odchylka: $8{,}00/10{,}00=0{,}80$, tedy *d* z [kapitoly 8](kapitola_08.qmd#sec-d-nezavisle). V řádku Welch je jím odmocnina průměru obou rozptylů, $\sqrt{(7{,}970^2+14{,}000^2)/2}\approx11{,}39$, a *d* vychází 0,70. Obě čísla ale průměrují dvě velmi rozdílné směrodatné odchylky. Kapitola 8 proto doporučila vztáhnout rozdíl k jedné zvolené skupině, zde ke skupině po běžném spánku: $d=8{,}00/7{,}97\approx1{,}00$. Tuto variantu JASP přímo nenabízí. Volba **Glass' delta** sice dělí směrodatnou odchylkou jedné skupiny, ale skupiny 2, tedy po krátkém spánku, a dává $8{,}00/14{,}00\approx0{,}57$. *d* vztažené ke skupině po běžném spánku proto spočítáme z tabulky **Group Descriptives** sami. Volba **Hedges' g** dává *d* zmenšené korekcí pro malé výběry; kniha ji nevykládá.
+
+Tabulka **Group Descriptives** (obrázek [-@fig-jasp-nezavisle-popis]) uvádí velikost, průměr, směrodatnou odchylku a směrodatnou chybu průměru každé skupiny. Směrodatná odchylka skupiny po krátkém spánku, 14,00 bodu, je téměř dvojnásobkem směrodatné odchylky skupiny po běžném spánku, 7,97 bodu. Raincloud graf pod tabulkou staví obě skupiny vedle sebe. Skóry po běžném spánku se soustřeďují kolem 50 bodů. Skóry dvanácti krátce spících studentů sahají od 23 do 59 bodů a tvoří dva shluky, pod 40 a nad 50 bodů. To odpovídá výkladu [kapitoly 8](kapitola_08.qmd#sec-ruzne-rozptyly): krátký spánek nemusí všechny studenty postihnout stejně.
+
+![Popisné statistiky skupin a raincloud graf. Skupina po krátkém spánku je menší a její skóry jsou mnohem víc rozptýlené.](../assets/chapter-11/nezavisle-popis.svg){#fig-jasp-nezavisle-popis fig-alt="Tabulka Group Descriptives: běžný spánek N 30, Mean 50,000, SD 7,970, SE 1,455; krátký spánek N 12, Mean 42,000, SD 14,000, SE 4,041; orámovány jsou obě směrodatné odchylky. Pod ní raincloud graf proměnné pozornost na ose od 0 do 100: vlevo body skupiny běžný spánek zhruba od 36 do 69 a body skupiny krátký spánek od 23 do 59 ve dvou shlucích, uprostřed dva krabicové grafy a vpravo dvě křivky odhadu hustoty. Poznámka se šipkou k bodům krátkého spánku uvádí, že jde o menší skupinu s víc rozptýlenými hodnotami."}
+
+**Předpoklady.** Oba testy předpokládají [nezávislé hodnoty a přibližně normální rozdělení v obou populacích](kapitola_08.qmd#sec-predpoklady-08); klasický test navíc shodné rozptyly. Oddíl **Assumption Checks** (obrázek [-@fig-jasp-nezavisle-predpoklady]) obsahuje tři výstupy.
+
+![Kontrola předpokladů: Shapirův–Wilkův test reziduí, Leveneův test shody rozptylů a Q–Q graf reziduí.](../assets/chapter-11/nezavisle-predpoklady.svg){#fig-jasp-nezavisle-predpoklady fig-alt="Oddíl Assumption Checks. Tabulka Test of Normality (Shapiro-Wilk) pro rezidua proměnné pozornost: W 0,978, p 0,575. Tabulka Test of Equality of Variances (Levene's): F 17,897, df1 1, df2 40, p menší než 0,001. Pod nimi Q–Q graf s osou Standardized residuals od minus 3 do 3 proti Theoretical quantiles; 42 bodů leží blízko přímky. Poznámky uvádějí, že Shapirův–Wilkův test reziduí je jen doplněk, že podle Leveneova testu se rozptyly skupin liší a jde také o doplněk a že rezidua jsou odchylky od průměru vlastní skupiny."}
+
+- **Q–Q graf reziduí.** Reziduum je odchylka skóru od průměru jeho skupiny, převedená na jednotky směrodatné odchylky. Obecně slovo reziduum označuje rozdíl mezi pozorovanou hodnotou a hodnotou, kterou předpovídá model, zde průměrem skupiny; [standardizovaná rezidua](#sec-jasp-nezavislost) buněk kontingenční tabulky mají s ním společný jen tento princip. Graf tedy posuzuje tvar obou skupin najednou. Body leží blízko přímky. Když se rozptýlení skupin výrazně liší, jako zde, prohlédneme ještě každou skupinu zvlášť: v raincloud grafu nebo v analýze **Descriptive Statistics** s proměnnou `skupina` v poli **Split** ([oddíl o popisných statistikách](#sec-jasp-descriptives)). Dva shluky v malé skupině po krátkém spánku nejsou výrazná šikmost ani odlehlé hodnoty; u dvanácti hodnot však tvar rozdělení spolehlivě posoudit nelze.
+- **Shapirův–Wilkův test reziduí** ($W=0{,}978$; $p=0{,}575$) je doplňkem Q–Q grafu se stejnými výhradami jako v [oddílu o grafech](#sec-jasp-grafy).
+- **Leveneův test** (*Levene's test*) testuje nulovou hypotézu, že obě populace mají stejný rozptyl. U každé hodnoty vezme vzdálenost od průměru její skupiny a porovná, zda jsou tyto vzdálenosti v jedné skupině v průměru větší než ve druhé. Varianta **Brown-Forsythe**, kterou JASP nabízí jako výchozí, měří vzdálenost od mediánu skupiny, a je proto méně citlivá na odlehlé hodnoty a šikmé rozdělení. Volíme variantu **Levene's**, která odpovídá názvu testu; výchozí varianta zde vede k témuž závěru ($F=17{,}31$; $p<0{,}001$). Výsledek se udává statistikou *F* se dvěma počty stupňů volnosti, **df₁** a **df₂**. Rozdělení *F* kniha nevykládá. Stačí vědět, že čím víc se rozptýlení skupin liší, tím je *F* větší, a *p*-hodnotu čteme jako u ostatních testů. Zde $F=17{,}90$ a $p<0{,}001$: data nejsou slučitelná se shodnými rozptyly. Test tak jen potvrzuje, co ukázaly směrodatné odchylky a raincloud graf.
+
+I Leveneův test je jen doplňkovou informací. Má stejné slabiny jako Shapirův–Wilkův test: u malých skupin často neodhalí ani velký rozdíl rozptylů, u velkých odhalí i rozdíl zanedbatelný. Variantu *t*-testu podle něj nevolíme ([kapitola 8](kapitola_08.qmd#sec-volba-varianty)).
+
+::: {.callout-warning title="Častý omyl: zvolit variantu testu podle poznámky JASP"}
+Je-li zaškrtnutý jen test **Student** a test shody rozptylů vyjde statisticky významný, připojí JASP k *p*-hodnotě poznámku „a“ (obrázek [-@fig-jasp-nezavisle-poznamka]). Poznámka zní „Levene's test is significant (p < .05), suggesting a violation of the equal variance assumption“. Svádí to přepnout na Welchův test teprve podle ní, a když se poznámka neobjeví, zůstat u klasického testu. Tím bychom ale variantu volili předběžným testem. Nevýznamný test shodu rozptylů nedokládá a u malých skupin rozdíl často neodhalí. Správně: variantu zvolíme předem podle uspořádání studie, u výrazně rozdílně velkých skupin Welchův test. Poznámku pak chápeme jen jako upozornění, že se rozptyly skupin ve výběru zřetelně liší.
+:::
+
+![Bez Welchova testu připojí JASP k p-hodnotě klasického testu poznámku o významném Leveneově testu.](../assets/chapter-11/nezavisle-poznamka.svg){#fig-jasp-nezavisle-poznamka fig-alt="Výstup Independent Samples T-Test, když je zaškrtnutý jen test Student: t 2,343, df 40, p 0,024 s horním indexem a. Orámovány jsou p-hodnota s indexem a a poznámka pod tabulkou: Levene's test is significant (p < .05), suggesting a violation of the equal variance assumption. Poznámka v obrázku uvádí, že při vypnutém Welchově testu JASP k p-hodnotě připojí poznámku a."}
+
+### Sdělení výsledku {#sec-jasp-nezavisle-sdeleni}
+
+Zpráva odpovídá [ukázce v kapitole 8](kapitola_08.qmd#sec-ukazka-sdeleni-08). Čísla převezmeme z řádku Welch a z tabulky **Group Descriptives**. Stupně volnosti Welchova testu zaokrouhlíme na dvě desetinná místa. *d* vztažené ke skupině po běžném spánku jsme spočítali sami:
+
+> Studenti byli náhodně rozděleni do skupiny s běžnou dobou spánku (*n* = 30; *M* = 50,00; *SD* = 7,97) a s krátkou dobou spánku (*n* = 12; *M* = 42,00; *SD* = 14,00). Rozdíl průměrů 8,00 bodu (95% CI [−1,22; 17,22]) nebyl podle Welchova *t*-testu statisticky významný (*t*(13,95) = 1,86; *p* = 0,084). Rozdíl mezi průměry odpovídal jedné směrodatné odchylce skupiny s běžnou dobou spánku: *d* = 1,00. Odhad rozdílu je nicméně velmi nepřesný; výrazně větší variabilita ve skupině po krátkém spánku naznačuje, že krátký spánek působí na různé studenty různě.
+
+Výsledek Leveneova testu ve zprávě neuvádíme. Rozdílnou variabilitu skupin popisují směrodatné odchylky a zpráva ji věcně interpretuje.
+
+## Zlepšil se trénink víc než kontrola? Porovnání průměrných změn {#sec-jasp-zmeny}
+
+Tento oddíl spojuje oba předchozí postupy stejně jako [kapitola 8](kapitola_08.qmd#sec-zmena-dvou-skupin). U každého studenta spočítáme změnu vypočítaným sloupcem a změny obou skupin porovnáme *t*-testem pro dva nezávislé výběry.
+
+### Otázka a data {#sec-jasp-zmeny-data}
+
+Otevřete soubor `04_trenink_pozornosti`. Výzkumnice náhodně rozdělila 32 studentů na dvě skupiny po 16 ([kapitola 8](kapitola_08.qmd#sec-trenink)). Skupina `trénink` (kód 1) čtyři týdny trénovala soustředění. Skupina `kontrola` (kód 2) byla aktivní kontrolní skupinou: stejně dlouho se věnovala cvičením, která pozornost netrénovala. Všichni napsali test pozornosti před začátkem (proměnná `pred`) a po čtyřech týdnech (`po`). Zlepšila se trénovaná skupina v průměru víc než kontrolní? Nulová hypotéza zní, že se populační průměrné změny obou skupin neliší. Žádný údaj nechybí.
+
+### Změna jako vypočítaný sloupec {#sec-jasp-zmeny-vypocet}
+
+Postupem z [oddílu o vypočítaném sloupci](#sec-jasp-vypocet) vytvořte sloupec `zmena` s úrovní měření **Scale** a se vzorcem `po - pred` (obrázek [-@fig-jasp-zmena-vypocet]). Kladná změna znamená zlepšení. Obě měření i změny si můžete v každé skupině prohlédnout analýzou **Descriptive Statistics** s proměnnými `pred`, `po` a `zmena` a s proměnnou `skupina` v poli **Split**. Soubor s řešením tuto tabulku obsahuje.
+
+![Vypočítaný sloupec zmena: rozdíl skóru po tréninku a před ním.](../assets/chapter-11/zmena-vypocet.svg){#fig-jasp-zmena-vypocet fig-alt="Panel proměnné zmena nad datovou maticí. Číslované rámečky označují pole Name s hodnotou zmena, Column type Scale a Computed type Computed with R code (1), vzorec po minus pred v ploše Computed column definition (2) a nový sloupec zmena v datové matici s hodnotami 12, minus 3, 8, minus 4, 14, 5, 9, minus 2, 3 a 10 u prvních deseti studentů skupiny trénink (3). Poznámka čísla vysvětluje a uvádí, že kladná změna znamená zlepšení."}
+
+### Test a jeho výstup {#sec-jasp-zmeny-test}
+
+Spusťte **T-Tests → Independent Samples T-Test**. Do pole **Dependent Variables** přesuňte `zmena`, do pole **Grouping Variable** proměnnou `skupina`. Ostatní volby nastavte jako v [předchozím oddílu](#sec-jasp-nezavisle-volby) podle tabulky [-@tbl-k11-10]; test shody rozptylů tu nepotřebujeme. Nezapomeňte zaškrtnout obě volby **Confidence interval**.
+
+![Výstup t-testu pro změny pozornosti. Rozdíl průměrných změn je 2 body a jeho interval zahrnuje nulu.](../assets/chapter-11/zmena-tabulka.svg){#fig-jasp-zmena-tabulka fig-alt="Tabulka Independent Samples T-Test pro proměnnou zmena. Student: Statistic 0,898, df 30, p 0,376, Mean Difference 2,000, SE Difference 2,227, 95% interval od minus 2,548 do 6,548, Cohen's d 0,318, SE Cohen's d 0,358, interval pro d od minus 0,383 do 1,013. Welch: 0,898, df 29,127, p 0,376, 2,000, 2,227, interval od minus 2,553 do 6,553, Cohen's d 0,318 se stejným intervalem. Orámovány jsou sloupce Statistic, df a p a sloupce rozdílu průměrů se směrodatnou chybou a intervalem."}
+
+Tabulka **Group Descriptives** pod výsledky testu (obrázek [-@fig-jasp-zmena-popis]) ukazuje, že se trénovaná skupina zlepšila v průměru o 4,00 bodu a kontrolní o 2,00 bodu. Hlavní tabulka (obrázek [-@fig-jasp-zmena-tabulka]) porovnává tyto průměrné změny přímo. Rozdíl průměrných změn je 2,00 bodu, odhad jeho směrodatné chyby 2,227 bodu, $t(30)=0{,}90$, $p=0{,}376$ a 95% interval (−2,55; 6,55) bodu. Výsledek je stejný jako v [kapitole 8](kapitola_08.qmd#sec-rozdil-zmen). Skupiny jsou stejně velké, a proto lze podle [kapitoly 8](kapitola_08.qmd#sec-volba-varianty) předem zvolit klasický test, jako to udělala kapitola 8. Řádek Welch vychází téměř stejně, takže na volbě varianty tu závěr nezávisí.
+
+**Rozhodnutí testu:** na hladině 0,05 nezamítáme nulovou hypotézu, že se populační průměrné změny obou skupin neliší. **Věcná interpretace:** trénovaná skupina se zlepšila v průměru o 2 body víc než kontrolní, ale odhad je velmi nepřesný. S daty jsou slučitelné jak zanedbatelné či mírně opačné účinky, tak zlepšení o víc než 6 bodů.
+
+Cohenovo *d* (0,32) zde vztahuje rozdíl průměrných změn ke společné směrodatné odchylce **změn**, nikoli samotných skórů pozornosti. Podobně jako *d* u párových dat proto nevyjadřuje rozdíl vzhledem k tomu, jak se liší skóry jednotlivých studentů, a s Cohenovými orientačními hranicemi jej nesrovnáváme. Q–Q graf reziduí v oddílu **Assumption Checks** neukazuje výraznou odchylku od přímky; doplňkový Shapirův–Wilkův test vychází $W=0{,}950$, $p=0{,}142$.
+
+![Průměrné změny ve skupinách a raincloud graf změn. Obě skupiny se v průměru zlepšily, rozdělení změn se z velké části překrývají.](../assets/chapter-11/zmena-popis.svg){#fig-jasp-zmena-popis fig-alt="Tabulka Group Descriptives pro proměnnou zmena: trénink N 16, Mean 4,000, SD 6,822, SE 1,705; kontrola N 16, Mean 2,000, SD 5,727, SE 1,432; orámovány jsou oba průměry. Pod ní raincloud graf změn na ose od minus 20 do 30: body skupiny trénink od minus 6 do 14 a skupiny kontrola od minus 7 do 11, dva krabicové grafy a dvě z velké části překryté křivky odhadu hustoty. Poznámka uvádí, že obě skupiny se v průměru zlepšily a průměrné změny se liší o 2 body."}
+
+::: {.callout-warning title="Častý omyl: porovnat výsledky dvou párových testů"}
+Kdybychom v každé skupině zvlášť spočítali párový *t*-test měření před a po, vyšla by průměrná změna v trénované skupině statisticky významná ($p=0{,}033$) a v kontrolní ne ($p=0{,}183$). Svádí to k závěru „trénink funguje, protože jen v trénované skupině bylo zlepšení významné“. Ten ale oprávněný není: rozdíl mezi významným a nevýznamným výsledkem sám nemusí být významný ([kapitola 8](kapitola_08.qmd#sec-rozdil-zmen)). Správně: o účinku tréninku rozhoduje přímé porovnání průměrných změn, tedy test z tohoto oddílu.
+:::
+
+### Sdělení výsledku {#sec-jasp-zmeny-sdeleni}
+
+> Studenti byli náhodně rozděleni do skupiny s tréninkem pozornosti a do aktivní kontrolní skupiny (po 16 studentech). Pozornost se v trénované skupině zlepšila v průměru o 4,00 bodu (*SD* = 6,82), v kontrolní skupině o 2,00 bodu (*SD* = 5,73). Rozdíl průměrných změn 2,00 bodu (95% CI [−2,55; 6,55]) nebyl statisticky významný (*t*-test pro dva nezávislé výběry, *t*(30) = 0,90; *p* = 0,376). Data neposkytují dostatečný doklad, že se trénovaná skupina zlepšila víc než kontrolní; odhad účinku tréninku je velmi nepřesný.
+
+## Liší se podíl od hodnoty dané náhodou? Jeden podíl a test dobré shody {#sec-jasp-podil}
+
+Tento oddíl ukazuje dvě analýzy kategoriálních dat z [kapitoly 9](kapitola_09.qmd#sec-interval-podilu): binomický test jednoho podílu a test dobré shody pro proměnnou se čtyřmi kategoriemi. Obě používají soubor `05_ochutnavka_caje`.
+
+### Otázka a data {#sec-jasp-podil-data}
+
+Každý z 80 lidí se zúčastnil dvou samostatných částí pokusu. Nejprve si ze čtyř stejných vzorků čaje vystavených vedle sebe vybral ten nejlepší jako v [kapitole 9](kapitola_09.qmd#sec-ocekavane-cetnosti). Proměnná `volba` uvádí pozici vybraného vzorku (1. až 4. zleva). Ve druhé části dostal čtyři šálky, z nichž jeden obsahoval jiný čaj, a měl určit který. Proměnná `poznal` zaznamenává, zda se mu to podařilo (obrázek [-@fig-jasp-caj-data]). Obě proměnné jsou nominální a žádný údaj nechybí. Klademe dvě otázky:
+
+1. Poznávají lidé odlišný čaj častěji, než by odpovídalo hádání? Kdo hádá, trefí jeden šálek ze čtyř s pravděpodobností 0,25. Testujeme oboustranně nulovou hypotézu $\mathrm{π}=0{,}25$.
+2. Volí lidé všechny čtyři pozice stejně často? Nulová hypotéza říká, že každou pozici volí s pravděpodobností 0,25.
+
+![Datová matice souboru 05_ochutnavka_caje: zvolená pozice vzorku a poznání odlišného čaje.](../assets/chapter-11/caj-data.svg){#fig-jasp-caj-data fig-alt="Datová matice se sloupci id, volba a poznal, prvních jedenáct řádků. Ve sloupci volba jsou popisky 4. zleva, 3. zleva, 2. zleva a 1. zleva s kódy 1 až 4, ve sloupci poznal popisky ano a ne s kódy 1 a 0. Orámované záhlaví sloupců volba a poznal má poznámku: volba je pozice vybraného vzorku (1. až 4. zleva), poznal říká, zda osoba určila odlišný čaj (ano = 1, ne = 0)."}
+
+### Jeden podíl: binomický test {#sec-jasp-binomicky}
+
+Analýzu **Frequencies → Binomial Test** jsme už použili pro [znaménkový test](#sec-jasp-znamenkovy). Přesuňte proměnnou `poznal` do pole **Variables** a do pole **Test value** napište testovanou hodnotu 0.25. Číslo zapište s desetinnou tečkou, jak je v anglickém JASP zvykem; s čárkou ho pole nepřijme. Další volby nastavte stejně jako u znaménkového testu (obrázek [-@fig-jasp-binom-caj-volby]); jejich význam shrnuje tabulka [-@tbl-k11-09].
+
+![Volby binomického testu pro podíl lidí, kteří poznali odlišný čaj: testovaná hodnota 0,25.](../assets/chapter-11/binom-caj-volby.svg){#fig-jasp-binom-caj-volby fig-alt="Panel voleb Binomial Test. Číslované rámečky označují proměnnou poznal v poli Variables (1), pole Test value s hodnotou 0.25 (2), zaškrtnuté Confidence interval s Interval 95 procent (3) a zaškrtnuté Descriptives plots s Confidence interval 95 procent (4). Zvolena je alternativa různé od Test value."}
+
+Výstup (obrázek [-@fig-jasp-binom-caj-vystup]) má opět jeden řádek pro každou kategorii. Naší otázce odpovídá řádek **ano**: odlišný čaj poznalo 30 z 80 lidí, tedy podíl 0,375. Přesný binomický test vede k *p*-hodnotě 0,014 (přesněji 0,0136), stejně jako u 30 úspěchů z 80 v [kapitole 9](kapitola_09.qmd#sec-tri-rozdeleni). Graf pod tabulkou ukazuje podíl s intervalem spolehlivosti a přerušovanou čarou testovanou hodnotu 0,25; interval leží celý nad ní.
+
+![Binomický test: odlišný čaj poznalo 30 z 80 lidí, podíl 0,375, *p* = 0,014.](../assets/chapter-11/binom-caj-vystup.svg){#fig-jasp-binom-caj-vystup fig-alt="Tabulka Binomial Test pro proměnnou poznal. Řádek ano je orámovaný: Counts 30, Total 80, Proportion 0,375, p 0,014, 95% interval od 0,269 do 0,490. Řádek ne: 50, 80, 0,625, p menší než 0,001, interval od 0,510 do 0,731. Poznámka pod tabulkou: Proportions tested against value 0.25. Pod tabulkou grafy podílu pro ano a ne s intervalem a přerušovanou čarou na 0,25. Poznámka se šipkou k řádku ne uvádí, že tento řádek testuje podíl neúspěchů proti 0,25 a pro naši otázku jej nečteme."}
+
+::: {.callout-warning title="Častý omyl: číst řádek druhé kategorie"}
+JASP testuje proti hodnotě z pole **Test value** každou kategorii zvlášť. Řádek **ne** proto testuje, zda podíl lidí, kteří čaj **nepoznali**, je 0,25, tedy zda lidé čaj poznávají s pravděpodobností 0,75. To je jiná a pro nás bezvýznamná otázka; její *p*-hodnota „< .001“ neříká nic o tom, zda lidé jen hádají. U znaménkového testu s testovanou hodnotou 0,5 nesly oba řádky tutéž informaci, při jiné testované hodnotě už ne. Správně: čteme řádek kategorie, jejíž podíl nulová hypotéza určuje, zde **ano**.
+:::
+
+Interval (0,269; 0,490) je opět Clopperův–Pearsonův, jako u [znaménkového testu](#sec-jasp-znamenkovy). Wilsonův interval z kapitoly 9 by vyšel (0,277; 0,485). **Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že lidé jen hádají. **Věcná interpretace:** odlišný čaj poznalo 37,5 % lidí. Podle Wilsonova intervalu jsou s daty slučitelné populační podíly zhruba od 28 % do 49 %, tedy vyšší než 25 %, které by odpovídaly hádání. Úspěšnost je ale daleko od jistoty: i podle horní meze intervalu poznala odlišný čaj nanejvýš asi polovina lidí.
+
+### Test dobré shody: Multinomial Test {#sec-jasp-dobra-shoda}
+
+Druhou otázku řeší [test dobré shody](kapitola_09.qmd#sec-dobra-shoda). V JASP jej najdete jako **Frequencies → Multinomial Test** ve skupině **Classical**. Proměnnou `volba` přesuňte do pole **Factor** a volby nastavte podle obrázku [-@fig-jasp-multinom-volby] a tabulky [-@tbl-k11-12].
+
+![Volby testu dobré shody; čísla odpovídají tabulce voleb.](../assets/chapter-11/multinom-volby.svg){#fig-jasp-multinom-volby fig-alt="Panel voleb Multinomial Test. Číslované rámečky označují proměnnou volba v poli Factor (1), zvolenou možnost Equal proportions (multinomial test) v části Test Values (2), zaškrtnuté Descriptives s Confidence interval 95 procent (3), zvolenou možnost Proportions v části Display (4) a zaškrtnuté Descriptives plot s Confidence interval 95 procent (5). Pole Counts a Expected Counts jsou prázdná."}
+
+::: {.table-scroll role="region" aria-label="Volby testu dobré shody" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Factor** | kategoriální proměnná, jejíž rozdělení testujeme | `volba` |
+| — | **Counts** a **Expected Counts** | jen pro data zadaná souhrnně: proměnná s četnostmi kategorií a s očekávanými četnostmi | prázdné |
+| 2 | **Test Values: Equal proportions** | nulová hypotéza se stejným podílem všech kategorií | zvolit (výchozí) |
+| — | **Custom expected proportions** | vlastní očekávané podíly, viz text níže | — |
+| 3 | **Descriptives** a **Confidence interval** | tabulka pozorovaných a očekávaných hodnot s intervalem spolehlivosti | zapnout, 95 % |
+| 4 | **Display: Proportions** | tabulka uvádí podíly místo četností (**Counts**) | Proportions |
+| 5 | **Descriptives plot** | sloupcový graf pozorovaných hodnot s intervaly | zapnout |
+
+: Volby analýzy Multinomial Test {#tbl-k11-12}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Pomlčka u volby **Counts** a **Expected Counts** znamená, že pole zůstávají prázdná, protože data obsahují jeden řádek na člověka. Volbu **Vovk-Sellke maximum p-ratio** kniha nevykládá.
+:::
+
+Přestože se analýza jmenuje **Multinomial Test**, hlavní tabulka obsahuje statistiku chí-kvadrát testu dobré shody z kapitoly 9 (obrázek [-@fig-jasp-multinom-vystup]). Hodnota $\mathrm{χ}^2=10{,}100$ se 3 stupni volnosti (počet kategorií minus 1) a *p*-hodnota 0,018 souhlasí s [výpočtem v kapitole 9](kapitola_09.qmd#sec-p-chi). Tabulka **Descriptives** pod ní ukazuje pro každou pozici pozorovaný podíl (**Observed**), podíl podle nulové hypotézy (**Expected: Multinomial**) a interval spolehlivosti pro pozorovaný podíl. Graf zobrazuje tytéž podíly jako sloupce s intervaly.
+
+![Test dobré shody pro zvolenou pozici vzorku: χ²(3) = 10,10, *p* = 0,018. Pravou pozici volilo 39 % lidí, levou 15 %.](../assets/chapter-11/multinom-vystup.svg){#fig-jasp-multinom-vystup fig-alt="Výstup Multinomial Test. Orámovaný řádek tabulky Multinomial Test: chí-kvadrát 10,100, df 3, p 0,018. Tabulka Descriptives: 1. zleva Observed 0,150, Expected 0,250, interval od 0,080 do 0,247; 2. zleva 0,200, 0,250, od 0,119 do 0,304; 3. zleva 0,263, 0,250, od 0,170 do 0,373; 4. zleva 0,388, 0,250, od 0,281 do 0,503. Poznámka pod tabulkou: intervaly vycházejí z nezávislých binomických rozdělení. Pod ní vodorovný sloupcový graf pozorovaných podílů s úsečkami intervalů. Poznámka vysvětluje, že Observed je podíl ve výběru a Expected podíl podle nulové hypotézy."}
+
+**Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že lidé volí všechny čtyři pozice se stejnou pravděpodobností. **Věcná interpretace:** vzorek vpravo (4. zleva) zvolilo 39 % lidí, vzorek vlevo jen 15 %, ačkoli všechny vzorky byly stejné. Volba tedy zřejmě závisela i na umístění. Jak připomíná [kapitola 9](kapitola_09.qmd#sec-dobra-shoda-meze), test sám neříká, které kategorie se od očekávání liší. K tomu slouží intervaly v tabulce **Descriptives**: hodnotu 0,25 nezahrnuje interval pro pravou a pro levou pozici. Jsou to opět Clopperovy–Pearsonovy intervaly, počítané pro každou kategorii zvlášť, a proto jsou o něco širší než Wilsonovy intervaly v kapitole 9. Pro pravou pozici vychází (0,281; 0,503) proti (0,29; 0,50), pro levou (0,080; 0,247) proti (0,09; 0,24).
+
+**Vlastní očekávané podíly.** Nulová hypotéza nemusí předpokládat stejné podíly. Zvolíte-li **Custom expected proportions (χ² test)**, objeví se tabulka se sloupcem **H₀ (a)** a řádkem pro každou kategorii (obrázek [-@fig-jasp-multinom-vlastni]). Do ní zapíšete očekávané podíly, například 0.2, 0.2, 0.3 a 0.3, nebo libovolná čísla ve stejném poměru, například 2, 2, 3 a 3. JASP každé číslo vydělí jejich součtem, takže výchozí hodnoty 1, 1, 1 a 1 znamenají podíly po 0,25. Ve výstupu se pak test i očekávané podíly označují **H₀ (a)**.
+
+![Vlastní očekávané podíly: tabulka vah kategorií v části Test Values.](../assets/chapter-11/multinom-vlastni.svg){#fig-jasp-multinom-vlastni fig-alt="Část Test Values panelu Multinomial Test. Orámována je zvolená možnost Custom expected proportions (χ² test) a tabulka se sloupci Row # a H₀ (a) s řádky 1. zleva až 4. zleva a hodnotou 1 v každém řádku. Vlevo jsou tlačítka Add Column, Delete Column a Reset. Poznámka uvádí, že jde o váhy kategorií, které JASP přepočte na podíly, takže 1, 1, 1, 1 znamená po 0,25."}
+
+### Sdělení výsledků {#sec-jasp-podil-sdeleni}
+
+Zprávy vycházejí z [ukázek v kapitole 9](kapitola_09.qmd#sec-ukazka-sdeleni-09). Interval pro podíl v ukázce je Wilsonův jako v kapitole 9; JASP jej nepočítá, spočítáte jej postupem z [kapitoly 9](kapitola_09.qmd#sec-wilson). Použijete-li interval z JASP, uveďte, že jde o Clopperův–Pearsonův interval.
+
+> Odlišný čaj poznalo 30 z 80 účastníků (37,5 %; 95% CI [27,7; 48,5] %, Wilsonův interval), častěji, než by odpovídalo hádání s pravděpodobností úspěchu 0,25 (přesný binomický test, *p* = 0,014).
+
+> Lidé nevolili všechny čtyři pozice stejně často, χ²(3, *N* = 80) = 10,10, *p* = 0,018. Vzorek na pravém kraji zvolilo 31 z 80 lidí (39 %), vzorek na levém kraji jen 12 (15 %), ačkoli všechny vzorky byly stejné.
+
+## Liší se podíl mezi skupinami? Dva podíly a kontingenční tabulky {#sec-jasp-dva-podily}
+
+Tento oddíl se vrací ke dvěma kategoriálním proměnným z [kapitoly 9](kapitola_09.qmd#sec-dva-podily). Ukazuje analýzu **Two Proportions** (dva podíly), tutéž otázku v kontingenční tabulce 2 × 2 a test ve větší tabulce s rezidui. Na závěr zkontroluje, zda se studenti, kteří na jednu otázku neodpověděli, neliší od ostatních.
+
+### Otázka a data {#sec-jasp-dva-podily-data}
+
+Otevřete soubor `06_dotaznik_studentu`. Dotazník vyplnilo 200 studentů (obrázek [-@fig-jasp-dotaznik-data]). Proměnná `pohlavi` rozlišuje ženy a muže, `rocnik` ročník studia (1. až 3. ročník, pořadová proměnná) a `stres`, zda student uvádí zvýšený stres (kód 1), nebo nízký (kód 0). Proměnná `strategie` zaznamenává strategii, kterou student při učení používá nejčastěji: opakované čtení, procvičování úloh, nebo vysvětlování druhým. Na tuto otázku neodpovědělo 20 studentů. Soubor spojuje dva příklady z kapitoly 9: pohlaví a stres z [oddílu o dvou podílech](kapitola_09.qmd#sec-dva-podily) a ročník a strategii ze cvičení 7 téže kapitoly.
+
+![Datová matice souboru 06_dotaznik_studentu. Všechny čtyři proměnné jsou kategoriální; tečka ve sloupci strategie znamená, že student na otázku neodpověděl.](../assets/chapter-11/dotaznik-data.svg){#fig-jasp-dotaznik-data fig-alt="Datová matice se sloupci id, pohlavi, rocnik, stres a strategie, prvních dvanáct řádků. V buňkách jsou popisky kategorií, například žena, 1. ročník, zvýšený, opakované čtení, a vpravo v buňce šedý kód. Orámované záhlaví má poznámku, že jde o kategorie s popisky a šedé číslo je kód. Orámované buňky strategie u studentů 2 a 9 obsahují tečku; poznámka vysvětluje, že student na otázku o strategii neodpověděl."}
+
+Postupně odpovíme na tři otázky:
+
+1. Liší se podíl studentů se zvýšeným stresem mezi ženami a muži?
+2. Liší se rozdělení strategií učení mezi ročníky?
+3. Liší se studenti, kteří strategii neuvedli, od ostatních?
+
+### Dva nezávislé podíly: Two Proportions {#sec-jasp-two-proportions}
+
+Analýza je v modulu **Classical Tests**, který jsme zapnuli v [oddílu o modulech](#sec-moduly). Zvolte **Classical Tests → Two Proportions** ve skupině **Proportions** (podíly), jak ukazuje obrázek [-@fig-jasp-dva-podily-nabidka].
+
+![Nabídka modulu Classical Tests: analýza Two Proportions.](../assets/chapter-11/dva-podily-nabidka.svg){#fig-jasp-dva-podily-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko Classical Tests otevřelo nabídku se skupinami Means, Proportions, Rates, Variances a Correlations. Ve skupině Proportions jsou položky One Proportion, Two Proportions a více než 2 Proportions; orámována je položka Two Proportions a poznámka se šipkou uvádí, že jde o dva nezávislé podíly."}
+
+Proměnnou `pohlavi` přesuňte do pole **Factor** (faktor), které určuje dvě porovnávané skupiny. Proměnnou `stres` přesuňte do pole **Successes** (úspěchy). JASP v každé skupině spočítá podíl případů s kódem 1, tedy podíl studentů se zvýšeným stresem. Slovo „úspěch“ zde jen označuje sledovanou kategorii, jako u [binomického rozdělení](kapitola_06.qmd#sec-binomicky-test).
+
+Pole **Successes** přijímá jen číselnou proměnnou. Proměnnou `stres` proto JASP pro tuto analýzu použije jako číselnou s hodnotami 0 a 1 a u jejího názvu ukáže ikonu s hvězdičkou (obrázek [-@fig-jasp-dva-podily-volby]). Úroveň měření v datech se tím nemění. Stejnou ikonu uvidíte vždy, když JASP v analýze použije proměnnou s jinou úrovní měření, než má v datové matici.
+
+![Volby analýzy Two Proportions; čísla odpovídají tabulce voleb.](../assets/chapter-11/dva-podily-volby.svg){#fig-jasp-dva-podily-volby fig-alt="Panel voleb Two Proportions. Číslované rámečky označují pole Factor s proměnnou pohlavi (1), pole Successes s proměnnou stres označenou ikonou s hvězdičkou (2), prázdné pole Sample Size (3), zvolenou alternativu Group 1 různé od Group 2 (4), zaškrtnutý χ² test (5), zaškrtnuté Confidence interval 95 procent, Relative risk a Odds ratio (6), zvolené zobrazení Proportions (7) a zaškrtnutou tabulku Descriptives s intervalem spolehlivosti 95 procent (8). Poznámka v seznamu proměnných uvádí, že úspěchem je kód 1 a hvězdička značí převod proměnné na číselnou."}
+
+::: {.table-scroll role="region" aria-label="Volby analýzy Two Proportions" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Factor** | proměnná se dvěma skupinami | `pohlavi` |
+| 2 | **Successes** | proměnná, v níž kód 1 označuje sledovanou kategorii | `stres` |
+| 3 | **Sample Size** | jen pro souhrnná data: velikost každé skupiny; pole **Successes** pak obsahuje počet úspěchů | prázdné |
+| 4 | **Alternative Hypothesis** | **Group 1 ≠ Group 2** je oboustranná alternativa, další dvě volby jsou jednostranné | ≠ (výchozí) |
+| 5 | **Tests: χ² test** | test shody dvou podílů | zapnuto (výchozí) |
+| — | **Fisher's exact test** | [Fisherův exaktní test](#sec-jasp-fisher) pro malé četnosti | vypnuto |
+| 6 | **Confidence interval**, **Relative risk**, **Odds ratio** | rozdíl podílů, poměr rizik a poměr šancí, každý s intervalem spolehlivosti | Confidence interval zapnuto (výchozí), další dvě zapnout; 95 % |
+| — | **Continuity correction** | Yatesova korekce; kniha ji nepoužívá | vypnuto |
+| 7 | **Display: Proportions** | tabulka uvádí podíly místo četností (**Counts**) | Proportions |
+| 8 | **Descriptives: Table** a **Confidence interval** | tabulka podílů ve skupinách s intervaly spolehlivosti | zapnout, 95 % |
+
+: Volby analýzy Two Proportions {#tbl-k11-13}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Volby **Vovk-Sellke maximum p-ratio** a **Plot** kniha nevykládá a nepotřebujeme je.
+:::
+
+Výstup (obrázek [-@fig-jasp-dva-podily-vystup]) má tři tabulky. Jejich položky shrnuje tabulka [-@tbl-k11-14]. Poznámka pod tabulkami „Group 1 = žena; Group 2 = muž“ říká, v jakém pořadí JASP skupiny porovnává: první skupinou je kategorie s nižším kódem. Rozdíl se proto počítá jako ženy minus muži a oba poměry jako ženy vůči mužům.
+
+![Výstup analýzy Two Proportions. Zvýšený stres uvádí 40 % žen a 30 % mužů; rozdíl 10 procentních bodů není statisticky významný.](../assets/chapter-11/dva-podily-vystup.svg){#fig-jasp-dva-podily-vystup fig-alt="Tři tabulky výstupu. Tabulka Descriptives (1): žena Observed 0,400, Sample size 100, interval od 0,303 do 0,503; muž 0,300, 100, od 0,212 do 0,400; poznámka, že jde o Clopperovy–Pearsonovy intervaly. Tabulka Test of Two Proportions (2): χ² 2,198, df 1, p 0,138. Tabulka Effect Sizes: Difference p1 minus p2 0,100, interval od minus 0,031 do 0,231 (3); Relative risk 1,333, od 0,908 do 1,957, a Odds ratio 1,556, od 0,866 do 2,794 (4). Poznámka v obrázku: Group 1 je žena, Group 2 muž, rozdíl a poměry jsou ženy vůči mužům."}
+
+::: {.table-scroll role="region" aria-label="Položky výstupu Two Proportions" tabindex="0"}
+
+| | Položka v JASP | Význam | Hodnota | Kapitola 9 |
+|---|---|---|---:|---|
+| 1 | **Observed** | podíl studentů se zvýšeným stresem ve skupině | 0,400; 0,300 | $p_1$, $p_2$ |
+| 1 | **Lower**, **Upper** | Clopperův–Pearsonův interval pro podíl každé skupiny | (0,303; 0,503); (0,212; 0,400) | Wilsonův interval (0,309; 0,498); (0,219; 0,396) |
+| 2 | **χ²**, **df**, **p** | test shody dvou podílů | 2,198; 1; 0,138 | $z=1{,}48$; $z^2=2{,}198$; *p* = 0,138 |
+| 3 | **Difference (p₁ − p₂)** | rozdíl podílů s Waldovým intervalem | 0,100 (−0,031; 0,231) | Newcombův interval (−0,03; 0,23) |
+| 4 | **Relative risk** | poměr rizik s intervalem | 1,333 (0,908; 1,957) | $0{,}40/0{,}30$ |
+| 4 | **Odds ratio** | poměr šancí s intervalem | 1,556 (0,866; 2,794) | $(0{,}40/0{,}60)/(0{,}30/0{,}70)$ |
+
+: Položky výstupu Two Proportions a jejich protějšky v kapitole 9 {#tbl-k11-14}
+
+:::
+
+**Podíly ve skupinách.** Zvýšený stres uvádí 40 % žen a 30 % mužů. Intervaly v tabulce **Descriptives** jsou Clopperovy–Pearsonovy, stejně jako u [binomického testu](#sec-jasp-binomicky); proto se mírně liší od Wilsonových intervalů z kapitoly 9.
+
+**Test.** JASP uvádí test ve tvaru statistiky chí-kvadrát. Hodnota 2,198 je druhou mocninou statistiky $z=1{,}48$ z [testu dvou podílů v kapitole 9](kapitola_09.qmd#sec-test-dvou-podilu) a *p*-hodnota 0,138 je stejná. **Rozhodnutí testu:** na hladině 0,05 nulovou hypotézu, že se populační podíly žen a mužů se zvýšeným stresem neliší, nezamítáme.
+
+**Rozdíl podílů.** Interval pro rozdíl v řádku **Difference** je Waldův, tedy „odhad ± 1,96 směrodatné chyby“. Kapitola 9 vysvětlila, proč dáváme přednost [Newcombovu intervalu](kapitola_09.qmd#sec-newcombe), který JASP nenabízí. Při 100 studentech v každé skupině a podílech daleko od 0 i od 1 se oba intervaly liší až na třetím desetinném místě: Waldův (−0,031; 0,231), Newcombův (−0,032; 0,227). U malých skupin nebo podílů blízkých 0 či 1 se mohou lišit výrazně. Ve zprávě proto uvádíme Newcombův interval spočítaný postupem z kapitoly 9, nebo výslovně napíšeme, že jde o Waldův interval.
+
+**Poměry.** Poměr rizik 1,33 znamená, že ženy uvádějí zvýšený stres 1,33krát častěji než muži. Poměr šancí je 1,56. Oba vycházejí z [kapitoly 9](kapitola_09.qmd#sec-pomer-rizik-sanci) a jejich intervaly spočítal JASP přibližným postupem z [nepovinného rozšíření](kapitola_09.qmd#rozsireni-intervaly-pomeru). Oba intervaly obsahují hodnotu 1, tedy shodné riziko i šance v obou skupinách, ve shodě s výsledkem testu.
+
+**Věcná interpretace:** ve výběru uvádí zvýšený stres o 10 procentních bodů více žen než mužů. S daty je ale slučitelný jak nulový rozdíl, tak rozdíl přibližně 23 bodů. Studie má pro rozdíl této velikosti malou přesnost.
+
+### Tatáž otázka v tabulce 2 × 2 {#sec-jasp-tabulka-2x2}
+
+Rozdíl dvou podílů lze posoudit také jako otázku nezávislosti pohlaví a stresu, jak ukázala [kapitola 9](kapitola_09.qmd#sec-ocekavane-tabulka). Zvolte **Frequencies → Contingency Tables**, přesuňte `pohlavi` do pole **Rows** a `stres` do pole **Columns**. Test **χ²** je zapnutý už ve výchozím stavu. V oddílu **Statistics** zaškrtněte navíc v části **Nominal** volbu **Phi and Cramer's V**. Očekávané četnosti a řádková procenta zapnete v oddílu **Cells** jako u [Fisherova testu](#sec-jasp-fisher-volby). Nejmenší očekávaná četnost je zde 35, takže se na test chí-kvadrát můžeme spolehnout.
+
+![Kontingenční tabulka pohlaví a stresu. Test nezávislosti vede ke stejné statistice i *p*-hodnotě jako test dvou podílů.](../assets/chapter-11/pohlavi-stres-tabulka.svg){#fig-jasp-pohlavi-stres-tabulka fig-alt="Výstup Contingency Tables. Tabulka pohlavi krát stres: žena 40 zvýšený a 60 nízký, celkem 100; muž 30 a 70, celkem 100; Total 70, 130 a 200. Tabulka Chi-Squared Tests s orámovaným řádkem χ² 2,198, df 1, p 0,138 a řádkem N 200; poznámka uvádí, že jde o stejné χ² jako v analýze Two Proportions. Orámovaná tabulka Nominal: Phi-coefficient 0,105 a Cramer's V 0,105, s poznámkou φ = V = 0,105."}
+
+Výstup na obrázku [-@fig-jasp-pohlavi-stres-tabulka] ukazuje, že statistika $\mathrm{χ}^2=2{,}198$ i *p*-hodnota 0,138 jsou stejné jako v analýze **Two Proportions**. V tabulce 2 × 2 je test nezávislosti a test shody dvou podílů tentýž test ([kapitola 9](kapitola_09.qmd#sec-ocekavane-tabulka)). Tabulka **Nominal** uvádí [koeficient φ](kapitola_09.qmd#sec-phi-v) $\sqrt{2{,}198/200}=0{,}105$; u tabulky 2 × 2 má Cramérovo *V* stejnou hodnotu. Řádek **N** připomíná, s kolika studenty analýza počítala.
+
+Zprávu sestavíme podle [ukázky v kapitole 9](kapitola_09.qmd#sec-ukazka-sdeleni-09). Interval pro rozdíl je Newcombův; JASP jej nepočítá, a proto jej převezmeme z [kapitoly 9](kapitola_09.qmd#sec-newcombe), kde je pro tato data spočítán:
+
+> Zvýšený stres uvádělo 40 ze 100 žen (40,0 %) a 30 ze 100 mužů (30,0 %). Rozdíl 10,0 procentního bodu (95% CI [−3,2; 22,7]) nebyl statisticky významný, χ²(1, *N* = 200) = 2,20, *p* = 0,138; poměr rizik byl 1,33 (95% CI [0,91; 1,96]).
+
+### Větší tabulka: ročník a strategie učení {#sec-jasp-nezavislost}
+
+Liší se rozdělení strategií učení mezi ročníky? Kapitola 9 chápala tuto otázku jako [test homogenity](kapitola_09.qmd#sec-nezavislost-homogenita), protože počty studentů v ročnících určila výzkumnice předem. Výpočet je stejný jako u testu nezávislosti. Nulová hypotéza tvrdí, že rozdělení strategií je v populacích studentů všech tří ročníků stejné.
+
+Vytvořte novou analýzu **Contingency Tables**. Proměnnou `rocnik` přesuňte do pole **Rows** a `strategie` do pole **Columns** (obrázek [-@fig-jasp-rocnik-strategie-promenne]). Proměnná `rocnik` je pořadová. Kontingenční tabulka ale pořadí kategorií nevyužívá, a JASP ji proto použije jako nominální; ukáže to opět ikona s hvězdičkou.
+
+![Contingency Tables: ročník v řádcích, strategie ve sloupcích.](../assets/chapter-11/rocnik-strategie-promenne.svg){#fig-jasp-rocnik-strategie-promenne fig-alt="Panel voleb Contingency Tables. Orámováno je pole Rows s proměnnou rocnik označenou ikonou s hvězdičkou (1) a pole Columns s proměnnou strategie (2); pole Counts a Layers jsou prázdná. Poznámka v seznamu proměnných vysvětluje, že pořadovou proměnnou rocnik JASP v tabulce použije jako nominální."}
+
+Volby v oddílech **Statistics** a **Cells** nastavte podle obrázku [-@fig-jasp-rocnik-strategie-volby] a tabulky [-@tbl-k11-15]. Oproti [Fisherovu testu](#sec-jasp-fisher-volby) ponecháme test chí-kvadrát a přidáme míru souvislosti a standardizovaná rezidua.
+
+![Volby tabulky 3 × 3: test chí-kvadrát, Cramérovo V, očekávané četnosti, standardizovaná rezidua a řádková procenta.](../assets/chapter-11/rocnik-strategie-volby.svg){#fig-jasp-rocnik-strategie-volby fig-alt="Rozbalené oddíly Statistics a Cells analýzy Contingency Tables. Číslované rámečky označují zaškrtnutou volbu χ² (1), zaškrtnutou volbu Phi and Cramer's V v části Nominal (2), zaškrtnutou volbu Expected v části Counts (3), zaškrtnutou volbu Standardized (adjusted Pearson) v části Residuals (4) a zaškrtnutou volbu Row v části Percentages (5). Zaškrtnuté jsou také Observed a Show totals; Odds ratio je vypnutý."}
+
+::: {.table-scroll role="region" aria-label="Volby kontingenční tabulky 3 × 3" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **χ²** | test chí-kvadrát | zapnuto (výchozí) |
+| 2 | **Nominal: Phi and Cramer's V** | koeficient φ a Cramérovo *V* | zapnout |
+| — | **Contingency coefficient**, **Lambda** | další míry souvislosti; kniha je nevykládá | vypnuto |
+| — | **Ordinal: Gamma**, **Kendall's tau-b** | míry souvislosti dvou pořadových proměnných; kniha je u tabulek nevykládá | vypnuto |
+| 3 | **Counts: Expected** | očekávané četnosti | zapnout |
+| — | **Residuals: Unstandardized**, **Pearson** | rozdíl $f-e$ a [Pearsonovo reziduum](kapitola_09.qmd#sec-pearson-upravena) | vypnuto |
+| 4 | **Residuals: Standardized (adjusted Pearson)** | standardizované reziduum z kapitoly 9 | zapnout |
+| 5 | **Percentages: Row** | řádková procenta | zapnout |
+
+: Volby analýzy Contingency Tables pro větší tabulku {#tbl-k11-15}
+
+:::
+
+Kontingenční tabulka (obrázek [-@fig-jasp-rocnik-strategie-tabulka]) má pro každý ročník čtyři řádky: pozorované četnosti, očekávané četnosti, řádková procenta a standardizovaná rezidua. Pozorované četnosti JASP vypisuje se třemi desetinnými místy, kdykoli jsou zapnuté očekávané četnosti; na hodnotách to nic nemění. Všechna čísla souhlasí s řešením cvičení 7 v [kapitole 9](kapitola_09.qmd#sec-cviceni-09).
+
+![Tabulka ročníku a strategie učení. V 1. ročníku převládá opakované čtení, ve 3. ročníku procvičování úloh; standardizovaná rezidua těchto buněk jsou v absolutní hodnotě větší než 2.](../assets/chapter-11/rocnik-strategie-tabulka.svg){#fig-jasp-rocnik-strategie-tabulka fig-alt="Kontingenční tabulka rocnik krát strategie se sloupci opakované čtení, procvičování úloh, vysvětlování druhým a Total. 1. ročník: Count 28, 14, 18 a 60; Expected count 20,667, 23,000, 16,333; % within row 46,667, 23,333 a 30,000 procent; Standardized residuals 2,440, minus 2,927 a 0,592. 2. ročník: 22, 25, 13; procenta 36,667, 41,667, 21,667; rezidua 0,444, 0,650, minus 1,184. 3. ročník: 12, 30, 18; procenta 20,000, 50,000, 30,000; rezidua minus 2,884, 2,276, 0,592. Total: 62, 69, 49, celkem 180. Orámovány jsou řádky reziduí 1. a 3. ročníku; poznámka uvádí, že reziduum větší než 2 v absolutní hodnotě znamená, že se četnost buňky výrazně liší od očekávané."}
+
+- **Řádková procenta** ukazují rozdělení strategií v každém ročníku. Opakované čtení uvádí 47 % studentů 1. ročníku, ale jen 20 % studentů 3. ročníku. Procvičování úloh naopak uvádí 23 % studentů 1. ročníku a 50 % studentů 3. ročníku. Vysvětlování druhým je ve všech ročnících podobně časté.
+- **Expected count** je ve všech řádcích stejný (20,667; 23,000; 16,333), protože v každém ročníku odpovědělo 60 studentů. Všechny očekávané četnosti jsou větší než 5.
+- **Standardized residuals** jsou [standardizovaná rezidua](kapitola_09.qmd#sec-pearson-upravena) z kapitoly 9. Volba **Pearson** by vypsala Pearsonova rezidua. Názvy se mezi programy liší, a proto se řídíme vzorcem, ne názvem. Největší jsou rezidua u opakovaného čtení a procvičování v 1. a 3. ročníku (2,44; −2,93; −2,88 a 2,28). Popisují stejný vzorec jako řádková procenta.
+
+![Test chí-kvadrát a míry souvislosti pro tabulku 3 × 3. Analýza počítala se 180 studenty; koeficient φ JASP u větší tabulky neuvádí.](../assets/chapter-11/rocnik-strategie-testy.svg){#fig-jasp-rocnik-strategie-testy fig-alt="Tabulka Chi-Squared Tests: χ² 13,169, df 4, p 0,010; orámovaný řádek N 180 s poznámkou, že 20 studentů bez odpovědi analýza vyřadila. Pod tabulkou poznámka, že korekce na spojitost je jen pro tabulky 2 × 2. Tabulka Nominal: orámovaný řádek Phi-coefficient s hodnotou NaN a horním indexem a, Cramer's V 0,191; poznámka a uvádí, že koeficient φ je k dispozici jen pro tabulky 2 × 2. Poznámka v obrázku: φ jen pro tabulku 2 × 2, zde čteme V."}
+
+Tabulka **Chi-Squared Tests** (obrázek [-@fig-jasp-rocnik-strategie-testy]) uvádí $\mathrm{χ}^2=13{,}169$ se $(3-1)(3-1)=4$ stupni volnosti a *p*-hodnotu 0,010. Řádek **N** ukazuje 180 studentů, nikoli 200: studenty, kteří strategii neuvedli, analýza vyřadila. Zda tím mohl vzniknout zkreslený soubor, prověříme v [následujícím pododdílu](#sec-jasp-chybejici-strategie). V tabulce **Nominal** je Cramérovo $V=\sqrt{13{,}169/(180\times2)}=0{,}19$. Místo koeficientu φ JASP vypíše **NaN** (*not a number*, „není číslo“) s poznámkou, že φ je určen jen pro tabulky 2 × 2.
+
+**Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že je rozdělení strategií ve všech ročnících stejné. **Věcná interpretace:** ve vyšších ročnících uvádí víc studentů procvičování úloh a méně opakované čtení; souvislost je slabá ($V=0{,}19$). Jde o různé studenty v různých ročnících. Data proto neukazují, že by jednotliví studenti strategii během studia měnili.
+
+::: {.callout-warning title="Častý omyl: označit buňky s reziduem nad 1,96 za významné"}
+Standardizované reziduum má při platnosti nulové hypotézy přibližně normované normální rozdělení. Svádí to prohlásit každou buňku s reziduem za ±1,96 za „statisticky významnou“. V tabulce 3 × 3 bychom tím ale provedli devět testů najednou a pravděpodobnost aspoň jednoho omylu by byla mnohem vyšší než 0,05 ([kapitola 9](kapitola_09.qmd#sec-pearson-upravena)). Správně: rezidua bez korekce pro více testů jen popisují, kde se tabulka od nulové hypotézy odchyluje nejvíc.
+:::
+
+### Liší se studenti, kteří strategii neuvedli? {#sec-jasp-chybejici-strategie}
+
+Strategii neuvedlo 20 z 200 studentů, tedy 10 %. Je jich příliš mnoho na to, abychom si jejich řádky prohlíželi jednotlivě. Podle [pravidla z oddílu o chybějících údajích](#sec-jasp-chybejici) proto vytvoříme proměnnou, která je od ostatních odliší, a obě skupiny porovnáme v ostatních proměnných.
+
+Postupem z [oddílu o vypočítaném sloupci](#sec-jasp-vypocet) vytvořte sloupec `chybi_strategie` s úrovní měření **Nominal** a se vzorcem (obrázek [-@fig-jasp-chybi-strategie-vypocet]):
+
+`ifelse(is.na(strategie), "chybí", "vyplněno")`
+
+Funkce `is.na` (*is not available*, „je nedostupné“) zjistí u každého studenta, zda údaj v proměnné `strategie` chybí. Funkce `ifelse` pak studentům s chybějícím údajem přiřadí „chybí“ a ostatním „vyplněno“.
+
+![Vypočítaný sloupec chybi_strategie: funkce is.na rozliší studenty s chybějící strategií.](../assets/chapter-11/chybi-strategie-vypocet.svg){#fig-jasp-chybi-strategie-vypocet fig-alt="Panel proměnné chybi_strategie nad datovou maticí. Číslované rámečky označují pole Name s hodnotou chybi_strategie, Column type Nominal a Computed type Computed with R code (1), vzorec ifelse(is.na(strategie), chybí, vyplněno) (2) a nový sloupec chybi_strategie v datové matici s hodnotou chybí u studentů 2 a 9 a vyplněno u ostatních (3). Poznámka vysvětluje, že is.na(strategie) platí, když údaj chybí, a ifelse pak dá chybí, jinak vyplněno."}
+
+Nyní vytvořte novou analýzu **Contingency Tables**. Do pole **Rows** přesuňte všechny tři proměnné, které chceme porovnat: `pohlavi`, `rocnik` a `stres`. Do pole **Columns** přesuňte `chybi_strategie` a v oddílu **Cells** zaškrtněte řádková procenta (obrázek [-@fig-jasp-chybi-strategie-promenne]). Pro každou proměnnou v poli **Rows** sestaví JASP samostatnou tabulku.
+
+![Kontrola chybění: tři proměnné v řádcích, proměnná chybění ve sloupcích a řádková procenta.](../assets/chapter-11/chybi-strategie-promenne.svg){#fig-jasp-chybi-strategie-promenne fig-alt="Panel voleb Contingency Tables. Číslované rámečky označují pole Rows s proměnnými pohlavi, rocnik a stres (1), pole Columns s proměnnou chybi_strategie (2) a zaškrtnutou volbu Row v části Percentages oddílu Cells (3). Expected je vypnutý. Poznámka v seznamu proměnných uvádí, že každá proměnná v Rows dá vlastní tabulku."}
+
+![Tabulka pohlaví a chybění strategie. Strategii neuvedlo 9 % žen a 11 % mužů.](../assets/chapter-11/chybi-strategie-vystup.svg){#fig-jasp-chybi-strategie-vystup fig-alt="Kontingenční tabulka pohlavi krát chybi_strategie s řádky Count a % within row. Žena: chybí 9, tedy 9 procent, vyplněno 91; muž: chybí 11, tedy 11 procent, vyplněno 89; Total: chybí 20, tedy 10 procent, vyplněno 180. Orámován je sloupec chybí. Pod tabulkou orámovaný řádek testu chí-kvadrát: hodnota 0,222, df 1, p 0,637, N 200. Poznámka se šipkou: strategii nevyplnilo 9 procent žen a 11 procent mužů."}
+
+Obrázek [-@fig-jasp-chybi-strategie-vystup] ukazuje první ze tří tabulek. Podíly studentů bez odpovědi ze všech tří tabulek shrnuje tabulka [-@tbl-k11-16].
+
+::: {.table-scroll role="region" aria-label="Podíl studentů, kteří neuvedli strategii" tabindex="0"}
+
+| Proměnná | Kategorie | Strategii neuvedlo | Podíl |
+|---|---|---:|---:|
+| Pohlaví | žena | 9 ze 100 | 9,0 % |
+| | muž | 11 ze 100 | 11,0 % |
+| Ročník | 1. ročník | 7 ze 67 | 10,4 % |
+| | 2. ročník | 7 ze 67 | 10,4 % |
+| | 3. ročník | 6 ze 66 | 9,1 % |
+| Stres | nízký | 15 ze 130 | 11,5 % |
+| | zvýšený | 5 ze 70 | 7,1 % |
+| Celkem | | 20 z 200 | 10,0 % |
+
+: Podíl studentů, kteří neuvedli strategii učení, podle pohlaví, ročníku a stresu {#tbl-k11-16}
+
+:::
+
+V každé kategorii neuvedlo strategii 7 až 12 % studentů. Největší rozdíl je u stresu: 11,5 % studentů s nízkým stresem proti 7,1 % studentů se zvýšeným stresem. Při dvaceti chybějících jde ale o rozdíl několika studentů. Testy chí-kvadrát ve výstupu vycházejí s *p*-hodnotami 0,637, 0,956 a 0,323. U tak malé skupiny by ale ani skutečný rozdíl spolehlivě neodhalily. Proto hodnotíme hlavně velikost rozdílů v podílech.
+
+Pro otázku ročníku a strategie je důležité, že podíl chybějících odpovědí je ve všech ročnících téměř stejný, kolem 10 %. Vyřazení dvaceti studentů proto nezměnilo zastoupení ročníků v analýze. Data ale nemohou ukázat, zda se tito studenti liší ve strategii samotné. Mohli to být například studenti, kteří žádnou převažující strategii nemají. Ve zprávě proto uvedeme počet studentů bez odpovědi a výsledek kontroly:
+
+> Rozdělení hlavních strategií učení se mezi ročníky lišilo, χ²(4, *N* = 180) = 13,17, *p* = 0,010, Cramérovo *V* = 0,19. Opakované čtení uvádělo 47 % studentů 1. ročníku, ale jen 20 % studentů 3. ročníku, procvičování úloh naopak 23 % a 50 %. Na otázku o strategii neodpovědělo 20 z 200 studentů (10 %); jejich podíl byl ve všech ročnících podobný (9–10 %), u žen a mužů činil 9 % a 11 % a u studentů s nízkým a zvýšeným stresem 12 % a 7 %.
+
+## Změnil se názor po kurzu? McNemarův test {#sec-jasp-mcnemar}
+
+Tento oddíl porovnává dva podíly u týchž lidí, jako [McNemarův test](kapitola_09.qmd#sec-mcnemar) v kapitole 9. Ukazuje, jak v JASP sestavit tabulku párových dat a proč v ní nečíst výchozí test. Přesný McNemarův test JASP v nabídce nemá. Provedeme jej proto binomickým testem na vypočítaném sloupci, podobně jako [znaménkový test](#sec-jasp-znamenkovy).
+
+### Otázka a data {#sec-jasp-mcnemar-data}
+
+Otevřete soubor `07_nazor_na_statistiku`. Šedesát čtyři studentů odpovědělo před kurzem statistiky na otázku „Bude pro mě statistika užitečná?“ (proměnná `pred`) a po kurzu na ni odpověděli znovu (`po`). Odpověď „ano“ má kód 1, „ne“ kód 0. Jde o data ze cvičení 11 [kapitoly 9](kapitola_09.qmd#sec-cviceni-09). Změnil se podíl studentů, kteří statistiku považují za užitečnou? Nulová hypotéza tvrdí, že je populační podíl odpovědí „ano“ před kurzem a po něm stejný.
+
+![Datová matice souboru 07_nazor_na_statistiku. Studenti 8 a 20 nevyplnili druhý dotazník.](../assets/chapter-11/nazor-data.svg){#fig-jasp-nazor-data fig-alt="Datová matice se sloupci id, pred a po, prvních dvacet řádků. V buňkách jsou popisky ano a ne se šedými kódy 1 a 0. Orámovány jsou řádky studentů 8 a 20, kteří mají ve sloupci pred ano a ve sloupci po tečku. Poznámky vysvětlují, že pred a po jsou odpovědi na otázku před kurzem a po něm a že tečka ve sloupci po znamená, že student nevyplnil druhý dotazník."}
+
+Čtyři studenti, 8, 20, 38 a 51, druhý dotazník nevyplnili; ve sloupci `po` mají tečku (obrázek [-@fig-jasp-nazor-data]). Chybí jen několik případů, a proto podle [pravidla z oddílu o chybějících údajích](#sec-jasp-chybejici) prohlédneme jejich řádky přímo. Všichni čtyři odpověděli před kurzem „ano“. Do McNemarova testu vstupují jen úplné dvojice ([kapitola 9](kapitola_09.qmd#sec-mcnemaruv-test)). Kdyby tito studenti po kurzu odpověděli opět „ano“, byli by v souhlasných dvojicích a výsledek testu by se nezměnil. Kdyby však někteří změnili názor na „ne“, byl by doklad o nárůstu podílu slabší. Závěr se proto týká jen 60 studentů, kteří vyplnili oba dotazníky.
+
+### Tabulka párových dat {#sec-jasp-mcnemar-tabulka}
+
+Zvolte **Frequencies → Contingency Tables**, přesuňte `pred` do pole **Rows** a `po` do pole **Columns**. JASP sestaví [tabulku párových dat](kapitola_09.qmd#sec-tabulka-prechodu) a ve výchozím stavu k ní vypíše test chí-kvadrát (obrázek [-@fig-jasp-nazor-omyl]).
+
+![Výchozí výstup tabulky párových dat. Statistika chí-kvadrát 18,761 patří testu nezávislosti, ne McNemarovu testu.](../assets/chapter-11/nazor-omyl.svg){#fig-jasp-nazor-omyl fig-alt="Výstup Contingency Tables. Tabulka pred krát po: ano–ano 25, ano–ne 3, ne–ano 11, ne–ne 21, Total 36 a 24, celkem 60. Orámovány jsou nesouhlasné dvojice 3 a 11 s poznámkou nesouhlasné dvojice 3 a 11. Tabulka Chi-Squared Tests: orámovaný řádek χ² 18,761, df 1, p menší než 0,001, N 60; poznámka uvádí, že jde o test nezávislosti, nikoli McNemarův test."}
+
+::: {.callout-warning title="Častý omyl: číst výchozí test jako McNemarův test"}
+Výstup tabulky párových dat obsahuje statistiku $\mathrm{χ}^2=18{,}761$ a $p<0{,}001$. Svádí to k závěru, že se názor po kurzu průkazně změnil. Jde ale o test nezávislosti: ten zkoumá, zda odpověď po kurzu souvisí s odpovědí před kurzem. U týchž studentů je taková souvislost téměř jistá a o změně podílu nic neříká ([kapitola 9](kapitola_09.qmd#sec-tabulka-prechodu)). Správně: test chí-kvadrát vypneme a změnu posoudíme binomickým testem nesouhlasných dvojic, jak ukazuje [další pododdíl](#sec-jasp-mcnemar-test).
+:::
+
+V oddílu **Statistics** proto zrušte zaškrtnutí **χ²**. V oddílu **Cells** zaškrtněte v části **Percentages** volbu **Total**, aby JASP vypsal procenta z celkového počtu dvojic (obrázek [-@fig-jasp-nazor-volby]).
+
+![Volby tabulky párových dat: bez testu chí-kvadrát, s procenty z celku.](../assets/chapter-11/nazor-volby.svg){#fig-jasp-nazor-volby fig-alt="Rozbalené oddíly Statistics a Cells analýzy Contingency Tables. Číslované rámečky označují nezaškrtnutou volbu χ² (1) a zaškrtnutou volbu Total v části Percentages (2). Zaškrtnuté jsou ještě Observed a Show totals, ostatní volby jsou vypnuté."}
+
+![Tabulka párových dat s procenty z celku. Názor změnilo 14 studentů: 11 z „ne“ na „ano“ a 3 opačně.](../assets/chapter-11/nazor-tabulka.svg){#fig-jasp-nazor-tabulka fig-alt="Kontingenční tabulka pred krát po s řádky Count a % of total. Ano před: 25 (41,667 procenta) ano po a 3 (5,000 procenta) ne po, celkem 28 (46,667 procenta). Ne před: 11 (18,333 procenta) a 21 (35,000 procenta), celkem 32 (53,333 procenta). Total: 36 (60,000 procenta) a 24 (40,000 procenta), celkem 60. Orámovány jsou nesouhlasné buňky 3 a 11."}
+
+Tabulka na obrázku [-@fig-jasp-nazor-tabulka] obsahuje 60 úplných dvojic. Řádek **Total** ukazuje ve sloupci **ano** podíl odpovědí „ano“ po kurzu, 60,0 %. Sloupec **Total** ukazuje v řádku **ano** podíl odpovědí „ano“ před kurzem, 46,7 %. Podíl tedy vzrostl o 13,3 procentního bodu. Tentýž rozdíl dostaneme z nesouhlasných dvojic: $(11-3)/60=0{,}133$, tedy 18,3 % minus 5,0 %. Souhlasné dvojice „ano–ano“ a „ne–ne“ přispívají do obou podílů stejně, a rozdíl proto neovlivní.
+
+### Přesný McNemarův test binomickým testem {#sec-jasp-mcnemar-test}
+
+Přesný McNemarův test je [binomický test](kapitola_09.qmd#sec-mcnemaruv-test) nesouhlasných dvojic s pravděpodobností 0,5. Potřebujeme proto proměnnou, která u každého studenta řekne, kterým směrem názor změnil. Postupem z [oddílu o vypočítaném sloupci](#sec-jasp-vypocet) vytvořte sloupec `zmena_nazoru` s úrovní měření **Nominal** a se vzorcem (obrázek [-@fig-jasp-zmena-nazoru]):
+
+`ifelse(po.scale > pred.scale, "z ne na ano", ifelse(po.scale < pred.scale, "z ano na ne", NA))`
+
+Vzorec má stejnou stavbu jako u [znaménkového testu](#sec-jasp-vypocet), jen místo dvou číselných skórů porovnává dvě odpovědi. Proměnné `pred` a `po` jsou nominální a JASP s nimi ve vzorci pracuje jako s kategoriemi. Porovnání „větší“ a „menší“ pro kategorie nemá smysl a vzorec by nedal použitelný výsledek. Přípona `.scale` za názvem proto proměnnou zpřístupní jako čísla, tedy jako kódy 0 a 1. Studenti se stejnou odpovědí před kurzem i po něm a studenti bez druhého dotazníku dostanou `NA`, tedy chybějící údaj.
+
+![Vypočítaný sloupec zmena_nazoru: směr změny názoru u každého studenta.](../assets/chapter-11/zmena-nazoru.svg){#fig-jasp-zmena-nazoru fig-alt="Panel proměnné zmena_nazoru nad datovou maticí. Číslované rámečky označují pole Name s hodnotou zmena_nazoru, Column type Nominal a Computed type Computed with R code (1), vzorec ifelse(po.scale > pred.scale, z ne na ano, ifelse(po.scale < pred.scale, z ano na ne, NA)) (2) a nový sloupec zmena_nazoru: u studenta 2 z ano na ne, u studentů 3 a 7 z ne na ano, u ostatních tečka (3). Poznámka vysvětluje, že po.scale a pred.scale jsou kódy 0 a 1 jako čísla, z ne na ano znamená po větší než pred, z ano na ne po menší než pred a jinak NA, tedy beze změny nebo chybí."}
+
+Pak spusťte **Frequencies → Binomial Test**. Do pole **Variables** přesuňte `zmena_nazoru`, do pole **Test value** napište 0.5 a zaškrtněte interval spolehlivosti jako u znaménkového testu; graf (**Descriptives plots**) tu nepotřebujeme (obrázek [-@fig-jasp-mcnemar-volby]).
+
+![Volby binomického testu pro přesný McNemarův test.](../assets/chapter-11/mcnemar-volby.svg){#fig-jasp-mcnemar-volby fig-alt="Panel voleb Binomial Test. Číslované rámečky označují proměnnou zmena_nazoru v poli Variables (1), pole Test value s hodnotou 0.5 (2), zvolenou alternativu různé od Test value (3) a zaškrtnuté Confidence interval s Interval 95 procent (4). Descriptives plots jsou vypnuté."}
+
+![Výsledek přesného McNemarova testu: 11 ze 14 změn bylo z „ne“ na „ano“, *p* = 0,057.](../assets/chapter-11/mcnemar-vystup.svg){#fig-jasp-mcnemar-vystup fig-alt="Tabulka Binomial Test pro proměnnou zmena_nazoru. Řádek z ano na ne: Counts 3, Total 14, Proportion 0,214, p 0,057, interval od 0,047 do 0,508. Řádek z ne na ano: 11, 14, 0,786, p 0,057, interval od 0,492 do 0,953. Orámovány jsou sloupce Counts a Total a sloupec p. Poznámka pod tabulkou: Proportions tested against value 0.5."}
+
+Výstup (obrázek [-@fig-jasp-mcnemar-vystup]) počítá jen se 14 studenty, kteří názor změnili. Ostatním vzorec přiřadil chybějící údaj, a analýza je proto vyřadila. Z nich 11 změnilo názor z „ne“ na „ano“ a 3 opačně. Oba řádky nesou stejnou informaci a mají stejnou *p*-hodnotu 0,057, stejně jako u znaménkového testu. Výsledek souhlasí s řešením cvičení 11 v [kapitole 9](kapitola_09.qmd#sec-cviceni-09). Interval spolehlivosti v tabulce se týká podílu změn „z ne na ano“ mezi čtrnácti studenty, kteří názor změnili, nikoli rozdílu podílů před kurzem a po něm. Do zprávy jej proto neuvádíme.
+
+**Rozhodnutí testu:** na hladině 0,05 nulovou hypotézu, že se podíl odpovědí „ano“ nezměnil, nezamítáme. **Věcná interpretace:** po kurzu považovalo statistiku za užitečnou o 13 procentních bodů více studentů. Názor změnilo 14 z 60 studentů, z toho 11 k lepšímu. Změn je ale jen 14, a proto je odhad nepřesný: data jsou slučitelná jak s nulovou změnou, tak s výrazným posunem názoru k lepšímu. Bez kontrolní skupiny by ani průkazná změna nedokládala, že ji způsobil kurz.
+
+### Sdělení výsledku {#sec-jasp-mcnemar-sdeleni}
+
+Podle [kapitoly 9](kapitola_09.qmd#sec-ukazka-sdeleni-09) uvedeme výslovně, že jde o přesný McNemarův test, a zmíníme i studenty, kteří vyplnili jen první dotazník:
+
+> Oba dotazníky vyplnilo 60 ze 64 studentů. Před kurzem považovalo statistiku za užitečnou 28 z nich (46,7 %), po kurzu 36 (60,0 %). Názor změnilo 14 studentů, 11 z nich z „ne“ na „ano“. Změna podílu nebyla podle přesného McNemarova testu statisticky významná (*p* = 0,057). Čtyři studenti, kteří druhý dotazník nevyplnili, před kurzem odpověděli „ano“.
+
+## Souvisí úzkost s výkonem? Korelace {#sec-jasp-korelace}
+
+Tento oddíl ukazuje korelační koeficienty z [kapitoly 10](kapitola_10.qmd#sec-otazka-korelace): Pearsonovo *r* s intervalem spolehlivosti, Spearmanův a Kendallův koeficient s bootstrapovým intervalem a korelační matici. Na závěr ukáže, jak chybějící údaje ovlivní, ze kterých studentů je který koeficient spočítán.
+
+### Otázka a data {#sec-jasp-korelace-data}
+
+Otevřete soubor `08_uzkost_a_vykon`. Čtyřicet studentů vyplnilo před testem dotazník úzkosti (proměnná `uzkost`, 10–40 bodů, vyšší hodnota znamená větší úzkost) a napsali test (`vykon`, 0–30 bodů). Ve druhé části dotazníku uvedli vnímaný stres (`stres`, 0–16 bodů) a kvalitu spánku (`spanek`, 1 = velmi špatná až 7 = velmi dobrá; pořadová proměnná). Druhou část nevyplnilo 10 studentů, kteří mají v obou jejích proměnných tečku. Data odpovídají příkladům z kapitoly 10; jejich spojení u týchž studentů je vytvořené pro tento soubor. Klademe dvě otázky:
+
+1. Souvisí úzkost před testem s výkonem v testu? Obě proměnné jsou číselné, a proto použijeme Pearsonovo *r*.
+2. Souvisí vnímaný stres s kvalitou spánku? Kvalita spánku je pořadová, a proto použijeme Spearmanův a Kendallův koeficient.
+
+### Pearsonovo *r* {#sec-jasp-pearson}
+
+Korelace najdete v nabídce **Regression → Correlation** ve skupině **Classical** (obrázek [-@fig-jasp-korelace-nabidka]). JASP je řadí k regresi, protože obě analýzy popisují vztah číselných proměnných.
+
+![Nabídka Regression: korelace.](../assets/chapter-11/korelace-nabidka.svg){#fig-jasp-korelace-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko Regression otevřelo nabídku se skupinou Classical (Correlation, Linear Regression, Logistic Regression, Generalized Linear Model) a skupinou Bayesian. Orámována je položka Correlation ve skupině Classical; poznámka se šipkou ji pojmenovává."}
+
+Proměnné `uzkost` a `vykon` přesuňte do pole **Variables**. JASP spočítá koeficient pro každou dvojici proměnných v tomto poli. Volby nastavte podle obrázku [-@fig-jasp-pearson-volby] a tabulky [-@tbl-k11-17].
+
+![Volby korelace pro Pearsonovo *r*; čísla odpovídají tabulce voleb.](../assets/chapter-11/pearson-volby.svg){#fig-jasp-pearson-volby fig-alt="Panel voleb Correlation. Číslované rámečky označují proměnné uzkost a vykon v poli Variables (1), zaškrtnuté Pearson's r (2), zaškrtnuté Display pairwise (3), zaškrtnuté Report significance (4), zaškrtnuté Confidence intervals s Interval 95 procent (5), zaškrtnuté Sample size (6), zvolenou alternativu Correlated (7) a zaškrtnuté Scatter plots (8). Volba From 1000 bootstraps je vypnutá."}
+
+::: {.table-scroll role="region" aria-label="Volby analýzy Correlation" tabindex="0"}
+
+| | Volba | Co dělá | Nastavení |
+|---|---|---|---|
+| 1 | **Variables** | proměnné; koeficient se spočítá pro každou jejich dvojici | `uzkost`, `vykon` |
+| — | **Partial out** | parciální korelace; kniha ji nevykládá | prázdné |
+| 2 | **Pearson's r** | Pearsonův korelační koeficient | zapnuto (výchozí) |
+| — | **Spearman's rho**, **Kendall's tau-b** | pořadové koeficienty, viz [další pododdíl](#sec-jasp-poradove) | vypnuto |
+| 3 | **Display pairwise** | výstup jako seznam dvojic místo matice | zapnuto (výchozí) |
+| 4 | **Report significance** | *p*-hodnota testu nulové korelace | zapnuto (výchozí) |
+| — | **Flag significant correlations** | hvězdičky u statisticky významných koeficientů | vypnuto |
+| 5 | **Confidence intervals**, **Interval** | interval spolehlivosti pro korelaci v populaci | zapnout, 95 % |
+| — | **From … bootstraps** | bootstrapový interval, viz [další pododdíl](#sec-jasp-poradove) | vypnuto |
+| — | **Effect size (Fisher's z)** | převedená korelace $z_r$ z [kapitoly 10](kapitola_10.qmd#sec-fisher-interval) | vypnuto |
+| — | **Covariance** | [výběrová kovariance](kapitola_10.qmd#sec-vyberova-kovariance) | vypnuto |
+| 6 | **Sample size** | počet studentů, z nichž je koeficient spočítán | zapnout |
+| 7 | **Alt. Hypothesis: Correlated** | oboustranná alternativa; **Correlated positively** a **negatively** jsou jednostranné | Correlated (výchozí) |
+| 8 | **Scatter plots** | bodový graf každé dvojice | zapnout |
+| — | **Densities for variables**, **Statistics**, **Confidence intervals**, **Prediction intervals** | doplňky bodového grafu, které nepotřebujeme | vypnuto |
+| — | **Heatmap** | korelační matice zobrazená barvami | vypnuto |
+
+: Volby analýzy Correlation {#tbl-k11-17}
+
+:::
+
+::: {.table-note}
+*Poznámka.* Volbu **Vovk-Sellke maximum p-ratio** a oddíl **Assumption Checks** kniha nevykládá. Oddíl **Options** obsahuje volbu vyřazení chybějících údajů, kterou ukážeme v [pododdílu o korelační matici](#sec-jasp-matice).
+:::
+
+![Výstup Pearsonova koeficientu: *r* = −0,523 u 40 studentů a bodový graf s přímkou.](../assets/chapter-11/pearson-vystup.svg){#fig-jasp-pearson-vystup fig-alt="Tabulka Pearson's Correlations s orámovaným řádkem uzkost–vykon: n 40, Pearson's r minus 0,523, p menší než 0,001, Lower 95% CI minus 0,718, Upper 95% CI minus 0,253. Pod ní bodový graf uzkost vs. vykon s osou uzkost od 10 do 40 a osou vykon od 5 do 30. Body klesají zleva doprava a prochází jimi klesající přímka. Poznámka se šipkou k přímce: přímka ukazuje lineární trend bodů."}
+
+Tabulka na obrázku [-@fig-jasp-pearson-vystup] uvádí počet studentů $n=40$, koeficient $r=-0{,}523$, *p*-hodnotu menší než 0,001 a 95% interval spolehlivosti (−0,718; −0,253). Interval JASP počítá přes [Fisherovu transformaci](kapitola_10.qmd#sec-fisher-interval) a všechna čísla souhlasí s kapitolou 10. *p*-hodnota patří testu nulové hypotézy $\mathrm{ρ}=0$ z [kapitoly 10](kapitola_10.qmd#sec-test-nulove). Stupně volnosti JASP nevypisuje; ve zprávě je uvedeme jako $n-2=38$.
+
+Bodový graf ukazuje body klesající zleva doprava. Přímka v grafu shrnuje lineární trend bodů; jak se počítá, kniha nevykládá. Dva páry studentů mají stejné hodnoty obou proměnných. JASP jejich body kreslí přes sebe, takže v grafu vidíme 38 bodů místo 40 ([kapitola 10](kapitola_10.qmd#sec-prekryvani-bodu)).
+
+**Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že úzkost a výkon v populaci nesouvisejí. **Věcná interpretace:** studenti s vyšší úzkostí před testem dosahovali v průměru nižšího výkonu. Souvislost je zřetelně záporná, ale interval ukazuje, že její velikost je odhadnuta jen hrubě. Jde o korelační studii, takže z ní nelze usuzovat, že úzkost výkon zhoršuje. Zprávu převezmeme z [kapitoly 10](kapitola_10.qmd#sec-tri-zpravy):
+
+> U 40 studentů souvisela vyšší úzkost před testem s nižším výkonem (Pearsonovo *r*(38) = −0,52; 95% CI [−0,72; −0,25], *p* < 0,001; interval spolehlivosti byl odhadnut pomocí Fisherovy transformace).
+
+### Spearmanův a Kendallův koeficient {#sec-jasp-poradove}
+
+Pro stres a kvalitu spánku vytvořte novou analýzu **Correlation** s proměnnými `stres` a `spanek` v poli **Variables**. Zrušte zaškrtnutí **Pearson's r**, zaškrtněte **Spearman's rho** a **Kendall's tau-b** a stejně jako u Pearsonova *r* také **Sample size** a **Scatter plots** (obrázek [-@fig-jasp-poradove-volby]). Kendallův koeficient je v JASP ve variantě $\mathrm{τ}_b$, která počítá se shodnými hodnotami ([kapitola 10](kapitola_10.qmd#sec-tau-b)).
+
+Interval spolehlivosti pro pořadové koeficienty získáme [bootstrapem](kapitola_10.qmd#sec-bootstrap). Zaškrtněte **Confidence intervals**, pod ním volbu **From** a do pole vedle ní napište počet bootstrapových výběrů 1999. JASP pak 1 999krát vylosuje s vracením studenty do nového výběru stejné velikosti a v každém výběru spočítá oba koeficienty. Meze intervalu jsou 2,5. a 97,5. percentil těchto hodnot, tedy [percentilový bootstrapový interval](kapitola_10.qmd#sec-percentilovy) z kapitoly 10. V naší verzi JASP zůstanou bez bootstrapu sloupce intervalu u pořadových koeficientů prázdné.
+
+![Volby korelace pro Spearmanův a Kendallův koeficient s bootstrapovým intervalem.](../assets/chapter-11/poradove-volby.svg){#fig-jasp-poradove-volby fig-alt="Panel voleb Correlation. Číslované rámečky označují proměnné stres a spanek v poli Variables, spanek s ikonou s hvězdičkou (1), zaškrtnuté Spearman's rho a Kendall's tau-b při vypnutém Pearson's r (2), zaškrtnuté Confidence intervals s Interval 95 procent a zaškrtnuté From 1999 bootstraps (3) a zaškrtnuté Scatter plots (4). Zaškrtnuté jsou také Display pairwise, Report significance a Sample size."}
+
+![Výstup pořadových koeficientů s bootstrapovými intervaly a bodový graf stresu a kvality spánku.](../assets/chapter-11/poradove-vystup.svg){#fig-jasp-poradove-vystup fig-alt="Tabulka Correlation Table pro dvojici stres–spanek, n 30. Orámovaná část Spearman: rho minus 0,480, p 0,007, interval od minus 0,740 do minus 0,129. Orámovaná část Kendall: tau B minus 0,384, p 0,007, interval od minus 0,620 do minus 0,110. Orámovaná poznámka: Confidence intervals based on 1999 bootstrap replicates. Pod tabulkou bodový graf stres vs. spanek s osou stres od 0 do 20 a osou spanek od 1 do 7 a s klesající přímkou. Poznámka se šipkou upozorňuje, že 30 studentů je zobrazeno jen 26 body, protože shodné dvojice hodnot splývají v jeden bod."}
+
+Výstup (obrázek [-@fig-jasp-poradove-vystup]) uvádí pro 30 studentů $r_s=-0{,}480$ a $\mathrm{τ}_b=-0{,}384$, stejně jako [kapitola 10](kapitola_10.qmd#sec-tri-koeficienty). Ostatních 10 studentů analýza vyřadila, protože druhou část dotazníku nevyplnili. Dvě čísla se ale od kapitoly 10 liší:
+
+- **Interval spolehlivosti.** JASP uvedl pro $r_s$ interval (−0,740; −0,129) a pro $\mathrm{τ}_b$ (−0,620; −0,110). V kapitole 10 vyšlo (−0,73; −0,13) a (−0,61; −0,10). Bootstrapové výběry jsou náhodné, a meze se proto mezi výpočty mírně liší ([kapitola 10](kapitola_10.qmd#sec-pocet-opakovani)). Rozdíly na druhém desetinném místě jsou proti šířce intervalu malé. Po každém přepočtu analýzy dostanete jiné, ale podobné meze. Ve zprávě proto vždy uvádíme počet bootstrapových výběrů.
+- ***p*-hodnota.** Kapitola 10 testovala pořadové koeficienty [permutačním testem](kapitola_10.qmd#sec-permutacni-test). JASP permutační test v této analýze nenabízí a *p*-hodnotu počítá přibližným postupem, který kniha nevykládá. Zde vychází 0,007 u obou koeficientů, blízko permutačním *p*-hodnotám 0,007 a 0,005. Ve zprávě uvedeme, který test jsme použili.
+
+Bodový graf má jen 26 bodů, ačkoli zobrazuje 30 studentů. Kvalita spánku nabývá jen hodnot 1 až 7, a čtyři dvojice studentů proto mají shodné hodnoty obou proměnných. JASP jejich body kreslí přes sebe. Kapitola 10 v takové situaci vyjádřila [počet studentů velikostí bodu](kapitola_10.qmd#sec-prekryvani-bodu).
+
+**Věcná interpretace:** studenti s vyšším vnímaným stresem uváděli spíš horší spánek. S daty je slučitelná záporná souvislost, jejíž velikost odhadujeme jen hrubě: $r_s$ od −0,13 do −0,74. Zpráva podle [kapitoly 10](kapitola_10.qmd#sec-tri-zpravy) s intervalem z JASP:
+
+> U 30 studentů souvisel vyšší vnímaný stres s horší kvalitou spánku (Spearmanovo $r_s$ = −0,48; 95% percentilový bootstrapový interval [−0,74; −0,13], 1 999 opakování; přibližný test nezávislosti, *p* = 0,007).
+
+### Korelační matice a vyřazení chybějících údajů {#sec-jasp-matice}
+
+Při více proměnných uvádíme [korelační matici](kapitola_10.qmd#sec-korelacni-matice). Vytvořte novou analýzu **Correlation** se všemi čtyřmi proměnnými v poli **Variables**. Zrušte zaškrtnutí **Display pairwise**, které je ve výchozím stavu zapnuté, a zaškrtněte **Sample size** (obrázek [-@fig-jasp-matice-volby]). JASP pak koeficienty uspořádá do matice a u každého uvede počet studentů. Proměnná `spanek` je pořadová a JASP ji pro Pearsonův koeficient použije jako číselnou; ukáže to ikona s hvězdičkou. Pro dvojice s kvalitou spánku proto čteme spíš Spearmanův koeficient, který lze zapnout ve stejné analýze. Soubor s řešením obsahuje oba.
+
+![Volby korelační matice čtyř proměnných.](../assets/chapter-11/matice-volby.svg){#fig-jasp-matice-volby fig-alt="Panel voleb Correlation. Číslované rámečky označují proměnné uzkost, vykon, stres a spanek v poli Variables (1), nezaškrtnutou volbu Display pairwise (2) a zaškrtnutou volbu Sample size (3). Zaškrtnuté jsou také Pearson's r a Report significance. Poznámka se šipkou k proměnné spanek uvádí, že hvězdička značí pořadovou proměnnou použitou jako číselnou."}
+
+![Korelační matice při vyřazení po dvojicích. Koeficient úzkosti a výkonu je spočítán ze 40 studentů, ostatní ze 30.](../assets/chapter-11/matice-vystup.svg){#fig-jasp-matice-vystup fig-alt="Tabulka Pearson's Correlations ve tvaru matice s řádky 1. uzkost, 2. vykon, 3. stres, 4. spanek a se sloupci uzkost, vykon, stres a spanek. U každé dvojice řádky n, Pearson's r a p-value. Vykon s uzkost: n 40, r minus 0,523, p menší než 0,001. Stres s uzkost: n 30, r 0,446, p 0,014; s vykon: n 30, r minus 0,240, p 0,201. Spanek s uzkost: n 30, r minus 0,232, p 0,217; s vykon: 30, 0,232, 0,217; se stres: 30, minus 0,561, p 0,001. Orámovány jsou n 40 u dvojice vykon–uzkost a řádek n 30 u proměnné stres. Poznámka: po dvojicích se každý koeficient počítá ze všech studentů s údaji v obou proměnných."}
+
+Řádky **n** v matici (obrázek [-@fig-jasp-matice-vystup]) ukazují, že koeficient úzkosti a výkonu je spočítán ze 40 studentů a všechny ostatní ze 30. JASP totiž ve výchozím stavu (volba **Exclude cases pairwise**) vyřazuje chybějící údaje **po dvojicích** (*pairwise*): každý koeficient počítá ze všech studentů, kteří mají údaje v obou jeho proměnných. Využije tak co nejvíc dat, ale jednotlivé koeficienty matice se mohou týkat různých skupin studentů.
+
+Druhou možnost nabízí oddíl **Options**, část **Missing Values** (chybějící hodnoty): volba **Exclude cases listwise** (obrázek [-@fig-jasp-listwise-volba]). Ta ponechá jen **úplné případy**, tedy studenty s údaji ve všech proměnných analýzy, a všechny koeficienty počítá z nich.
+
+![Oddíl Options: vyřazení úplných případů.](../assets/chapter-11/listwise-volba.svg){#fig-jasp-listwise-volba fig-alt="Rozbalený oddíl Options s částí Missing Values a dvěma možnostmi: Exclude cases pairwise a zvolená, orámovaná Exclude cases listwise (1). Poznámka vysvětluje, že listwise ponechá jen studenty s údaji ve všech proměnných analýzy."}
+
+![Korelační matice při vyřazení úplných případů. Všechny koeficienty jsou spočítány ze 30 studentů; korelace úzkosti a výkonu je silnější než ve 40 studentech.](../assets/chapter-11/listwise-vystup.svg){#fig-jasp-listwise-vystup fig-alt="Tabulka Pearson's Correlations ve tvaru matice při vyřazení úplných případů. U dvojice vykon–uzkost je orámováno n 30 a Pearson's r minus 0,598, p menší než 0,001. Ostatní hodnoty jsou stejné jako při vyřazení po dvojicích: stres s uzkost 0,446, s vykon minus 0,240; spanek s uzkost minus 0,232, s vykon 0,232, se stres minus 0,561, vždy n 30."}
+
+Při vyřazení úplných případů (obrázek [-@fig-jasp-listwise-vystup]) má každý koeficient $n=30$. Změnil se jen koeficient úzkosti a výkonu: místo −0,523 ze 40 studentů vychází −0,598 ze 30 studentů. Ostatní koeficienty byly spočítány ze stejných 30 studentů už předtím. Proč se korelace úzkosti a výkonu mezi oběma skupinami studentů liší, zjistíme v následujícím pododdílu.
+
+### Liší se studenti bez druhé části dotazníku? {#sec-jasp-chybejici-korelace}
+
+Druhou část dotazníku nevyplnilo 10 ze 40 studentů. Je jich víc, než abychom si jejich řádky prohlíželi jednotlivě. Stejně jako v [oddílu o kontingenčních tabulkách](#sec-jasp-chybejici-strategie) proto vytvoříme vypočítaný sloupec `chybi_stres` s úrovní měření **Nominal** a se vzorcem:
+
+`ifelse(is.na(stres), "chybí", "vyplněno")`
+
+Studenti bez druhé části mají prázdnou buňku u stresu i u kvality spánku, takže stačí kontrolovat jednu z obou proměnných. Pak spusťte **Descriptives → Descriptive Statistics** s proměnnými `uzkost` a `vykon` v poli **Variables** a s proměnnou `chybi_stres` v poli **Split** ([oddíl o popisných statistikách](#sec-jasp-descriptives)). Kdo chce porovnat i tvar rozdělení, zapne v oddílu **Customizable Plots** volbu **Boxplots**.
+
+![Úzkost a výkon studentů, kteří druhou část dotazníku nevyplnili (chybí), a ostatních (vyplněno). Úzkost mají obě skupiny podobnou, výkon nevyplnivší studenti v průměru vyšší.](../assets/chapter-11/chybi-stres-popis.svg){#fig-jasp-chybi-stres-popis fig-alt="Tabulka Descriptive Statistics se sloupci uzkost a vykon, každý rozdělený na chybí a vyplněno. Valid 10, 30, 10, 30; Missing 0. Mean: uzkost 23,300 a 23,667, vykon 21,500 a 18,367; Std. Deviation 4,855, 5,933, 4,882 a 4,642; Minimum 16, 11, 14 a 7; Maximum 33, 37, 30 a 27. Orámovány jsou průměry úzkosti a průměry výkonu; poznámka uvádí: úzkost podobná, výkon vyšší u chybějících."}
+
+Tabulka na obrázku [-@fig-jasp-chybi-stres-popis] ukazuje, že úzkost mají obě skupiny téměř stejnou: v průměru 23,3 a 23,7 bodu. Výkon však měli studenti, kteří druhou část nevyplnili, v průměru o 3,1 bodu vyšší (21,5 proti 18,4 bodu). Rozdíl odpovídá zhruba dvěma třetinám směrodatné odchylky výkonu. Při deseti studentech je jeho odhad nepřesný. Welchův *t*-test by vedl k *p*-hodnotě 0,096, ale u tak malé skupiny by ani skutečný rozdíl spolehlivě neodhalil.
+
+Co to znamená pro korelace?
+
+- **Úzkost a výkon.** Deset nevyplnivších studentů mělo při podobné úzkosti spíš vyšší výkon. Jejich body tak souvislost úzkosti a výkonu oslabují: bez nich je *r* = −0,60, s nimi −0,52. Na otázku, jak spolu souvisí úzkost a výkon všech 40 studentů, odpovídá koeficient ze všech 40 studentů. Proto jej uvádíme jako kapitola 10.
+- **Stres a kvalita spánku.** Tyto koeficienty popisují jen 30 studentů, kteří druhou část vyplnili, a ti měli v průměru horší výkon než ostatní. Jak by stres a spánek souvisely u zbývajících deseti, z dat nezjistíme.
+
+Ve zprávě proto u každého koeficientu uvádíme počet studentů. U korelační matice napíšeme, zda byly chybějící údaje vyřazeny po dvojicích, nebo celé případy. Uvedeme také, že 10 studentů druhou část nevyplnilo a že se od ostatních lišili výkonem.
+
+## Přehled anglických názvů v JASP {#sec-jasp-nazvy}
+
+Tabulka [-@tbl-k11-18] shrnuje nejčastější anglické názvy, se kterými se v kapitole setkáte, a odkazuje na oddíl, kde je jejich použití vysvětleno. Názvy jsou seřazené podle pořadí, ve kterém je kapitola zavádí.
+
+::: {.table-scroll role="region" aria-label="Anglické názvy v JASP" tabindex="0"}
+
+| Název v JASP | Význam | Oddíl |
+|---|---|---|
+| **Classical**, **Bayesian** | skupiny klasických a bayesovských postupů v nabídkách; kniha používá klasické | [Statistický program bez psaní příkazů](#sec-co-je-jasp) |
+| **Descriptives**, **T-Tests**, **Frequencies**, **Regression**, **Classical Tests** | nabídky popisných statistik, *t*-testů, analýz četností, regrese a korelace a modul klasických testů | [Zapnutí modulů](#sec-moduly) |
+| **Open**, **Save**, **Save As** | otevřít soubor, uložit, uložit jako | [Jak otevřít data, uložit práci a přenést výsledky?](#sec-jasp-soubory) |
+| **Export Results** | uložení celého výstupu do souboru | [Jak otevřít data, uložit práci a přenést výsledky?](#sec-jasp-soubory) |
+| **Preferences**, **Missing Value List** | nastavení programu, seznam kódů chybějících údajů | [Která nastavení zkontrolovat před prací?](#sec-jasp-nastaveni) |
+| **Column type**: **Nominal**, **Ordinal**, **Scale** | úroveň měření: nominální, pořadová, číselná | [Úroveň měření určuje, co analýza nabídne](#sec-jasp-uroven) |
+| **Name**, **Long name**, **Description** | krátký název, úplný název a popis proměnné | [Název, popis a popisky kategorií](#sec-jasp-metadata) |
+| **Label editor**, **Value**, **Label** | tabulka popisků kategorií: kód a jeho popisek | [Název, popis a popisky kategorií](#sec-jasp-metadata) |
+| **Valid**, **Missing** | počet platných a chybějících hodnot | [Chybějící údaje a vyřazené případy](#sec-jasp-chybejici) |
+| **Variables**, **Split** | proměnné analýzy; rozdělení výstupu podle skupin | [Popisné statistiky odděleně pro skupiny](#sec-jasp-descriptives) |
+| **Mean**, **Std. Deviation**, **Median**, **IQR**, **Skewness**, **Kurtosis** | průměr, směrodatná odchylka, medián, mezikvartilové rozpětí, šikmost, exces | [Popisné statistiky odděleně pro skupiny](#sec-jasp-descriptives) |
+| **Basic Plots**, **Q-Q plots**, **Theoretical quantiles** | základní grafy, Q–Q grafy, teoretické kvantily | [Histogram, krabicový graf a Q–Q graf](#sec-jasp-grafy) |
+| **Frequency**, **Percent**, **Valid Percent** | četnost, procento ze všech případů, procento z platných hodnot | [Tabulka četností kategoriální proměnné](#sec-jasp-cetnosti) |
+| **Test value** | testovaná hodnota z nulové hypotézy | [Jednovýběrový *t*-test](#sec-jasp-t-jeden-volby) |
+| **Alternative Hypothesis**, **Alt. Hypothesis** | alternativní hypotéza: oboustranná (≠) nebo jednostranná (>, <) | [Jednovýběrový *t*-test](#sec-jasp-t-jeden-volby) |
+| **Confidence interval**, **Lower**, **Upper** | interval spolehlivosti, jeho dolní a horní mez | [Jednovýběrový *t*-test](#sec-jasp-t-jeden-volby) |
+| **Effect size**, **Cohen's d** | velikost účinku, Cohenovo *d* | [Jednovýběrový *t*-test](#sec-jasp-t-jeden-volby) |
+| **df** | počet stupňů volnosti | [Jednovýběrový *t*-test](#sec-jasp-t-jeden-vystup) |
+| **Assumption Checks** | kontrola předpokladů: Q–Q graf reziduí a doplňkové testy | [Jednovýběrový *t*-test](#sec-jasp-t-jeden-predpoklady) |
+| **Contingency Tables**, **Rows**, **Columns** | kontingenční tabulka, proměnná v řádcích a ve sloupcích | [Fisherův exaktní test](#sec-jasp-fisher-volby) |
+| **Cells**: **Expected**, **Percentages** (**Row**, **Column**, **Total**) | očekávané četnosti; procenta z řádku, ze sloupce a z celku | [Fisherův exaktní test](#sec-jasp-fisher-volby) |
+| **Create Computed Column**, **Compute column** | vytvoření vypočítaného sloupce, spuštění výpočtu podle vzorce | [Nová proměnná výpočtem: rozdíl a jeho znaménko](#sec-jasp-vypocet) |
+| **Variable Pairs** | dvojice měření v párovém *t*-testu | [Párový *t*-test](#sec-jasp-parovy-volby) |
+| **Exclude cases per variable**, **pairwise**, **listwise** | vyřazení chybějících údajů pro každou proměnnou nebo dvojici zvlášť, nebo vyřazení celých případů | [Korelační matice a vyřazení chybějících údajů](#sec-jasp-matice) |
+| **Dependent Variables**, **Grouping Variable** | závisle proměnná a proměnná určující skupiny | [*t*-test pro dva nezávislé výběry](#sec-jasp-nezavisle-volby) |
+| **Student**, **Welch** | klasický a Welchův *t*-test | [*t*-test pro dva nezávislé výběry](#sec-jasp-nezavisle-volby) |
+| **Factor**, **Successes**, **Sample Size** | skupinová proměnná, proměnná s kódem 1 pro sledovanou kategorii, velikost skupin u souhrnných dat | [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions) |
+| **Relative risk**, **Odds ratio** | poměr rizik, poměr šancí | [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions) |
+| **Residuals: Standardized (adjusted Pearson)** | standardizovaná rezidua | [Větší tabulka: ročník a strategie učení](#sec-jasp-nezavislost) |
+| **NaN** | „není číslo“: hodnotu nelze spočítat | [Větší tabulka: ročník a strategie učení](#sec-jasp-nezavislost) |
+| **Pearson's r**, **Spearman's rho**, **Kendall's tau-b** | Pearsonův, Spearmanův a Kendallův korelační koeficient | [Pearsonovo *r*](#sec-jasp-pearson) |
+| **Display pairwise**, **Sample size** | výstup po dvojicích proměnných, počet případů u každého koeficientu | [Pearsonovo *r*](#sec-jasp-pearson) |
+| **From … bootstraps** | bootstrapový interval s daným počtem výběrů | [Spearmanův a Kendallův koeficient](#sec-jasp-poradove) |
+| **Note** | poznámka pod tabulkou výstupu | [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions) |
+
+: Anglické názvy v JASP a jejich význam {#tbl-k11-18 tbl-colwidths="[34,40,26]"}
+
+:::
+
+## Shrnutí {#sec-shrnuti-11}
+
+Hlavní myšlenky kapitoly s odkazy na jejich výklad:
+
+- JASP provádí analýzy výběrem z nabídek a zaškrtáváním voleb a výsledky přepočítá po každé změně. Soubor `.jasp` uchovává data i analýzy, takže práci lze kdykoli zkontrolovat a doplnit ([Co je JASP a jak vypadá jeho okno?](#sec-jasp-okno); [Jak otevřít data, uložit práci a přenést výsledky?](#sec-jasp-soubory)).
+- Úroveň měření rozhoduje o tom, jak analýzy s proměnnou zacházejí. Po otevření dat ji proto zkontrolujeme spolu s popisky kategorií a kódy chybění ([Úroveň měření určuje, co analýza nabídne](#sec-jasp-uroven); [Název, popis a popisky kategorií](#sec-jasp-metadata)).
+- Analýza vyřazuje případy s chybějícími údaji, a výsledek pak popisuje jen zbývající případy. Několik vyřazených případů prohlédneme přímo v datové matici. U většího počtu porovnáme pomocí proměnné vytvořené funkcí `is.na` případy s chybějícím údajem s ostatními ([Chybějící údaje a vyřazené případy](#sec-jasp-chybejici); [Liší se studenti, kteří strategii neuvedli?](#sec-jasp-chybejici-strategie); [Liší se studenti bez druhé části dotazníku?](#sec-jasp-chybejici-korelace)).
+- Vypočítaný sloupec vytvoří novou proměnnou podle vzorce, například rozdíl dvou měření nebo kategorii určenou funkcí `ifelse`. Na takové proměnné lze provést i testy, které JASP v nabídce nemá: znaménkový a přesný McNemarův test jako binomický test ([Nová proměnná výpočtem: rozdíl a jeho znaménko](#sec-jasp-vypocet); [Znaménkový test](#sec-jasp-znamenkovy); [Přesný McNemarův test binomickým testem](#sec-jasp-mcnemar-test)).
+- Ve výstupu najdeme hodnoty známé z výkladu. Některé údaje však JASP počítá jinak než kniha, například Clopperův–Pearsonův interval pro podíl, Waldův interval pro rozdíl podílů nebo přibližnou *p*-hodnotu pořadových koeficientů. Ve zprávě proto uvádíme, jakou metodu jsme použili ([Jeden podíl: binomický test](#sec-jasp-binomicky); [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions); [Spearmanův a Kendallův koeficient](#sec-jasp-poradove)).
+- Výchozí výstup nemusí odpovídat naší otázce. U tabulky párových dat je výchozí test chí-kvadrát testem nezávislosti, nikoli McNemarovým testem, a u binomického testu čteme řádek kategorie, o níž je nulová hypotéza ([Tabulka párových dat](#sec-jasp-mcnemar-tabulka); [Jeden podíl: binomický test](#sec-jasp-binomicky)).
+- Variantu *t*-testu volíme předem podle uspořádání studie. Shapirův–Wilkův a Leveneův test jsou jen doplňkem grafů a popisných statistik a o volbě postupu nerozhodují ([Histogram, krabicový graf a Q–Q graf](#sec-jasp-grafy); [Liší se pozornost dvou různých skupin? *t*-test pro dva nezávislé výběry](#sec-jasp-nezavisle)).
+
+## Cvičení {#sec-cviceni-11}
+
+Ke cvičením použijte datové soubory z tabulky [-@tbl-k11-01]. Soubory s řešením obsahují jen analýzy z výkladu kapitoly; postup a výsledky cvičení najdete v řešeních pod zadáním. Cvičení 7 lze vyřešit bez počítače, tvrzení si ale můžete ověřit v JASP.
+
+### 1. Jednostranný test: je úzkost vyšší než norma?
+
+Otevřete soubor `01_pilotni_studie`. Představte si, že autoři pilotní studie ještě před sběrem dat očekávali, že studenti budou mít zkouškovou úzkost vyšší, než je norma 20 bodů. Nižší úzkost by pro jejich otázku nebyla podstatná. Zvolili proto jednostranný test na hladině 0,05.
+
+a)  Zapište nulovou a alternativní hypotézu. Kterou volbu analýzy **One Sample T-Test** změníte oproti [oddílu o jednovýběrovém *t*-testu](#sec-jasp-t-jeden-volby)?
+b)  Proveďte test a uveďte *t*, počet stupňů volnosti a *p*-hodnotu. Proč se *p*-hodnota liší od oboustranného testu, a statistika *t* ne?
+c)  Jak se změnil interval spolehlivosti ve výstupu? Převeďte jej na interval pro populační průměr.
+d)  Kolegyně navrhuje: „Oboustranný test už jsme spočítali, ale jednostranný dá menší *p*-hodnotu, tak ho použijme.“ Co jí odpovíte?
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  $H_0{:}\ \mathrm{μ}\le20$, $H_1{:}\ \mathrm{μ}>20$; počítáme s hraniční hodnotou $\mathrm{μ}_0=20$ ([kapitola 6](kapitola_06.qmd#sec-smer-testu)). V části **Alternative Hypothesis** zvolíme **> Test value**. Pole **Test value** zůstává 20, ostatní volby nastavíme jako v oddílu o jednovýběrovém *t*-testu.
+
+b)  $t(19)=3{,}151$, stejně jako u oboustranného testu, protože statistika závisí jen na průměru, testované hodnotě a odhadu směrodatné chyby. *p*-hodnota je 0,003 (přesněji 0,0026), polovina oboustranné *p*-hodnoty 0,005. Výsledek leží ve směru alternativy a za stejně nebo více extrémní teď považujeme jen výsledky v pravém chvostu, ne v obou. **Rozhodnutí:** na hladině 0,05 zamítáme nulovou hypotézu. **Věcná interpretace:** průměrná úzkost studentů pilotní studie je vyšší než norma.
+
+c)  Interval je nyní [jednostranný s dolní mezí](kapitola_07.qmd#sec-jednostranny-a-interval). Pro rozdíl $\mathrm{μ}-20$ uvádí JASP dolní mez 0,993 a jako horní mez znak ∞: interval shora omezený není. Po přičtení 20 dostaneme interval pro průměr [20,99; ∞): s daty jsou slučitelné populační průměry od 20,99 bodu výš. Dolní mez leží výš než u oboustranného intervalu (0,74), protože celých 5 % nejistoty leží v jednom chvostu. Je stejná jako dolní mez 90% oboustranného intervalu.
+
+d)  Směr testu volíme předem podle výzkumné otázky, ne podle toho, co data ukázala. Kdybychom jednostranný test zvolili až po pohledu na výsledek, směr bychom vždy přizpůsobili datům. Pravděpodobnost chyby I. druhu by tak byla dvojnásobná, než udává hladina významnosti ([kapitola 6](kapitola_06.qmd#sec-smer-testu)). Pokud otázka zněla oboustranně, platí oboustranný test s *p*-hodnotou 0,005.
+:::
+
+### 2. Úroveň měření a nesmyslný průměr
+
+a)  Kolega v souboru `01_pilotni_studie` omylem nastavil proměnné `skupina` úroveň měření **Scale**. V analýze **Descriptive Statistics** pak u ní dostal průměr 1,500 a směrodatnou odchylku 0,513. Co tato čísla ve skutečnosti vyjadřují? Proč je nečteme jako průměr a variabilitu? Jak chybu opravíte?
+b)  Navrhněte úroveň měření v JASP pro tyto proměnné a zdůvodněte ji: `id` (pořadové číslo osoby), `rocnik` (1. až 3. ročník), `stres` v souboru `06_dotaznik_studentu` (nízký 0, zvýšený 1), `stres` v souboru `08_uzkost_a_vykon` (0–16 bodů) a `spanek` (kvalita spánku 1 až 7).
+c)  V analýze **Correlation** má proměnná `spanek` ikonu s hvězdičkou. Co ikona znamená? Změnila se tím úroveň měření v datech?
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  Kódy 1 (intervence) a 2 (kontrola) jen označují skupiny. Průměr 1,5 říká pouze to, že polovina studentů má kód 1 a polovina kód 2, tedy že jsou obě skupiny stejně velké; přehledněji to ukáže tabulka četností. Žádná „průměrná skupina 1,5“ neexistuje. Při jiných kódech, například 0 a 1, by vyšel jiný průměr i jiná směrodatná odchylka, ačkoli data by byla stejná. Opravíme to dvojklikem na záhlaví sloupce a volbou **Column type → Nominal** ([oddíl o úrovni měření](#sec-jasp-uroven)). Tabulka popisných statistik pak u proměnné vypíše jen počty **Valid** a **Missing** a četnosti skupin dá volba **Frequency tables** ([oddíl o tabulce četností](#sec-jasp-cetnosti)).
+
+b)  
+    - `id`: **Nominal**. Číslo jen rozlišuje řádky a jeho průměr ani pořadí nemají věcný význam.
+    - `rocnik`: **Ordinal**. Ročníky mají přirozené pořadí, ale nejsou to body na stupnici se stejnými jednotkami.
+    - `stres` v souboru `06_dotaznik_studentu`: **Nominal**. Proměnná má dvě kategorie. Ty sice mají pořadí, ale u dvou kategorií na něm v analýzách této kapitoly nezáleží; datový soubor ji vede jako nominální.
+    - `stres` v souboru `08_uzkost_a_vykon`: **Scale**. Jde o součet bodů dotazníku.
+    - `spanek`: **Ordinal**. Je to odpověď na jednu otázku se sedmi seřazenými kategoriemi; vzdálenosti mezi nimi nemusejí být stejné.
+
+c)  Ikona s hvězdičkou znamená, že JASP v této analýze použil proměnnou s jinou úrovní měření, než má v datové matici. Pole **Variables** analýzy **Correlation** přijímá číselné proměnné, a JASP proto použil kódy 1 až 7 jako čísla. Úroveň měření v datech se nezměnila. Spearmanovu a Kendallovu koeficientu to nevadí, protože pracují jen s pořadím hodnot. Pearsonovo *r* by ale kódy bralo jako stejně vzdálené body stupnice, a pro dvojice s kvalitou spánku proto čteme pořadové koeficienty ([oddíl o korelační matici](#sec-jasp-matice)).
+:::
+
+### 3. Dva podíly v malé pilotní studii
+
+V souboru `01_pilotni_studie` porovnejte podíl studentů se zlepšením ve skupině s intervencí a v kontrolní skupině analýzou **Two Proportions** ([oddíl o dvou nezávislých podílech](#sec-jasp-two-proportions)).
+
+a)  Kterou proměnnou přesunete do pole **Factor** a kterou do pole **Successes**? Co je v této analýze „úspěchem“ a která skupina je Group 1?
+b)  Zapněte vedle výchozího **χ² test** také **Fisher's exact test**. Jaké *p*-hodnoty oba testy dávají? Kterou použijete a proč?
+c)  Interval pro rozdíl podílů v tabulce **Effect Sizes** neobsahuje nulu, ale Fisherův test nulovou hypotézu na hladině 0,05 nezamítá. Jak to vysvětlíte?
+d)  Napište věcnou interpretaci výsledku.
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  Do pole **Factor** patří `skupina`, do pole **Successes** proměnná `zlepseni`. Úspěchem je kód 1, tedy zlepšení. U proměnné `zlepseni` se objeví ikona s hvězdičkou, protože ji JASP pro tuto analýzu použije jako číselnou. Group 1 je kategorie s nižším kódem, tedy intervence; rozdíl se počítá jako intervence minus kontrola.
+
+b)  Tabulka **Descriptives** uvádí podíly 0,800 (Clopperův–Pearsonův interval 0,444 až 0,975) a 0,300 (0,067 až 0,652). Test chí-kvadrát dává $\mathrm{χ}^2=5{,}051$ a *p* = 0,025, Fisherův exaktní test *p* = 0,070. Použijeme Fisherův test: dvě očekávané četnosti jsou 4,5, tedy pod 5, a aproximaci chí-kvadrát rozdělením proto nevěříme ([oddíl o Fisherově testu](#sec-jasp-fisher-vystup)). *p*-hodnota je stejná jako v kontingenční tabulce. **Rozhodnutí:** na hladině 0,05 nulovou hypotézu, že se populační podíly zlepšených neliší, nezamítáme.
+
+c)  Řádek **Difference** uvádí rozdíl 0,500 s Waldovým intervalem (0,123; 0,877). Waldův interval je u deseti studentů ve skupině nespolehlivý ([kapitola 9](kapitola_09.qmd#sec-newcombe)). Ani Newcombův interval (0,07; 0,74), spočítaný postupem z kapitoly 9, nulu neobsahuje. Interval a test ale vycházejí z odlišných výpočtů. U tak malých skupin se jejich rozhodnutí mohou rozejít, zvlášť když je výsledek blízko hranice, jako ve [cvičení 12 kapitoly 9](kapitola_09.qmd#sec-cviceni-09). Oba výsledky shodně ukazují, že rozdíl je odhadnut velmi nepřesně. Tabulka **Effect Sizes** obsahuje také poměr rizik 2,667 (0,985; 7,221) a poměr šancí 9,333 (1,193; 72,991). Se zapnutým Fisherovým testem k nim přibude podmíněný odhad poměru šancí 8,153 (0,882; 127,056), stejný jako v [kontingenční tabulce](#sec-jasp-fisher-vystup).
+
+d)  Například: „Zlepšilo se 8 z 10 studentů s intervencí a 3 z 10 kontrolních. Rozdíl je ve vzorku velký, ale velmi nepřesně odhadnutý a Fisherův exaktní test nulovou hypotézu na hladině 0,05 nezamítá (*p* = 0,070). Pilotní studie podporuje provedení větší studie, ne závěr o účinku intervence.“
+:::
+
+### 4. Test dobré shody s vlastními očekávanými podíly
+
+Podle dřívější studie volí lidé při ochutnávce častěji vzorky vpravo: 1. a 2. pozici zleva po 20 %, 3. a 4. pozici po 30 %. Jsou data souboru `05_ochutnavka_caje` s tímto rozdělením slučitelná? Testujte na hladině 0,05.
+
+a)  Jak zadáte očekávané podíly v analýze **Multinomial Test**?
+b)  Uveďte $\mathrm{χ}^2$, počet stupňů volnosti, *p*-hodnotu a rozhodnutí testu. Porovnejte pozorované a očekávané četnosti (v části **Display** zvolte **Counts**).
+c)  Dokazuje výsledek, že lidé volí pozice právě v poměru 20 : 20 : 30 : 30?
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  Proměnnou `volba` přesuneme do pole **Factor**. V části **Test Values** zvolíme **Custom expected proportions (χ² test)**. Do sloupce **H₀ (a)** pak zapíšeme do řádků 1. zleva až 4. zleva hodnoty 0.2, 0.2, 0.3 a 0.3, nebo stejně dobře 2, 2, 3 a 3 ([oddíl o testu dobré shody](#sec-jasp-dobra-shoda)). Je třeba zkontrolovat, že pořadí řádků odpovídá kategoriím.
+
+b)  Očekávané četnosti jsou $80\times0{,}2=16$, 16, $80\times0{,}3=24$ a 24, pozorované 12, 16, 21 a 31. Při volbě **Counts** v části **Display** (v nové analýze je výchozí, v analýze z výkladu ji přepněte z **Proportions**) je ukazuje tabulka **Descriptives** ve sloupcích **Observed** a **Expected: H₀ (a)**. Dosazením
+$$\mathrm{χ}^2=\frac{(12-16)^2}{16}+\frac{(16-16)^2}{16}+\frac{(21-24)^2}{24}+\frac{(31-24)^2}{24}=1+0+0{,}375+2{,}042=3{,}417$$
+se 3 stupni volnosti, *p* = 0,332. **Rozhodnutí:** na hladině 0,05 nulovou hypotézu nezamítáme. Největší odchylka je u pravé pozice: zvolilo ji 31 lidí, očekávali bychom 24.
+
+c)  Nedokazuje. Nezamítnutí jen říká, že data jsou s tímto rozdělením slučitelná. Slučitelná jsou ale i s mnoha jinými rozděleními, protože intervaly pro jednotlivé podíly jsou při 80 lidech široké. Rozdělení se stejnými podíly 25 % naproti tomu [test zamítl](#sec-jasp-dobra-shoda) (*p* = 0,018).
+:::
+
+### 5. Pohlaví a strategie učení
+
+Liší se rozdělení strategií učení mezi ženami a muži? Použijte soubor `06_dotaznik_studentu` a hladinu 0,05.
+
+a)  Jak nastavíte analýzu **Contingency Tables**?
+b)  Uveďte řádková procenta, výsledek testu a Cramérovo *V*. Lze se na test chí-kvadrát spolehnout?
+c)  Proč JASP místo koeficientu φ vypíše **NaN**?
+d)  S kolika studenty analýza počítala? Mohlo vyřazení studentů, kteří strategii neuvedli, zkreslit srovnání žen a mužů? Využijte tabulku [-@tbl-k11-16].
+e)  Napište zprávu o výsledku.
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  Do pole **Rows** přesuneme `pohlavi` (porovnávané skupiny), do pole **Columns** `strategie`. Test **χ²** je zapnutý ve výchozím stavu. V oddílu **Statistics** zaškrtneme **Phi and Cramer's V**, v oddílu **Cells** volby **Expected** a **Row** ([oddíl o větší tabulce](#sec-jasp-nezavislost)).
+
+b)  Ženy: opakované čtení 32 z 91 (35,2 %), procvičování úloh 33 (36,3 %), vysvětlování druhým 26 (28,6 %). Muži: 30 z 89 (33,7 %), 36 (40,4 %) a 23 (25,8 %). $\mathrm{χ}^2(2)=0{,}356$, *p* = 0,837, Cramérovo $V=\sqrt{0{,}356/(180\times1)}=0{,}04$. Nejmenší očekávaná četnost je $89\times49/180=24{,}2$, všechny jsou tedy větší než 5 a na test se spolehnout můžeme. **Rozhodnutí:** nulovou hypotézu, že je rozdělení strategií u žen a mužů stejné, nezamítáme. Podíly se ve vzorku liší nejvýš o 4 procentní body. Ani to ale neznamená, že jsou rozdělení v populaci stejná.
+
+c)  Tabulka má 2 řádky a 3 sloupce. Koeficient φ je v JASP určen jen pro tabulky 2 × 2; u větší tabulky čteme Cramérovo *V*.
+
+d)  Analýza počítala se 180 studenty, protože 20 studentů strategii neuvedlo. Podle tabulky [-@tbl-k11-16] neuvedlo strategii 9 % žen a 11 % mužů. Vyřazení proto zastoupení žen a mužů v analýze téměř nezměnilo. Zda se studenti bez odpovědi liší ve strategii samotné, z dat zjistit nelze.
+
+e)  Například: „Rozdělení hlavních strategií učení se mezi ženami a muži statisticky významně nelišilo, χ²(2, *N* = 180) = 0,36, *p* = 0,837, Cramérovo *V* = 0,04. Opakované čtení uvádělo 35 % žen a 34 % mužů, procvičování úloh 36 % a 40 %, vysvětlování druhým 29 % a 26 %. Strategii neuvedlo 9 ze 100 žen a 11 ze 100 mužů.“
+:::
+
+### 6. Pořadové koeficienty pro úzkost a výkon
+
+V souboru `08_uzkost_a_vykon` spočítejte pro proměnné `uzkost` a `vykon` Spearmanův a Kendallův koeficient s 95% bootstrapovým intervalem z 1 999 výběrů.
+
+a)  Uveďte počet studentů, oba koeficienty, *p*-hodnoty a intervaly. Proč se vaše meze intervalů mohou mírně lišit od řešení?
+b)  Porovnejte výsledky s Pearsonovým *r* = −0,523 z [oddílu o Pearsonově *r*](#sec-jasp-pearson). Proč vyšla tři různá čísla? Znamená menší absolutní hodnota $\mathrm{τ}_b$, že je souvislost slabší?
+c)  Napište zprávu pro Spearmanův koeficient.
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  Volby nastavíme jako v [oddílu o pořadových koeficientech](#sec-jasp-poradove), jen s proměnnými `uzkost` a `vykon`. Výsledky: $n=40$, $r_s=-0{,}555$ a $\mathrm{τ}_b=-0{,}417$, oba s *p* < 0,001. Bootstrapové intervaly vycházejí přibližně (−0,75; −0,28) pro $r_s$ a (−0,60; −0,22) pro $\mathrm{τ}_b$; v jednom výpočtu v JASP například (−0,754; −0,283) a (−0,596; −0,220). Bootstrapové výběry jsou náhodné, a meze se proto při každém přepočtu liší zhruba o setinu ([kapitola 10](kapitola_10.qmd#sec-pocet-opakovani)).
+
+b)  Každý koeficient vyjadřuje souvislost jinou veličinou: *r* lineární souvislost hodnot, $r_s$ korelaci pořadí a $\mathrm{τ}_b$ převahu souhlasně nebo opačně seřazených dvojic. $\mathrm{τ}_b$ vychází v absolutní hodnotě obvykle menší než $r_s$, ale souvislost tím nepodceňuje ([kapitola 10](kapitola_10.qmd#sec-tri-koeficienty)). Všechny tři koeficienty shodně ukazují střední zápornou souvislost. Body bodového grafu jsou rozptýleny kolem pomyslné přímky bez výrazně odlehlých bodů ([kapitola 10](kapitola_10.qmd#sec-tvary-souvislosti)), a proto stačí uvést Pearsonovo *r*. Pořadové koeficienty tu slouží jako kontrola.
+
+c)  Například: „U 40 studentů souvisela vyšší úzkost před testem s nižším výkonem (Spearmanovo $r_s$ = −0,55; 95% percentilový bootstrapový interval [−0,75; −0,28], 1 999 opakování; přibližný test nezávislosti, *p* < 0,001).“
+:::
+
+### 7. Co je na výkladu výstupu špatně?
+
+Rozhodněte, zda je tvrzení správné. Chybné tvrzení opravte.
+
+a)  „Tabulka párových dat názoru na statistiku (`07_nazor_na_statistiku`) ukázala $\mathrm{χ}^2=18{,}76$ a *p* < 0,001. Názor studentů se po kurzu průkazně změnil.“
+b)  „V binomickém testu ochutnávky čaje s testovanou hodnotou 0,25 vyšla v řádku **ne** *p*-hodnota menší než 0,001. Lidé tedy odlišný čaj poznávají mnohem lépe, než by odpovídalo hádání.“
+c)  „Interval (−0,031; 0,231) pro rozdíl podílů žen a mužů se zvýšeným stresem v analýze **Two Proportions** je Newcombův interval z kapitoly 9.“
+d)  „Všechny koeficienty korelační matice souboru `08_uzkost_a_vykon` jsou spočítány ze stejných 40 studentů.“
+e)  „Leveneův test změn pozornosti v souboru `04_trenink_pozornosti` vyšel *F*(1, 30) = 0,80, *p* = 0,378. Rozptyly změn jsou tedy v obou populacích shodné, a proto jsme správně zvolili klasický *t*-test.“
+f)  „Řádek **Kurtosis** v tabulce **Descriptive Statistics** obsahuje exces, a u normálního rozdělení v něm proto očekáváme hodnotu blízkou 0.“
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+a)  Chybné. Výchozí test v tabulce párových dat je test nezávislosti odpovědí před kurzem a po něm, ne test změny. Změnu posoudí přesný McNemarův test, tedy binomický test nesouhlasných dvojic: 11 změn z „ne“ na „ano“ proti 3 opačným, *p* = 0,057. Na hladině 0,05 nulovou hypotézu nezamítáme ([oddíl o McNemarově testu](#sec-jasp-mcnemar-tabulka)).
+
+b)  Chybné. Řádek **ne** testuje, zda podíl lidí, kteří čaj nepoznali, je 0,25. Naší otázce odpovídá řádek **ano**: čaj poznalo 30 z 80 lidí, *p* = 0,014. Lidé tedy čaj poznávají častěji, než by odpovídalo hádání, ale ne „mnohem lépe“: poznalo jej 37,5 % lidí a interval sahá jen do 49 % ([oddíl o binomickém testu](#sec-jasp-binomicky)).
+
+c)  Chybné. JASP uvádí Waldův interval. Newcombův interval z kapitoly 9 je (−0,032; 0,227). Při 100 studentech v každé skupině se oba téměř neliší, u malých skupin se ale mohou lišit výrazně ([oddíl o dvou podílech](#sec-jasp-two-proportions)).
+
+d)  Chybné. Při výchozím vyřazení po dvojicích je koeficient úzkosti a výkonu spočítán ze 40 studentů, ostatní koeficienty jen ze 30 studentů, kteří vyplnili druhou část dotazníku. Ze stejných 30 studentů by byly všechny koeficienty spočítány při vyřazení úplných případů (**Exclude cases listwise**); korelace úzkosti a výkonu by pak byla −0,598 ([oddíl o korelační matici](#sec-jasp-matice)).
+
+e)  Chybné ve dvou bodech. Nevýznamný Leveneův test shodu rozptylů nedokládá: směrodatné odchylky změn se ve výběru liší (6,82 a 5,73 bodu) a skupiny po 16 studentech by ani větší rozdíl spolehlivě neodhalily. Variantu *t*-testu navíc volíme předem podle uspořádání studie, ne podle předběžného testu ([kapitola 8](kapitola_08.qmd#sec-volba-varianty)). Skupiny jsou zde stejně velké, takže klasický test bylo možné zvolit předem; Welchův test dává stejné *p* = 0,376. Na volbě varianty tu tedy závěr nezávisí ([oddíl o porovnání změn](#sec-jasp-zmeny-test)).
+
+f)  Správné. JASP v řádku **Kurtosis** uvádí exces, tedy špičatost zmenšenou o 3, stejně jako excelová funkce KURT. U normálního rozdělení je exces 0; u malých výběrů ale výběrový exces kolísá ([oddíl o popisných statistikách](#sec-jasp-descriptives)).
+:::

@@ -20,6 +20,7 @@ souborech složky `docs/provoz/`.
 - [Export podkladů AI tutora](#export-ai-tutora)
 - [Interaktivní vizualizace](#interaktivni-vizualizace)
 - [Statistické aplikace](#statisticke-aplikace)
+- [Datasety JASP](#datasety-jasp) a [snímky JASP pro kapitolu 11](#snimky-jasp)
 - [Kontroly dokumentace, HTML a výpočtů](#kontroly-a-github)
 - [Obnova sešitů v Excelu](#obnova-sešitů-a-podkladů-kapitol-17)
 - [Publikování na GitHub Pages](#publikování-na-github-pages)
@@ -151,6 +152,45 @@ spočítá analýzy, uloží je a zavře. Přepínač `--hide` v této verzi kon
 viditelná. V tomto režimu JASP nepočítá vypočítané sloupce; generátor jejich hodnoty zapisuje
 předem a kontrola v R vzorce vyhodnocuje zvlášť. Řešení otevře jen stejná nebo novější verze JASP.
 Místní cestu, kterou JASP do souboru při ukládání zapíše, generátor po výpočtu odstraní sám.
+Od 2026-12-07 je na autorském počítači JASP 0.99.0 z instalátoru MSI (`C:\Program Files\JASP`); režim `--reseni`
+hledá balík z Microsoft Store a s touto instalací spuštěn nebyl. Sloupce, které kontrolují chybění (`is.na`),
+mají v deklaraci `vypocty` příznak `i_chybejici`, protože se vyhodnocují i u chybějícího vstupu.
+
+<a id="snimky-jasp"></a>
+
+## Snímky JASP pro kapitolu 11
+
+Obrázky kapitoly 11 jsou snímky okna JASP 0.99.0 se značkami ([R91](rozhodnuti/kapitola-11.md#r91-kapitola-11)).
+Vznikají ve dvou krocích. Surový snímek okna uloží do `tmp/jasp-snimky/<nazev>.png` skript
+`scripts/jasp-snimek.ps1`; ořez a značky (rámeček, šipka, číslo kroku, poznámka, zakrytí) deklaruje
+`scripts/kapitola_11-snimky.py` a zapíše z nich `assets/chapter-11/<nazev>.svg` s vloženým PNG.
+SVG se ukládají do Gitu, surové snímky v `tmp/` ne.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/jasp-snimek.ps1 -Nastav
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/jasp-snimek.ps1 -Nazev okno -Prekreslit
+py -I scripts/kapitola_11-snimky.py --jen okno
+py -I scripts/kapitola_11-snimky.py --check
+```
+
+- **Pořízení.** `-Nastav` nastaví stálou polohu a velikost okna. `-Prekreslit` vynutí překreslení rozhraní;
+  bez něj vrací zachycení okna při ovládání z jiného programu občas starší stav (např. nevybledlou tabulku
+  výstupu). `-Okno Popredi` zachytí dialog v popředí, `-Obrazovka` hlavní okno přímo z obrazovky.
+  Každý surový snímek před použitím prohlédněte.
+- **Úprava značek** nevyžaduje nový snímek: chybí-li PNG v `tmp/`, skript použije obrázek vložený v SVG
+  (ořez se pak měnit nesmí). `--check` ověří, že SVG odpovídají deklaracím a značky leží uvnitř obrázku.
+- **Soukromí.** Snímek nesmí ukázat jméno uživatele, osobní složky, seznam naposledy otevřených souborů ani
+  jiné aplikace. Datové soubory pro dialog Open otevírejte z neutrální složky; zbylé osobní položky
+  (např. složky v navigačním panelu dialogu) zakryje deklarace `Z`. Hotová SVG prohlédněte.
+- **Ukládání v JASP.** Při pořizování snímků neukládejte otevřené analýzy do datových souborů `data/jasp/*.jasp`
+  (dotaz na uložení odmítněte). Po uložení řešení spusťte `py -I scripts/jasp-datasety.py --ocistit`.
+  JASP 0.99.0 po **Export Results** a následném zavření souboru někdy ohlásí pád výpočetního jádra;
+  uložené soubory zůstanou v pořádku (ověřte je `--check`), program stačí ukončit a spustit znovu.
+- **Kontroly.** Čísla v textu, tabulkách a řešeních cvičení kapitoly ověřuje
+  `quarto/_verification/check-chapter-11.R` (nezávislý výpočet metod, které JASP používá, z dat exportovaných
+  `--csv`); shodu s řešeními `.jasp` hlídá `check-jasp.R`. Snímky, alternativní texty, odkazy ke stažení
+  a lightbox kontroluje `quarto/_verification/check-html.cjs`. Pro AI tutora registruje snímky jako schémata
+  bez dat `scripts/kapitola_11.R`.
 
 ## Kontroly a GitHub
 
@@ -199,6 +239,7 @@ Rscript --vanilla quarto/_verification/check-chapter-07.R
 Rscript --vanilla quarto/_verification/check-chapter-08.R
 Rscript --vanilla quarto/_verification/check-chapter-09.R
 Rscript --vanilla quarto/_verification/check-chapter-10.R
+Rscript --vanilla quarto/_verification/check-chapter-11.R
 Rscript --vanilla quarto/_verification/check-jasp.R
 ```
 

@@ -459,3 +459,9 @@ Při revizi kapitoly 10 podle [R84](../rozhodnuti/kapitola-10.md#r84-revize-kapi
 ## Aplikace Test jednoho průměru: nový podklad a externí citace — 2026-11-27
 
 Autor doplnil do `sources/ostatní zdroje/` článek Bonetta (2015); zmapován jako [D16](D16-bonett.md#d16) (11 stran PDF, otisk `9f83044d8cf4b6d9`). Inventář má nyní 53 souborů; ostatní soubory se znovu neporovnávaly. Vzorce 9, 11, 13 a 15 a příklad byly ověřeny na vykreslených stranách a přepočtem v R; dva nálezy (směrodatné odchylky označené jako rozptyly a interval rovnice 15 ve druhém desetinném místě) jsou v kartě. Pro diagnostiku normality aplikace cituje čtyři externí práce, které nebyly čteny v plném znění ([E11](E11-diagnostika-normality.md#e11-diagnostika-normality)); algoritmy převzaty z kódu R a balíčku qqplotr a ověřeny proti nim. Bibliografie ověřena v Crossref a v citacích R.
+
+<a id="jasp-docx-2026-12-07"></a>
+
+## Kapitola 11: autorský text o JASPu — 2026-12-07
+
+Autor doplnil do `sources/ostatní zdroje/` vlastní výukový text „2. Základy práce v JASPu.docx“; zmapován jako [D17](D17-jasp-docx.md#d17) (DOCX, otisk `e1f3445a050c3ac5`). Inventář má nyní 54 souborů; ostatní soubory se znovu neporovnávaly. Přečten celý text a výběrově dva z 22 obrázků. Kapitola 11 z textu přebírá osnovu úvodu, nastavení, práce s proměnnými a popisných statistik; rekódování, skóry, filtry a Likert grafy podle pokynu autora vynechává ([R91](../rozhodnuti/kapitola-11.md#r91-kapitola-11)). Tvrzení o volbách a výstupech se ověřují v nainstalovaném JASP; výsledky ověření jsou v kartě D17.

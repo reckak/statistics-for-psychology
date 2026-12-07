@@ -282,6 +282,39 @@ const server = http.createServer((req, res) => {
         await page.locator('#rozsireni-rozdeleni-p').screenshot({path:'tmp/verification/ch06-rozsireni-rozdeleni-p-desktop.png'});
         await pdistToggle.click();await pdist6.waitFor({state:'hidden'});
       }
+      if (file === 'quarto/kapitola_11.html') {
+        assert.equal(await solutions.count(),7,'Chapter 11 has seven exercise solutions');
+        assert.equal(await page.locator('merror').count(),0,'Chapter 11 mathematics parses');
+        const imgs11=page.locator('main img');
+        assert.equal(await imgs11.count(),94,'Chapter 11 has 94 annotated JASP screenshots');
+        assert.equal(await page.locator('main img:not(a.lightbox img)').count(),0,'Every chapter 11 screenshot opens in the lightbox');
+        for(const img of await imgs11.all()) {
+          if(await img.isVisible()) await img.scrollIntoViewIfNeeded();
+          assert(await img.evaluate(async el=>{ if(!el.complete) await el.decode().catch(()=>{}); return el.complete && el.naturalWidth>0; }));
+          assert((await img.getAttribute('alt')).length>30);
+          assert(/assets\/chapter-11\/[a-z0-9-]+\.svg$/.test(await img.getAttribute('src')),'Chapter 11 figures are the annotated SVG screenshots');
+        }
+        // Data and solution files are downloadable; the HTML outputs of the solutions are not published.
+        const jasp11=[...new Set(await page.locator('main a[href$=".jasp"]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))))];
+        assert.equal(jasp11.length,16,'Eight data files and eight solution files are linked');
+        for(const href of jasp11) {
+          const target=decodeURIComponent(new URL(href,base+file).pathname.slice(prefix.length));
+          assert(fs.existsSync(path.join(root,target)),`Downloadable JASP file ${target}`);
+        }
+        assert.equal(fs.readdirSync(path.join(root,'data/jasp/reseni')).filter(f=>!f.endsWith('.jasp')).length,0,'Only .jasp solution files are published');
+        for(const id of ['tbl-k11-01','tbl-k11-16','tbl-k11-18','sec-jasp-chybejici','sec-jasp-chybejici-strategie','sec-jasp-chybejici-korelace','sec-shrnuti-11','sec-cviceni-11']) assert.equal(await page.locator('#'+id).count(),1,`Chapter 11 element: ${id}`);
+        const lb11=page.locator('#fig-jasp-ttest1-volby a.lightbox');
+        await lb11.scrollIntoViewIfNeeded();
+        await lb11.click();
+        const lb11Img=page.locator('.glightbox-container .gslide.current img');
+        await lb11Img.waitFor();
+        assert((await lb11Img.getAttribute('src')).endsWith('ttest1-volby.svg'),'Lightbox opens the screenshot');
+        await page.waitForTimeout(600);
+        await page.screenshot({path:'tmp/verification/ch11-lightbox-desktop.png'});
+        await page.keyboard.press('Escape');
+        await page.locator('.glightbox-container').waitFor({state:'detached'});
+        for(const id of ['sec-jasp-okno','sec-jasp-t-jeden-volby','sec-jasp-chybejici-strategie','sec-jasp-matice']) await page.locator('#'+id).screenshot({path:`tmp/verification/ch11-${id}-desktop.png`});
+      }
       if (file === 'quarto/kapitola_10.html') {
         assert.equal(await solutions.count(),18,'Chapter 10 has sixteen core and two optional exercise solutions');
         assert.equal(await page.locator('merror').count(),0,'Chapter 10 mathematics parses');
@@ -714,7 +747,7 @@ const server = http.createServer((req, res) => {
     assert.match(await groups.nth(1).innerText(),/Interaktivní vizualizace/);
     assert.match(await groups.nth(2).innerText(),/Statistické aplikace/);
     assert.match(await groups.nth(3).innerText(),/Literatura a přehledy/);
-    assert.equal(await groups.nth(0).locator('a.sidebar-item-text[href]').count(),10);
+    assert.equal(await groups.nth(0).locator('a.sidebar-item-text[href]').count(),11);
     assert.deepEqual((await groups.nth(1).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Co s rozdělením udělá posun a změna jednotek','Plochy pod normální křivkou','Co znamená pozitivní výsledek testu','Pravděpodobnost počtu úspěchů','Výběrové rozdělení průměru','Na čem závisí statistická síla','Jak se t-rozdělení liší od normovaného normálního','Jak často interval spolehlivosti zachytí populační průměr','Jak spolu souvisí interval spolehlivosti a p-hodnota','Kdy párování zpřesní odhad průměrného rozdílu','Co znamená rozdíl o d směrodatných odchylek','Co prozradí dva intervaly vedle sebe o rozdílu průměrů','Proč odhadujeme podíl Wilsonovým intervalem','Jak daleko je tabulka četností od nezávislosti','Co říkají rozdíl podílů, poměr rizik a poměr šancí o téže tabulce','Jak tvar mraku bodů souvisí s korelačním koeficientem']);
     assert.deepEqual((await groups.nth(2).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Test jednoho podílu','Test dvou podílů','Test jednoho průměru']);
     assert.equal(await groups.nth(3).locator('a.sidebar-item-text[href]').count(),4);
