@@ -203,17 +203,24 @@ jednou a ve správném pořadí, žádné číslice ani nezpracované značky,
 kódování UTF-8 bez BOM s konci řádků LF. Mezi nově použitými slovy je
 jediné se skupinou di/ti/ni/dí/tí/ní, „znění“, s měkkou výslovností,
 a proto bez přepisu. Kouenovo dé a Velčův test používají přepisy
-ze slovníku výše. Nezměněné věty úseku si ponechávají přepisy se
-spojovníkem (té-test, pé-hodnota, es-dé, sí-aj, á-pé-á) jako zbytek
-scénáře z 2026-11-17. Před případnou novou syntézou je třeba je převést
-na nulovou mezeru podle
-[doplnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01-bez-spojovniku).
+ze slovníku výše.
+
+Následně byly na pokyn autora v celém scénáři nahrazeny spojovníky
+uvnitř výslovnostních přepisů znakem U+200B podle
+[doplnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01-bez-spojovniku):
+42 výskytů ve tvarech té​test, té​rozdělení, té​postup, pé​hodnota,
+kvé​kvé​graf, té​tečka​dyst​tečka​dva​té, es​dé, sí​aj a á​pé​á.
+Spojovník u částice „-li“ (například „Je-li“) je běžný pravopis,
+nikoli výslovnostní přepis, a zůstal stejně jako ve scénáři kapitoly 10.
+Ve scénáři nezůstal jiný spojovník; délka textu, hranice úseků i počty
+slov se nezměnily. Tabulka slovníku výše zachovává zápis z 2026-11-17;
+aktuální zápis s U+200B uvádí manifest.
 
 [Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json)
 uvádí nový otisk scénáře, počty slov a znaků a hranici úseku snímku 31.
 Záznam `revisions` obsahuje předchozí otisk a otisky podkladů této
-revize; záznam `audio.script_revised_after_audio` uvádí, že úsek
-snímku 31 v místní nahrávce MP3 odpovídá předchozímu znění. Nahrávka
+revize i převodu spojovníků; záznam `audio.script_revised_after_audio`
+uvádí, že místní nahrávka MP3 odpovídá předchozímu znění. Nahrávka
 nebyla změněna. Původní otisky PPTX a DOCX v oddílu `sources` popisují
 stav podkladů z 2026-11-17, od něhož se oba soubory liší už po autorských
 úpravách z 2026-11-27. Před případnou novou syntézou je proto třeba

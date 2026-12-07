@@ -1,7 +1,7 @@
 {
   "date": "2026-11-17",
   "script": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt",
-  "script_sha256": "81ed5ba795507c54018b21170740b386449e5579c793a50967cc726b5bd016c2",
+  "script_sha256": "402f767e0ffb5f86745309a7ab42d3b88d8ebe28733b7b5daa3acb0accc05706",
   "encoding": "UTF-8",
   "word_count": 5030,
   "character_count": 34926,
@@ -400,15 +400,15 @@
     },
     {
       "term": "t-test, t-rozdělení",
-      "tts": "té-test, té-rozdělení",
-      "origin": "Mluvené názvy značek se spojovníkem.",
+      "tts": "té​test, té​rozdělení",
+      "origin": "Mluvené názvy značek se spojovníkem. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
       "text_checked": true,
       "listening_checked": false
     },
     {
       "term": "p-hodnota, Q–Q graf",
-      "tts": "pé-hodnota, kvé-kvé-graf",
-      "origin": "Mluvené názvy značek se spojovníkem.",
+      "tts": "pé​hodnota, kvé​kvé​graf",
+      "origin": "Mluvené názvy značek se spojovníkem. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
       "text_checked": true,
       "listening_checked": false
     },
@@ -421,15 +421,15 @@
     },
     {
       "term": "T.DIST.2T",
-      "tts": "té-tečka-dyst-tečka-dva-té",
-      "origin": "Projektové pravidlo pro Excel.",
+      "tts": "té​tečka​dyst​tečka​dva​té",
+      "origin": "Projektové pravidlo pro Excel. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
       "text_checked": true,
       "listening_checked": false
     },
     {
       "term": "M, SD, CI, APA",
-      "tts": "em, es-dé, sí-aj, á-pé-á",
-      "origin": "Mluvené zkratky v ukázce reportování.",
+      "tts": "em, es​dé, sí​aj, á​pé​á",
+      "origin": "Mluvené zkratky v ukázce reportování. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
       "text_checked": true,
       "listening_checked": false
     },
@@ -1133,7 +1133,7 @@
         31
       ],
       "audio_matches_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
-      "note": "Nahrávka nebyla znovu vytvořena; úsek snímku 31 v MP3 odpovídá předchozímu znění scénáře."
+      "note": "Nahrávka nebyla znovu vytvořena; úsek snímku 31 v MP3 odpovídá předchozímu znění scénáře. Po převodu spojovníků na U+200B se od nahrávky liší také zápis výslovnostních přepisů ve všech úsecích."
     }
   },
   "previous_attempts": [
@@ -1187,6 +1187,17 @@
         "required_pronunciations_applied": true,
         "hyphenated_transcriptions_kept_as_in_rest_of_script": true
       },
+      "synthesis_performed": false,
+      "listening_performed": false
+    },
+    {
+      "date": "2026-12-07",
+      "slides": "all",
+      "previous_script_sha256": "81ed5ba795507c54018b21170740b386449e5579c793a50967cc726b5bd016c2",
+      "reason": "Spojovníky uvnitř výslovnostních přepisů nahrazeny znakem U+200B podle doplnění R53 z 2026-12-01; spojovník u částice -li ponechán.",
+      "requested_by_author": true,
+      "hyphens_replaced": 42,
+      "offsets_and_word_counts_unchanged": true,
       "synthesis_performed": false,
       "listening_performed": false
     }
