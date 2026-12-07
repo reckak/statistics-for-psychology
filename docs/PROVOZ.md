@@ -119,6 +119,39 @@ které proti R ověřují skripty `scripts/app-<tema>.R` a `node scripts/check-s
 Moduly, závislosti R a obnovu referenčních hodnot popisuje [návod
 k vizualizacím a aplikacím](provoz/vizualizace-a-aplikace.md#statisticke-aplikace).
 
+<a id="datasety-jasp"></a>
+
+## Datasety JASP
+
+Soubory `data/jasp/` sestavuje z vydaných sešitů kapitol 7–10 skript, kterému stačí
+standardní knihovna Pythonu; obsah popisuje [přehled dat](DATA.md#datasety-jasp).
+Po změně některého z těchto sešitů spusťte všechny kroky:
+
+```powershell
+py -I scripts/jasp-datasety.py
+py -I scripts/jasp-datasety.py --check
+Rscript --vanilla quarto/_verification/check-jasp.R
+```
+
+Řešení v `data/jasp/reseni/` autor upravuje přímo v JASP a vedle nich ukládá výstup analýz
+(`.html`). JASP při každém uložení zapíše do souboru místní cestu, proto po uložení spusťte:
+
+```powershell
+py -I scripts/jasp-datasety.py --ocistit
+```
+
+`--check` pak hlídá, že řešení i výstupy `.html` cestu neobsahují, že v řešeních zůstaly
+analýzy z generátoru (další analýzy a změněné titulky jsou dovoleny) a že data souhlasí se sešity.
+Po změně sešitů kapitol 7–10 je nutné řešení sestavit znovu a ruční úpravy zopakovat:
+`--reseni --prepsat` (bez `--prepsat` generátor existující řešení nepřepíše).
+
+`--jen názvy` omezí sestavení na uvedené datasety. `--reseni` vyžaduje JASP z Microsoft Store
+(ověřeno 0.99.10) bez jiného spuštěného okna JASP: program se pro každý soubor sám otevře,
+spočítá analýzy, uloží je a zavře. Přepínač `--hide` v této verzi končí pádem, proto jsou okna
+viditelná. V tomto režimu JASP nepočítá vypočítané sloupce; generátor jejich hodnoty zapisuje
+předem a kontrola v R vzorce vyhodnocuje zvlášť. Řešení otevře jen stejná nebo novější verze JASP.
+Místní cestu, kterou JASP do souboru při ukládání zapíše, generátor po výpočtu odstraní sám.
+
 ## Kontroly a GitHub
 
 Odkazy autorských map, registru rozhodnutí i tematických dokladů, kořenového
@@ -166,6 +199,7 @@ Rscript --vanilla quarto/_verification/check-chapter-07.R
 Rscript --vanilla quarto/_verification/check-chapter-08.R
 Rscript --vanilla quarto/_verification/check-chapter-09.R
 Rscript --vanilla quarto/_verification/check-chapter-10.R
+Rscript --vanilla quarto/_verification/check-jasp.R
 ```
 
 Ověření chování chybějících hodnot v instalovaném desktopovém Excelu pro Windows zajišťuje samostatný skript `quarto/_verification/check-excel.ps1`. Sešit druhé kapitoly ověřuje `quarto/_verification/check-chapter-02-excel.ps1` v samostatné skryté instanci Excelu. Kontroluje české vzorce, přesnost výsledků, všech 180 vstupních buněk a přepočet grafů při změně dat; změny z kontrol neukládá. Rozsah a výsledky provedených kontrol jsou v [autorské dokumentaci](../quarto/README.md). Automatické kontroly nenahrazují odbornou revizi textu a vizuální prohlídku webu.
