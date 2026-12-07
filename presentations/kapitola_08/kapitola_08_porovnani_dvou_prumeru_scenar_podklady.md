@@ -171,3 +171,58 @@ a pauzy; přesné výsledky jsou v manifestu. **Poslech ani ověření
 skutečné výslovnosti nebyly provedeny.**
 
 Creative Claw vykázal 688 kreditů za čtyři převody a 2 kredity za spojení.
+
+<a id="zmena-snimku-31-20261207"></a>
+
+## Změna snímku 31 — 2026-12-07
+
+Ukázka zprávy pro variantu B na snímku 31 nově uvádí podle
+[R92](../../docs/rozhodnuti/kapitola-08.md#r92-interval-d-nestejne-rozptyly)
+*d* = 1,00 (95% CI [−0,13; 2,13]) místo [0,29; 1,72], shodně
+s [kapitolou](../../quarto/kapitola_08.qmd#sec-ukazka-sdeleni-08).
+Na pokyn autora byly sladěny i poznámky ke snímku 31 v PPTX a DOCX:
+snímek obsahuje *d* s intervalem už od autorských úprav z 2026-11-27,
+podrobné poznámky však ukázku dosud popisovaly jako zkrácenou, k níž
+*d* připojuje až kapitola. Nové poznámky uvádějí *d* s jmenovatelem
+a intervalem a vysvětlují, že oba intervaly zahrnují nulu.
+
+Na výslovný pokyn autora byl potom upraven i úsek
+[scénáře](kapitola_08_porovnani_dvou_prumeru_scenar.txt) ke snímku 31;
+nová syntéza spuštěna nebyla. Úsek už ukázku nepopisuje jako zkrácenou,
+k níž úplnější zpráva teprve připojí Kouenovo dé. Po výsledku
+Velčova testu nově čte *d* s jmenovatelem a mluveně zapsaný interval
+(od minus nuly celých třinácti setin do dvou celých třinácti setin).
+Shodně s podrobnými poznámkami vysvětluje, že oba intervaly jsou široké,
+zahrnují nulu a jsou v souladu s testem, a že výpočet intervalu pro *d*
+prezentace neprobírá. Věta o párových datech se přesunula do shrnutí
+náležitostí zprávy. Úseky snímků 1–30 se nezměnily.
+
+Scénář má nyní **5 030 slov** (dříve 4 934), tedy odhadem **40–48 minut**
+při tempu 105–125 slov za minutu. Ověřeno: 31 oznámení snímků právě
+jednou a ve správném pořadí, žádné číslice ani nezpracované značky,
+kódování UTF-8 bez BOM s konci řádků LF. Mezi nově použitými slovy je
+jediné se skupinou di/ti/ni/dí/tí/ní, „znění“, s měkkou výslovností,
+a proto bez přepisu. Kouenovo dé a Velčův test používají přepisy
+ze slovníku výše.
+
+Následně byly na pokyn autora v celém scénáři nahrazeny spojovníky
+uvnitř výslovnostních přepisů znakem U+200B podle
+[doplnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01-bez-spojovniku):
+42 výskytů ve tvarech té​test, té​rozdělení, té​postup, pé​hodnota,
+kvé​kvé​graf, té​tečka​dyst​tečka​dva​té, es​dé, sí​aj a á​pé​á.
+Spojovník u částice „-li“ (například „Je-li“) je běžný pravopis,
+nikoli výslovnostní přepis, a zůstal stejně jako ve scénáři kapitoly 10.
+Ve scénáři nezůstal jiný spojovník; délka textu, hranice úseků i počty
+slov se nezměnily. Tabulka slovníku výše zachovává zápis z 2026-11-17;
+aktuální zápis s U+200B uvádí manifest.
+
+[Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json)
+uvádí nový otisk scénáře, počty slov a znaků a hranici úseku snímku 31.
+Záznam `revisions` obsahuje předchozí otisk a otisky podkladů této
+revize i převodu spojovníků; záznam `audio.script_revised_after_audio`
+uvádí, že místní nahrávka MP3 odpovídá předchozímu znění. Nahrávka
+nebyla změněna. Původní otisky PPTX a DOCX v oddílu `sources` popisují
+stav podkladů z 2026-11-17, od něhož se oba soubory liší už po autorských
+úpravách z 2026-11-27. Před případnou novou syntézou je proto třeba
+ověřit soulad všech dotčených úseků, nejen snímku 31. Záznam o úpravě je
+v [autorské historii](../../quarto/README.md#prezentace-08-2026-12-07).
