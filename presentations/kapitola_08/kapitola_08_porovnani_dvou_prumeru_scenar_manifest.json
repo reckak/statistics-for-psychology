@@ -1,10 +1,10 @@
 {
   "date": "2026-11-17",
   "script": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt",
-  "script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+  "script_sha256": "81ed5ba795507c54018b21170740b386449e5579c793a50967cc726b5bd016c2",
   "encoding": "UTF-8",
-  "word_count": 4934,
-  "character_count": 34327,
+  "word_count": 5030,
+  "character_count": 34926,
   "offset_convention": "Zero-based Unicode BMP character offsets, end exclusive; offsets include separating whitespace.",
   "scope": {
     "included_slides": [
@@ -18,8 +18,8 @@
     "exclusions": "Závěrečné procvičování, jeho řešení, otázky k zamyšlení, organizační a bibliografické pokyny."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    39,
-    47
+    40,
+    48
   ],
   "sources": [
     {
@@ -301,8 +301,8 @@
       "title": "Ukázka sdělení výsledků",
       "announcement": "Snímek třicet jedna.",
       "start_character": 32604,
-      "end_character": 34327,
-      "word_count": 244
+      "end_character": 34926,
+      "word_count": 340
     }
   ],
   "intended_synthesis": {
@@ -1126,7 +1126,15 @@
     "verification_limitations": [
       "No listening or independent transcription; provider word alignment is not independent ASR.",
       "MP3 chapter navigation depends on player support."
-    ]
+    ],
+    "script_revised_after_audio": {
+      "date": "2026-12-07",
+      "slides": [
+        31
+      ],
+      "audio_matches_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+      "note": "Nahrávka nebyla znovu vytvořena; úsek snímku 31 v MP3 odpovídá předchozímu znění scénáře."
+    }
   },
   "previous_attempts": [
     {
@@ -1139,6 +1147,48 @@
       "provider": "ElevenLabs web Studio",
       "status": "export_blocked_by_insufficient_credits",
       "audio_generated": false
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-07",
+      "slides": [
+        31
+      ],
+      "previous_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+      "reason": "Snímek 31 a podrobné poznámky v DOCX nově uvádějí Cohenovo d s intervalem [−0,13; 2,13] podle R92; úsek scénáře proto už nepopisuje ukázku jako zkrácenou zprávu bez d.",
+      "requested_by_author": true,
+      "sources": [
+        {
+          "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx",
+          "sha256": "3900b6fca4bf927caed4aa88614d82f72674904f90ee46e9613dc12dfda0d0b9"
+        },
+        {
+          "path": "presentations/kapitola_08/kapitola_08_poznamky.docx",
+          "sha256": "8758edbd39eb645240fcaf5f6e44b5d56f03d91fe7f7fcea77c55d594563c0ef"
+        },
+        {
+          "path": "quarto/kapitola_08.qmd",
+          "sha256": "795426503a24abf630b7d2f65091c8280bbdf1ae35432344c297b95a4099b33a"
+        },
+        {
+          "path": "docs/TEXT2SPEECH.md",
+          "sha256": "1db7416b237bceab4ceeea310844dc0c2222706ceeba7d3858d500fcc1111351"
+        }
+      ],
+      "new_words_with_di_ti_ni_reviewed": [
+        "znění"
+      ],
+      "checks": {
+        "earlier_slides_unchanged": true,
+        "announcements_in_order_once": true,
+        "no_digits": true,
+        "no_unprocessed_math_markdown_or_urls": true,
+        "required_pronunciations_applied": true,
+        "hyphenated_transcriptions_kept_as_in_rest_of_script": true
+      },
+      "synthesis_performed": false,
+      "listening_performed": false
     }
   ]
 }

@@ -208,7 +208,10 @@ nahrávka hlasem Adam (ElevenLabs v4 přes Creative Claw), délka přibližně
 vymezuje technické ověření a neprovedený poslech.
 Soulad tohoto doplnění s rozsahem prezentace
 a scénářem zkontrolován 2026-11-17; datum kontroly výkladu kapitoly výše
-se tím nemění.
+se tím nemění. Na pokyn autora 2026-12-07 upraven úsek scénáře ke snímku 31
+podle intervalu pro *d* z R92 a sladěných poznámek; místní nahrávka odpovídá
+předchozímu znění
+([průvodní dokument](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_podklady.md#zmena-snimku-31-20261207)).
 
 ## Vazby na podklady
 

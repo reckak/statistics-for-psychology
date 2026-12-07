@@ -186,16 +186,36 @@ podrobné poznámky však ukázku dosud popisovaly jako zkrácenou, k níž
 *d* připojuje až kapitola. Nové poznámky uvádějí *d* s jmenovatelem
 a intervalem a vysvětlují, že oba intervaly zahrnují nulu.
 
-Scénář, manifest i místní nahrávka zůstávají beze změny a nová syntéza
-nebyla spuštěna. Úsek scénáře ke snímku 31 interval pro *d* číselně
-neuvádí, ale stále vychází z dřívějších poznámek: ukázku označuje
-za zkrácenou a dodává, že úplnější zpráva připojí Kouenovo dé
-„s uvedením jmenovatele a intervalem spolehlivosti“. S aktuálním
-snímkem a podrobnými poznámkami se proto v tomto bodě rozchází;
-úprava scénáře a syntéza vyžadují výslovný pokyn autora.
+Na výslovný pokyn autora byl potom upraven i úsek
+[scénáře](kapitola_08_porovnani_dvou_prumeru_scenar.txt) ke snímku 31;
+nová syntéza spuštěna nebyla. Úsek už ukázku nepopisuje jako zkrácenou,
+k níž úplnější zpráva teprve připojí Kouenovo dé. Po výsledku
+Velčova testu nově čte *d* s jmenovatelem a mluveně zapsaný interval
+(od minus nuly celých třinácti setin do dvou celých třinácti setin).
+Shodně s podrobnými poznámkami vysvětluje, že oba intervaly jsou široké,
+zahrnují nulu a jsou v souladu s testem, a že výpočet intervalu pro *d*
+prezentace neprobírá. Věta o párových datech se přesunula do shrnutí
+náležitostí zprávy. Úseky snímků 1–30 se nezměnily.
 
-Otisky PPTX a DOCX v manifestu popisují stav podkladů z 2026-11-17.
-Oba soubory se od nich lišily už po autorských úpravách z 2026-11-27,
-před touto změnou. Před případnou novou syntézou je proto třeba ověřit
-soulad všech dotčených úseků, nejen snímku 31. Záznam o úpravě je
+Scénář má nyní **5 030 slov** (dříve 4 934), tedy odhadem **40–48 minut**
+při tempu 105–125 slov za minutu. Ověřeno: 31 oznámení snímků právě
+jednou a ve správném pořadí, žádné číslice ani nezpracované značky,
+kódování UTF-8 bez BOM s konci řádků LF. Mezi nově použitými slovy je
+jediné se skupinou di/ti/ni/dí/tí/ní, „znění“, s měkkou výslovností,
+a proto bez přepisu. Kouenovo dé a Velčův test používají přepisy
+ze slovníku výše. Nezměněné věty úseku si ponechávají přepisy se
+spojovníkem (té-test, pé-hodnota, es-dé, sí-aj, á-pé-á) jako zbytek
+scénáře z 2026-11-17. Před případnou novou syntézou je třeba je převést
+na nulovou mezeru podle
+[doplnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01-bez-spojovniku).
+
+[Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json)
+uvádí nový otisk scénáře, počty slov a znaků a hranici úseku snímku 31.
+Záznam `revisions` obsahuje předchozí otisk a otisky podkladů této
+revize; záznam `audio.script_revised_after_audio` uvádí, že úsek
+snímku 31 v místní nahrávce MP3 odpovídá předchozímu znění. Nahrávka
+nebyla změněna. Původní otisky PPTX a DOCX v oddílu `sources` popisují
+stav podkladů z 2026-11-17, od něhož se oba soubory liší už po autorských
+úpravách z 2026-11-27. Před případnou novou syntézou je proto třeba
+ověřit soulad všech dotčených úseků, nejen snímku 31. Záznam o úpravě je
 v [autorské historii](../../quarto/README.md#prezentace-08-2026-12-07).
