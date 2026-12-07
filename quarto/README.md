@@ -25,6 +25,36 @@ v nichž nebyla nalezena místní cesta ani osobní údaj ani skript; `check-jas
 uložené programem JASP ve všech osmi řešeních. Neověřeno: výstupy `.html` nebyly prohlédnuty
 v prohlížeči a vyčištěná řešení nebyla znovu otevřena v okně JASP.
 
+<a id="retrospektivni-studie-2026-12-06"></a>
+
+## 2026-12-06 — Kapitola 9: nepovinné rozšíření o retrospektivní studii (doplnění R68)
+
+Na podnět autora přidáno do pododdílu [Poměr rizik a poměr šancí](kapitola_09.qmd#sec-pomer-rizik-sanci)
+nepovinné rozšíření [Poměr rizik a poměr šancí v retrospektivní studii](kapitola_09.qmd#rozsireni-retrospektivni);
+rozsah a doklad schválení uvádí [doplnění R68](../docs/rozhodnuti/kapitola-09.md#r68-doplneni-2026-12-06).
+Větev `codex/chapter-09` (nově z `origin/main`).
+
+**Provedeno:** rozšíření s tabulkami `tbl-k09-16` a `tbl-k09-17` za odstavcem
+o vzácných jevech; odkaz na ně z odstavce „Proč tedy poměr šancí existuje?“,
+z výčtu nepovinných částí v úvodu kapitoly a z oddílu „Čeho si všimnout“
+[vizualizace měr souvislosti](viz_miry_souvislosti.qmd). Příklad je smyšlený;
+četnosti výběru jsou zvoleny přesně úměrně populaci, což text uvádí. Sešit,
+slovníček, přehled značení ani cvičení se nemění. Doplněna
+[karta kapitoly](../docs/kapitoly/09-podily-kategorialni-data.md#skutecny-obsah-09),
+registr rozhodnutí a poznámka v [DATA.md](../docs/DATA.md#kapitola-9).
+
+**Kontroly:** `check-chapter-09.R` v R 4.5.1 prošel včetně nových řádků, které
+přepočítávají všechna čísla rozšíření (rizika, šance, oba poměry v populaci,
+ve výběru s desetinou a s polovinou lidí bez deprese, desetinásobek šancí
+a poměr šancí po sloupcích). Kapitola a stránka vizualizace vykresleny Quartem
+1.9.38; `check-html.cjs` nad 35 stránkami a `check-doc-maps.cjs` bez chyb.
+V Chromiu (1200 a 375 px) je rozšíření ve výchozím stavu sbalené, po rozbalení
+se zobrazí tabulky 9.12 a 9.13 s popisky, rovnice v MathML a stránka vodorovně
+nepřetéká; následující tabulky kapitoly se přečíslovaly automaticky.
+Didaktické čtení rozšíření proběhlo jen interně (žádný nový pojem, věty do
+35 slov). **Omezení:** celá kniha, PDF kapitoly, balíček tutora ani prezentace
+nebyly znovu sestaveny; prezentace a tutor rozšíření neobsahují.
+
 <a id="datasety-jasp"></a>
 
 ## 2026-12-04 — Datasety JASP pro kapitolu 11

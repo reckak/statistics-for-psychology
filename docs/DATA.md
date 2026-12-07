@@ -328,7 +328,8 @@ Výklad: `Stres` A2:C3 (200 studentů z kapitoly 5, nyní jako náhodný výběr
 (Howellova smyšlená tabulka párových dat, 72 dětí) a `Spanek_rozdily` A2:D13
 (dvanáct úplných dvojic skóru pozornosti z kapitoly 8 a jejich rozdíly pro znaménkový test). Kromě listu `Spanek_rozdily` jsou všechny vstupy tabulky
 četností: řádek je kategorie nebo skupina, ne jeden člověk, a individuální
-pozorování se ze souhrnů nesestavují.
+pozorování se ze souhrnů nesestavují. Nepovinné rozšíření o retrospektivní studii
+(od 2026-12-06) má obě tabulky četností jen v textu a list v sešitu nemá.
 
 Hotové výpočty jsou na listech `Interval_podilu` (Wald pro srovnání, Wilson,
 skórový test; od 2026-11-27 přesný binomický test B21:B24 nad pravděpodobnostmi
