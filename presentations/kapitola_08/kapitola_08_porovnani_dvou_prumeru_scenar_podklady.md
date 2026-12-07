@@ -171,3 +171,23 @@ a pauzy; přesné výsledky jsou v manifestu. **Poslech ani ověření
 skutečné výslovnosti nebyly provedeny.**
 
 Creative Claw vykázal 688 kreditů za čtyři převody a 2 kredity za spojení.
+
+<a id="zmena-snimku-31-20261207"></a>
+
+## Změna snímku 31 — 2026-12-07
+
+Ukázka zprávy pro variantu B na snímku 31 nově uvádí podle
+[R92](../../docs/rozhodnuti/kapitola-08.md#r92-interval-d-nestejne-rozptyly)
+*d* = 1,00 (95% CI [−0,13; 2,13]) místo [0,29; 1,72], shodně
+s [kapitolou](../../quarto/kapitola_08.qmd#sec-ukazka-sdeleni-08).
+Úsek scénáře ke snímku 31 interval pro *d* číselně neuvádí, pouze
+zmiňuje, že úplnější zpráva připojí Kouenovo dé „s uvedením jmenovatele
+a intervalem spolehlivosti“. Scénář, manifest i místní nahrávka proto
+zůstávají beze změny a nová syntéza nebyla spuštěna. Podrobné poznámky
+v DOCX ani heslovité poznámky v PPTX interval pro *d* neuvádějí.
+
+Otisky PPTX a DOCX v manifestu popisují stav podkladů z 2026-11-17.
+Oba soubory se od nich lišily už po autorských úpravách z 2026-11-27,
+před touto změnou. Před případnou novou syntézou je proto třeba ověřit
+soulad všech dotčených úseků, nejen snímku 31. Záznam o úpravě je
+v [autorské historii](../../quarto/README.md#prezentace-08-2026-12-07).

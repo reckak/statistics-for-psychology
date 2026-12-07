@@ -9,6 +9,18 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-08-2026-12-07"></a>
+
+## 2026-12-07 — Prezentace ke kapitole 8: interval pro *d* v ukázce zprávy
+
+Ukázka zprávy pro variantu B na snímku 31 [prezentace](../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx) uvádí stejně jako [kapitola](kapitola_08.qmd#sec-ukazka-sdeleni-08) po [úpravě podle R92](#revize-kapitola-08-2026-12-07) *d* = 1,00 (95% CI [−0,13; 2,13]) místo [0,29; 1,72]. Text byl nahrazen v PowerPointu uvnitř téhož běhu; písmo, velikost, barva i jazyk kontroly pravopisu zůstaly stejné. [PDF prezentace](../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pdf) bylo znovu exportováno z PowerPointu.
+
+- **Ostatní materiály:** heslovité poznámky v PPTX ani podrobné poznámky v [DOCX](../presentations/kapitola_08/kapitola_08_poznamky.docx) interval pro *d* neuvádějí, a proto se neměnily. Dřívější interval neobsahují ani ostatní snímky, cvičný sešit, [scénář](../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt), manifest a průvodní dokument. Úsek scénáře ke snímku 31 zmiňuje interval pro *d* jen slovně bez čísel, a proto scénář ani místní nahrávka MP3 nebyly měněny; nová syntéza nebyla spuštěna ([průvodní dokument](../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_podklady.md#zmena-snimku-31-20261207)).
+
+**Kontroly:** prohledán text všech snímků a poznámek v XML souboru PPTX, dokumentu DOCX, listů sešitu `_cviceni.xlsx`, scénáře, manifestu, průvodního dokumentu a obou PDF (hodnoty 0,29 a 1,72 i jejich mluvená podoba). PowerPoint nahradil právě jeden výskyt; žádný jiný snímek ani poznámky jej neobsahovaly. Prezentace byla exportována z PowerPointu do PDF před úpravou i po ní; rastrové porovnání všech 39 stran našlo rozdíl jen na snímku 31. Snímek 31 byl vizuálně porovnán s původní verzí: zalomení řádků je stejné, znak minus se vykresluje a text nepřetéká. Prohlédnuty byly i náhledy všech 39 stran nového PDF.
+
+**Omezení:** dosavadní PDF z 2026-11-18 (Acrobat PDFMaker) předcházelo autorským úpravám PPTX z 2026-11-27. Nový export proto oproti němu obsahově mění také snímky 17 a 18 (vzorec $s_p$ a rozepsaná směrodatná chyba, údaj $s_1=s_2=14{,}6$ s u parkovací studie); u snímků 9, 10, 16 a 23 se liší jen sazba nebo textová vrstva rovnic. Podrobné poznámky v DOCX, scénář i nahrávka ke snímku 31 stále popisují ukázku jako zkrácenou, k níž *d* připojuje až úplná zpráva v kapitole, ačkoli snímek *d* s intervalem obsahuje už od úprav z 2026-11-27. Tento starší nesoulad nebyl v rámci úlohy řešen.
+
 <a id="revize-kapitola-08-2026-12-07"></a>
 
 ## 2026-12-07 — Kapitola 8: interval pro *d* bez předpokladu shodných rozptylů
