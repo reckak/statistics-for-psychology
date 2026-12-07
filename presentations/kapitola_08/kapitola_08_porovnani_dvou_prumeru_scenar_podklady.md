@@ -180,11 +180,19 @@ Ukázka zprávy pro variantu B na snímku 31 nově uvádí podle
 [R92](../../docs/rozhodnuti/kapitola-08.md#r92-interval-d-nestejne-rozptyly)
 *d* = 1,00 (95% CI [−0,13; 2,13]) místo [0,29; 1,72], shodně
 s [kapitolou](../../quarto/kapitola_08.qmd#sec-ukazka-sdeleni-08).
-Úsek scénáře ke snímku 31 interval pro *d* číselně neuvádí, pouze
-zmiňuje, že úplnější zpráva připojí Kouenovo dé „s uvedením jmenovatele
-a intervalem spolehlivosti“. Scénář, manifest i místní nahrávka proto
-zůstávají beze změny a nová syntéza nebyla spuštěna. Podrobné poznámky
-v DOCX ani heslovité poznámky v PPTX interval pro *d* neuvádějí.
+Na pokyn autora byly sladěny i poznámky ke snímku 31 v PPTX a DOCX:
+snímek obsahuje *d* s intervalem už od autorských úprav z 2026-11-27,
+podrobné poznámky však ukázku dosud popisovaly jako zkrácenou, k níž
+*d* připojuje až kapitola. Nové poznámky uvádějí *d* s jmenovatelem
+a intervalem a vysvětlují, že oba intervaly zahrnují nulu.
+
+Scénář, manifest i místní nahrávka zůstávají beze změny a nová syntéza
+nebyla spuštěna. Úsek scénáře ke snímku 31 interval pro *d* číselně
+neuvádí, ale stále vychází z dřívějších poznámek: ukázku označuje
+za zkrácenou a dodává, že úplnější zpráva připojí Kouenovo dé
+„s uvedením jmenovatele a intervalem spolehlivosti“. S aktuálním
+snímkem a podrobnými poznámkami se proto v tomto bodě rozchází;
+úprava scénáře a syntéza vyžadují výslovný pokyn autora.
 
 Otisky PPTX a DOCX v manifestu popisují stav podkladů z 2026-11-17.
 Oba soubory se od nich lišily už po autorských úpravách z 2026-11-27,
