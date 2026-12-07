@@ -27,8 +27,25 @@ function executable(explicit, fallback, command) {
 function quarto(explicit) {
   return executable(explicit, 'C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe', 'quarto');
 }
+// Pandoc reads its input from a file and writes its output to a file: `quarto pandoc` 1.10
+// (Windows) loses 32 KiB blocks of standard output when it is read through a pipe from Node.
+let pandocDir;
 function pandoc(q, args, input) {
-  return run(q, ['pandoc', ...args], input === undefined ? {} : {input});
+  if (!pandocDir) {
+    fs.mkdirSync(path.join(root, 'tmp'), {recursive: true});
+    pandocDir = fs.mkdtempSync(path.join(root, 'tmp', 'pandoc-'));
+    process.on('exit', () => fs.rmSync(pandocDir, {recursive: true, force: true}));
+  }
+  const stamp = `${process.pid}-${crypto.randomUUID()}`;
+  const inFile = path.join(pandocDir, `${stamp}.in`), outFile = path.join(pandocDir, `${stamp}.out`);
+  if (input !== undefined) fs.writeFileSync(inFile, input, 'utf8');
+  try {
+    run(q, ['pandoc', ...args, ...(input === undefined ? [] : [inFile]), `--output=${outFile}`]);
+    return fs.readFileSync(outFile, 'utf8');
+  } finally {
+    fs.rmSync(inFile, {force: true});
+    fs.rmSync(outFile, {force: true});
+  }
 }
 function parseSource(q, file, convert = true) {
   let text = read(path.join(root, file));
