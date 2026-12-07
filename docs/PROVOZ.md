@@ -129,17 +129,28 @@ Po změně některého z těchto sešitů spusťte všechny kroky:
 
 ```powershell
 py -I scripts/jasp-datasety.py
-py -I scripts/jasp-datasety.py --reseni
 py -I scripts/jasp-datasety.py --check
 Rscript --vanilla quarto/_verification/check-jasp.R
 ```
+
+Řešení v `data/jasp/reseni/` autor upravuje přímo v JASP a vedle nich ukládá výstup analýz
+(`.html`). JASP při každém uložení zapíše do souboru místní cestu, proto po uložení spusťte:
+
+```powershell
+py -I scripts/jasp-datasety.py --ocistit
+```
+
+`--check` pak hlídá, že řešení i výstupy `.html` cestu neobsahují, že v řešeních zůstaly
+analýzy z generátoru (další analýzy a změněné titulky jsou dovoleny) a že data souhlasí se sešity.
+Po změně sešitů kapitol 7–10 je nutné řešení sestavit znovu a ruční úpravy zopakovat:
+`--reseni --prepsat` (bez `--prepsat` generátor existující řešení nepřepíše).
 
 `--jen názvy` omezí sestavení na uvedené datasety. `--reseni` vyžaduje JASP z Microsoft Store
 (ověřeno 0.99.10) bez jiného spuštěného okna JASP: program se pro každý soubor sám otevře,
 spočítá analýzy, uloží je a zavře. Přepínač `--hide` v této verzi končí pádem, proto jsou okna
 viditelná. V tomto režimu JASP nepočítá vypočítané sloupce; generátor jejich hodnoty zapisuje
 předem a kontrola v R vzorce vyhodnocuje zvlášť. Řešení otevře jen stejná nebo novější verze JASP.
-Místní cestu, kterou JASP do souboru při ukládání zapíše, generátor odstraní.
+Místní cestu, kterou JASP do souboru při ukládání zapíše, generátor po výpočtu odstraní sám.
 
 ## Kontroly a GitHub
 

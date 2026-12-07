@@ -9,6 +9,22 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="upravy-reseni-jasp"></a>
+
+## 2026-12-07 — Ruční úpravy řešení JASP
+
+Autor upravil v JASP 0.99.10 všech osm řešení v `data/jasp/reseni/` a k nim uložil výstupy
+analýz `.html`; co přibylo, uvádí [přehled dat](../docs/DATA.md#datasety-jasp). JASP při uložení
+znovu zapsal místní cestu do všech osmi řešení. Generátor proto dostal příkaz `--ocistit`,
+kontrola přijímá přidané analýzy a změněné titulky, hlídá i výstupy `.html` a `--reseni` bez
+`--prepsat` existující řešení nepřepíše ([provozní návod](../docs/PROVOZ.md#datasety-jasp)).
+
+Ověřeno 2026-12-07: po vyčištění se obsah řešení až na obě pole s cestou bajtově shoduje
+s uloženými soubory autora; `--check` prošel u všech 16 souborů `.jasp` a 8 výstupů `.html`,
+v nichž nebyla nalezena místní cesta ani osobní údaj ani skript; `check-jasp.R` potvrdil výsledky
+uložené programem JASP ve všech osmi řešeních. Neověřeno: výstupy `.html` nebyly prohlédnuty
+v prohlížeči a vyčištěná řešení nebyla znovu otevřena v okně JASP.
+
 <a id="datasety-jasp"></a>
 
 ## 2026-12-04 — Datasety JASP pro kapitolu 11

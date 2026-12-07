@@ -6,11 +6,15 @@ vyžaduje nainstalovaný JASP. Rozsah a důvody: docs/rozhodnuti/kapitola-11.md.
 
     py -I scripts/jasp-datasety.py             sestaví data/jasp/*.jasp
     py -I scripts/jasp-datasety.py --check     zkontroluje vydané soubory
-    py -I scripts/jasp-datasety.py --reseni    nechá JASP spočítat data/jasp/reseni/
+    py -I scripts/jasp-datasety.py --reseni    nechá JASP spočítat chybějící data/jasp/reseni/
+    py -I scripts/jasp-datasety.py --reseni --prepsat   přepíše i existující řešení (zahodí ruční úpravy)
+    py -I scripts/jasp-datasety.py --ocistit   odstraní místní cestu z řešení uložených v JASP
     py -I scripts/jasp-datasety.py --csv SLOŽKA  vypíše data, vzorce a výsledky z .jasp do CSV (pro R)
 
 Datové soubory mají podobu archivu 5 (JASP 0.95.4), novější JASP ji při otevření
 převede. Sestavení je opakovatelné: pevná semínka, časová razítka i pořadí řádků.
+Verze s řešením autor dále upravuje v JASP (další analýzy, titulky, výstupy .html);
+kontrola proto vyžaduje jen analýzy z generátoru, ne jejich titulky ani úplný seznam.
 """
 
 import argparse
@@ -671,6 +675,14 @@ def over_soukromi(cesta):
             assert not any(m in obsah for m in mista), f"{cesta.name}: místní cesta v části {nazev}"
 
 
+def over_html(cesta):
+    """Výstup analýz uložený z JASP: bez místní cesty a bez skriptů."""
+    mista = {str(m).lower().replace(chr(92), "/") for m in (KOREN, Path.home())}
+    obsah = cesta.read_text(encoding="utf-8", errors="replace").lower().replace(chr(92), "/")
+    assert not any(m in obsah for m in mista), f"{cesta.name}: místní cesta"
+    assert "<script" not in obsah, f"{cesta.name}: obsahuje skript"
+
+
 def over_data(dataset, radky, cesta, reseni=False):
     over_soukromi(cesta)
     manifest, popis, sloupce, data, analyzy = nacti(cesta)
@@ -693,8 +705,10 @@ def over_data(dataset, radky, cesta, reseni=False):
     for s, p in zip(sloupce[zaklad:], vypocty, strict=True):
         assert (s["nazev"], s["vypocet"], s["r"]) == (p["nazev"], "rCode", p["r"]), f"{cesta.name}: {p['nazev']}"
         assert not s["chyba"], f"{cesta.name}: chyba výpočtu {p['nazev']}: {s['chyba']}"
-    titulky = [a["titulek"] for a in ANALYZY[dataset["soubor"]]]
-    assert [a["title"] for a in analyzy] == titulky, f"{cesta.name}: seznam analýz"
+    # Analýzy z generátoru musejí zůstat (podle id a typu); autor může přidávat další a měnit titulky.
+    ulozene = {a["id"]: a["name"] for a in analyzy}
+    for i, a in enumerate(ANALYZY[dataset["soubor"]]):
+        assert ulozene.get(i) == a["jmeno"], f"{cesta.name}: chybí analýza {a['titulek']}"
     for a in analyzy:
         assert a["status"] == "complete" and a["maVysledky"], f"{cesta.name}: analýza {a['title']}: {a['status']}"
 
@@ -729,7 +743,11 @@ def spocitej_v_jasp(cesta):
     assert cesta.read_bytes() != puvodni, f"JASP soubor {cesta.name} neuložil"
 
 
-def sestav_reseni(jen):
+def sestav_reseni(jen, prepsat):
+    existujici = [d["soubor"] for d in vybrane(jen) if (CIL_RESENI / f"{d['soubor']}_reseni.jasp").exists()]
+    if existujici and not prepsat:
+        sys.exit("Řešení už existují a mohou obsahovat ruční úpravy: " + ", ".join(existujici)
+                 + ". Vyberte jiné datasety přes --jen, nebo je přepište volbou --prepsat.")
     slozka = TMP / "reseni"
     shutil.rmtree(slozka, ignore_errors=True)
     slozka.mkdir(parents=True)
@@ -777,7 +795,20 @@ def zkontroluj(jen):
         reseni = CIL_RESENI / f"{d['soubor']}_reseni.jasp"
         if reseni.exists():
             over_data(d, radky, reseni, reseni=True)
-        print(f"{d['soubor']}: data v pořádku; řešení {'v pořádku' if reseni.exists() else 'chybí'}")
+        html = reseni.with_suffix(".html")
+        if html.exists():
+            over_html(html)
+        print(f"{d['soubor']}: data v pořádku; řešení {'v pořádku' if reseni.exists() else 'chybí'}"
+              f"; výstup .html {'v pořádku' if html.exists() else 'chybí'}")
+
+
+def ocisti_reseni(jen):
+    for d in vybrane(jen):
+        cesta = CIL_RESENI / f"{d['soubor']}_reseni.jasp"
+        if cesta.exists():
+            ocisti(cesta)
+            over_soukromi(cesta)
+            print(f"{cesta.name}: očištěno")
 
 
 def tabulky_vysledku(uzel):
@@ -822,13 +853,17 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
     p.add_argument("--reseni", action="store_true")
+    p.add_argument("--prepsat", action="store_true", help="s --reseni přepíše i existující řešení")
+    p.add_argument("--ocistit", action="store_true")
     p.add_argument("--csv", type=Path)
     p.add_argument("--jen", nargs="*", help="jen uvedené datasety")
     a = p.parse_args()
     if a.check:
         zkontroluj(a.jen)
     elif a.reseni:
-        sestav_reseni(a.jen)
+        sestav_reseni(a.jen, a.prepsat)
+    elif a.ocistit:
+        ocisti_reseni(a.jen)
     elif a.csv:
         vypis_csv(a.csv, a.jen)
     else:

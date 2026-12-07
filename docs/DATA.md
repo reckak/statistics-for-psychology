@@ -434,6 +434,15 @@ a ověřuje je `quarto/_verification/check-jasp.R`. Kontrola proti kapitolám: 2
 | `trenink_pozornosti` (32) | `skupina`, `pred`, `po`; v řešení `zmena` | kap. 8 `Trenink` | Rozdíl průměrných změn 2,0, *t*(30) = 0,90, *p* = 0,376, interval (−2,55; 6,55) |
 | `uzkost_a_vykon` (40) | `uzkost`, `vykon`, `stres` a `spanek` (10 chybí) | kap. 10 `Uzkost`, `Stres_spanek` | *r* = −0,523, interval (−0,72; −0,25); *r*<sub>s</sub> = −0,48 a τ<sub>b</sub> = −0,38 (*n* = 30) |
 
+**Ruční úpravy řešení** (autor, JASP 0.99.10, 2026-12-07): generátor vytvořil v každém řešení
+analýzy z tabulky výše; autor je dále upravil a k řešení uložil výstup analýz jako
+`data/jasp/reseni/<soubor>_reseni.html`. Přibyly sloupcový graf (`dotaznik_studentu`), popisné
+statistiky podle skupin (`spanek_dve_skupiny`) a dva bodové grafy z Plot Builderu (`uzkost_a_vykon`),
+v `spanek_tiz_studenti` se změnilo pořadí analýz a v `uzkost_a_vykon` titulky korelací;
+v `ochutnavka_caje`, `pilotni_studie` a `trenink_pozornosti` přibyly v existujících analýzách grafy,
+popis rozdělení a testy předpokladů; `nazor_na_statistiku` byl jen znovu uložen. Data a výsledky testů zůstaly stejné.
+Závazné jsou nyní ruční verze; generátor je bez výslovné volby nepřepíše.
+
 **Nově vytvořené pro tyto soubory** (pevný seed 20261204): situace se čtyřmi šálky k výsledku
 30 z 80; spojení ročníku a strategie s pohlavím a stresem u týchž studentů (ročníky 67, 67 a 66,
 vedlejší souvislosti *p* > 0,4); přiřazení skórů úzkosti lidem pilotní studie; přiřazení 30 dvojic
