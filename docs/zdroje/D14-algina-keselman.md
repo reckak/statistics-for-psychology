@@ -23,6 +23,8 @@ Odkazy na originál v `sources/` jsou místní a vyžadují neveřejné podklady
 
 **Srovnání (2026-11-27):** Bonett (2015, [D16](D16-bonett.md#d16)) v simulacích ukazuje, že intervaly odvozené transformací přesného intervalu pro $d_z$ (srovnatelné s postupem Alginy a Keselmana) selhávají při velkých *d*; aplikace Test jednoho průměru proto pro párové *d* používá Bonettovy intervaly. Pro variantu A kapitoly 8 vychází (0,22; 0,80) proti (0,22; 0,79). Kapitola 8 se podle rozhodnutí autora nemění ([upřesnění R87](../rozhodnuti/vizualizace-a-aplikace.md#r87-upresneni-2026-11-27)).
 
+**Změna použití (2026-12-07):** kapitola 8 už necituje s. 540–541. Tamní simulace se týká Birdova intervalu bez členu $d^2$; vlastní simulace pro přibližné intervaly se členem $d^2$ (Howell, Bonett) pokles pokrytí s rostoucím *d* nepotvrdila ([záznam historie](HISTORIE.md#interval-d-2026-12-07)). Omezení intervalu pro nezávislé skupiny nově opírá kapitola o Alginu, Keselmana a Penfielda (2006, [D18](D18-algina-keselman-penfield.md#d18)); citace s. 544–545 u párových dat se nemění. Rozhodnutí [R92](../rozhodnuti/kapitola-08.md#r92-interval-d-nestejne-rozptyly).
+
 **Neověřeno:** příklady na s. 547–549 (tab. 6–7) a dodatek se SAS programem; Birdův článek (2002) ani další citovaná literatura nebyly čteny. Simulace autorů nebyly opakovány.
 
 ## Související karty kapitol
