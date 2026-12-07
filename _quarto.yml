@@ -14,6 +14,8 @@ project:
   resources:
     - /assets/
     - /data/*.xlsx
+    - /data/jasp/*.jasp
+    - /data/jasp/reseni/*.jasp
     - "!data/*.csv"
     - "!sources/**"
     - "!quarto/README.md"
@@ -44,6 +46,7 @@ book:
         - quarto/kapitola_08.qmd
         - quarto/kapitola_09.qmd
         - quarto/kapitola_10.qmd
+        - quarto/kapitola_11.qmd
     - part: "Interaktivní vizualizace"
       chapters:
         - quarto/viz_posun_a_jednotky.qmd

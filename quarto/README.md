@@ -9,6 +9,68 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="vytvoreni-kapitoly-11"></a>
+
+## 2026-12-07 — Kapitola 11: vytvoření kapitoly Základy práce s JASP
+
+Podle [R91](../docs/rozhodnuti/kapitola-11.md#r91-kapitola-11) a jeho [upřesnění](../docs/rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-07)
+vznikla kapitola `quarto/kapitola_11.qmd`: 14 hlavních oddílů, tabulka anglických názvů, Shrnutí, 18 tabulek,
+94 snímků obrazovky a 7 cvičení s úplnými sbalenými řešeními. Skutečný obsah a odchylky od plánu eviduje
+[karta kapitoly](../docs/kapitoly/11-zaklady-jasp.md#mapa-kapitola-11).
+
+**Datasety.** Osm souborů `.jasp` a jejich řešení přejmenováno přes `git mv` s předponou pořadí `01_`–`08_`;
+generátor `scripts/jasp-datasety.py`, `check-jasp.R` a [přehled dat](../docs/DATA.md#datasety-jasp) používají
+nové názvy. Do řešení `06_dotaznik_studentu` a `08_uzkost_a_vykon` přibyl v JASP 0.99.0 vypočítaný sloupec
+chybění (`is.na`) s porovnáním skupin; ostatní analýzy autora zůstaly, výstupy `.html` obou řešení exportovány
+znovu, soubory vyčištěny `--ocistit`. Deklarace `vypocty` zná oba sloupce (příznak `i_chybejici`, protože
+vypočítaná hodnota existuje i u chybějícího vstupu). `_quarto.yml` publikuje `data/jasp/*.jasp` a
+`data/jasp/reseni/*.jasp`, ne výstupy `.html`.
+
+**Snímky.** Nové skripty `scripts/jasp-snimek.ps1` (surový snímek okna JASP do `tmp/`) a
+`scripts/kapitola_11-snimky.py` (ořez, rámečky, šipky, čísla kroků, poznámky a zakrytí, zápis SVG s vloženým PNG,
+`--check`); postup v [provozním návodu](../docs/PROVOZ.md#snimky-jasp). Snímky pořídil Claude ovládáním
+JASP 0.99.0 (instalace MSI) v okně s doporučeným nastavením kapitoly. Hodnoty na snímcích byly porovnány
+s textem; snímky s osobními položkami dialogu Open mají zakrytí. JASP 0.99.0 po **Export Results** a zavření
+souboru opakovaně hlásil pád výpočetního jádra; uložené soubory zůstaly v pořádku (`--check`).
+
+**Kontroly a napojení.** Nová kontrola `quarto/_verification/check-chapter-11.R` (čísla výkladu, tabulek a řešení
+proti nezávislému výpočtu metod JASP z dat exportovaných `--csv`: popisné statistiky se SKEW/KURT, Shapirův–Wilkův
+test, *t*-testy, Fisherův test s podmíněným odhadem, Clopperovy–Pearsonovy, Wilsonovy, Waldovy a Newcombovy
+intervaly, Leveneův test od průměru i mediánu, dobrá shoda, procenta chybění, korelační matice a rozsah tří
+bootstrapových běhů); `check-jasp.R` porovnává nové sloupce a analýzy chybění v řešeních a výsledky cvičení 5 a 6.
+`check-html.cjs` počítá 11 kapitol a pro kapitolu 11 kontroluje 7 řešení, 94 obrázků v lightboxu s alternativním
+textem, 16 odkazů ke stažení a absenci výstupů `.html` ve webu. Tutor: `scripts/kapitola_11.R` registruje snímky
+jako schémata bez dat, `render-figures.R` jej načítá, `check-tutor.cjs` očekává 7 řešení. Dokumentace: karta
+kapitoly, [mapa](../docs/OSNOVA.md), [plán pokračování](../docs/kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly),
+[provozní návod](../docs/PROVOZ.md#snimky-jasp), zdroj [D17](../docs/zdroje/D17-jasp-docx.md#d17), tři nová hesla
+[registru](../docs/SLOVNIK.md#kapitola-11) a slovníčku (Leveneův test, Clopperův–Pearsonův interval, podmíněný
+odhad poměru šancí) a přesun hesel Shapirův–Wilkův test a raincloud graf z oddílu aplikace.
+
+**Revize.** Didaktickou revizi a čtení očima začátečníka provedl samostatný agent (26 nálezů). Každý nález byl
+ověřen proti textu, výstupům a výchozím volbám JASP (soubory QML modulů v instalaci); většina byla opravena: výchozí
+stav voleb **Display pairwise**, **Sample size**, **Log Odds Ratio** a voleb **Two Proportions**, krabicové grafy
+v **Customizable Plots**, zápis párového testu s *d* = 0,51 a vysvětlením hodnoty 1,46 vztažené k SD rozdílů,
+Welchův zápis bez intervalu pro *d*, volba varianty testu předem, oddělení Shapirova–Wilkova testu od Q–Q grafu,
+důvod Leveneova testu s variantou od mediánu, obecný význam rezidua, nesoulad SE Cohenova *d* (0,134) se šířkou
+intervalu (odpovídá asi 0,42), Wilsonův interval, kódy proměnných a rozdělení dlouhých vět. Podmíněný odhad poměru
+šancí zůstal v povinném textu jako termín schválený v R91.
+
+**Tutor.** Export převádí odkazy na `.jasp` na web. `check-tutor.cjs` přijímá široké pásy snímků (aspoň 900 × 180 px):
+výstupní tabulka o jednom řádku má po zvětšení 1,5× čitelný text, ale malou výšku. Funkce `pandoc()`
+v `scripts/tutor/common.cjs` předává vstup a výstup přes soubory, protože Quarto 1.10.19 při čtení výstupu přes rouru
+ztrácel 32KiB bloky a export kapitoly 10 přišel o odstavec.
+
+**Ověření 2026-12-07:** celá kniha se vykreslila bez varování; `check-html.cjs` bez chyb před revizí i po ní, jeho
+snímky kapitoly 11 (1200 a 375 px) prohlédnuty: řešení sbalená, lightbox funkční, stránka nepřetéká. Prošly
+`check-chapter-11.R`, `check-jasp.R`, `jasp-datasety.py --check` (8 datasetů a 8 řešení), `kapitola_11-snimky.py
+--check` (94 SVG), `check-figure-data.cjs`, `check-doc-maps.cjs` a export tutora včetně `check-tutor.cjs`. Postupy
+výkladu byly provedeny v JASP 0.99.0 a čísla na snímcích porovnána s textem. **Neověřeno:** cvičení 2 a 7 jen
+výpočtem v R, ne proklikáním v JASP; nepovinné rozšíření s Plot Builderem bylo vypuštěno (viz karta kapitoly); PDF
+kapitoly, prezentace, audio a vydání tutora se neprováděly; kontroly PDF (`check-book-pdf.cjs`,
+`check-chapter-pdf.cjs`, `check-pdf-typography.cjs`) dosud čtou výstup Pandocu přes rouru; porozumění nebylo
+ověřeno na studentech. Mimo rozsah úkolu zůstal nález v kapitole 8: přibližný interval pro *d* ve variantě B
+(Howell, s. 632) předpokládá shodné rozptyly, takže vylučuje nulu, i když Welchův interval pro rozdíl průměrů ji obsahuje.
+
 <a id="upravy-reseni-jasp"></a>
 
 ## 2026-12-07 — Ruční úpravy řešení JASP

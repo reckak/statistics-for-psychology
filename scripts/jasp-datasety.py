@@ -222,7 +222,7 @@ PUVOD = "Autorská ilustrační data k učebnici Základy statistiky pro psychol
 
 DATASETY = [
     {
-        "soubor": "ochutnavka_caje",
+        "soubor": "05_ochutnavka_caje",
         "popis": PUVOD + "Každý z 80 lidí nejprve vybral ze čtyř stejných vzorků čaje vystavených vedle sebe ten "
                  "nejlepší (pokus z kapitoly 9, oddíl o testu dobré shody). V druhé, samostatné části "
                  "dostal čtyři šálky, z nichž jeden obsahoval jiný čaj, a měl určit, který to je; při hádání je "
@@ -238,7 +238,7 @@ DATASETY = [
         ],
     },
     {
-        "soubor": "dotaznik_studentu",
+        "soubor": "06_dotaznik_studentu",
         "popis": PUVOD + "Dotazník 200 studentů: pohlaví a stres podle kapitoly 9 (oddíl o dvou podílech a testu "
                  "nezávislosti), ročník a hlavní strategie učení podle cvičení 7 téže kapitoly. Otázku na strategii "
                  "nevyplnilo 20 studentů. Spojení obou částí u týchž osob je vytvořeno pro tento soubor.",
@@ -256,9 +256,15 @@ DATASETY = [
                  "2 = procvičování úloh, 3 = vysvětlování druhým; prázdná buňka = nevyplněno.", "nominal",
                  [(1, "opakované čtení"), (2, "procvičování úloh"), (3, "vysvětlování druhým")]),
         ],
+        "vypocty": [
+            {"nazev": "chybi_strategie", "titulek": "Chybí strategie", "typ": "nominal",
+             "popis": "Rozlišuje studenty, kteří otázku na strategii učení nevyplnili (chybí), od ostatních (vyplněno).",
+             "r": 'ifelse(is.na(strategie), "chybí", "vyplněno")', "i_chybejici": True,
+             "hodnota": lambda id, pohlavi, rocnik, stres, strategie: "chybí" if strategie is None else "vyplněno"},
+        ],
     },
     {
-        "soubor": "pilotni_studie",
+        "soubor": "01_pilotni_studie",
         "popis": PUVOD + "Malá pilotní studie programu proti zkouškové úzkosti: 10 osob s intervencí a 10 v kontrolní "
                  "skupině, výsledek zlepšení podle kapitoly 9 (oddíl o Fisherově testu). Skóry zkouškové úzkosti "
                  "před studií jsou z cvičení 7 kapitoly 7 (norma pro studenty je 20 bodů); jejich přiřazení osobám "
@@ -274,7 +280,7 @@ DATASETY = [
         ],
     },
     {
-        "soubor": "nazor_na_statistiku",
+        "soubor": "07_nazor_na_statistiku",
         "popis": PUVOD + "Odpovědi 64 studentů na otázku „Bude pro mě statistika užitečná?“ před kurzem statistiky "
                  "a po něm (kapitola 9, cvičení 11). Čtyři studenti vyplnili jen první dotazník.",
         "radky": radky_nazoru,
@@ -294,7 +300,7 @@ DATASETY = [
         ],
     },
     {
-        "soubor": "spanek_tiz_studenti",
+        "soubor": "02_spanek_tiz_studenti",
         "popis": PUVOD + "Skór pozornosti týchž 13 studentů po běžném a po krátkém spánku (kapitola 8, párová data). "
                  "Student 9 se druhého měření nezúčastnil.",
         "radky": radky_spanku_paru,
@@ -316,7 +322,7 @@ DATASETY = [
         ],
     },
     {
-        "soubor": "spanek_dve_skupiny",
+        "soubor": "03_spanek_dve_skupiny",
         "popis": PUVOD + "Skór pozornosti ve dvou nezávislých skupinách: 30 studentů po běžném a 12 jiných studentů "
                  "po krátkém spánku (kapitola 8, klasický a Welchův t-test).",
         "radky": radky_spanku_skupin,
@@ -328,7 +334,7 @@ DATASETY = [
         ],
     },
     {
-        "soubor": "trenink_pozornosti",
+        "soubor": "04_trenink_pozornosti",
         "popis": PUVOD + "Skór pozornosti před a po u 32 studentů náhodně rozdělených do skupiny s tréninkem pozornosti "
                  "a do aktivní kontrolní skupiny (kapitola 8, porovnání změny ve dvou skupinách).",
         "radky": radky_treninku,
@@ -346,7 +352,7 @@ DATASETY = [
         ],
     },
     {
-        "soubor": "uzkost_a_vykon",
+        "soubor": "08_uzkost_a_vykon",
         "popis": PUVOD + "Úzkost před testem a výkon v testu 40 studentů (kapitola 10, Pearsonův koeficient) a vnímaný "
                  "stres a kvalita spánku 30 z nich (kapitola 10, pořadové koeficienty). Zbývajících 10 studentů "
                  "druhou část nevyplnilo. Spojení obou částí u týchž osob je vytvořeno pro tento soubor.",
@@ -360,6 +366,13 @@ DATASETY = [
             prom("spanek", "Kvalita spánku",
                  "Kvalita spánku na sedmibodové škále (1 = velmi špatná, 7 = velmi dobrá); prázdná buňka = nevyplněno.",
                  "ordinal"),
+        ],
+        "vypocty": [
+            {"nazev": "chybi_stres", "titulek": "Chybí druhá část", "typ": "nominal",
+             "popis": "Rozlišuje studenty, kteří druhou část dotazníku (stres a spánek) nevyplnili (chybí), "
+                      "od ostatních (vyplněno).",
+             "r": 'ifelse(is.na(stres), "chybí", "vyplněno")', "i_chybejici": True,
+             "hodnota": lambda id, uzkost, vykon, stres, spanek: "chybí" if stres is None else "vyplněno"},
         ],
     },
 ]
@@ -423,7 +436,7 @@ def t_jeden(titulek, promenna, mi0, **volby):
 
 
 ANALYZY = {
-    "ochutnavka_caje": [
+    "05_ochutnavka_caje": [
         popis_cetnosti("Četnosti: zvolená pozice a poznání odlišného čaje", "volba", "poznal"),
         binomicky("Test jednoho podílu: poznal/a odlišný čaj (π₀ = 0,25)", "poznal", "0.25"),
         analyza("jaspFrequencies", "MultinomialTest", "Test dobré shody: zvolená pozice vzorku",
@@ -431,26 +444,26 @@ ANALYZY = {
                 descriptivesTable=True, descriptivesTableCi=True, descriptivesType="proportions",
                 descriptivesPlot=True),
     ],
-    "dotaznik_studentu": [
+    "06_dotaznik_studentu": [
         dva_podily("Dva nezávislé podíly: zvýšený stres u žen a mužů", "pohlavi", "stres"),
         tabulka("Test nezávislosti: pohlaví a stres", "pohlavi", "stres", countsExpected=True, percentagesRow=True,
                 phiAndCramersV=True),
         tabulka("Test homogenity: ročník a strategie učení", "rocnik", "strategie", countsExpected=True,
                 percentagesRow=True, residualsStandardized=True, phiAndCramersV=True),
     ],
-    "pilotni_studie": [
+    "01_pilotni_studie": [
         tabulka("Fisherův exaktní test: skupina a zlepšení", "skupina", "zlepseni", countsExpected=True,
                 percentagesRow=True, chiSquared=False, oddsRatio=True, oddsRatioAsLogOdds=False),
         dva_podily("Rozdíl podílů zlepšení s Fisherovým testem", "skupina", "zlepseni", chiSquaredTest=False,
                    fisherTest=True),
         t_jeden("Jednovýběrový t-test: zkoušková úzkost proti normě 20", "uzkost_pred", 20.0, qqPlot=True),
     ],
-    "nazor_na_statistiku": [
+    "07_nazor_na_statistiku": [
         tabulka("Závislé podíly: odpovědi před kurzem a po něm", "pred", "po", chiSquared=False,
                 percentagesTotal=True),
         binomicky("McNemarův test přesně: binomický test změn názoru (π₀ = 0,5)", "zmena_nazoru", "0.5"),
     ],
-    "spanek_tiz_studenti": [
+    "02_spanek_tiz_studenti": [
         popis_skoru("Popis skórů a rozdílů", "bezny", "kratky", "rozdil"),
         analyza("jaspTTests", "TTestPairedSamples", "Párový t-test: běžný a krátký spánek", ["pairs"],
                 pairs={"types": [["scale", "scale"]], "value": [["bezny", "kratky"]]}, meanDifference=True,
@@ -459,16 +472,16 @@ ANALYZY = {
         analyza("jaspRegression", "Correlation", "Korelace mezi oběma měřeními", ["variables", "partialOutVariables"],
                 variables=v("bezny", "kratky"), pearson=True, sampleSize=True, ci=True, scatterPlot=True),
     ],
-    "spanek_dve_skupiny": [
+    "03_spanek_dve_skupiny": [
         t_dva("t-test pro nezávislé výběry: pozornost podle délky spánku", "pozornost", "skupina",
               descriptivesPlot=True, raincloudPlot=True),
     ],
-    "trenink_pozornosti": [
+    "04_trenink_pozornosti": [
         popis_skoru("Popis skórů a změn podle skupiny", "pred", "po", "zmena", podle="skupina"),
         t_dva("t-test pro nezávislé výběry: změna pozornosti podle skupiny", "zmena", "skupina",
               descriptivesPlot=True),
     ],
-    "uzkost_a_vykon": [
+    "08_uzkost_a_vykon": [
         analyza("jaspRegression", "Correlation", "Pearsonův koeficient: úzkost a výkon",
                 ["variables", "partialOutVariables"], variables=v("uzkost", "vykon"), pearson=True, sampleSize=True,
                 ci=True, scatterPlot=True, scatterPlotStatistic=True),
@@ -517,8 +530,13 @@ HTML = ("<!DOCTYPE HTML>\n<html>\n\t<head>\n\t\t<meta http-equiv='Content-Type' 
 
 
 def vypocti(vypocet, radek):
-    """Hodnota vypočítaného sloupce; chybí-li vstup, chybí i výsledek."""
-    return None if None in radek else vypocet["hodnota"](*radek)
+    """Hodnota vypočítaného sloupce; chybí-li vstup, chybí i výsledek.
+
+    Výjimkou jsou sloupce kontroly chybění (is.na), které chybějící vstup samy vyhodnocují.
+    """
+    if None in radek and not vypocet.get("i_chybejici"):
+        return None
+    return vypocet["hodnota"](*radek)
 
 
 def zapis_json(x):

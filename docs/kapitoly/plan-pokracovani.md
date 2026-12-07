@@ -34,12 +34,19 @@ a na interval, párové a nezávislé uspořádání a velikost účinku z kapit
 [8](08-porovnani-dvou-prumeru.md#mapa-kapitola-08). Skutečný obsah eviduje
 [karta kapitoly 9](09-podily-kategorialni-data.md#mapa-kapitola-09), nikoli tento plán.
 
+**Stav k 2026-12-07: kapitola 11 je schválena a napsána.** Kapitola 11 „Základy práce s JASP“ se řídí
+[R91](../rozhodnuti/kapitola-11.md#r91-kapitola-11) (název, pořadí, struktura analýz, snímky, soubory ke stažení,
+cvičení; [upřesnění](../rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-07) o poznámkách ve snímcích a přesných
+*p*-hodnotách) a datasety [R90](../rozhodnuti/kapitola-11.md#r90-datasety-jasp). Vychází z JASP 0.99.0. Skutečný obsah
+eviduje [karta kapitoly 11](11-zaklady-jasp.md#mapa-kapitola-11), nikoli tento plán. Po kapitole 11 není schválen
+směr ani rozsah další kapitoly.
+
 **Stav k 2026-12-04: směr kapitoly 11 je dohodnut, rozsah textu schválen není.** Kapitola 11 má ukázat
 základní analýzy a testy z kapitol 6–10 v programu JASP. Schváleny a vytvořeny jsou zatím jen datasety
 ([R90](../rozhodnuti/kapitola-11.md#r90-datasety-jasp), [přehled](../DATA.md#datasety-jasp)). Kapitola vychází z JASP 0.99.10
 ([upřesnění R90](../rozhodnuti/kapitola-11.md#r90-upresneni-2026-12-04)). Otevřené zůstávají
 cíle, členění, termíny, cvičení, způsob, jak vyložit odlišnosti výstupu od knihy,
-a zveřejnění souborů na webu.
+a zveřejnění souborů na webu. (Historický stav; tyto body rozhodlo R91 2026-12-07, verzi JASP upřesnilo na 0.99.0.)
 
 **Stav k 2026-11-11: kapitola 10 je napsána** (do 2026-12-04 po ní nebyl schválen žádný plán). Skutečný obsah eviduje
 [karta kapitoly 10](10-korelace.md#mapa-kapitola-10), nikoli tento plán. Historický stav k 2026-11-09
