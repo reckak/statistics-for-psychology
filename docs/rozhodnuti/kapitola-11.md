@@ -74,3 +74,16 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 - **Přesné *p*-hodnoty:** kapitola nedoporučuje zapnout v Preferences volbu **Display exact p-values** a snímky ji mají vypnutou. JASP 0.99.0 s ní píše všechny *p*-hodnoty ve vědeckém zápisu (např. 8.155×10⁻¹ místo .816); bez ní je píše na tři desetinná místa a malé hodnoty jako < .001, tedy jako APA. Podklad [D17](../zdroje/D17-jasp-docx.md#d17) volbu doporučuje; kapitola uvádí, proč ji nechat vypnutou.
 
 **Doklad:** autor během pořizování snímků napsal: „ještě mě napadlo, že do screenshotů můžeš klidně psát i poznámky v textboxech se šipkami“. Na otázku, jaké nastavení přesných *p*-hodnot má kapitola doporučit, zvolil „Nechat vypnuté (doporučeno)“.
+
+<a id="r91-upresneni-2026-12-08"></a>
+
+### Upřesnění 2026-12-08: Glassovo delta a interval pro *d* u dvou nezávislých výběrů
+
+**Stav:** schváleno 2026-12-08 při věcné a jazykové revizi kapitoly.
+
+- **Interval ve zprávě:** zpráva o dvou nezávislých výběrech uvádí *d* = 1,00 vztažené ke skupině po běžném spánku s Bonettovým intervalem [−0,13; 2,13] převzatým z kapitoly 8 ([R92](kapitola-08.md#r92-interval-d-nestejne-rozptyly)), nikoli interval z JASP.
+- **Glass' delta:** kapitola volbu jen zmíní a postup neukazuje. JASP standardizuje směrodatnou odchylkou skupiny, která je v pořadí druhá; referenční skupinu by bylo nutné přesunout na druhé místo v **Label editor**. Interval, který JASP k hodnotě uvádí, (0,28; 1,71), platí jen při shodných rozptylech.
+
+**Důvody:** autor zjistil, že JASP tuto variantu spočítat umí, ale jen po neintuitivním prohození pořadí kategorií. Interval JASP odpovídá výpočtu z necentrálního *t*-rozdělení s $n-1$ stupni volnosti referenční skupiny a činitelem $\sqrt{1/n_1+1/n_2}$ (ověřeno v `check-chapter-11.R`), tedy předpokladu shodných rozptylů, který R92 v kapitole 8 opustil; nulu vylučuje, ačkoli Welchův interval pro rozdíl průměrů ji zahrnuje.
+
+**Doklad:** autor k plánu revize napsal: „zjistil jsem, že to dokáže JASP vypočíst. Místo Cohenova d se musí vybrat Glassovo delta“ a doložil to snímky voleb, výstupu a tabulky popisků. Na otázku, který interval má být ve zprávě, zvolil „Bonettův z kapitoly 8 (doporučeno)“. K rozsahu úpravy napsal: „Pouze bych zmínil, že JASP taky umožňuje výpočet pomocí standardizace na základě směrodatné odchylky jen jedné ze skupin (Glassovo delta), ale že tento výpočet je správný pouze v případě shodného rozptylu a že je nutné referenční skupinu neintuitivně v editoru nastavit jako druhou v pořadí, proto to nebudeme dělat.“ Kapitola předpoklad shodných rozptylů vztahuje k intervalu; bodový odhad 8,00/7,97 na něm nezávisí.
