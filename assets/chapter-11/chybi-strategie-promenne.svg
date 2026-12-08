@@ -7,8 +7,11 @@
 <circle cx="415" cy="178" r="15.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.2"/><text x="415" y="183.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.1" fill="#ffffff">2</text>
 <rect x="48" y="624" width="57" height="22" rx="4.8" fill="none" stroke="#d7191c" stroke-width="3.2"/>
 <circle cx="125" cy="635" r="15.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.2"/><text x="125" y="640.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.1" fill="#ffffff">3</text>
-<rect x="45" y="75" width="169.4" height="79.2" rx="4.8" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.9"/>
-<text xml:space="preserve" x="53.1" y="97.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">každá proměnná</text>
-<text xml:space="preserve" x="53.1" y="120" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">v Rows dá vlastní</text>
-<text xml:space="preserve" x="53.1" y="142.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">tabulku</text>
+<rect x="45" y="75" width="205.7" height="146.7" rx="4.8" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.9"/>
+<text xml:space="preserve" x="53.1" y="97.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  Rows: porovnávané</text>
+<text xml:space="preserve" x="53.1" y="120" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    proměnné; každá dá</text>
+<text xml:space="preserve" x="53.1" y="142.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    vlastní tabulku</text>
+<text xml:space="preserve" x="53.1" y="165" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  Columns: proměnná</text>
+<text xml:space="preserve" x="53.1" y="187.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    chybění</text>
+<text xml:space="preserve" x="53.1" y="210" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">3  řádková procenta</text>
 </svg>

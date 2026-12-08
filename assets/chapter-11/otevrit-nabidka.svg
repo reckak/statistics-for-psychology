@@ -9,8 +9,7 @@
 <circle cx="262" cy="211" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="262" y="216.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">3</text>
 <rect x="312" y="167" width="62" height="39" rx="4.5" fill="none" stroke="#d7191c" stroke-width="3"/>
 <circle cx="396" cy="186" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="396" y="191.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">4</text>
-<polygon points="480,178.2 440,178.2 440,170.4 416,186 440,201.6 440,193.8 480,193.8" fill="#ffd60a" stroke="#1f1f1f" stroke-width="2.1" stroke-linejoin="round"/>
-<rect x="480" y="150" width="398.1" height="65.8" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
-<text xml:space="preserve" x="489.4" y="176.1" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">Browse otevře okno pro výběr souboru;</text>
-<text xml:space="preserve" x="489.4" y="202.2" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">najděte stažený soubor .jasp</text>
+<rect x="425" y="140" width="422.4" height="65.8" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
+<text xml:space="preserve" x="434.4" y="166.1" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">1  hlavní nabídka   2  Open   3  Computer</text>
+<text xml:space="preserve" x="434.4" y="192.2" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">4  Browse: otevře okno pro výběr souboru</text>
 </svg>

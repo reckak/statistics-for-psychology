@@ -11,4 +11,11 @@
 <circle cx="714" cy="767" r="19.2" fill="#d7191c" stroke="#ffffff" stroke-width="2.8"/><text x="714" y="773.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20.2" fill="#ffffff">4</text>
 <rect x="376" y="785" width="314" height="35" rx="6" fill="none" stroke="#d7191c" stroke-width="4"/>
 <circle cx="714" cy="802" r="19.2" fill="#d7191c" stroke="#ffffff" stroke-width="2.8"/><text x="714" y="808.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20.2" fill="#ffffff">5</text>
+<rect x="750" y="587" width="179.7" height="170.3" rx="6" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2.4"/>
+<text xml:space="preserve" x="759.4" y="613.1" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">1  Preferences</text>
+<text xml:space="preserve" x="759.4" y="639.2" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">2  Data</text>
+<text xml:space="preserve" x="759.4" y="665.4" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">3  kódy chybění</text>
+<text xml:space="preserve" x="759.4" y="691.5" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">4  nový kód a +</text>
+<text xml:space="preserve" x="759.4" y="717.6" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">5  platí i pro</text>
+<text xml:space="preserve" x="759.4" y="743.8" font-family="Arial, Helvetica, sans-serif" font-size="20.9" fill="#1f1f1f">    otevřená data</text>
 </svg>

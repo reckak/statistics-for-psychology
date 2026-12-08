@@ -11,7 +11,11 @@
 <circle cx="572" cy="236" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="572" y="241.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">4</text>
 <rect x="412" y="264" width="136" height="25" rx="4.5" fill="none" stroke="#d7191c" stroke-width="3"/>
 <circle cx="572" cy="276" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="572" y="281.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">5</text>
-<rect x="400" y="344" width="221.9" height="56.7" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
-<text xml:space="preserve" x="408.1" y="366.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">5  Shapirův–Wilkův test:</text>
-<text xml:space="preserve" x="408.1" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    jen doplněk ke grafům</text>
+<rect x="400" y="324" width="232.2" height="146.7" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
+<text xml:space="preserve" x="408.1" y="346.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  rozbalí oddíl Statistics</text>
+<text xml:space="preserve" x="408.1" y="369" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  medián</text>
+<text xml:space="preserve" x="408.1" y="391.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">3  mezikvartilové rozpětí</text>
+<text xml:space="preserve" x="408.1" y="414" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">4  šikmost a exces</text>
+<text xml:space="preserve" x="408.1" y="436.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">5  Shapirův–Wilkův test:</text>
+<text xml:space="preserve" x="408.1" y="459" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    jen doplněk ke grafům</text>
 </svg>

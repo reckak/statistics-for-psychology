@@ -5,4 +5,8 @@
 <circle cx="105" cy="49" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="105" y="54.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">1</text>
 <rect x="48" y="584" width="57" height="22" rx="4.5" fill="none" stroke="#d7191c" stroke-width="3"/>
 <circle cx="125" cy="595" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="125" y="600.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">2</text>
+<rect x="515" y="525" width="160.2" height="79.2" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
+<text xml:space="preserve" x="523.1" y="547.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  χ²: vypnout</text>
+<text xml:space="preserve" x="523.1" y="570" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  Total: procenta</text>
+<text xml:space="preserve" x="523.1" y="592.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    z celku</text>
 </svg>

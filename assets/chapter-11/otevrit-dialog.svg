@@ -6,7 +6,8 @@
 <circle cx="1090" cy="207" r="15.8" fill="#d7191c" stroke="#ffffff" stroke-width="2.3"/><text x="1090" y="212.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.6" fill="#ffffff">1</text>
 <rect x="1039" y="674" width="97" height="30" rx="4.9" fill="none" stroke="#d7191c" stroke-width="3.3"/>
 <circle cx="1016" cy="689" r="15.8" fill="#d7191c" stroke="#ffffff" stroke-width="2.3"/><text x="1016" y="694.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.6" fill="#ffffff">2</text>
-<rect x="470" y="470" width="498.9" height="86.6" rx="4.9" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2"/>
-<text xml:space="preserve" x="482.4" y="504.4" font-family="Arial, Helvetica, sans-serif" font-size="27.5" fill="#1f1f1f">Soubor označený rámečkem 1 otevře</text>
-<text xml:space="preserve" x="482.4" y="538.8" font-family="Arial, Helvetica, sans-serif" font-size="27.5" fill="#1f1f1f">také dvojklik na jeho název</text>
+<rect x="470" y="465" width="392.7" height="121" rx="4.9" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2"/>
+<text xml:space="preserve" x="482.4" y="499.4" font-family="Arial, Helvetica, sans-serif" font-size="27.5" fill="#1f1f1f">1  zvolený soubor; otevře jej</text>
+<text xml:space="preserve" x="482.4" y="533.8" font-family="Arial, Helvetica, sans-serif" font-size="27.5" fill="#1f1f1f">    také dvojklik na název</text>
+<text xml:space="preserve" x="482.4" y="568.1" font-family="Arial, Helvetica, sans-serif" font-size="27.5" fill="#1f1f1f">2  Otevřít: otevře soubor</text>
 </svg>

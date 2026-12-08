@@ -87,3 +87,15 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Důvody:** autor zjistil, že JASP tuto variantu spočítat umí, ale jen po neintuitivním prohození pořadí kategorií. Interval JASP odpovídá výpočtu z necentrálního *t*-rozdělení s $n-1$ stupni volnosti referenční skupiny a činitelem $\sqrt{1/n_1+1/n_2}$ (ověřeno v `check-chapter-11.R`), tedy předpokladu shodných rozptylů, který R92 v kapitole 8 opustil; nulu vylučuje, ačkoli Welchův interval pro rozdíl průměrů ji zahrnuje.
 
 **Doklad:** autor k plánu revize napsal: „zjistil jsem, že to dokáže JASP vypočíst. Místo Cohenova d se musí vybrat Glassovo delta“ a doložil to snímky voleb, výstupu a tabulky popisků. Na otázku, který interval má být ve zprávě, zvolil „Bonettův z kapitoly 8 (doporučeno)“. K rozsahu úpravy napsal: „Pouze bych zmínil, že JASP taky umožňuje výpočet pomocí standardizace na základě směrodatné odchylky jen jedné ze skupin (Glassovo delta), ale že tento výpočet je správný pouze v případě shodného rozptylu a že je nutné referenční skupinu neintuitivně v editoru nastavit jako druhou v pořadí, proto to nebudeme dělat.“ Kapitola předpoklad shodných rozptylů vztahuje k intervalu; bodový odhad 8,00/7,97 na něm nezávisí.
+
+<a id="r91-upresneni-2026-12-08-cisla"></a>
+
+### Upřesnění 2026-12-08: vysvětlení čísel ve snímcích
+
+**Stav:** schváleno 2026-12-08 po kontrole vykreslených snímků.
+
+- **Číslované značky:** má-li snímek červená čísla kroků, musí být každé číslo vysvětleno. Vysvětlení je ve žlutém rámečku poznámky uvnitř snímku, pokud se do něj vejde a nepřekrývá důležité prvky. Jinak je v poznámce pod obrázkem.
+
+**Důvod:** u části snímků čísla vysvětlovala jen tabulka nebo odstavec mimo obrázek, nebo je nevysvětlovalo nic, takže student musel význam čísla dohledávat.
+
+**Doklad:** autor po prohlédnutí kapitoly napsal: „když jsou jednotlivé prvky grafu očíslovány červenými čísly, měla by tato čísla být vysvětlena buď ve žlutém boxu v rámci grafu (pokud se do něj vejde a nepřekrývá důležité prvky nebo v poznámce pod grafem (pokud se žlutý box do grafu nevejde, protože by překrýval důležité prvky). U některých grafů to tak je, ale u jiných nikoli.“ Jak bylo pravidlo uplatněno, uvádí [historie](../../quarto/README.md#legendy-snimku-11).

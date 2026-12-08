@@ -9,4 +9,9 @@
 <circle cx="170" cy="373" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="170" y="378.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">3</text>
 <rect x="408" y="361" width="152" height="50" rx="4.5" fill="none" stroke="#d7191c" stroke-width="3"/>
 <circle cx="585" cy="386" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="585" y="391.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">4</text>
+<rect x="48" y="150" width="245.2" height="101.7" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
+<text xml:space="preserve" x="56.1" y="172.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  proměnná zmena_nazoru</text>
+<text xml:space="preserve" x="56.1" y="195" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  testovaná hodnota 0.5</text>
+<text xml:space="preserve" x="56.1" y="217.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">3  oboustranný test</text>
+<text xml:space="preserve" x="56.1" y="240" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">4  interval spolehlivosti</text>
 </svg>
