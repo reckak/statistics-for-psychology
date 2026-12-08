@@ -64,6 +64,16 @@ def P(x, y, text, kam=None):
 # Deklarace: název výsledného SVG, surový snímek, ořez (x0, y0, x1, y1) a značky.
 SNIMKY = []
 
+# Každé číslo kroku vysvětlí poznámka ve snímku (řádek „1  …“, další položky lze na řádku oddělit
+# třemi mezerami). Nevejde-li se poznámka bez překrytí důležitých prvků, vysvětlí čísla text přímo pod
+# obrázkem v kapitole: tabulka voleb či položek výstupu s očíslovanými řádky nebo číslovaný seznam kroků
+# (upřesnění R91 z 2026-12-08). Takové snímky vyjmenovává tato množina; --check ostatní ověří.
+VYSVETLENO_POD_OBRAZKEM = {
+    "ttest1-volby", "ttest1-tabulka", "kontingence-volby", "vypocet-dialog", "parovy-volby",
+    "parovy-tabulka", "znamenko-volby", "nezavisle-volby", "nezavisle-tabulka", "multinom-volby",
+    "dva-podily-volby", "dva-podily-vystup", "rocnik-strategie-volby", "pearson-volby",
+}
+
 
 def snimek(nazev, zdroj, orez, *znacky):
     SNIMKY.append({"nazev": nazev, "zdroj": zdroj, "orez": orez, "znacky": list(znacky)})
@@ -75,14 +85,14 @@ snimek("otevrit-nabidka", "otevrit-computer", (0, 0, 962, 238),
        R(8, 176, 142, 213), C(104, 194, 2),
        R(166, 186, 292, 236), C(262, 211, 3),
        R(312, 167, 374, 206), C(396, 186, 4),
-       P(480, 150, "Browse otevře okno pro výběr souboru;\nnajděte stažený soubor .jasp", kam=(416, 186)))
+       P(425, 140, "1  hlavní nabídka   2  Open   3  Computer\n4  Browse: otevře okno pro výběr souboru"))
 
 # Okno Open systému Windows; navigační panel se složkami uživatele je zakrytý.
 snimek("otevrit-dialog", "otevrit-dialog", (0, 0, 1266, 723),
        Z(0, 128, 386, 630, "#191919"),
        R(401, 192, 1063, 222), C(1090, 207, 1),
        R(1039, 674, 1136, 704), C(1016, 689, 2),
-       P(470, 470, "Soubor označený rámečkem 1 otevře\ntaké dvojklik na jeho název"))
+       P(470, 465, "1  zvolený soubor; otevře jej\n    také dvojklik na název\n2  Otevřít: otevře soubor"))
 
 # Datová matice 01_pilotni_studie po otevření (bez titulku okna s cestou k souboru).
 snimek("data-pohled", "data-pilot", (0, 113, 1000, 480),
@@ -113,7 +123,8 @@ snimek("nastaveni-data", "pref-data", (0, 113, 962, 993),
        R(166, 121, 292, 178), C(250, 150, 2),
        R(368, 694, 698, 860), C(672, 708, 3),
        R(376, 867, 692, 893), C(714, 880, 4),
-       R(376, 898, 690, 933), C(714, 915, 5))
+       R(376, 898, 690, 933), C(714, 915, 5),
+       P(750, 700, "1  Preferences\n2  Data\n3  kódy chybění\n4  nový kód a +\n5  platí i pro\n    otevřená data"))
 
 # Preferences → Results: přesné p-hodnoty a pevný počet desetinných míst.
 snimek("nastaveni-vysledky", "pref-results", (0, 113, 962, 820),
@@ -121,14 +132,16 @@ snimek("nastaveni-vysledky", "pref-results", (0, 113, 962, 820),
        R(166, 185, 292, 242), C(262, 214, 2),
        R(364, 214, 532, 241), C(556, 227, 3),
        R(364, 271, 692, 307), C(716, 289, 4),
-       R(404, 387, 622, 424), C(646, 405, 5))
+       R(404, 387, 622, 424), C(646, 405, 5),
+       P(560, 545, "1  Preferences\n2  Results\n3  přesné p-hodnoty: vypnuto\n4  3 desetinná místa\n5  rozlišení grafů 300 PPI"))
 
 # Zapnutí modulu Classical Tests tlačítkem + na pravém konci lišty.
 snimek("moduly", "moduly", (880, 33, 1586, 680),
        R(1530, 38, 1582, 108), C(1556, 128, 1),
        R(1192, 461, 1342, 496), C(1366, 479, 2),
        R(930, 38, 1048, 108),
-       P(900, 300, "Zapnutý modul se objeví\nna horní liště", kam=(988, 110)))
+       P(900, 300, "Zapnutý modul se objeví\nna horní liště", kam=(988, 110)),
+       P(895, 420, "1  + otevře seznam\n    modulů\n2  zaškrtnutím modul\n    zapnete"))
 
 # Okno JASP při analýze: lišta analýz, volby, výstup a skrytá datová matice.
 snimek("okno-casti", "descriptives-zaklad", (0, 33, 1586, 870),
@@ -144,7 +157,7 @@ snimek("descriptives-promenne", "descriptives-zaklad", (0, 113, 736, 610),
        R(346, 194, 394, 222), C(420, 180, 2),
        R(437, 197, 705, 230), C(680, 212, 3),
        R(437, 535, 705, 566), C(680, 520, 4),
-       P(60, 300, "Proměnnou označte kliknutím\na šipkou ji přesuňte do pole;\npřetažení myší funguje také"))
+       P(48, 245, "1  seznam proměnných;\n    označte kliknutím\n2  šipka nebo přetažení\n    myší přesune do pole\n3  Variables: popisované\n    proměnné\n4  Split: výstup zvlášť\n    pro každou skupinu"))
 
 # Descriptive Statistics → Statistics: zaškrtnuté ukazatele.
 snimek("descriptives-statistiky", "descriptives-statistiky", (0, 296, 720, 815),
@@ -153,7 +166,7 @@ snimek("descriptives-statistiky", "descriptives-statistiky", (0, 296, 720, 815),
        R(48, 730, 106, 754), C(130, 742, 3),
        R(412, 505, 548, 559), C(572, 532, 4),
        R(412, 560, 548, 585), C(572, 572, 5),
-       P(400, 640, "5  Shapirův–Wilkův test:\n    jen doplněk ke grafům"))
+       P(400, 620, "1  rozbalí oddíl Statistics\n2  medián\n3  mezikvartilové rozpětí\n4  šikmost a exces\n5  Shapirův–Wilkův test:\n    jen doplněk ke grafům"))
 
 # Výstup Descriptive Statistics rozdělený podle skupiny.
 snimek("descriptives-tabulka", "descriptives-statistiky", (780, 185, 1450, 556),
@@ -165,7 +178,8 @@ snimek("nastaveni-rozhrani", "pref-interface", (0, 113, 962, 993),
        R(10, 555, 142, 593), C(118, 574, 1),
        R(166, 250, 292, 306), C(262, 278, 2),
        R(366, 896, 620, 934), C(644, 915, 3),
-       P(560, 380, "Česká verze JASP zatím není;\nvolby a výstupy jsou anglicky", kam=(656, 497)))
+       P(560, 380, "Česká verze JASP zatím není;\nvolby a výstupy jsou anglicky", kam=(656, 497)),
+       P(715, 715, "1  Preferences\n2  Interface\n3  Zoom: zvětšení"))
 
 # Nabídka Descriptives na horní liště.
 snimek("descriptives-nabidka", "descriptives-menu", (0, 33, 860, 250),
@@ -182,7 +196,7 @@ snimek("descriptives-grafy-volby", "descriptives-grafy-volby", (0, 455, 720, 640
 snimek("descriptives-boxplot-volby", "descriptives-boxplot", (0, 375, 720, 560),
        R(36, 376, 705, 398), C(20, 387, 1),
        R(38, 454, 118, 476), C(20, 465, 2),
-       P(380, 440, "2  Boxplots: krabicový graf;\n    Boxplot element nechte\n    zaškrtnutý"))
+       P(380, 425, "1  rozbalí Customizable Plots\n2  Boxplots: krabicový graf;\n    Boxplot element nechte\n    zaškrtnutý"))
 
 # Výstup: histogramy úzkosti v obou skupinách.
 snimek("descriptives-histogram", "descriptives-histogram", (770, 140, 1560, 968),
@@ -202,7 +216,8 @@ snimek("descriptives-qq", "descriptives-qq", (770, 150, 1560, 700),
 snimek("cetnosti-volby", "cetnosti-zlepseni", (0, 113, 736, 910),
        R(440, 268, 700, 292), C(420, 280, 1),
        R(36, 811, 705, 835), C(20, 823, 2),
-       R(38, 851, 166, 874), C(20, 862, 3))
+       R(38, 851, 166, 874), C(20, 862, 3),
+       P(55, 350, "1  Variables: zlepseni\n2  rozbalí oddíl Tables\n3  tabulka četností"))
 
 # Výstup: tabulka četností proměnné zlepseni.
 snimek("cetnosti-tabulka", "cetnosti-zlepseni", (780, 400, 1560, 600),
@@ -227,7 +242,7 @@ snimek("export-vysledku", "export-vysledku", (0, 113, 962, 600),
        R(8, 338, 142, 376), C(150, 357, 1),
        R(166, 122, 292, 178), C(262, 150, 2),
        R(314, 168, 372, 204), C(396, 186, 3),
-       P(480, 150, "Browse: zvolte složku, název\nsouboru a formát HTML nebo PDF"),
+       P(480, 140, "1  Export Results\n2  Computer\n3  Browse: zvolte složku, název\n    souboru a formát HTML nebo PDF"),
        R(8, 230, 142, 268),
        P(330, 380, "Save uloží data i analýzy\ndo souboru .jasp", kam=(144, 249)))
 
@@ -327,7 +342,8 @@ snimek("vypocet-znamenko", "vypocet-znamenko", (0, 113, 900, 993),
        R(116, 171, 341, 194), C(455, 190, 1),
        R(20, 284, 690, 306), C(715, 295, 2),
        R(368, 642, 498, 990), C(522, 700, 3),
-       P(40, 340, "ifelse(podmínka, ano, jinak):\n„kladné“, když bezny > kratky;\njinak „záporné“, když bezny < kratky;\njinak NA, tedy chybějící údaj"))
+       P(40, 340, "ifelse(podmínka, ano, jinak):\n„kladné“, když bezny > kratky;\njinak „záporné“, když bezny < kratky;\njinak NA, tedy chybějící údaj"),
+       P(40, 470, "1  typ Nominal\n2  vzorec s funkcí ifelse\n3  nový sloupec znamenko"))
 
 # Descriptive Statistics pro bezny, kratky a rozdil: chybějící údaj a průměr rozdílů.
 snimek("parovy-descriptives", "parovy-popis", (770, 113, 1560, 380),
@@ -461,7 +477,8 @@ snimek("binom-caj-volby", "binom-caj", (0, 118, 736, 660),
        R(437, 198, 704, 226), C(415, 212, 1),
        R(104, 412, 221, 440), C(245, 426, 2),
        R(408, 476, 560, 526), C(585, 501, 3),
-       R(48, 590, 265, 640), C(290, 615, 4))
+       R(48, 590, 265, 640), C(290, 615, 4),
+       P(50, 240, "1  Variables: poznal\n2  testovaná hodnota\n    0.25 s tečkou\n3  interval spolehlivosti\n4  graf podílu\n    s intervalem"))
 
 snimek("binom-caj-vystup", "binom-caj", (780, 240, 1460, 890),
        R(795, 333, 1350, 352),
@@ -527,7 +544,8 @@ snimek("pohlavi-stres-tabulka", "pohlavi-stres-statistics", (780, 190, 1300, 650
 snimek("rocnik-strategie-promenne", "rocnik-strategie-promenne", (0, 300, 736, 720),
        R(437, 331, 704, 417), C(415, 400, 1),
        R(437, 444, 704, 530), C(415, 487, 2),
-       P(45, 420, "hvězdička u rocnik:\npořadovou proměnnou\nJASP v tabulce použije\njako nominální", kam=(455, 347)))
+       P(45, 420, "hvězdička u rocnik:\npořadovou proměnnou\nJASP v tabulce použije\njako nominální", kam=(455, 347)),
+       P(45, 545, "1  Rows: řádky\n    tabulky\n2  Columns:\n    sloupce tabulky"))
 
 # Volby Statistics a Cells pro tabulku 3 × 3.
 snimek("rocnik-strategie-volby", "rocnik-strategie-volby", (0, 310, 736, 975),
@@ -553,14 +571,15 @@ snimek("chybi-strategie-vypocet", "chybi-hotovo", (0, 113, 900, 993),
        R(116, 137, 341, 223), C(375, 210, 1),
        R(20, 284, 450, 306), C(475, 295, 2),
        R(640, 642, 800, 990), C(830, 700, 3),
-       P(490, 360, "is.na(strategie) platí, když údaj chybí;\nifelse pak dá „chybí“, jinak „vyplněno“"))
+       P(490, 360, "is.na(strategie) platí, když údaj chybí;\nifelse pak dá „chybí“, jinak „vyplněno“"),
+       P(40, 345, "1  název, typ Nominal, zápis v R\n2  vzorec s funkcemi is.na a ifelse\n3  nový sloupec chybi_strategie"))
 
 # Kontrola chybění: tři proměnné v Rows, chybi_strategie v Columns, řádková procenta.
 snimek("chybi-strategie-promenne", "chybi-tabulky", (0, 225, 736, 935),
        R(437, 247, 704, 332), C(415, 290, 1),
        R(437, 360, 704, 445), C(415, 403, 2),
        R(48, 849, 105, 871), C(125, 860, 3),
-       P(45, 300, "každá proměnná\nv Rows dá vlastní\ntabulku"))
+       P(45, 300, "1  Rows: porovnávané\n    proměnné; každá dá\n    vlastní tabulku\n2  Columns: proměnná\n    chybění\n3  řádková procenta"))
 
 # Kontrola chybění: tabulka pohlaví × chybění.
 snimek("chybi-strategie-vystup", "chybi-tabulky", (780, 190, 1430, 570),
@@ -582,7 +601,8 @@ snimek("nazor-omyl", "nazor-chi-omyl", (780, 240, 1320, 580),
 # Volby tabulky závislých podílů: bez testu, procenta z celku.
 snimek("nazor-volby", "nazor-tabulka", (0, 320, 736, 935),
        R(40, 358, 82, 380), C(105, 369, 1),
-       R(48, 904, 105, 926), C(125, 915, 2))
+       R(48, 904, 105, 926), C(125, 915, 2),
+       P(515, 845, "1  χ²: vypnout\n2  Total: procenta\n    z celku"))
 
 # Výstup: tabulka závislých podílů s procenty z celku.
 snimek("nazor-tabulka", "nazor-tabulka", (780, 240, 1190, 480),
@@ -593,14 +613,16 @@ snimek("zmena-nazoru", "zmena-nazoru", (0, 113, 1000, 993),
        R(116, 137, 341, 223), C(375, 210, 1),
        R(20, 284, 900, 306), C(925, 295, 2),
        R(270, 642, 428, 990), C(458, 700, 3),
-       P(520, 750, "po.scale, pred.scale: kódy 0 a 1 jako čísla;\n„z ne na ano“, když po > pred;\n„z ano na ne“, když po < pred;\njinak NA (beze změny nebo chybí)"))
+       P(520, 750, "po.scale, pred.scale: kódy 0 a 1 jako čísla;\n„z ne na ano“, když po > pred;\n„z ano na ne“, když po < pred;\njinak NA (beze změny nebo chybí)"),
+       P(40, 360, "1  název, typ Nominal, zápis v R\n2  vzorec: směr změny názoru\n3  nový sloupec zmena_nazoru"))
 
 # Binomial Test na sloupci zmena_nazoru: volby a výstup.
 snimek("mcnemar-volby", "mcnemar-binom", (0, 180, 736, 720),
        R(437, 264, 704, 292), C(415, 278, 1),
        R(104, 483, 221, 505), C(245, 494, 2),
        R(48, 541, 150, 565), C(170, 553, 3),
-       R(408, 541, 560, 591), C(585, 566, 4))
+       R(408, 541, 560, 591), C(585, 566, 4),
+       P(48, 330, "1  proměnná zmena_nazoru\n2  testovaná hodnota 0.5\n3  oboustranný test\n4  interval spolehlivosti"))
 
 snimek("mcnemar-vystup", "mcnemar-binom", (780, 190, 1440, 345),
        R(1000, 281, 1120, 320), R(1222, 281, 1257, 320))
@@ -631,7 +653,8 @@ snimek("poradove-volby", "poradove-volby", (0, 240, 736, 975),
        R(437, 264, 704, 350), C(415, 307, 1),
        R(48, 532, 170, 582), C(190, 557, 2),
        R(336, 588, 560, 668), C(580, 628, 3),
-       R(336, 813, 442, 835), C(465, 824, 4))
+       R(336, 813, 442, 835), C(465, 824, 4),
+       P(48, 330, "1  proměnné stres a spanek\n2  Spearman a Kendall\n3  bootstrapový interval\n4  bodový graf"))
 
 # Výstup pořadových koeficientů a bodový graf.
 snimek("poradove-vystup", "poradove-vystup", (70, 190, 960, 870),
@@ -643,7 +666,8 @@ snimek("matice-volby", "matice-volby", (0, 118, 736, 700),
        R(437, 186, 704, 272), C(415, 229, 1),
        R(336, 426, 460, 448), C(480, 437, 2),
        R(336, 647, 440, 669), C(460, 658, 3),
-       P(45, 240, "spanek: hvězdička,\npořadová proměnná\npoužitá jako číselná", kam=(452, 262)))
+       P(45, 240, "spanek: hvězdička,\npořadová proměnná\npoužitá jako číselná", kam=(452, 262)),
+       P(40, 530, "1  Variables: čtyři proměnné\n2  Display pairwise: vypnout\n3  Sample size: počet\n    studentů u koeficientu"))
 
 # Korelační matice: počty dvojic při vyřazení po dvojicích.
 snimek("matice-vystup", "matice-volby", (780, 190, 1300, 610),
@@ -653,7 +677,7 @@ snimek("matice-vystup", "matice-volby", (780, 190, 1300, 610),
 # Volba omezení na úplné případy a změněná matice.
 snimek("listwise-volba", "matice-listwise", (0, 850, 736, 975),
        R(48, 943, 215, 967), C(240, 955, 1),
-       P(330, 890, "listwise: jen studenti\ns údaji ve všech\nproměnných analýzy"))
+       P(290, 885, "1  jen studenti s údaji ve\n    všech proměnných analýzy"))
 
 snimek("listwise-vystup", "matice-listwise", (780, 190, 1300, 525),
        R(990, 321, 1040, 360))
@@ -866,6 +890,11 @@ def main():
             assert cil.exists(), f"chybí {cil.name}"
             ulozene = cil.read_bytes()
             assert sestav_svg(vlozene_png(ulozene), s) == ulozene, f"{cil.name} neodpovídá deklaraci"
+            cisla = {z[3] for z in s["znacky"] if z[0] == "cislo"}
+            poznamky = "\n".join(z[3] for z in s["znacky"] if z[0] == "poznamka")
+            chybi = cisla - set(re.findall(r"(?:^|\n| {3})(\d+) ", poznamky))
+            assert not chybi or s["nazev"] in VYSVETLENO_POD_OBRAZKEM, \
+                f"{s['nazev']}: čísla {sorted(chybi)} nevysvětluje poznámka ve snímku ani text pod obrázkem"
         navic = sorted({f.stem for f in CIL.glob("*.svg")} - set(nazvy))
         assert not navic, f"SVG bez deklarace: {navic}"
         print(f"Snímky kapitoly 11: {len(vybrane)} SVG odpovídá deklaracím.")

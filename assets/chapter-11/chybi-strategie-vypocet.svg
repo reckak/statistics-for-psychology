@@ -10,4 +10,8 @@
 <rect x="490" y="247" width="384.6" height="61.7" rx="6" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2.4"/>
 <text xml:space="preserve" x="498.8" y="271.5" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">is.na(strategie) platí, když údaj chybí;</text>
 <text xml:space="preserve" x="498.8" y="296" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">ifelse pak dá „chybí“, jinak „vyplněno“</text>
+<rect x="40" y="232" width="331" height="86.2" rx="6" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2.4"/>
+<text xml:space="preserve" x="48.8" y="256.5" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">1  název, typ Nominal, zápis v R</text>
+<text xml:space="preserve" x="48.8" y="281" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">2  vzorec s funkcemi is.na a ifelse</text>
+<text xml:space="preserve" x="48.8" y="305.5" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">3  nový sloupec chybi_strategie</text>
 </svg>

@@ -7,4 +7,8 @@
 <circle cx="20" cy="710" r="15.8" fill="#d7191c" stroke="#ffffff" stroke-width="2.3"/><text x="20" y="715.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.6" fill="#ffffff">2</text>
 <rect x="38" y="738" width="128" height="23" rx="4.9" fill="none" stroke="#d7191c" stroke-width="3.3"/>
 <circle cx="20" cy="749" r="15.8" fill="#d7191c" stroke="#ffffff" stroke-width="2.3"/><text x="20" y="754.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16.6" fill="#ffffff">3</text>
+<rect x="55" y="237" width="210.6" height="79.2" rx="4.9" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2"/>
+<text xml:space="preserve" x="63.1" y="259.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  Variables: zlepseni</text>
+<text xml:space="preserve" x="63.1" y="282" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  rozbalí oddíl Tables</text>
+<text xml:space="preserve" x="63.1" y="304.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">3  tabulka četností</text>
 </svg>

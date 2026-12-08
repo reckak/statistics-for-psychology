@@ -12,4 +12,9 @@
 <text xml:space="preserve" x="53.1" y="144.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">spanek: hvězdička,</text>
 <text xml:space="preserve" x="53.1" y="167" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">pořadová proměnná</text>
 <text xml:space="preserve" x="53.1" y="189.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">použitá jako číselná</text>
+<rect x="40" y="412" width="252.2" height="101.7" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
+<text xml:space="preserve" x="48.1" y="434.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  Variables: čtyři proměnné</text>
+<text xml:space="preserve" x="48.1" y="457" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  Display pairwise: vypnout</text>
+<text xml:space="preserve" x="48.1" y="479.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">3  Sample size: počet</text>
+<text xml:space="preserve" x="48.1" y="502" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    studentů u koeficientu</text>
 </svg>

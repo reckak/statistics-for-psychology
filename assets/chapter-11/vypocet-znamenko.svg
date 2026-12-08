@@ -12,4 +12,8 @@
 <text xml:space="preserve" x="48.8" y="276" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">„kladné“, když bezny &gt; kratky;</text>
 <text xml:space="preserve" x="48.8" y="300.5" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">jinak „záporné“, když bezny &lt; kratky;</text>
 <text xml:space="preserve" x="48.8" y="325" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">jinak NA, tedy chybějící údaj</text>
+<rect x="40" y="357" width="261.3" height="86.2" rx="6" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2.4"/>
+<text xml:space="preserve" x="48.8" y="381.5" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">1  typ Nominal</text>
+<text xml:space="preserve" x="48.8" y="406" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">2  vzorec s funkcí ifelse</text>
+<text xml:space="preserve" x="48.8" y="430.5" font-family="Arial, Helvetica, sans-serif" font-size="19.6" fill="#1f1f1f">3  nový sloupec znamenko</text>
 </svg>

@@ -9,6 +9,37 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="legendy-snimku-11"></a>
+
+## 2026-12-08 — Kapitola 11: vysvětlení čísel ve snímcích
+
+Podle [upřesnění R91](../docs/rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-08-cisla) má každé červené číslo kroku
+ve snímku vysvětlení v poznámce ve snímku, nebo pod obrázkem. Ze 44 snímků s čísly je dosud splňovalo 8 poznámkou
+ve snímku a 13 tabulkou voleb či položek výstupu s očíslovanými řádky přímo pod obrázkem. U zbylých 23 snímků
+čísla vysvětloval jen odstavec nebo seznam kroků před obrázkem, tabulka jiného oddílu (`binom-caj-volby`), nebo
+nic; u dvou z nich poznámka ve snímku vysvětlovala jen část čísel (`descriptives-statistiky`,
+`descriptives-boxplot-volby`).
+
+- **Poznámka ve snímku** (22 snímků): ve všech se legenda vešla na volné místo, nejčastěji do prázdné části
+  seznamu proměnných nebo plochy pro vzorec; tam, kde už byla poznámka, se rozšířila, nebo přibyla druhá. Snímky
+  byly vykresleny a prohlédnuty; legenda nepřekrývá ovládací prvky, údaje ani jiné značky.
+- **Pod obrázkem:** obrázek okna **Create Computed Column** je malý a celý vyplněný, a proto se přesunul před
+  číslovaný seznam kroků, který čísla vysvětluje; popisek na kroky upozorní. Popisky čtyř výstupů s očíslovanými
+  skupinami údajů nově uvádějí, že čísla vysvětluje tabulka položek výstupu. Křížový odkaz na číslo tabulky
+  v popisku se nepoužil: lightbox by místo čísla ukázal identifikátor `tbl-k11-…`. Tabulky voleb se nemění.
+- **Popisy obrázků:** `fig-alt` všech 22 snímků uvádí, co nová nebo rozšířená poznámka obsahuje.
+- **Kontrola:** `kapitola_11-snimky.py --check` nově odmítne snímek, jehož čísla nevysvětluje poznámka ve snímku
+  a který není v množině `VYSVETLENO_POD_OBRAZKEM` (14 snímků vysvětlených pod obrázkem); postup v
+  [provozním návodu](../docs/PROVOZ.md#snimky-jasp). `.gitattributes` nově drží SVG kapitoly 11 s konci řádků LF:
+  `--check` je porovnává po bajtech a Git s `core.autocrlf` by je v nové pracovní kopii převedl na CRLF.
+
+**Ověření 2026-12-08:** všech 22 upravených snímků bylo vykresleno a prohlédnuto. `kapitola_11-snimky.py --check`
+prošla (94 SVG) a test na kopii deklarací potvrdil, že bez množiny `VYSVETLENO_POD_OBRAZKEM` odmítne právě jejích
+14 snímků. Celá kniha se vykreslila bez varování; po poslední úpravě popisků byla znovu vykreslena kapitola 11.
+`check-html.cjs`, `check-chapter-11.R`, `scripts/tutor/check-figure-data.cjs kapitola_11` a `check-doc-maps.cjs`
+prošly. Ve vykreslené stránce byly prohlédnuty snímky oddílu o korelační matici a ověřeno, že popisky v lightboxu
+neobsahují identifikátory tabulek. **Neověřeno:** export tutora a PDF kapitoly se nespouštěly.
+
 <a id="revize-kapitola-11-2026-12-08"></a>
 
 ## 2026-12-08 — Kapitola 11: věcná a jazyková revize

@@ -179,6 +179,10 @@ py -I scripts/kapitola_11-snimky.py --check
   Každý surový snímek před použitím prohlédněte.
 - **Úprava značek** nevyžaduje nový snímek: chybí-li PNG v `tmp/`, skript použije obrázek vložený v SVG
   (ořez se pak měnit nesmí). `--check` ověří, že SVG odpovídají deklaracím a značky leží uvnitř obrázku.
+- **Čísla kroků** vysvětlí poznámka `P` ve snímku řádky ve tvaru `1  …`
+  ([upřesnění R91](rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-08-cisla)). Vysvětluje-li je místo toho
+  tabulka nebo číslovaný seznam přímo pod obrázkem, patří snímek do množiny `VYSVETLENO_POD_OBRAZKEM`;
+  `--check` u ostatních snímků nevysvětlená čísla odmítne. Umístění poznámky ověřte prohlédnutím SVG.
 - **Soukromí.** Snímek nesmí ukázat jméno uživatele, osobní složky, seznam naposledy otevřených souborů ani
   jiné aplikace. Datové soubory pro dialog Open otevírejte z neutrální složky; zbylé osobní položky
   (např. složky v navigačním panelu dialogu) zakryje deklarace `Z`. Hotová SVG prohlédněte.

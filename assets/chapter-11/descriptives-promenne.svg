@@ -9,8 +9,13 @@
 <circle cx="680" cy="99" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="680" y="104.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">3</text>
 <rect x="437" y="422" width="268" height="31" rx="4.5" fill="none" stroke="#d7191c" stroke-width="3"/>
 <circle cx="680" cy="407" r="14.4" fill="#d7191c" stroke="#ffffff" stroke-width="2.1"/><text x="680" y="412.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.1" fill="#ffffff">4</text>
-<rect x="60" y="187" width="266" height="79.2" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
-<text xml:space="preserve" x="68.1" y="209.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">Proměnnou označte kliknutím</text>
-<text xml:space="preserve" x="68.1" y="232" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">a šipkou ji přesuňte do pole;</text>
-<text xml:space="preserve" x="68.1" y="254.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">přetažení myší funguje také</text>
+<rect x="48" y="132" width="225.9" height="191.7" rx="4.5" fill="#fff6bf" stroke="#1f1f1f" stroke-width="1.8"/>
+<text xml:space="preserve" x="56.1" y="154.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">1  seznam proměnných;</text>
+<text xml:space="preserve" x="56.1" y="177" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    označte kliknutím</text>
+<text xml:space="preserve" x="56.1" y="199.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">2  šipka nebo přetažení</text>
+<text xml:space="preserve" x="56.1" y="222" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    myší přesune do pole</text>
+<text xml:space="preserve" x="56.1" y="244.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">3  Variables: popisované</text>
+<text xml:space="preserve" x="56.1" y="267" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    proměnné</text>
+<text xml:space="preserve" x="56.1" y="289.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">4  Split: výstup zvlášť</text>
+<text xml:space="preserve" x="56.1" y="312" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1f1f1f">    pro každou skupinu</text>
 </svg>

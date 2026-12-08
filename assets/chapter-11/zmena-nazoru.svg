@@ -12,4 +12,8 @@
 <text xml:space="preserve" x="529.8" y="691.2" font-family="Arial, Helvetica, sans-serif" font-size="21.7" fill="#1f1f1f">„z ne na ano“, když po &gt; pred;</text>
 <text xml:space="preserve" x="529.8" y="718.4" font-family="Arial, Helvetica, sans-serif" font-size="21.7" fill="#1f1f1f">„z ano na ne“, když po &lt; pred;</text>
 <text xml:space="preserve" x="529.8" y="745.5" font-family="Arial, Helvetica, sans-serif" font-size="21.7" fill="#1f1f1f">jinak NA (beze změny nebo chybí)</text>
+<rect x="40" y="247" width="341.3" height="95.5" rx="6" fill="#fff6bf" stroke="#1f1f1f" stroke-width="2.4"/>
+<text xml:space="preserve" x="49.8" y="274.1" font-family="Arial, Helvetica, sans-serif" font-size="21.7" fill="#1f1f1f">1  název, typ Nominal, zápis v R</text>
+<text xml:space="preserve" x="49.8" y="301.2" font-family="Arial, Helvetica, sans-serif" font-size="21.7" fill="#1f1f1f">2  vzorec: směr změny názoru</text>
+<text xml:space="preserve" x="49.8" y="328.4" font-family="Arial, Helvetica, sans-serif" font-size="21.7" fill="#1f1f1f">3  nový sloupec zmena_nazoru</text>
 </svg>
