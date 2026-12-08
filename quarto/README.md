@@ -9,6 +9,22 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="revize-kapitola-11-2026-12-08"></a>
+
+## 2026-12-08 — Kapitola 11: věcná a jazyková revize
+
+Na žádost autora byla celá [kapitola 11](kapitola_11.qmd#sec-kapitola-11) přečtena a její čísla znovu nezávisle přepočítána (testové statistiky, *p*-hodnoty a intervaly *t*-testů, Fisherův test, poměry šancí a rizik, Clopperovy–Pearsonovy, Wilsonovy, Waldovy a Newcombovy intervaly, χ², standardizovaná rezidua, φ a *V*, binomické testy, Fisherův interval pro *r*, podíly chybění). **Žádná číselná chyba nalezena nebyla.** Opravy se týkají formulací:
+
+- **Věcné:** JASP vynechává nulu před desetinnou tečkou jen u *p*-hodnot, ne u všech hodnot do 1 (ověřeno ve výstupech `data/jasp/reseni/*.html`); popis obsahu souborů s řešením v úvodu a u cvičení odpovídá skutečnosti (řešení `01_…` má tři analýzy včetně dvou podílů ze cvičení 3, bez popisných statistik a tabulky četností; ověřeno v `analyses.json` souboru `.jasp`, [přehled dat](../docs/DATA.md#datasety-jasp) opraven); výklad *p*-hodnoty Shapirova–Wilkova testu nepředpokládá existenci odchylky; reziduum odlišeno od standardizovaného rezidua; test homogenity přisouzen příkladu kapitoly 9; volba **χ²** popsána jako výchozí; doplněn chybějící odkaz na tabulku 11.13; zpřesněno, čeho se čísla týkají (průměr, procentní body, podíl studentů, populace).
+- **Cohenovo *d* u dvou nezávislých výběrů** ([upřesnění R91](../docs/rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-08)): zpráva nově uvádí *d* = 1,00 (95% CI [−0,13; 2,13]) jako kapitola 8 po R92. Tvrzení, že JASP tuto variantu nenabízí, nahradila stručná zmínka o volbě **Glass' delta** s důvodem, proč se nepoužije. Postup, tabulky, snímky ani soubor s řešením se nezměnily.
+- **Terminologie podle [slovníku](../docs/SLOVNIK.md):** „ve vzorku“ → „ve výběru“ (3×), „závisle proměnná“ → „závislá proměnná“, „vyřazení úplných případů“ (5×) → „omezení na úplné případy“ a „jen z úplných případů“.
+- **Jazyk:** shoda a vazby (5 míst), nejasný podmět nebo vztah (6 míst), kalk „X dává Y“ (7 míst), nadpis oddílu `#sec-jasp-zmeny` („Zlepšila se trénovaná skupina víc než kontrolní?“; ID beze změny) a drobné stylistické úpravy.
+- **Evidence:** [karta kapitoly](../docs/kapitoly/11-zaklady-jasp.md#mapa-kapitola-11) opravena ve třech údajích, které se rozcházely s textem (metoda kvartilů, název volby **Location estimate**, obsah řešení), a doplněna o *d* s intervalem.
+
+**Kontroly:** `check-chapter-11.R` nově ověřuje, že interval JASP pro Glassovo delta (0,279; 1,713) je interval z necentrálního *t*-rozdělení s 29 stupni volnosti a činitelem $\sqrt{1/n_1+1/n_2}$, tedy s předpokladem shodných rozptylů, a že Bonettův interval je (−0,13; 2,13); kontrola prošla. `node scripts/check-doc-maps.cjs` skončila bez chyb. Vykreslena byla jen kapitola 11 (bez nevyřešených odkazů; ostatní stránky `_book/` pocházejí z dřívějšího vykreslení) a `node quarto/_verification/check-html.cjs` prošla (36 stránek, 141 řešení, žádná chyba). Ve vykreslené stránce byly zkontrolovány změněný nadpis, odkaz na tabulku 11.13, zpráva s intervalem pro *d* a odkaz na rozšíření kapitoly 8. `check-jasp.R` spuštěna nebyla, soubory `.jasp` se nezměnily.
+
+**Omezení:** snímky obrazovky nebyly znovu vizuálně procházeny (jen dva kvůli názvům voleb **Threshold for Scale** a **Standardized sample quantiles**); texty poznámek uvnitř obrázků se nezměnily. JASP nebyl při revizi spuštěn: údaje o Glassově delta vycházejí ze snímků autora a z přepočtu v R, ostatní popisy chování programu zůstaly neověřeny nad rámec kontrol z 2026-12-07. Balíček AI tutora ani PDF nebyly znovu exportovány. Porozumění nebylo ověřováno na studentech.
+
 <a id="prezentace-08-2026-12-07"></a>
 
 ## 2026-12-07 — Prezentace ke kapitole 8: interval pro *d* v ukázce zprávy, poznámky a scénář ke snímku 31

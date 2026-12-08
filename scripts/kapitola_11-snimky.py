@@ -650,7 +650,7 @@ snimek("matice-vystup", "matice-volby", (780, 190, 1300, 610),
        R(990, 321, 1040, 340), R(990, 390, 1200, 409),
        P(800, 535, "po dvojicích: každý koeficient ze všech\nstudentů s údaji v obou proměnných"))
 
-# Volba vyřazení úplných případů a změněná matice.
+# Volba omezení na úplné případy a změněná matice.
 snimek("listwise-volba", "matice-listwise", (0, 850, 736, 975),
        R(48, 943, 215, 967), C(240, 955, 1),
        P(330, 890, "listwise: jen studenti\ns údaji ve všech\nproměnných analýzy"))

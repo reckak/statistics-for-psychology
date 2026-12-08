@@ -59,6 +59,14 @@ rq(levene(d$pozornost,d$skupina,median)[1],17.308,3); stopifnot(levene(d$pozorno
 v_textu('($F=17{,}31$; $p<0{,}001$)')
 rq(sqrt((29*s[1]^2+11*s[2]^2)/40),10.00,2); rq(sqrt(mean(s^2)),11.39,2); rq(8/s[2],.57,2); rq(8/s[1],1.00,2)
 sw <- shapiro.test(residuals(lm(pozornost~factor(skupina),d))); rq(sw$statistic,.978,3); rq(sw$p.value,.575,3)
+# Glass' delta in JASP (reference = the second group, here set to běžný spánek): 1.004 with the interval (0.279; 1.713).
+# That is the noncentral-t interval with n_ref - 1 df and the factor sqrt(1/n1 + 1/n2), which assumes equal variances.
+# With the Welch factor it is (-0.09; 2.08); the report takes Bonett's interval (-0.13; 2.13) from chapter 8 (R92).
+nct <- function(t,v,p) suppressWarnings(uniroot(function(l) pt(t,v,ncp=l)-p,c(t-20,t+20),tol=1e-12)$root)
+g <- unname(8/s[1]); k <- sqrt(1/30+1/12); rq(g,1.004,3); rq(c(nct(g/k,29,.975),nct(g/k,29,.025))*k,c(.279,1.713),3)
+kw <- unname(sqrt(1/30+s[2]^2/(12*s[1]^2))); rq(c(nct(g/kw,29,.975),nct(g/kw,29,.025))*kw,c(-.09,2.08),2)
+rq(g+c(-1,1)*qnorm(.975)*sqrt(1/29+s[2]^2/(s[1]^2*11)+g^2/58),c(-.13,2.13),2)
+v_textu('*d* = 1,00 (95% CI [−0,13; 2,13])','(0,28; 1,71)','(−0,13; 2,13)')
 # Changes (04): within-group paired tests, assumption check and exercise 7e (Levene's test of the changes).
 d <- cti('04_trenink_pozornosti'); d$zmena <- d$po-d$pred; z <- split(d$zmena,d$skupina)
 rq(sapply(z,function(v) t.test(v)$p.value),c(.033,.183),3); rq(sapply(z,sd),c(6.82,5.73),2)

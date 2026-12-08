@@ -451,7 +451,9 @@ a kontingenční tabulka pohlaví, ročníku a stresu podle něj s řádkovými 
 `chybi_stres` a popisné statistiky úzkosti a výkonu podle něj. Ostatní analýzy se nezměnily; výstupy `.html` obou
 řešení byly exportovány znovu. Generátor zná oba sloupce v deklaraci `vypocty` (příznak `i_chybejici`), `--check`
 je porovnává s hodnotami v souborech. Analýzy cvičení kapitoly 11 v řešeních nejsou; postup a výsledky jsou
-ve sbalených řešeních kapitoly.
+ve sbalených řešeních kapitoly. Oprava 2026-12-08: řešení `01_pilotni_studie` obsahuje tři analýzy (kontingenční
+tabulku s Fisherovým testem, analýzu dvou podílů s Fisherovým testem a jednovýběrový *t*-test). Analýza dvou podílů
+odpovídá cvičení 3 kapitoly; popisné statistiky podle skupin a tabulka četností z výkladu v řešení nejsou.
 
 | Soubor | Výklad kapitoly 11 | Cvičení kapitoly 11 |
 |---|---|---|
