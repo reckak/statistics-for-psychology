@@ -95,7 +95,8 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Stav:** schváleno 2026-12-08 po kontrole vykreslených snímků.
 
 - **Číslované značky:** má-li snímek červená čísla kroků, musí být každé číslo vysvětleno. Vysvětlení je ve žlutém rámečku poznámky uvnitř snímku, pokud se do něj vejde a nepřekrývá důležité prvky. Jinak je v poznámce pod obrázkem.
+- **Tabulka pod obrázkem:** tabulka voleb nebo položek výstupu s očíslovanými řádky, která následuje přímo za obrázkem, platí jako vysvětlení pod obrázkem; žlutý rámeček se pak do snímku nepřidává.
 
 **Důvod:** u části snímků čísla vysvětlovala jen tabulka nebo odstavec mimo obrázek, nebo je nevysvětlovalo nic, takže student musel význam čísla dohledávat.
 
-**Doklad:** autor po prohlédnutí kapitoly napsal: „když jsou jednotlivé prvky grafu očíslovány červenými čísly, měla by tato čísla být vysvětlena buď ve žlutém boxu v rámci grafu (pokud se do něj vejde a nepřekrývá důležité prvky nebo v poznámce pod grafem (pokud se žlutý box do grafu nevejde, protože by překrýval důležité prvky). U některých grafů to tak je, ale u jiných nikoli.“ Jak bylo pravidlo uplatněno, uvádí [historie](../../quarto/README.md#legendy-snimku-11).
+**Doklad:** autor po prohlédnutí kapitoly napsal: „když jsou jednotlivé prvky grafu očíslovány červenými čísly, měla by tato čísla být vysvětlena buď ve žlutém boxu v rámci grafu (pokud se do něj vejde a nepřekrývá důležité prvky nebo v poznámce pod grafem (pokud se žlutý box do grafu nevejde, protože by překrýval důležité prvky). U některých grafů to tak je, ale u jiných nikoli.“ Na otázku, zda u 13 snímků voleb a výstupů stačí tabulka s očíslovanými řádky přímo pod obrázkem, nebo se má doplnit žlutý rámeček, odpověděl: „Tabulka stačí“. Jak bylo pravidlo uplatněno, uvádí [historie](../../quarto/README.md#legendy-snimku-11).
