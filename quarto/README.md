@@ -9,6 +9,39 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="ukazka-jasp-11"></a>
+
+## 2026-12-08 — Lekce 11: postup živé ukázky v JASP
+
+Podle [R93](../docs/rozhodnuti/postupy-a-dokumentace.md#r93-ukazka-jasp) vznikl místo prezentace
+[postup živé ukázky](../presentations/kapitola_11/kapitola_11_ukazka_v_jasp.docx) pro vyučujícího (Word, 18 stran A4;
+obsah popisuje [karta kapitoly](../docs/kapitoly/11-zaklady-jasp.md#podklady-vyuka-11)). Text vychází z úplného
+přečtení oddílů 11.1–11.14 [kapitoly 11](kapitola_11.qmd#sec-kapitola-11); hodnoty, volby a kód jsou převzaty
+z ní, nové výpočty nevznikly. Hypotézy u Fisherova a znaménkového testu jsou zapsány symboly (π₁ = π₂, π = 0,5),
+kapitola je uvádí slovy. Navíc oproti kapitole má úvod „Před ukázkou“ (soubory, zápis, desetinná tečka, zvětšení
+rozhraní) a dvě praktická upozornění: dialog pro otevření souboru ukazuje složky počítače vyučujícího a JASP 0.99.0
+může po exportu výsledků a zavření souboru hlásit pád výpočetního jádra (pozorováno při pořizování snímků
+2026-12-07). Dokument vytvořil jednorázový skript s knihovnou `python-docx`; hlavním místem znění je DOCX.
+
+**Ověření 2026-12-08:**
+
+- **Víceřádkový kód v JASP 0.99.0:** na dočasné kopii souboru `02_spanek_tiz_studenti` v `tmp/` (neuložené, po
+  zkoušce smazané) byl vytvořen sloupec `znamenko` se vzorcem rozděleným na dva řádky jako v podkladu. Enter
+  v editoru **Computed column definition** vložil nový řádek; po **Compute column** vyšlo 11 „kladné“, 1 „záporné“
+  a u studenta 9 chybějící údaj jako v kapitole. Soubor v `data/jasp/` se nezměnil.
+- **Shoda s kapitolou:** skript ověřil, že každé číslo dokumentu se v `kapitola_11.qmd` vyskytuje a že všech šest
+  bloků kódu se po spojení řádků shoduje se vzorci kapitoly. Samostatný agent porovnal celý text s kapitolou
+  (čísla u správných položek, cesty v nabídkách, volby, hypotézy, data, kód, interpretace) a věcný rozpor nenašel;
+  podle jeho dvou připomínek byl zpřesněn úvod (volby v jiné verzi podle názvů, řešení neobsahuje všechny tabulky
+  z výkladu).
+- **Word:** dokument byl otevřen ve Wordu přes COM: 18 stran, jazyk všech odstavců čeština, bloky kódu bez
+  kontroly pravopisu. Export do PDF byl prohlédnut (nadpisy, odrážky, tučné názvy voleb, šedé bloky kódu,
+  strojové písmo názvů proměnných, *H*₀ s dolním indexem, řecká písmena). `node scripts/check-doc-maps.cjs`
+  skončila bez chyb.
+
+**Neověřeno:** ostatní postupy z dokumentu nebyly v JASP znovu proklikány; odpovídají kapitole ověřené při
+pořizování snímků. Web, tutor ani PDF se nemění, render ani exporty se nespouštěly.
+
 <a id="legendy-snimku-11"></a>
 
 ## 2026-12-08 — Kapitola 11: vysvětlení čísel ve snímcích
