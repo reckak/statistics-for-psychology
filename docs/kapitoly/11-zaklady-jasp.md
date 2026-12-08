@@ -95,6 +95,12 @@ Nová hesla [registru](../SLOVNIK.md#kapitola-11): Leveneův test, Clopperův–
 
 **Hranice:** kapitola nepředstavuje bayesovské analýzy, Wilcoxonův a Mannův–Whitneyův test, regresi, rekódování položek, celkové skóry, filtry, Likert grafy ani Plot Builder. Leveneův a Shapirův–Wilkův test jsou jen doplňkem grafů a o volbě postupu nerozhodují. Další kapitoly mohou předpokládat ovládání JASP v rozsahu této kapitoly, nikoli nové metody.
 
+<a id="podklady-vyuka-11"></a>
+
+### Podklady k výuce
+
+Podle [R93](../rozhodnuti/postupy-a-dokumentace.md#r93-ukazka-jasp) kapitola nemá prezentaci, poznámky ke slidům ani zvukový doprovod; vyučující práci v JASP ukazuje naživo. Podkladem je [postup živé ukázky](../../presentations/kapitola_11/kapitola_11_ukazka_v_jasp.docx) (2026-12-08, 18 stran A4): odrážky členěné podle oddílů 11.1–11.14 a v analytických oddílech podle jednotlivých analýz. U každé analýzy uvádí dataset, otázku a hypotézy, kroky v JASP, hodnoty k ukázání ve výstupu, upozornění na odlišnosti od knihy a časté omyly a stručný závěr. Kód šesti vypočítaných sloupců (`rozdil`, `znamenko`, `zmena`, `chybi_strategie`, `zmena_nazoru`, `chybi_stres`) je v šedých blocích strojovým písmem, vnořené `ifelse` rozdělené na řádky jako v R. Přehled anglických názvů a cvičení podklad neobsahuje.
+
 ## Vazby na podklady
 
 Výběr karet vychází z tematického rozcestníku a záznamů čtení a použití. Samotný odkaz neznamená převzetí příkladu ani nové prostudování; přesné lokátory, použití, nálezy a neověřené části jsou v kartách.

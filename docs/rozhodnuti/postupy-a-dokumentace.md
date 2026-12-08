@@ -817,3 +817,43 @@ podstatných voleb. Historie odkazuje na doklad a uvádí provedení, odchylky
 a výsledky skutečně provedených kontrol. Provozní návod uvádí společný postup
 a příkazy. Automatizované scénáře jsou v příslušných kontrolních skriptech.“
 Upravený plán schválil téhož dne.
+
+<a id="r93-ukazka-jasp"></a>
+
+## R93 — Podklad k lekci 11: postup živé ukázky v JASP místo prezentace
+
+*[Aktuální platnost a hlavní místo pravidla](../ROZHODNUTI.md#r93-ukazka-jasp). Původní záznam dohody:*
+
+**Stav:** schváleno 2026-12-08. **Rozsah:** podklady k výuce kapitoly 11
+„Základy práce s JASP“.
+
+**Volba:** ke kapitole 11 nevzniká prezentace, heslovité ani podrobné
+poznámky ke slidům ani zvukový doprovod. Vyučující práci v JASP ukazuje
+naživo; podkladem je jediný dokument Word
+`presentations/kapitola_11/kapitola_11_ukazka_v_jasp.docx`, který je hlavním
+místem svého znění:
+
+- odrážky s kroky, které studentům v JASP ukázat, členěné podle oddílů
+  kapitoly a v nich podle jednotlivých analýz;
+- u každé analýzy dataset, otázka a hypotézy, které na něm testujeme;
+- kód vypočítaných proměnných odlišený od textu (strojové písmo, šedý
+  podklad) a rozdělený na řádky jako v R;
+- bez samostatné práce studentů na konci.
+
+Pravidla [PREZENTACE.md](../PREZENTACE.md) pro slidy, poznámky a sešity
+cvičení se na tento podklad nevztahují; společná odborná, terminologická
+a jazyková pravidla platí.
+
+**Důvod:** autor bude práci v JASP ukazovat naživo, takže slidy nejsou
+potřeba.
+
+**Doklad:** autor 2026-12-08 zadal: „Dále bych chtěl zpracovat podklady
+k lekci 11. Protože budu práci v JASPu ukazovat naživo, bude stačit pouze
+soubor ve wordu v odrážkách s kroky toho, co studentům v JASPu ukázat,
+můžeš to rozdělit na podle sekcí kapitoly a jednotlivých analýz; nezapomeň
+do souboru při představení dané analýzy také zmínit dataset a otázku, resp.
+hypotézy, které budeme na daném datestu testovat.“ K návrhu plánu doplnil:
+„Na konci nemusí být Samostatná práce studentů. Nezapomněl bych ale zahrnout
+kód při tvorbě nových, vypočtených proměnných, nějak odlišně formátovaný
+a čitelný pro člověka (např. rozdělený na řádky jako v R)“, a upravený plán
+téhož dne schválil.
