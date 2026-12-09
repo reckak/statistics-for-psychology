@@ -35,6 +35,18 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 
 **Stav:** schváleno 2026-12-04. Kapitola 11 vychází z JASP 0.99.10; řešení pro 0.95.4 se nepřipravují. **Důvod:** řešení jsou v 0.99.10 hotová a analýza Two Proportions, která v 0.95.4 chybí, dává přímo interval pro rozdíl podílů. **Doklad:** na otázku „Zůstaneme u 0.99.10?“ autor odpověděl „Ano, zůstat u 0.99.10“.
 
+<a id="r90-upresneni-2026-12-09"></a>
+
+### Upřesnění 2026-12-09: formáty SPSS a CSV a složka kapitoly
+
+**Stav:** schváleno 2026-12-09. **Rozsah:** data kapitoly 11 jsou ve složce `data/kapitola_11/` s podsložkami podle formátu: `jasp/` (data a v `jasp/reseni/` verze s řešením), `spss/` a `csv/`. Ve formátech SPSS (`.sav`) a CSV jsou jen data bez řešení, se stejnými názvy souborů, proměnnými a kódy jako soubory `.jasp`. Výjimka z jediného sešitu na kapitolu a ze zákazu souběžných CSV pro studenty se tím rozšiřuje na tyto kopie; pro ostatní kapitoly platí dál.
+
+**Důvod:** záloha pro případ, že by soubor `.jasp` nešel otevřít (například v jiné verzi JASP), a možnost práce v jiném programu.
+
+**Realizační volby (nejsou samostatně schválené):** CSV s čárkou jako oddělovačem, desetinnou tečkou, kódováním UTF-8, číselnými kódy kategorií a prázdnou buňkou pro chybějící údaj; soubor SPSS navíc s titulky proměnných, popisky kategorií, úrovněmi měření a popisem souboru i proměnných v dokumentu souboru. Kopie se v kapitole nabízejí v tabulce 11.1 sloupcem „Další formáty“ a krátkou poznámkou v odstavci „Data k práci“ nad ní.
+
+**Doklad:** autor 2026-12-09: „Můžeš mi datasety ve složce data/jasp pro jistotu převést i do formátu SPSS (.sav) a csv? Stačí ty převést ty datasety bez řešení. V samotné složce data bych pro přehlednost vytvořil podsložku kapitola 11, a v ní vytvořil podložky podle formátu dat (jasp, spss, csv), přičemž pouze v podložce jasp by byla i podsložka "řešení".“ Název podsložky s řešením zůstal `reseni` (bez diakritiky jako ostatní cesty v repozitáři). Provedení a kontroly eviduje [autorská historie](../../quarto/README.md#formaty-dat-11).
+
 <a id="r91-kapitola-11"></a>
 
 ## R91 — Kapitola 11 „Základy práce s JASP“

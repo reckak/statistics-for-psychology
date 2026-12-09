@@ -459,7 +459,7 @@ konkrétního místa.
   vstupy potřebnými k zopakování příkladů a vyřešení cvičení. Souběžné CSV
   studentům nenabízej; interní CSV pro generátory a kontroly nesmějí být
   součástí publikovaných studentských dat. Výjimkou jsou soubory
-  pro práci v programu JASP v `data/jasp/` podle
+  pro práci v programu JASP v `data/kapitola_11/` (formáty JASP, SPSS a CSV) podle
   [R90](docs/rozhodnuti/kapitola-11.md#r90-datasety-jasp).
 - Data rozděluj do výstižně pojmenovaných listů podle příkladů a cvičení;
   sdílená data mohou mít jeden list. Na prvním listu `Prehled` uveď

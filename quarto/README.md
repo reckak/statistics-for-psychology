@@ -9,6 +9,29 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="formaty-dat-11"></a>
+
+## 2026-12-09 — Kapitola 11: data ve formátech SPSS a CSV, složka `data/kapitola_11/`
+
+Podle [upřesnění R90](../docs/rozhodnuti/kapitola-11.md#r90-upresneni-2026-12-09) se data kapitoly přesunula
+z `data/jasp/` do `data/kapitola_11/jasp/` (řešení do `jasp/reseni/`, soubory beze změny, přesun v Gitu)
+a osm datasetů bez řešení přibylo ve formátech SPSS (`spss/*.sav`) a CSV (`csv/*.csv`). Kopie zapisuje generátor
+`scripts/jasp-datasety.py` z týchž definic jako soubory `.jasp` (nová volba `--formaty`, zápis `.sav` balíčkem
+`pyreadstat` 1.3.8); `--check` je porovnává s generátorem. Kapitola 11 nabízí kopie v novém sloupci „Další formáty“
+tabulky 11.1 a krátkou poznámkou v odstavci „Data k práci“; odkazy na soubory, `resources` v `_quarto.yml`, kontrola webu
+`check-html.cjs` a export tutora (`scripts/export-tutor.cjs`) používají nové cesty. Záznamy historie před tímto dnem
+uvádějí původní cestu `data/jasp/`.
+
+**Ověření 2026-12-09:**
+
+- `py -I scripts/jasp-datasety.py --check`: všech osm souborů `.jasp`, `.sav` a `.csv` souhlasí s generátorem
+  (CSV po bajtech; SAV po načtení: názvy, hodnoty včetně chybění, titulky, popisky kategorií, úrovně měření).
+- Nezávisle v R (`haven` 2.5.5): data SAV a CSV se shodují mezi sebou i s daty vypsanými ze souborů `.jasp`
+  (`--csv`; kategorie převedeny přes popisky), 45 chybějících hodnot (1, 20, 4 a 20 v souborech 02, 06, 07, 08).
+- `check-jasp.R` a `check-chapter-11.R` beze změny výsledků. Celá kniha vykreslena; `_book/data/kapitola_11/` obsahuje
+  všech 32 souborů (bez výstupů `.html`); `check-html.cjs` bez chyb včetně nové kontroly osmi odkazů `.sav` a osmi `.csv`;
+  tabulka 11.1 vizuálně prohlédnuta na počítači. Otevření souborů `.sav` a `.csv` přímo v JASP neověřeno.
+
 <a id="ukazka-jasp-11"></a>
 
 ## 2026-12-08 — Lekce 11: postup živé ukázky v JASP
