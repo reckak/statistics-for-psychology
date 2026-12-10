@@ -418,8 +418,11 @@ zobrazení a nic se z něj nepočítá.
 
 ## Datasety JASP pro kapitolu 11
 
-Osm souborů v `data/jasp/` a stejně pojmenované verze s řešením v `data/jasp/reseni/`
-(přípona `_reseni`) podle [R90](rozhodnuti/kapitola-11.md#r90-datasety-jasp). Používá je
+Osm souborů v `data/kapitola_11/jasp/` a stejně pojmenované verze s řešením v `data/kapitola_11/jasp/reseni/`
+(přípona `_reseni`) podle [R90](rozhodnuti/kapitola-11.md#r90-datasety-jasp). Tatáž data bez řešení jsou od
+2026-12-09 také ve formátu SPSS v `data/kapitola_11/spss/*.sav` (titulky proměnných, popisky kategorií, úrovně
+měření, popisy v dokumentu souboru) a CSV v `data/kapitola_11/csv/*.csv` (čárka, UTF-8, kódy kategorií, prázdná
+buňka = chybí) podle [upřesnění R90](rozhodnuti/kapitola-11.md#r90-upresneni-2026-12-09); publikují se s webem. Používá je
 [kapitola 11](kapitoly/11-zaklady-jasp.md#mapa-kapitola-11); od 2026-12-07 se data i řešení `.jasp` publikují
 s webem (`resources` v `_quarto.yml`), výstupy `.html` zůstávají jen v repozitáři ([R91](rozhodnuti/kapitola-11.md#r91-kapitola-11)). Řádek je jeden člověk; kódy mají české popisky,
 proměnné titulky a popisy. Čísla čte generátor `scripts/jasp-datasety.py` ze sešitů kapitol 7–10
@@ -438,7 +441,7 @@ a ověřuje je `quarto/_verification/check-jasp.R`. Kontrola proti kapitolám 7�
 
 **Ruční úpravy řešení** (autor, JASP 0.99.10, 2026-12-07): generátor vytvořil v každém řešení
 analýzy z tabulky výše; autor je dále upravil a k řešení uložil výstup analýz jako
-`data/jasp/reseni/<soubor>_reseni.html`. Přibyly sloupcový graf (`06_dotaznik_studentu`), popisné
+`data/kapitola_11/jasp/reseni/<soubor>_reseni.html` (do 2026-12-09 v `data/jasp/reseni/`). Přibyly sloupcový graf (`06_dotaznik_studentu`), popisné
 statistiky podle skupin (`03_spanek_dve_skupiny`) a dva bodové grafy z Plot Builderu (`08_uzkost_a_vykon`),
 v `02_spanek_tiz_studenti` se změnilo pořadí analýz a v `08_uzkost_a_vykon` titulky korelací;
 v `05_ochutnavka_caje`, `01_pilotni_studie` a `04_trenink_pozornosti` přibyly v existujících analýzách grafy,

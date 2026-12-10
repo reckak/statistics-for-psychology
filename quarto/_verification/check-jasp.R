@@ -1,7 +1,7 @@
 # Independent checks of the JASP datasets for chapter 11 (base R only).
 # scripts/jasp-datasety.py --csv exports the data, computed-column formulas and JASP result tables;
 # everything below is recomputed from the exported data and compared with the numbers in chapters 7-10
-# and with the results saved by JASP in data/jasp/reseni/.
+# and with the results saved by JASP in data/kapitola_11/jasp/reseni/.
 if (.Platform$OS.type=='windows') Sys.setlocale('LC_CTYPE','.UTF-8')
 slozka <- 'tmp/jasp/csv'
 python <- if (.Platform$OS.type=='windows') c('py','-I') else 'python3'

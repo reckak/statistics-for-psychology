@@ -14,8 +14,10 @@ project:
   resources:
     - /assets/
     - /data/*.xlsx
-    - /data/jasp/*.jasp
-    - /data/jasp/reseni/*.jasp
+    - /data/kapitola_11/jasp/*.jasp
+    - /data/kapitola_11/jasp/reseni/*.jasp
+    - /data/kapitola_11/spss/*.sav
+    - /data/kapitola_11/csv/*.csv
     - "!data/*.csv"
     - "!sources/**"
     - "!quarto/README.md"

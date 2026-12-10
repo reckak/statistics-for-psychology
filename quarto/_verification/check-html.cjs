@@ -301,7 +301,16 @@ const server = http.createServer((req, res) => {
           const target=decodeURIComponent(new URL(href,base+file).pathname.slice(prefix.length));
           assert(fs.existsSync(path.join(root,target)),`Downloadable JASP file ${target}`);
         }
-        assert.equal(fs.readdirSync(path.join(root,'data/jasp/reseni')).filter(f=>!f.endsWith('.jasp')).length,0,'Only .jasp solution files are published');
+        assert.equal(fs.readdirSync(path.join(root,'data/kapitola_11/jasp/reseni')).filter(f=>!f.endsWith('.jasp')).length,0,'Only .jasp solution files are published');
+        // The same data without solutions in SPSS and CSV format.
+        for(const ext of ['sav','csv']) {
+          const kopie=[...new Set(await page.locator(`main a[href$=".${ext}"]`).evaluateAll(a=>a.map(x=>x.getAttribute('href'))))];
+          assert.equal(kopie.length,8,`Eight .${ext} data files are linked`);
+          for(const href of kopie) {
+            const target=decodeURIComponent(new URL(href,base+file).pathname.slice(prefix.length));
+            assert(fs.existsSync(path.join(root,target)),`Downloadable ${ext} file ${target}`);
+          }
+        }
         for(const id of ['tbl-k11-01','tbl-k11-16','tbl-k11-18','sec-jasp-chybejici','sec-jasp-chybejici-strategie','sec-jasp-chybejici-korelace','sec-shrnuti-11','sec-cviceni-11']) assert.equal(await page.locator('#'+id).count(),1,`Chapter 11 element: ${id}`);
         const lb11=page.locator('#fig-jasp-ttest1-volby a.lightbox');
         await lb11.scrollIntoViewIfNeeded();

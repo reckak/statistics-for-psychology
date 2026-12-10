@@ -4,12 +4,17 @@ Vstupní čísla se čtou z vydaných sešitů data/kapitola_07.xlsx až _10.xls
 neměla druhou kopii. Stačí standardní knihovna Pythonu; verze s řešením navíc
 vyžaduje nainstalovaný JASP. Rozsah a důvody: docs/rozhodnuti/kapitola-11.md.
 
-    py -I scripts/jasp-datasety.py             sestaví data/jasp/*.jasp
+    py -I scripts/jasp-datasety.py             sestaví data/kapitola_11/jasp/*.jasp, spss/*.sav a csv/*.csv
+    py -I scripts/jasp-datasety.py --formaty   sestaví jen kopie dat ve formátech SPSS a CSV
     py -I scripts/jasp-datasety.py --check     zkontroluje vydané soubory
-    py -I scripts/jasp-datasety.py --reseni    nechá JASP spočítat chybějící data/jasp/reseni/
+    py -I scripts/jasp-datasety.py --reseni    nechá JASP spočítat chybějící data/kapitola_11/jasp/reseni/
     py -I scripts/jasp-datasety.py --reseni --prepsat   přepíše i existující řešení (zahodí ruční úpravy)
     py -I scripts/jasp-datasety.py --ocistit   odstraní místní cestu z řešení uložených v JASP
     py -I scripts/jasp-datasety.py --csv SLOŽKA  vypíše data, vzorce a výsledky z .jasp do CSV (pro R)
+
+Kopie dat bez řešení ve formátech SPSS (.sav) a CSV nesou tytéž kódy jako soubory
+.jasp; SPSS navíc popisky proměnných a kategorií a úroveň měření. Zápis .sav
+vyžaduje balíček pyreadstat (s pandas), ostatní kroky jen standardní knihovnu.
 
 Datové soubory mají podobu archivu 5 (JASP 0.95.4), novější JASP ji při otevření
 převede. Sestavení je opakovatelné: pevná semínka, časová razítka i pořadí řádků.
@@ -32,8 +37,11 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 KOREN = Path(__file__).resolve().parent.parent
-CIL = KOREN / "data" / "jasp"
+DATA_11 = KOREN / "data" / "kapitola_11"
+CIL = DATA_11 / "jasp"
 CIL_RESENI = CIL / "reseni"
+CIL_SPSS = DATA_11 / "spss"
+CIL_CSV = DATA_11 / "csv"
 TMP = KOREN / "tmp" / "jasp"
 VERZE = {"jaspArchiveVersion": "5", "jaspVersion": "0.95.4"}
 SEED = 20261204
@@ -626,6 +634,84 @@ def archiv(dataset, radky, reseni=False):
     return vystup.getvalue()
 
 
+# --- kopie dat ve formátech CSV a SPSS ---------------------------------------
+
+def csv_text(dataset, radky):
+    """CSV s čárkou jako oddělovačem, kódy kategorií a prázdnou buňkou pro chybějící údaj (UTF-8)."""
+    vystup = io.StringIO()
+    w = csv.writer(vystup, lineterminator="\r\n")
+    w.writerow([p["nazev"] for p in dataset["promenne"]])
+    w.writerows([["" if x is None else x for x in r] for r in radky])
+    return vystup.getvalue()
+
+
+def pyreadstat_():
+    try:
+        import pandas
+        import pyreadstat
+    except ImportError:
+        sys.exit("Zápis a kontrola .sav vyžadují balíčky pyreadstat a pandas (py -m pip install pyreadstat).")
+    return pandas, pyreadstat
+
+
+def poznamka_sav(dataset):
+    """Popis souboru a proměnných jako dokument SPSS; řádek dokumentu má nejvýše 80 bajtů."""
+    radky = []
+    for odstavec in [dataset["popis"], *(f"{p['nazev']}: {p['popis']}" for p in dataset["promenne"])]:
+        radek = ""
+        for slovo in odstavec.split():
+            kandidat = f"{radek} {slovo}".strip()
+            if len(kandidat.encode("utf-8")) > 80:
+                radky.append(radek)
+                kandidat = slovo
+            radek = kandidat
+        radky.append(radek)
+    return radky
+
+
+def zapis_sav(dataset, radky, cesta):
+    pandas, pyreadstat = pyreadstat_()
+    promenne = dataset["promenne"]
+    df = pandas.DataFrame([[float("nan") if x is None else float(x) for x in r] for r in radky],
+                          columns=[p["nazev"] for p in promenne])
+    pyreadstat.write_sav(
+        df, str(cesta), file_label=dataset["soubor"], note=poznamka_sav(dataset),
+        column_labels={p["nazev"]: p["titulek"] for p in promenne},
+        variable_value_labels={p["nazev"]: {float(x): t for x, t in p["popisky"]} for p in promenne if p["popisky"]},
+        variable_measure={p["nazev"]: p["typ"] for p in promenne},
+        variable_format={p["nazev"]: "F8.0" for p in promenne})
+
+
+def over_sav(dataset, radky, cesta):
+    _, pyreadstat = pyreadstat_()
+    df, meta = pyreadstat.read_sav(str(cesta), user_missing=True)
+    promenne = dataset["promenne"]
+    assert list(df.columns) == [p["nazev"] for p in promenne], f"{cesta.name}: názvy proměnných"
+    data = [[None if x != x else x for x in r] for r in df.itertuples(index=False)]
+    assert data == [[None if x is None else float(x) for x in r] for r in radky], f"{cesta.name}: data"
+    for p in promenne:
+        n = p["nazev"]
+        assert meta.column_names_to_labels[n] == p["titulek"], f"{cesta.name}: popisek {n}"
+        assert meta.variable_measure[n] == p["typ"], f"{cesta.name}: úroveň měření {n}"
+        popisky = {float(x): t for x, t in p["popisky"]} if p["popisky"] else None
+        assert meta.variable_value_labels.get(n) == popisky, f"{cesta.name}: popisky kategorií {n}"
+    assert not meta.missing_ranges, f"{cesta.name}: uživatelské kódy chybění"
+
+
+def sestav_formaty(d, radky):
+    """Zapíše CSV a SAV do tmp/, ověří je a teprve pak přepíše vydané soubory."""
+    for cil, pripona in ((CIL_CSV, "csv"), (CIL_SPSS, "sav")):
+        (TMP / pripona).mkdir(parents=True, exist_ok=True)
+        cil.mkdir(parents=True, exist_ok=True)
+        cesta = TMP / pripona / f"{d['soubor']}.{pripona}"
+        if pripona == "csv":
+            cesta.write_bytes(csv_text(d, radky).encode("utf-8"))
+        else:
+            zapis_sav(d, radky, cesta)
+            over_sav(d, radky, cesta)
+        shutil.copyfile(cesta, cil / cesta.name)
+
+
 # --- čtení souboru .jasp ----------------------------------------------------
 
 def nacti(cesta):
@@ -796,7 +882,14 @@ def sestav(jen):
         cesta.write_bytes(archiv(d, radky))
         over_data(d, radky, cesta)
         shutil.copyfile(cesta, CIL / cesta.name)
-        print(f"{cesta.name}: {len(radky)} řádků, {len(d['promenne'])} proměnných")
+        sestav_formaty(d, radky)
+        print(f"{cesta.name}: {len(radky)} řádků, {len(d['promenne'])} proměnných; také .sav a .csv")
+
+
+def sestav_jen_formaty(jen):
+    for d in vybrane(jen):
+        sestav_formaty(d, d["radky"]())
+        print(f"{d['soubor']}: .sav a .csv")
 
 
 def zkontroluj(jen):
@@ -810,13 +903,16 @@ def zkontroluj(jen):
             for nazev in a.namelist():
                 if nazev != "internal.sqlite":
                     assert a.read(nazev) == b.read(nazev), f"{cesta.name}: {nazev} neodpovídá generátoru"
+        kopie_csv = CIL_CSV / f"{d['soubor']}.csv"
+        assert kopie_csv.read_bytes() == csv_text(d, radky).encode("utf-8"), f"{kopie_csv.name}: neodpovídá generátoru"
+        over_sav(d, radky, CIL_SPSS / f"{d['soubor']}.sav")
         reseni = CIL_RESENI / f"{d['soubor']}_reseni.jasp"
         if reseni.exists():
             over_data(d, radky, reseni, reseni=True)
         html = reseni.with_suffix(".html")
         if html.exists():
             over_html(html)
-        print(f"{d['soubor']}: data v pořádku; řešení {'v pořádku' if reseni.exists() else 'chybí'}"
+        print(f"{d['soubor']}: data .jasp, .sav a .csv v pořádku; řešení {'v pořádku' if reseni.exists() else 'chybí'}"
               f"; výstup .html {'v pořádku' if html.exists() else 'chybí'}")
 
 
@@ -870,6 +966,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
+    p.add_argument("--formaty", action="store_true", help="jen kopie dat ve formátech SPSS a CSV")
     p.add_argument("--reseni", action="store_true")
     p.add_argument("--prepsat", action="store_true", help="s --reseni přepíše i existující řešení")
     p.add_argument("--ocistit", action="store_true")
@@ -878,6 +975,8 @@ def main():
     a = p.parse_args()
     if a.check:
         zkontroluj(a.jen)
+    elif a.formaty:
+        sestav_jen_formaty(a.jen)
     elif a.reseni:
         sestav_reseni(a.jen, a.prepsat)
     elif a.ocistit:

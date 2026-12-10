@@ -124,8 +124,12 @@ k vizualizacím a aplikacím](provoz/vizualizace-a-aplikace.md#statisticke-aplik
 
 ## Datasety JASP
 
-Soubory `data/jasp/` sestavuje z vydaných sešitů kapitol 7–10 skript, kterému stačí
-standardní knihovna Pythonu; obsah popisuje [přehled dat](DATA.md#datasety-jasp).
+Data kapitoly 11 v `data/kapitola_11/` (`jasp/`, kopie bez řešení ve `spss/` a `csv/`) sestavuje
+z vydaných sešitů kapitol 7–10 skript `scripts/jasp-datasety.py`; obsah popisuje [přehled dat](DATA.md#datasety-jasp).
+Soubory `.jasp` a `.csv` mu stačí standardní knihovna Pythonu, zápis a kontrola `.sav` vyžadují balíčky
+`pyreadstat` a `pandas` (`py -m pip install pyreadstat`). Samotné kopie SPSS a CSV obnoví
+`py -I scripts/jasp-datasety.py --formaty`; CSV mají v `.gitattributes` pevné konce řádků CRLF,
+protože je `--check` porovnává po bajtech.
 Po změně některého z těchto sešitů spusťte všechny kroky:
 
 ```powershell
@@ -134,7 +138,7 @@ py -I scripts/jasp-datasety.py --check
 Rscript --vanilla quarto/_verification/check-jasp.R
 ```
 
-Řešení v `data/jasp/reseni/` autor upravuje přímo v JASP a vedle nich ukládá výstup analýz
+Řešení v `data/kapitola_11/jasp/reseni/` autor upravuje přímo v JASP a vedle nich ukládá výstup analýz
 (`.html`). JASP při každém uložení zapíše do souboru místní cestu, proto po uložení spusťte:
 
 ```powershell
@@ -186,7 +190,7 @@ py -I scripts/kapitola_11-snimky.py --check
 - **Soukromí.** Snímek nesmí ukázat jméno uživatele, osobní složky, seznam naposledy otevřených souborů ani
   jiné aplikace. Datové soubory pro dialog Open otevírejte z neutrální složky; zbylé osobní položky
   (např. složky v navigačním panelu dialogu) zakryje deklarace `Z`. Hotová SVG prohlédněte.
-- **Ukládání v JASP.** Při pořizování snímků neukládejte otevřené analýzy do datových souborů `data/jasp/*.jasp`
+- **Ukládání v JASP.** Při pořizování snímků neukládejte otevřené analýzy do datových souborů `data/kapitola_11/jasp/*.jasp`
   (dotaz na uložení odmítněte). Po uložení řešení spusťte `py -I scripts/jasp-datasety.py --ocistit`.
   JASP 0.99.0 po **Export Results** a následném zavření souboru někdy ohlásí pád výpočetního jádra;
   uložené soubory zůstanou v pořádku (ověřte je `--check`), program stačí ukončit a spustit znovu.

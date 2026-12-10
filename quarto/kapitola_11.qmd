@@ -4,22 +4,22 @@ V předchozích kapitolách jsme statistické postupy počítali ručně s kalku
 
 Navazujeme na [datovou matici](kapitola_01.qmd#sec-datova-matice), [úrovně měření](kapitola_01.qmd#sec-urovne) a [chybějící údaje](kapitola_01.qmd#sec-chybejici) z kapitoly 1, na [histogram](kapitola_02.qmd#sec-histogram), [krabicový graf](kapitola_03.qmd#sec-boxplot), [šikmost a exces](kapitola_03.qmd#sec-ukazatele-tvaru), [normální Q–Q graf](kapitola_04.qmd#sec-qq-graf) a [jednovýběrový *t*-test](kapitola_07.qmd#sec-t-test). Další oddíly využijí postupy z kapitol 8–10.
 
-**Data k práci:** příklady i cvičení pracují s osmi soubory ve formátu JASP z tabulky [-@tbl-k11-01]. Soubor s daty si stáhněte a otevřete podle [oddílu o otevření dat](#sec-otevreni-dat). Soubor s řešením obsahuje tatáž data a navíc hotové hlavní analýzy příkladů, pojmenované česky; některé tabulky a grafy z výkladu v něm nejsou. Otevřete jej až po vlastním pokusu, ke kontrole. Číslo na začátku názvu odpovídá pořadí, v jakém kapitola soubory používá.
+**Data k práci:** příklady i cvičení pracují s osmi soubory ve formátu JASP z tabulky [-@tbl-k11-01]. Soubor s daty si stáhněte a otevřete podle [oddílu o otevření dat](#sec-otevreni-dat). Soubor s řešením obsahuje tatáž data a navíc hotové hlavní analýzy příkladů, pojmenované česky; některé tabulky a grafy z výkladu v něm nejsou. Otevřete jej až po vlastním pokusu, ke kontrole. Číslo na začátku názvu odpovídá pořadí, v jakém kapitola soubory používá. Tatáž data bez řešení jsou pro jistotu také ve formátech SPSS (`.sav`) a CSV, které JASP otevře stejným postupem. Soubor SPSS obsahuje také úrovně měření a popisky kategorií; v souboru CSV jsou jen názvy proměnných a číselné kódy. Po otevření obou proto zkontrolujte, případně nastavte úrovně měření a popisky podle [oddílu o proměnných](#sec-jasp-promenne).
 
 ::: {.table-scroll role="region" aria-label="Datové soubory kapitoly 11" tabindex="0"}
 
-| Soubor s daty | *n* | Co obsahuje | Kde jej použijeme | Řešení |
-|---|---:|---|---|---|
-| [01_pilotni_studie](../data/jasp/01_pilotni_studie.jasp) | 20 | skupina, zkoušková úzkost a zlepšení v pilotní studii | popisné statistiky, jednovýběrový *t*-test, Fisherův test | [stáhnout](../data/jasp/reseni/01_pilotni_studie_reseni.jasp) |
-| [02_spanek_tiz_studenti](../data/jasp/02_spanek_tiz_studenti.jasp) | 13 | pozornost týchž studentů po běžném a po krátkém spánku | párový *t*-test, znaménkový test | [stáhnout](../data/jasp/reseni/02_spanek_tiz_studenti_reseni.jasp) |
-| [03_spanek_dve_skupiny](../data/jasp/03_spanek_dve_skupiny.jasp) | 42 | pozornost dvou skupin studentů po běžném a po krátkém spánku | *t*-test pro dva nezávislé výběry | [stáhnout](../data/jasp/reseni/03_spanek_dve_skupiny_reseni.jasp) |
-| [04_trenink_pozornosti](../data/jasp/04_trenink_pozornosti.jasp) | 32 | pozornost před tréninkem a po něm ve dvou skupinách | porovnání průměrných změn | [stáhnout](../data/jasp/reseni/04_trenink_pozornosti_reseni.jasp) |
-| [05_ochutnavka_caje](../data/jasp/05_ochutnavka_caje.jasp) | 80 | volba šálku při ochutnávce čaje | test jednoho podílu, test dobré shody | [stáhnout](../data/jasp/reseni/05_ochutnavka_caje_reseni.jasp) |
-| [06_dotaznik_studentu](../data/jasp/06_dotaznik_studentu.jasp) | 200 | pohlaví, ročník, stres a strategie učení | dva podíly, kontingenční tabulky, kontrola chybějících údajů | [stáhnout](../data/jasp/reseni/06_dotaznik_studentu_reseni.jasp) |
-| [07_nazor_na_statistiku](../data/jasp/07_nazor_na_statistiku.jasp) | 64 | názor na užitečnost statistiky před kurzem a po něm | McNemarův test | [stáhnout](../data/jasp/reseni/07_nazor_na_statistiku_reseni.jasp) |
-| [08_uzkost_a_vykon](../data/jasp/08_uzkost_a_vykon.jasp) | 40 | úzkost, výkon, stres a spánek | korelace | [stáhnout](../data/jasp/reseni/08_uzkost_a_vykon_reseni.jasp) |
+| Soubor s daty | *n* | Co obsahuje | Kde jej použijeme | Řešení | Další formáty |
+|---|---:|---|---|---|---|
+| [01_pilotni_studie](../data/kapitola_11/jasp/01_pilotni_studie.jasp) | 20 | skupina, zkoušková úzkost a zlepšení v pilotní studii | popisné statistiky, jednovýběrový *t*-test, Fisherův test | [stáhnout](../data/kapitola_11/jasp/reseni/01_pilotni_studie_reseni.jasp) | [SPSS](../data/kapitola_11/spss/01_pilotni_studie.sav) · [CSV](../data/kapitola_11/csv/01_pilotni_studie.csv) |
+| [02_spanek_tiz_studenti](../data/kapitola_11/jasp/02_spanek_tiz_studenti.jasp) | 13 | pozornost týchž studentů po běžném a po krátkém spánku | párový *t*-test, znaménkový test | [stáhnout](../data/kapitola_11/jasp/reseni/02_spanek_tiz_studenti_reseni.jasp) | [SPSS](../data/kapitola_11/spss/02_spanek_tiz_studenti.sav) · [CSV](../data/kapitola_11/csv/02_spanek_tiz_studenti.csv) |
+| [03_spanek_dve_skupiny](../data/kapitola_11/jasp/03_spanek_dve_skupiny.jasp) | 42 | pozornost dvou skupin studentů po běžném a po krátkém spánku | *t*-test pro dva nezávislé výběry | [stáhnout](../data/kapitola_11/jasp/reseni/03_spanek_dve_skupiny_reseni.jasp) | [SPSS](../data/kapitola_11/spss/03_spanek_dve_skupiny.sav) · [CSV](../data/kapitola_11/csv/03_spanek_dve_skupiny.csv) |
+| [04_trenink_pozornosti](../data/kapitola_11/jasp/04_trenink_pozornosti.jasp) | 32 | pozornost před tréninkem a po něm ve dvou skupinách | porovnání průměrných změn | [stáhnout](../data/kapitola_11/jasp/reseni/04_trenink_pozornosti_reseni.jasp) | [SPSS](../data/kapitola_11/spss/04_trenink_pozornosti.sav) · [CSV](../data/kapitola_11/csv/04_trenink_pozornosti.csv) |
+| [05_ochutnavka_caje](../data/kapitola_11/jasp/05_ochutnavka_caje.jasp) | 80 | volba šálku při ochutnávce čaje | test jednoho podílu, test dobré shody | [stáhnout](../data/kapitola_11/jasp/reseni/05_ochutnavka_caje_reseni.jasp) | [SPSS](../data/kapitola_11/spss/05_ochutnavka_caje.sav) · [CSV](../data/kapitola_11/csv/05_ochutnavka_caje.csv) |
+| [06_dotaznik_studentu](../data/kapitola_11/jasp/06_dotaznik_studentu.jasp) | 200 | pohlaví, ročník, stres a strategie učení | dva podíly, kontingenční tabulky, kontrola chybějících údajů | [stáhnout](../data/kapitola_11/jasp/reseni/06_dotaznik_studentu_reseni.jasp) | [SPSS](../data/kapitola_11/spss/06_dotaznik_studentu.sav) · [CSV](../data/kapitola_11/csv/06_dotaznik_studentu.csv) |
+| [07_nazor_na_statistiku](../data/kapitola_11/jasp/07_nazor_na_statistiku.jasp) | 64 | názor na užitečnost statistiky před kurzem a po něm | McNemarův test | [stáhnout](../data/kapitola_11/jasp/reseni/07_nazor_na_statistiku_reseni.jasp) | [SPSS](../data/kapitola_11/spss/07_nazor_na_statistiku.sav) · [CSV](../data/kapitola_11/csv/07_nazor_na_statistiku.csv) |
+| [08_uzkost_a_vykon](../data/kapitola_11/jasp/08_uzkost_a_vykon.jasp) | 40 | úzkost, výkon, stres a spánek | korelace | [stáhnout](../data/kapitola_11/jasp/reseni/08_uzkost_a_vykon_reseni.jasp) | [SPSS](../data/kapitola_11/spss/08_uzkost_a_vykon.sav) · [CSV](../data/kapitola_11/csv/08_uzkost_a_vykon.csv) |
 
-: Datové soubory kapitoly a soubory s řešením {#tbl-k11-01 tbl-colwidths="[30,6,27,24,13]"}
+: Datové soubory kapitoly a soubory s řešením {#tbl-k11-01 tbl-colwidths="[24,5,23,21,12,15]"}
 
 :::
 
@@ -73,7 +73,7 @@ Než začneme počítat, potřebujeme data dostat do programu a hotovou práci u
 
 ### Otevření datového souboru {#sec-otevreni-dat}
 
-Stáhněte si soubor [01_pilotni_studie.jasp](../data/jasp/01_pilotni_studie.jasp) a otevřete jej v JASP takto (obrázek [-@fig-jasp-otevrit]):
+Stáhněte si soubor [01_pilotni_studie.jasp](../data/kapitola_11/jasp/01_pilotni_studie.jasp) a otevřete jej v JASP takto (obrázek [-@fig-jasp-otevrit]):
 
 1. Klikněte na ☰ v levém horním rohu.
 2. Zvolte **Open** (otevřít).
@@ -474,7 +474,7 @@ Tento oddíl se vrací k párovým datům z [kapitoly 8](kapitola_08.qmd#sec-par
 
 ### Otázka a data {#sec-jasp-parovy-data}
 
-Uložte dosavadní práci (☰ → **Save**) a stejně jako v [oddílu o otevření dat](#sec-otevreni-dat) otevřete soubor [02_spanek_tiz_studenti](../data/jasp/02_spanek_tiz_studenti.jasp). Třináct studentů absolvovalo test pozornosti po noci s běžnou dobou spánku (proměnná `bezny`) a po noci s krátkým spánkem (`kratky`); vyšší skór znamená lepší pozornost. Liší se průměrný výkon po krátkém a po běžném spánku? Testujeme oboustranně na hladině 0,05 nulovou hypotézu $\mathrm{μ}_D=0$, že populační průměr rozdílů je nulový.
+Uložte dosavadní práci (☰ → **Save**) a stejně jako v [oddílu o otevření dat](#sec-otevreni-dat) otevřete soubor [02_spanek_tiz_studenti](../data/kapitola_11/jasp/02_spanek_tiz_studenti.jasp). Třináct studentů absolvovalo test pozornosti po noci s běžnou dobou spánku (proměnná `bezny`) a po noci s krátkým spánkem (`kratky`); vyšší skór znamená lepší pozornost. Liší se průměrný výkon po krátkém a po běžném spánku? Testujeme oboustranně na hladině 0,05 nulovou hypotézu $\mathrm{μ}_D=0$, že populační průměr rozdílů je nulový.
 
 Student 9 se druhého měření nezúčastnil. V jeho řádku je ve sloupci `kratky` tečka, kterou JASP označuje chybějící údaj (obrázek [-@fig-jasp-parovy-data]). Chybí jen jeden případ, a proto podle [pravidla z oddílu o chybějících údajích](#sec-jasp-chybejici) stačí prohlédnout jeho řádek. Po běžném spánku měl student 9 skór 53 bodů, tedy nad průměrem skupiny, ale nijak nápadně. Z dat nevíme, proč na druhé měření nepřišel. Pokud by důvodem byla například zvlášť špatná noc, mohl z dat vypadnout právě člověk s velkým poklesem; to v interpretaci uvedeme jako omezení, stejně jako v [kapitole 8](kapitola_08.qmd#sec-neuplne-dvojice).
 
