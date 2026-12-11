@@ -80,4 +80,4 @@ fl_text(5, 5, '*r*_{*s*} = 0,52; τ_{*b*}; *H*_{0}: μ ≤ 47; *z*²', font = 2)
 invisible(dev.off())
 bad <- res[is.na(res$max_px) | res$max_px > .01, ]
 if (nrow(bad)) { print(bad, row.names = FALSE); stop('fl_* labels differ from the base functions.') }
-cat('Figure labels: ', nrow(res), ' comparisons with the base functions agree to 0.01 px; STIX Two Math available.\n', sep = '')
+cat('Figure labels: ', nrow(res), ' comparisons with the base functions agree to 0.01 px; STIX Two Math available, math italic drawn.\n', sep = '')

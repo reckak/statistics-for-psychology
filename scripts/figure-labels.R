@@ -16,14 +16,21 @@
 #   margins: side 1 and 4 at line + 1 - ylbias, side 2 and 3 at line + ylbias;
 #   title(main): centred in the top margin, or the last line at `line` when given.
 # The font must be installed (docs/PROVOZ.md); fl_check_font() stops a render that would
-# silently fall back to another font.
+# silently fall back to another font or draw the symbols as empty boxes.
 
 fl_family <- 'STIX Two Math'
 
 fl_check_font <- function() {
-  w <- function(f) strwidth('\U0001D45F\U0001D45A', units = 'inches', family = f)
-  if (abs(w(fl_family) - w('sans')) < 1e-6)
+  r <- '\U0001D45F'; m <- '\U0001D45A'
+  w <- function(s, f) strwidth(s, units = 'inches', family = f)
+  if (abs(w(paste0(r, m), fl_family) - w(paste0(r, m), 'sans')) < 1e-6)
     stop('Písmo "', fl_family, '" není dostupné; nainstalujte scripts/fonts/STIXTwoMath-Regular.otf (docs/PROVOZ.md).', call. = FALSE)
+  # Every missing glyph is the same box, so italic r and m (0.069 and 0.138 in at 12 pt) would
+  # get equal widths. R 4.6.2 on Windows draws the math italic, which lies outside the Basic
+  # Multilingual Plane, this way although it finds the font (2026-12-11).
+  if (abs(w(r, fl_family) - w(m, fl_family)) < 1e-6)
+    stop('R kreslí matematickou kurzívu písma "', fl_family, '" jako prázdné obdélníky (znaky mimo základní ',
+         'rovinu Unicode; zjištěno v R 4.6.2 ve Windows). Grafy vykreslete v R 4.5.1 (docs/PROVOZ.md).', call. = FALSE)
 }
 
 fl_symbol_pattern <- '[*_^√Α-Ωα-ω]'

@@ -9,6 +9,44 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="kontrola-pisma-r-4-6"></a>
+
+## 2026-12-11 — Srovnání R 4.5.1 a R 4.6.2, přísnější kontrola písma grafů
+
+Před případným přechodem na novou verzi R se porovnaly výstupy R 4.5.1 a R 4.6.2 (ucrt, Windows; obě
+nainstalované vedle sebe, se stejnou knihovnou cairo 1.18.4). Publikované sestavení dál používá R 4.5.1
+(`.github/workflows/book.yml`); na R 4.6.2 se nepřešlo.
+
+**Výsledky srovnání:**
+
+- Číselné kontroly `check-chapter-01…11.R`, `check-jasp.R` a `scripts/check-figure-labels.R` prošly v obou
+  verzích. Simulovaná data pro sešity (`scripts/sesity-simulace.R`, `scripts/kapitola_01-simulace.R`)
+  a vypsané kontrolní hodnoty vizualizací (`scripts/viz-*.R`) i aplikace jednoho podílu
+  (`scripts/app-jeden-podil.R`) se shodují po bajtech; výchozí generátor náhodných čísel se nezměnil.
+- V R 4.6.2 jsou v 75 grafech kapitol 3–10, tedy ve všech, jejichž popisky používají matematickou kurzívu
+  písma STIX Two Math (*z*, *p*, *r*, *z*²), místo těchto symbolů prázdné obdélníky; znaky v základní rovině
+  Unicode (χ, ²) se kreslí správně. Ostatních 73 grafů z R se liší jen nepatrným vyhlazením písma
+  (prohlédnuto srovnání `chapter-09/podil-tri-rozdeleni.svg` a `chapter-03/ukazatele-tvaru.svg`). Grafy
+  s kurzívou se spočítaly zachycením volání `text()` a `mtext()` s tímto písmem při vykreslení v R 4.5.1.
+  Kurzívní *r* a *m* (U+1D45F, U+1D45A) mají v R 4.6.2 stejnou šířku 0,10083 in, v R 4.5.1 0,06867
+  a 0,13833 in. Zjištěno vykreslením obou verzí grafů v prohlížeči a srovnáním po pixelech; v poznámkách
+  NEWS k R 4.6.0–4.6.2 ani v archivu r-devel za říjen–prosinec 2026 se o změně nic nenašlo.
+- Grafy z R 4.6.2 mají navíc rozměry SVG v bodech (`width="633pt"` místo `633`).
+  Grafy bez pevné šířky by se proto na webu zobrazily asi o třetinu větší; před přechodem je třeba
+  to posoudit.
+
+**Úprava kontroly:** původní `fl_check_font()` (`scripts/figure-labels.R`) porovnávala jen šířku symbolů
+s bezpatkovým písmem, a obdélníky proto propustila. Nově ověřuje také, že kurzívní *r* a *m* mají různou šířku
+(chybějící znak má vždy stejnou šířku), a jinak vykreslování zastaví s hlášením odkazujícím na
+[provozní návod](../docs/PROVOZ.md#symboly-v-grafech).
+
+**Ověření 2026-12-11:** v R 4.5.1 projde `fl_check_font()`, `check-figure-labels.R`, `render-figures.R`
+i všechny `check-chapter-01…11.R` a `check-jasp.R`; všech 149 grafů je po bajtech stejných jako před úpravou.
+V R 4.6.2 zastaví samostatné volání `fl_check_font()`, `check-figure-labels.R` i `render-figures.R`
+(u prvního grafu se symbolem v kapitole 3). Neověřeno: chování R 4.6.2 na Linuxu (GitHub Actions),
+referenční skripty `app-dva-podily.R`, `app-jeden-prumer.R` a `qq-ts-gamma.R` v R 4.6.2 (chybějí balíčky)
+a úplný render knihy v R 4.6.2. Kontrolu v R 4.5.1 na Linuxu ověří sestavení pull requestu.
+
 <a id="formaty-dat-11"></a>
 
 ## 2026-12-09 — Kapitola 11: data ve formátech SPSS a CSV, složka `data/kapitola_11/`
