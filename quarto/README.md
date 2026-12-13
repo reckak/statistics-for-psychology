@@ -21,6 +21,10 @@ všech 38 políček a souvislý výběr promptu s osmi body na poslední straně
 Vizuálně jsme zkontrolovali všechny tři strany po exportu z Wordu.
 Odezvu modelů na studentské práce jsme netestovali.
 
+V doplnění z téhož dne jsme v seznamu i promptu upřesnili výpočet řádkových
+procent při porovnání skupin v kontingenčních tabulkách a sloupcových grafech.
+Kontroly ve Wordu a vizuální kontrolu všech tří stran jsme zopakovali.
+
 <a id="kontrola-pisma-r-4-6"></a>
 
 ## 2026-12-11 — Srovnání R 4.5.1 a R 4.6.2, přísnější kontrola písma grafů
