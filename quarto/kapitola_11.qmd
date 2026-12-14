@@ -27,6 +27,7 @@ Navazujeme na [datovou matici](kapitola_01.qmd#sec-datova-matice), [úrovně mě
 - Otevřete datový soubor v JASP, uložíte svou práci do souboru `.jasp` a přenesete tabulky a grafy do textu.
 - Zkontrolujete a opravíte úroveň měření, popisky kategorií a kódy chybějících údajů.
 - Získáte popisné statistiky, tabulku četností, histogram, krabicový a Q–Q graf, také odděleně pro skupiny.
+- Nakreslíte sloupcový graf, který porovná rozdělení kategorií mezi skupinami, a bodový graf s jitterem a přímkou; vysvětlíte, co ukazuje pás kolem přímky.
 - Najdete v nabídkách testy z kapitol 7–10, nastavíte jejich volby a ve výstupu rozpoznáte hodnoty, které znáte z výkladu.
 - Poznáte, které údaje ve výstupu kniha počítá jinak nebo nevykládá, a výsledek sdělíte česky podle APA.
 - Zjistíte, kolik případů analýza vyřadila kvůli chybějícím údajům, a posoudíte, zda tím mohl vzniknout zkreslený soubor.
@@ -505,11 +506,11 @@ Vzorec je výraz v jazyce R, podobně jako je vzorec v buňce výrazem Excelu. K
 
 Pro znaménkový test potřebujeme proměnnou, která u každého studenta řekne, zda je rozdíl kladný, nebo záporný. Vytvořte stejným postupem sloupec `znamenko`, tentokrát s úrovní měření **Nominal**, a zapište vzorec (obrázek [-@fig-jasp-vypocet-znamenko]):
 
-`ifelse(bezny > kratky, "kladné", ifelse(bezny < kratky, "záporné", NA))`
+`ifelse(bezny > kratky, "běžný > krátký", ifelse(bezny < kratky, "běžný < krátký", NA))`
 
-Funkce `ifelse` (anglicky *if else*, „jestliže, jinak“) má tři části oddělené čárkou: podmínku, hodnotu pro případ, že podmínka platí, a hodnotu pro případ, že neplatí. Vnější `ifelse` přiřadí „kladné“ studentům s vyšším skórem po běžném spánku. Ostatní předá vnitřní `ifelse`, která přiřadí „záporné“ studentům s vyšším skórem po krátkém spánku. Zbývají studenti se shodnými skóry, kteří dostanou `NA` (*not available*), tedy chybějící údaj. To odpovídá znaménkovému testu, do něhož nulové rozdíly nevstupují ([kapitola 9](kapitola_09.qmd#sec-znamenkovy-test)). V našich datech žádný nulový rozdíl není. U studenta 9 chybí vstupní hodnota, takže chybí i výsledek. Funkci `ifelse` můžeme použít i jinde, kde potřebujeme hodnoty roztřídit podle podmínky. Tak ji využijeme i v [oddílu o McNemarově testu](#sec-jasp-mcnemar).
+Funkce `ifelse` (anglicky *if else*, „jestliže, jinak“) má tři části oddělené čárkou: podmínku, hodnotu pro případ, že podmínka platí, a hodnotu pro případ, že neplatí. Vnější `ifelse` přiřadí „běžný > krátký“ studentům s vyšším skórem po běžném spánku, tedy s kladným rozdílem. Ostatní předá vnitřní `ifelse`, která přiřadí „běžný < krátký“ studentům s vyšším skórem po krátkém spánku, tedy se záporným rozdílem. Popisky kategorií tak ve výstupu přímo řeknou, po kterém spánku měl student vyšší skór, a nemusíme si pamatovat, v jakém směru jsme odečítali. Zbývají studenti se shodnými skóry, kteří dostanou `NA` (*not available*), tedy chybějící údaj. To odpovídá znaménkovému testu, do něhož nulové rozdíly nevstupují ([kapitola 9](kapitola_09.qmd#sec-znamenkovy-test)). V našich datech žádný nulový rozdíl není. U studenta 9 chybí vstupní hodnota, takže chybí i výsledek. Funkci `ifelse` můžeme použít i jinde, kde potřebujeme hodnoty roztřídit podle podmínky. Tak ji využijeme i v [oddílu o McNemarově testu](#sec-jasp-mcnemar).
 
-![Vypočítaný sloupec znamenko: funkce ifelse roztřídí rozdíly na kladné a záporné.](../assets/chapter-11/vypocet-znamenko.svg){#fig-jasp-vypocet-znamenko fig-alt="Panel proměnné znamenko. Číslované rámečky označují Column type Nominal (1), vzorec ifelse(bezny > kratky, kladné, ifelse(bezny < kratky, záporné, NA)) (2) a nový sloupec znamenko s hodnotami kladné, u studenta 8 záporné a u studenta 9 tečka (3). Poznámka vysvětluje: ifelse(podmínka, ano, jinak), kladné když bezny > kratky, jinak záporné když bezny < kratky, jinak NA, tedy chybějící údaj. Druhá poznámka čísla stručně pojmenuje."}
+![Vypočítaný sloupec znamenko: funkce ifelse roztřídí studenty podle toho, po kterém spánku měli vyšší skór.](../assets/chapter-11/vypocet-znamenko.svg){#fig-jasp-vypocet-znamenko fig-alt="Panel proměnné znamenko. Číslované rámečky označují Column type Nominal (1), vzorec ifelse(bezny > kratky, běžný > krátký, ifelse(bezny < kratky, běžný < krátký, NA)) (2) a nový sloupec znamenko s hodnotami běžný > krátký, u studenta 8 běžný < krátký a u studenta 9 tečka (3). Poznámka vysvětluje: ifelse(podmínka, ano, jinak), běžný > krátký když bezny > kratky, jinak běžný < krátký když bezny < kratky, jinak NA, tedy chybějící údaj. Druhá poznámka čísla stručně pojmenuje."}
 
 Nové proměnné nejprve popíšeme. Analýza **Descriptive Statistics** s proměnnými `bezny`, `kratky` a `rozdil` (obrázek [-@fig-jasp-parovy-descriptives]) ukazuje v řádku **Missing** jeden chybějící údaj u `kratky` i u `rozdil`. Průměr rozdílů 12 úplných dvojic je 3,500 bodu. Rozdíl průměrů obou sloupců je jiný, 3,705 bodu: průměr `bezny` totiž zahrnuje i studenta 9, takže rozdíl průměrů porovnává dvě různé skupiny lidí. Na tento rozdíl upozorňovala už [kapitola 8](kapitola_08.qmd#sec-neuplne-dvojice).
 
@@ -612,9 +613,9 @@ Přesuňte `znamenko` do pole **Variables** a nastavte volby podle obrázku [-@f
 
 :::
 
-Výstup (obrázek [-@fig-jasp-znamenko-vystup]) má pro každou kategorii jeden řádek: **Counts** je četnost kategorie, **Total** počet platných hodnot, **Proportion** podíl kategorie a **p** oboustranná *p*-hodnota přesného binomického testu. Student 9 nemá znaménko, a proto se do celkového počtu 12 nezapočítá. Kladný rozdíl mělo 11 z 12 studentů, podíl 0,917, a *p*-hodnota 0,006 je stejná jako v kapitole 9. Řádek „záporné“ nese stejnou informaci z druhé strany: 1 z 12 a stejnou *p*-hodnotu. Graf pod tabulkou ukazuje oba podíly s intervaly spolehlivosti; přerušovaná čára vyznačuje testovanou hodnotu 0,5.
+Výstup (obrázek [-@fig-jasp-znamenko-vystup]) má pro každou kategorii jeden řádek: **Counts** je četnost kategorie, **Total** počet platných hodnot, **Proportion** podíl kategorie a **p** oboustranná *p*-hodnota přesného binomického testu. Student 9 nemá znaménko, a proto se do celkového počtu 12 nezapočítá. JASP řadí kategorie abecedně, takže řádek „běžný < krátký“ je první. Důležitý je druhý řádek „běžný > krátký“: vyšší skór po běžném spánku, tedy kladný rozdíl, mělo 11 z 12 studentů, podíl 0,917, a *p*-hodnota 0,006 je stejná jako v kapitole 9. První řádek nese stejnou informaci z druhé strany: 1 z 12 a stejnou *p*-hodnotu. Graf pod tabulkou ukazuje oba podíly s intervaly spolehlivosti; přerušovaná čára vyznačuje testovanou hodnotu 0,5.
 
-![Znaménkový test jako binomický test. Kladný rozdíl mělo 11 z 12 studentů, *p* = 0,006.](../assets/chapter-11/znamenko-vystup.svg){#fig-jasp-znamenko-vystup fig-alt="Tabulka Binomial Test pro proměnnou znamenko. Řádek kladné: Counts 11, Total 12, Proportion 0,917, p 0,006, 95% interval od 0,615 do 0,998; tento řádek je orámovaný. Řádek záporné: 1, 12, 0,083, p 0,006, interval od 0,002 do 0,385. Pod ní graf podílu pro každou kategorii: bod s úsečkou intervalu, u kladné kolem 0,92, u záporné kolem 0,08, a přerušovaná čára na hodnotě 0,5. Poznámka graf vysvětluje."}
+![Znaménkový test jako binomický test. Vyšší skór po běžném spánku mělo 11 z 12 studentů, *p* = 0,006.](../assets/chapter-11/znamenko-vystup.svg){#fig-jasp-znamenko-vystup fig-alt="Tabulka Binomial Test pro proměnnou znamenko. První řádek běžný < krátký: Counts 1, Total 12, Proportion 0,083, p 0,006, 95% interval od 0,002 do 0,385. Druhý řádek běžný > krátký: 11, 12, 0,917, p 0,006, interval od 0,615 do 0,998; tento řádek je orámovaný. Pod ní graf podílu pro každou kategorii: bod s úsečkou intervalu, u běžný < krátký kolem 0,08, u běžný > krátký kolem 0,92, a přerušovaná čára na hodnotě 0,5. Poznámka graf vysvětluje."}
 
 Interval spolehlivosti pro podíl (0,615; 0,998) není Wilsonův interval z [kapitoly 9](kapitola_09.qmd#sec-wilson), který by vyšel (0,646; 0,985). JASP počítá **Clopperův–Pearsonův interval** (*Clopper–Pearson interval*), označovaný také jako přesný. Ten vychází přímo z binomického rozdělení bez aproximace a zaručuje spolehlivost nejméně 95 %, proto bývá o něco širší. Oba intervaly vedou k témuž závěru: hodnota 0,5 v nich není.
 
@@ -844,7 +845,7 @@ Zprávy vycházejí z [ukázek v kapitole 9](kapitola_09.qmd#sec-ukazka-sdeleni-
 
 ## Liší se podíl mezi skupinami? Dva podíly a kontingenční tabulky {#sec-jasp-dva-podily}
 
-Tento oddíl se vrací ke dvěma kategoriálním proměnným z [kapitoly 9](kapitola_09.qmd#sec-dva-podily). Ukazuje analýzu **Two Proportions** (dva podíly), tutéž otázku v kontingenční tabulce 2 × 2 a test ve větší tabulce s rezidui. Na závěr zkontroluje, zda se studenti, kteří na jednu otázku neodpověděli, neliší od ostatních.
+Tento oddíl se vrací ke dvěma kategoriálním proměnným z [kapitoly 9](kapitola_09.qmd#sec-dva-podily). Ukazuje analýzu **Two Proportions** (dva podíly), tutéž otázku v kontingenční tabulce 2 × 2 a test ve větší tabulce s rezidui, jejíž řádkové podíly zobrazí sloupcovým grafem. Na závěr zkontroluje, zda se studenti, kteří na jednu otázku neodpověděli, neliší od ostatních.
 
 ### Otázka a data {#sec-jasp-dva-podily-data}
 
@@ -981,6 +982,36 @@ Tabulka **Chi-Squared Tests** (obrázek [-@fig-jasp-rocnik-strategie-testy]) uv�
 Standardizované reziduum má při platnosti nulové hypotézy přibližně normované normální rozdělení. Svádí to prohlásit každou buňku s reziduem v absolutní hodnotě nad 1,96 za „statisticky významnou“. V tabulce 3 × 3 bychom tím ale provedli devět testů najednou a pravděpodobnost aspoň jednoho omylu by byla mnohem vyšší než 0,05 ([kapitola 9](kapitola_09.qmd#sec-pearson-upravena)). Správně: rezidua bez korekce pro více testů jen popisují, kde se tabulka od nulové hypotézy odchyluje nejvíc.
 :::
 
+### Sloupcový graf řádkových podílů {#sec-jasp-sloupcovy-graf}
+
+Řádková procenta z obrázku [-@fig-jasp-rocnik-strategie-tabulka] porovnáme rychleji v grafu. Tento pododdíl ukazuje, jak v JASP nakreslit sloupcový graf řádkových podílů, jaký znáte z [kapitoly 9](kapitola_09.qmd#sec-radkove-podily): pro každý ročník stojí vedle sebe tři sloupce, jeden za každou strategii.
+
+Vytvořte novou analýzu **Descriptives → Descriptive Statistics** ([nabídka Descriptives](#sec-jasp-descriptives)) a přesuňte `rocnik` do pole **Variables**. Kategorie této proměnné budou na vodorovné ose. Pod polem proměnných rozbalte oddíl **Customizable Plots** (přizpůsobitelné grafy, obrázek [-@fig-jasp-sloupcovy-promenne]).
+
+![Descriptive Statistics pro sloupcový graf: ročník v poli Variables a oddíl Customizable Plots.](../assets/chapter-11/sloupcovy-promenne.svg){#fig-jasp-sloupcovy-promenne fig-alt="Panel voleb Descriptive Statistics s názvem analýzy Sloupcový graf. Číslované rámečky označují proměnnou rocnik v poli Variables (1) a sbalený oddíl Customizable Plots (2) pod oddíly Statistics a Basic Plots. Pole Split je prázdné. Poznámka v seznamu proměnných vysvětluje: 1 Variables, rocnik, skupiny na ose x; 2 Customizable Plots, oddíl s grafem."}
+
+V oddílu **Customizable Plots** sjeďte pod volbu **Scatter plots** a nastavte graf podle obrázku [-@fig-jasp-sloupcovy-volby]:
+
+1. Zaškrtněte **Frequency plots** (grafy četností).
+2. Do pole **Separate frequencies** (oddělené četnosti) přesuňte `strategie`. Každý ročník pak dostane samostatný sloupec pro každou strategii a strategie se odliší barvou.
+3. U **Type for categorical variables** (typ pro kategoriální proměnné) zvolte **Conditional proportions** (podmíněné podíly). Výška sloupce pak bude podíl strategie mezi studenty daného ročníku, tedy řádkový podíl.
+
+![Volby Frequency plots: strategie v poli Separate frequencies a podíly v rámci ročníku.](../assets/chapter-11/sloupcovy-volby.svg){#fig-jasp-sloupcovy-volby fig-alt="Část oddílu Customizable Plots. Číslované rámečky označují zaškrtnutou volbu Frequency plots (1), proměnnou strategie v poli Separate frequencies (2) a zvolenou možnost Conditional proportions u Type for categorical variables (3); nezvolené jsou Counts a Proportions. Výše je nezaškrtnutá volba Scatter plots, níže pole Transparency s hodnotou 20. Poznámka vpravo dole čísla vysvětluje: sloupcový graf, barvy podle strategie, podíly v ročníku."}
+
+Výchozí volba **Counts** by kreslila četnosti a **Proportions** podíly, které se nepočítají zvlášť pro každý ročník. V našich datech uvedlo strategii v každém ročníku 60 studentů, takže by četnosti vedly ke stejnému obrázku. Jsou-li ale skupiny různě velké, výška sloupců s četnostmi odráží hlavně velikost skupiny. Podíly v rámci skupiny proto porovnávají rozdělení strategií spravedlivě, stejně jako řádková procenta v tabulce.
+
+JASP popíše osy anglicky nebo názvem proměnné. České popisky nastavíme v okně pro úpravu grafu. Ve výstupu najeďte myší na graf, klikněte na šipku ▼ u jeho názvu `rocnik` ([nabídka výstupu](#sec-prenos-vysledku)) a zvolte **Edit Image** (upravit obrázek, obrázek [-@fig-jasp-sloupcovy-nabidka]).
+
+![Nabídka grafu ve výstupu: položka Edit Image otevře úpravu grafu.](../assets/chapter-11/sloupcovy-nabidka.svg){#fig-jasp-sloupcovy-nabidka fig-alt="Výstup analýzy s nadpisem Frequency Plots a grafem rocnik. Orámovaný název grafu rocnik se šipkou otevřel nabídku s položkami Copy, Copy Citations, Save Image As, Edit Image, Switch Static/Interactive Image a Add Note. Orámována je položka Edit Image. Poznámka se šipkou vysvětluje, že šipka u názvu grafu otevře nabídku a Edit Image upraví popisky os."}
+
+Otevře se okno s kartami **x-axis** a **y-axis** pro vodorovnou a svislou osu (obrázek [-@fig-jasp-sloupcovy-upravit]). Na kartě **x-axis** ponechte zaškrtnuté **Show title** (zobrazit popisek) a do pole **Title** napište „Ročník“. Na kartě **y-axis** stejně napište „Podíl v rámci ročníku“. Vpravo okno ukazuje náhled grafu; tlačítkem **OK** v pravém dolním rohu okno zavřete a úpravu uložíte do výstupu.
+
+![Okno Edit Image: popisek vodorovné osy na kartě x-axis.](../assets/chapter-11/sloupcovy-upravit.svg){#fig-jasp-sloupcovy-upravit fig-alt="Levá horní část okna Edit Image s kartami x-axis, y-axis a References a nadpisem rocnik. Zvolená je karta x-axis. Číslované rámečky označují zaškrtnuté Show title a pole Title s textem Ročník (1) a kartu y-axis (2). Pod nimi je sbalený oddíl Advanced. Poznámka vysvětluje: 1 Show title a Title, popisek osy x; 2 karta y-axis, popisek osy y; OK vpravo dole okno zavře a úpravu uloží."}
+
+![Sloupcový graf řádkových podílů. V 1. ročníku převládá opakované čtení (0,47), ve 3. ročníku procvičování úloh (0,50); vysvětlování druhým je ve všech ročnících podobně časté. Delší popisek „vysvětlování druhým“ JASP v legendě zkrátí.](../assets/chapter-11/sloupcovy-graf.svg){#fig-jasp-sloupcovy-graf fig-alt="Sloupcový graf s nadpisem Frequency Plots a rocnik. Vodorovná osa Ročník s kategoriemi 1. ročník, 2. ročník a 3. ročník, svislá osa Podíl v rámci ročníku od 0 do 0,5. Legenda strategie: zeleně opakované čtení, oranžově procvičování úloh, fialově vysvětlování druhým, poslední popisek je oříznutý. 1. ročník: 0,47, 0,23 a 0,30. 2. ročník: 0,37, 0,42 a 0,22. 3. ročník: 0,20, 0,50 a 0,30. Poznámka vysvětluje, že výška sloupce je podíl strategie v ročníku a sloupce jednoho ročníku dávají dohromady 1."}
+
+Graf na obrázku [-@fig-jasp-sloupcovy-graf] ukazuje tentýž vzorec jako řádková procenta a standardizovaná rezidua. Sloupce opakovaného čtení od 1. do 3. ročníku klesají (0,47; 0,37; 0,20), sloupce procvičování úloh rostou (0,23; 0,42; 0,50) a sloupce vysvětlování druhým se mění málo. Výšky tří sloupců jednoho ročníku dávají dohromady 1. Graf počítá jen se 180 studenty, kteří strategii uvedli, stejně jako tabulka. Analýza vypíše také tabulku popisných statistik proměnné `rocnik`; tu zde nepotřebujeme. Graf popisuje výběr: zda se rozdělení strategií liší i v populaci, posuzujeme testem chí-kvadrát z předchozího pododdílu.
+
 ### Liší se studenti, kteří strategii neuvedli? {#sec-jasp-chybejici-strategie}
 
 Strategii neuvedlo 20 z 200 studentů, tedy 10 %. Je jich příliš mnoho na to, abychom si jejich řádky prohlíželi jednotlivě. Podle [pravidla z oddílu o chybějících údajích](#sec-jasp-chybejici) proto vytvoříme proměnnou, která je od ostatních odliší, a obě skupiny porovnáme v ostatních proměnných.
@@ -1082,7 +1113,7 @@ Podle [kapitoly 9](kapitola_09.qmd#sec-ukazka-sdeleni-09) uvedeme výslovně, ž
 
 ## Souvisí úzkost s výkonem? Korelace {#sec-jasp-korelace}
 
-Tento oddíl ukazuje korelační koeficienty z [kapitoly 10](kapitola_10.qmd#sec-otazka-korelace): Pearsonovo *r* s intervalem spolehlivosti, Spearmanův a Kendallův koeficient s bootstrapovým intervalem a korelační matici. Na závěr ukáže, jak chybějící údaje ovlivní, ze kterých studentů je který koeficient spočítán.
+Tento oddíl ukazuje korelační koeficienty z [kapitoly 10](kapitola_10.qmd#sec-otazka-korelace): Pearsonovo *r* s intervalem spolehlivosti, Spearmanův a Kendallův koeficient s bootstrapovým intervalem, bodový graf s jitterem a korelační matici. Na závěr ukáže, jak chybějící údaje ovlivní, ze kterých studentů je který koeficient spočítán.
 
 ### Otázka a data {#sec-jasp-korelace-data}
 
@@ -1134,7 +1165,7 @@ Proměnné `uzkost` a `vykon` přesuňte do pole **Variables**. JASP spočítá 
 
 Tabulka na obrázku [-@fig-jasp-pearson-vystup] uvádí počet studentů $n=40$, koeficient $r=-0{,}523$, *p*-hodnotu menší než 0,001 a 95% interval spolehlivosti (−0,718; −0,253). Interval JASP počítá přes [Fisherovu transformaci](kapitola_10.qmd#sec-fisher-interval) a všechna čísla souhlasí s kapitolou 10. *p*-hodnota patří testu nulové hypotézy $\mathrm{ρ}=0$ z [kapitoly 10](kapitola_10.qmd#sec-test-nulove). Stupně volnosti JASP nevypisuje; ve zprávě je uvedeme jako $n-2=38$.
 
-Bodový graf ukazuje body klesající zleva doprava. Přímka v grafu shrnuje lineární trend bodů; jak se počítá, kniha nevykládá. Dva páry studentů mají stejné hodnoty obou proměnných. JASP jejich body kreslí přes sebe, takže v grafu vidíme 38 bodů místo 40 ([kapitola 10](kapitola_10.qmd#sec-prekryvani-bodu)).
+Bodový graf ukazuje body klesající zleva doprava. Přímka v grafu shrnuje lineární trend bodů; co z ní lze vyčíst, ukážeme v [pododdílu o Plot Builderu](#sec-jasp-plot-builder). Dva páry studentů mají stejné hodnoty obou proměnných. JASP jejich body kreslí přes sebe, takže v grafu vidíme 38 bodů místo 40 ([kapitola 10](kapitola_10.qmd#sec-prekryvani-bodu)).
 
 **Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že úzkost a výkon v populaci nesouvisejí. **Věcná interpretace:** studenti s vyšší úzkostí před testem dosahovali v průměru nižšího výkonu. Souvislost je zřetelně záporná, ale interval ukazuje, že její velikost je odhadnuta jen hrubě. Jde o korelační studii, takže z ní nelze usuzovat, že úzkost výkon zhoršuje. Zprávu převezmeme z [kapitoly 10](kapitola_10.qmd#sec-tri-zpravy):
 
@@ -1155,11 +1186,47 @@ Výstup (obrázek [-@fig-jasp-poradove-vystup]) uvádí pro 30 studentů $r_s=-0
 - **Interval spolehlivosti.** JASP uvedl pro $r_s$ interval (−0,740; −0,129) a pro $\mathrm{τ}_b$ (−0,620; −0,110). V kapitole 10 vyšlo (−0,73; −0,13) a (−0,61; −0,10). Bootstrapové výběry jsou náhodné, a meze se proto mezi výpočty mírně liší ([kapitola 10](kapitola_10.qmd#sec-pocet-opakovani)). Rozdíly na druhém desetinném místě jsou proti šířce intervalu malé. Po každém přepočtu analýzy dostanete jiné, ale podobné meze. Ve zprávě proto vždy uvádíme počet bootstrapových výběrů.
 - ***p*-hodnota.** Kapitola 10 testovala pořadové koeficienty [permutačním testem](kapitola_10.qmd#sec-permutacni-test). JASP permutační test v této analýze nenabízí a *p*-hodnotu počítá přibližným postupem, který kniha nevykládá. Zde vychází 0,007 u obou koeficientů, blízko permutačním *p*-hodnotám 0,007 a 0,005. Ve zprávě uvedeme, který test jsme použili.
 
-Bodový graf má jen 26 bodů, ačkoli zobrazuje 30 studentů. Kvalita spánku nabývá jen hodnot 1 až 7, a čtyři dvojice studentů proto mají shodné hodnoty obou proměnných. JASP jejich body kreslí přes sebe. Kapitola 10 v takové situaci vyjádřila [počet studentů velikostí bodu](kapitola_10.qmd#sec-prekryvani-bodu).
+Bodový graf má jen 26 bodů, ačkoli zobrazuje 30 studentů. Kvalita spánku nabývá jen hodnot 1 až 7, a čtyři dvojice studentů proto mají shodné hodnoty obou proměnných. JASP jejich body kreslí přes sebe. Kapitola 10 v takové situaci vyjádřila [počet studentů velikostí bodu](kapitola_10.qmd#sec-prekryvani-bodu). V JASP body rozestoupíme jitterem, jak ukazuje [následující pododdíl](#sec-jasp-plot-builder).
 
 **Věcná interpretace:** studenti s vyšším vnímaným stresem uváděli spíš horší spánek. S daty je slučitelná záporná souvislost, jejíž velikost odhadujeme jen hrubě: $r_s$ od −0,74 do −0,13. Zpráva podle [kapitoly 10](kapitola_10.qmd#sec-tri-zpravy) s intervalem z JASP:
 
 > U 30 studentů souvisel vyšší vnímaný stres s horší kvalitou spánku (Spearmanovo $r_s$ = −0,48; 95% percentilový bootstrapový interval [−0,74; −0,13], 1 999 opakování; přibližný test nezávislosti, *p* = 0,007).
+
+### Bodový graf s jitterem a přímkou v Plot Builderu {#sec-jasp-plot-builder}
+
+Bodové grafy z analýzy **Correlation** kreslí studenty se stejnými hodnotami přes sebe. Tento pododdíl ukazuje, jak v JASP nakreslit bodový graf s [jitterem a průhledností bodů](kapitola_10.qmd#sec-prekryvani-bodu) z kapitoly 10 a s přímkou, která shrnuje lineární trend. Takový graf sestavíme v analýze **Plot Builder** (sestavení grafu); postup ukážeme na úzkosti a výkonu.
+
+Zvolte **Descriptives → Plot Builder** (obrázek [-@fig-jasp-plot-builder-nabidka]). Proměnnou `uzkost` přesuňte do pole **X-Axis Variable** (proměnná na ose *x*) a `vykon` do pole **Y-Axis Variable** (proměnná na ose *y*, obrázek [-@fig-jasp-plot-builder-promenne]). Ostatní pole ponechte prázdná. Graf se sestavuje na kartě **Plot 1**; tlačítko **+** vedle ní přidá do téže analýzy další graf. Pod poli proměnných jsou sbalené oddíly, z nichž každý přidá do grafu jednu složku: body, přímku, popisky os a další. Pro náš graf nastavíme tři z nich.
+
+![Nabídka Descriptives: Plot Builder.](../assets/chapter-11/plot-builder-nabidka.svg){#fig-jasp-plot-builder-nabidka fig-alt="Horní část okna JASP. Orámované tlačítko Descriptives otevřelo nabídku s položkami Descriptive Statistics, Raincloud Plots, Time Series Descriptives, Flexplot a Plot Builder. Orámována je položka Plot Builder; poznámka se šipkou ji pojmenovává."}
+
+![Plot Builder: úzkost na ose x, výkon na ose y.](../assets/chapter-11/plot-builder-promenne.svg){#fig-jasp-plot-builder-promenne fig-alt="Panel voleb Plot Builder s názvem analýzy Scatterplot úzkost-výkon a kartou Plot 1 se zeleným tlačítkem plus. Číslované rámečky označují proměnnou uzkost v poli X-Axis Variable (1) a proměnnou vykon v poli Y-Axis Variable (2). Pole Group Variable, Split (Columns), Split (Rows) a Grid jsou prázdná. Pod nimi začíná část Data and geometries se sbaleným oddílem Individual data points. Poznámka v seznamu proměnných čísla vysvětluje: X-Axis Variable, vodorovná osa x; Y-Axis Variable, svislá osa y."}
+
+Oddíl **Individual data points** (jednotlivá pozorování) nakreslí body (obrázek [-@fig-jasp-plot-builder-body]). Rozbalte jej a zaškrtněte stejnojmennou volbu; každý student pak bude v grafu jedním bodem. Jitter a průhlednost JASP k bodům nastaví sám:
+
+- **Jitter height** (výška jitteru) 0,3 posune každý bod náhodně nahoru nebo dolů nejvýš o 0,3 jednotky proměnné na ose *y*, zde o 0,3 bodu výkonu.
+- **Jitter width** (šířka jitteru) posouvá body vodorovně. Při výchozím nastavení je tento posun ještě menší, nejvýš 0,1 jednotky proměnné na ose *x*.
+- **Transparency** (průhlednost) 0,5 kreslí body poloprůhledně; kde se překrývají, je barva sytější.
+
+![Individual data points: body, jitter a průhlednost.](../assets/chapter-11/plot-builder-body.svg){#fig-jasp-plot-builder-body fig-alt="Rozbalený oddíl Individual data points. Číslované rámečky označují zaškrtnutou volbu Individual data points (1), pole Jitter height a Jitter width s hodnotou 0,3 (2) a pole Transparency s hodnotou 0,5 (3). Point size je 3, Dodge 0,8; volby Size by variable, Shape by variable, Black outline, White outline a Empty circles jsou nezaškrtnuté. Poznámka nahoře čísla vysvětluje: body pozorování, jitter, průhlednost."}
+
+Posunutí se zadává v jednotkách proměnné, a jeho účinek proto závisí na jejím rozsahu. Výkon zabírá na ose přes 20 bodů, takže posun o 0,3 bodu je skoro neznatelný. Kvalita spánku má jen sedm hodnot, a tentýž posun je na její ose dobře vidět. Výkon i kvalita spánku nabývají jen celých hodnot. Posun o 0,3 je menší než polovina vzdálenosti sousedních hodnot, takže každý bod zůstává zřetelně u své hodnoty. Posunutí je náhodné, JASP však při každém překreslení téhož grafu použije stejná náhodná čísla, a body proto po změně jiné volby neposkočí jinam. Jitter mění jen obrázek: korelační koeficienty počítá analýza **Correlation** z původních hodnot.
+
+Oddíl **Curve fit and reference lines** (proložená křivka a referenční čáry) přidá přímku (obrázek [-@fig-jasp-plot-builder-primka]). Zaškrtněte **Add curve fit** (přidat proloženou křivku). Výchozí **Method** (metoda) **Linear** (lineární) nakreslí přímku; druhá možnost **LOESS** kreslí ohebnou křivku, kterou kniha nevykládá. Výchozí zaškrtnutá volba **SE** přidá kolem přímky pás.
+
+![Curve fit and reference lines: přímka s pásem.](../assets/chapter-11/plot-builder-primka.svg){#fig-jasp-plot-builder-primka fig-alt="Rozbalený oddíl Curve fit and reference lines. Číslované rámečky označují zaškrtnutou volbu Add curve fit (1), Method s hodnotou Linear (2) a zaškrtnutou volbu SE (3). Line width je 1, Dodge 0, Transparency 0,2; Black lines je nezaškrtnuté. Poznámka vpravo čísla vysvětluje: přidá křivku; Linear, přímka; SE, pás kolem přímky."}
+
+Nakonec v oddílech **X-Axis** a **Y-Axis** napište do pole **Title** české popisky os „Úzkost před testem“ a „Výkon v testu“ (obrázek [-@fig-jasp-plot-builder-osy]). Pole **Limits** (meze) určují rozsah osy; vyplnit je není nutné, JASP rozsah zvolí sám.
+
+![X-Axis: popisek a rozsah vodorovné osy.](../assets/chapter-11/plot-builder-osy.svg){#fig-jasp-plot-builder-osy fig-alt="Rozbalený oddíl X-Axis. Číslované rámečky označují pole Title s textem Úzkost před testem (1) a pole Limits From s hodnotou 10 a To s hodnotou 40 (2). Pole Breaks jsou prázdná, volby Rotate, Shorten a Sort v části Labels nezaškrtnuté. Poznámka vpravo čísla vysvětluje: popisek osy x; rozsah osy, nepovinné."}
+
+![Bodový graf z Plot Builderu. Jitter a průhlednost odliší i studenty se stejnými hodnotami; přímka shrnuje lineární trend a pás ukazuje nejistotu její polohy.](../assets/chapter-11/plot-builder-graf.svg){#fig-jasp-plot-builder-graf fig-alt="Bodový graf s nadpisem Plot 1. Vodorovná osa Úzkost před testem od 10 do 40, svislá osa Výkon v testu od 10 do 30. Poloprůhledné modré body klesají zleva doprava; dva body leží pod hodnotou 10. Klesající modrá přímka vede od výkonu asi 25 při úzkosti 11 k výkonu asi 13 při úzkosti 37. Kolem ní je světle modrý pás, nejužší uprostřed a širší na obou koncích. Poznámka se šipkou k pásu: pás, nejistota polohy přímky, ne rozptyl bodů."}
+
+Graf na obrázku [-@fig-jasp-plot-builder-graf] ukazuje všech 40 studentů. Dvojice se stejnými hodnotami se rozestoupily jen málo, jejich překrytí ale prozradí sytější barva.
+
+Přímka shrnuje lineární trend bodů. Je-li vztah lineární, můžeme ji číst jako odhad **podmíněného průměru** (*conditional mean*) výkonu: pro každou hodnotu úzkosti ukazuje, jaký průměrný výkon bychom čekali u studentů s touto úzkostí. Slovo „podmíněný“ má stejný smysl jako u [podmíněné pravděpodobnosti](kapitola_05.qmd#sec-podminena): průměr se týká jen studentů, kteří splňují podmínku, zde danou úzkost. Například při úzkosti 15 bodů leží přímka u výkonu asi 23 bodů, při úzkosti 25 bodů asi u 18,5 bodu. Jednotliví studenti se od podmíněného průměru liší oběma směry, a body proto leží nad přímkou i pod ní. Pokud by body nebyly rozptýleny kolem přímky, ale třeba kolem oblouku, přímka by podmíněný průměr popisovala špatně. Proto nejprve posoudíme [tvar souvislosti](kapitola_10.qmd#sec-tvary-souvislosti) a teprve potom přímku čteme.
+
+Pás kolem přímky ukazuje nejistotu polohy přímky, tedy kde by podmíněný průměr mohl ležet v populaci, podobně jako interval spolehlivosti ukazuje nejistotu odhadu průměru. Rozptyl bodů pás nevyjadřuje, a velká část bodů proto leží mimo něj; nejde o odlehlé hodnoty. Uprostřed dat je pás nejužší, při úzkosti 25 bodů sahá zhruba od 17 do 20 bodů výkonu. K okrajům, kde přímku podpírá méně studentů, se rozšiřuje. Jeho výpočet kniha zatím nevykládá.
 
 ### Korelační matice a vyřazení chybějících údajů {#sec-jasp-matice}
 
@@ -1236,9 +1303,16 @@ Tabulka [-@tbl-k11-18] shrnuje nejčastější anglické názvy, se kterými se 
 | **Relative risk**, **Odds ratio** | poměr rizik, poměr šancí | [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions) |
 | **Residuals: Standardized (adjusted Pearson)** | standardizovaná rezidua | [Větší tabulka: ročník a strategie učení](#sec-jasp-nezavislost) |
 | **NaN** | „není číslo“: hodnotu nelze spočítat | [Větší tabulka: ročník a strategie učení](#sec-jasp-nezavislost) |
+| **Customizable Plots**, **Frequency plots**, **Separate frequencies** | přizpůsobitelné grafy; graf četností nebo podílů kategorií; proměnná, podle které se sloupce rozdělí | [Sloupcový graf řádkových podílů](#sec-jasp-sloupcovy-graf) |
+| **Counts**, **Proportions**, **Conditional proportions** | četnosti; podíly, které se nepočítají zvlášť pro skupiny; podíly v rámci každé skupiny na ose *x* | [Sloupcový graf řádkových podílů](#sec-jasp-sloupcovy-graf) |
+| **Edit Image**, **Show title**, **Title** | úprava grafu ve výstupu; zobrazit popisek osy, text popisku | [Sloupcový graf řádkových podílů](#sec-jasp-sloupcovy-graf) |
 | **Pearson's r**, **Spearman's rho**, **Kendall's tau-b** | Pearsonův, Spearmanův a Kendallův korelační koeficient | [Pearsonovo *r*](#sec-jasp-pearson) |
 | **Display pairwise**, **Sample size** | výstup po dvojicích proměnných, počet případů u každého koeficientu | [Pearsonovo *r*](#sec-jasp-pearson) |
 | **From … bootstraps** | bootstrapový interval s daným počtem výběrů | [Spearmanův a Kendallův koeficient](#sec-jasp-poradove) |
+| **Plot Builder**, **X-Axis Variable**, **Y-Axis Variable** | sestavení grafu; proměnná na vodorovné a na svislé ose | [Bodový graf s jitterem a přímkou v Plot Builderu](#sec-jasp-plot-builder) |
+| **Individual data points**, **Jitter height**, **Jitter width**, **Transparency** | body jednotlivých pozorování; svislý a vodorovný posun bodů jitterem; průhlednost bodů | [Bodový graf s jitterem a přímkou v Plot Builderu](#sec-jasp-plot-builder) |
+| **Add curve fit**, **Linear**, **SE** | přidání proložené křivky; přímka; pás nejistoty kolem přímky | [Bodový graf s jitterem a přímkou v Plot Builderu](#sec-jasp-plot-builder) |
+| **X-Axis**, **Y-Axis**, **Limits** | nastavení vodorovné a svislé osy; rozsah osy | [Bodový graf s jitterem a přímkou v Plot Builderu](#sec-jasp-plot-builder) |
 | **Note** | poznámka pod tabulkou výstupu | [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions) |
 
 : Anglické názvy v JASP a jejich význam {#tbl-k11-18 tbl-colwidths="[34,40,26]"}
@@ -1256,10 +1330,11 @@ Hlavní myšlenky kapitoly s odkazy na jejich výklad:
 - Ve výstupu najdeme hodnoty známé z výkladu. Některé údaje však JASP počítá jinak než kniha, například Clopperův–Pearsonův interval pro podíl, Waldův interval pro rozdíl podílů nebo přibližnou *p*-hodnotu pořadových koeficientů. Ve zprávě proto uvádíme, jakou metodu jsme použili ([Jeden podíl: binomický test](#sec-jasp-binomicky); [Dva nezávislé podíly: Two Proportions](#sec-jasp-two-proportions); [Spearmanův a Kendallův koeficient](#sec-jasp-poradove)).
 - Výchozí výstup nemusí odpovídat naší otázce. U tabulky párových dat je výchozí test chí-kvadrát testem nezávislosti, nikoli McNemarovým testem, a u binomického testu čteme řádek kategorie, jejíž podíl nulová hypotéza určuje ([Tabulka párových dat](#sec-jasp-mcnemar-tabulka); [Jeden podíl: binomický test](#sec-jasp-binomicky)).
 - Variantu *t*-testu volíme předem podle uspořádání studie. Shapirův–Wilkův a Leveneův test jsou jen doplňkem grafů a popisných statistik a o volbě postupu nerozhodují ([Histogram, krabicový graf a Q–Q graf](#sec-jasp-grafy); [Liší se pozornost dvou různých skupin? *t*-test pro dva nezávislé výběry](#sec-jasp-nezavisle)).
+- Sloupcový graf podílů v rámci skupin porovná rozdělení kategorií mezi skupinami stejně jako řádková procenta. Bodový graf z Plot Builderu zviditelní překrývající se body jitterem a průhledností. Přímka v něm při lineárním vztahu odhaduje podmíněný průměr, pás kolem ní ukazuje nejistotu její polohy, ne rozptyl bodů ([Sloupcový graf řádkových podílů](#sec-jasp-sloupcovy-graf); [Bodový graf s jitterem a přímkou v Plot Builderu](#sec-jasp-plot-builder)).
 
 ## Cvičení {#sec-cviceni-11}
 
-Ke cvičením použijte datové soubory z tabulky [-@tbl-k11-01]. Soubory s řešením obsahují analýzy příkladů z výkladu; z cvičení je v nich jen analýza dvou podílů v pilotní studii (cvičení 3). Postup a výsledky všech cvičení najdete v řešeních pod zadáním. Cvičení 7 lze vyřešit bez počítače, tvrzení si ale můžete ověřit v JASP.
+Ke cvičením použijte datové soubory z tabulky [-@tbl-k11-01]. Soubory s řešením obsahují analýzy příkladů z výkladu; z cvičení je v nich jen analýza dvou podílů v pilotní studii (cvičení 3) a bodový graf stresu a kvality spánku (cvičení 7). Postup a výsledky všech cvičení najdete v řešeních pod zadáním. Cvičení 8 lze vyřešit bez počítače, tvrzení si ale můžete ověřit v JASP.
 
 ### 1. Jednostranný test: je úzkost vyšší než norma?
 
@@ -1345,6 +1420,7 @@ b)  Uveďte řádková procenta, výsledek testu a Cramérovo *V*. Lze se na tes
 c)  Proč JASP místo koeficientu φ vypíše **NaN**?
 d)  S kolika studenty analýza počítala? Mohlo vyřazení studentů, kteří strategii neuvedli, zkreslit srovnání žen a mužů? Využijte tabulku [-@tbl-k11-16].
 e)  Napište zprávu o výsledku.
+f)  Nakreslete sloupcový graf, který porovná rozdělení strategií u žen a mužů. Jak jej nastavíte a co z něj vyčtete? Proč v něm zobrazujeme podíly v rámci pohlaví, a ne četnosti?
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
 a)  Do pole **Rows** přesuneme `pohlavi` (porovnávané skupiny), do pole **Columns** `strategie`. Test **χ²** je zapnutý ve výchozím stavu. V oddílu **Statistics** zaškrtneme **Phi and Cramer's V**, v oddílu **Cells** volby **Expected** a **Row** ([oddíl o větší tabulce](#sec-jasp-nezavislost)).
@@ -1356,6 +1432,8 @@ c)  Tabulka má 2 řádky a 3 sloupce. Koeficient φ je v JASP určen jen pro ta
 d)  Analýza počítala se 180 studenty, protože 20 studentů strategii neuvedlo. Podle tabulky [-@tbl-k11-16] neuvedlo strategii 9 % žen a 11 % mužů. Vyřazení proto zastoupení žen a mužů v analýze téměř nezměnilo. Zda se studenti bez odpovědi liší ve strategii samotné, z dat zjistit nelze.
 
 e)  Například: „Rozdělení hlavních strategií učení se mezi ženami a muži statisticky významně nelišilo, χ²(2, *N* = 180) = 0,36, *p* = 0,837, Cramérovo *V* = 0,04. Opakované čtení uvádělo 35 % žen a 34 % mužů, procvičování úloh 36 % a 40 %, vysvětlování druhým 29 % a 26 %. Strategii neuvedlo 9 ze 100 žen a 11 ze 100 mužů.“
+
+f)  V analýze **Descriptive Statistics** přesuneme `pohlavi` do pole **Variables**. V oddílu **Customizable Plots** zaškrtneme **Frequency plots**, do pole **Separate frequencies** přesuneme `strategie` a zvolíme **Conditional proportions**. Popisky os nastavíme v okně **Edit Image**, například „Pohlaví“ a „Podíl v rámci pohlaví“ ([oddíl o sloupcovém grafu](#sec-jasp-sloupcovy-graf)). Sloupce žen mají výšku 0,35; 0,36 a 0,29, sloupce mužů 0,34; 0,40 a 0,26, tedy řádkové podíly z části b). Sloupce téže strategie jsou u žen a mužů podobně vysoké a nejvíc se liší u procvičování úloh, o 4 procentní body. Graf tak ukazuje totéž co malé Cramérovo *V*: rozdělení strategií je u žen a mužů ve výběru téměř stejné. Podíly volíme proto, že chceme porovnat rozdělení strategií, ne velikost skupin. Strategii uvedlo 91 žen a 89 mužů, takže by četnosti vedly k podobnému obrázku. U různě velkých skupin by ale vyšší sloupce větší skupiny zakryly, jak se strategie uvnitř skupin rozdělují.
 :::
 
 ### 6. Pořadové koeficienty pro úzkost a výkon
@@ -1374,7 +1452,28 @@ b)  Každý koeficient vyjadřuje souvislost jinou veličinou: *r* lineární so
 c)  Například: „U 40 studentů souvisela vyšší úzkost před testem s nižším výkonem (Spearmanovo $r_s$ = −0,55; 95% percentilový bootstrapový interval [−0,75; −0,28], 1 999 opakování; přibližný test nezávislosti, *p* < 0,001).“
 :::
 
-### 7. Co je na výkladu výstupu špatně?
+### 7. Bodový graf s jitterem: stres a kvalita spánku
+
+V souboru `08_uzkost_a_vykon` nakreslete v analýze **Plot Builder** bodový graf vnímaného stresu (osa *x*) a kvality spánku (osa *y*). Ponechte výchozí jitter a průhlednost, přidejte přímku s pásem a nastavte české popisky os.
+
+a)  Kolik bodů vidíte v grafu analýzy **Correlation** z [oddílu o pořadových koeficientech](#sec-jasp-poradove) a kolik v novém grafu? Proč se počty liší?
+b)  Změní jitter Spearmanův koeficient $r_s=-0{,}480$? Zdůvodněte.
+c)  Spolužák navrhuje nastavit **Jitter height** na 0,6, aby se body rozestoupily víc. Co by se v grafu stalo a proč to nedoporučíte?
+d)  Kvalita spánku je pořadová proměnná. Co předpokládáme, když jejími hodnotami proložíme přímku a čteme ji jako podmíněný průměr? Proč souvislost popisujeme raději Spearmanovým koeficientem?
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Analýzu nastavíme jako v [pododdílu o Plot Builderu](#sec-jasp-plot-builder): `stres` do pole **X-Axis Variable**, `spanek` do pole **Y-Axis Variable**, zaškrtneme **Individual data points** a **Add curve fit** s metodou **Linear** a volbou **SE**. V oddílech **X-Axis** a **Y-Axis** napíšeme do pole **Title** například „Vnímaný stres“ a „Kvalita spánku“. Soubor s řešením tento graf obsahuje.
+
+a)  Graf analýzy **Correlation** ukazuje 26 bodů. Čtyři dvojice studentů mají stejné hodnoty obou proměnných (stres 6 a spánek 5, stres 7 a spánek 4, stres 9 a spánek 5, stres 10 a spánek 3), a jejich body splývají. Nový graf ukazuje všech 30 studentů: jitter posune každý bod svisle nejvýš o 0,3 a vodorovně nejvýš o 0,1, takže se shodné body rozestoupí. Kde se ještě částečně překrývají, prozradí je sytější barva. Deset studentů, kteří druhou část dotazníku nevyplnili, v žádném z grafů není.
+
+b)  Nezmění. Jitter mění jen polohu bodů v obrázku; koeficient počítá analýza **Correlation** z původních hodnot, a $r_s$ proto zůstává −0,480 ([kapitola 10](kapitola_10.qmd#sec-prekryvani-bodu)).
+
+c)  Body by se posunuly svisle až o 0,6, tedy o víc než polovinu vzdálenosti sousedních hodnot kvality spánku. Shluky sousedních hodnot by se překrývaly: bod studenta se spánkem 4 posunutý nahoru by mohl ležet výš než bod studenta se spánkem 5 posunutý dolů. Z grafu by pak nešlo poznat, ke které hodnotě bod patří, a graf by budil dojem, že kvalita spánku nabývá libovolných hodnot ([kapitola 10](kapitola_10.qmd#sec-prekryvani-bodu)). Výchozí posun 0,3 je menší než polovina vzdálenosti sousedních hodnot, a shluky proto zůstávají oddělené.
+
+d)  Přímka zachází s kvalitou spánku jako s číselnou proměnnou. Předpokládá, že kroky mezi sousedními hodnotami jsou stejně velké, například z 1 na 2 i ze 6 na 7, a že hodnoty lze průměrovat. Číst přímku jako podmíněný průměr kvality spánku má proto smysl jen tehdy, když takové [kvaziintervalové zacházení](kapitola_01.qmd#sec-kvaziintervalove) přijmeme. Spearmanův koeficient využívá jen pořadí hodnot a stejnou délku kroků nepředpokládá. Přímka tu proto slouží jen jako orientační pomůcka, která ukazuje, že s vyšším stresem kvalita spánku spíš klesá.
+:::
+
+### 8. Co je na výkladu výstupu špatně?
 
 Rozhodněte, zda je tvrzení správné. Chybné tvrzení opravte.
 

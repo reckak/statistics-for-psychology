@@ -337,13 +337,13 @@ snimek("vypocet-rozdil", "vypocet-hotovo", (0, 113, 900, 993),
        R(266, 642, 366, 990), C(392, 700, 4),
        P(430, 320, "1  název, typ Scale, zápis v R\n2  vzorec: běžný minus krátký\n3  spočítá hodnoty sloupce\n4  hotový sloupec; student 9\n    má tečku, rozdíl chybí"))
 
-# Vypočítaný sloupec znamenko: funkce ifelse a nominální typ.
-snimek("vypocet-znamenko", "vypocet-znamenko", (0, 113, 900, 993),
-       R(116, 171, 341, 194), C(455, 190, 1),
-       R(20, 284, 690, 306), C(715, 295, 2),
-       R(368, 642, 498, 990), C(522, 700, 3),
-       P(40, 340, "ifelse(podmínka, ano, jinak):\n„kladné“, když bezny > kratky;\njinak „záporné“, když bezny < kratky;\njinak NA, tedy chybějící údaj"),
-       P(40, 470, "1  typ Nominal\n2  vzorec s funkcí ifelse\n3  nový sloupec znamenko"))
+# Vypočítaný sloupec znamenko: funkce ifelse a nominální typ (snímek z okna s nižším titulkem).
+snimek("vypocet-znamenko", "vypocet-znamenko-2", (0, 105, 900, 984),
+       R(116, 163, 341, 186), C(374, 201, 1),
+       R(20, 276, 830, 298), C(855, 287, 2),
+       R(368, 634, 498, 982), C(522, 692, 3),
+       P(40, 332, "ifelse(podmínka, ano, jinak):\n„běžný > krátký“, když bezny > kratky;\njinak „běžný < krátký“, když bezny < kratky;\njinak NA, tedy chybějící údaj"),
+       P(40, 462, "1  typ Nominal\n2  vzorec s funkcí ifelse\n3  nový sloupec znamenko"))
 
 # Descriptive Statistics pro bezny, kratky a rozdil: chybějící údaj a průměr rozdílů.
 snimek("parovy-descriptives", "parovy-popis", (770, 113, 1560, 380),
@@ -400,9 +400,9 @@ snimek("znamenko-volby", "znamenkovy", (0, 300, 736, 790),
        R(48, 725, 265, 775), C(290, 750, 4))
 
 # Výstup: binomický test znamének a graf podílů.
-snimek("znamenko-vystup", "znamenkovy", (780, 190, 1450, 830),
-       R(795, 274, 1368, 294),
-       P(1195, 470, "bod: podíl ve výběru\núsečka: 95% interval\nčárkovaně: testovaná\nhodnota 0,5"))
+snimek("znamenko-vystup", "znamenkovy-2", (780, 182, 1450, 822),
+       R(795, 289, 1405, 307),
+       P(1205, 470, "bod: podíl ve výběru\núsečka: 95% interval\nčárkovaně: testovaná\nhodnota 0,5"))
 
 # Oddíl Dva nezávislé výběry (03_spanek_dve_skupiny): data v dlouhém formátu.
 snimek("nezavisle-data", "data-skupiny", (0, 113, 760, 993),
@@ -566,6 +566,34 @@ snimek("rocnik-strategie-testy", "rocnik-strategie-volby", (780, 660, 1320, 968)
        P(1118, 690, "N = 180: 20 studentů\nbez odpovědi\nanalýza vyřadila", kam=(1109, 749)),
        P(1000, 860, "φ jen pro tabulku\n2 × 2; zde čteme V", kam=(982, 905)))
 
+# Sloupcový graf řádkových podílů (06): Descriptive Statistics s rocnik ve Variables.
+snimek("sloupcovy-promenne", "sloupcovy-promenne", (24, 250, 720, 900),
+       R(437, 325, 704, 352), C(415, 338, 1),
+       R(36, 829, 190, 852), C(212, 840, 2),
+       P(50, 450, "1  Variables: rocnik,\n    skupiny na ose x\n2  Customizable Plots:\n    oddíl s grafem"))
+
+# Customizable Plots → Frequency plots: strategie v Separate frequencies, podmíněné podíly.
+snimek("sloupcovy-volby", "sloupcovy-volby", (24, 400, 720, 770),
+       R(38, 408, 162, 430), C(182, 419, 1),
+       R(462, 453, 704, 484), C(440, 468, 2),
+       R(484, 627, 652, 650), C(672, 638, 3),
+       P(470, 665, "1  sloupcový graf\n2  barvy: strategie\n3  podíly v ročníku"))
+
+# Nabídka grafu: Edit Image.
+snimek("sloupcovy-nabidka", "sloupcovy-nabidka", (770, 395, 1400, 660),
+       R(797, 443, 866, 466), R(864, 540, 1082, 562),
+       P(1120, 462, "šipka ▼ u názvu grafu\notevře nabídku;\nEdit Image upraví\npopisky os", kam=(1084, 551)))
+
+# Okno Edit Image: popisek vodorovné osy na kartě x-axis.
+snimek("sloupcovy-upravit", "sloupcovy-upravit", (22, 48, 880, 330),
+       R(40, 96, 316, 146), C(335, 121, 1),
+       R(95, 55, 153, 88), C(172, 100, 2),
+       P(60, 220, "1  Show title, Title: popisek osy x\n2  karta y-axis: popisek osy y\nOK vpravo dole okno zavře\na úpravu uloží"))
+
+# Výsledný sloupcový graf podílů strategií v ročnících.
+snimek("sloupcovy-graf", "sloupcovy-graf", (60, 135, 1290, 795),
+       P(975, 420, "výška sloupce: podíl\nstrategie v ročníku;\nsloupce ročníku\ndávají dohromady 1"))
+
 # Kontrola chybění: vypočítaný sloupec chybi_strategie.
 snimek("chybi-strategie-vypocet", "chybi-hotovo", (0, 113, 900, 993),
        R(116, 137, 341, 223), C(375, 210, 1),
@@ -660,6 +688,41 @@ snimek("poradove-volby", "poradove-volby", (0, 240, 736, 975),
 snimek("poradove-vystup", "poradove-vystup", (70, 190, 960, 870),
        R(280, 276, 612, 293), R(620, 276, 952, 293), R(80, 296, 452, 313),
        P(420, 420, "30 studentů, ale 26 bodů:\nshodné dvojice hodnot\nsplývají v jeden bod", kam=(328, 543)))
+
+# Bodový graf s jitterem (08): Descriptives → Plot Builder (týž surový snímek nabídky jako výše).
+snimek("plot-builder-nabidka", "descriptives-menu", (0, 33, 860, 250),
+       R(200, 37, 305, 111), R(204, 210, 370, 233),
+       P(490, 175, "Descriptives →\nPlot Builder", kam=(372, 221)))
+
+# Plot Builder: proměnné na osách.
+snimek("plot-builder-promenne", "plot-builder-promenne", (24, 110, 720, 615),
+       R(437, 247, 699, 275), C(415, 261, 1),
+       R(437, 304, 699, 333), C(415, 318, 2),
+       P(55, 330, "1  X-Axis Variable:\n    vodorovná osa x\n2  Y-Axis Variable:\n    svislá osa y"))
+
+# Individual data points: body, jitter a průhlednost.
+snimek("plot-builder-body", "plot-builder-body", (24, 585, 720, 770),
+       R(42, 662, 195, 683), C(215, 672, 1),
+       R(230, 689, 350, 739), C(367, 714, 2),
+       R(380, 689, 514, 711), C(530, 700, 3),
+       P(262, 613, "1  body pozorování   2  jitter   3  průhlednost"))
+
+# Curve fit and reference lines: přímka s pásem.
+snimek("plot-builder-primka", "plot-builder-primka", (24, 520, 720, 680),
+       R(42, 594, 145, 615), C(165, 605, 1),
+       R(62, 622, 202, 644), C(46, 633, 2),
+       R(380, 622, 428, 644), C(445, 633, 3),
+       P(480, 560, "1  přidá křivku\n2  Linear: přímka\n3  SE: pás kolem\n    přímky"))
+
+# X-Axis: popisek a rozsah osy.
+snimek("plot-builder-osy", "plot-builder-osy", (24, 575, 720, 757),
+       R(40, 616, 400, 637), C(420, 626, 1),
+       R(48, 676, 132, 724), C(152, 700, 2),
+       P(515, 676, "1  popisek osy x\n2  rozsah osy\n    (nepovinné)"))
+
+# Výsledný bodový graf s jitterem, průhledností a přímkou s pásem.
+snimek("plot-builder-graf", "plot-builder-promenne", (780, 215, 1420, 720),
+       P(955, 525, "pás: nejistota\npolohy přímky,\nne rozptyl bodů", kam=(1060, 452)))
 
 # Korelační matice čtyř proměnných: volby.
 snimek("matice-volby", "matice-volby", (0, 118, 736, 700),

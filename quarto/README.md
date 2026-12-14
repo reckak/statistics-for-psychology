@@ -9,6 +9,63 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="jasp-grafy-2026-12-14"></a>
+
+## 2026-12-14 — Kapitola 11: popisky znaménka, sloupcový graf a bodový graf v Plot Builderu
+
+Podle [upřesnění R91](../docs/rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-14) (návrh autora, odpovědi
+na otázky k rozsahu a k výkladu pásu kolem přímky) se kapitola 11 rozšířila takto:
+
+- **Popisky znaménka.** Vypočítaný sloupec `znamenko` má vzorec
+  `ifelse(bezny > kratky, "běžný > krátký", ifelse(bezny < kratky, "běžný < krátký", NA))`. Upraven výklad
+  `ifelse` v oddílu o vypočítaném sloupci, čtení výstupu binomického testu (JASP řadí kategorie abecedně, čte se
+  druhý řádek „běžný > krátký“: 11 z 12), oba snímky (`vypocet-znamenko`, `znamenko-vystup`), deklarace
+  v `scripts/jasp-datasety.py` a řešení `02_spanek_tiz_studenti_reseni.jasp` s výstupem `.html`
+  ([přehled dat](../docs/DATA.md#datasety-jasp)). JASP 0.99.0 ukládá chybějící hodnotu textového vypočítaného
+  sloupce jako prázdný řetězec; generátor ji nově čte jako chybějící údaj.
+- **Sloupcový graf řádkových podílů** (nový pododdíl `#sec-jasp-sloupcovy-graf`, pět snímků): Descriptive
+  Statistics s `rocnik`, Frequency plots se `strategie` v Separate frequencies a Conditional proportions, popisky
+  os přes Edit Image, čtení grafu. Nová část f) cvičení 5 (ženy a muži).
+- **Bodový graf v Plot Builderu** (nový povinný pododdíl `#sec-jasp-plot-builder`, šest snímků): body s výchozím
+  jitterem a průhledností, přímka Linear s pásem SE, popisky os; přímka jako odhad podmíněného průměru při
+  lineárním vztahu a pás jako nejistota polohy přímky. Nové cvičení 7 (stres a kvalita spánku); dosavadní
+  cvičení 7 je nyní cvičením 8. Výchozí hodnoty voleb jsou převzaty z `jaspPlotBuilder.qml` modulu
+  jaspDescriptives 0.99.0; rozsah posunu (svisle nejvýš 0,3, vodorovně nejvýš 0,1 jednotky) a stejná náhodná
+  čísla při každém překreslení jsou odvozeny z kódu funkcí `tidyplots` a `position_jitterdodge` (ggplot2)
+  dodaných s JASP, nikoli změřeny v grafu.
+- Doplněny úvodní seznam dovedností, tabulka 11.18 (sedm řádků s volbami grafů), osmá myšlenka shrnutí,
+  úvod cvičení, heslo **podmíněný průměr** ve [slovníčku](slovnicek.qmd) a [registru](../docs/SLOVNIK.md#kapitola-11),
+  [karta kapitoly](../docs/kapitoly/11-zaklady-jasp.md#mapa-kapitola-11), [osnova](../docs/OSNOVA.md) a
+  [přehled dat](../docs/DATA.md#datasety-jasp).
+- Snímky vznikly při ovládání JASP na pozadí, aby autor mohl počítač dál používat; skript
+  `scripts/jasp-pozadi.ps1` popisuje [provozní návod](../docs/PROVOZ.md#snimky-jasp). V řešení
+  `06_dotaznik_studentu` JASP při otevření okna Edit Image obnovil analýzu „Sloupcový graf“ uloženou bez stavu;
+  řešení bylo uloženo znovu, výstup `.html` se nezměnil. Zálohy původních řešení jsou jen ve scratchpadu relace.
+
+**Ověření 2026-12-14:**
+
+- `check-chapter-11.R` (nově: znaménkový test s novými kategoriemi, řádkové podíly obou sloupcových grafů,
+  38 z 40 a 26 z 30 různých dvojic hodnot, čtyři shodné dvojice stresu a spánku, hodnoty přímky 23,0 a 18,5
+  a meze pásu při úzkosti 25 z `lm` a `predict`) a `check-jasp.R` (nové pořadí řádků binomického testu) prošly
+  v R 4.5.1. `py -I scripts/jasp-datasety.py --check`: všech osm datasetů a řešení v pořádku.
+- `py -I scripts/kapitola_11-snimky.py --check`: 105 SVG odpovídá deklaracím; všech 13 nových a změněných SVG
+  prohlédnuto. Rozměry bodů, rámečků a čísel ve snímcích nejsou automaticky porovnány s rozhraním.
+- Vykresleny kapitola 11 a slovníček; `check-html.cjs` bez chyb (osm řešení kapitoly 11, 105 obrázků,
+  skrytí a rozbalení řešení, odkazy, mobil 390 px). Oba nové pododdíly prohlédnuty v šířce 1 360 a 390 px,
+  bez vodorovného přetékání. `check-doc-maps.cjs` bez chyb. Didaktická revize nových pododdílů a cvičení
+  očima začátečníka: upřesněna věta o tvaru souvislosti (slovo „pás“ se jinak objevovalo ve dvou významech).
+- Pro vykreslení musí být R 4.5.1 na začátku `PATH`: `pre-render` volá `Rscript` z `PATH` a na tomto počítači
+  tam bylo R 4.6.2, které vykreslování podle [kontroly písma](#kontrola-pisma-r-4-6) zastaví.
+
+**Neověřeno a omezení:** celá kniha znovu vykreslena nebyla (jen kapitola 11 a slovníček; zbytek `_book/`
+pochází z dřívějšího vykreslení). Přesný význam volby **Proportions** sloupcového grafu se z kódu modulu
+jednoznačně určit nepodařilo; text proto říká jen, že se podíly nepočítají zvlášť pro každou skupinu. Graf stresu
+a spánku z cvičení 7 je jen v řešení `08_…`, snímek z něj kapitola nemá; počty bodů v řešení vycházejí z dat.
+JASP v legendě sloupcového grafu zkracuje popisek „vysvětlování druhým“ (uvedeno v popisku obrázku). Podle
+pokynu autora se neupravil [postup živé ukázky](../presentations/kapitola_11/kapitola_11_ukazka_v_jasp.docx):
+uvádí dřívější popisky „kladné“ a „záporné“ a neobsahuje sloupcový graf ani Plot Builder. Balíček AI tutora
+a PDF kapitoly se nesestavovaly.
+
 <a id="kontrola-pisma-r-4-6"></a>
 
 ## 2026-12-11 — Srovnání R 4.5.1 a R 4.6.2, přísnější kontrola písma grafů

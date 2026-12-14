@@ -283,10 +283,10 @@ const server = http.createServer((req, res) => {
         await pdistToggle.click();await pdist6.waitFor({state:'hidden'});
       }
       if (file === 'quarto/kapitola_11.html') {
-        assert.equal(await solutions.count(),7,'Chapter 11 has seven exercise solutions');
+        assert.equal(await solutions.count(),8,'Chapter 11 has eight exercise solutions');
         assert.equal(await page.locator('merror').count(),0,'Chapter 11 mathematics parses');
         const imgs11=page.locator('main img');
-        assert.equal(await imgs11.count(),94,'Chapter 11 has 94 annotated JASP screenshots');
+        assert.equal(await imgs11.count(),105,'Chapter 11 has 105 annotated JASP screenshots');
         assert.equal(await page.locator('main img:not(a.lightbox img)').count(),0,'Every chapter 11 screenshot opens in the lightbox');
         for(const img of await imgs11.all()) {
           if(await img.isVisible()) await img.scrollIntoViewIfNeeded();

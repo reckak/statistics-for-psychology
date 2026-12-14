@@ -426,12 +426,12 @@ buňka = chybí) podle [upřesnění R90](rozhodnuti/kapitola-11.md#r90-upresnen
 [kapitola 11](kapitoly/11-zaklady-jasp.md#mapa-kapitola-11); od 2026-12-07 se data i řešení `.jasp` publikují
 s webem (`resources` v `_quarto.yml`), výstupy `.html` zůstávají jen v repozitáři ([R91](rozhodnuti/kapitola-11.md#r91-kapitola-11)). Řádek je jeden člověk; kódy mají české popisky,
 proměnné titulky a popisy. Čísla čte generátor `scripts/jasp-datasety.py` ze sešitů kapitol 7–10
-a ověřuje je `quarto/_verification/check-jasp.R`. Kontrola proti kapitolám 7–10: 2026-12-04; proti textu kapitoly 11: 2026-12-07.
+a ověřuje je `quarto/_verification/check-jasp.R`. Kontrola proti kapitolám 7–10: 2026-12-04; proti textu kapitoly 11: 2026-12-07, u souborů 02, 06 a 08 znovu 2026-12-14.
 
 | Soubor (*n*) | Proměnné | Původ (sešit, list) | Postup a výsledek shodný s knihou |
 |---|---|---|---|
 | `01_pilotni_studie` (20) | `skupina`, `uzkost_pred`, `zlepseni` | kap. 9 `Pilot`; kap. 7 `U07_uzkost` | Fisherův test *p* = 0,070; jednovýběrový *t*-test proti 20: *m* = 22,2, *t*(19) = 3,15, *p* = 0,005 |
-| `02_spanek_tiz_studenti` (13) | `bezny`, `kratky` (1 chybí); v řešení `rozdil`, `znamenko` | kap. 8 `Spanek_par` | Párový *t*-test *t*(11) = 5,07, interval (1,98; 5,02); znaménkový test 11 proti 1: *p* = 0,006 |
+| `02_spanek_tiz_studenti` (13) | `bezny`, `kratky` (1 chybí); v řešení `rozdil`, `znamenko` (od 2026-12-14 kategorie „běžný > krátký“ a „běžný < krátký“) | kap. 8 `Spanek_par` | Párový *t*-test *t*(11) = 5,07, interval (1,98; 5,02); znaménkový test 11 proti 1: *p* = 0,006 |
 | `03_spanek_dve_skupiny` (42) | `skupina`, `pozornost` | kap. 8 `Spanek_skupiny` | Klasický *t*(40) = 2,34, *p* = 0,024; Welchův *t*(13,95) = 1,86, *p* = 0,084 |
 | `04_trenink_pozornosti` (32) | `skupina`, `pred`, `po`; v řešení `zmena` | kap. 8 `Trenink` | Rozdíl průměrných změn 2,0, *t*(30) = 0,90, *p* = 0,376, interval (−2,55; 6,55) |
 | `05_ochutnavka_caje` (80) | `volba` (4 pozice), `poznal` | kap. 9 `Pozice`; 30 z 80 z textu kap. 9 | Test jednoho podílu 30 z 80 proti 0,25, přesně *p* = 0,0136; dobrá shoda χ²(3) = 10,10, *p* = 0,018 |
@@ -458,16 +458,18 @@ ve sbalených řešeních kapitoly. Oprava 2026-12-08: řešení `01_pilotni_stu
 tabulku s Fisherovým testem, analýzu dvou podílů s Fisherovým testem a jednovýběrový *t*-test). Analýza dvou podílů
 odpovídá cvičení 3 kapitoly; popisné statistiky podle skupin a tabulka četností z výkladu v řešení nejsou.
 
+**Úpravy řešení 2026-12-14** (Claude, JASP 0.99.0 ovládaný na pozadí; zálohy předchozích verzí jen ve scratchpadu relace): v `02_spanek_tiz_studenti` má sloupec `znamenko` vzorec `ifelse(bezny > kratky, "běžný > krátký", ifelse(bezny < kratky, "běžný < krátký", NA))` místo popisků „kladné“ a „záporné“. Sloupec byl přepočten a binomický test vypisuje kategorie abecedně: „běžný < krátký“ 1 z 12, „běžný > krátký“ 11 z 12, *p* = 0,006 beze změny; řešení i výstup `.html` byly uloženy znovu. JASP 0.99.0 ukládá chybějící hodnotu textového vypočítaného sloupce (student 9) jako prázdný řetězec; `jasp-datasety.py` jej čte jako chybějící údaj. V `06_dotaznik_studentu` JASP při otevření okna **Edit Image** analýzy „Sloupcový graf“, uložené bez stavu, analýzu obnovil; nastavení i popisky os zůstaly, řešení bylo uloženo znovu a výstup `.html` se nezměnil. Řešení `08_uzkost_a_vykon` se nezměnilo; jeho dva bodové grafy z Plot Builderu („Scatterplot úzkost-výkon“ a „Scatterplot stres-spánek“, výchozí jitter 0,3 a průhlednost 0,5, přímka **Linear** s pásem **SE**, české popisky os) slouží výkladu a cvičení 7.
+
 | Soubor | Výklad kapitoly 11 | Cvičení kapitoly 11 |
 |---|---|---|
 | `01_pilotni_studie` | popisné statistiky a grafy, jednovýběrový *t*-test, Fisherův test | 1, 2a, 3 |
 | `02_spanek_tiz_studenti` | vypočítaný sloupec, párový *t*-test, znaménkový test, chybějící údaj v matici | — |
 | `03_spanek_dve_skupiny` | *t*-test pro dva nezávislé výběry, Leveneův test | — |
-| `04_trenink_pozornosti` | porovnání průměrných změn | 7e |
-| `05_ochutnavka_caje` | binomický test, test dobré shody | 4, 7b |
-| `06_dotaznik_studentu` | Two Proportions, tabulka 2 × 2 a 3 × 3, kontrola chybění | 2b, 5, 7c |
-| `07_nazor_na_statistiku` | tabulka párových dat, přesný McNemarův test | 7a |
-| `08_uzkost_a_vykon` | korelace, korelační matice, kontrola chybění | 2b, 2c, 6, 7d |
+| `04_trenink_pozornosti` | porovnání průměrných změn | 8e |
+| `05_ochutnavka_caje` | binomický test, test dobré shody | 4, 8b |
+| `06_dotaznik_studentu` | Two Proportions, tabulka 2 × 2 a 3 × 3, sloupcový graf řádkových podílů, kontrola chybění | 2b, 5, 8c |
+| `07_nazor_na_statistiku` | tabulka párových dat, přesný McNemarův test | 8a |
+| `08_uzkost_a_vykon` | korelace, bodový graf v Plot Builderu, korelační matice, kontrola chybění | 2b, 2c, 6, 7, 8d |
 
 **Nově vytvořené pro tyto soubory** (pevný seed 20261204): situace se čtyřmi šálky k výsledku
 30 z 80; spojení ročníku a strategie s pohlavím a stresem u týchž studentů (ročníky 67, 67 a 66,
