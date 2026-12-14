@@ -9,6 +9,46 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="voditka-5-a-10-2026-12-14"></a>
+
+## 2026-12-14 — Normální aproximace: vztah vodítek 5 a 10 (doplnění R68)
+
+Autor upozornil na nesoulad: kapitola 5 doporučuje pro normální aproximaci binomického rozdělení alespoň deset
+očekávaných úspěchů i neúspěchů, kapitola 9 a aplikace jednoho podílu pracují s pětkou a kapitola 9 ji nazývá
+„konzervativní“. Podle schváleného postupu ([doplnění R68](../docs/rozhodnuti/kapitola-09.md#r68-doplneni-2026-12-14))
+zůstávají obě hranice a text je výslovně propojuje. Větev `codex/cross-chapter` (nově z `origin/main`).
+
+**Provedeno:**
+
+- [Kapitola 9, Malé očekávané četnosti](kapitola_09.qmd#sec-male-cetnosti): „konzervativní“ upřesněno vůči dalším
+  doporučením pro tabulky. Nový blok „Připomenutí: podmínka normální aproximace z kapitoly 5“ vysvětluje, že
+  u dvou kategorií jde o tutéž aproximaci, že literatura používá obě hranice, proč kapitola 5 volí přísnější
+  a že mezi 5 a 10 je přibližná *p*-hodnota jen hrubá (0,0098 proti 0,017). U jednoho podílu proto dává
+  přednost přesnému testu.
+- [Kapitola 9, Jeden podíl třemi způsoby](kapitola_09.qmd#sec-tri-rozdeleni): věta, že příklad nesplňuje podmínku
+  deseti očekávaných úspěchů z kapitoly 5.
+- [Kapitola 5](kapitola_05.qmd#sec-aproximace-postup): k mírnější hranici 5 odkaz na její použití u testů
+  s četnostmi v kapitole 9.
+- Aplikace [Test jednoho podílu](app_jeden_podil.qmd) (text o podmínce ve výsledcích a „Co aplikace počítá“)
+  a [Test dvou podílů](app_dva_podily.qmd) (věta o pravidle bez slova „konzervativní“). Práh upozornění
+  ve výpočetních modulech (`assets/stat/`) se nemění.
+- Přehledy: řádek `vztah-normalni-aproximace` v [přehledu značení](znaceni.qmd) a heslo
+  `pojem-normalni-aproximace` ve [slovníčku](slovnicek.qmd) odkazují na hranici 5 v kapitole 9.
+- Evidence: karty kapitol [5](../docs/kapitoly/05-pravdepodobnost.md#mapa-kapitola-05) a
+  [9](../docs/kapitoly/09-podily-kategorialni-data.md#mapa-kapitola-09), registr rozhodnutí,
+  [karta Howella](../docs/zdroje/U01-howell.md#voditka-5-a-10-20261214) (s. 128 a 151–152 znovu přečteny
+  v textové extrakci).
+
+**Kontroly:** stránky `kapitola_05`, `kapitola_09`, `app_jeden_podil`, `app_dva_podily`, `znaceni`
+a `slovnicek` vykresleny Quartem 1.10.19 s R 4.5.1. S R-devel selhala předběžná kontrola písma grafů
+(STIX Two Math jako prázdné obdélníky); verze 4.5.1 prošla. `check-chapter-05.R` a `check-chapter-09.R`
+prošly, čísla se nemění. V prohlížeči (localhost) se zobrazuje nový blok se třemi funkčními odkazy
+a text o podmínce v obou aplikacích (výchozí data 7 z 8 s očekávanými četnostmi 4).
+`check-doc-maps.cjs` bez chyb; `check-html.cjs` nad 36 stránkami bez chyb (odkazy, řešení, přehledy,
+mobilní šířka 390 px). Didaktické čtení dotčených odstavců proběhlo jen interně: žádný nový pojem, věty do 35 slov.
+**Omezení:** celá kniha, PDF, balíček tutora ani prezentace se znovu nesestavovaly. Tutor převezme
+změnu při příštím exportu kapitol 5 a 9.
+
 <a id="jasp-grafy-2026-12-14"></a>
 
 ## 2026-12-14 — Kapitola 11: popisky znaménka, sloupcový graf a bodový graf v Plot Builderu
