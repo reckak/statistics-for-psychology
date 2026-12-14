@@ -181,6 +181,15 @@ py -I scripts/kapitola_11-snimky.py --check
   bez něj vrací zachycení okna při ovládání z jiného programu občas starší stav (např. nevybledlou tabulku
   výstupu). `-Okno Popredi` zachytí dialog v popředí, `-Obrazovka` hlavní okno přímo z obrazovky.
   Každý surový snímek před použitím prohlédněte.
+- **Ovládání na pozadí.** Aby šel počítač při pořizování snímků dál používat, ovládá JASP skript
+  `scripts/jasp-pozadi.ps1` zprávami okna místo skutečné myši a klávesnice. `-Spustit <soubor>` otevře
+  soubor v okně pod ostatními okny; `-Klik x,y`, `-Dvojklik`, `-Pohyb`, `-Kolecko`, `-Text` a `-Klavesa`
+  posílají akce na souřadnice surového snímku; `-Okna` vypíše okna JASP a `-Hwnd` cílí na dialog;
+  `-DialogSoubor` vyplní název v systémovém okně pro uložení a potvrdí jej. Stav okna ukazuje
+  `jasp-snimek.ps1 -Prekreslit`. Proměnné se přesouvají výběrem a tlačítkem se šipkou, ne tažením.
+  Okno umístěné tímto skriptem mělo jiný rozměr rámečku a nižší titulek než po `-Nastav`; ořezy proto
+  deklarujte podle snímku pořízeného stejným způsobem. Spuštění souboru přidá jeho složku do seznamu
+  nedávných složek JASP, který se ukazuje v nabídkách Open a Export (viz soukromí níže).
 - **Úprava značek** nevyžaduje nový snímek: chybí-li PNG v `tmp/`, skript použije obrázek vložený v SVG
   (ořez se pak měnit nesmí). `--check` ověří, že SVG odpovídají deklaracím a značky leží uvnitř obrázku.
 - **Čísla kroků** vysvětlí poznámka `P` ve snímku řádky ve tvaru `1  …`

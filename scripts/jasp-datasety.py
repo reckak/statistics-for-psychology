@@ -325,8 +325,9 @@ DATASETY = [
              "r": "bezny - kratky", "hodnota": lambda id, bezny, kratky: bezny - kratky},
             {"nazev": "znamenko", "titulek": "Znaménko rozdílu", "typ": "nominal",
              "popis": "Znaménko rozdílu pro znaménkový test; u nulového rozdílu prázdná buňka.",
-             "r": 'ifelse(bezny > kratky, "kladné", ifelse(bezny < kratky, "záporné", NA))',
-             "hodnota": lambda id, bezny, kratky: "kladné" if bezny > kratky else "záporné" if bezny < kratky else None},
+             "r": 'ifelse(bezny > kratky, "běžný > krátký", ifelse(bezny < kratky, "běžný < krátký", NA))',
+             "hodnota": lambda id, bezny, kratky: ("běžný > krátký" if bezny > kratky
+                                                   else "běžný < krátký" if bezny < kratky else None)},
         ],
     },
     {
@@ -746,7 +747,8 @@ def nacti(cesta):
             # Archiv 5: číslo popisku a vedle něj číselná hodnota; -1 = bez popisku.
             hodnoty = [puvodni.get(i, x) for x, i in db.execute(
                 f"SELECT Column_{c[0]}_DBL, Column_{c[0]}_INT FROM DataSet_1 ORDER BY rowNumber")]
-        hodnoty = [None if x is None or x == "nan" or x != x else x for x in hodnoty]
+        # Chybějící údaj: JASP 0.99.0 ukládá NA textového vypočítaného sloupce jako prázdný řetězec.
+        hodnoty = [None if x is None or x in ("nan", "") or x != x else x for x in hodnoty]
         data.append(hodnoty)
     return manifest, popis, sloupce, [list(r) for r in zip(*data)], analyzy
 
