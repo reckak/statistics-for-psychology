@@ -9,6 +9,29 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="hypoteza-permutace-2026-12-16"></a>
+
+## 2026-12-16 — Kapitola 10: co testuje permutační test a na co je citlivý
+
+Na podnět autora přepsán začátek pododdílu
+[Jakou hypotézu permutační test testuje](kapitola_10.qmd#sec-hypoteza-permutace); znění autor schválil.
+
+- **Opravená chyba:** věta, že hodnoty smíme přeskupovat jen u nezávislých proměnných, vydávala nulovou
+  hypotézu za podmínku použití testu. Nezávislost se pro výpočet jen předpokládá; přeskupení ukazuje, jak by
+  koeficient kolísal, kdyby platila.
+- **Odstraněné napětí:** text nyní odlišuje, že nulovou hypotézu (nezávislost) určuje přeskupování, kdežto
+  citlivost testu zvolený koeficient.
+- **Citace:** Wilcox (s. 275) píše o porovnání dvou skupin, u korelace jde o obdobu; citace to nově uvádí.
+
+Nové pojmy ani značení nevznikly; slovníček, Shrnutí a cvičení beze změny. Větev `codex/chapter-10`.
+
+**Kontroly:** kapitola 10 vykreslena s R 4.5.1, text, odkazy a citace pododdílu ověřeny ve vykresleném HTML, při šířce 375 px
+se text pododdílu vejde do stránky; `check-doc-maps.cjs` bez chyb. Orientační simulace pro *r*<sub>s</sub> (R, seed 1, α = 0,05,
+10 000 výběrů, *n* = 30, 100, 300; skript se neuchovává): podíl zamítnutí za nezávislosti 5 %, u monotónního vztahu
+66 %, 99,5 % a 100 %, u silného obráceného U 13–14 % bez ohledu na *n*. Text simulaci neuvádí.
+
+**Omezení:** PDF, balíček AI tutora ani prezentace se neupravovaly a neověřovaly.
+
 <a id="podlaha-strop-2026-12-16"></a>
 
 ## 2026-12-16 — Kapitola 2: kdy zešikmení není efektem podlahy či stropu
