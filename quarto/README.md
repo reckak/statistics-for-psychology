@@ -9,6 +9,22 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="podlaha-strop-2026-12-16"></a>
+
+## 2026-12-16 — Kapitola 2: kdy zešikmení není efektem podlahy či stropu
+
+Na podnět autora rozšířen odstavec za obrázkem `fig-podlaha-strop` v oddílu
+[Hranice měření](kapitola_02.qmd#sec-podlaha-strop). Místo holého konstatování, že ne každé zešikmení
+vzniká efektem podlahy či stropu, uvádí text kritérium (lidé se stejným krajním výsledkem by se
+citlivějším nástrojem dále odlišili), dva kontrastní případy skutečně nesouměrného jevu (počet záchvatů
+paniky s hranicí danou proměnnou; doba úlohy bez hromadění na krajní hodnotě) a závislost posouzení na
+výzkumné otázce. Nové pojmy ani značení nevznikly; slovníček a Shrnutí beze změny. Větev `codex/chapter-02`.
+
+**Kontroly:** kapitola 2 vykreslena s R 4.5.1, oddíl prohlédnut ve vykresleném HTML i při šířce 375 px
+(bez vodorovného přetékání); `check-chapter-02.R` a `check-doc-maps.cjs` bez chyb.
+
+**Omezení:** odlišení od nesouměrného jevu se samostatně neprocvičuje; PDF se neověřovalo.
+
 <a id="kapitola-12-doplneni-2026-12-15"></a>
 
 ## 2026-12-15 — Kapitola 12: šest nových dvojic otázek a starší testové otázky v mapě zdrojů
