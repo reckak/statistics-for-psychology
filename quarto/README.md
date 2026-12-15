@@ -70,6 +70,23 @@ a řešení a hlídá přetékání matematiky.
 Balíček AI tutora se znovu nesestavoval; `check-tutor.cjs` proto nad dosavadním místním balíčkem hlásí 11 kapitol
 místo 12 až do příštího exportu. Vydané PDF na GitHubu kapitolu 12 neobsahuje.
 
+<a id="opravy-1-5-6-2026-12-15"></a>
+
+## 2026-12-15 — Kapitoly 1, 5 a 6: popisek tabulky a formátování
+
+Opravy nalezené při psaní otázek kapitoly 12; význam výkladu se nemění.
+
+- Kapitola 1: tabulka 1.4 je o zaznamenání věku, popisek však zněl „Různé způsoby měření odpočatosti“.
+  Nový popisek „Různé způsoby zaznamenání věku a jejich úroveň měření“.
+- Kapitoly 5 a 6: chybně vnořené hvězdičky se na webu zobrazovaly jako text („**z-skór hranice“,
+  „**z-skór průměru“, „z-test (z-test)**“). Popisky kroků jsou nyní celé kurzivou, nový pojem *z*-test
+  má obvyklou podobu „tučný termín (anglický ekvivalent kurzivou)“.
+- Kapitola 6, Shrnutí: „s využitím normálního modelem“ → „modelu“.
+
+**Kontroly:** kapitoly 1, 5 a 6 vykresleny s R 4.5.1 a opravená místa zkontrolována ve vykresleném HTML.
+Prohledání textu celého webu nenašlo jiné zobrazené dvojité hvězdičky (zbývající jsou značky
+statistické významnosti v kapitole 10). PDF se neověřovalo.
+
 <a id="voditka-5-a-10-2026-12-14"></a>
 
 ## 2026-12-14 — Normální aproximace: vztah vodítek 5 a 10 (doplnění R68)

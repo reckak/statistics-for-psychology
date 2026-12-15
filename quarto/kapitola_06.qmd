@@ -474,7 +474,7 @@ Směrodatná chyba a centrální limitní věta dohromady umožňují počítat 
 1. *Model.* $\mathrm{μ}=35$ s, $\mathrm{σ}=15$ s, výběr $n=100$ nezávislých řidičů.
 2. *Směrodatná chyba.* $\mathrm{σ}_m=15/\sqrt{100}=1{,}5$ s.
 3. *Tvar.* Výběr je velký a populace jen mírně zešikmená, takže podle centrální limitní věty se výběrové rozdělení průměru blíží normálnímu modelu se střední hodnotou 35 s a směrodatnou odchylkou 1,5 s.
-4. **z*-skór průměru.* $z=(38-35)/1{,}5=2$. Průměr 38 s leží dvě směrodatné chyby nad populačním průměrem.
+4. *z-skór průměru.* $z=(38-35)/1{,}5=2$. Průměr 38 s leží dvě směrodatné chyby nad populačním průměrem.
 5. *Plocha.* Pravděpodobnost je plocha pod křivkou napravo od 38 s: $1-0{,}9772=0{,}0228$.
 
 **Odpověď.** Průměr větší než 38 s vyjde přibližně u 2,3 % výběrů, tedy asi u jednoho ze čtyřiceti čtyř. V simulaci to bylo 243 výběrů z 10 000, tedy 2,4 %.
@@ -1049,7 +1049,7 @@ Druhý příklad se týká průměru. Test pozornosti má podle norem v populaci
 
 $$z=\frac{m-\mathrm{μ}_0}{\mathrm{σ}_m}=\frac{46-50}{2}=-2.$$
 
-Za platnosti nulové hypotézy na její hranici má průměr 25 studentů rozdělení $N(50,2)$ a $z$ normované normální rozdělení. Tento postup se nazývá ***z*-test (**z*-test*)**.
+Za platnosti nulové hypotézy na její hranici má průměr 25 studentů rozdělení $N(50,2)$ a $z$ normované normální rozdělení. Tento postup se nazývá ***z*-test (*z-test*)**.
 
 **4. *p*-hodnota a kritický obor.** Extrémnější jsou nižší průměry. *p*-hodnota je plocha pod normovanou normální křivkou nalevo od −2:
 
@@ -1238,7 +1238,7 @@ Hlavní myšlenky kapitoly s odkazy na jejich výklad:
 - Statistika vypočtená z výběru je jedním z mnoha čísel, která mohla vyjít. Abychom jeden výsledek posoudili, potřebujeme vědět, jak moc se její hodnoty různí mezi výběry ([Proč jeden výsledek nestačí](#sec-jeden-vysledek)).
 - Výběrové rozdělení popisuje, jakých hodnot statistika v různých výběrech nabývá a jak často. Je třeba je odlišovat od rozdělení v populaci a od rozdělení hodnot v jednom výběru: jeho jednou hodnotou není člověk, ale celý výběr shrnutý jedním číslem ([Počet a podíl úspěchů](#sec-rozdeleni-podilu); [Výběrové rozdělení průměru](#sec-vyberove-rozdeleni-prumeru)).
 - Směrodatná chyba je směrodatná odchylka výběrového rozdělení. Pro průměr se rovná směrodatné odchylce populace dělené odmocninou z velikosti výběru, takže čtyřnásobný výběr ji zmenší na polovinu. Zákon velkých čísel říká, že se průměr velkého výběru blíží průměru populace ([Směrodatná chyba](#sec-smerodatna-chyba)).
-- Centrální limitní věta říká, že rozdělení průměru se pro velké výběry blíží normálnímu, i když populační rozdělení neodpovídá normálnímu. Díky tomu lze pravděpodobnosti průměrů počítat s využitím normálního modelem, v němž místo směrodatné odchylky vystupuje směrodatná chyba ([Centrální limitní věta](#sec-centralni-limitni-veta); [Řešený výpočet](#sec-vypocet-prumeru)).
+- Centrální limitní věta říká, že rozdělení průměru se pro velké výběry blíží normálnímu, i když populační rozdělení neodpovídá normálnímu. Díky tomu lze pravděpodobnosti průměrů počítat s využitím normálního modelu, v němž místo směrodatné odchylky vystupuje směrodatná chyba ([Centrální limitní věta](#sec-centralni-limitni-veta); [Řešený výpočet](#sec-vypocet-prumeru)).
 - Test hypotézy porovnává pozorovaný výsledek s tím, co předpovídá nulová hypotéza. Hypotézy, směr a hladinu významnosti stanovujeme předem ([Hypotézy a směr testu](#sec-hypotezy)).
 - Z dat počítáme testovou statistiku a *p*-hodnotu: pravděpodobnost stejně extrémního nebo extrémnějšího výsledku za platnosti nulové hypotézy ([*p*-hodnota a kritický obor](#sec-p-hodnota); [Dva testy krok za krokem](#sec-dva-testy)).
 - Rozhodovací pravidlo se může mýlit dvojím způsobem; pravděpodobnost chyby I. druhu volíme dopředu sami, pravděpodobnost chyby II. druhu závisí na tom, jak velký skutečný rozdíl je. Nezamítnutí nulové hypotézy neznamená, že rozdíl neexistuje ([Dvě chyby a statistická síla](#sec-chyby-sila)).
