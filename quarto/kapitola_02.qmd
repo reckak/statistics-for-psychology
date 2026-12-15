@@ -431,7 +431,14 @@ U grafu číselných dat se ptáme, kde se hodnoty soustřeďují, jak široce j
 
 ![Dva příklady hromadění výsledků u hranic testu.](../assets/chapter-02/plots/podlaha-strop.svg){#fig-podlaha-strop fig-alt="Vlevo se nejvíce výsledků hromadí u nuly, vpravo u maxima dvanácti správných odpovědí; v obou případech četnosti postupně klesají v opačném směru."}
 
-Samotný výskyt maximální nebo minimální možné hodnoty ještě takový efekt nedokazuje. Potřebujeme znát nástroj a uvažovat, zda omezuje rozlišení právě v našem souboru. Také ne každé zešikmené rozdělení vzniká efektem podlahy či stropu. Pozorovaný tvar je podnětem k úvahám, nikoli hotovým vysvětlením toho, proč nastal.
+Samotný výskyt maximální nebo minimální možné hodnoty ještě takový efekt nedokazuje. Rozhoduje, zda se lidé se stejným krajním výsledkem mohou v měřené vlastnosti skutečně lišit, jen to nástroj už nedokáže zachytit. U příliš snadného testu tomu tak je: kdybychom přidali obtížnější úlohy, lidé s maximem by se v nich nejspíš rozestoupili. K takové úvaze potřebujeme znát nástroj, například obtížnost jeho položek, a také to, koho jsme měřili. Tentýž test může u začátečníků rozlišovat dobře a u pokročilých narazit na strop.
+
+Zešikmené rozdělení ale může vzniknout i tehdy, když nástroj rozlišuje dobře a nesouměrné je už samo rozdělení měřené vlastnosti či chování v souboru. Typické jsou dvě situace:
+
+-   **Hranici určuje povaha proměnné, nikoli nástroj.** Zjišťujeme-li, kolik záchvatů paniky studenti zažili za poslední měsíc, většina uvede nulu a jen několik lidí vyšší počty. Nula zde nic nezakrývá: kdo žádný záchvat neměl, nemůže mít „ještě méně“. Rozdělení je zešikmené doprava, protože záchvaty jsou v souboru vzácné, nikoli proto, že by otázka neuměla zachytit nízké hodnoty.
+-   **Hodnoty se nehromadí na jediné krajní hodnotě.** Doba dokončení úlohy, zmíněná u šikmosti, má delší pravý chvost. Stopky však zaznamenají přesně i nejkratší časy a rychlí řešitelé se od sebe stále liší. Nesouměrnost vzniká tím, jak lidé úlohu řeší (někteří se zaseknou), nikoli mezí měření.
+
+Vodítkem je tedy otázka, zda se mnoho pozorování hromadí přímo na hranici dané nástrojem a zda by citlivější nástroj tyto lidi dále odlišil. Posouzení závisí i na tom, na co se ptáme. Nulové skóre v dotazníku příznaků úzkosti je přesným údajem, chceme-li zjistit, kolik studentů příznaky nemá. Chceme-li ale mezi nimi rozlišit různou míru klidu a pohody, jde o efekt podlahy. Ani v jednom případě tvar sám vysvětlení nedokazuje. Je podnětem k úvahám, které ověřujeme dalšími informacemi o nástroji, lidech a okolnostech měření.
 
 ## Čtení grafů a zavádějící zobrazení {#sec-zavadejici-grafy}
 
