@@ -42,6 +42,10 @@ záměrně změněné číslo zachytil); celá kniha vykreslena s R 4.5.1; `chec
 kliknutí na všech 285 možností, ovládání klávesnicí, šířky 375 px a stavu bez JavaScriptu; `check-doc-maps.cjs`;
 zkušební PDF celé knihy a `check-book-pdf.cjs` (256 řešení, 57 nápověd), vybrané strany prohlédnuty.
 Kmeny vyhrazených námětů se v kapitolách 1–11 nevyskytují.
+CI v PR #268 nejprve selhalo v `check-table-layout.cjs`: vzorec v řešení otázky 46 přetékal při šířce
+390 px, protože kontrola kapitoly 12 v `check-html.cjs` otevírala jen některá řešení. Dlouhé vzorce
+v otázkách 46 a 53 jsou rozdělené a `check-html.cjs` nově při 375 a 360 px otevře všechny nápovědy
+a řešení a hlídá přetékání matematiky.
 
 **Omezení:** otázky neověřovali studenti, jejich obtížnost a čas na vyplnění jsou odhad. PDF se nezveřejnilo.
 Balíček AI tutora se znovu nesestavoval; `check-tutor.cjs` proto nad dosavadním místním balíčkem hlásí 11 kapitol

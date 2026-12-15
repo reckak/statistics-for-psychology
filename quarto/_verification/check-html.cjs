@@ -328,6 +328,14 @@ const server = http.createServer((req, res) => {
         await page.locator('#otazka-12-051').screenshot({path:'tmp/verification/ch12-uzavrena-desktop.png'});
         await page.setViewportSize({width:375,height:812});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Chapter 12 fits a phone');
+        // Long inline math in hints and solutions must fit too, with every collapsed block open.
+        for (const width of [375,360]) {
+          await page.setViewportSize({width,height:812});
+          const wide=await page.evaluate(()=>{document.querySelectorAll('main .collapse').forEach(e=>e.classList.add('show'));return [...document.querySelectorAll('main math')].filter(m=>!m.closest('.table-scroll')&&m.getBoundingClientRect().right>innerWidth+1).map(m=>m.closest('[id^="otazka-12-"]')?.id+': '+m.textContent.slice(0,50));});
+          assert.deepEqual(wide,[],`Chapter 12 math fits ${width} px with solutions open`);
+          await page.evaluate(()=>document.querySelectorAll('main .collapse').forEach(e=>e.classList.remove('show')));
+        }
+        await page.setViewportSize({width:375,height:812});
         await page.locator('#otazka-12-051').screenshot({path:'tmp/verification/ch12-uzavrena-mobile.png'});
         await page.setViewportSize({width:1360,height:1000});
       }

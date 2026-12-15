@@ -1055,7 +1055,7 @@ Silný strach z pavouků má 20 % studentů a silný strach z hadů 25 % student
 :::
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
-a) Součinovým pravidlem: $P(\text{pavouci}\cap\text{hadi})=P(\text{pavouci})\times P(\text{hadi}\mid\text{pavouci})=0{,}20\times0{,}5=0{,}10$. b) Obecným součtovým pravidlem: $P(\text{pavouci}\cup\text{hadi})=0{,}20+0{,}25-0{,}10=0{,}35$; průnik odečítáme, protože studenti se strachem z obou by se jinak započítali dvakrát.
+a) Součinovým pravidlem je $P(\text{pavouci}\cap\text{hadi})$ rovno součinu $P(\text{pavouci})\times P(\text{hadi}\mid\text{pavouci})$, tedy $0{,}20\times0{,}5=0{,}10$. b) Obecným součtovým pravidlem: $P(\text{pavouci}\cup\text{hadi})=0{,}20+0{,}25-0{,}10=0{,}35$; průnik odečítáme, protože studenti se strachem z obou by se jinak započítali dvakrát.
 
 Prostý součet 0,45 by byl chybný, protože jevy nejsou vzájemně výlučné. Chybou by bylo i násobit $0{,}20\times0{,}25$: tento součin dává průnik jen u nezávislých jevů, kdežto zde má silný strach z hadů polovina studentů se strachem z pavouků, ale jen čtvrtina všech studentů.
 
@@ -1195,7 +1195,7 @@ Správně je **C**.
 
 A.  Hodnota $0{,}2\times0{,}8/400$ je rozptyl výběrového podílu. Směrodatná chyba je směrodatná odchylka výběrového rozdělení, a proto se výsledek ještě odmocňuje.
 B.  Zde se odmocnil jen součin $0{,}2\times0{,}8$ a výsledek se dělil celým $n$. Ve vzorci je pod odmocninou celý zlomek včetně velikosti výběru.
-C.  $\sqrt{\mathrm{π}\times(1-\mathrm{π})/n}=\sqrt{0{,}2\times0{,}8/400}=\sqrt{0{,}0004}=0{,}02$. Podíly výběrů po 400 lidech se od 0,20 obvykle liší asi o dva procentní body.
+C.  $\sqrt{\mathrm{π}\times(1-\mathrm{π})/n}=\sqrt{0{,}2\times0{,}8/400}$, tedy $\sqrt{0{,}0004}=0{,}02$. Podíly výběrů po 400 lidech se od 0,20 obvykle liší asi o dva procentní body.
 D.  Součin $0{,}2\times0{,}8$ popisuje kolísání odpovědi jednoho člověka (ano, nebo ne), ne podílu z výběru. Chybí dělení velikostí výběru i odmocnina.
 E.  Hodnota $\sqrt{0{,}2\times0{,}8}$ je směrodatná odchylka odpovědi jednoho člověka. Podíl z celého výběru kolísá mezi výběry mnohem méně.
 
