@@ -560,12 +560,18 @@ Pro 30 studentů vychází *p*-hodnota $(9 + 1)/2\,000 = 0{,}005$ pro $\mathrm{�
 
 ### Jakou hypotézu permutační test testuje {#sec-hypoteza-permutace}
 
-Přeskupovat hodnoty smíme jen tehdy, když na tom, kdo má kterou hodnotu, nezáleží, tedy když jsou proměnné **nezávislé**. Nulovou hypotézou permutačního testu je proto nezávislost obou proměnných, nikoli jen nulová hodnota korelačního koeficientu v populaci [@wilcox2017, s. 275].
+Permutační test spojuje dva kroky: hodnoty náhodně přeskupujeme a v každém přeskupení počítáme koeficient. Každý z nich určuje něco jiného.
 
-Proč na tom rozdílu záleží? Nezávislost je přísnější požadavek než nulová korelace. Nezávislé proměnné mají vždy nulovou korelaci, ale proměnné s nulovou korelací ještě nemusí být nezávislé. Příkladem je obrácené U na obrázku [-@fig-tvary-nemonotonni]: výkon na aktivaci silně závisí, a přesto jsou oba koeficienty blízko nuly. Výsledek testu proto čteme takto:
+**Přeskupování určuje nulovou hypotézu.** Stejně jako u jiných testů nevíme, zda nulová hypotéza platí, a často spíš čekáme, že ne. Jen se ptáme, jaké výsledky bychom dostávali, kdyby platila. Odpověď zde získáme přeskupováním: náhodné přiřazení zruší jakoukoli souvislost mezi proměnnými, ať má jakýkoli tvar. Přeskupená data tedy ukazují, jak by koeficient kolísal, kdyby byly proměnné **nezávislé**. Nulovou hypotézou je proto nezávislost obou proměnných, nikoli jen nulová hodnota korelačního koeficientu v populaci [obdobně u porovnání dvou skupin viz @wilcox2017, s. 275].
 
-- **Zamítnutí nulové hypotézy** znamená, že data svědčí proti nezávislosti: proměnné spolu nejspíš nějak souvisejí. Znaménko pozorovaného koeficientu přitom ukazuje, kterým směrem se souvislost v datech projevuje; u stresu a spánku je záporné.
-- **Nezamítnutí** nedokazuje nezávislost. Test pracuje se zvoleným koeficientem, a je proto citlivý hlavně na ten tvar souvislosti, který koeficient měří; u $r_s$ a $\mathrm{τ}_b$ na monotónní souvislost. Souvislost jiného tvaru, třeba obrácené U, může přehlédnout [@wilcox2017, s. 224].
+Nezávislost je přísnější požadavek než nulová korelace. Nezávislé proměnné mají vždy nulovou korelaci, ale proměnné s nulovou korelací ještě nemusí být nezávislé. Příkladem je obrácené U na obrázku [-@fig-tvary-nemonotonni]: výkon na aktivaci silně závisí, a přesto jsou oba koeficienty blízko nuly.
+
+**Koeficient určuje, jaké porušení nezávislosti test pozná.** Pozorovaná data s přeskupenými neporovnáváme celá, ale jen podle hodnoty koeficientu. Koeficienty $r_s$ a $\mathrm{τ}_b$ se od nuly vzdalují hlavně při monotónní souvislosti, a tu proto test zachytí nejsnáze. U obráceného U zůstávají blízko nuly, takže test závislost většinou přehlédne, i když nulová hypotéza neplatí.
+
+Zamítnutí a nezamítnutí proto nemají stejnou váhu:
+
+- **Zamítnutí nulové hypotézy** znamená, že data svědčí proti nezávislosti: tak vzdálený koeficient by u nezávislých proměnných vyšel jen vzácně. Znaménko pozorovaného koeficientu přitom ukazuje, kterým směrem se souvislost v datech projevuje; u stresu a spánku je záporné.
+- **Nezamítnutí** nedokazuje nezávislost. Znamená jen, že koeficient nevyšel dost daleko od nuly. Souvislost může být slabá, výběr malý, nebo může mít souvislost tvar, který koeficient nezachytí [@wilcox2017, s. 224]. Proto se vždy podíváme i na bodový graf.
 
 Výsledek s náhodným výběrem přeskupení je mírně jiný při každém novém výběru. Pro 9 999 přeskupení vychází $p = 0{,}0048$ pro $\mathrm{τ}_b$ a $0{,}006$ pro $r_s$; tyto hodnoty jsou na listu `Bootstrap` v oblasti H2:I8. Rozdíly se týkají až třetího desetinného místa a na rozhodnutí nemají vliv.
 
