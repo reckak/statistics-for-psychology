@@ -375,7 +375,7 @@ Věk můžeme zachytit několika způsoby. Při změně otázky se mění inform
 | Nacházíte se ve věku od 20 do 30 let včetně? Ano/ne. | Nominální: „ne“ zahrnuje mladší i starší lidi. Odpovědi proto nelze seřadit od nižšího věku k vyššímu. Hranicemi zde rozumíme přesný věk, nikoli počet dokončených let. |
 | Ve kterém kalendářním roce jste se narodili? | Intervalový kalendářní údaj: rozdíly roků mají význam, poměry letopočtů nikoli. Není to přímo věk; k jeho určení potřebujeme také okamžik měření a pro přesný věk celé datum narození. |
 
-: Různé způsoby měření odpočatosti {#tbl-k01-04}
+: Různé způsoby zaznamenání věku a jejich úroveň měření {#tbl-k01-04}
 
 :::
 
