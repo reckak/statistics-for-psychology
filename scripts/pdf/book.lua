@@ -50,6 +50,8 @@ end
 local function arrange_chapter(blocks, number)
   local body, solutions = pandoc.List(), pandoc.List()
   local exercise, count = nil, 0
+  -- Chapter 12 (R94) has questions instead of exercises; a question's hint opens its solution.
+  local one, many = 'cvičení', 'cvičení'
   local key = string.format('k%02d', number)
   for _, block in ipairs(blocks) do
     if block.t == 'Header' and block.level == 3 then
@@ -60,11 +62,15 @@ local function arrange_chapter(blocks, number)
         assert(tonumber(n) == count + 1, 'Exercise numbers must be consecutive in chapter ' .. number)
         if block.identifier == '' then block.identifier = 'pdf-' .. key .. '-exercise-' .. n end
         exercise = {number = n, title = block.content, id = block.identifier}
+        if label:match(' otázka$') then one, many = 'otázky', 'otázek' end
         block.classes:insert('unnumbered')
         body:insert(raw('#block(breakable: false)['))
       end
     end
-    if block.t == 'Div' and block.attributes.title == 'Ukázat řešení' then
+    if block.t == 'Div' and block.attributes.title == 'Ukázat nápovědu' then
+      assert(exercise and not exercise.hint, 'Misplaced hint in chapter ' .. number)
+      exercise.hint = block.content
+    elseif block.t == 'Div' and block.attributes.title == 'Ukázat řešení' then
       assert(exercise, 'Solution without an exercise heading in chapter ' .. number)
       count = count + 1
       local solution = 'pdf-' .. key .. '-solution-' .. exercise.number
@@ -72,8 +78,14 @@ local function arrange_chapter(blocks, number)
       solutions:insert(raw('#block(sticky: true)['))
       solutions:insert(pandoc.Para({pandoc.Link('Zpět na zadání', '#' .. exercise.id)}))
       solutions:insert(raw(']'))
+      if exercise.hint then
+        assert(exercise.hint[1].t == 'Para', 'A hint must start with a paragraph')
+        exercise.hint[1].content:insert(1, pandoc.Strong('Nápověda:'))
+        exercise.hint[1].content:insert(2, pandoc.Space())
+        solutions:extend(exercise.hint)
+      end
       solutions:extend(block.content)
-      body:insert(pandoc.Para({pandoc.Link('Řešení cvičení ' .. exercise.number, '#' .. solution)}))
+      body:insert(pandoc.Para({pandoc.Link('Řešení ' .. one .. ' ' .. exercise.number, '#' .. solution)}))
       body:insert(raw(']'))
       exercise = nil
     else
@@ -83,7 +95,7 @@ local function arrange_chapter(blocks, number)
   assert(count > 0, 'No exercise solutions found in chapter ' .. number)
   assert(not exercise, 'Last exercise has no solution in chapter ' .. number)
   body:insert(raw('#pagebreak()'))
-  body:insert(pandoc.Header(2, 'Řešení cvičení', pandoc.Attr('pdf-' .. key .. '-solutions')))
+  body:insert(pandoc.Header(2, 'Řešení ' .. many, pandoc.Attr('pdf-' .. key .. '-solutions')))
   body:extend(solutions)
   io.stderr:write('PDF: chapter ' .. number .. ': moved ' .. count .. ' solutions.\n')
   return body

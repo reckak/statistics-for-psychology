@@ -4,7 +4,7 @@ Začněte kapitolou [Od psychologické otázky k datům](quarto/kapitola_01.qmd)
 
 Tato učebnice provází prvním kurzem statistiky pro studenty psychologie. Cílem je rozumět tomu, jak vznikají data, co z nich můžeme zjistit a jak zdůvodnit závěr. Výpočty budeme spojovat s jejich významem v psychologickém výzkumu.
 
-Předpokládáme matematiku na úrovni základní školy. Nové pojmy a potřebné matematické postupy vysvětlujeme průběžně. Ve výkladu najdete komentované příklady; samostatná cvičení jsou na konci kapitol. Nejdříve si zkuste odpověď zdůvodnit vlastními slovy a teprve potom otevřete **Ukázat řešení**.
+Předpokládáme matematiku na úrovni základní školy. Nové pojmy a potřebné matematické postupy vysvětlujeme průběžně. Ve výkladu najdete komentované příklady; samostatná cvičení jsou na konci kapitol. Nejdříve si zkuste odpověď zdůvodnit vlastními slovy a teprve potom otevřete **Ukázat řešení**. Před testem si kapitoly 1–10 zopakujete na otázkách [kapitoly 12](quarto/kapitola_12.qmd).
 
 Pokud není uvedeno jinak, jsou studie, účastníci a čísla v příkladech i cvičeních smyšlené a sestavené pro výuku. Slouží k vysvětlení postupů, nikoli jako doklad psychologických poznatků. Skutečná, převzatá nebo upravená data vždy výslovně označujeme a uvádíme jejich zdroj. Data náhodně vytvořená počítačem v simulaci označujeme tam, kde je rozdíl mezi modelem, simulací a pozorováním součástí výkladu.
 

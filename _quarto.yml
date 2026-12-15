@@ -49,6 +49,7 @@ book:
         - quarto/kapitola_09.qmd
         - quarto/kapitola_10.qmd
         - quarto/kapitola_11.qmd
+        - quarto/kapitola_12.qmd
     - part: "Interaktivní vizualizace"
       chapters:
         - quarto/viz_posun_a_jednotky.qmd

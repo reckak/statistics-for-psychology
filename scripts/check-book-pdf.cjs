@@ -89,6 +89,17 @@ for (const [chapter, total] of Object.entries(expected)) {
   assert.equal(index(`pdf-${key}-solution-${total + 1}`), -1, `Chapter ${chapter}: unexpected solution`);
 }
 assert(!nodes(after, 'Div').some(b => b.c[0][2].some(([k, v]) => k === 'title' && v === 'Ukázat řešení')));
+// Hints (chapter 12) open the solution of their question instead of standing under the question.
+const hint = b => b.t === 'Div' && b.c[0][2].some(([k, v]) => k === 'title' && v === 'Ukázat nápovědu');
+const hints = before.blocks.filter(hint);
+assert(!nodes(after, 'Div').some(hint), 'A hint stayed under its question');
+const moved = after.blocks.flatMap((b, i) => b.t === 'Para' && b.c[0]?.t === 'Strong' &&
+  normal(b.c[0].c) === normal([{t: 'Str', c: 'Nápověda:'}]) ? [i] : []);
+assert.equal(moved.length, hints.length, 'Every hint opens a solution');
+moved.forEach((i, j) => {
+  assert.equal(normal(after.blocks[i].c.slice(2)), normal(hints[j].c[1][0].c), `Hint ${j + 1} changed`);
+  assert(/^pdf-k\d\d-solution-\d+$/.test(after.blocks[i - 4].c?.[1]?.[0] ?? ''), `Hint ${j + 1} is not at the start of a solution`);
+});
 
 // Only optional exposition uses the breakable box. Ordinary notes and exercises keep their layout.
 const noteAttribute = (div, key) => div.c[0][2].find(([name]) => name === key)?.[1];
@@ -140,5 +151,5 @@ for (const table of nodes(after, 'Table').slice(-3)) {
 const duplicates = headers.map(h => h.c[1][0]).filter((id, i, all) => id && all.indexOf(id) !== i);
 assert.equal(duplicates.length, 0, `Duplicate heading identifiers: ${duplicates}`);
 console.log(`Book PDF transformation: ${beforeSolutions.length} solutions moved within chapters ${chapters.join(', ')} ` +
-  `with reciprocal links; math, code, images and citations preserved; ${links.size} link targets checked; ` +
+  `with reciprocal links; ${hints.length} hints moved with them; math, code, images and citations preserved; ${links.size} link targets checked; ` +
   `${boxed.length} optional boxes; ${omitted.length} overview paragraphs about chapters outside the PDF omitted.`);
