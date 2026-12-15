@@ -282,6 +282,70 @@ const server = http.createServer((req, res) => {
         await page.locator('#rozsireni-rozdeleni-p').screenshot({path:'tmp/verification/ch06-rozsireni-rozdeleni-p-desktop.png'});
         await pdistToggle.click();await pdist6.waitFor({state:'hidden'});
       }
+      if (file === 'quarto/kapitola_12.html') {
+        // R94: practice questions with immediate feedback (closed) and folded hints and solutions (open).
+        assert.equal(await page.locator('merror').count(),0,'Chapter 12 mathematics parses');
+        assert.equal(await solutions.count(),126,'Every question of chapter 12 has a solution');
+        // Picture questions on correlation: both figures load and have a description.
+        const imgs12=page.locator('main figure img');
+        assert.equal(await imgs12.count(),2,'Two figures in chapter 12');
+        for (const img of await imgs12.all()) {
+          assert(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'Chapter 12 figure loads');
+          assert((await img.getAttribute('alt')).length>30,'Chapter 12 figure has a description');
+        }
+        const closed12=page.locator('.uzavrena-otazka.interaktivni');
+        assert.equal(await closed12.count(),63,'All closed questions are interactive');
+        assert.equal(await page.locator('.callout[title="Ukázat nápovědu"]').count(),63,'Every open question has a hint');
+        for(const title of ['Ukázat nápovědu','Ukázat řešení']) {
+          const open12=await page.locator(`.callout[title="${title}"] .callout-collapse`).evaluateAll(items=>items.filter(e=>e.classList.contains('show')||e.getClientRects().length).length);
+          assert.equal(open12,0,`${title}: folded at the start`);
+        }
+        assert.equal(await page.locator('.zpetna-vazba:not(:empty)').count(),0,'No feedback before an answer');
+        // Click every option of every question: verdict, colour, the option's own explanation and nothing else.
+        const problems12=await closed12.evaluateAll(items=>{
+          const bad=[]; const plain=e=>e.textContent.replace(/\s+/g,' ').trim();
+          for(const question of items) {
+            let solution=question.nextElementSibling;
+            while(!solution.matches('.callout')) solution=solution.nextElementSibling;
+            const why=[...solution.querySelectorAll('ol[type="A"] > li')].map(plain), right='ABCDE'.indexOf(question.dataset.spravne);
+            const options=[...question.querySelectorAll('.moznost')]; const colours=new Set();
+            const id=question.closest('section')?.id;
+            if(options.length!==5||why.length!==5||right<0) { bad.push(`${id}: incomplete`); continue; }
+            options.forEach((button,i)=>{
+              button.click();
+              const shown=[...question.querySelectorAll('.zpetna-vazba')].map(plain).filter(Boolean);
+              const expected=(i===right?'✓ Správně. ':'✗ Nesprávně. ')+why[i];
+              if(shown.length!==1||shown[0]!==expected) bad.push(`${id} ${'ABCDE'[i]}: feedback ${shown}`);
+              if(button.getAttribute('aria-pressed')!=='true'||question.querySelectorAll('[aria-pressed="true"]').length!==1) bad.push(`${id} ${'ABCDE'[i]}: pressed state`);
+              if(!button.classList.contains(i===right?'spravne':'nespravne')) bad.push(`${id} ${'ABCDE'[i]}: colour class`);
+              const [r,g]=getComputedStyle(button).borderTopColor.match(/\d+/g).map(Number);
+              if(i===right?g<=r:r<=g) bad.push(`${id} ${'ABCDE'[i]}: colour ${r},${g}`);
+              if(i!==right&&/Správně je|správná (odpověď|možnost)/.test(shown[0])) bad.push(`${id} ${'ABCDE'[i]}: reveals the answer`);
+            });
+            question.querySelector('.vymazat-odpoved').click();
+            if(question.querySelector('.zpetna-vazba:not(:empty), .moznost.spravne, .moznost.nespravne, [aria-pressed]')) bad.push(`${id}: reset`);
+          }
+          return bad;
+        });
+        assert.deepEqual(problems12,[],'Feedback of closed questions');
+        // Keyboard: the second option is reachable from the first one and answers on Enter.
+        const keys12=page.locator('#otazka-12-057 .moznost');
+        await keys12.first().focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+        assert.match(await page.locator('#otazka-12-057 .zpetna-vazba:not(:empty)').innerText(),/^✗ Nesprávně\./,'Keyboard answer');
+        await page.locator('#otazka-12-057').screenshot({path:'tmp/verification/ch12-uzavrena-desktop.png'});
+        await page.setViewportSize({width:375,height:812});
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Chapter 12 fits a phone');
+        // Long inline math in hints and solutions must fit too, with every collapsed block open.
+        for (const width of [375,360]) {
+          await page.setViewportSize({width,height:812});
+          const wide=await page.evaluate(()=>{document.querySelectorAll('main .collapse').forEach(e=>e.classList.add('show'));return [...document.querySelectorAll('main math')].filter(m=>!m.closest('.table-scroll')&&m.getBoundingClientRect().right>innerWidth+1).map(m=>m.closest('[id^="otazka-12-"]')?.id+': '+m.textContent.slice(0,50));});
+          assert.deepEqual(wide,[],`Chapter 12 math fits ${width} px with solutions open`);
+          await page.evaluate(()=>document.querySelectorAll('main .collapse').forEach(e=>e.classList.remove('show')));
+        }
+        await page.setViewportSize({width:375,height:812});
+        await page.locator('#otazka-12-057').screenshot({path:'tmp/verification/ch12-uzavrena-mobile.png'});
+        await page.setViewportSize({width:1360,height:1000});
+      }
       if (file === 'quarto/kapitola_11.html') {
         assert.equal(await solutions.count(),8,'Chapter 11 has eight exercise solutions');
         assert.equal(await page.locator('merror').count(),0,'Chapter 11 mathematics parses');
@@ -756,7 +820,7 @@ const server = http.createServer((req, res) => {
     assert.match(await groups.nth(1).innerText(),/Interaktivní vizualizace/);
     assert.match(await groups.nth(2).innerText(),/Statistické aplikace/);
     assert.match(await groups.nth(3).innerText(),/Literatura a přehledy/);
-    assert.equal(await groups.nth(0).locator('a.sidebar-item-text[href]').count(),11);
+    assert.equal(await groups.nth(0).locator('a.sidebar-item-text[href]').count(),12);
     assert.deepEqual((await groups.nth(1).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Co s rozdělením udělá posun a změna jednotek','Plochy pod normální křivkou','Co znamená pozitivní výsledek testu','Pravděpodobnost počtu úspěchů','Výběrové rozdělení průměru','Na čem závisí statistická síla','Jak se t-rozdělení liší od normovaného normálního','Jak často interval spolehlivosti zachytí populační průměr','Jak spolu souvisí interval spolehlivosti a p-hodnota','Kdy párování zpřesní odhad průměrného rozdílu','Co znamená rozdíl o d směrodatných odchylek','Co prozradí dva intervaly vedle sebe o rozdílu průměrů','Proč odhadujeme podíl Wilsonovým intervalem','Jak daleko je tabulka četností od nezávislosti','Co říkají rozdíl podílů, poměr rizik a poměr šancí o téže tabulce','Jak tvar mraku bodů souvisí s korelačním koeficientem']);
     assert.deepEqual((await groups.nth(2).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Test jednoho podílu','Test dvou podílů','Test jednoho průměru']);
     assert.equal(await groups.nth(3).locator('a.sidebar-item-text[href]').count(),4);
@@ -3226,6 +3290,10 @@ const server = http.createServer((req, res) => {
     await plain.goto(base + 'quarto/kapitola_08.html');
     assert.equal(await plain.locator('.callout[title="Ukázat řešení"] .callout-collapse:visible').count(),14);
     assert(await plain.locator('#rozsireni-welch-stupne .callout-collapse').isVisible());
+    await plain.goto(base + 'quarto/kapitola_12.html');
+    assert.equal(await plain.locator('.callout[title="Ukázat řešení"] .callout-collapse:visible').count(),126);
+    assert.equal(await plain.locator('.uzavrena-otazka ol > li:visible').count(),63*5,'Options readable without JavaScript');
+    assert.equal(await plain.locator('.moznost').count(),0);
     for (const file of ['znaceni','excel']) {
       await plain.goto(base + `quarto/${file}.html`);
       assert.equal(await plain.locator('tbody tr:visible').count(), await plain.locator('tbody tr').count());

@@ -491,6 +491,10 @@ konkrétního místa.
   z již vysvětlených pojmů a postupů.
 - Ke každému cvičení připoj úplné vzorové nebo možné řešení s vysvětlením,
   mezikroky a relevantní interpretací; samotný výsledek nestačí.
+- Pro otázky kapitoly 12 (formát zápočtového testu, nové příklady, výpočty
+  zpaměti, okamžitá zpětná vazba a výjimky z podoby kapitoly) platí
+  [R94](docs/rozhodnuti/kapitola-12.md#r94-procvicovani); skutečné testové
+  otázky do repozitáře nepatří.
 - Zadání je vždy viditelné. Celé řešení včetně výsledků, tabulek, grafů
   a vysvětlení umísti bezprostředně pod něj do výchozím stavem sbaleného
   bloku `.callout-note collapse="true" title="Ukázat řešení"`.

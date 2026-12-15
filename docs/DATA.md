@@ -414,6 +414,10 @@ zobrazení a nic se z něj nepočítá.
 | 17 | Nepovinně; list `BCa` s výchozími daty |
 | 18 | Nepovinně; souhrny podle Cumminga (s. 338–339) na listu `Dve_korelace` |
 
+## Kapitola 12
+
+Kapitola nemá sešit: všechny údaje k jejím otázkám jsou v zadání a počítá se bez Excelu ([R94](rozhodnuti/kapitola-12.md#r94-procvicovani)).
+
 <a id="datasety-jasp"></a>
 
 ## Datasety JASP pro kapitolu 11

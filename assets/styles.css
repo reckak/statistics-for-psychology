@@ -384,3 +384,19 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
   .viz-app-input th, .viz-app-input td { padding: .25rem .15rem; }
   .viz-app-input td.viz-app-num { min-width: 0; }
 }
+
+/* Closed questions of chapter 12 (assets/procvicovani.js): options as buttons, colour plus a word as feedback. */
+.uzavrena-otazka.interaktivni > ol { list-style: none; padding-left: 0; }
+.uzavrena-otazka.interaktivni > ol > li { margin-bottom: .5rem; }
+.moznost { display: flex; gap: .6rem; width: 100%; padding: .55rem .8rem; text-align: left; font: inherit; line-height: 1.5; color: var(--ink); background: white; border: 1px solid #80969e; border-radius: .3rem; cursor: pointer; }
+.moznost:hover { background: #f4f8f8; }
+.moznost-pismeno { font-weight: bold; }
+.moznost-text { min-width: 0; overflow-wrap: anywhere; }
+.moznost.spravne { background: #e3f3e6; border-color: #1b6e30; box-shadow: inset 4px 0 0 #1b6e30; }
+.moznost.nespravne { background: #fbe6e4; border-color: #a3261c; box-shadow: inset 4px 0 0 #a3261c; }
+.zpetna-vazba > div { margin: .35rem 0 .8rem; padding: .5rem .8rem; border-left: 4px solid; }
+.zpetna-vazba > .spravne { border-color: #1b6e30; background: #f2faf4; }
+.zpetna-vazba > .nespravne { border-color: #a3261c; background: #fef5f4; }
+.zpetna-vazba > .spravne > strong { color: #1b6e30; }
+.zpetna-vazba > .nespravne > strong { color: #a3261c; }
+.vymazat-odpoved { font: inherit; font-size: .9rem; color: var(--ink); background: white; border: 1px solid #80969e; border-radius: .25rem; padding: .2rem .6rem; margin-bottom: 1rem; }

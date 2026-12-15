@@ -34,6 +34,10 @@ a na interval, párové a nezávislé uspořádání a velikost účinku z kapit
 [8](08-porovnani-dvou-prumeru.md#mapa-kapitola-08). Skutečný obsah eviduje
 [karta kapitoly 9](09-podily-kategorialni-data.md#mapa-kapitola-09), nikoli tento plán.
 
+**Stav k 2026-12-15: kapitola 12 je schválena a napsána.** Kapitola 12 „Procvičování před zápočtovým testem“ se řídí
+[R94](../rozhodnuti/kapitola-12.md#r94-procvicovani); skutečný obsah eviduje
+[karta kapitoly 12](12-procvicovani.md#mapa-kapitola-12). Po kapitole 12 není schválen směr ani rozsah další kapitoly.
+
 **Stav k 2026-12-07: kapitola 11 je schválena a napsána.** Kapitola 11 „Základy práce s JASP“ se řídí
 [R91](../rozhodnuti/kapitola-11.md#r91-kapitola-11) (název, pořadí, struktura analýz, snímky, soubory ke stažení,
 cvičení; [upřesnění](../rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-07) o poznámkách ve snímcích a přesných

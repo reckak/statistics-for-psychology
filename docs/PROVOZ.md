@@ -120,6 +120,27 @@ které proti R ověřují skripty `scripts/app-<tema>.R` a `node scripts/check-s
 Moduly, závislosti R a obnovu referenčních hodnot popisuje [návod
 k vizualizacím a aplikacím](provoz/vizualizace-a-aplikace.md#statisticke-aplikace).
 
+<a id="procvicovani-12"></a>
+
+## Otázky kapitoly 12
+
+Otázky jsou celé ve zdroji `quarto/kapitola_12.qmd`. Skript `assets/procvicovani.js`,
+připojený na konci kapitoly, z nich v prohlížeči udělá interaktivní otázky: možnosti bere
+ze seznamu v bloku `.uzavrena-otazka`, vysvětlení ze seznamu A–E v následujícím bloku
+„Ukázat řešení“ a správné písmeno z atributu `data-spravne`. Bez JavaScriptu zůstávají
+možnosti i řešení čitelné. Otevřená otázka má sbalené bloky `title="Ukázat nápovědu"`
+a `title="Ukázat řešení"`.
+
+Nadpisy otázek se číslují průběžně od 1 v celé kapitole (`### N. Uzavřená otázka
+{#otazka-12-NNN .unnumbered}`); podle nich `scripts/pdf/book.lua` přesouvá řešení na
+konec kapitoly a nápovědu na jejich začátek. Při přidání, odebrání nebo přesunu otázky
+upravte klíč v `quarto/_verification/check-chapter-12.R`. Skript kontroluje strukturu,
+odkazy na výklad, délky možností a nezávisle přepočítává číselné odpovědi. Všechny
+možnosti ve vykresleném webu proklikává `check-html.cjs`; počty otázek a ID otázky pro test
+klávesnicí jsou v něm zadané pevně. Bodové grafy obrázkových otázek kreslí `scripts/kapitola_12.R`
+(spouští jej `render-figures.R`) z modelových dat s přesně nastaveným *r*; uvedené hodnoty *r*
+přepočítává `check-chapter-12.R`.
+
 <a id="datasety-jasp"></a>
 
 ## Datasety JASP
@@ -257,6 +278,7 @@ Rscript --vanilla quarto/_verification/check-chapter-08.R
 Rscript --vanilla quarto/_verification/check-chapter-09.R
 Rscript --vanilla quarto/_verification/check-chapter-10.R
 Rscript --vanilla quarto/_verification/check-chapter-11.R
+Rscript --vanilla quarto/_verification/check-chapter-12.R
 Rscript --vanilla quarto/_verification/check-jasp.R
 ```
 

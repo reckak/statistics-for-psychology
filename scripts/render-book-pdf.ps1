@@ -31,7 +31,9 @@ try {
     $env:LC_ALL = 'Czech_Czechia.utf8'
     foreach ($chapter in $chapters) {
         $number = '{0:00}' -f $chapter
-        # The existing generators are the single source for the chapters' diagrams.
+        # The existing generators are the single source for the chapters' diagrams;
+        # a chapter without figures has no generator.
+        if (-not (Test-Path -LiteralPath "scripts/kapitola_$number.R")) { continue }
         & $rscript --vanilla -e "Sys.setlocale('LC_CTYPE', '.UTF-8'); source('scripts/kapitola_$number.R', encoding='UTF-8')"
         if ($LASTEXITCODE -ne 0) { throw "Figure generation failed for chapter $number." }
         Copy-Item -LiteralPath "assets/chapter-$number" -Destination "$build/assets" -Recurse -Force
@@ -58,6 +60,10 @@ try {
         }
         'quarto/kapitola_03.qmd' = @{
             'Řešení otevírejte až po vlastním pokusu.' = 'Řešení na konci kapitoly čtěte až po vlastním pokusu.'
+        }
+        'quarto/kapitola_12.qmd' = @{
+            'Nejprve si odpověď zdůvodněte a teprve potom klikněte na možnost. Správná možnost zezelená a chybná zčervená; pod možnostmi se objeví vysvětlení. U chybné volby se dozvíte, v čem je úvaha chybná, ale ne která možnost je správná, takže můžete zkusit jinou. Vysvětlení všech možností najdete pod „Ukázat řešení“.' = 'Nejprve si odpověď zdůvodněte a teprve potom si na konci kapitoly přečtěte řešení s vysvětlením všech možností. Webová verze kapitoly vyhodnotí odpověď hned po kliknutí na možnost.'
+            'Nevíte-li, jak začít, otevřete „Ukázat nápovědu“; výsledek neprozradí.' = 'Nevíte-li, jak začít, přečtěte si nápovědu na začátku řešení; výsledek neprozradí.'
         }
         'quarto/slovnicek.qmd' = @{ ' Vyhledávání zahrnuje i anglické názvy, alternativy a vysvětlení.' = '' }
         'quarto/znaceni.qmd' = @{ ' Vyhledávat lze i podle slovního významu.' = '' }
