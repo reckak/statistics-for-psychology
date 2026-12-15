@@ -892,7 +892,7 @@ Není to přesná hranice. Některé učebnice uvádějí mírnější požadave
 
 1.  *Podmínka.* Očekáváme $200\times0{,}6=120$ úspěchů a $200\times0{,}4=80$ neúspěchů. Obě hodnoty jsou větší než 10.
 2.  *Parametry.* $\mathrm{μ}=120$ a $\mathrm{σ}=\sqrt{200\times0{,}6\times0{,}4}$, tedy $\sqrt{48}\approx6{,}928$.
-3.  **z*-skór hranice.* $z=(135-120)/6{,}928\approx2{,}165$. Hranice leží více než dvě směrodatné odchylky nad střední hodnotou; čekáme nízkou pravděpodobnost.
+3.  *z-skór hranice.* $z=(135-120)/6{,}928\approx2{,}165$. Hranice leží více než dvě směrodatné odchylky nad střední hodnotou; čekáme nízkou pravděpodobnost.
 4.  *Plocha nad hranicí.* `=1-NORM.S.DIST(2,165;PRAVDA)` vrátí přibližně 0,015.
 
 Podle normální aproximace dosáhne účastník 135 nebo více správných odpovědí s pravděpodobností přibližně 1,5 %.
