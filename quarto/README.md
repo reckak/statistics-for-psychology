@@ -9,6 +9,25 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="kapitola-12-doplneni-2026-12-15"></a>
+
+## 2026-12-15 — Kapitola 12: šest nových dvojic otázek a starší testové otázky v mapě zdrojů
+
+Doplnění [kapitoly 12](kapitola_12.qmd) podle [doplnění R94](../docs/rozhodnuti/kapitola-12.md#r94-doplneni-2026-12-15), týž PR #268.
+
+**Provedeno:**
+
+- Soubor `starsi_testy.txt` zmapován jako [C10](../docs/zdroje/C10-starsi-testy.md#c10). Karta uvádí témata podle řádků a nálezy (mimo jiné chybný klíč u stupňů volnosti tabulky R × S a dvě platné možnosti u otázky o normálním rozdělení); znění otázek nepřebírá.
+- Šest nových dvojic (+12 otázek, celkem 126): kap. 1 úroveň měření při kategorii spojující oba okraje (6, 12); kap. 3 průměr pod mediánem při chvostu vpravo, medián a mezikvartilové rozpětí dvou skupin (27, 34); kap. 5 nezávislost jevů z tabulky (50, 56); kap. 6 chyby I. a II. druhu podle skutečného stavu (64, 72); kap. 10 popis vztahu v bodovém grafu, interval pro *r*, odhad *r* ze čtyř grafů a analýza jen s pořadím (117, 118, 125, 126). Ostatní otázky se přečíslovaly včetně ID; čísla v záznamu níže platí před přečíslováním (46 → 51, 53 → 59, 69 → 77, 81 → 89).
+- Tabulka vztahů má nový řádek o nezávislých jevech. Ze zadání otázek 77 a 89 zmizela věta o násobku směrodatné chyby, která prozrazovala postup; pravidlo „2 místo 1,96“ zůstává v úvodu kapitoly.
+- Grafy kreslí nový `scripts/kapitola_12.R` (modelová data, *r* nastavené přesně: −0,85 a 0,80, −0,40, 0, 0); skript je zapojen do `render-figures.R` a výstupy jsou v `.gitignore`.
+
+**Kontroly:** `check-chapter-12.R` (126 otázek, klíč, odkazy, délky možností, 184 přepočtených hodnot včetně *r* grafů a Fisherových intervalů); kapitola 12 vykreslena s R 4.5.1; `check-html.cjs` nad 37 stránkami (kliknutí na všech 315 možností, oba obrázky s textovou alternativou, matematika na 375 a 360 px); `check-table-layout.cjs`; `check-doc-maps.cjs`; zkušební PDF celé knihy a `check-book-pdf.cjs` (268 řešení, 63 nápověd), strany s obrázkovými otázkami prohlédnuty.
+
+**Nezávislé ověření nových otázek:** agent bez klíče vyřešil šest nových uzavřených otázek shodně s klíčem a jeho odpovědi na šest otevřených odpovídají řešením. Do jeho výpočtů ale nechtěně nahlédl úryvek řešení otázky 56 a); tu měl spočítanou předem. Z jeho připomínek vzešly úpravy: v otázce 72 jsou nová čísla (podíl falešných mezi významnými 36 % místo 6 %), v otázce 56 b) se ptá na příčinu, ne na časové pořadí, v otázce 6 jsou dokončené roky, v otázce 126 vyjmenované koeficienty a v otázce 125 kritérium směru. Druhý agent tipoval odpověď jen z podoby možností: u otázek 27, 50, 64 a 117 se správná možnost dala odvodit, protože ležela na průniku vlastností opakovaných v distraktorech; jejich možnosti byly přepsány. Třetí agent pak u nich nejprve tipoval jen z možností (trefil pouze 117) a poté je vyřešil shodně s klíčem. Podle jeho připomínek dostala otázka 50 v možnosti E nepravdivé tvrzení (dříve byla chybná jen příčinná vazba) a otázka 117 symetrické možnosti (těsný/slabý × lineární/monotónní) a zadání „různě často“; po této úpravě se tipování neopakovalo.
+
+**Omezení:** textová alternativa obou grafů tvar vztahu záměrně neprozrazuje, takže nevidomý student obrázkové otázky 117 a 125 nevyřeší. Tolerance ±0,15 pro odhad *r* není ověřena na studentech. Balíček AI tutora a vydané PDF se nesestavovaly.
+
 <a id="kapitola-12-2026-12-15"></a>
 
 ## 2026-12-15 — Kapitola 12: procvičování před zápočtovým testem

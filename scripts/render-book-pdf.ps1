@@ -32,7 +32,7 @@ try {
     foreach ($chapter in $chapters) {
         $number = '{0:00}' -f $chapter
         # The existing generators are the single source for the chapters' diagrams;
-        # a chapter without figures (practice questions, R94) has no generator.
+        # a chapter without figures has no generator.
         if (-not (Test-Path -LiteralPath "scripts/kapitola_$number.R")) { continue }
         & $rscript --vanilla -e "Sys.setlocale('LC_CTYPE', '.UTF-8'); source('scripts/kapitola_$number.R', encoding='UTF-8')"
         if ($LASTEXITCODE -ne 0) { throw "Figure generation failed for chapter $number." }

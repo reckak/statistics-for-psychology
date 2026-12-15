@@ -27,3 +27,16 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Důvody:** dosavadní cvičení jsou delší a často vyžadují kalkulačku nebo Excel, takže na formát testu nepřipravují. Nové příklady brání tomu, aby student odpovídal podle paměti na výklad. Okamžité vysvětlení chyby bez prozrazení odpovědi vede k dalšímu pokusu.
 
 **Doklad:** autor zadal kapitolu 2026-12-15 včetně formátu, obtížnosti a rozdělení práce podle kapitol. Na otázky zvolil „Podle rozsahu kapitoly“, „Uznat obojí“, „Jen po kapitolách“ a povolil výpočty s kombinačním číslem, pravděpodobností, testy a intervaly, tabulkami četností, variabilitou a korelací. První plán vrátil s požadavkem na nové příklady a interaktivitu, upravený plán schválil téhož dne a doplnil: „druhy otázek (otevřená / uzavřená) by měly vycházet přibližně půl na půl“. Skutečný obsah eviduje [karta kapitoly 12](../kapitoly/12-procvicovani.md#mapa-kapitola-12), provedení a kontroly [autorská historie](../../quarto/README.md#kapitola-12-2026-12-15).
+
+<a id="r94-doplneni-2026-12-15"></a>
+
+### Doplnění R94 — 2026-12-15
+
+**Upřesnění:** kapitola má nově 63 uzavřených a 63 otevřených otázek; šest nových dvojic zachovává poměr napůl v každé kapitole. Pozice správných odpovědí nových uzavřených otázek byly opět vylosovány. Platí dále:
+
+- **Starší testové otázky** ([C10](../zdroje/C10-starsi-testy.md#c10)) smějí sloužit jen jako námět, co ověřovat. Kontext, znění i možnosti jsou vlastní; skutečné testové otázky se do repozitáře nepřebírají.
+- **Obrázkové otázky ke korelaci:** popis vztahu v bodovém grafu (směr, těsnost, lineární, monotónní, nebo nemonotónní tvar) a odhad Pearsonova *r* z grafu s tolerancí ±0,15. Grafy kreslí skript z modelových dat; textová alternativa popisuje osy, ne tvar vztahu, aby neprozradila odpověď.
+- **Tabulka vztahů** obsahuje i podmínku nezávislosti jevů, $P(A\mid B)=P(A)$, ekvivalentně $P(A\cap B)=P(A)\times P(B)$; navazuje na ni dvojice otázek v kapitole 5.
+- **Zadání uzavřené otázky neprozrazuje postup, jehož volbu otázka ověřuje**, například že se interval počítá ze směrodatné chyby.
+
+**Doklad:** autor 2026-12-15 upozornil, že otázka 69 (nyní 77) má „až moc velkou nápovědu“, a požádal o zařazení souboru `starsi_testy.txt` do mapy zdrojů a o posouzení, zda se jeho otázkami „nechat inspirovat pro přidání dalších otázek“; plán se čtyřmi dvojicemi schválil. Během práce doplnil: „zvaž také, jestli do vzorců nepřidat rovnici na ověření závislosti/nezávislosti a jeden navazující příklad“ (na otázku zvolil „Dvojice otázek“) a „U korelací bych také zvážil obrázkové otázky, např popsat vztah na obrázku z hlediska těsnosti, linearity/monotónnosti a směru. nebo odhadnout korelaci z obrázku s nějakou tolerancí.“ Toleranci ±0,15 zvolila tato práce; autor ji výslovně neschvaloval.
