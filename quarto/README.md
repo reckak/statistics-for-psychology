@@ -18,6 +18,8 @@ Na pokyn autora připraveno nové PDF celé knihy k vydání podle
 Má 643 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
 opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
 
+**Vydání:** Na pokyn autora („Můžeš tedy připravit vydání nové pdf verze učebnice?“) bylo PDF téhož dne nahráno do vydání `ucebnice-pdf` (`gh release upload --clobber`, poznámky s `--latest=false`). Zdrojem je `main` po sloučení PR #274 (`fb72af8`); pozdější commit `ed1cfa9` mění jen AI tutora, který v PDF není. Ověřeno: soubor stažený ze stálé adresy z úvodu knihy se shoduje s místním PDF (SHA-256) a nejnovějším vydáním repozitáře zůstává vydání tutora (`tutor-v0.4.2`).
+
 **Opravy převodu a sazby (jen PDF):**
 
 - `render-book-pdf.ps1` pro PDF přepisuje větu o nápovědě v úvodu kapitoly 12. Hledal však znění platné před úpravou téhož dne, a export se proto zastavil. Náhrada nyní odpovídá novému znění.
