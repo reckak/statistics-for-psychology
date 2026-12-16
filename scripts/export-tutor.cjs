@@ -46,7 +46,9 @@ if (!args.includes('--skip-figures')) {
 const webOnly = book.filter(d => !bundled.some(b => b.id === d.id));
 assert.deepEqual(bundled.map(d => d.number), bundled.map((_, i) => i + 1), 'Bundled chapters form the range 1–n');
 const bundledRange = `1–${bundled.length}`;
-const webOnlyRange = webOnly.length ? `${webOnly[0].number}–${webOnly.at(-1).number}` : '';
+// Two chapters read "11 a 12", a longer run "11–13".
+const webOnlyRange = webOnly.length === 2 ? `${webOnly[0].number} a ${webOnly[1].number}` :
+  webOnly.length ? `${webOnly[0].number}–${webOnly.at(-1).number}` : '';
 
 const sourceRevision = run('git', ['rev-parse', 'HEAD']).trim();
 const inputPaths = [...new Set([...documents.map(d => d.source), ...book.map(d => d.source),
@@ -233,7 +235,7 @@ fs.writeFileSync(path.join(stage, 'README.md'), `# Statistika pro psychology –
   `Verze ${version}; autor Karel Rečka.\n\n` +
   'Vyber plugin v ChatGPT a uveď téma a režim: vysvětlení, sokratovské vedení, procvičování nebo zkoušení.\n\n' +
   `Kapitoly ${bundledRange} a tři celé aktuální přehledy jsou přibalené; nemusíš je nahrávat.` +
-  (webOnly.length ? ` Úplné kapitoly ${webOnlyRange} nejsou součástí této verze.` : '') + '\n\n' +
+  (webOnly.length ? ` Úplné kapitoly ${webOnlyRange} nejsou přibalené; najdeš je ve webové učebnici.` : '') + '\n\n' +
   '[Obsah podkladů](skills/statistika-tutor/references/INDEX.md) · ' +
   '[Původ a licence](skills/statistika-tutor/references/LICENCE.md)\n\n' +
   'Instrukce usměrňují jazykový model, nezaručují bezchybnost odpovědí. Zkoušení je formativní nácvik.\n', 'utf8');
