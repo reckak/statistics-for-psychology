@@ -38,8 +38,12 @@ příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
   Nahrávka se nepřegenerovávala; rozdíly eviduje manifest (`post_audio_presentation_edits`).
 - **Webová verze nahrávky.** Pro poslech jsou připravené dvě zkušební verze v mono: 128 kb/s
   (34 MB) a 96 kb/s (25 MB), originál 192 kb/s má 51 MB. Obě mají délku originálu a 47 značek
-  kapitol; jejich časy jsou o 25 ms dřívější. Stránka zatím odkazuje na 96 kb/s.
-  ffmpeg 9.1 nainstalován přes winget.
+  kapitol; jejich časy jsou o 25 ms dřívější. ffmpeg 9.1 nainstalován přes winget. Autor
+  zvolil 96 kb/s (doklad v R96).
+- **Zveřejnění nahrávky.** Vydání `prezentace-audio` vzniklo s `--latest=false`, protože odkazy
+  tutora `releases/latest/download/…` musí dál vést na `tutor-v0.4.3`. Do vydání je nahraná
+  `kapitola_10_korelace_Adam_96k.mp3`. Původní návod tuto volbu neuváděl; doplněna je
+  do [provozního návodu](../docs/provoz/prezentace-s-vykladem.md).
 - **Nové skripty a soubory:**
   - `scripts/prezentace-snimky.ps1`: export 55 snímků do
     `assets/prezentace/kapitola_10/` (PNG 1600 × 900 px, celkem 4,6 MB);
@@ -90,14 +94,22 @@ příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
   úpravách vykreslena znovu.
 - `check-html.cjs` prošel: 38 stránek, 289 řešení, bez chyb.
 - `check-doc-maps.cjs` prošel bez chyb.
+- **Nahrávka ve vydání:**
+  - `gh release view --json tagName` po založení vydání i po nahrání vrací `tutor-v0.4.3`;
+  - soubor stažený z vydání má stejný SHA-256 jako manifest;
+  - GitHub přesměruje na podepsanou adresu, vrátí `application/octet-stream` a na dotaz
+    na rozsah odpoví HTTP 206;
+  - `check-prehravac.cjs --github` prošel v Chromiu i WebKitu;
+  - v náhledu aplikace se z vydání přehrával výklad snímku 14.
+
+  Vypršení podepsané adresy ověřuje jen místní varianta kontroly (s volbou `--github` ji nelze
+  vyvolat).
 
 **Omezení:**
 
-- Nahrávka ještě není ve vydání `prezentace-audio`, takže odkaz na stránce zatím nevede
-  na existující soubor. Datový tok čeká na volbu autora.
-- Streamování ze skutečného vydání (`--github`) zatím neproběhlo.
 - WebKit pro Windows není Safari: chování na iPhonu a v Safari je neověřené.
-- Poslechová kontrola zkušebních verzí neproběhla.
+- Celou webovou verzi nahrávky jsem neposlouchal; ověřené jsou technické údaje (délka,
+  datový tok, značky kapitol) a přehrávání.
 - Kapitoly 1–9 se neporovnávaly.
 
 <a id="tutor-0-4-3"></a>

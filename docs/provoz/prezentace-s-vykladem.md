@@ -60,12 +60,16 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
    soubory nahrávejte či nahrazujte:
 
    ```powershell
-   gh release create prezentace-audio --title "Prezentace s výkladem: nahrávky" --notes "Zvukový výklad ke stránkám části Prezentace s výkladem."
+   gh release create prezentace-audio --title "Prezentace s výkladem: nahrávky" --notes "Zvukový výklad ke stránkám části Prezentace s výkladem." --latest=false --target main
    ```
 
    ```powershell
    gh release upload prezentace-audio presentations/kapitola_10/kapitola_10_korelace_Adam_96k.mp3 --clobber
    ```
+
+   `--latest=false` je nutné ze stejného důvodu jako u [PDF učebnice](pdf.md): odkazy tutora
+   `releases/latest/download/…` musí dál vést na vydání `tutor-v…`. Po založení ověřte, že
+   `gh release view --json tagName` stále vrací štítek tutora.
 
    GitHub soubor podává jako `application/octet-stream` s podporou rozsahů (HTTP 206) přes
    přesměrování na podepsanou adresu, která po čase vyprší; přehrávač to zvládá

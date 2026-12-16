@@ -947,8 +947,10 @@ pilotem je kapitola 10. PDF, balíček AI tutora ani výklad kapitol se nemění
     tuto instrukce a kdy je použít.“
   - „závěrečné procvičování bych tam přece jen nakonec nechal, ale bez audia“.
 - **Schválení:** upravený plán autor schválil téhož dne.
-- **Otevřená volba:** datový tok webové verze kapitoly 10 ještě vybere autor
-  podle poslechu zkušebních verzí.
+- **Volba datového toku, 2026-12-16:** na otázku, kterou ze zkušebních verzí
+  chce na webu a zda ji nahrát do vydání, autor odpověděl „Nahrát 96 kb/s“.
+  Kapitola 10 má proto na webu verzi 96 kb/s a odpověď je zároveň pokynem
+  k jejímu zveřejnění ve vydání `prezentace-audio`.
 
 Provedení a kontroly eviduje
 [autorská historie](../../quarto/README.md#prezentace-s-vykladem-2026-12-16).
