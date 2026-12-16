@@ -336,11 +336,11 @@ const checkData = {
 };
 const index = [`# Obsah podkladů AI tutora`, '', `Verze ${version}; snímek učebnice z ${stamp}.`, '',
   `Student nemusí nahrávat kapitoly ${bundledRange} ani tři přehledy. Načítej potřebný oddíl, nikoli všechny soubory najednou; rozsahy řádků oddílů, zadání a řešení uvádí výukový plán kapitoly.`, '',
-  ...(webOnly.length ? [`Úplné kapitoly ${webOnlyRange} nejsou přibalené. Hesla z těchto kapitol jsou dostupná ve třech přehledech; jejich odkazy na výklad vedou na web.`, ''] : []),
+  ...(webOnly.length ? [`Úplné kapitoly ${webOnlyRange} nejsou přibalené. Hesla, která tyto kapitoly zavádějí, jsou ve třech přehledech; jejich odkazy na výklad vedou na web. Na dotaz k těmto kapitolám uveď adresu z katalogu; tvrzení o jejich obsahu nevydávej za přečtený text učebnice.`, ''] : []),
   '[O učebnici a původu dat](uvod.md) · [Krátká reference](REFERENCE.md) · [Literatura](literatura.md) · [Licence](LICENCE.md)', '',
   '## Výkladové kapitoly', ''];
 index.push('### Katalog celé učebnice', '', '| Kapitola | Dostupnost |', '|---|---|');
-for (const d of chapterEntries) index.push(`| ${d.number}. ${d.title} | ${d.availability === 'bundled' ? `[Úplný text](${d.path}) · [výukový plán](${d.plan})` : `[Webový výklad](${d.web_url}); v balíčku pouze hesla přehledů`} |`);
+for (const d of chapterEntries) index.push(`| ${d.number}. ${d.title} | ${d.availability === 'bundled' ? `[Úplný text](${d.path}) · [výukový plán](${d.plan})` : `[Kapitola na webu](${d.web_url}); úplný text v balíčku není`} |`);
 index.push('', '### Oddíly přibalených kapitol', '');
 for (const d of exported.filter(d => d.kind === 'chapter')) {
   index.push(`### ${d.number}. ${d.title}`, '', `[Celá kapitola](${d.output}) · [Výukový plán](plany/${d.id}.md)`, '');

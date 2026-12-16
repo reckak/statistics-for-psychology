@@ -247,3 +247,32 @@ odpověděl: „Odstranit SVG“.
   a schéma popisuje s adresou stránky učebnice.
 - Adresu samotného obrázku varianty bez souborů neuvádějí; adresa stránky se
   uvádí jednou, celá a v běžné větě.
+
+<a id="r95-tutor-bez-kapitol-11-12"></a>
+
+## R95 — Tutor bez kapitol 11 a 12
+
+**Schváleno 2026-12-16:** autor požádal o nové verze tutorů po drobných
+úpravách kapitol a napsal: „Kapitoly 11 ani 12 bych do tutorů nezahrnoval,
+protože kapitola 11 je plná screenshotů a není součástí zápočtového testu
+a kapitola 12 je sama o sobě procvičováním a je už sama o sobě dosti
+interaktivní.“ Plán vydání 0.4.3 s tímto vymezením schválil.
+
+Rozsah: AI tutor a jeho export; výklad ani rozsah učebnice se nemění.
+Částečně nahrazuje bod 1 [R85](#r85-tutor-kapitoly-obrazky-tempo)
+(„všechny výkladové kapitoly“); ostatní body R85 platí beze změny.
+
+- Balíčky všech tří platforem obsahují úplný text, výukové plány, rejstříky
+  obrázků a data ke grafům kapitol 1–10. Kapitoly 11 (Základy práce s JASP)
+  a 12 (Procvičování před zápočtovým testem) se nepřibalují.
+- Katalog (`INDEX.md`, `KAPITOLY.json`) uvádí i tyto kapitoly, s dostupností
+  „jen na webu“ a s adresou. Přehledy zůstávají celé včetně hesel, která
+  kapitola 11 zavádí; jejich odkazy na výklad vedou na web.
+- Vyřazené kapitoly vyjmenovává seznam `webOnlyChapters` ve skriptech exportu.
+  Další nová kapitola se přibalí automaticky; vyřadit ji lze jen po dohodě
+  s autorem.
+
+Hlavní místa: [provozní návod](../PROVOZ.md#export-ai-tutora) (export
+a kontrola), [stránka učebnice](../../quarto/ai_tutor.qmd) (informace pro
+studenty). Schválení nedokládá vydání ani chování tutora v klientech; výsledky
+patří do autorské historie.

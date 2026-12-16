@@ -96,6 +96,8 @@ Nová hesla [registru](../SLOVNIK.md#kapitola-11): Leveneův test, Clopperův–
 
 **Hranice:** kapitola nepředstavuje bayesovské analýzy, Wilcoxonův a Mannův–Whitneyův test, regresi, rekódování položek, celkové skóry, filtry ani Likert grafy. Z Plot Builderu ukazuje jen bodový graf s jitterem a přímkou; přímku nenazývá regresní a výpočet přímky ani pásu nevykládá. Leveneův a Shapirův–Wilkův test jsou jen doplňkem grafů a o volbě postupu nerozhodují. Další kapitoly mohou předpokládat ovládání JASP v rozsahu této kapitoly, nikoli nové metody.
 
+**AI tutor:** kapitola není součástí balíčku AI tutora ([R95](../rozhodnuti/ai-tutor.md#r95-tutor-bez-kapitol-11-12)); katalog tutora ji uvádí jen s webovou adresou, hesla, která zavádí, zůstávají v přehledech tutora.
+
 <a id="podklady-vyuka-11"></a>
 
 ### Podklady k výuce

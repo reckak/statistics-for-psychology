@@ -12,9 +12,10 @@ claude/statistika-tutor-claude-<verze>.zip a gemini/statistika-tutor-gemini-<ver
 Příkazy, závislosti, kontroly a aktualizace stejného cloudového pluginu jsou
 v [provozním návodu](../../docs/PROVOZ.md#export-ai-tutora).
 
-Hotový plugin obsahuje všechny výkladové kapitoly učebnice (nyní 1–10) včetně
-cvičení a řešení, úvod, literaturu, bez souborů obrázků (ty má jen varianta pro Claude), rejstříky obrázků s daty pro
-překreslení a celé aktuální přehledy
+Hotový plugin obsahuje kapitoly učebnice 1–10 včetně cvičení a řešení; kapitoly
+11 (JASP) a 12 (procvičování) se nepřibalují a katalog na ně odkazuje na webu
+([R95](../../docs/rozhodnuti/ai-tutor.md#r95-tutor-bez-kapitol-11-12)). Dále obsahuje úvod, literaturu, rejstříky obrázků s daty pro překreslení
+(soubory obrázků má jen varianta pro Claude) a celé aktuální přehledy
 (slovníček, značení a vzorce, Excel). Ke každé kapitole vzniká z kapitolové
 karty a struktury textu výukový plán s rozsahy řádků oddílů, zadání a řešení.
 Zdrojový SKILL.md je šablona: export do značky tutor:chapter-menu vloží přesné
