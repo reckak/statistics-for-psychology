@@ -1,11 +1,11 @@
-/* Sidebar: the parts "Interaktivní vizualizace" and "Statistické aplikace" start collapsed.
+/* Sidebar: the parts "Interaktivní vizualizace", "Statistické aplikace" and "Prezentace s výkladem" start collapsed.
    Quarto offers only a global collapse level, which would also fold the chapters. This script
    folds each listed part by its title unless the current page belongs to it; the arrow still opens it
    (Bootstrap collapse). Without JavaScript the parts stay open. Loaded without defer from
    assets/after-body.html, so the sidebar is folded before the first paint. */
 (() => {
   'use strict';
-  const TITLES = ['Interaktivní vizualizace', 'Statistické aplikace'];
+  const TITLES = ['Interaktivní vizualizace', 'Statistické aplikace', 'Prezentace s výkladem'];
   const sidebar = document.getElementById('quarto-sidebar');
   if (!sidebar) return;
   for (const section of sidebar.querySelectorAll('li.sidebar-item-section')) {

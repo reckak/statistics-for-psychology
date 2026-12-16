@@ -48,6 +48,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
         timeout-minutes: 10
       - run: node quarto/_verification/check-html.cjs
+      - run: node scripts/check-prehravac.cjs --kapitola 10
       - run: node scripts/check-table-layout.cjs
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'

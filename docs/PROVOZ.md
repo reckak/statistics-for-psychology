@@ -7,7 +7,7 @@ postupy. Příkazy spouštějte z kořene repozitáře, nikoli ze složky `docs/
 také cesty uvedené v kódu jsou relativní ke kořeni. Pravidla tvorby a volby
 kontrol podle změny určuje [AGENTS.md](../AGENTS.md).
 
-Oddíly o PDF, AI tutorovi, vizualizacích a aplikacích a o obnově sešitů zde
+Oddíly o PDF, AI tutorovi, vizualizacích a aplikacích, prezentacích s výkladem a o obnově sešitů zde
 mají jen stručné shrnutí s odkazem; podrobné návody jsou v samostatných
 souborech složky `docs/provoz/`.
 
@@ -20,6 +20,7 @@ souborech složky `docs/provoz/`.
 - [Export podkladů AI tutora](#export-ai-tutora)
 - [Interaktivní vizualizace](#interaktivni-vizualizace)
 - [Statistické aplikace](#statisticke-aplikace)
+- [Prezentace s výkladem](#prezentace-s-vykladem)
 - [Datasety JASP](#datasety-jasp) a [snímky JASP pro kapitolu 11](#snimky-jasp)
 - [Kontroly dokumentace, HTML a výpočtů](#kontroly-a-github)
 - [Obnova sešitů v Excelu](#obnova-sešitů-a-podkladů-kapitol-17)
@@ -119,6 +120,17 @@ Stránky `quarto/app_<tema>.qmd` počítají ve sdílených modulech `assets/sta
 které proti R ověřují skripty `scripts/app-<tema>.R` a `node scripts/check-stat-lib.mjs`.
 Moduly, závislosti R a obnovu referenčních hodnot popisuje [návod
 k vizualizacím a aplikacím](provoz/vizualizace-a-aplikace.md#statisticke-aplikace).
+
+<a id="prezentace-s-vykladem"></a>
+
+## Prezentace s výkladem
+
+Stránky `quarto/prezentace_NN.qmd` generuje `node scripts/prezentace-prehravac.cjs`
+z obrázků snímků (`scripts/prezentace-snimky.ps1`, PowerPoint), podrobných poznámek
+v DOCX (pandoc) a manifestu nahrávky; přehrávač je `assets/prezentace/prehravac.js`
+a kontroluje ho `node scripts/check-prehravac.cjs`. Převod webové verze MP3 (ffmpeg),
+nahrání do vydání `prezentace-audio` a pořadí kroků popisuje [návod k prezentacím
+s výkladem](provoz/prezentace-s-vykladem.md).
 
 <a id="procvicovani-12"></a>
 

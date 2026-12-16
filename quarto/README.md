@@ -9,6 +9,198 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-s-vykladem-2026-12-16"></a>
+
+## 2026-12-16 — Prezentace s výkladem: snímky, poznámky a nahrávka na webu (pilot kapitola 10)
+
+**Podnět a rozsah.** Autor chtěl studentům, kteří se učí z prezentací, nabídnout snímky s poznámkami
+vedle a zvukový výklad. Schválený rozsah a důvody eviduje
+[R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem); pravidla jsou v novém
+[PREZENTACE_S_VYKLADEM.md](../docs/PREZENTACE_S_VYKLADEM.md) s odkazem v AGENTS.md,
+příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
+
+**Provedení:**
+
+- **Větev:** `codex/infrastructure`, znovu založená z `origin/main`. Plán počítal s
+  `codex/presentations`, ta má ale otevřený rozpracovaný PR #265 s nesouvisejícím obsahem.
+- **Soulad prezentace kapitoly 10 s učebnicí.** Prezentaci a obě podoby poznámek jsem porovnal
+  s kapitolou. Scénář vycházel z verze kapitoly `980eac8`; od té doby ji změnily commity
+  `6f095e3` (rozptyl párových rozdílů) a `1ecde85` (hypotéza permutačního testu). Registr
+  terminologie se od 2026-12-01 v ničem, co se týká kapitoly 10, nezměnil. Upraveno:
+  - heslovité poznámky snímku 5 v PPTX;
+  - poznámky snímku 36 v PPTX i DOCX;
+  - nadpis snímku 33 v PPTX i DOCX: rozpracovaná změna autora („… neznamená dostatečně silná“)
+    dokončena jako „Statisticky významná korelace ještě neznamená dostatečně silnou souvislost“;
+  - drobná necommitovaná změna autora v poznámkách snímku 10 (formátování slova *jitter*)
+    zachována;
+  - PDF export prezentace obnoven.
+
+  Nahrávka se nepřegenerovávala; rozdíly eviduje manifest (`post_audio_presentation_edits`).
+- **Webová verze nahrávky.** Pro poslech jsou připravené dvě zkušební verze v mono: 128 kb/s
+  (34 MB) a 96 kb/s (25 MB), originál 192 kb/s má 51 MB. Obě mají délku originálu a 47 značek
+  kapitol; jejich časy jsou o 25 ms dřívější. ffmpeg 9.1 nainstalován přes winget. Autor
+  zvolil 96 kb/s (doklad v R96).
+- **Zveřejnění nahrávky.** Vydání `prezentace-audio` vzniklo s `--latest=false`, protože odkazy
+  tutora `releases/latest/download/…` musí dál vést na `tutor-v0.4.3`. Do vydání je nahraná
+  `kapitola_10_korelace_Adam_96k.mp3`. Původní návod tuto volbu neuváděl; doplněna je
+  do [provozního návodu](../docs/provoz/prezentace-s-vykladem.md).
+- **Nové skripty a soubory:**
+  - `scripts/prezentace-snimky.ps1`: export 55 snímků do
+    `assets/prezentace/kapitola_10/` (PNG 1600 × 900 px, celkem 4,6 MB);
+  - `scripts/prezentace-prehravac.cjs`: generátor stránky
+    [quarto/prezentace_10.qmd](prezentace_10.qmd);
+  - `assets/prezentace/prehravac.js` a styly v `assets/styles.css`: přehrávač;
+  - `scripts/check-prehravac.cjs`: kontrola přehrávače.
+- **Úpravy existujících souborů:**
+  - nová část „Prezentace s výkladem“ v `_quarto.yml`, mezi zdroje přidán doprovodný sešit
+    cvičení;
+  - `assets/sidebar-collapse.js`: nová část je v nabídce sbalená;
+  - `check-html.cjs`: pět skupin nabídky a zobrazení skrytého snímku před rozbalením řešení;
+  - krok `check-prehravac.cjs` v CI (bez MP3 ověří vše kromě přehrávání).
+- **Vlastnosti stránky:**
+  - snímky 1–47 mají zvukový výklad, procvičování 48–55 je bez zvuku a s řešeními ve sbalených
+    blocích;
+  - organizační pokyny z poznámek jsou vynechané;
+  - poznámky stojí vedle snímku, pokud je přehrávač široký aspoň 880 px; jinak jsou pod ním.
+- **Úpravy během kontrol:**
+  - WebKit při odmítnutém požadavku (HTTP 403) nehlásí chybu a nahrávka se zasekne. Přehrávač
+    proto obnoví zdroj i po 8 s bez postupu a během posunu drží cílovou pozici.
+  - Výběr snímku v osnově přetékal ve WebKitu na mobilu, proto ho nově ořezává popisek.
+  - Obnova zdroje vracela rychlost přehrávání na výchozí; zvolená rychlost se proto nastavuje
+    i jako výchozí.
+  - WebKit načítá nahrávku hned po otevření stránky (nedodrží `preload="none"`). Bez
+    nahrávky proto chybu načtení ohlásí ihned. Testovací server v takovém případě vrací 404
+    a kontrola počká na přepnutí snímku po změně `#snimek-NN`.
+
+**Kontroly:**
+
+- PPTX i DOCX se otevřou v PowerPointu a ve Wordu (Word: 14 stran). Snímek 33 a strana poznámek
+  se snímkem 36 jsem vizuálně zkontroloval.
+- Generátor ověřil obrázky proti PPTX, shodu 55 titulků v PPTX a DOCX a časy 47 snímků.
+  Změněný titulek snímku 33 proti nahrávce ohlásil. `--kontrola` potvrdila, že uložená stránka
+  odpovídá zdrojům.
+- `node scripts/check-prehravac.cjs --kapitola 10 --prohlizece chromium,webkit` s místní
+  96kb/s verzí prošel v Chromiu i WebKitu. Ověřil:
+  - synchronizaci, tlačítka, osnovu, posun o 10 s, rychlost a klávesnici;
+  - procvičování a událost `prez-zobraz`;
+  - konec nahrávky a obnovu po HTTP 403;
+  - uloženou pozici a `#snimek-07`;
+  - rozložení vedle sebe při 1440 px a pod sebou při 375 px bez přetečení.
+
+  Bez místní MP3 kontrola prošla v obou prohlížečích také (v CI běží v Chromiu). Úplná
+  kontrola s nahrávkou prošla po posledních úpravách dvakrát po sobě.
+- Rozložení jsem prohlédl v náhledu při 1024, 1440 a 375 px.
+- Celá kniha je vykreslená s R 4.5.1 bez varování; stránka přehrávače byla po posledních
+  úpravách vykreslena znovu.
+- `check-html.cjs` prošel: 38 stránek, 289 řešení, bez chyb.
+- `check-doc-maps.cjs` prošel bez chyb.
+- **Nahrávka ve vydání:**
+  - `gh release view --json tagName` po založení vydání i po nahrání vrací `tutor-v0.4.3`;
+  - soubor stažený z vydání má stejný SHA-256 jako manifest;
+  - GitHub přesměruje na podepsanou adresu, vrátí `application/octet-stream` a na dotaz
+    na rozsah odpoví HTTP 206;
+  - `check-prehravac.cjs --github` prošel v Chromiu i WebKitu;
+  - v náhledu aplikace se z vydání přehrával výklad snímku 14.
+
+  Vypršení podepsané adresy ověřuje jen místní varianta kontroly (s volbou `--github` ji nelze
+  vyvolat).
+
+**Úpravy po připomínkách autora** (doklad v
+[upřesnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-upresneni-2026-12-16)):
+
+- **Rozložení.** Přehrávač přetékal až k pravému okraji okna (`column-screen-inset-right`),
+  takže stránka nebyla na středu. Stránka má nově v hlavičce `grid: body-width: 1200px`
+  (Quarto pro ni sestaví vlastní styly, ostatní stránky se nemění) a přehrávač zůstává
+  v hlavním sloupci. Úvodní text drží šířku 47rem. Na celé obrazovce se šířka obsahu řídí
+  výškou okna, aby se snímek vešel celý (při 2000 × 1130 px má snímek 1227 × 691 px,
+  dříve asi 670 px na šířku).
+- **Otázky k zamyšlení.** Generátor rozdělí 41 odrážek „Otázka k zamyšlení“ na otázku
+  a odpověď skrytou v `<details>` „Zobrazit odpověď“ (funguje i bez JavaScriptu). Tvar,
+  který nejde rozdělit, generátor odmítne.
+- **Rychlost.** Místo nabídky šesti hodnot je posuvník 0,75–2× s krokem 0,05 a údajem
+  o rychlosti.
+- **Nahrávka bez oznámení snímků.** Nový skript `scripts/prezentace-web-audio.cjs` vytváří
+  webovou verzi z originálu: vystřihne 47 oznámení „Snímek …“ a na snímku 1 i větu
+  „Otevřete si prezentaci … postupujte podle čísel snímků.“, celkem 83,5 s. Nahrávka má
+  nově 33:47 a 24,3 MB. Časy snímků přepočítá do manifestu (`web_audio.chapter_starts`)
+  i do značek kapitol. Volba `--web-audio` generátoru stránky tím zanikla.
+  - **Nepřesné časy snímků v manifestu.** Pocházejí z časování slov a v každé ze tří částí
+    syntézy se posouvají: skutečný nástup oznámení je až o 0,35 s dřív a čas může padnout
+    doprostřed slova „Snímek“. Skript proto nástup hledá zpětně k nejbližší pauze.
+  - **Spoje částí syntézy.** Na začátku druhé a třetí části (snímky 20 a 35) je před
+    oznámením jen asi 0,16 s ticha a cvaknutí. Záblesky kratší než 30 ms skript bere jako
+    ticho a pauzu na přechodu snímků doplní z pauzy za oznámením na nejméně 0,6 s
+    (výsledek 0,53–1,06 s, medián 0,60 s; 0,09 s na úplném začátku nahrávky).
+  - **Snímek 28.** Za „Snímek dvacet osm.“ hlas zastavil jen na 0,18 s a oznámení splynulo
+    s výkladem. Skript ho rozdělil v pauze, po které délka nejlépe odpovídá odhadu.
+- **Přehrávač ve WebKitu.** Při odmítnutém požadavku (403) WebKit posun někdy tiše zruší
+  a hraje dál ze staré pozice (při kontrole jednou ze dvou běhů). Přehrávač nově ověří,
+  že vlastní posun skončil v cíli, jinak obnoví zdroj a posune se znovu. Posun zvenčí
+  (ovládání systému, klávesy médií) nehlídá. První verze kontroly ho omylem vracela,
+  což odhalil krok testu s přímým posunem.
+- **Sdílená kontrola webu.** `check-html.cjs` vyžaduje hlavní sloupec uprostřed okna. Stránka
+  s přehrávačem nemá pravý sloupec obsahu, proto se u ní ověřuje, že na středu je dvojice
+  nabídka + hlavní sloupec (mezera vpravo je navíc jen o okraj sloupce, 25 px). Při šířkách
+  1200–1440 px je hlavní sloupec užší než 1200 px a mezery jsou 26 a 51 px.
+
+**Kontroly úprav:**
+
+- Délka každého vystřiženého úseku odpovídá odhadu z počtu slabik a tempa řeči snímku.
+  Oznámení čte hlas 1,30× pomaleji než výklad; po tomto přepočtu je poměr 0,73–1,24. Věta
+  ze snímku 1 trvá 5,53 s při odhadu 6,21 s.
+- Nezávislá spektrální kontrola (24 pásem, DTW, šablona z jednoho oznámení): všech 47
+  vystřižených úseků začíná stejným slovem (vzdálenost 0–2,52). Žádný ponechaný začátek
+  výkladu mu neodpovídá (4,06–6,85).
+- Výsledek zkontroloval sám skript: délka, mono, 47 značek kapitol, součet střihů a že každý
+  střih leží v tichu pod −70 dBFS.
+- Celá kniha vykreslená znovu bez varování. `check-html.cjs` prošel: 38 stránek, bez chyb.
+  `check-doc-maps.cjs` prošel a `--kontrola` generátoru také.
+- `check-prehravac.cjs` s upravenou nahrávkou prošel v Chromiu i WebKitu třikrát po sobě.
+  Nově ověřuje:
+  - skryté odpovědi u všech otázek k zamyšlení; rozbalení kliknutím a mezerníkem, který
+    přitom nespustí nahrávku;
+  - posuvník rychlosti (šipka změní rychlost o 0,05, ne snímek) a zachování rychlosti
+    po obnově zdroje;
+  - středění při šířce 2400 px.
+
+  Bez místní MP3 prošel v obou prohlížečích.
+- Celá obrazovka v Chromiu: snímek 1227 × 691 px při 2000 × 1130, 823 × 464 px při
+  1366 × 768, bez posouvání. Rozvržení jsem prohlédl v náhledu při 2000 px.
+
+**Omezení:**
+
+- WebKit pro Windows není Safari: chování na iPhonu a v Safari je neověřené.
+- Celou webovou verzi nahrávky jsem neposlouchal; ověřené jsou technické údaje (délka,
+  datový tok, značky kapitol) a přehrávání. Místa střihu jsou pro autora v ukázce
+  `tmp/prezentace-audio/kapitola_10_prechody.mp3` (47 přechodů, 4 min).
+- Kapitoly 1–9 se neporovnávaly.
+
+**Synchronizace snímků (2026-12-17, po připomínce autora):** autor při zkoušce stránky slyšel
+výklad předchozího snímku, když už byl zobrazen další.
+
+- **Příčina:** stránka přehrává soubor ze vydání `prezentace-audio`, kde je dosud předchozí
+  verze s oznámeními snímků (2110,56 s). Časy snímků na stránce platí pro upravenou verzi
+  (2027,03 s). Se starou verzí se proto každý snímek zobrazí dřív: snímek 2 o 7,6 s,
+  snímek 10 o 18,4 s, snímek 30 o 50,3 s a snímek 47 o 81,9 s. Délku přehrávaného souboru
+  jsem ověřil v náhledu stránky.
+- **Ověření upravené verze:** soubor určený k nahrání (SHA-256 `0372290d…`) jsem dekódoval
+  a u každé změny snímku 2–47 vyhledal vzájemnou korelací, odkud pochází zvuk 2,5 s před
+  časem snímku a 2,5 s po něm. Před změnou je to vždy konec výkladu před oznámením
+  „Snímek N“ v originále, po změně výklad hned za ním, s odchylkou pod 1 ms (korelace aspoň
+  0,996). Výklad předchozího snímku končí 0,16–1,03 s před změnou snímku (medián 0,45 s),
+  nový začne 0,03–0,44 s po ní (medián 0,14 s).
+- **Pojistka v přehrávači:** liší-li se délka načtené nahrávky od délky, pro kterou je stránka
+  vytvořena, o víc než 2 s, přehrávač zobrazí varování, že se snímky nemusí přepínat současně
+  s výkladem. `check-prehravac.cjs` ověřuje shodu délky (s `--github` tedy verzi ve vydání)
+  a zobrazení varování u stránky s jinou délkou.
+- **Kontroly:** `check-prehravac.cjs` s místní nahrávkou prošel v Chromiu i WebKitu.
+  S `--github` podle očekávání selže na délce 2110,56 s místo 2027,03 s, dokud se upravená
+  verze nenahraje. Varování jsem prohlédl v náhledu se starou nahrávkou z vydání.
+- **Zveřejnění (2026-12-17, pokyn autora „Nahrát“):** upravená verze nahrazuje ve vydání
+  `prezentace-audio` předchozí (`gh release upload … --clobber`). Stažený soubor má
+  SHA-256 `0372290d…` a 24 332 295 B, požadavek na rozsah vrací 206 a nejnovějším vydáním
+  zůstává `tutor-v0.4.3`. `check-prehravac.cjs --github` prošel v Chromiu i WebKitu.
+
 <a id="tutor-0-4-3"></a>
 
 ## 2026-12-16 — AI tutoři 0.4.3: aktuální kapitoly 1–10 bez kapitol 11 a 12

@@ -69,10 +69,10 @@ PDF celé učebnice (od 2026-11-14, [R80](rozhodnuti/postupy-a-dokumentace.md#r8
 Za [úvodem](../index.qmd) je
 nečíslovaná stránka [AI tutor: stažení a instalace](../quarto/ai_tutor.qmd)
 (od 2026-11-14, [R79](rozhodnuti/ai-tutor.md#r79-vydani-tutora-na-githubu));
-nejde o výklad učiva. Následuje deset výkladových kapitol; za nimi jsou části „Interaktivní vizualizace“
-a „Statistické aplikace“, potom [literatura](../quarto/literatura.qmd) a tři výše uvedené přehledy
+nejde o výklad učiva. Následuje deset výkladových kapitol; za nimi jsou části „Interaktivní vizualizace“,
+„Statistické aplikace“ a „Prezentace s výkladem“, potom [literatura](../quarto/literatura.qmd) a tři výše uvedené přehledy
 v pořadí slovníček → značení a vzorce → Excel. Nové výkladové kapitoly
-patří před vizualizace, aplikace, literaturu a přehledy.
+patří před vizualizace, aplikace, prezentace, literaturu a přehledy.
 
 **Interaktivní vizualizace od 2026-11-05** ([R65](rozhodnuti/vizualizace-a-aplikace.md#r65-interaktivni-vizualizace)):
 jedna stránka na vizualizaci, nikoli na kapitolu. Vizualizace doplňují
@@ -123,6 +123,13 @@ a doplňkovým přesným intervalem podle Agrestiho a Mina
 párovými daty, Cohenovým *d* s intervaly a diagnostikou normality
 ([karta 7](kapitoly/07-interval-t-test-ekvivalence.md#aplikace-07)); další aplikace
 se schvalují samostatně ([plán](kapitoly/plan-pokracovani.md#plan-aplikace)).
+
+**Prezentace s výkladem od 2026-12-16** ([R96](rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+jedna stránka na kapitolu se snímky prezentace, podrobnými poznámkami a zvukovým výkladem
+synchronizovaným se snímky; závěrečné procvičování prezentace je bez zvuku a s řešeními
+ve sbalených blocích. Stránky nezavádějí nové pojmy a nejsou samostatným procvičením ve smyslu
+této mapy. Pilotem je [kapitola 10](../quarto/prezentace_10.qmd)
+([karta](kapitoly/10-korelace.md#prezentace-10)); další kapitoly vznikají jen na vyžádání.
 Čísla v této mapě
 jsou autorské orientační údaje; studentské křížové odkazy nadále používají
 stabilní identifikátory Quarta.
