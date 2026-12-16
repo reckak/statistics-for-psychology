@@ -17,6 +17,23 @@
 #show figure.where(kind: "quarto-float-tbl"): it => context {
   if measure(it, width: 170mm).height > 9cm { set block(breakable: true); it } else { it }
 }
+// A longer table that breaks keeps its first two and last two body rows on one page.
+#show table: it => if type(it.stroke) == function { it } else { pdf-table(it, keep: true) }
+// book.lua passes a table followed by its note. A short table and its note move to
+// the next page together. In a longer one the note becomes the table's last row,
+// kept with the last two body rows; the note is as wide as the table, which the
+// note must not widen when the columns take their natural width.
+#let pdf-noted-table(body, note) = context {
+  if measure({ body; note }, width: 170mm).height <= 9cm {
+    block(breakable: false, { body; note })
+  } else {
+    show table: it => if type(it.stroke) == function { it } else {
+      let width = measure(pdf-table(it), width: 170mm).width
+      pdf-table(it, keep: true, note: if width < 169mm { block(width: width, note) } else { note })
+    }
+    body
+  }
+}
 // Chapter and section titles are not hyphenated.
 #show heading: set text(hyphenate: false)
 

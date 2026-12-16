@@ -126,6 +126,28 @@ local function narrow_number_column(tbl)
   return tbl
 end
 
+-- A table note follows its table in the same block list, or directly follows the
+-- Div holding the table. pdf-noted-table (book-page.typ) keeps the two on one page.
+local function ends_with_table(block)
+  if block.t == 'Table' then return true end
+  return block.t == 'Div' and #block.content > 0 and ends_with_table(block.content[#block.content])
+end
+
+local function keep_table_notes(blocks)
+  local out, changed = pandoc.List(), false
+  for _, block in ipairs(blocks) do
+    local previous = out[#out]
+    if block.t == 'Div' and block.classes:includes('table-note') and previous and ends_with_table(previous) then
+      out[#out] = raw('#pdf-noted-table[')
+      out:extend({previous, raw(']['), block, raw(']')})
+      changed = true
+    else
+      out:insert(block)
+    end
+  end
+  if changed then return out end
+end
+
 -- A reference table written as raw HTML becomes a native Pandoc table.
 local function reference_table(html)
   local id = html:match('<table id="([^"]+)"')
@@ -295,6 +317,8 @@ function Pandoc(doc)
       end
     end
   })
+
+  doc = doc:walk({ Blocks = keep_table_notes })
 
   -- Every identifier present in the PDF; links elsewhere go to the public web.
   local ids = {}

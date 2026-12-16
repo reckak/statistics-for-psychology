@@ -107,7 +107,7 @@ Z kořene projektu v PowerShellu spusťte:
 Platí stejné závislosti, parametry `-QuartoPath` a `-RscriptPath` a zákaz
 přesměrování výstupu jako u PDF jednotlivé kapitoly. Výsledek je
 `output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 2026-12-16
-653 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
+650 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
 uvedené v `book.chapters` v `_quarto.yml` (nyní 1–12; nová kapitola se
 přidá sama), literaturu, slovníček, přehled značení a přehled funkcí Excelu.
 Řešení cvičení jsou vždy v oddílu „Řešení cvičení“ na konci své kapitoly,
@@ -147,7 +147,15 @@ hlásil varování a kotvu zahodil.
 
 Popisek tabulky drží se začátkem tabulky (`sticky` v `layout.typ`). Tabulka nižší
 než 9 cm se v souhrnném PDF nedělí a celá přejde na další stranu; vyšší tabulky
-pokračují s opakovaným záhlavím (`book-page.typ`). Nadpisy se nedělí.
+pokračují s opakovaným záhlavím a silnou linkou pod ním (`book-page.typ`).
+Dělená tabulka nechá na každé straně aspoň dva řádky: první dva a poslední dva
+řádky těla drží pohromadě prázdná nedělitelná buňka přes ně v přidaném sloupci
+nulové šířky (`pdf-table` v `layout.typ`; jen tabulky bez sloučených buněk).
+Útržek na konci strany zůstává otevřený; silná linka tabulku uzavře až na její
+poslední straně. Poznámku (`table-note`) za tabulkou spojí `book.lua`
+s tabulkou (`pdf-noted-table` v `book-page.typ`): tabulka s poznámkou nižší
+než 9 cm se nedělí, u vyšší se poznámka stane posledním řádkem tabulky
+a zůstane s posledními dvěma řádky; je pak široká jako tabulka. Nadpisy se nedělí.
 
 Nastavení je v `scripts/pdf/book.yml`, `book.lua` (rozdělení na kapitoly,
 přesun řešení, převod HTML přehledů na tabulky, odkazy) a `book-page.typ`

@@ -15,7 +15,7 @@ Původní adresy přesunutých záznamů zachovává [rejstřík na konci soubor
 
 Na pokyn autora připraveno nové PDF celé knihy k vydání podle
 [R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-pdf-cele-ucebnice). Poprvé obsahuje kapitoly 11 a 12.
-Má 649 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
+Má 650 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
 opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
 
 **Opravy převodu a sazby (jen PDF):**
@@ -28,6 +28,12 @@ opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisu
 - Typst četl „1. “ na začátku nadpisu nebo buňky tabulky jako číslovaný seznam. Týkalo se to 526 nadpisů cvičení a otázek a 7 buněk, např. „1. kvartil“ v tabulce 12.1 s převislým odsazením. `typography.lua` tečku escapuje a nově také váže číslo se znakem % a součin typu 2 × 2 (dříve se lámalo „95 / %“).
 - Quarto čte ID bloku jako typ a označení křížového odkazu. U připomínky `rozsireni-rozptyl-rozdilu` v kapitole 10 proto při převodu do PDF varovalo o neznámém typu a kotvu zahodilo; na webu varování nevzniká. `book.lua` takové ID přesouvá na obalový blok, takže kotva zůstane a varování zmizí.
 - Nadpisy se nedělí; název kapitoly 9 se dělil „souvi-/slosti“. Tabulka 11.14 má šířky sloupců pro PDF, protože vzorec poměru šancí přesahoval okraj o 7 pt. Nepojmenovaný první sloupec s čísly značek v tabulkách kapitoly 11 zabíral čtvrtinu šířky; nyní má 6 %.
+- Dělené tabulky (na pokyn autora, doplněno téhož dne):
+  - Na poslední straně zůstával jediný řádek u tabulek 6.10, 6.24, 9.8, 10.2 a u slovníčku a přehledu značení. Na první straně zůstával jediný řádek u tabulek 7.5, 11.8 a 11.17. Nyní drží první dva a poslední dva řádky těla pohromadě prázdná nedělitelná buňka přes ně v přidaném sloupci nulové šířky (`pdf-table` v `layout.typ`).
+  - Poznámka byla samostatný blok za tabulkou a mohla přejít na další stranu bez ní. `book.lua` ji nyní předá spolu s tabulkou funkci `pdf-noted-table`. Tabulka s poznámkou nižší než 9 cm se nedělí. U vyšší je poznámka posledním řádkem tabulky, drží s posledními dvěma řádky a je široká jako tabulka.
+  - Pod záhlavím opakovaným na další straně byla jen slabá šedá linka místo silné (64 pokračovacích stran). Záhlaví nyní nese silnou linku samo.
+  - Typst uzavírá každý útržek dělené tabulky linkou, kterou tabulka končí. Útržek s poznámkou by proto zůstal otevřený a ostatní ne. Silnou závěrečnou linku proto nese horní okraj posledního řádku: poznámky, nebo prázdného řádku nulové výšky. Útržky na konci strany jsou tak jednotně otevřené.
+  - Úprava `layout.typ` se týká i PDF kapitol, tam ale jen silné linky pod opakovaným záhlavím. Vázání řádků a poznámky zapíná jen souhrnné PDF.
 
 **Opravy obsahu (projeví se i na webu):**
 
@@ -50,12 +56,34 @@ Vlastní kontroly PDF v PyMuPDF (skripty se neuchovávají):
 Náhledy všech stran prvního sestavení (653 stran) prošli čtyři pomocní agenti a podezřelá místa ověřili ve 110 dpi. Po opravách byly vizuálně
 zkontrolovány změněné strany, tj. přehledy, tabulky přesunuté celé na další stranu a obrázek 9.10. Stránky přehledů a kapitoly 12 byly vykresleny pro web a matematika v opravených buňkách ověřena.
 
+Po úpravě dělených tabulek bylo PDF sestaveno znovu (650 stran). Všechny uvedené kontroly prošly se stejným výsledkem.
+Kontrola linek tabulek v PyMuPDF hledá útržky tabulek a jejich návaznost přes stranu. Výsledek:
+
+| Nález | Předchozí sestavení | Nové sestavení |
+|---|---|---|
+| Dělených tabulek | 21 | 20 |
+| Jediný řádek na poslední straně | 6 | 0 |
+| Jediný řádek na první straně | 3 | 0 |
+| Slabá linka pod opakovaným záhlavím | 64 | 0 |
+| Poznámka mimo stranu konce tabulky | 0 | 0 |
+
+V předchozím sestavení byla odtržená poznámka nulová jen náhodou. Před úpravou proto proběhl zátěžový test v Typstu: 90 tabulek začínajících po 9 pt níže na straně. Dosavadní sazba v něm dala 4 osamocené poslední řádky, 4 osamocené první řádky a 3 odtržené poznámky, nová žádné. Vizuálně byly zkontrolovány strany tabulek 1.1, 6.10, 7.5, 9.3, 9.8, 10.2, 11.8, 11.17 a 12.1 a konce slovníčku a přehledu značení.
+
+**Volné místo na stranách** (porovnání s předchozím sestavením, strany párované podle textu na konci strany a na začátku další):
+
+- Stran s více než 30 % prázdné sazební plochy je 50, dříve 48.
+- Strana 341 (33 %) vznikla tak, že tabulka 9.8 nechává na další straně dva řádky místo jednoho. Následující tabulka 9.9 s poznámkou se o tento řádek nevejde a celá přejde na další stranu.
+- Posun se nese do konce kapitoly 9. Poslední cvičení (15) se nevešlo na stranu 360, a strana 361 před zlomem na řešení je proto zaplněná jen ze 14 %.
+- Obdobně prázdné poslední strany cvičení před „Řešením cvičení“ už předtím byly v kapitolách 2, 4, 7 a 11 (64–80 % prázdné plochy).
+- Jiná strana se o 10 a více procentních bodů nevyprázdnila.
+
 **Omezení a neřešené nálezy:**
 
 - Výřez snímku na obrázku 11.30 zasahuje do popisku osy „Theoretical quantiles“. Oprava vyžaduje nový snímek z JASP.
-- Poznámka pod tabulkou 9.8 může přejít na další stranu bez tabulky. Poslední řádek nebo konec řádku dlouhé tabulky může zůstat sám pod opakovaným záhlavím (např. tab. 6.10, poslední řádek přehledu značení).
+- Strana 361 (konec cvičení kapitoly 9) je téměř prázdná, viz výše. Řešení začínají vždy na nové straně (`#pagebreak()` v `book.lua`); tuto volbu úprava nemění.
+- Vázání řádků a poznámky potřebuje tabulku bez sloučených buněk; v knize žádná tabulka sloučené buňky nemá. Tabulka se sloučenými buňkami by se dělila jako dosud.
 - Některé zarovnané řádky končí o 2–3 mm dříve. Velké snímky výstupu JASP (obr. 11.28, 11.43, 11.53, 11.58) mají v tisku drobné písmo.
-- PDF jednotlivých kapitol se znovu nesestavovala. Změny ve `layout.typ` a `typography.lua` se jich týkají, ale ověřil je jen převodní test `check-pdf-typography.cjs`.
+- PDF jednotlivých kapitol se znovu nesestavovala. Změny ve `layout.typ` a `typography.lua` se jich týkají. Ověřil je jen převodní test `check-pdf-typography.cjs` a překlad vzorového dokumentu s rozvržením kapitol v Typstu.
 
 <a id="hypoteza-permutace-2026-12-16"></a>
 
