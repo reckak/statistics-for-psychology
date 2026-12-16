@@ -556,6 +556,22 @@ pokynu autora se neupravil [postup živé ukázky](../presentations/kapitola_11/
 uvádí dřívější popisky „kladné“ a „záporné“ a neobsahuje sloupcový graf ani Plot Builder. Balíček AI tutora
 a PDF kapitoly se nesestavovaly.
 
+## 2026-12-13 — Kontrola seminárního projektu před odevzdáním
+
+[Samostatný dokument pro studenty](../presentations/seminarni_projekt/Kontrola_seminarniho_projektu_pred_odevzdanim.docx)
+obsahuje dvě strany kontrolních otázek a doporučený prompt pro kontrolu prezentace či posteru.
+Vychází ze zadání z úvodního cvičení a z následného upřesnění požadavků na statistické
+výsledky. Český zápis podle APA 7 odpovídá ukázkám v kapitolách 3 a 10.
+
+V desktopovém Wordu jsme ověřili tři strany A4, zaškrtnutí i zrušení zaškrtnutí
+všech 38 políček a souvislý výběr promptu s osmi body na poslední straně.
+Vizuálně jsme zkontrolovali všechny tři strany po exportu z Wordu.
+Odezvu modelů na studentské práce jsme netestovali.
+
+V doplnění z téhož dne jsme v seznamu i promptu upřesnili výpočet řádkových
+procent při porovnání skupin v kontingenčních tabulkách a sloupcových grafech.
+Kontroly ve Wordu a vizuální kontrolu všech tří stran jsme zopakovali.
+
 <a id="kontrola-pisma-r-4-6"></a>
 
 ## 2026-12-11 — Srovnání R 4.5.1 a R 4.6.2, přísnější kontrola písma grafů
