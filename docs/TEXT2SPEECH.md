@@ -204,7 +204,8 @@ a před generováním doprovodného audia. Platí společně s
   pravidla repozitáře: generované MP3 se necommitují. Uložení a předání
   přizpůsob prostředí a zadání; scénář a manifest musí zůstat dohledatelné
   pro pozdější opravu. Webovou publikaci ani vložení do prezentace
-  neprováděj automaticky.
+  neprováděj automaticky; webovou verzi nahrávky a její zveřejnění upravuje
+  [PREZENTACE_S_VYKLADEM.md](PREZENTACE_S_VYKLADEM.md).
 - Uživatel dostane hlavně jeden odkaz ke stažení finálního MP3, skutečnou
   délku, rozsah snímků a podstatná omezení ověření. Scénář přilož podle
   zadání. Dílčí soubory nepředkládej jako hlavní výsledek. Dokončení

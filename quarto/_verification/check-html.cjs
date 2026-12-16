@@ -634,6 +634,8 @@ const server = http.createServer((req, res) => {
       if (file === 'quarto/kapitola_01.html') assert.equal(await solutions.count(), 9, 'All nine exercises must have a solution');
       for (let i = 0; i < await solutions.count(); i++) {
         const item = solutions.nth(i);
+        // A presentation page shows one slide at a time; the event shows the slide with this solution (assets/prezentace/prehravac.js).
+        await item.evaluate(e => e.closest('.prez-snimek') && e.dispatchEvent(new CustomEvent('prez-zobraz', { bubbles: true })));
         const toggle = item.locator('[data-bs-toggle="collapse"]');
         const body = item.locator('.callout-collapse');
         assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
@@ -815,17 +817,19 @@ const server = http.createServer((req, res) => {
     await page.goto(base+'quarto/kapitola_02.html',{waitUntil:'networkidle'});
     const sidebar=page.locator('#quarto-sidebar');
     const groups=sidebar.locator('.sidebar-item-section');
-    assert.equal(await groups.count(),4,'Four sidebar groups');
+    assert.equal(await groups.count(),5,'Five sidebar groups');
     assert.match(await groups.nth(0).innerText(),/Výkladové kapitoly/);
     assert.match(await groups.nth(1).innerText(),/Interaktivní vizualizace/);
     assert.match(await groups.nth(2).innerText(),/Statistické aplikace/);
-    assert.match(await groups.nth(3).innerText(),/Literatura a přehledy/);
+    assert.match(await groups.nth(3).innerText(),/Prezentace s výkladem/);
+    assert.match(await groups.nth(4).innerText(),/Literatura a přehledy/);
     assert.equal(await groups.nth(0).locator('a.sidebar-item-text[href]').count(),12);
     assert.deepEqual((await groups.nth(1).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Co s rozdělením udělá posun a změna jednotek','Plochy pod normální křivkou','Co znamená pozitivní výsledek testu','Pravděpodobnost počtu úspěchů','Výběrové rozdělení průměru','Na čem závisí statistická síla','Jak se t-rozdělení liší od normovaného normálního','Jak často interval spolehlivosti zachytí populační průměr','Jak spolu souvisí interval spolehlivosti a p-hodnota','Kdy párování zpřesní odhad průměrného rozdílu','Co znamená rozdíl o d směrodatných odchylek','Co prozradí dva intervaly vedle sebe o rozdílu průměrů','Proč odhadujeme podíl Wilsonovým intervalem','Jak daleko je tabulka četností od nezávislosti','Co říkají rozdíl podílů, poměr rizik a poměr šancí o téže tabulce','Jak tvar mraku bodů souvisí s korelačním koeficientem']);
     assert.deepEqual((await groups.nth(2).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Test jednoho podílu','Test dvou podílů','Test jednoho průměru']);
-    assert.equal(await groups.nth(3).locator('a.sidebar-item-text[href]').count(),4);
+    assert.deepEqual((await groups.nth(3).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Kapitola 10: Korelace']);
+    assert.equal(await groups.nth(4).locator('a.sidebar-item-text[href]').count(),4);
     assert.equal(await sidebar.locator('.sidebar-menu-container > ul > li').first().innerText(),'O učebnici');
-    assert.deepEqual((await groups.nth(3).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Literatura','Slovníček pojmů','Matematické a statistické značení a vzorce','Užitečné funkce Excelu']);
+    assert.deepEqual((await groups.nth(4).locator('a.sidebar-item-text[href]').allTextContents()).map(s=>s.trim()),['Literatura','Slovníček pojmů','Matematické a statistické značení a vzorce','Užitečné funkce Excelu']);
     // The part with visualizations starts collapsed outside its own pages (assets/sidebar-collapse.js) and opens from the keyboard.
     const vizToggle=groups.nth(1).locator('.sidebar-item-text[data-bs-toggle="collapse"]').first();
     const vizList=groups.nth(1).locator('ul.sidebar-section');
@@ -834,7 +838,10 @@ const server = http.createServer((req, res) => {
     // The part with statistical apps also starts collapsed outside its own pages.
     assert.equal(await groups.nth(2).locator('.sidebar-item-text[data-bs-toggle="collapse"]').first().getAttribute('aria-expanded'),'false','Statistical apps start collapsed in the sidebar');
     assert.equal(await groups.nth(2).locator('ul.sidebar-section').isVisible(),false,'Collapsed statistical apps are hidden');
-    for (const i of [0,3]) assert.equal(await groups.nth(i).locator('ul.sidebar-section').isVisible(),true,'Other sidebar groups stay open');
+    // So does the part with presentations (R96).
+    assert.equal(await groups.nth(3).locator('.sidebar-item-text[data-bs-toggle="collapse"]').first().getAttribute('aria-expanded'),'false','Presentations start collapsed in the sidebar');
+    assert.equal(await groups.nth(3).locator('ul.sidebar-section').isVisible(),false,'Collapsed presentations are hidden');
+    for (const i of [0,4]) assert.equal(await groups.nth(i).locator('ul.sidebar-section').isVisible(),true,'Other sidebar groups stay open');
     await vizToggle.focus();await page.keyboard.press('Enter');await vizList.waitFor({state:'visible'});
     await page.waitForTimeout(350);
     assert.equal(await vizToggle.getAttribute('aria-expanded'),'true');
@@ -842,6 +849,10 @@ const server = http.createServer((req, res) => {
     await appToggle.focus();await page.keyboard.press('Enter');await groups.nth(2).locator('ul.sidebar-section').waitFor({state:'visible'});
     await page.waitForTimeout(350);
     assert.equal(await appToggle.getAttribute('aria-expanded'),'true');
+    const prezToggle=groups.nth(3).locator('.sidebar-item-text[data-bs-toggle="collapse"]').first();
+    await prezToggle.focus();await page.keyboard.press('Enter');await groups.nth(3).locator('ul.sidebar-section').waitFor({state:'visible'});
+    await page.waitForTimeout(350);
+    assert.equal(await prezToggle.getAttribute('aria-expanded'),'true');
     for (const group of await groups.all()) {
       const toggle=group.locator('.sidebar-item-text[data-bs-toggle="collapse"]').first();
       const body=group.locator('ul.sidebar-section');
@@ -857,7 +868,7 @@ const server = http.createServer((req, res) => {
     await page.setViewportSize({width:390,height:844});
     await page.locator('header .quarto-btn-toggle').click();
     await sidebar.waitFor({state:'visible'});
-    const mobileGroup=groups.nth(3);
+    const mobileGroup=groups.nth(4);
     const mobileToggle=mobileGroup.locator('.sidebar-item-text[data-bs-toggle="collapse"]').first();
     await mobileToggle.click();await mobileGroup.locator('ul').waitFor({state:'hidden'});
     await mobileToggle.click();await mobileGroup.locator('ul').waitFor({state:'visible'});

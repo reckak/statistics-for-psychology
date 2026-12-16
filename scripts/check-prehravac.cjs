@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+/* Kontrola stránek „Prezentace s výkladem“ (R96, docs/PREZENTACE_S_VYKLADEM.md) ve vykresleném webu.
+
+   Použití:  node scripts/check-prehravac.cjs [--kapitola 10] [--prohlizece chromium,webkit] [--github]
+
+   Spouští se po `quarto render` nad složkou _book. Testovací server ve stránce nahradí adresu
+   nahrávky ve vydání na GitHubu svou adresou, která jako GitHub přesměruje (z jiného původu) na
+   „podepsanou“ adresu místní webové verze MP3 z manifestu a podává ji s HTTP Range. Přesměrování
+   v serveru místo zachytávání požadavků Playwrightem: WebKit požadavky přehrávače nezachytí. Ověří:
+   - shodu stránky se zdroji: počet snímků, obrázky, titulky a časy podle manifestu, poznámky z DOCX;
+   - synchronizaci: čas nahrávky zobrazí snímek a poznámky, přechod na snímek posune nahrávku;
+   - ovládání tlačítky, osnovou, posuvníkem, rychlostí a klávesnicí;
+   - procvičování bez zvuku se sbalenými řešeními a událost „prez-zobraz“;
+   - konec nahrávky, obnovení po vypršení podepsané adresy (HTTP 403) a uložení pozice;
+   - rozložení vedle sebe na počítači, pod sebou na mobilu a bez vodorovného přetečení.
+   S --github navíc přehraje a posune skutečnou nahrávku z vydání na GitHubu (potřebuje síť).
+   Bez místní MP3 (v CI se nahrávky necommitují) ověří vše kromě přehrávání.
+   Snímky obrazovky ukládá do tmp/verification/. */
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const assert = require('node:assert/strict');
+const pw = require(process.env.PLAYWRIGHT_MODULE || path.resolve('node_modules/playwright'));
+
+const args = process.argv.slice(2);
+const arg = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
+const kapitola = Number(arg('--kapitola', '10'));
+const nn = String(kapitola).padStart(2, '0');
+const prohlizece = arg('--prohlizece', 'chromium').split(',');
+const github = args.includes('--github');
+const root = path.resolve('_book');
+const prefix = '/statistics-for-psychology/';
+const stranka = `quarto/prezentace_${nn}.html`;
+const presDir = path.resolve(`presentations/kapitola_${nn}`);
+const manifest = JSON.parse(fs.readFileSync(path.join(presDir, fs.readdirSync(presDir).find(f => f.endsWith('_scenar_manifest.json'))), 'utf8'));
+const snimkyJson = JSON.parse(fs.readFileSync(path.resolve(`assets/prezentace/kapitola_${nn}/snimky.json`), 'utf8').replace(/^﻿/, ''));
+const starts = manifest.audio.chapter_starts;
+const web = manifest.web_audio;
+const mp3 = path.resolve(web.path);
+const maMp3 = github || fs.existsSync(mp3);
+if (!maMp3) console.log(`Místní nahrávka ${web.path} chybí; přehrávání se neověří.`);
+fs.mkdirSync('tmp/verification', { recursive: true });
+
+// --- Místní server: kniha pod prefixem a nahrávka s HTTP Range a „podepsanými“ adresami -------------
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'application/octet-stream' };
+const vyprsele = new Set();
+let podpis = 0;
+const pozadavkyAudia = [];
+const server = http.createServer((req, res) => {
+  const u = new URL(req.url, 'http://localhost');
+  if (u.pathname.startsWith('/github/')) {
+    podpis += 1;
+    res.writeHead(302, { location: `http://127.0.0.1:${server.address().port}/media/audio.mp3?sig=${podpis}` });
+    return res.end();
+  }
+  if (u.pathname === '/media/audio.mp3') {
+    const sig = u.searchParams.get('sig');
+    const zaznam = { sig, range: req.headers.range || '', od: 0, odeslano: 0 };
+    pozadavkyAudia.push(zaznam);
+    if (vyprsele.has(sig)) { res.writeHead(403); return res.end(); }
+    // Bez místní nahrávky (CI) odpoví 404; WebKit si zdroj načítá i bez spuštění přehrávání.
+    if (!maMp3) { res.writeHead(404); return res.end(); }
+    const size = fs.statSync(mp3).size;
+    const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+    let start = 0, end = size - 1, status = 200;
+    if (m) { start = m[1] ? Number(m[1]) : 0; end = m[2] ? Math.min(Number(m[2]), size - 1) : size - 1; status = 206; }
+    zaznam.od = start;
+    // Stejně jako úložiště vydání GitHubu: obecný typ obsahu a podpora rozsahů. Data posíláme
+    // zpomaleně (asi 320 kB/s), aby prohlížeč nenačetl celou nahrávku a posun vyvolal nový požadavek.
+    res.writeHead(status, { 'Content-Type': 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1, ...(status === 206 ? { 'Content-Range': `bytes ${start}-${end}/${size}` } : {}) });
+    const stream = fs.createReadStream(mp3, { start, end, highWaterMark: 64 * 1024 });
+    stream.on('data', chunk => { zaznam.odeslano += chunk.length; stream.pause(); res.write(chunk, () => setTimeout(() => stream.resume(), 200)); });
+    stream.on('end', () => res.end());
+    res.on('close', () => stream.destroy());
+    return;
+  }
+  let route = decodeURIComponent(u.pathname);
+  if (!route.startsWith(prefix)) { res.writeHead(404); return res.end(); }
+  route = route.slice(prefix.length) || 'index.html';
+  const file = path.resolve(root, route);
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+  res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+  if (!github && route === stranka) {
+    const html = fs.readFileSync(file, 'utf8');
+    const zdroj = `data-audio="${web.url}"`;
+    if (!html.includes(zdroj)) { res.writeHead(500); return res.end('Stránka nemá data-audio s adresou z manifestu'); }
+    return res.end(html.replace(zdroj, `data-audio="http://localhost:${server.address().port}/github/${path.basename(web.url)}"`));
+  }
+  fs.createReadStream(file).pipe(res);
+});
+
+const stav = page => page.evaluate(() => {
+  const r = document.querySelector('.prehravac');
+  const vid = [...r.querySelectorAll(':scope > .prez-snimek')].filter(s => !s.hidden);
+  const a = r.querySelector('audio');
+  return { viditelne: vid.map(s => Number(s.dataset.snimek)), cas: a.currentTime, paused: a.paused, rate: a.playbackRate, ready: a.readyState, posuvnik: Number(r.querySelector('.prez-osa input').value), osnova: r.querySelector('.prez-osnova select').selectedOptions[0].textContent, stav: r.querySelector('.prez-stav').textContent };
+});
+const cekej = async (page, fn, arg, popis, timeout = 15000) => {
+  try { await page.waitForFunction(fn, arg, { timeout }); } catch (e) { throw new Error(`Nesplněno: ${popis}\n${JSON.stringify(await stav(page))}`); }
+};
+const startOf = n => starts.find(c => c.slide === n).start_seconds;
+
+async function zkontroluj(nazev) {
+  const browser = await pw[nazev].launch({ headless: true });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  const page = await context.newPage();
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/403|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await page.goto(base + prefix + stranka);
+  await page.waitForSelector('.prez-aktivni');
+  const mp3Ok = await page.evaluate(() => document.createElement('audio').canPlayType('audio/mpeg'));
+  console.log(`${nazev}: canPlayType('audio/mpeg') = „${mp3Ok}“`);
+
+  // Stránka odpovídá zdrojům.
+  const data = await page.evaluate(() => [...document.querySelectorAll('.prez-snimek')].map(s => ({
+    n: Number(s.dataset.snimek), t: s.dataset.titulek, start: s.dataset.start === undefined ? null : Number(s.dataset.start),
+    img: s.querySelector('img').getAttribute('src'), alt: s.querySelector('img').alt, poz: s.querySelector('.prez-poznamky').textContent.trim().length,
+    reseni: s.querySelectorAll('.callout[title="Ukázat řešení"]').length,
+  })));
+  assert.equal(data.length, snimkyJson.snimky.length, 'Počet snímků');
+  for (const [i, s] of data.entries()) {
+    assert.equal(s.n, i + 1, 'Pořadí snímků');
+    assert(s.img.endsWith(snimkyJson.snimky[i].soubor), `Obrázek snímku ${s.n}`);
+    assert(s.alt.startsWith(`Snímek ${s.n}:`) && s.alt.length > 20, `Alternativní text snímku ${s.n}`);
+    assert(s.poz > 20, `Poznámky snímku ${s.n}`);
+    const c = starts.find(x => x.slide === s.n);
+    if (c) assert.equal(s.start, c.start_seconds, `Čas snímku ${s.n}`);
+    else assert.equal(s.start, null, `Snímek ${s.n} bez zvuku`);
+  }
+  assert.equal(data.filter(s => s.start !== null).length, starts.length, 'Snímky se zvukem');
+  const procvicovani = data.filter(s => s.start === null);
+  assert(procvicovani.every(s => s.reseni === (/^Procvičování$/.test(s.t) ? 0 : 1)), 'Řešení úloh ve sbaleném bloku');
+  const loaded = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('.prez-snimek img')];
+    return Promise.all(imgs.map(i => new Promise(res => { const x = new Image(); x.onload = () => res(x.naturalWidth); x.onerror = () => res(0); x.src = i.src; })));
+  });
+  assert(loaded.every(w => w === snimkyJson.sirka), 'Všechny obrázky snímků se načtou');
+  const sesit = await page.locator('a[href$="_cviceni.xlsx"]').getAttribute('href');
+  assert.equal((await page.request.get(new URL(sesit, page.url()).href)).status(), 200, 'Doprovodný sešit je ve webu');
+  assert.equal(await page.locator('a', { hasText: 'nahrávka výkladu' }).getAttribute('href'), web.url, 'Odkaz na nahrávku');
+
+  // Výchozí stav a rozložení na počítači.
+  let s = await stav(page);
+  assert.deepEqual(s.viditelne, [1], 'Na začátku je vidět jen snímek 1');
+  assert.equal(await page.locator('.prez-osnova optgroup').count(), procvicovani.length ? 2 : 1);
+  assert.equal(await page.locator('.prez-znacky > span').count(), starts.length - 1, 'Značky snímků na časové ose');
+  const box = sel => page.locator(`#snimek-01 ${sel}`).boundingBox();
+  const [img, poz] = [await box('.prez-obraz'), await box('.prez-poznamky')];
+  assert(poz.x > img.x + img.width - 1 && Math.abs(poz.y - img.y) < 2 && Math.abs(poz.height - img.height) < 2, 'Na počítači jsou poznámky vedle snímku a mají jeho výšku');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na počítači');
+  await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-desktop.png` });
+
+  // Tlačítko „Další snímek“ a přehrání: nahrávka začne na výkladu snímku 2.
+  await page.getByRole('button', { name: 'Další snímek' }).click();
+  s = await stav(page);
+  assert.deepEqual(s.viditelne, [2]);
+  assert.equal(s.posuvnik, Math.floor(startOf(2)), 'Posuvník na začátku snímku 2');
+  if (mp3Ok && maMp3) {
+    await page.getByRole('button', { name: 'Přehrát výklad' }).click();
+    await cekej(page, t => { const a = document.querySelector('.prehravac audio'); return !a.paused && a.currentTime >= t && a.currentTime < t + 5; }, startOf(2) - 0.1, 'přehrávání od snímku 2');
+    assert.deepEqual((await stav(page)).viditelne, [2]);
+    // Posun nahrávky zobrazí odpovídající snímek i poznámky.
+    await page.evaluate(t => { document.querySelector('.prehravac audio').currentTime = t; }, startOf(14) + 1);
+    await cekej(page, () => !document.querySelector('#snimek-14').hidden, null, 'snímek 14 podle času');
+    assert(await page.locator('#snimek-14 .prez-poznamky').isVisible(), 'Poznámky snímku 14');
+    // Osnova posune nahrávku na začátek snímku.
+    await page.locator('.prez-osnova select').selectOption({ label: `30. ${data[29].t}` });
+    await cekej(page, t => Math.abs(document.querySelector('.prehravac audio').currentTime - t) < 1.5, startOf(30), 'osnova posune nahrávku na snímek 30');
+    // −10 s vrátí nahrávku před začátek snímku 30, tedy do výkladu předchozího snímku.
+    const zpet = [...starts].reverse().find(c => c.start_seconds <= startOf(30) - 10).slide;
+    await page.getByRole('button', { name: 'O 10 sekund zpět' }).click();
+    await cekej(page, n => !document.querySelector(`#snimek-${n}`).hidden, String(zpet).padStart(2, '0'), `zpět o 10 s na snímek ${zpet}`);
+    // Rychlost.
+    await page.locator('.prez-pole select[aria-label="Rychlost přehrávání"]').selectOption('1.5');
+    assert.equal((await stav(page)).rate, 1.5, 'Rychlost 1,5×');
+    // Klávesnice: šipka vpravo a mezerník (fokus mimo ovládací prvky).
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press('ArrowRight');
+    await cekej(page, () => !document.querySelector('#snimek-30').hidden, null, 'šipka vpravo na snímek 30');
+    await page.keyboard.press(' ');
+    await cekej(page, () => document.querySelector('.prehravac audio').paused, null, 'mezerník pozastaví');
+    await page.keyboard.press(' ');
+    await cekej(page, () => !document.querySelector('.prehravac audio').paused, null, 'mezerník spustí');
+
+    // Vypršení podepsané adresy: další požadavek na rozsah skončí 403, přehrávač zdroj obnoví.
+    const predtim = podpis;
+    if (!github) {
+      for (let i = 1; i <= podpis; i++) vyprsele.add(String(i));
+      // Cílem je snímek, jehož data server ještě neposlal, aby prohlížeč musel poslat nový požadavek
+      // (WebKit pro Windows nehlásí audio.buffered, proto podle odeslaných bajtů).
+      const bajt = t => Math.floor(t * web.bitrate / 8);
+      const okraj = 256 * 1024;
+      const cilovy = starts.find(c => c.slide > 2 && pozadavkyAudia.every(p => bajt(c.start_seconds) < p.od - okraj || bajt(c.start_seconds) > p.od + p.odeslano + okraj));
+      const cil = cilovy && cilovy.slide;
+      assert(cil, 'Nalezen snímek mimo načtenou část nahrávky');
+      const cilId = String(cil).padStart(2, '0');
+      await page.locator('.prez-osnova select').selectOption({ label: `${cil}. ${data[cil - 1].t}` });
+      await cekej(page, n => !document.querySelector(`#snimek-${n}`).hidden, cilId, `snímek ${cil} po vypršení`);
+      // Přehrávání musí skutečně pokračovat (čas postoupí aspoň o 1 s), ne jen hlásit stav.
+      await cekej(page, t => { const a = document.querySelector('.prehravac audio'); return !a.paused && a.currentTime >= t + 1 && a.currentTime < t + 8; }, startOf(cil), `obnovení po vypršení adresy (403) na snímku ${cil}`, 30000);
+      if (process.env.LADENI) console.log(nazev, 'cil', cil, 'podpis', predtim, '->', podpis, JSON.stringify(pozadavkyAudia.slice(-8)), JSON.stringify(await page.evaluate(() => { const b = document.querySelector('.prehravac audio').buffered; return [...Array(b.length)].map((_, i) => [b.start(i), b.end(i)]); })));
+      assert(podpis > predtim, 'Po chybě se zdroj načetl znovu přes adresu ve vydání');
+      assert.equal((await stav(page)).rate, 1.5, 'Obnova zdroje zachová zvolenou rychlost');
+      assert(pozadavkyAudia.some(p => vyprsele.has(p.sig)), 'Test opravdu narazil na vypršenou adresu');
+    }
+
+    // Procvičování: zvuk se pozastaví, řešení jsou sbalená.
+    if (procvicovani.length) {
+      const prvni = procvicovani.find(x => x.reseni) || procvicovani[0];
+      await page.locator('.prez-osnova select').selectOption({ label: `${prvni.n}. ${prvni.t}` });
+      await cekej(page, n => !document.querySelector(`#snimek-${String(n).padStart(2, '0')}`).hidden && document.querySelector('.prehravac audio').paused, prvni.n, 'snímek procvičování pozastaví nahrávku');
+      const callout = page.locator(`#snimek-${String(prvni.n).padStart(2, '0')} .callout[title="Ukázat řešení"]`);
+      assert.equal(await callout.locator('[data-bs-toggle="collapse"]').getAttribute('aria-expanded'), 'false');
+      assert.equal(await callout.locator('.callout-collapse').isVisible(), false, 'Řešení je na začátku skryté');
+      await callout.locator('[data-bs-toggle="collapse"]').click();
+      await callout.locator('.callout-collapse').waitFor({ state: 'visible' });
+      // Událost „prez-zobraz“ zobrazí skrytý snímek (používá ji check-html.cjs).
+      const posledni = procvicovani[procvicovani.length - 1];
+      await page.evaluate(n => document.querySelector(`#snimek-${n} .prez-poznamky`).dispatchEvent(new CustomEvent('prez-zobraz', { bubbles: true })), String(posledni.n).padStart(2, '0'));
+      assert.deepEqual((await stav(page)).viditelne, [posledni.n], 'Událost prez-zobraz');
+      // Konec nahrávky nabídne procvičování.
+      await page.evaluate(t => { const a = document.querySelector('.prehravac audio'); a.currentTime = t; a.play(); }, web.duration_seconds - 1.5);
+      await cekej(page, () => /skončil/.test(document.querySelector('.prez-stav').textContent), null, 'konec nahrávky', 20000);
+      assert.deepEqual((await stav(page)).viditelne, [starts[starts.length - 1].slide], 'Po konci zůstane poslední snímek s výkladem');
+      await page.getByRole('button', { name: 'Pokračovat procvičováním' }).click();
+      assert.deepEqual((await stav(page)).viditelne, [procvicovani[0].n]);
+    }
+  } else {
+    console.log(`${nazev}: ${mp3Ok ? 'bez místní nahrávky' : 'prohlížeč neumí MP3'}; ověřeno jen ovládání bez přehrávání.`);
+    await page.locator('.prez-osnova select').selectOption({ label: `30. ${data[29].t}` });
+    s = await stav(page);
+    assert.deepEqual(s.viditelne, [30]);
+    assert.equal(s.posuvnik, Math.floor(startOf(30)));
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press('ArrowRight');
+    assert.deepEqual((await stav(page)).viditelne, [31]);
+  }
+
+  // Uložená pozice a odkaz #snimek-NN po novém načtení.
+  await page.locator('.prez-osnova select').selectOption({ label: `20. ${data[19].t}` });
+  await page.reload();
+  await page.waitForSelector('.prez-aktivni');
+  s = await stav(page);
+  assert.deepEqual(s.viditelne, [20], 'Obnovení uložené pozice');
+  // Bez nahrávky WebKit zdroj načte hned (preload="none" nedodrží) a zprávu přepíše hlášení chyby.
+  assert.match(s.stav, maMp3 ? /Pokračujete tam, kde jste skončili: snímek 20/ : /Pokračujete tam, kde jste skončili: snímek 20|nepodařilo načíst/);
+  // Změna jen hashe stránku znovu nenačte; WebKit pošle hashchange až po návratu goto, proto se čeká.
+  await page.goto(base + prefix + stranka + '#snimek-07');
+  await page.waitForSelector('.prez-aktivni');
+  await cekej(page, () => !document.querySelector('#snimek-07').hidden, null, 'odkaz #snimek-07');
+  assert.deepEqual((await stav(page)).viditelne, [7], 'Odkaz #snimek-07');
+
+  // Mobil: snímek nad poznámkami, bez vodorovného přetečení.
+  await page.setViewportSize({ width: 375, height: 812 });
+  const [mi, mp] = [await page.locator('#snimek-07 .prez-obraz').boundingBox(), await page.locator('#snimek-07 .prez-poznamky').boundingBox()];
+  assert(mp.y >= mi.y + mi.height - 1, 'Na mobilu jsou poznámky pod snímkem');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na mobilu');
+  await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-mobile.png` });
+
+  assert.deepEqual(errors, [], `Chyby na stránce (${nazev})`);
+  await browser.close();
+  console.log(`${nazev}: přehrávač kapitoly ${kapitola} v pořádku${github ? ' (nahrávka z GitHubu)' : maMp3 ? '' : ' (bez přehrávání)'}.`);
+}
+
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  try {
+    for (const p of prohlizece) await zkontroluj(p);
+  } finally {
+    server.close();
+  }
+})().catch(e => { console.error(e); process.exit(1); });

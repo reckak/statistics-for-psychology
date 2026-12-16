@@ -203,6 +203,17 @@ Rozsah kapitoly se nemění; postup a kontroly jsou v
 [autorské historii](../../quarto/README.md#prezentace-kapitoly-10). Soulad tohoto doplnění s prezentací
 zkontrolován 2026-11-30; datum kontroly výkladu kapitoly výše se tím nemění.
 
+Od 2026-12-16 má prezentace webovou stránku [Kapitola 10: Korelace](../../quarto/prezentace_10.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+55 snímků, z toho 1–47 se zvukovým výkladem a 48–55 procvičování bez zvuku se sbalenými řešeními;
+text vedle snímků jsou podrobné poznámky z DOCX bez organizačních pokynů. Před jejím vytvořením byly
+prezentace a obě podoby poznámek porovnány s kapitolou ve znění po commitech `6f095e3` (rozptyl párových
+rozdílů) a `1ecde85` (hypotéza permutačního testu): upraveny heslovité poznámky snímků 5 a 36,
+podrobné poznámky snímku 36 a nadpis snímku 33 (rozpracovaná změna autora dokončena jako „Statisticky
+významná korelace ještě neznamená dostatečně silnou souvislost“). Nahrávka zůstala beze změny; rozdíly
+eviduje manifest (`post_audio_presentation_edits`). Soulad prezentace s kapitolou zkontrolován 2026-12-16
+v rozsahu změn kapitoly a registru terminologie od 2026-12-01.
+
 ## Vazby na podklady
 
 Výběr karet pro dohledání podkladů k tématům této kapitoly vychází z tematického rozcestníku a záznamů čtení a použití. Samotný odkaz neznamená převzetí příkladu ani nové prostudování; přesné lokátory, použití, nálezy a neověřené části jsou v kartách.

@@ -1208,5 +1208,38 @@
       "presentation_sha256": "fcb0fd62cba947db041fbbca8c428cfb369c9ae04fcefa4ba4fad58525cafdb3",
       "check": "Porovnáno s verzí při syntéze. Pořadí 55 snímků, text snímků a poznámek po vynechání mezer a všech 25 vložených médií souhlasí. Sazba a rozvržení se změnily."
     }
-  }
+  },
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3",
+    "path": "presentations/kapitola_10/kapitola_10_korelace_Adam_96k.mp3",
+    "source": "presentations/kapitola_10/kapitola_10_korelace_Adam.mp3",
+    "sha256": "a7e883fcfa8d45d7419b9b9e7cf579b2139ed6d47ddf699e97865665dcc63f49",
+    "bytes": 25334457,
+    "bitrate": 96029,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2110.56,
+    "embedded_chapters": 47,
+    "date": "2026-12-16"
+  },
+  "post_audio_presentation_edits": [
+    {
+      "date": "2026-12-16",
+      "slide": 5,
+      "change": "Heslovité poznámky v PPTX podle kapitoly (commit 6f095e3): vysoká korelace přesnost párového odhadu „pomáhá vysvětlit“; doplněn vliv směrodatné odchylky každého měření (2, 4, 6 a 6, 12, 18: SD rozdílů 4 oproti 2).",
+      "audio": "Nahrávka říká, že stabilní rozdíly mezi studenty vysvětlují přesnější odhad; neodporuje, jen neuvádí roli směrodatných odchylek měření."
+    },
+    {
+      "date": "2026-12-16",
+      "slide": 33,
+      "change": "Nadpis „Statisticky významná korelace ještě neznamená dostatečně silnou souvislost“ (dříve „… ještě není dostatečně velká“); dokončena rozpracovaná změna autora a sjednocen nadpis v DOCX.",
+      "audio": "Nahrávka nadpis nečte; výklad snímku platí beze změny."
+    },
+    {
+      "date": "2026-12-16",
+      "slide": 36,
+      "change": "Poznámky v PPTX a DOCX podle kapitoly (commit 1ecde85): přeskupování určuje nulovou hypotézu, koeficient citlivost testu; zamítnutí jako doklad proti nezávislosti místo „proměnné nejspíš souvisejí“; nezamítnutí nedokazuje nezávislost (slabá souvislost, malý výběr, tvar) a vede k bodovému grafu.",
+      "audio": "Nahrávka uvádí zamítnutí nezávislosti a citlivost testu na monotónní vztah; s novým textem je v souladu, rozlišení dvou kroků neobsahuje."
+    }
+  ]
 }

@@ -9,6 +9,97 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-s-vykladem-2026-12-16"></a>
+
+## 2026-12-16 — Prezentace s výkladem: snímky, poznámky a nahrávka na webu (pilot kapitola 10)
+
+**Podnět a rozsah.** Autor chtěl studentům, kteří se učí z prezentací, nabídnout snímky s poznámkami
+vedle a zvukový výklad. Schválený rozsah a důvody eviduje
+[R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem); pravidla jsou v novém
+[PREZENTACE_S_VYKLADEM.md](../docs/PREZENTACE_S_VYKLADEM.md) s odkazem v AGENTS.md,
+příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
+
+**Provedení:**
+
+- **Větev:** `codex/infrastructure`, znovu založená z `origin/main`. Plán počítal s
+  `codex/presentations`, ta má ale otevřený rozpracovaný PR #265 s nesouvisejícím obsahem.
+- **Soulad prezentace kapitoly 10 s učebnicí.** Prezentaci a obě podoby poznámek jsem porovnal
+  s kapitolou. Scénář vycházel z verze kapitoly `980eac8`; od té doby ji změnily commity
+  `6f095e3` (rozptyl párových rozdílů) a `1ecde85` (hypotéza permutačního testu). Registr
+  terminologie se od 2026-12-01 v ničem, co se týká kapitoly 10, nezměnil. Upraveno:
+  - heslovité poznámky snímku 5 v PPTX;
+  - poznámky snímku 36 v PPTX i DOCX;
+  - nadpis snímku 33 v PPTX i DOCX: rozpracovaná změna autora („… neznamená dostatečně silná“)
+    dokončena jako „Statisticky významná korelace ještě neznamená dostatečně silnou souvislost“;
+  - drobná necommitovaná změna autora v poznámkách snímku 10 (formátování slova *jitter*)
+    zachována;
+  - PDF export prezentace obnoven.
+
+  Nahrávka se nepřegenerovávala; rozdíly eviduje manifest (`post_audio_presentation_edits`).
+- **Webová verze nahrávky.** Pro poslech jsou připravené dvě zkušební verze v mono: 128 kb/s
+  (34 MB) a 96 kb/s (25 MB), originál 192 kb/s má 51 MB. Obě mají délku originálu a 47 značek
+  kapitol; jejich časy jsou o 25 ms dřívější. Stránka zatím odkazuje na 96 kb/s.
+  ffmpeg 9.1 nainstalován přes winget.
+- **Nové skripty a soubory:**
+  - `scripts/prezentace-snimky.ps1`: export 55 snímků do
+    `assets/prezentace/kapitola_10/` (PNG 1600 × 900 px, celkem 4,6 MB);
+  - `scripts/prezentace-prehravac.cjs`: generátor stránky
+    [quarto/prezentace_10.qmd](prezentace_10.qmd);
+  - `assets/prezentace/prehravac.js` a styly v `assets/styles.css`: přehrávač;
+  - `scripts/check-prehravac.cjs`: kontrola přehrávače.
+- **Úpravy existujících souborů:**
+  - nová část „Prezentace s výkladem“ v `_quarto.yml`, mezi zdroje přidán doprovodný sešit
+    cvičení;
+  - `assets/sidebar-collapse.js`: nová část je v nabídce sbalená;
+  - `check-html.cjs`: pět skupin nabídky a zobrazení skrytého snímku před rozbalením řešení;
+  - krok `check-prehravac.cjs` v CI (bez MP3 ověří vše kromě přehrávání).
+- **Vlastnosti stránky:**
+  - snímky 1–47 mají zvukový výklad, procvičování 48–55 je bez zvuku a s řešeními ve sbalených
+    blocích;
+  - organizační pokyny z poznámek jsou vynechané;
+  - poznámky stojí vedle snímku, pokud je přehrávač široký aspoň 880 px; jinak jsou pod ním.
+- **Úpravy během kontrol:**
+  - WebKit při odmítnutém požadavku (HTTP 403) nehlásí chybu a nahrávka se zasekne. Přehrávač
+    proto obnoví zdroj i po 8 s bez postupu a během posunu drží cílovou pozici.
+  - Výběr snímku v osnově přetékal ve WebKitu na mobilu, proto ho nově ořezává popisek.
+  - Obnova zdroje vracela rychlost přehrávání na výchozí; zvolená rychlost se proto nastavuje
+    i jako výchozí.
+  - WebKit načítá nahrávku hned po otevření stránky (nedodrží `preload="none"`). Bez
+    nahrávky proto chybu načtení ohlásí ihned. Testovací server v takovém případě vrací 404
+    a kontrola počká na přepnutí snímku po změně `#snimek-NN`.
+
+**Kontroly:**
+
+- PPTX i DOCX se otevřou v PowerPointu a ve Wordu (Word: 14 stran). Snímek 33 a strana poznámek
+  se snímkem 36 jsem vizuálně zkontroloval.
+- Generátor ověřil obrázky proti PPTX, shodu 55 titulků v PPTX a DOCX a časy 47 snímků.
+  Změněný titulek snímku 33 proti nahrávce ohlásil. `--kontrola` potvrdila, že uložená stránka
+  odpovídá zdrojům.
+- `node scripts/check-prehravac.cjs --kapitola 10 --prohlizece chromium,webkit` s místní
+  96kb/s verzí prošel v Chromiu i WebKitu. Ověřil:
+  - synchronizaci, tlačítka, osnovu, posun o 10 s, rychlost a klávesnici;
+  - procvičování a událost `prez-zobraz`;
+  - konec nahrávky a obnovu po HTTP 403;
+  - uloženou pozici a `#snimek-07`;
+  - rozložení vedle sebe při 1440 px a pod sebou při 375 px bez přetečení.
+
+  Bez místní MP3 kontrola prošla v obou prohlížečích také (v CI běží v Chromiu). Úplná
+  kontrola s nahrávkou prošla po posledních úpravách dvakrát po sobě.
+- Rozložení jsem prohlédl v náhledu při 1024, 1440 a 375 px.
+- Celá kniha je vykreslená s R 4.5.1 bez varování; stránka přehrávače byla po posledních
+  úpravách vykreslena znovu.
+- `check-html.cjs` prošel: 38 stránek, 289 řešení, bez chyb.
+- `check-doc-maps.cjs` prošel bez chyb.
+
+**Omezení:**
+
+- Nahrávka ještě není ve vydání `prezentace-audio`, takže odkaz na stránce zatím nevede
+  na existující soubor. Datový tok čeká na volbu autora.
+- Streamování ze skutečného vydání (`--github`) zatím neproběhlo.
+- WebKit pro Windows není Safari: chování na iPhonu a v Safari je neověřené.
+- Poslechová kontrola zkušebních verzí neproběhla.
+- Kapitoly 1–9 se neporovnávaly.
+
 <a id="tutor-0-4-3"></a>
 
 ## 2026-12-16 — AI tutoři 0.4.3: aktuální kapitoly 1–10 bez kapitol 11 a 12

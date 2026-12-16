@@ -210,6 +210,8 @@ vyučujícího ani odkaz na příslušný oddíl kapitoly v nich neuváděj
   jen na žádost.
 - Respektuj pravidla `.gitignore`. Ignorované prezentace a jejich
   exporty nepřidávej do Gitu násilně bez výslovného pokynu.
+- Má-li kapitola webovou stránku s přehrávačem, po změně slidů nebo poznámek
+  ji obnov podle [PREZENTACE_S_VYKLADEM.md](PREZENTACE_S_VYKLADEM.md).
 
 ## Ověření před předáním
 

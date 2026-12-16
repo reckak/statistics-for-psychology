@@ -55,7 +55,7 @@ ve výkladu a referenční přehled pro studenty mají odlišnou didaktickou fun
 
 | Typ informace | Hlavní místo údržby |
 |---|---|
-| Postup přípravy, psaní, revizí, ověřování a práce s Gitem | Tento `AGENTS.md`; zvláštní pravidla prezentací v [PREZENTACE.md](docs/PREZENTACE.md), scénářů a audia v [TEXT2SPEECH.md](docs/TEXT2SPEECH.md), AI tutorů v [AITUTORS.md](docs/AITUTORS.md). |
+| Postup přípravy, psaní, revizí, ověřování a práce s Gitem | Tento `AGENTS.md`; zvláštní pravidla prezentací v [PREZENTACE.md](docs/PREZENTACE.md), scénářů a audia v [TEXT2SPEECH.md](docs/TEXT2SPEECH.md), webových prezentací s výkladem v [PREZENTACE_S_VYKLADEM.md](docs/PREZENTACE_S_VYKLADEM.md), AI tutorů v [AITUTORS.md](docs/AITUTORS.md). |
 | Příkazy, závislosti a provozní návody | [PROVOZ.md](docs/PROVOZ.md) s podrobnými návody v `docs/provoz/`; kořenové README obsahuje jen rychlé spuštění a rozcestník. |
 | Preferovaný termín, alternativy, významové hranice a výjimky | [SLOVNIK.md](docs/SLOVNIK.md); jeho doklad odkazuje na rozhodnutí. |
 | Studentský výklad, definice, značky a vzorce | Příslušná kapitola a její studentské referenční přehledy; autorská evidence je plně nekopíruje. |
@@ -501,9 +501,9 @@ konkrétního místa.
 
 ## Tři závěrečné přehledové kapitoly
 
-Za všemi výkladovými kapitolami a částmi s interaktivními vizualizacemi
-a statistickými aplikacemi udržuj vždy tyto tři kapitoly v uvedeném pořadí;
-nové výkladové kapitoly zařazuj před obě části. Přehledy doplňuj současně
+Za všemi výkladovými kapitolami a částmi s interaktivními vizualizacemi,
+statistickými aplikacemi a prezentacemi s výkladem udržuj vždy tyto tři
+kapitoly v uvedeném pořadí; nové výkladové kapitoly zařazuj před tyto části. Přehledy doplňuj současně
 s každou kapitolou, ne až při dokončení knihy.
 
 1. **Slovníček pojmů:** preferovaný český termín, anglický ekvivalent,
@@ -559,7 +559,7 @@ Každou novou vizualizaci předem dohodni stejně jako obsah kapitoly.
 ## Statistické aplikace
 
 Část „Statistické aplikace“ stojí za interaktivními vizualizacemi a před
-přehledy; v postranní nabídce je ve výchozím stavu sbalená. Uspořádání, pilot
+prezentacemi s výkladem a přehledy; v postranní nabídce je ve výchozím stavu sbalená. Uspořádání, pilot
 a doklad eviduje [R87](docs/rozhodnuti/vizualizace-a-aplikace.md#r87-statisticke-aplikace).
 Každou novou aplikaci předem dohodni stejně jako obsah kapitoly.
 
@@ -670,6 +670,19 @@ Před tvorbou nebo úpravou prezentace, poznámek či jejich exportu načti
 a dodržuj [docs/PREZENTACE.md](docs/PREZENTACE.md). Společná odborná,
 didaktická a terminologická pravidla tohoto souboru platí i pro ně;
 konkrétní formát slidů a poznámek určuje specializovaný dokument.
+
+## Prezentace s výkladem na webu
+
+Stránky části „Prezentace s výkladem“ spojují snímky prezentace, podrobné
+poznámky a zvukový výklad synchronizovaný se snímky. Vytvářej je a rozšiřuj
+na další kapitoly jen na výslovné vyžádání. Před tvorbou, úpravou nebo
+rozšířením těchto stránek, jejich generátoru či přehrávače, před převodem
+nahrávky do webové verze a před jejím zveřejněním ve vydání na GitHubu
+načti a dodržuj [docs/PREZENTACE_S_VYKLADEM.md](docs/PREZENTACE_S_VYKLADEM.md).
+Podle něj stránku obnov také po úpravě prezentace nebo poznámek kapitoly,
+která stránku má. Společná pravidla tohoto souboru platí i pro ně;
+uspořádání a doklad eviduje
+[R96](docs/rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem).
 
 ## Doprovodné zvukové nahrávky k prezentacím
 

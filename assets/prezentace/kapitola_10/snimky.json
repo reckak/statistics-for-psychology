@@ -1,0 +1,618 @@
+{
+    "zdroj":  "presentations/kapitola_10/kapitola_10_korelace.pptx",
+    "sha256":  "4b2f4952a5173abcc137fe1392f19fc35dd6a94a5744192c087cc91792076318",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Korelace: souvislost dvou proměnných, její velikost a nejistota",
+                       "text":  [
+                                    "Kapitola 10"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Otázka a bodový graf",
+                                    "2. Kovariance a Pearsonovo r",
+                                    "3. Pořadové korelační koeficienty",
+                                    "4. Od výběru k populaci: test a interval",
+                                    "5. Co mění korelaci, volba postupu a sdělení",
+                                    "6. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Otázka a bodový graf",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Dvě hodnoty u každého člověka",
+                       "text":  [
+                                    "40 studentů: úzkost před testem a výkon v testu",
+                                    "Bod = jeden student; dvojice hodnot k sobě patří",
+                                    "Směr: kladná, nebo záporná souvislost",
+                                    "Síla: jak těsně body sledují společný trend",
+                                    "Korelace nerozlišuje příčinu a následek"
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Relativní postavení, nebo průměrná změna?",
+                       "text":  [
+                                    "Tíž studenti po běžném a po krátkém spánku (kap. 8)",
+                                    "Body těsně podél přímky: pořadí se zachovává, r = 0,95",
+                                    "Body pod čarou stejného výsledku: průměrný pokles 3,5 bodu",
+                                    "Dvě různé otázky, dvě různé odpovědi"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Lineární vztah: body kolem přímky",
+                       "text":  [
+                                    "Lineární vztah: body rozptýlené kolem přímky · kladný: přímka stoupá · záporný: přímka klesá",
+                                    "Popis grafu: směr, tvar, těsnost, zvláštnosti"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Monotónní vztah: stále roste, nebo stále klesá",
+                       "text":  [
+                                    "Monotónní vztah: Y jen roste, nebo jen klesá, ne stejně rychle · dole méně běžné tvary",
+                                    "Každý lineární vztah je monotónní, ne naopak"
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Obrácené U a U: silný vztah, koeficient blízko nuly",
+                       "text":  [
+                                    "Vztah mění směr: Y silně závisí na X, a přesto r blízko 0 · dole méně běžné tvary",
+                                    "Koeficienty zachytí jen lineární (r), nebo monotónní (rs) složku"
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Stejné r, různá data: Anscombův kvartet",
+                       "text":  [
+                                    "Bez bodového grafu korelační koeficient nevykládáme",
+                                    "Data: Anscombe (1973), převzatá"
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Když se body překrývají: jitter a průhlednost",
+                       "text":  [
+                                    "Vlevo: 500 studentů, ale jen 45 viditelných bodů · vpravo: jitter (posun nejvýš 0,2) a průhlednost; výpočty z původních hodnot"
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Kovariance a Pearsonovo r",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Čtyři části grafu: součiny odchylek",
+                       "text":  [
+                                    "Šest studentů, průměry 23 a 19 bodů",
+                                    "Obě hodnoty na stejné straně průměru → součin kladný",
+                                    "Na opačných stranách → součin záporný",
+                                    "Převažují velké záporné součiny"
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Kovariance: průměrný součin odchylek",
+                       "text":  [
+                                    "𝑠 𝑥𝑦  =   𝑖=1 𝑛   𝑥 𝑖  −  𝑚 𝑥    𝑦 𝑖  −  𝑚 𝑦    𝑛 − 1",
+                                    "𝑠 𝑥𝑦  =  −138 5  = −27,6",
+                                    "Plocha obdélníku = součin odchylek;  oranžové plochy převažují",
+                                    "Dělíme n − 1 jako u rozptylu",
+                                    "Znaménko kovariance je užitečné,  její velikost sama ne"
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Pearsonovo r: kovariance vydělená směrodatnými odchylkami",
+                       "text":  [
+                                    "𝑟 =   𝑠 𝑥𝑦   𝑠 𝑥  𝑠 𝑦   =  −27,6 8,075 × 4,336  = −0,788",
+                                    "𝑟 =   𝑖=1 𝑛  𝑧 𝑥,𝑖  𝑧 𝑦,𝑖   𝑛 − 1  =  −3,942 5  = −0,788",
+                                    "Výběrové r; korelace v populaci ρ",
+                                    "Nemá jednotky, leží vždy mezi −1 a 1",
+                                    "Excel: CORREL (CORREL), COVARIANCE.S (COVARIANCE.S)"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Jak číst Pearsonovo r",
+                       "text":  [
+                                    "Znaménko = směr; r = −0,79 je stejně těsné jako 0,79",
+                                    "| r | = jak těsně body sledují přímku; ±1 = všechny body na přímce",
+                                    "Posun a kladná změna jednotek r nemění, obrácení škály mění znaménko",
+                                    "Bez variability nelze r spočítat (dělení nulou)",
+                                    "r není procento: 0,60 není „dvakrát víc“ než 0,30",
+                                    "r = 0: není patrná lineární souvislost (ne: „proměnné nesouvisejí“)"
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Kdy je korelace velká?",
+                       "text":  [
+                                    "Účel korelace | Co je obvyklé",
+                                    "Vztah dvou různých vlastností (psychologie práce) | polovina | r | ≤ 0,16, tři čtvrtiny ≤ 0,32",
+                                    "Reliabilita: opakované měření týmž testem | 0,9 a více; 0,6 je nedostatečné",
+                                    "Validita: shoda s osvědčeným měřením nebo kritériem | spíše vysoké hodnoty",
+                                    "Bez slovních pásem „slabá – střední – silná“; Cohenovo 0,1 / 0,3 / 0,5 jen orientačně",
+                                    "Velikost posuzujeme podle účelu a oboru"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Pořadové korelační koeficienty",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Pořadová data: stres a kvalita spánku",
+                       "text":  [
+                                    "30 studentů; kvalita spánku na sedmibodové škále",
+                                    "Škála vyjadřuje jen uspořádání; mnoho shod",
+                                    "Velikost bodu = počet studentů",
+                                    "Doprovází vyšší stres horší spánek?"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Spearmanův korelační koeficient: Pearsonova korelace pořadí",
+                       "text":  [
+                                    "Student | Stres | Spánek | Pořadí stresu | Pořadí spánku",
+                                    "1 | 3 | 6 | 1 | 5,5",
+                                    "2 | 5 | 6 | 2,5 | 5,5",
+                                    "3 | 5 | 4 | 2,5 | 3",
+                                    "4 | 8 | 5 | 4 | 4",
+                                    "5 | 10 | 3 | 5 | 1,5",
+                                    "6 | 12 | 3 | 6 | 1,5",
+                                    "Shody: průměrné pořadí (stres 5 a 5 by obsadil 2 a 3 → 2,5)",
+                                    "rs = −0,851 (6 studentů); −0,48 (30 studentů)"
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Převod na pořadí odstraní zakřivení",
+                       "text":  [
+                                    "Trénink a reakční doba: vztah stále klesá, ale ne lineárně · rs měří monotónní souvislost",
+                                    "Koeficient volíme podle otázky a dat, ne podle testu normality"
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Kendallovo τ: souhlasně a opačně seřazené dvojice",
+                       "text":  [
+                                    "Šest studentů → 6 · 5 / 2 = 15 dvojic",
+                                    "Konkordantní: kdo má vyšší X, má i vyšší Y",
+                                    "Diskordantní: vyšší X, ale nižší Y",
+                                    "2 konkordantní,  13 diskordantních"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Kendallovo τa: rozdíl dvou pravděpodobností",
+                       "text":  [
+                                    "τ 𝑎  =   𝑛 𝑐  −  𝑛 𝑑  𝑛 𝑛 − 1 /2  =  2 − 13 15  = −0,733",
+                                    "Náhodná dvojice: opačně seřazená s pravděpodobností 13/15 = 0,867, souhlasně 2/15 = 0,133",
+                                    "1 = všechny dvojice konkordantní, −1 = všechny diskordantní",
+                                    "Dvojic je mnoho, ale nejsou to nová pozorování: informaci nese 6 lidí"
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Shody, τb a tři koeficienty vedle sebe",
+                       "text":  [
+                                    "τ 𝑏  =   𝑛 𝑐  −  𝑛 𝑑      𝑛 0  −  𝑡 𝑥    𝑛 0  −  𝑡 𝑦     =  1 − 11   14 × 13   = −0,741",
+                                    "Data | r | rs | τb",
+                                    "Stres a spánek, 30 studentů | −0,56 | −0,48 | −0,38",
+                                    "Úzkost a výkon, 40 studentů | −0,52 | −0,55 | −0,42",
+                                    "Různé veličiny: velikosti koeficientů přímo nesrovnáváme"
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Od výběru k populaci: test a interval",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Spočítat, popsat, zobecnit",
+                       "text":  [
+                                    "Spočítat lze koeficient pro jakékoli dva sloupce čísel",
+                                    "Popsat data dobře jen při vhodném tvaru vztahu (graf)",
+                                    "Zobecnit jen s reprezentativním výběrem a vhodným modelem",
+                                    "Nezávislé případy: deset týdnů měření téhož studenta nejsou nové případy",
+                                    "Data celé populace (celá malá třída): interval není potřeba"
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Model pro Pearsonovo r: dvourozměrné normální rozdělení",
+                       "text":  [
+                                    "Model: mrak tvaru elipsy;  pro každé X má Y normální  rozdělení se stejnou SD Normalita každé proměnné  zvlášť nestačí",
+                                    "Linearitu a stejnou šířku  mraku posuzujeme z grafu,  ne testem normality"
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Výběrové r kolísá",
+                       "text":  [
+                                    "10 000 výběrů po 20 lidech z populace, kde ρ = 0: i bez souvislosti snadno r kolem ±0,3"
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Test nulové korelace",
+                       "text":  [
+                                    "H0: ρ = 0, H1: ρ ≠ 0; 40 studentů, r = −0,523",
+                                    "𝑡 =  𝑟  𝑛 − 2    1 −  𝑟 2    =  −0,523 ×   38    1 −  0,523 2    = −3,79",
+                                    "38 stupňů volnosti, p = 0,0005 (T.DIST.2T)",
+                                    "Rozhodnutí: zamítáme H0 · Věcně: vyšší úzkost spíš doprovází nižší výkon",
+                                    "Malé p ≠ velká souvislost: r = 0,15 má p = 0,30 u 50 lidí, p \u003c 0,001 u 1 000"
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Při ρ = 0,8 je rozdělení r šikmé",
+                       "text":  [
+                                    "Horní hranice 1: hodnoty se pod ní hromadí, delší chvost míří k nule → „odhad ± 1,96 × SE“ přímo nefunguje"
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Fisherova transformace natahuje okraje stupnice",
+                       "text":  [
+                                    "𝑧 𝑟  =  1 2  ln  1 + 𝑟 1 − 𝑟",
+                                    "U nuly téměř beze změny, u ±1 stupnici natahuje",
+                                    "r = −0,523 → zr = −0,581",
+                                    "zr není z-skór"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Po transformaci je rozdělení přibližně normální",
+                       "text":  [
+                                    "Směrodatná chyba 1/√(n − 3) pro jakoukoli ρ → na stupnici zr funguje obvyklý interval"
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Fisherův interval ve třech krocích",
+                       "text":  [
+                                    "1. Převod: r = −0,523 → zr = −0,581 (FISHER)",
+                                    "2. Interval na stupnici zr:",
+                                    "𝑧 𝑟 ±1,96 ×  1   𝑛−3  =−0,581±1,96 × 0,164",
+                                    "→ (−0,903; −0,259)",
+                                    "3. Meze zpět na korelace (FISHERINV): (−0,72; −0,25)",
+                                    "𝑟=  𝑒 2 𝑧 𝑟  −1  𝑒 2 𝑧 𝑟  +1 =  𝑒 2×(−0,903) −1  𝑒 2×(−0,903) +1 =−0,718",
+                                    "Věcně: souvislost zřetelně záporná, její velikost známe jen hrubě"
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Statisticky významná korelace ještě neznamená  dostatečně silnou souvislost",
+                       "text":  [
+                                    "Reliabilita dotazníku: r = 0,82, n = 50, p \u003c 0,001",
+                                    "→ test proti nule je zbytečný; podstatný je interval (0,70; 0,89)",
+                                    "Validita nové škály: r = 0,38, n = 92, p \u003c 0,01",
+                                    "→ interval (0,19; 0,54): pro doklad validity málo",
+                                    "Nula je někdy bezcenná srovnávací hodnota"
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Permutační test: co kdyby hodnoty k sobě nepatřily?",
+                       "text":  [
+                                    "Hodnoty stresu ponecháme, hodnoty spánku náhodně přeskupíme mezi studenty",
+                                    "Student | Stres | Pozorováno | A | B | C",
+                                    "1 | 3 | 6 | 6 | 6 | 6",
+                                    "2 | 5 | 6 | 6 | 4 | 3",
+                                    "3 | 5 | 4 | 5 | 3 | 3",
+                                    "4 | 8 | 5 | 4 | 5 | 4",
+                                    "5 | 10 | 3 | 3 | 3 | 5",
+                                    "6 | 12 | 3 | 3 | 6 | 6",
+                                    "τb |  | −0,741 | −0,889 | 0,000 | 0,371",
+                                    "Jak často vyjde náhodné přiřazení aspoň tak daleko od nuly?"
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Přesný test pro šest studentů",
+                       "text":  [
+                                    "6! = 720 přiřazení; 48 krajních → p = 48/720 = 0,067 → H0 nezamítáme: šest lidí nestačí"
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Náhodný výběr přeskupení pro 30 studentů",
+                       "text":  [
+                                    "𝑝 =  𝑘 + 1 𝐵 + 1  =  9 + 1 1 999 + 1  = 0,005",
+                                    "Nulová hypotéza: nezávislost obou proměnných, ne jen nulová korelace"
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Bootstrap: výběr z výběru",
+                       "text":  [
+                                    "Výběr zastupuje populaci: losujeme z něj 30 studentů s vracením",
+                                    " | Permutační test | Bootstrap",
+                                    "Co dělá s daty | přeskupí hodnoty Y | losuje celé dvojice s vracením",
+                                    "Co napodobuje | svět bez souvislosti | opakování výzkumu",
+                                    "Výsledek | p-hodnota | interval spolehlivosti",
+                                    "Losujeme celé dvojice: souvislost zůstane zachována"
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Percentilový bootstrapový interval",
+                       "text":  [
+                                    "Meze = 2,5. a 97,5. percentil: τb (−0,61; −0,10), rs (−0,73; −0,13); 1 999 opakování"
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Co mění korelaci, volba postupu a sdělení",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  40,
+                       "soubor":  "snimek-40.png",
+                       "titulek":  "Jedno odlehlé pozorování: tři různé účinky",
+                       "text":  [
+                                    "Ke stejným 20 bodům přidáme vždy jeden bod",
+                                    "A: ve směru vztahu → zesílí",
+                                    "B: neobvyklá kombinace → oslabí",
+                                    "C: krajní proti směru → r klesne k nule",
+                                    "Pořadí: odolnější, ne imunní"
+                                ]
+                   },
+                   {
+                       "cislo":  41,
+                       "soubor":  "snimek-41.png",
+                       "titulek":  "Co s odlehlým pozorováním",
+                       "text":  [
+                                    "Překlep 300 místo 16 bodů u 40 studentů: r −0,52 → 0,01; rs −0,55 → −0,49",
+                                    "1. Zjistit původ: chybu v datech opravit",
+                                    "2. Skutečnou hodnotu nemazat jen proto, že „kazí“ výsledek",
+                                    "3. Analýza citlivosti: výsledek s pozorováním i bez něj, uvést obojí",
+                                    "Cílem je porozumět vlivu pozorování, ne ho odstranit"
+                                ]
+                   },
+                   {
+                       "cislo":  42,
+                       "soubor":  "snimek-42.png",
+                       "titulek":  "Omezení rozsahu, krajní skupiny, sloučení skupin",
+                       "text":  [
+                                    "Korelace závisí i na tom, koho jsme změřili: úzký rozsah ji zmenší, krajní skupiny zvětší, sloučené skupiny ji mohou vytvořit"
+                                ]
+                   },
+                   {
+                       "cislo":  43,
+                       "soubor":  "snimek-43.png",
+                       "titulek":  "Chyba měření korelaci oslabuje",
+                       "text":  [
+                                    "Pravý skór: hodnota bez nahodilé chyby · šum zvětší rozptyl, ne společné kolísání: atenuace",
+                                    "Nízká korelace dotazníků ≠ slabý vztah vlastností"
+                                ]
+                   },
+                   {
+                       "cislo":  44,
+                       "soubor":  "snimek-44.png",
+                       "titulek":  "Vysoká korelace není shoda",
+                       "text":  [
+                                    "r = 0,97: oba seřadili eseje téměř stejně",
+                                    "B ale dává o 3 až 5 bodů víc",
+                                    "Korelace = relativní shoda, ne absolutní"
+                                ]
+                   },
+                   {
+                       "cislo":  45,
+                       "soubor":  "snimek-45.png",
+                       "titulek":  "Korelace s dichotomickou proměnnou",
+                       "text":  [
+                                    "Skupina kódovaná 0 a 1 a skóre: bodově biseriální korelace rpb",
+                                    "Kap. 8, běžný a krátký spánek (30 a 12 studentů): rpb = −0,35",
+                                    "Test nulové korelace = klasický t-test: t = 2,34, 40 stupňů volnosti",
+                                    "Obě proměnné 0/1 (kap. 9): Pearsonovo r kódů = koeficient φ = 0,105",
+                                    "Tentýž výpočet, jiný výklad; znaménko určuje kódování"
+                                ]
+                   },
+                   {
+                       "cislo":  46,
+                       "soubor":  "snimek-46.png",
+                       "titulek":  "Který postup?",
+                       "text":  [
+                                    "Otázka a data | Koeficient | Test | Interval",
+                                    "Lineární souvislost intervalových proměnných | Pearsonovo r | t-test, n − 2 | Fisherův",
+                                    "Monotónní souvislost, pořadová data | rs nebo τb | permutační | bootstrapový percentilový",
+                                    "Pořadová data s mnoha shodami | τb | permutační | bootstrapový percentilový",
+                                    "Vztah mění směr (obrácené U) | žádný; popsat tvar | — | —",
+                                    "Shoda hodnotitelů v hodnotách | korelace nestačí | — | —",
+                                    "Volíme podle otázky, úrovně měření a grafu, ne podle nejnižší p-hodnoty"
+                                ]
+                   },
+                   {
+                       "cislo":  47,
+                       "soubor":  "snimek-47.png",
+                       "titulek":  "Jak výsledek sdělit",
+                       "text":  [
+                                    "„U 40 studentů souvisela vyšší úzkost před testem s nižším výkonem (Pearsonovo r(38) = −0,52; 95% CI [−0,72; −0,25], p \u003c 0,001; interval byl odhadnut pomocí Fisherovy transformace). Ze studie nelze usuzovat, že úzkost výkon zhoršuje.“",
+                                    "Zpráva obsahuje",
+                                    "počet dvojic · koeficient · interval s metodou · test s hypotézou · věcnou interpretaci",
+                                    "Souvislost sama nedokládá příčinu: rozhoduje uspořádání studie"
+                                ]
+                   },
+                   {
+                       "cislo":  48,
+                       "soubor":  "snimek-48.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  49,
+                       "soubor":  "snimek-49.png",
+                       "titulek":  "Úloha 1: Co ukazuje graf?",
+                       "text":  [
+                                    "U každého grafu A–D:",
+                                    "a) popište směr, tvar a zvláštnosti;",
+                                    "b) zvolte koeficient, nebo zdůvodněte, proč jeden koeficient nestačí;",
+                                    "c) co byste ještě zjišťovali?",
+                                    "D: kolečka 2. třída, trojúhelníky 6. třída",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  50,
+                       "soubor":  "snimek-50.png",
+                       "titulek":  "Úloha 2: Kendallovo τ ručně",
+                       "text":  [
+                                    "Pět studentů: hodiny přípravy na test (X) a počet chyb v testu (Y).",
+                                    "Student | 1 | 2 | 3 | 4 | 5",
+                                    "Hodiny přípravy X | 2 | 4 | 5 | 7 | 9",
+                                    "Počet chyb Y | 9 | 7 | 8 | 4 | 4",
+                                    "a) Kolik dvojic studentů lze vytvořit?",
+                                    "b) Určete počty konkordantních a diskordantních dvojic a dvojic se shodou.",
+                                    "c) Vypočtěte τa a τb.",
+                                    "d) Vyložte τa jako rozdíl pravděpodobností.",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  51,
+                       "soubor":  "snimek-51.png",
+                       "titulek":  "Úloha 3: Výstup programu",
+                       "text":  [
+                                    "52 studentů vyplnilo dotazník sebeúčinnosti ve studiu a dotazník prokrastinace. Program vypsal:",
+                                    "Pearsonovo r | t | Stupně volnosti | p | 95% interval",
+                                    "−0,31 | −2,31 | 50 | 0,025 | (−0,54; −0,04)",
+                                    "a) Ověřte hodnotu t kalkulačkou.",
+                                    "b) Napište rozhodnutí testu a věcnou interpretaci včetně intervalu.",
+                                    "c) Je podložený závěr „vyšší sebeúčinnost snižuje prokrastinaci“?",
+                                    "d) Co byste chtěli vidět před výkladem výsledku?",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  52,
+                       "soubor":  "snimek-52.png",
+                       "titulek":  "Úloha 4: Permutace, nebo bootstrap?",
+                       "text":  [
+                                    "Co je na postupu nebo závěru chybně?",
+                                    "a) „Interval spolehlivosti jsme získali tak, že jsme 1 999krát přeskupili hodnoty Y a vzali 2,5. a 97,5. percentil.“",
+                                    "b) „V bootstrapu jsme hodnoty X a hodnoty Y losovali s vracením zvlášť.“",
+                                    "c) „Permutační test vyšel p = 0,32, proměnné jsou tedy nezávislé.“",
+                                    "d) „Permutační test dal p = 0,04, bootstrapový interval pro τb je (−0,01; 0,43). Jeden z výsledků musí být chybný.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  53,
+                       "soubor":  "snimek-53.png",
+                       "titulek":  "Úloha 5: Najděte chybu",
+                       "text":  [
+                                    "Proč je závěr chybný? Jak by zněl správně?",
+                                    "a) „U přijatých studentů koreluje přijímací test s prospěchem jen 0,15, test tedy studijní úspěch téměř nepředpovídá.“",
+                                    "b) „Čas na sociálních sítích koreluje s úzkostí 0,35 (p \u003c 0,001), sociální sítě tedy úzkost zvyšují.“",
+                                    "c) „Věk a spokojenost se životem mají r = 0,02, nesouvisejí tedy.“",
+                                    "d) „Spočítala jsem r, rs i τb a uvedla rs, protože jen on vyšel významně.“",
+                                    "e) „Dvě metody měření reakční doby korelují 0,96, lze je tedy zaměnit.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  54,
+                       "soubor":  "snimek-54.png",
+                       "titulek":  "Úloha 6: Odlehlý údaj",
+                       "text":  [
+                                    "25 studentů uvedlo, kolik hodin týdně stráví na sociálních sítích, a vyplnilo škálu osamělosti (0–⁠20). Jeden student uvedl 300 hodin týdně a osamělost 19.",
+                                    " | Všech 25 | Bez údaje 300 h",
+                                    "Pearsonovo r | 0,55 | 0,05",
+                                    "p | 0,005 | 0,82",
+                                    "95% interval pro r | (0,19; 0,77) | (−0,36; 0,44)",
+                                    "Spearmanovo rs | 0,13 | 0,01",
+                                    "a) Co je na údaji podezřelého? b) Jak postupovat? c) Proč se rs změnilo méně? d) Napište dvě věty do zprávy.",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  55,
+                       "soubor":  "snimek-55.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_10_korelace_cviceni.xlsx",
+                                    "U1_pearson: hodiny učení a body v testu (8 studentů), kovariance a Pearsonovo r po krocích",
+                                    "U2_spearman: spánek a reakční doba (10 studentů), pořadí se shodami, rs a vliv jednoho výpadku pozornosti",
+                                    "U3_kendall: počet kamarádů a spokojenost se školou (6 dětí), tabulka 15 dvojic, τa a τb",
+                                    "U4_test_interval: r = 0,30 u 30 a u 120 lidí, test nulové korelace a Fisherův interval",
+                                    "Vlastní modelová data pro tuto výuku",
+                                    "Procvičení v Excelu · přibližně 18 minut"
+                                ]
+                   }
+               ]
+}
