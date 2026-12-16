@@ -48,3 +48,11 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Rozsah a důvod.** Zachovat všech 126 dosavadních otázek a doplnit dvě dvojice, celkem tedy 65 uzavřených a 65 otevřených otázek. V kapitole 6 vedle významu síly ověřit, jak se mění s velikostí skutečného rozdílu, velikostí výběru, variabilitou a hladinou významnosti. V kapitole 10 vedle chyby přepisu procvičit rozpoznání vlivu jednoho bodu na Pearsonovo *r* ve třech grafech a odůvodněný postup při práci s odlehlým pozorováním včetně zprávy o výsledcích. Rozhodující je úsudek bez náročného počítání.
 
 **Doklad.** Autor navrhl obě dvojice a na otázku, zda je zapracovat přímo do kapitoly, odpověděl „Ano, přidat obě dvojice a zachovat všech 126 dosavadních otázek.“ [Aktuální obsah](../kapitoly/12-procvicovani.md#mapa-kapitola-12) a [kontroly](../historie/2026-12-16-kapitola-12.md#revize-kapitola-12-2026-12-16).
+
+<a id="r94-pokryti-2026-12-16"></a>
+
+### Doplnění R94 o procvičování kapitol 2, 5 a 9 — 2026-12-16
+
+**Rozsah a důvod.** K dosavadním 130 otázkám přidat jednu dvojici ke kapitole 2 a po dvou ke kapitolám 5 a 9. Tyto kapitoly měly vzhledem k rozsahu učiva méně příležitostí k procvičení. Každá dvojice obsahuje jednu uzavřenou a jednu otevřenou otázku. [Karta kapitoly](../kapitoly/12-procvicovani.md#mapa-kapitola-12) uvádí konkrétní dovednosti.
+
+**Doklad.** Na návrh deseti otázek k těmto třem kapitolám autor odpověděl „ok, přidej je“.

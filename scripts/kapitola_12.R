@@ -75,3 +75,16 @@ ch12_draw('vliv-bodu', {
   }
   mtext('Druhé měření', side = 2, outer = TRUE, las = 0, line = .1, cex = .94)
 }, width = 8.4, height = 3.25)
+
+# Chronotype scores. Left endpoints are included, including the score 15.
+ch12_skory <- c(1,2,3,4,5,5,6,6,7,7,8,8,9,9,10,11,12,12,13,14,15,17,19,21,32)
+ch12_hist <- hist(ch12_skory, breaks = seq(0,35,5), right = FALSE, plot = FALSE)
+ch12_draw('chronotyp', {
+  par(mar = c(4.2,4.2,.6,.6), xaxs = 'i', yaxs = 'i')
+  plot(ch12_hist, axes = FALSE, main = '', ylim = c(0,10.5), xlim = c(0,35),
+       xlab = 'Skór chronotypu (body)', ylab = 'Absolutní četnost',
+       col = ch12_fill, border = ch12_blue)
+  axis(1, at = ch12_hist$breaks)
+  axis(2, at = 0:10)
+  abline(h = 1:10, col = '#245D7830', lty = 3)
+}, height = 3.8)
