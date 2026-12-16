@@ -173,9 +173,6 @@ příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
 - Celou webovou verzi nahrávky jsem neposlouchal; ověřené jsou technické údaje (délka,
   datový tok, značky kapitol) a přehrávání. Místa střihu jsou pro autora v ukázce
   `tmp/prezentace-audio/kapitola_10_prechody.mp3` (47 přechodů, 4 min).
-- Ve vydání `prezentace-audio` je zatím předchozí verze s oznámeními snímků. Upravená verze
-  čeká na poslech a pokyn autora. Stránka už počítá s časy nové verze, proto ji před
-  sloučením PR je třeba do vydání nahrát.
 - Kapitoly 1–9 se neporovnávaly.
 
 **Synchronizace snímků (2026-12-17, po připomínce autora):** autor při zkoušce stránky slyšel
@@ -199,6 +196,10 @@ výklad předchozího snímku, když už byl zobrazen další.
 - **Kontroly:** `check-prehravac.cjs` s místní nahrávkou prošel v Chromiu i WebKitu.
   S `--github` podle očekávání selže na délce 2110,56 s místo 2027,03 s, dokud se upravená
   verze nenahraje. Varování jsem prohlédl v náhledu se starou nahrávkou z vydání.
+- **Zveřejnění (2026-12-17, pokyn autora „Nahrát“):** upravená verze nahrazuje ve vydání
+  `prezentace-audio` předchozí (`gh release upload … --clobber`). Stažený soubor má
+  SHA-256 `0372290d…` a 24 332 295 B, požadavek na rozsah vrací 206 a nejnovějším vydáním
+  zůstává `tutor-v0.4.3`. `check-prehravac.cjs --github` prošel v Chromiu i WebKitu.
 
 <a id="tutor-0-4-3"></a>
 
