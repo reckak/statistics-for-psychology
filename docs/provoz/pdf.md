@@ -35,7 +35,8 @@ Quarto a Rscript se hledají v PATH a poté v běžných místních umístěníc
 jinde použijte parametry `-QuartoPath` a `-RscriptPath` s cestami k programům.
 
 PDF obsahuje výklad, všechna zadání (15 v kapitole 3, 10 v kapitole 4, 12 v kapitole 5, 16 v kapitole 6, 14 v kapitole 7, 14 v kapitole 8, 15 v kapitole 9, 18 v kapitole 10), samostatný oddíl řešení s obousměrnými
-odkazy a literaturu citovanou v kapitole. Nepovinná rozšíření jsou rozepsaná.
+odkazy (navazuje na zadání bez zlomu strany) a literaturu citovanou v kapitole.
+Nepovinná rozšíření jsou rozepsaná.
 Závěrečný slovníček, přehled značení ani přehled funkcí Excelu se nepřipojují.
 Odkazy mimo kapitolu a na XLSX vedou na veřejný web a potřebují internet;
 pro práci offline si sešit stáhněte samostatně.
@@ -107,12 +108,13 @@ Z kořene projektu v PowerShellu spusťte:
 Platí stejné závislosti, parametry `-QuartoPath` a `-RscriptPath` a zákaz
 přesměrování výstupu jako u PDF jednotlivé kapitoly. Výsledek je
 `output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 2026-12-16
-650 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
+639 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
 uvedené v `book.chapters` v `_quarto.yml` (nyní 1–12; nová kapitola se
 přidá sama), literaturu, slovníček, přehled značení a přehled funkcí Excelu.
 Řešení cvičení jsou vždy v oddílu „Řešení cvičení“ na konci své kapitoly,
-s obousměrnými odkazy. Obrázky a tabulky se číslují podle kapitol, odkazy
-mezi kapitolami vedou uvnitř PDF.
+s obousměrnými odkazy; oddíl navazuje na poslední cvičení bez zlomu strany.
+Obrázky a tabulky se číslují podle kapitol, odkazy mezi kapitolami vedou
+uvnitř PDF.
 
 Nepovinná rozšíření ve výkladu mají světle šedý podklad, svislou linku vlevo
 a tučný titulek. Podklad i linka pokračují po zalomení na další stranu.
@@ -156,6 +158,28 @@ poslední straně. Poznámku (`table-note`) za tabulkou spojí `book.lua`
 s tabulkou (`pdf-noted-table` v `book-page.typ`): tabulka s poznámkou nižší
 než 9 cm se nedělí, u vyšší se poznámka stane posledním řádkem tabulky
 a zůstane s posledními dvěma řádky; je pak široká jako tabulka. Nadpisy se nedělí.
+
+Obrázek nebo nedělená tabulka (nižší než 9 cm) z běžného textu, která se nevejde
+na konec strany a nechala by na ní prázdné aspoň 4 cm, přejde na začátek další
+strany; mezeru zaplní text, který za ní následuje, nejvýše po další nadpis.
+`book.lua` takový blok obalí funkcí `pdf-float` z `book-page.typ`. Na místě
+zůstávají obrázky a tabulky uvedené větou zakončenou dvojtečkou, obsah cvičení
+(cvičení se nedělí, `pdf-exercise`) a vše uvnitř rámečků a jiných bloků.
+Přesunutý obrázek se umístí dřív než další obrázek nebo tabulka a před začátkem
+kapitoly, takže pořadí i číslování zůstávají zachovány.
+
+Typst rozhodnutí neumí ustálit sám: každé závisí na předchozích a obrázek, který
+mezi dvěma průchody sazby změní umístění, ztratí číslo. Sazba proto vždy
+umístí bloky podle zadaného výběru (vstup `pdf-floats`) a nahlásí, které by
+přesunula. `render-book-pdf.ps1` (`Complete-PdfFloats`) sází znovu s nahlášeným
+výběrem, dokud se nemění; sestavení se tím prodlouží asi o dvě minuty (při
+ověření 7 kol po 13–15 s). Typst někdy umístí blok na jeho vlastní stranu nad
+text, který mu předchází; sazba to nahlásí a blok se v dalším kole vrátí do
+toku. Blok, jehož volba se přepne potřetí, zůstane na místě; skript vypíše
+počet přesunutých bloků i seznam ponechaných. Volá přitom přímo Typst
+přibalený ke Quartu, protože `quarto typst` posílá výsledek dotazu do
+chybového výstupu. Výběr posledního sestavení zůstává pro kontroly
+v `tmp/pdf-book/quarto/kniha.floats.txt`.
 
 Nastavení je v `scripts/pdf/book.yml`, `book.lua` (rozdělení na kapitoly,
 přesun řešení, převod HTML přehledů na tabulky, odkazy) a `book-page.typ`

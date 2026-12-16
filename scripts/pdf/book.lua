@@ -69,7 +69,7 @@ local function arrange_chapter(blocks, number)
         exercise = {number = n, title = block.content, id = block.identifier}
         if label:match(' otázka$') then one, many = 'otázky', 'otázek' end
         block.classes:insert('unnumbered')
-        body:insert(raw('#block(breakable: false)['))
+        body:insert(raw('#pdf-exercise['))
       end
     end
     if block.t == 'Div' and block.attributes.title == 'Ukázat nápovědu' then
@@ -99,7 +99,6 @@ local function arrange_chapter(blocks, number)
   end
   assert(count > 0, 'No exercise solutions found in chapter ' .. number)
   assert(not exercise, 'Last exercise has no solution in chapter ' .. number)
-  body:insert(raw('#pagebreak()'))
   body:insert(pandoc.Header(2, 'Řešení ' .. many, pandoc.Attr('pdf-' .. key .. '-solutions')))
   body:extend(solutions)
   io.stderr:write('PDF: chapter ' .. number .. ': moved ' .. count .. ' solutions.\n')
@@ -146,6 +145,62 @@ local function keep_table_notes(blocks)
     end
   end
   if changed then return out end
+end
+
+-- Figures and tables of the running text may float to the top of the next page
+-- (pdf-float in book-page.typ). Only blocks at the top level of the document are
+-- wrapped: inside a note or another box a float would leave its box. A figure or
+-- table announced by a sentence ending with a colon stays right below it.
+local function float_limit(block)
+  if block.t == 'Figure' then return '' end
+  if block.t == 'Table' then return ', limit: 9cm' end
+  if block.t == 'Div' and #block.content == 1 then return float_limit(block.content[1]) end
+end
+
+-- Each wrapped block gets an id from its part and order (e.g. k03-7), by which
+-- render-book-pdf.ps1 passes the choices to Typst.
+local function float_blocks(blocks)
+  local out, count, total, part, i = pandoc.List(), 0, 0, 'start', 1
+  while i <= #blocks do
+    if blocks[i].t == 'Header' and blocks[i].level == 1 then
+      local n = blocks[i].identifier:match('^sec%-kapitola%-(%d+)$')
+      part, count = n and ('k' .. n) or blocks[i].identifier, 0
+    end
+    local group, limit = {blocks[i]}, float_limit(blocks[i])
+    if blocks[i].t == 'RawBlock' and blocks[i].text == '#pdf-noted-table[' then
+      -- keep_table_notes wrote the table, '][', the note and ']'.
+      group = {table.unpack(blocks, i, i + 4)}
+      assert(group[5].t == 'RawBlock' and group[5].text == ']', 'Unexpected noted table')
+      limit = ', limit: 9cm'
+    end
+    local previous
+    for j = #out, 1, -1 do
+      if out[j].t ~= 'RawBlock' then previous = out[j]; break end
+    end
+    local announced = previous and (previous.t == 'Para' or previous.t == 'Plain')
+      and pandoc.utils.stringify(previous):match(':%s*$')
+    if limit and not announced then
+      count, total = count + 1, total + 1
+      out:insert(raw('#pdf-float(id: "' .. part .. '-' .. count .. '"' .. limit .. ')['))
+      out:extend(group)
+      out:insert(raw(']'))
+    else
+      -- Typst numbers figures in the order they are laid out: a figure moved to the
+      -- next page is placed before any other figure or table, and before a chapter
+      -- resets the counters.
+      local numbered = false
+      for _, block in ipairs(group) do
+        if block.t == 'RawBlock' and block.text:match('counter%(') then numbered = true end
+        pandoc.walk_block(pandoc.Div(block), {
+          Figure = function() numbered = true end, Table = function() numbered = true end })
+      end
+      if numbered then out:insert(raw('#place.flush()')) end
+      out:extend(group)
+    end
+    i = i + #group
+  end
+  io.stderr:write('PDF: ' .. total .. ' figures and tables may move to the next page.\n')
+  return out
 end
 
 -- A reference table written as raw HTML becomes a native Pandoc table.
@@ -319,6 +374,7 @@ function Pandoc(doc)
   })
 
   doc = doc:walk({ Blocks = keep_table_notes })
+  doc.blocks = float_blocks(doc.blocks)
 
   -- Every identifier present in the PDF; links elsewhere go to the public web.
   local ids = {}
