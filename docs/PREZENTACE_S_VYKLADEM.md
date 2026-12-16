@@ -62,25 +62,37 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 ## Přehrávač
 
 - **Ovládání:** přehrát a pozastavit, posun o 10 s, předchozí a další
-  snímek, osnova s titulky snímků, rychlost 0,75–2× a časová osa se značkami
-  začátků snímků. Mezerník spouští a pozastavuje, šipky přecházejí mezi
-  snímky. Popisky ovládání jsou české.
+  snímek, osnova s titulky snímků, rychlost 0,75–2× posuvníkem s krokem 0,05
+  a časová osa se značkami začátků snímků. Mezerník spouští a pozastavuje,
+  šipky přecházejí mezi snímky. Popisky ovládání jsou české.
+- **Otázky k zamyšlení:** v poznámkách zůstane vidět otázka, odpověď se
+  zobrazí až po kliknutí na „Zobrazit odpověď“.
 - **Uložení pozice:** prohlížeč si pamatuje snímek, pozici a rychlost.
   Odkaz `#snimek-NN` otevře daný snímek. Data neopouštějí prohlížeč.
-- **Rozložení:** snímek a poznámky stojí vedle sebe, pokud je přehrávač
-  široký aspoň 880 px; jinak jsou pod sebou. Lze přepnout na celou
-  obrazovku. Bez JavaScriptu zůstane čitelný sled snímků s poznámkami.
+- **Rozložení:** stránka má širší hlavní sloupec (1200 px místo 800 px,
+  nastavení `grid` v její hlavičce), takže přehrávač zůstává s nabídkou
+  na středu okna; úvodní text drží běžnou šířku. Snímek a poznámky stojí
+  vedle sebe, pokud je přehrávač široký aspoň 880 px; jinak jsou pod sebou.
+  Na celé obrazovce se snímek zvětší podle šířky i výšky okna. Bez
+  JavaScriptu zůstane čitelný sled snímků s poznámkami.
 - **Obnova nahrávky:** podepsaná adresa nahrávky ve vydání po čase vyprší.
-  Po chybě načtení nebo po 8 s zaseknutého přehrávání přehrávač nastaví zdroj
-  znovu a pokračuje na stejném místě.
+  Po chybě načtení, po 8 s zaseknutého přehrávání nebo po posunu, který
+  neskončil v cíli, přehrávač nastaví zdroj znovu a pokračuje na zvoleném
+  místě.
 
 ## Nahrávka na webu
 
 - **Originál zůstává.** Původní MP3 ze syntézy se nemění.
-- **Webová verze** je převod originálu do mono se zachovanými značkami
-  kapitol. Datový tok vybírá autor. Ukládá se vedle originálu jako
-  `<základ>_<hlas>_<tok>k.mp3` a její údaje zapisuje generátor do manifestu
-  (`web_audio`).
+- **Webová verze** je převod originálu do mono s datovým tokem podle volby
+  autora. Na webu se snímky přepínají samy, proto se z ní vystřihnou
+  oznámení snímků („Snímek dvacet tři.“) a na prvním snímku i věty, které
+  vysvětlují postup podle čísel snímků. Originál je zachovává pro poslech
+  se staženou prezentací. Ukládá se vedle originálu jako
+  `<základ>_<hlas>_<tok>k.mp3`; časy snímků a vystřižené úseky zapisuje
+  skript do manifestu (`web_audio`).
+- **Kontrola střihu:** skript ověří délku každého vystřiženého úseku proti
+  textu scénáře a tempu řeči a vytvoří ukázku všech míst střihu za sebou.
+  Před zveřejněním ji předej autorovi k poslechu.
 - **Úložiště.** Nahrávky se necommitují. Kvůli velikosti nepatří do
   repozitáře (limit souboru 100 MiB) ani na GitHub Pages (web do 1 GB);
   ukládají se do vydání `prezentace-audio` na GitHubu.

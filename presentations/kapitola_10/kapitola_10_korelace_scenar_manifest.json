@@ -1213,13 +1213,490 @@
     "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3",
     "path": "presentations/kapitola_10/kapitola_10_korelace_Adam_96k.mp3",
     "source": "presentations/kapitola_10/kapitola_10_korelace_Adam.mp3",
-    "sha256": "a7e883fcfa8d45d7419b9b9e7cf579b2139ed6d47ddf699e97865665dcc63f49",
-    "bytes": 25334457,
-    "bitrate": 96029,
+    "source_sha256": "090b035a98afa438e41f8242e1477a6ba5d940d6e823161a4c7c5ff155ffe7bf",
+    "sha256": "0372290dc7dc0f2bd79d6d0dd9314acc6f17b703eae8bfe6f4a03b59dbe7c1de",
+    "bytes": 24332295,
+    "bitrate": 96031,
     "channels": 1,
     "sample_rate": 44100,
-    "duration_seconds": 2110.56,
+    "duration_seconds": 2027.03,
     "embedded_chapters": 47,
+    "edit": "Vystřižena oznámení snímků a na prvním snímku věty o číslech snímků (scripts/prezentace-web-audio.cjs); časy snímků přepočteny.",
+    "removed_seconds": 83.53,
+    "removed": [
+      {
+        "slide": 1,
+        "text": "Snímek jedna. Otevřete si prezentaci desáté kapitoly o korelaci a postupujte podle čísel snímků.",
+        "from_seconds": 0,
+        "to_seconds": 7.64
+      },
+      {
+        "slide": 2,
+        "text": "Snímek dva.",
+        "from_seconds": 29.11,
+        "to_seconds": 30.53
+      },
+      {
+        "slide": 3,
+        "text": "Snímek tři.",
+        "from_seconds": 53.06,
+        "to_seconds": 54.52
+      },
+      {
+        "slide": 4,
+        "text": "Snímek čtyři.",
+        "from_seconds": 62.24,
+        "to_seconds": 63.87
+      },
+      {
+        "slide": 5,
+        "text": "Snímek pět.",
+        "from_seconds": 117.28,
+        "to_seconds": 118.7
+      },
+      {
+        "slide": 6,
+        "text": "Snímek šest.",
+        "from_seconds": 166.07,
+        "to_seconds": 167.57
+      },
+      {
+        "slide": 7,
+        "text": "Snímek sedm.",
+        "from_seconds": 197.36,
+        "to_seconds": 198.44
+      },
+      {
+        "slide": 8,
+        "text": "Snímek osm.",
+        "from_seconds": 233.19,
+        "to_seconds": 234.33
+      },
+      {
+        "slide": 9,
+        "text": "Snímek devět.",
+        "from_seconds": 268.36,
+        "to_seconds": 269.51
+      },
+      {
+        "slide": 10,
+        "text": "Snímek deset.",
+        "from_seconds": 321.03,
+        "to_seconds": 322.13
+      },
+      {
+        "slide": 11,
+        "text": "Snímek jedenáct.",
+        "from_seconds": 375.88,
+        "to_seconds": 377.08
+      },
+      {
+        "slide": 12,
+        "text": "Snímek dvanáct.",
+        "from_seconds": 384.71,
+        "to_seconds": 386.11
+      },
+      {
+        "slide": 13,
+        "text": "Snímek třináct.",
+        "from_seconds": 429.48,
+        "to_seconds": 430.9
+      },
+      {
+        "slide": 14,
+        "text": "Snímek čtrnáct.",
+        "from_seconds": 477.42,
+        "to_seconds": 478.95
+      },
+      {
+        "slide": 15,
+        "text": "Snímek patnáct.",
+        "from_seconds": 530.63,
+        "to_seconds": 532.12
+      },
+      {
+        "slide": 16,
+        "text": "Snímek šestnáct.",
+        "from_seconds": 570.38,
+        "to_seconds": 571.82
+      },
+      {
+        "slide": 17,
+        "text": "Snímek sedmnáct.",
+        "from_seconds": 609.99,
+        "to_seconds": 611.54
+      },
+      {
+        "slide": 18,
+        "text": "Snímek osmnáct.",
+        "from_seconds": 623.04,
+        "to_seconds": 624.51
+      },
+      {
+        "slide": 19,
+        "text": "Snímek devatenáct.",
+        "from_seconds": 656.75,
+        "to_seconds": 658.21
+      },
+      {
+        "slide": 20,
+        "text": "Snímek dvacet.",
+        "from_seconds": 707.68,
+        "to_seconds": 708.93
+      },
+      {
+        "slide": 21,
+        "text": "Snímek dvacet jedna.",
+        "from_seconds": 767.92,
+        "to_seconds": 769.75
+      },
+      {
+        "slide": 22,
+        "text": "Snímek dvacet dva.",
+        "from_seconds": 826.59,
+        "to_seconds": 828.25
+      },
+      {
+        "slide": 23,
+        "text": "Snímek dvacet tři.",
+        "from_seconds": 863.46,
+        "to_seconds": 865.21
+      },
+      {
+        "slide": 24,
+        "text": "Snímek dvacet čtyři.",
+        "from_seconds": 920.79,
+        "to_seconds": 922.77
+      },
+      {
+        "slide": 25,
+        "text": "Snímek dvacet pět.",
+        "from_seconds": 933.75,
+        "to_seconds": 935.51
+      },
+      {
+        "slide": 26,
+        "text": "Snímek dvacet šest.",
+        "from_seconds": 977.16,
+        "to_seconds": 979
+      },
+      {
+        "slide": 27,
+        "text": "Snímek dvacet sedm.",
+        "from_seconds": 1042.82,
+        "to_seconds": 1044.69
+      },
+      {
+        "slide": 28,
+        "text": "Snímek dvacet osm.",
+        "from_seconds": 1081.41,
+        "to_seconds": 1083.08
+      },
+      {
+        "slide": 29,
+        "text": "Snímek dvacet devět.",
+        "from_seconds": 1158.23,
+        "to_seconds": 1160.42
+      },
+      {
+        "slide": 30,
+        "text": "Snímek třicet.",
+        "from_seconds": 1196.22,
+        "to_seconds": 1197.93
+      },
+      {
+        "slide": 31,
+        "text": "Snímek třicet jedna.",
+        "from_seconds": 1234.93,
+        "to_seconds": 1236.89
+      },
+      {
+        "slide": 32,
+        "text": "Snímek třicet dva.",
+        "from_seconds": 1270.05,
+        "to_seconds": 1271.93
+      },
+      {
+        "slide": 33,
+        "text": "Snímek třicet tři.",
+        "from_seconds": 1331.66,
+        "to_seconds": 1333.77
+      },
+      {
+        "slide": 34,
+        "text": "Snímek třicet čtyři.",
+        "from_seconds": 1375.22,
+        "to_seconds": 1377.39
+      },
+      {
+        "slide": 35,
+        "text": "Snímek třicet pět.",
+        "from_seconds": 1432.23,
+        "to_seconds": 1433.73
+      },
+      {
+        "slide": 36,
+        "text": "Snímek třicet šest.",
+        "from_seconds": 1473.75,
+        "to_seconds": 1475.68
+      },
+      {
+        "slide": 37,
+        "text": "Snímek třicet sedm.",
+        "from_seconds": 1538.7,
+        "to_seconds": 1540.61
+      },
+      {
+        "slide": 38,
+        "text": "Snímek třicet osm.",
+        "from_seconds": 1597.28,
+        "to_seconds": 1599.15
+      },
+      {
+        "slide": 39,
+        "text": "Snímek třicet devět.",
+        "from_seconds": 1663.53,
+        "to_seconds": 1665.47
+      },
+      {
+        "slide": 40,
+        "text": "Snímek čtyřicet.",
+        "from_seconds": 1673.6,
+        "to_seconds": 1675.15
+      },
+      {
+        "slide": 41,
+        "text": "Snímek čtyřicet jedna.",
+        "from_seconds": 1719.1,
+        "to_seconds": 1720.94
+      },
+      {
+        "slide": 42,
+        "text": "Snímek čtyřicet dva.",
+        "from_seconds": 1761.72,
+        "to_seconds": 1763.55
+      },
+      {
+        "slide": 43,
+        "text": "Snímek čtyřicet tři.",
+        "from_seconds": 1840.31,
+        "to_seconds": 1842.12
+      },
+      {
+        "slide": 44,
+        "text": "Snímek čtyřicet čtyři.",
+        "from_seconds": 1884.07,
+        "to_seconds": 1886
+      },
+      {
+        "slide": 45,
+        "text": "Snímek čtyřicet pět.",
+        "from_seconds": 1929.03,
+        "to_seconds": 1930.88
+      },
+      {
+        "slide": 46,
+        "text": "Snímek čtyřicet šest.",
+        "from_seconds": 1995.42,
+        "to_seconds": 1997.18
+      },
+      {
+        "slide": 47,
+        "text": "Snímek čtyřicet sedm.",
+        "from_seconds": 2050.71,
+        "to_seconds": 2052.39
+      }
+    ],
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 21.47
+      },
+      {
+        "slide": 3,
+        "start_seconds": 44
+      },
+      {
+        "slide": 4,
+        "start_seconds": 51.72
+      },
+      {
+        "slide": 5,
+        "start_seconds": 105.13
+      },
+      {
+        "slide": 6,
+        "start_seconds": 152.5
+      },
+      {
+        "slide": 7,
+        "start_seconds": 182.29
+      },
+      {
+        "slide": 8,
+        "start_seconds": 217.04
+      },
+      {
+        "slide": 9,
+        "start_seconds": 251.07
+      },
+      {
+        "slide": 10,
+        "start_seconds": 302.59
+      },
+      {
+        "slide": 11,
+        "start_seconds": 356.34
+      },
+      {
+        "slide": 12,
+        "start_seconds": 363.97
+      },
+      {
+        "slide": 13,
+        "start_seconds": 407.34
+      },
+      {
+        "slide": 14,
+        "start_seconds": 453.86
+      },
+      {
+        "slide": 15,
+        "start_seconds": 505.54
+      },
+      {
+        "slide": 16,
+        "start_seconds": 543.8
+      },
+      {
+        "slide": 17,
+        "start_seconds": 581.97
+      },
+      {
+        "slide": 18,
+        "start_seconds": 593.47
+      },
+      {
+        "slide": 19,
+        "start_seconds": 625.71
+      },
+      {
+        "slide": 20,
+        "start_seconds": 675.18
+      },
+      {
+        "slide": 21,
+        "start_seconds": 734.17
+      },
+      {
+        "slide": 22,
+        "start_seconds": 791.01
+      },
+      {
+        "slide": 23,
+        "start_seconds": 826.22
+      },
+      {
+        "slide": 24,
+        "start_seconds": 881.8
+      },
+      {
+        "slide": 25,
+        "start_seconds": 892.78
+      },
+      {
+        "slide": 26,
+        "start_seconds": 934.43
+      },
+      {
+        "slide": 27,
+        "start_seconds": 998.25
+      },
+      {
+        "slide": 28,
+        "start_seconds": 1034.97
+      },
+      {
+        "slide": 29,
+        "start_seconds": 1110.12
+      },
+      {
+        "slide": 30,
+        "start_seconds": 1145.92
+      },
+      {
+        "slide": 31,
+        "start_seconds": 1182.92
+      },
+      {
+        "slide": 32,
+        "start_seconds": 1216.08
+      },
+      {
+        "slide": 33,
+        "start_seconds": 1275.81
+      },
+      {
+        "slide": 34,
+        "start_seconds": 1317.26
+      },
+      {
+        "slide": 35,
+        "start_seconds": 1372.1
+      },
+      {
+        "slide": 36,
+        "start_seconds": 1412.12
+      },
+      {
+        "slide": 37,
+        "start_seconds": 1475.14
+      },
+      {
+        "slide": 38,
+        "start_seconds": 1531.81
+      },
+      {
+        "slide": 39,
+        "start_seconds": 1596.19
+      },
+      {
+        "slide": 40,
+        "start_seconds": 1604.32
+      },
+      {
+        "slide": 41,
+        "start_seconds": 1648.27
+      },
+      {
+        "slide": 42,
+        "start_seconds": 1689.05
+      },
+      {
+        "slide": 43,
+        "start_seconds": 1765.81
+      },
+      {
+        "slide": 44,
+        "start_seconds": 1807.76
+      },
+      {
+        "slide": 45,
+        "start_seconds": 1850.79
+      },
+      {
+        "slide": 46,
+        "start_seconds": 1915.33
+      },
+      {
+        "slide": 47,
+        "start_seconds": 1968.86
+      }
+    ],
     "date": "2026-12-16"
   },
   "post_audio_presentation_edits": [

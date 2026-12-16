@@ -404,7 +404,9 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 /* Prezentace s výkladem (R96): snímek, podrobné poznámky a nahrávka (assets/prezentace/prehravac.js).
    Bez JavaScriptu je stránka sledem snímků s poznámkami; s ním se ukazuje jeden snímek a poznámky
    vedle něj mají vlastní posuvník a výšku obrázku (height 0 + min-height 100 % v mřížce).
-   Quarto obalí nadpis snímku i s obrázkem a poznámkami do <section>; mřížkou je tento oddíl. */
+   Quarto obalí nadpis snímku i s obrázkem a poznámkami do <section>; mřížkou je tento oddíl.
+   Stránka má širší hlavní sloupec (grid body-width v její hlavičce), úvod drží běžnou šířku textu. */
+.prez-uvod { max-width: 47rem; }
 .prez-snimek { margin: 1.5rem 0 2.5rem; }
 .prez-snimek h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
 .prez-obraz img { display: block; width: 100%; height: auto; border: 1px solid #c8c8c8; border-radius: .25rem; background: #f9f9f7; }
@@ -412,6 +414,11 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-poznamky > ul { padding-left: 1.2rem; }
 .prez-poznamky > ul > li + li { margin-top: .45rem; }
 .prez-cas-snimku { display: inline-block; font-size: .85em; color: #4D5A63; }
+.prez-odpoved { margin-top: .25rem; }
+.prez-odpoved > summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: .92em; }
+.prez-odpoved > summary:hover { text-decoration: underline; }
+.prez-odpoved > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.prez-odpoved > p { margin: .3rem 0 0; }
 .prehravac.viz { padding-top: .6rem; container-type: inline-size; }
 .prez-aktivni > .prez-snimek { margin: 0; }
 .prez-aktivni > .prez-snimek > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; gap: .5rem 1.25rem; align-items: start; }
@@ -433,6 +440,9 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-pole { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
 .prez-pole select { font: inherit; padding: .3rem .45rem; border: 1px solid #80969e; border-radius: .25rem; color: var(--ink); background: white; min-width: 0; }
 .prez-pole select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.prez-rychlost input[type="range"] { width: 8rem; margin: 0; accent-color: var(--accent); }
+.prez-rychlost input[type="range"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.prez-rychlost-hodnota { font-variant-numeric: tabular-nums; min-width: 3.1rem; }
 /* Výběr snímku má šířku řádku, ne nejdelšího titulku. WebKit u <select> přetečení neořízne
    (na mobilu by se stránka rozšířila), proto ořezává popisek; jeho okraj 4 px nechává místo obrysu fokusu. */
 .prez-osnova { flex: 1 1 18rem; min-width: 0; max-width: calc(100% + 8px); overflow: hidden; padding: 4px; margin: -4px; }
@@ -442,6 +452,9 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-stav:empty { display: none; }
 .prez-stav .prez-pokracovat { margin-left: .4rem; min-height: 2.2rem; }
 .prehravac.viz:is(:fullscreen, :-webkit-full-screen) > .prez-snimek > section { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+/* Na celé obrazovce využije snímek šířku i výšku okna: šířka obsahu je nejvýš taková, aby snímek
+   (7/11 šířky, poměr 16 : 9) se zhruba 15rem ovládání a nadpisu nad ním vešel na výšku. */
+.prehravac.viz:is(:fullscreen, :-webkit-full-screen) { padding-inline: max(1.5rem, calc((100vw - (100vh - 15rem) * 2.7937 - 1.25rem) / 2)); }
 /* Snímek vedle poznámek jen tehdy, když je přehrávač dost široký; jinak snímek nad poznámkami. */
 @container (max-width: 880px) {
   .prez-aktivni > .prez-snimek > section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

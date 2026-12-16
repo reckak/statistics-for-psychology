@@ -952,5 +952,26 @@ pilotem je kapitola 10. PDF, balíček AI tutora ani výklad kapitol se nemění
   Kapitola 10 má proto na webu verzi 96 kb/s a odpověď je zároveň pokynem
   k jejímu zveřejnění ve vydání `prezentace-audio`.
 
+<a id="r96-upresneni-2026-12-16"></a>
+
+**Upřesnění 2026-12-16 (připomínky autora po prohlédnutí stránky):**
+
+- **Rozložení:** „ve standardním rozbalení je levá část stránky prázdná,
+  zatímco prezentace samotná zabírá skoro celou pravou stranu, jinými slovy
+  layout už není vycentrovaný. Při zobrazení na celou obrazovku je sice
+  layout vycentrovaný, ale myslím, že je příliš malý.“ Stránka proto má
+  širší hlavní sloupec a na celé obrazovce se snímek řídí velikostí okna.
+- **Otázky k zamyšlení:** „Otázky k zamyšlení už nedávají smysl, pokud se
+  hned vedle nich zobrazí odpověď. Takže bych … odpověď zobrazovat až po
+  kliknutí na nějaký prvek (např. "zobrazit odpověď")“. Odpověď je skrytá
+  pod „Zobrazit odpověď“.
+- **Oznámení snímků:** „V audiu jsou zmiňována čísla snímků, což už působí
+  nadbytečně, protože se snímky automaticky přepínají s audiem.“ Webová
+  verze nahrávky proto oznámení snímků a úvodní pokyn postupovat podle
+  čísel snímků nemá. Originál pro poslech se staženou prezentací je
+  zachovává a pravidlo scénářů v TEXT2SPEECH.md se nemění.
+- **Rychlost:** „rychlost přehrávání bych nechal nastavovat nějakým
+  jemnějším sliderem s kroky po 0,05“. Rozsah 0,75–2× zůstává.
+
 Provedení a kontroly eviduje
 [autorská historie](../../quarto/README.md#prezentace-s-vykladem-2026-12-16).

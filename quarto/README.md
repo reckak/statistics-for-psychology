@@ -105,11 +105,77 @@ příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
   Vypršení podepsané adresy ověřuje jen místní varianta kontroly (s volbou `--github` ji nelze
   vyvolat).
 
+**Úpravy po připomínkách autora** (doklad v
+[upřesnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-upresneni-2026-12-16)):
+
+- **Rozložení.** Přehrávač přetékal až k pravému okraji okna (`column-screen-inset-right`),
+  takže stránka nebyla na středu. Stránka má nově v hlavičce `grid: body-width: 1200px`
+  (Quarto pro ni sestaví vlastní styly, ostatní stránky se nemění) a přehrávač zůstává
+  v hlavním sloupci. Úvodní text drží šířku 47rem. Na celé obrazovce se šířka obsahu řídí
+  výškou okna, aby se snímek vešel celý (při 2000 × 1130 px má snímek 1227 × 691 px,
+  dříve asi 670 px na šířku).
+- **Otázky k zamyšlení.** Generátor rozdělí 41 odrážek „Otázka k zamyšlení“ na otázku
+  a odpověď skrytou v `<details>` „Zobrazit odpověď“ (funguje i bez JavaScriptu). Tvar,
+  který nejde rozdělit, generátor odmítne.
+- **Rychlost.** Místo nabídky šesti hodnot je posuvník 0,75–2× s krokem 0,05 a údajem
+  o rychlosti.
+- **Nahrávka bez oznámení snímků.** Nový skript `scripts/prezentace-web-audio.cjs` vytváří
+  webovou verzi z originálu: vystřihne 47 oznámení „Snímek …“ a na snímku 1 i větu
+  „Otevřete si prezentaci … postupujte podle čísel snímků.“, celkem 83,5 s. Nahrávka má
+  nově 33:47 a 24,3 MB. Časy snímků přepočítá do manifestu (`web_audio.chapter_starts`)
+  i do značek kapitol. Volba `--web-audio` generátoru stránky tím zanikla.
+  - **Nepřesné časy snímků v manifestu.** Pocházejí z časování slov a v každé ze tří částí
+    syntézy se posouvají: skutečný nástup oznámení je až o 0,35 s dřív a čas může padnout
+    doprostřed slova „Snímek“. Skript proto nástup hledá zpětně k nejbližší pauze.
+  - **Spoje částí syntézy.** Na začátku druhé a třetí části (snímky 20 a 35) je před
+    oznámením jen asi 0,16 s ticha a cvaknutí. Záblesky kratší než 30 ms skript bere jako
+    ticho a pauzu na přechodu snímků doplní z pauzy za oznámením na nejméně 0,6 s
+    (výsledek 0,53–1,06 s, medián 0,60 s; 0,09 s na úplném začátku nahrávky).
+  - **Snímek 28.** Za „Snímek dvacet osm.“ hlas zastavil jen na 0,18 s a oznámení splynulo
+    s výkladem. Skript ho rozdělil v pauze, po které délka nejlépe odpovídá odhadu.
+- **Přehrávač ve WebKitu.** Při odmítnutém požadavku (403) WebKit posun někdy tiše zruší
+  a hraje dál ze staré pozice (při kontrole jednou ze dvou běhů). Přehrávač nově ověří,
+  že vlastní posun skončil v cíli, jinak obnoví zdroj a posune se znovu. Posun zvenčí
+  (ovládání systému, klávesy médií) nehlídá. První verze kontroly ho omylem vracela,
+  což odhalil krok testu s přímým posunem.
+- **Sdílená kontrola webu.** `check-html.cjs` vyžaduje hlavní sloupec uprostřed okna. Stránka
+  s přehrávačem nemá pravý sloupec obsahu, proto se u ní ověřuje, že na středu je dvojice
+  nabídka + hlavní sloupec (mezera vpravo je navíc jen o okraj sloupce, 25 px). Při šířkách
+  1200–1440 px je hlavní sloupec užší než 1200 px a mezery jsou 26 a 51 px.
+
+**Kontroly úprav:**
+
+- Délka každého vystřiženého úseku odpovídá odhadu z počtu slabik a tempa řeči snímku.
+  Oznámení čte hlas 1,30× pomaleji než výklad; po tomto přepočtu je poměr 0,73–1,24. Věta
+  ze snímku 1 trvá 5,53 s při odhadu 6,21 s.
+- Nezávislá spektrální kontrola (24 pásem, DTW, šablona z jednoho oznámení): všech 47
+  vystřižených úseků začíná stejným slovem (vzdálenost 0–2,52). Žádný ponechaný začátek
+  výkladu mu neodpovídá (4,06–6,85).
+- Výsledek zkontroloval sám skript: délka, mono, 47 značek kapitol, součet střihů a že každý
+  střih leží v tichu pod −70 dBFS.
+- Celá kniha vykreslená znovu bez varování. `check-html.cjs` prošel: 38 stránek, bez chyb.
+  `check-doc-maps.cjs` prošel a `--kontrola` generátoru také.
+- `check-prehravac.cjs` s upravenou nahrávkou prošel v Chromiu i WebKitu třikrát po sobě.
+  Nově ověřuje:
+  - skryté odpovědi u všech otázek k zamyšlení; rozbalení kliknutím a mezerníkem, který
+    přitom nespustí nahrávku;
+  - posuvník rychlosti (šipka změní rychlost o 0,05, ne snímek) a zachování rychlosti
+    po obnově zdroje;
+  - středění při šířce 2400 px.
+
+  Bez místní MP3 prošel v obou prohlížečích.
+- Celá obrazovka v Chromiu: snímek 1227 × 691 px při 2000 × 1130, 823 × 464 px při
+  1366 × 768, bez posouvání. Rozvržení jsem prohlédl v náhledu při 2000 px.
+
 **Omezení:**
 
 - WebKit pro Windows není Safari: chování na iPhonu a v Safari je neověřené.
 - Celou webovou verzi nahrávky jsem neposlouchal; ověřené jsou technické údaje (délka,
-  datový tok, značky kapitol) a přehrávání.
+  datový tok, značky kapitol) a přehrávání. Místa střihu jsou pro autora v ukázce
+  `tmp/prezentace-audio/kapitola_10_prechody.mp3` (47 přechodů, 4 min).
+- Ve vydání `prezentace-audio` je zatím předchozí verze s oznámeními snímků. Upravená verze
+  čeká na poslech a pokyn autora. Stránka už počítá s časy nové verze, proto ji před
+  sloučením PR je třeba do vydání nahrát.
 - Kapitoly 1–9 se neporovnávaly.
 
 <a id="tutor-0-4-3"></a>

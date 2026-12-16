@@ -6,14 +6,11 @@
    Vstupy (všechny ze složky presentations/kapitola_NN, pokud není uvedeno jinak):
    - snímky a jejich text z assets/prezentace/kapitola_NN/snimky.json (scripts/prezentace-snimky.ps1),
    - podrobné poznámky kapitola_NN_poznamky.docx (nadpisy „Slide N: titulek“, převod přes pandoc),
-   - časy začátků snímků v nahrávce a webová verze MP3 z manifestu *_scenar_manifest.json
-     (audio.chapter_starts, web_audio),
+   - webová verze nahrávky a časy začátků snímků v ní z manifestu *_scenar_manifest.json
+     (web_audio, který vytváří scripts/prezentace-web-audio.cjs; titulky snímků při syntéze
+     z audio.chapter_starts),
    - doprovodný sešit *_cviceni.xlsx (nepovinný; odkaz ke stažení),
    - název kapitoly z quarto/kapitola_NN.qmd.
-   Webovou verzi MP3 (datový tok vybírá autor, originál zůstává) zapíše do manifestu volba
-     --web-audio presentations/kapitola_NN/<soubor>.mp3
-   (adresa ve vydání prezentace-audio, velikost, SHA-256, datový tok a délka podle ffprobe;
-   cestu k ffprobe lze zadat proměnnou FFPROBE). Soubor se do vydání nahrává zvlášť (docs/PROVOZ.md).
    Výstup: quarto/prezentace_NN.qmd. Stránku negeneruje CI (PowerPoint ani DOCX tam nejsou);
    výsledek se commituje. S --kontrola jen porovná vygenerovaný obsah s uloženým souborem
    a skončí chybou, pokud se liší (zdroje se změnily bez nového vygenerování). */
@@ -69,35 +66,12 @@ const kapQmd = path.join(ROOT, `quarto/kapitola_${nn}.qmd`);
 const snimky = JSON.parse(fs.readFileSync(snimkyPath, 'utf8').replace(/^﻿/, ''));
 if (snimky.sha256 !== sha(pptx)) fail(`obrázky snímků neodpovídají aktuálnímu ${rel(pptx)}; spusťte znovu scripts/prezentace-snimky.ps1 -Kapitola ${kapitola}`);
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-const webAudio = arg('--web-audio');
-if (webAudio) {
-  const mp3 = path.resolve(ROOT, webAudio);
-  if (!fs.existsSync(mp3) || path.dirname(mp3) !== presDir) fail(`--web-audio: čekám MP3 ve složce ${rel(presDir)}`);
-  const ffprobe = process.env.FFPROBE || 'ffprobe';
-  const probe = JSON.parse(execFileSync(ffprobe, ['-v', 'error', '-show_entries', 'format=duration,bit_rate:stream=channels,sample_rate', '-show_chapters', '-of', 'json', mp3], { encoding: 'utf8' }));
-  const duration = Number(probe.format.duration);
-  const original = manifest.audio && manifest.audio.duration_seconds;
-  if (original && Math.abs(duration - original) > 0.5) fail(`délka ${duration} s se liší od původní nahrávky (${original} s)`);
-  manifest.web_audio = {
-    url: RELEASE + path.basename(mp3),
-    path: rel(mp3),
-    source: manifest.audio && manifest.audio.path,
-    sha256: sha(mp3),
-    bytes: fs.statSync(mp3).size,
-    bitrate: Number(probe.format.bit_rate),
-    channels: probe.streams[0].channels,
-    sample_rate: Number(probe.streams[0].sample_rate),
-    duration_seconds: duration,
-    embedded_chapters: probe.chapters.length,
-    date: new Date().toISOString().slice(0, 10),
-  };
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`${rel(manifestPath)}: web_audio = ${path.basename(mp3)} (${manifest.web_audio.bitrate / 1000} kb/s, ${manifest.web_audio.bytes} B)`);
-}
-const starts = manifest.audio && manifest.audio.chapter_starts;
-if (!Array.isArray(starts) || !starts.length) fail(`manifest ${rel(manifestPath)} nemá audio.chapter_starts`);
 const web = manifest.web_audio;
-if (!web || !web.url || !web.bytes || !web.duration_seconds) fail(`manifest ${rel(manifestPath)} nemá web_audio (url, bytes, duration_seconds)`);
+if (!web || !web.url || !web.bytes || !web.duration_seconds) fail(`manifest ${rel(manifestPath)} nemá web_audio (url, bytes, duration_seconds); spusťte scripts/prezentace-web-audio.cjs`);
+// Časy snímků ve webové verzi (bez oznámení snímků); titulky při syntéze z původní nahrávky.
+const starts = web.chapter_starts;
+if (!Array.isArray(starts) || !starts.length) fail(`manifest ${rel(manifestPath)} nemá web_audio.chapter_starts`);
+const tituly = new Map(((manifest.audio && manifest.audio.chapter_starts) || []).map(c => [c.slide, c.title]));
 const nazevKapitoly = (fs.readFileSync(kapQmd, 'utf8').match(/^# (.+?)\s*\{#sec-kapitola-\d+\}/m) || [])[1];
 if (!nazevKapitoly) fail(`v ${rel(kapQmd)} nenalezen nadpis kapitoly`);
 
@@ -134,14 +108,27 @@ for (const s of seznam) {
     if (s.start === undefined) fail(`snímek ${s.cislo} leží v rozsahu nahrávky, ale nemá čas začátku`);
     if (!(s.start > predchozi) || s.start >= web.duration_seconds) fail(`čas snímku ${s.cislo} (${s.start} s) neroste nebo přesahuje délku nahrávky`);
     predchozi = s.start;
-    const m = starts.find(c => c.slide === s.cislo);
-    if (m.title && norm(m.title) !== s.titulek) console.warn(`Upozornění: titulek snímku ${s.cislo} se od nahrávky změnil: „${norm(m.title)}“ → „${s.titulek}“`);
+    const t = tituly.get(s.cislo);
+    if (t && norm(t) !== s.titulek) console.warn(`Upozornění: titulek snímku ${s.cislo} se od nahrávky změnil: „${norm(t)}“ → „${s.titulek}“`);
   } else if (s.start !== undefined) fail(`snímek ${s.cislo} za koncem rozsahu nahrávky má čas začátku`);
 }
 const procvicovani = seznam.filter(s => s.cislo > posledniSeZvukem);
 
 // Organizační pokyny pro výuku (odrážky „*Organizace:* …“) na webu pro samostudium vynecháváme.
-const telo = s => s.telo.split(/\n{2,}/).filter(b => !/^- \*Organizace:\*/.test(b.trim())).join('\n\n').trim();
+// U otázky k zamyšlení („**Otázka k zamyšlení:** *otázka?* odpověď“) zůstane vidět otázka;
+// odpověď se zobrazí až po rozbalení (<details>, funguje i bez JavaScriptu).
+const OTAZKA = /^- \*\*Otázka k zamyšlení:\*\*/;
+const otazka = b => {
+  if (!OTAZKA.test(b)) return b;
+  const m = b.match(/^- (\*\*Otázka k zamyšlení:\*\* \*[^*\n]+\*)\s+(\S[\s\S]*)$/);
+  if (!m) fail(`otázku k zamyšlení se nepodařilo rozdělit na otázku a odpověď: ${b.slice(0, 120)}`);
+  return `- ${m[1]}\n\n  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>\n\n  ${m[2].replace(/\n/g, '\n  ')}\n\n  </details>`;
+};
+let otazek = 0;
+const telo = s => s.telo.split(/\n{2,}/).filter(b => !/^- \*Organizace:\*/.test(b.trim())).map(b => {
+  if (OTAZKA.test(b.trim())) otazek += 1;
+  return otazka(b.trim());
+}).join('\n\n').trim();
 // Poznámky k úlohám obsahují řešení: kromě úvodního snímku části „Procvičování“ jsou sbalené.
 const jeUvodProcvicovani = s => /^procvičování$/i.test(s.titulek);
 
@@ -151,19 +138,21 @@ const mb = Math.round(web.bytes / 1e6);
 const prvni = seznam[0].cislo, posledni = seznam[seznam.length - 1].cislo;
 const krat = nazevKapitoly.split(':')[0].trim();
 const out = [];
-out.push('---', 'code-copy: false', 'toc: false', '---', '');
+out.push('---', 'code-copy: false', 'toc: false', 'format:', '  html:', '    grid:', '      body-width: 1200px', '---', '');
 out.push(`<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola ${kapitola}; neupravujte ručně.`);
 out.push(`     Zdroje: ${rel(pptx)} (sha256 ${sha(pptx)}),`);
 out.push(`     ${rel(docx)} (sha256 ${sha(docx)}),`);
 out.push(`     ${rel(manifestPath)} (sha256 ${sha(manifestPath)}). -->`, '');
 out.push(`# Kapitola ${kapitola}: ${krat} {#sec-prezentace-${nn} .unnumbered}`, '');
+out.push('::: prez-uvod', '');
 out.push(`Tato stránka nabízí prezentaci ke [kapitole ${kapitola}](kapitola_${nn}.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.`, '');
 out.push(`Zvukový výklad provází snímky ${prvni}–${posledniSeZvukem} a trvá ${Math.round(delka / 60)} minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle.${procvicovani.length ? ` Závěrečné procvičování (snímky ${procvicovani[0].cislo}–${posledni}) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.` : ''}`, '');
 out.push(`**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.`, '');
 const ke = [`[nahrávka výkladu (MP3, ${mb} MB)](${web.url})`];
 if (sesit) ke.push(`[doprovodný sešit k procvičování (XLSX)](../${rel(sesit)})`);
 out.push(`**Ke stažení:** ${ke.join(', ')}.`, '');
-out.push(`::: {#prehravac-${nn} .prehravac .viz .column-screen-inset-right data-audio="${escAttr(web.url)}" data-delka="${delka}" data-klic="prezentace-${nn}"}`, '');
+out.push(':::', '');
+out.push(`::: {#prehravac-${nn} .prehravac .viz data-audio="${escAttr(web.url)}" data-delka="${delka}" data-klic="prezentace-${nn}"}`, '');
 for (const s of seznam) {
   const id = `snimek-${String(s.cislo).padStart(2, '0')}`;
   const data = [`#${id}`, '.prez-snimek', `data-snimek="${s.cislo}"`, `data-titulek="${escAttr(s.titulek)}"`];
@@ -195,5 +184,5 @@ if (jenKontrola) {
   console.log(`${rel(cil)} odpovídá zdrojům.`);
 } else {
   fs.writeFileSync(cil, text);
-  console.log(`${rel(cil)}: ${seznam.length} snímků, se zvukem ${seznam.length - procvicovani.length}, procvičování ${procvicovani.length}.`);
+  console.log(`${rel(cil)}: ${seznam.length} snímků, se zvukem ${seznam.length - procvicovani.length}, procvičování ${procvicovani.length}, otázek k zamyšlení ${otazek}.`);
 }

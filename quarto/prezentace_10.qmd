@@ -1,24 +1,32 @@
 ---
 code-copy: false
 toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
 ---
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 10; neupravujte ručně.
      Zdroje: presentations/kapitola_10/kapitola_10_korelace.pptx (sha256 4b2f4952a5173abcc137fe1392f19fc35dd6a94a5744192c087cc91792076318),
      presentations/kapitola_10/kapitola_10_poznamky.docx (sha256 a4ee0ec7be1ed9b3f81f368692c9d3c56c5ae7fe5b99c49f11665a0c64abf94e),
-     presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json (sha256 7ba0d8fc8c3ffb4f03ba501dfe16670660883090c362bca1c18d398590638564). -->
+     presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json (sha256 6d3aaa992364d915982fe703db6676bb94b124da143bfed447d622a53fe2a135). -->
 
 # Kapitola 10: Korelace {#sec-prezentace-10 .unnumbered}
 
+::: prez-uvod
+
 Tato stránka nabízí prezentaci ke [kapitole 10](kapitola_10.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
 
-Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 48–55) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+Zvukový výklad provází snímky 1–47 a trvá 34 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 48–55) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
 
 **Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
 
-**Ke stažení:** [nahrávka výkladu (MP3, 25 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx).
+**Ke stažení:** [nahrávka výkladu (MP3, 24 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx).
 
-::: {#prehravac-10 .prehravac .viz .column-screen-inset-right data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3" data-delka="2110.56" data-klic="prezentace-10"}
+:::
+
+::: {#prehravac-10 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3" data-delka="2027.03" data-klic="prezentace-10"}
 
 :::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Korelace: souvislost dvou proměnných, její velikost a nejistota" data-start="0"}
 
@@ -36,13 +44,19 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 - Nejprve si dvojice hodnot prohlédneme v bodovém grafu. Podle jeho tvaru a povahy dat zvolíme koeficient a posoudíme, jak přesně jsme souvislost v populaci odhadli.
 
-- **Otázka k zamyšlení:** *Znamená horší výkon úzkostnějších studentů, že úzkost výkon zhoršuje?* Slabší příprava může současně zvýšit úzkost i zhoršit výkon. Samotná korelace tyto možnosti nerozliší.
+- **Otázka k zamyšlení:** *Znamená horší výkon úzkostnějších studentů, že úzkost výkon zhoršuje?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Slabší příprava může současně zvýšit úzkost i zhoršit výkon. Samotná korelace tyto možnosti nerozliší.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="29.2"}
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="21.47"}
 
 ## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
 
@@ -52,7 +66,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 0:29]{.prez-cas-snimku}
+[Výklad od 0:21]{.prez-cas-snimku}
 
 - Přednáška má šest částí. V první si vymezíme, na jakou otázku korelace odpovídá, a ukážeme, proč každá analýza souvislosti začíná bodovým grafem.
 
@@ -66,7 +80,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::
 
-:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Otázka a bodový graf" data-start="53.12"}
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Otázka a bodový graf" data-start="44"}
 
 ## Snímek 3: Otázka a bodový graf {#nadpis-snimek-03 .unnumbered .prez-nadpis}
 
@@ -76,7 +90,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 0:53]{.prez-cas-snimku}
+[Výklad od 0:44]{.prez-cas-snimku}
 
 - První část odpovídá na otázku, co přesně korelace popisuje a čím se liší od otázek, které jsme řešili porovnáváním průměrů. Uvidíme také, proč bez bodového grafu nelze žádný korelační koeficient spolehlivě vyložit.
 
@@ -84,7 +98,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::
 
-:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Dvě hodnoty u každého člověka" data-start="62.32"}
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Dvě hodnoty u každého člověka" data-start="51.72"}
 
 ## Snímek 4: Dvě hodnoty u každého člověka {#nadpis-snimek-04 .unnumbered .prez-nadpis}
 
@@ -94,19 +108,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 1:02]{.prez-cas-snimku}
+[Výklad od 0:52]{.prez-cas-snimku}
 
 - Každý bod představuje jednoho studenta. Jeho poloha na vodorovné ose udává úzkost, na svislé výkon. Mrak bodů klesá doprava. Vyšší úzkost tedy obvykle doprovází nižší výkon, ale při stejné úzkosti se výsledky liší až o deset bodů.
 
 - **Korelační koeficient** vyjadřuje souvislost číslem. Při záměně os zůstává stejný. Záporné znaménko označuje opačný směr změn obou veličin a samo nevypovídá o příčině.
 
-- **Otázka k zamyšlení:** *Lze korelační koeficient použít i v experimentu?* Ano. Pokud počet relaxačních cvičení přidělíme náhodně, můžeme jeho vztah k úzkosti vyjádřit korelací. Možnost kauzálního výkladu vychází z náhodného přiřazení.
+- **Otázka k zamyšlení:** *Lze korelační koeficient použít i v experimentu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano. Pokud počet relaxačních cvičení přidělíme náhodně, můžeme jeho vztah k úzkosti vyjádřit korelací. Možnost kauzálního výkladu vychází z náhodného přiřazení.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Relativní postavení, nebo průměrná změna?" data-start="117.36"}
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Relativní postavení, nebo průměrná změna?" data-start="105.13"}
 
 ## Snímek 5: Relativní postavení, nebo průměrná změna? {#nadpis-snimek-05 .unnumbered .prez-nadpis}
 
@@ -116,19 +136,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 1:57]{.prez-cas-snimku}
+[Výklad od 1:45]{.prez-cas-snimku}
 
 - Po krátkém spánku byl výkon v průměru o 3,5 bodu nižší. Korelace obou měření přitom dosáhla 0,95. Studenti s lepším výkonem po běžném spánku si většinou vedli lépe než ostatní i po krátkém spánku.
 
 - Při podobné variabilitě obou měření vedla jejich vysoká kladná korelace k malé variabilitě rozdílů. Směrodatná odchylka rozdílů činila 2,39 bodu. Při stejných směrodatných odchylkách měření a nulové korelaci by činila 9,75 bodu.
 
-- **Otázka k zamyšlení:** *Dokládá korelace testu a retestu 0,90, že se skóre nezměnila?* Kdyby každý při retestu získal o pět bodů víc, korelace by se nezměnila. Průměrnou změnu zjistíme z rozdílů mezi měřeními u jednotlivých lidí.
+- **Otázka k zamyšlení:** *Dokládá korelace testu a retestu 0,90, že se skóre nezměnila?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kdyby každý při retestu získal o pět bodů víc, korelace by se nezměnila. Průměrnou změnu zjistíme z rozdílů mezi měřeními u jednotlivých lidí.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Lineární vztah: body kolem přímky" data-start="166.16"}
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Lineární vztah: body kolem přímky" data-start="152.5"}
 
 ## Snímek 6: Lineární vztah: body kolem přímky {#nadpis-snimek-06 .unnumbered .prez-nadpis}
 
@@ -138,19 +164,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 2:46]{.prez-cas-snimku}
+[Výklad od 2:33]{.prez-cas-snimku}
 
 - Při **lineárním vztahu** sleduje mrak bodů přibližně přímku. V obou grafech leží body stejně blízko přímky, vpravo však mrak klesá. Korelace proto mají stejnou absolutní hodnotu a opačná znaménka.
 
 - Při čtení grafu popíšeme směr, tvar a těsnost vztahu. Všímáme si také jednotlivých vzdálených bodů a oddělených skupin.
 
-- **Otázka k zamyšlení:** *Podle čeho poznáme těsný vztah?* Při stejné hodnotě na vodorovné ose leží body blízko předpokládané přímky či křivky. Hodnotu na svislé ose tak dokážeme odhadnout poměrně přesně.
+- **Otázka k zamyšlení:** *Podle čeho poznáme těsný vztah?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Při stejné hodnotě na vodorovné ose leží body blízko předpokládané přímky či křivky. Hodnotu na svislé ose tak dokážeme odhadnout poměrně přesně.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Monotónní vztah: stále roste, nebo stále klesá" data-start="197.52"}
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Monotónní vztah: stále roste, nebo stále klesá" data-start="182.29"}
 
 ## Snímek 7: Monotónní vztah: stále roste, nebo stále klesá {#nadpis-snimek-07 .unnumbered .prez-nadpis}
 
@@ -160,19 +192,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 3:18]{.prez-cas-snimku}
+[Výklad od 3:02]{.prez-cas-snimku}
 
 - **Monotónní vztah** si zachovává směr, i když se mění jeho strmost. Na křivce učení výkon nejprve rychle roste a pak se ustaluje. Při zapomínání je pokles zpočátku prudký a později mírnější.
 
 - Podobně může výkon začít růst až po překročení určitého prahu. Vodorovná část křivky je s monotónním vztahem slučitelná.
 
-- **Otázka k zamyšlení:** *Je obrácené U monotónní?* Před vrcholem hodnoty rostou a za ním klesají. Právě změna směru monotónnost porušuje.
+- **Otázka k zamyšlení:** *Je obrácené U monotónní?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Před vrcholem hodnoty rostou a za ním klesají. Právě změna směru monotónnost porušuje.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Obrácené U a U: silný vztah, koeficient blízko nuly" data-start="233.36"}
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Obrácené U a U: silný vztah, koeficient blízko nuly" data-start="217.04"}
 
 ## Snímek 8: Obrácené U a U: silný vztah, koeficient blízko nuly {#nadpis-snimek-08 .unnumbered .prez-nadpis}
 
@@ -182,17 +220,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 3:53]{.prez-cas-snimku}
+[Výklad od 3:37]{.prez-cas-snimku}
 
 - U obráceného U je výsledek nejvyšší uprostřed rozsahu, u tvaru U je tam nejnižší. Jeden úsek roste a druhý klesá, takže se jejich příspěvky ke korelaci mohou vyrovnat. Pearsonovo *r* zde vychází −0,15 a 0,11, ačkoli v obou grafech body těsně sledují křivku.
 
-- **Otázka k zamyšlení:** *Pomohl by Spearmanův koeficient?* Také on zachycuje jeden převládající směr. U obráceného U vychází −0,19. Vztah vystihne graf a slovní popis toho, kde růst přechází v pokles.
+- **Otázka k zamyšlení:** *Pomohl by Spearmanův koeficient?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Také on zachycuje jeden převládající směr. U obráceného U vychází −0,19. Vztah vystihne graf a slovní popis toho, kde růst přechází v pokles.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Stejné r, různá data: Anscombův kvartet" data-start="268.56"}
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Stejné r, různá data: Anscombův kvartet" data-start="251.07"}
 
 ## Snímek 9: Stejné r, různá data: Anscombův kvartet {#nadpis-snimek-09 .unnumbered .prez-nadpis}
 
@@ -202,19 +246,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 4:29]{.prez-cas-snimku}
+[Výklad od 4:11]{.prez-cas-snimku}
 
 - **Anscombův kvartet** (Anscombe, 1973) tvoří čtyři soubory po jedenácti bodech. Mají téměř stejné průměry, směrodatné odchylky i Pearsonovo *r* = 0,82.
 
 - V prvním grafu se body soustřeďují kolem přímky, ve druhém sledují oblouk. Ve třetím se od přímky odchyluje jediný bod. Ve čtvrtém má až na jeden bod každý stejnou hodnotu *X*. Po vynechání tohoto bodu by korelaci vůbec nešlo spočítat.
 
-- **Otázka k zamyšlení:** *Který soubor lze výstižně shrnout hodnotou 0,82?* První. U zbývajících tří rozhoduje o interpretaci zakřivení nebo poloha jediného bodu.
+- **Otázka k zamyšlení:** *Který soubor lze výstižně shrnout hodnotou 0,82?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  První. U zbývajících tří rozhoduje o interpretaci zakřivení nebo poloha jediného bodu.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Když se body překrývají: jitter a průhlednost" data-start="321.28"}
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Když se body překrývají: jitter a průhlednost" data-start="302.59"}
 
 ## Snímek 10: Když se body překrývají: jitter a průhlednost {#nadpis-snimek-10 .unnumbered .prez-nadpis}
 
@@ -224,19 +274,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 5:21]{.prez-cas-snimku}
+[Výklad od 5:03]{.prez-cas-snimku}
 
 - Na dvou sedmibodových škálách může několik studentů získat stejnou kombinaci odpovědí. V levém grafu tak jediný bod zastupuje až 36 lidí. Vpravo drobný náhodný posun (**jitter**) body odkrývá. Díky průhlednosti je barva v hustě obsazených místech sytější.
 
 - Nyní je patrné, že lepší spánek obvykle doprovází menší únava. Korelaci *r* = −0,43 počítáme z původních odpovědí. Posun slouží pouze k zobrazení.
 
-- **Otázka k zamyšlení:** *Proč body neposouvat až o polovinu kroku škály?* Shluky sousedních kategorií by se dotýkaly a přestalo by být zřejmé, kterou odpověď student zvolil.
+- **Otázka k zamyšlení:** *Proč body neposouvat až o polovinu kroku škály?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Shluky sousedních kategorií by se dotýkaly a přestalo by být zřejmé, kterou odpověď student zvolil.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Kovariance a Pearsonovo r" data-start="376.16"}
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Kovariance a Pearsonovo r" data-start="356.34"}
 
 ## Snímek 11: Kovariance a Pearsonovo r {#nadpis-snimek-11 .unnumbered .prez-nadpis}
 
@@ -246,7 +302,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 6:16]{.prez-cas-snimku}
+[Výklad od 5:56]{.prez-cas-snimku}
 
 - Druhá část odpovídá na otázku, jak převést mrak bodů na jedno číslo, které vyjadřuje směr a těsnost lineární souvislosti. Postupně zavedeme kovarianci a z ní Pearsonův korelační koeficient.
 
@@ -254,7 +310,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::
 
-:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Čtyři části grafu: součiny odchylek" data-start="384.96"}
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Čtyři části grafu: součiny odchylek" data-start="363.97"}
 
 ## Snímek 12: Čtyři části grafu: součiny odchylek {#nadpis-snimek-12 .unnumbered .prez-nadpis}
 
@@ -264,19 +320,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 6:25]{.prez-cas-snimku}
+[Výklad od 6:04]{.prez-cas-snimku}
 
 - Přímky vedené průměry rozdělují graf na čtyři části. Má-li student obě hodnoty nad průměrem nebo obě pod ním, je **součin odchylek** kladný. Leží-li jedna nad průměrem a druhá pod ním, je záporný.
 
 - Záleží i na vzdálenosti od středu. Student 6 přispívá součinem −55, student 4 blízko středu jen hodnotou 2. Součet za šest studentů činí −138.
 
-- **Otázka k zamyšlení:** *Jak přispěje student s průměrnou úzkostí 23 bodů a výkonem 30 bodů?* Jeho odchylka v úzkosti je nulová, takže i součin je nula.
+- **Otázka k zamyšlení:** *Jak přispěje student s průměrnou úzkostí 23 bodů a výkonem 30 bodů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Jeho odchylka v úzkosti je nulová, takže i součin je nula.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Kovariance: průměrný součin odchylek" data-start="429.76"}
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Kovariance: průměrný součin odchylek" data-start="407.34"}
 
 ## Snímek 13: Kovariance: průměrný součin odchylek {#nadpis-snimek-13 .unnumbered .prez-nadpis}
 
@@ -286,19 +348,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 7:10]{.prez-cas-snimku}
+[Výklad od 6:47]{.prez-cas-snimku}
 
 - Obdélník mezi bodem studenta a průsečíkem průměrů má plochu rovnou velikosti součinu jeho odchylek. Barva rozlišuje znaménko. Pro **výběrovou kovarianci** sečteme součiny se znaménky a vydělíme je počtem úplných dvojic zmenšeným o jednu. U šesti studentů vychází −138 / 5 = −27,6.
 
 - Záporná kovariance odpovídá tomu, že vyšší úzkost doprovází spíše nižší výkon. Převedeme-li výkon na procenta, kovariance se změní na −92, přestože jde o tytéž studenty.
 
-- **Otázka k zamyšlení:** *Je kovariance 150 známkou silné souvislosti?* Samotná velikost k posouzení nestačí. Závisí na jednotkách a variabilitě obou proměnných.
+- **Otázka k zamyšlení:** *Je kovariance 150 známkou silné souvislosti?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Samotná velikost k posouzení nestačí. Závisí na jednotkách a variabilitě obou proměnných.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Pearsonovo r: kovariance vydělená směrodatnými odchylkami" data-start="477.76"}
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Pearsonovo r: kovariance vydělená směrodatnými odchylkami" data-start="453.86"}
 
 ## Snímek 14: Pearsonovo r: kovariance vydělená směrodatnými odchylkami {#nadpis-snimek-14 .unnumbered .prez-nadpis}
 
@@ -308,19 +376,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 7:58]{.prez-cas-snimku}
+[Výklad od 7:34]{.prez-cas-snimku}
 
 - **Pearsonovo *r*** získáme vydělením kovariance součinem směrodatných odchylek. Pro šest studentů vychází −27,6 / (8,075 · 4,336) ≈ −0,788. Stejně bychom mohli převést obě proměnné na z-skóry a spočítat jejich kovarianci.
 
 - Koeficient je bez jednotek a leží mezi −1 a 1. V celém souboru 40 studentů vychází *r* = −0,52. V Excelu jej spočítáme z odpovídajících řádků obou sloupců pomocí =CORREL(B2:B41;C2:C41). Populační korelaci značíme ρ.
 
-- **Otázka k zamyšlení:** *Jak se r změní po převodu výkonu na procenta?* Kovariance i směrodatná odchylka výkonu vzrostou ve stejném poměru. Při dělení se tento faktor vykrátí.
+- **Otázka k zamyšlení:** *Jak se r změní po převodu výkonu na procenta?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kovariance i směrodatná odchylka výkonu vzrostou ve stejném poměru. Při dělení se tento faktor vykrátí.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Jak číst Pearsonovo r" data-start="530.96"}
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Jak číst Pearsonovo r" data-start="505.54"}
 
 ## Snímek 15: Jak číst Pearsonovo r {#nadpis-snimek-15 .unnumbered .prez-nadpis}
 
@@ -330,19 +404,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 8:51]{.prez-cas-snimku}
+[Výklad od 8:26]{.prez-cas-snimku}
 
 - Čím blíže je \|*r*\| jedné, tím těsněji body sledují přímku. Při *r* = 1 nebo −1 leží na přímce všechny. Obrátíme-li škálu úzkosti na klid před testem výpočtem 50 − úzkost, změní se *r* z −0,788 na +0,788.
 
 - Je-li úzkost všech studentů stejná, její směrodatná odchylka je nulová a *r* nelze vypočítat. Při *r* = 0 se obě veličiny mohou měnit a mohou spolu souviset například ve tvaru U.
 
-- **Otázka k zamyšlení:** *Která lineární souvislost je těsnější, r = −0,90, nebo 0,40?* První. Absolutní hodnota 0,90 je větší a záporné znaménko vyjadřuje klesající směr.
+- **Otázka k zamyšlení:** *Která lineární souvislost je těsnější, r = −0,90, nebo 0,40?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  První. Absolutní hodnota 0,90 je větší a záporné znaménko vyjadřuje klesající směr.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Kdy je korelace velká?" data-start="570.64"}
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Kdy je korelace velká?" data-start="543.8"}
 
 ## Snímek 16: Kdy je korelace velká? {#nadpis-snimek-16 .unnumbered .prez-nadpis}
 
@@ -352,17 +432,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 9:31]{.prez-cas-snimku}
+[Výklad od 9:04]{.prez-cas-snimku}
 
 - Velikost korelace posuzujeme podle výzkumné otázky a srovnatelných studií. Cohenovy orientační hodnoty 0,10, 0,30 a 0,50 nejsou univerzálními hranicemi. Například v přehledu psychologie práce byla polovina korelací nejvýše 0,16.
 
-- **Otázka k zamyšlení:** *Stačí korelace testu a retestu 0,55?* Pokud má dotazník spolehlivě zachytit stabilní individuální rozdíly, očekáváme mezi opakovanými měřeními mnohem těsnější vztah. Rozhoduje účel měření a přesnost odhadu.
+- **Otázka k zamyšlení:** *Stačí korelace testu a retestu 0,55?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Pokud má dotazník spolehlivě zachytit stabilní individuální rozdíly, očekáváme mezi opakovanými měřeními mnohem těsnější vztah. Rozhoduje účel měření a přesnost odhadu.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Pořadové korelační koeficienty" data-start="610.32"}
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Pořadové korelační koeficienty" data-start="581.97"}
 
 ## Snímek 17: Pořadové korelační koeficienty {#nadpis-snimek-17 .unnumbered .prez-nadpis}
 
@@ -372,7 +458,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 10:10]{.prez-cas-snimku}
+[Výklad od 9:42]{.prez-cas-snimku}
 
 - Třetí část odpovídá na otázku, co dělat, když hodnoty nejsou měřeny na intervalové škále nebo když vztah sice stále roste, ale ne lineárně. Zavedeme dva koeficienty, které místo hodnot pracují s jejich pořadím: Spearmanův a Kendallův.
 
@@ -380,7 +466,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::
 
-:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Pořadová data: stres a kvalita spánku" data-start="623.36"}
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Pořadová data: stres a kvalita spánku" data-start="593.47"}
 
 ## Snímek 18: Pořadová data: stres a kvalita spánku {#nadpis-snimek-18 .unnumbered .prez-nadpis}
 
@@ -390,17 +476,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 10:23]{.prez-cas-snimku}
+[Výklad od 9:53]{.prez-cas-snimku}
 
 - Studenti hodnotili stres na škále 0–16 a kvalitu spánku od 1 (velmi špatná) do 7 (velmi dobrá). Graf naznačuje, že studenti s vyšším stresem spí spíše hůře. Při stejné míře stresu se ale jejich odpovědi liší.
 
-- **Otázka k zamyšlení:** *Proč u spánku váháme s Pearsonovým r?* Kategorie mají jasné pořadí, ale rozdíl mezi odpověďmi 3 a 4 nemusí být stejně velký jako mezi 6 a 7. Pořadový koeficient využívá právě tu informaci, kterou škála poskytuje.
+- **Otázka k zamyšlení:** *Proč u spánku váháme s Pearsonovým r?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kategorie mají jasné pořadí, ale rozdíl mezi odpověďmi 3 a 4 nemusí být stejně velký jako mezi 6 a 7. Pořadový koeficient využívá právě tu informaci, kterou škála poskytuje.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Spearmanův korelační koeficient: Pearsonova korelace pořadí" data-start="657.12"}
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Spearmanův korelační koeficient: Pearsonova korelace pořadí" data-start="625.71"}
 
 ## Snímek 19: Spearmanův korelační koeficient: Pearsonova korelace pořadí {#nadpis-snimek-19 .unnumbered .prez-nadpis}
 
@@ -410,19 +502,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 10:57]{.prez-cas-snimku}
+[Výklad od 10:26]{.prez-cas-snimku}
 
 - Pro **Spearmanův koeficient** seřadíme každou proměnnou zvlášť, od nejmenší hodnoty. Shodám přiřadíme průměr obsazených pořadí. Dva studenti se stresem 5 tedy na druhém a třetím místě dostanou oba pořadí 2,5.
 
 - Pearsonova korelace takto získaných pořadí je Spearmanův koeficient. Pro šest studentů vychází *r~s~* = −0,851, pro všech třicet −0,48. V Excelu určíme vzestupná pořadí funkcí RANK.AVG s posledním argumentem 1 a na oba sloupce pořadí použijeme CORREL.
 
-- **Otázka k zamyšlení:** *Jaké pořadí dostanou tři shodné hodnoty na místech 4 až 6?* Všechny dostanou (4 + 5 + 6) / 3 = 5.
+- **Otázka k zamyšlení:** *Jaké pořadí dostanou tři shodné hodnoty na místech 4 až 6?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Všechny dostanou (4 + 5 + 6) / 3 = 5.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Převod na pořadí odstraní zakřivení" data-start="707.68"}
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Převod na pořadí odstraní zakřivení" data-start="675.18"}
 
 ## Snímek 20: Převod na pořadí odstraní zakřivení {#nadpis-snimek-20 .unnumbered .prez-nadpis}
 
@@ -432,19 +530,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 11:48]{.prez-cas-snimku}
+[Výklad od 11:15]{.prez-cas-snimku}
 
 - Vlevo hodnoty nejprve prudce klesají a potom se mění jen málo. Převod na pořadí zachová pořadí studentů a odstraní rozdíly ve vzdálenostech mezi sousedními hodnotami. Vpravo proto vynikne soustavný pokles. Pearsonovo *r* původních hodnot je −0,85, Spearmanův koeficient −0,91.
 
 - Také krajní hodnotě připadne jen krajní pořadí, ať je od ostatních jakkoli daleko. Její vliv bývá menší, zejména v malém souboru však může být stále podstatný.
 
-- **Otázka k zamyšlení:** *Hodí se stejný postup pro obrácené U?* Převod na pořadí zachová i změnu směru. Vzestupnou a sestupnou část tedy jediný pořadový koeficient nevystihne.
+- **Otázka k zamyšlení:** *Hodí se stejný postup pro obrácené U?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Převod na pořadí zachová i změnu směru. Vzestupnou a sestupnou část tedy jediný pořadový koeficient nevystihne.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Kendallovo τ: souhlasně a opačně seřazené dvojice" data-start="768"}
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Kendallovo τ: souhlasně a opačně seřazené dvojice" data-start="734.17"}
 
 ## Snímek 21: Kendallovo τ: souhlasně a opačně seřazené dvojice {#nadpis-snimek-21 .unnumbered .prez-nadpis}
 
@@ -454,19 +558,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 12:48]{.prez-cas-snimku}
+[Výklad od 12:14]{.prez-cas-snimku}
 
 - Kendall porovnává vždy dva lidi. U **konkordantní dvojice** má týž člověk vyšší hodnotu obou proměnných. U **diskordantní dvojice** má vyšší hodnotu jedné a nižší hodnotu druhé.
 
 - Student 2 (18, 25) převyšuje studenta 1 (12, 22) v úzkosti i výkonu. Tvoří konkordantní dvojici. Šest studentů můžeme takto porovnat 6 · 5 / 2 = 15 způsoby. Dělíme dvěma, protože pořadí obou lidí v dvojici nerozhoduje.
 
-- **Otázka k zamyšlení:** *Jak zařadíme studenty 5 (30, 15) a 6 (34, 14)?* Tvoří diskordantní dvojici. Student 6 má vyšší úzkost a nižší výkon.
+- **Otázka k zamyšlení:** *Jak zařadíme studenty 5 (30, 15) a 6 (34, 14)?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Tvoří diskordantní dvojici. Student 6 má vyšší úzkost a nižší výkon.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Kendallovo τa: rozdíl dvou pravděpodobností" data-start="826.7199999999999"}
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Kendallovo τa: rozdíl dvou pravděpodobností" data-start="791.01"}
 
 ## Snímek 22: Kendallovo τa: rozdíl dvou pravděpodobností {#nadpis-snimek-22 .unnumbered .prez-nadpis}
 
@@ -476,19 +586,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 13:47]{.prez-cas-snimku}
+[Výklad od 13:11]{.prez-cas-snimku}
 
 - **Kendallovo** τ*~a~* získáme odečtením počtu diskordantních dvojic od počtu konkordantních a vydělením celkovým počtem dvojic. Zde vychází (2 − 13) / 15 = −0,733.
 
 - Vybereme-li náhodně dva různé studenty z těchto šesti, je opačné seřazení o 73,3 procentního bodu pravděpodobnější než souhlasné. Základem pro zobecnění je stále šest studentů. Některé dvojice mají společného člověka.
 
-- **Otázka k zamyšlení:** *Co znamená τₐ = 0?* Souhlasně i opačně seřazených dvojic je stejně, takže se oba podíly při odečtení vyrovnají.
+- **Otázka k zamyšlení:** *Co znamená τₐ = 0?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Souhlasně i opačně seřazených dvojic je stejně, takže se oba podíly při odečtení vyrovnají.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Shody, τb a tři koeficienty vedle sebe" data-start="863.5999999999999"}
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Shody, τb a tři koeficienty vedle sebe" data-start="826.22"}
 
 ## Snímek 23: Shody, τb a tři koeficienty vedle sebe {#nadpis-snimek-23 .unnumbered .prez-nadpis}
 
@@ -498,19 +614,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 14:24]{.prez-cas-snimku}
+[Výklad od 13:46]{.prez-cas-snimku}
 
 - Shodují-li se dva lidé ve stresu nebo ve spánku, jejich dvojice nepřispěje na žádnou stranu rozdílu. U šesti studentů je jedna dvojice konkordantní a jedenáct diskordantních. Ve stresu se liší 14 z 15 dvojic, ve spánku 13. **Kendallovo** τ*~b~* zohledňuje shody ve jmenovateli a vychází (1 − 11) / √(14 · 13) = −0,741.
 
 - Bez shod jsou obě varianty τ stejné. Při shodách zůstává přímý výklad jako rozdíl pravděpodobností vyhrazen τ*~a~*.
 
-- **Otázka k zamyšlení:** *Ukazuje τᵦ = −0,38 u třiceti studentů slabší vztah než rₛ = −0,48?* Oba výsledky popisují tentýž vztah stresu a kvality spánku. Jeden vychází ze srovnání dvojic, druhý z korelace pořadí. Jejich velikosti nelze přímo srovnávat.
+- **Otázka k zamyšlení:** *Ukazuje τᵦ = −0,38 u třiceti studentů slabší vztah než rₛ = −0,48?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Oba výsledky popisují tentýž vztah stresu a kvality spánku. Jeden vychází ze srovnání dvojic, druhý z korelace pořadí. Jejich velikosti nelze přímo srovnávat.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Od výběru k populaci: test a interval" data-start="920.9599999999999"}
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Od výběru k populaci: test a interval" data-start="881.8"}
 
 ## Snímek 24: Od výběru k populaci: test a interval {#nadpis-snimek-24 .unnumbered .prez-nadpis}
 
@@ -520,7 +642,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 15:21]{.prez-cas-snimku}
+[Výklad od 14:42]{.prez-cas-snimku}
 
 - Dosud jsme koeficienty jen počítali a popisovali jimi data. Čtvrtá část odpovídá na otázku, co nám koeficient z výběru řekne o populaci: zda by souvislost mohla vzniknout náhodou a jak přesně známe její velikost.
 
@@ -528,7 +650,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::
 
-:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Spočítat, popsat, zobecnit" data-start="933.92"}
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Spočítat, popsat, zobecnit" data-start="892.78"}
 
 ## Snímek 25: Spočítat, popsat, zobecnit {#nadpis-snimek-25 .unnumbered .prez-nadpis}
 
@@ -538,19 +660,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 15:34]{.prez-cas-snimku}
+[Výklad od 14:53]{.prez-cas-snimku}
 
 - Koeficient můžeme spočítat i pro zakřivený mrak nebo pro několik odlišných skupin. Z grafu posoudíme, zda číslo skutečně vystihuje vztah, který nás zajímá.
 
 - Pro **zobecnění na populaci** záleží také na výběru lidí a na jejich vzájemné nezávislosti. Například výsledek z příležitostného výběru studentů psychologie se může u jiných studentů lišit už kvůli odlišnému rozsahu hodnot.
 
-- **Otázka k zamyšlení:** *Dvacet studentů odpovídalo opakovaně, celkem máme 280 záznamů. Můžeme počítat s 280 nezávislými případy?* Opakované záznamy téhož studenta spolu mohou souviset. Zacházet s nimi jako s nezávislými by nadhodnotilo přesnost odhadu.
+- **Otázka k zamyšlení:** *Dvacet studentů odpovídalo opakovaně, celkem máme 280 záznamů. Můžeme počítat s 280 nezávislými případy?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Opakované záznamy téhož studenta spolu mohou souviset. Zacházet s nimi jako s nezávislými by nadhodnotilo přesnost odhadu.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Model pro Pearsonovo r: dvourozměrné normální rozdělení" data-start="977.3599999999999"}
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Model pro Pearsonovo r: dvourozměrné normální rozdělení" data-start="934.43"}
 
 ## Snímek 26: Model pro Pearsonovo r: dvourozměrné normální rozdělení {#nadpis-snimek-26 .unnumbered .prez-nadpis}
 
@@ -560,19 +688,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 16:17]{.prez-cas-snimku}
+[Výklad od 15:34]{.prez-cas-snimku}
 
 - Klasický test a Fisherův interval pro Pearsonovo *r* vycházejí z modelu **dvourozměrného normálního rozdělení**. Mrak má eliptický tvar. Pro pevnou hodnotu *X* očekáváme stále stejnou variabilitu *Y* kolem přímky. Této vlastnosti říkáme **homoskedasticita**.
 
 - V dalších třech grafech se svislá šířka mraku mění. Doprava se zvětšuje, zmenšuje, nebo je největší uprostřed. Všechny tři tvary ukazují heteroskedasticitu. Klasický test pak nemusí spolehlivě testovat nulovou populační korelaci.
 
-- **Otázka k zamyšlení:** *Stačí ověřit, že každá proměnná má normální rozdělení?* Model popisuje i jejich společné chování. Samostatné histogramy neukážou zakřivení ani proměnlivou šířku mraku.
+- **Otázka k zamyšlení:** *Stačí ověřit, že každá proměnná má normální rozdělení?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Model popisuje i jejich společné chování. Samostatné histogramy neukážou zakřivení ani proměnlivou šířku mraku.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Výběrové r kolísá" data-start="1043.04"}
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Výběrové r kolísá" data-start="998.25"}
 
 ## Snímek 27: Výběrové r kolísá {#nadpis-snimek-27 .unnumbered .prez-nadpis}
 
@@ -582,17 +716,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 17:23]{.prez-cas-snimku}
+[Výklad od 16:38]{.prez-cas-snimku}
 
 - I při populační korelaci ρ = 0 získáváme v jednotlivých výběrech různé hodnoty *r*. V simulaci po 20 lidech leželo prostředních 95 % výběrových korelací mezi −0,45 a 0,43.
 
-- **Otázka k zamyšlení:** *Je tedy r = 0,35 u dvaceti lidí přesvědčivým dokladem souvislosti?* Tato hodnota leží uvnitř pásma, které v simulaci běžně vznikalo i při nulové populační korelaci.
+- **Otázka k zamyšlení:** *Je tedy r = 0,35 u dvaceti lidí přesvědčivým dokladem souvislosti?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Tato hodnota leží uvnitř pásma, které v simulaci běžně vznikalo i při nulové populační korelaci.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Test nulové korelace" data-start="1081.6799999999998"}
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Test nulové korelace" data-start="1034.97"}
 
 ## Snímek 28: Test nulové korelace {#nadpis-snimek-28 .unnumbered .prez-nadpis}
 
@@ -602,19 +742,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 18:02]{.prez-cas-snimku}
+[Výklad od 17:15]{.prez-cas-snimku}
 
 - U 40 studentů testujeme hypotézu ρ = 0 proti oboustranné alternativě. Pro *r* = −0,523 dostáváme *t* = −0,523 · √38 / √(1 − 0,523²) ≈ −3,79. Za nulové hypotézy a předpokladů modelu porovnáme výsledek s *t*-rozdělením s 38 stupni volnosti.
 
 - Oboustranná *p*-hodnota činí 0,0005. Na hladině 0,05 nulovou hypotézu zamítáme. Vyšší úzkost před testem souvisela s nižším výkonem. Obojí může ovlivňovat například příprava na test.
 
-- **Otázka k zamyšlení:** *Znamená p \< 0,001 silnou souvislost?* I slabá korelace může při velkém počtu pozorování vést k malé *p*-hodnotě. Těsnost vztahu posuzujeme podle koeficientu a jeho intervalu.
+- **Otázka k zamyšlení:** *Znamená p \< 0,001 silnou souvislost?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  I slabá korelace může při velkém počtu pozorování vést k malé *p*-hodnotě. Těsnost vztahu posuzujeme podle koeficientu a jeho intervalu.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Při ρ = 0,8 je rozdělení r šikmé" data-start="1158.48"}
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Při ρ = 0,8 je rozdělení r šikmé" data-start="1110.12"}
 
 ## Snímek 29: Při ρ = 0,8 je rozdělení r šikmé {#nadpis-snimek-29 .unnumbered .prez-nadpis}
 
@@ -624,17 +770,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 19:18]{.prez-cas-snimku}
+[Výklad od 18:30]{.prez-cas-snimku}
 
 - Při populační korelaci 0,8 a výběrech po 20 lidech leží prostředních 95 % simulovaných hodnot *r* mezi 0,57 a 0,92. Směrem k menším korelacím má rozdělení delší chvost. Souměrný interval na původní stupnici by tuto vlastnost přehlížel.
 
-- **Otázka k zamyšlení:** *Proč je při ρ = 0,8 šikmost výraznější než při ρ = 0?* Od hodnoty 0,8 zbývá k horní hranici 1 málo místa. Kolem nuly jsou obě hranice stejně vzdálené.
+- **Otázka k zamyšlení:** *Proč je při ρ = 0,8 šikmost výraznější než při ρ = 0?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Od hodnoty 0,8 zbývá k horní hranici 1 málo místa. Kolem nuly jsou obě hranice stejně vzdálené.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Fisherova transformace natahuje okraje stupnice" data-start="1196.48"}
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Fisherova transformace natahuje okraje stupnice" data-start="1145.92"}
 
 ## Snímek 30: Fisherova transformace natahuje okraje stupnice {#nadpis-snimek-30 .unnumbered .prez-nadpis}
 
@@ -644,17 +796,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 19:56]{.prez-cas-snimku}
+[Výklad od 19:06]{.prez-cas-snimku}
 
 - **Fisherova transformace** roztáhne stupnici korelací poblíž −1 a 1. Rozdíly v těchto oblastech se po převodu zvětší a výběrové hodnoty už se tolik nehromadí u hranice. V Excelu převádí korelaci funkce FISHER a zpět FISHERINV.
 
-- **Otázka k zamyšlení:** *Proč převod skoro nezmění r = 0,05, ale výrazně změní r = 0,95?* U nuly převodní křivka téměř sleduje úhlopříčku. U jedné prudce stoupá.
+- **Otázka k zamyšlení:** *Proč převod skoro nezmění r = 0,05, ale výrazně změní r = 0,95?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  U nuly převodní křivka téměř sleduje úhlopříčku. U jedné prudce stoupá.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Po transformaci je rozdělení přibližně normální" data-start="1235.1999999999998"}
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Po transformaci je rozdělení přibližně normální" data-start="1182.92"}
 
 ## Snímek 31: Po transformaci je rozdělení přibližně normální {#nadpis-snimek-31 .unnumbered .prez-nadpis}
 
@@ -664,17 +822,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 20:35]{.prez-cas-snimku}
+[Výklad od 19:43]{.prez-cas-snimku}
 
 - Histogram zachycuje stejné výběry jako před transformací. Na nové stupnici je téměř souměrný a dobře jej vystihuje normální křivka. Při ρ = 0,8 má přibližný střed 1,099 a při 20 lidech směrodatnou chybu 1/√17 = 0,243.
 
-- **Otázka k zamyšlení:** *Jak toho využijeme při odhadu korelace?* Souměrný interval sestrojíme na transformované stupnici. Každou mez pak zvlášť převedeme zpět, abychom ji mohli číst jako korelaci.
+- **Otázka k zamyšlení:** *Jak toho využijeme při odhadu korelace?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Souměrný interval sestrojíme na transformované stupnici. Každou mez pak zvlášť převedeme zpět, abychom ji mohli číst jako korelaci.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Fisherův interval ve třech krocích" data-start="1270.32"}
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Fisherův interval ve třech krocích" data-start="1216.08"}
 
 ## Snímek 32: Fisherův interval ve třech krocích {#nadpis-snimek-32 .unnumbered .prez-nadpis}
 
@@ -684,19 +848,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 21:10]{.prez-cas-snimku}
+[Výklad od 20:16]{.prez-cas-snimku}
 
 - Korelaci *r* = −0,523 nejprve převedeme Fisherovou transformací na −0,581. Při 40 studentech činí směrodatná chyba na nové stupnici 1/√(40 − 3) = 0,164. Pro 95% interval přičteme a odečteme 1,96 · 0,164 = 0,322. Meze jsou −0,903 a −0,259.
 
 - Funkcí FISHERINV převedeme obě meze zpět. Přibližný **95% interval pro populační korelaci** sahá od −0,72 do −0,25. Celý leží v záporných hodnotách, připouští však různě těsnou souvislost úzkosti a výkonu.
 
-- **Otázka k zamyšlení:** *Proč sahá interval dál směrem k nule?* Stejně dlouhé úseky na transformované stupnici mají po zpětném převodu různé délky. Úsek blíže k −1 se zkrátí více.
+- **Otázka k zamyšlení:** *Proč sahá interval dál směrem k nule?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Stejně dlouhé úseky na transformované stupnici mají po zpětném převodu různé délky. Úsek blíže k −1 se zkrátí více.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Statisticky významná korelace ještě neznamená dostatečně silnou souvislost" data-start="1332"}
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Statisticky významná korelace ještě neznamená dostatečně silnou souvislost" data-start="1275.81"}
 
 ## Snímek 33: Statisticky významná korelace ještě neznamená dostatečně silnou souvislost {#nadpis-snimek-33 .unnumbered .prez-nadpis}
 
@@ -706,19 +876,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 22:12]{.prez-cas-snimku}
+[Výklad od 21:16]{.prez-cas-snimku}
 
 - U opakovaného měření téhož dotazníku vyšlo *r* = 0,82 a *p* \< 0,001. Pro rozhodnutí, zda je měření dostatečně spolehlivé, porovnáme interval (0,70 až 0,89) s nároky zamýšleného použití.
 
 - Podobně u škály vůdcovství vyšla korelace se zavedenou škálou 0,38. Interval od 0,19 do 0,54 připouští i poměrně slabý vztah. Samotná statistická významnost tudíž k doložení validity nestačí (Cumming a Calin-Jageman).
 
-- **Otázka k zamyšlení:** *Kdy je test nulové korelace informativní?* Například při ověřování nové hypotézy, pro kterou je nulová souvislost věrohodnou možností.
+- **Otázka k zamyšlení:** *Kdy je test nulové korelace informativní?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Například při ověřování nové hypotézy, pro kterou je nulová souvislost věrohodnou možností.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Permutační test: co kdyby hodnoty k sobě nepatřily?" data-start="1375.6"}
+:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Permutační test: co kdyby hodnoty k sobě nepatřily?" data-start="1317.26"}
 
 ## Snímek 34: Permutační test: co kdyby hodnoty k sobě nepatřily? {#nadpis-snimek-34 .unnumbered .prez-nadpis}
 
@@ -728,19 +904,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 22:56]{.prez-cas-snimku}
+[Výklad od 21:57]{.prez-cas-snimku}
 
 - Při **permutačním testu nezávislosti** ponecháme každému studentovi jeho hodnotu stresu a znovu rozdělíme naměřené hodnoty spánku. Zachováme obě rozdělení, ale změníme, které dvě hodnoty patří k sobě. To modeluje situaci, kdy jsou obě proměnné nezávislé a přiřazení jsou zaměnitelná.
 
 - Po každém přeskupení spočítáme zvolený koeficient. Při oboustranném testu nás zajímá, jak často dosáhne alespoň tak velké absolutní hodnoty jako v původních datech.
 
-- **Otázka k zamyšlení:** *Proč stačí přeskupit spánek?* Každé možné přiřazení získáme už změnou jediného sloupce. Změna pořadí celých řádků korelaci neovlivní.
+- **Otázka k zamyšlení:** *Proč stačí přeskupit spánek?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Každé možné přiřazení získáme už změnou jediného sloupce. Změna pořadí celých řádků korelaci neovlivní.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Přesný test pro šest studentů" data-start="1432.2399999999998"}
+:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Přesný test pro šest studentů" data-start="1372.1"}
 
 ## Snímek 35: Přesný test pro šest studentů {#nadpis-snimek-35 .unnumbered .prez-nadpis}
 
@@ -750,19 +932,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 23:52]{.prez-cas-snimku}
+[Výklad od 22:52]{.prez-cas-snimku}
 
 - Pro šest studentů existuje 6! = 720 přiřazení. Pozorované τ*~b~* = −0,741 porovnáme s oběma konci permutačního rozdělení. Stejně nebo více vzdálených od nuly je 48 výsledků, takže přesné *p* = 48 / 720 ≈ 0,067.
 
 - Na hladině 0,05 nezávislost nezamítáme. I dosti velká výběrová korelace může být při šesti lidech slučitelná s náhodným přiřazením.
 
-- **Otázka k zamyšlení:** *Jaká je zde nejmenší možná oboustranná p-hodnota?* Kvůli shodám se každá z krajních hodnot ±0,889 objeví osmkrát. I na samém kraji proto vyjde *p* = 16 / 720 ≈ 0,022.
+- **Otázka k zamyšlení:** *Jaká je zde nejmenší možná oboustranná p-hodnota?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kvůli shodám se každá z krajních hodnot ±0,889 objeví osmkrát. I na samém kraji proto vyjde *p* = 16 / 720 ≈ 0,022.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Náhodný výběr přeskupení pro 30 studentů" data-start="1473.8399999999997"}
+:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Náhodný výběr přeskupení pro 30 studentů" data-start="1412.12"}
 
 ## Snímek 36: Náhodný výběr přeskupení pro 30 studentů {#nadpis-snimek-36 .unnumbered .prez-nadpis}
 
@@ -772,7 +960,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 24:34]{.prez-cas-snimku}
+[Výklad od 23:32]{.prez-cas-snimku}
 
 - U třiceti studentů náhodně vybereme 1 999 přeskupení. Pro τ*~b~* dosáhlo devět alespoň původní absolutní hodnoty. Připočteme pozorované přiřazení a dostaneme *p* = (9 + 1) / (1 999 + 1) = 0,005. Pro Spearmanův koeficient vyšlo *p* = 0,007.
 
@@ -782,13 +970,19 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 - *Nezamítnutí nezávislost nedokazuje.* Souvislost může být slabá, výběr malý, nebo může mít tvar, který koeficient nezachytí. Proto se vždy podíváme i na bodový graf.
 
-- **Otázka k zamyšlení:** *Dokládá p = 0,6 nezávislost u grafu ve tvaru obráceného U?* Spearmanův koeficient může být blízký nule i při takto těsném vztahu. Test s tímto koeficientem má pro daný tvar malou citlivost.
+- **Otázka k zamyšlení:** *Dokládá p = 0,6 nezávislost u grafu ve tvaru obráceného U?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Spearmanův koeficient může být blízký nule i při takto těsném vztahu. Test s tímto koeficientem má pro daný tvar malou citlivost.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Bootstrap: výběr z výběru" data-start="1538.7999999999997"}
+:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Bootstrap: výběr z výběru" data-start="1475.14"}
 
 ## Snímek 37: Bootstrap: výběr z výběru {#nadpis-snimek-37 .unnumbered .prez-nadpis}
 
@@ -798,19 +992,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 25:39]{.prez-cas-snimku}
+[Výklad od 24:35]{.prez-cas-snimku}
 
 - Při **bootstrapu** opakovaně losujeme studenty z původního výběru. Pokaždé vybereme stejný počet lidí s vracením. Někteří se tak objeví vícekrát a jiní chybějí. Každému ponecháme jeho stres i spánek.
 
 - V každém novém výběru znovu určíme pořadí a spočítáme koeficient. Jeho kolísání nám pomůže odhadnout nejistotu původní korelace.
 
-- **Otázka k zamyšlení:** *Proč v permutaci rozpojujeme dvojice hodnot, zatímco v bootstrapu je ponecháváme?* Permutace vytváří srovnání pro hypotézu nezávislosti. Bootstrap má napodobit opakovaný výběr lidí z populace, ve které vztah může existovat.
+- **Otázka k zamyšlení:** *Proč v permutaci rozpojujeme dvojice hodnot, zatímco v bootstrapu je ponecháváme?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Permutace vytváří srovnání pro hypotézu nezávislosti. Bootstrap má napodobit opakovaný výběr lidí z populace, ve které vztah může existovat.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Percentilový bootstrapový interval" data-start="1597.4399999999998"}
+:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Percentilový bootstrapový interval" data-start="1531.81"}
 
 ## Snímek 38: Percentilový bootstrapový interval {#nadpis-snimek-38 .unnumbered .prez-nadpis}
 
@@ -820,19 +1020,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 26:37]{.prez-cas-snimku}
+[Výklad od 25:32]{.prez-cas-snimku}
 
 - Pro **95% percentilový bootstrapový interval** odečteme 2,5. a 97,5. percentil získaných koeficientů. Po 1 999 výběrech po třiceti studentech jsou meze pro τ*~b~* −0,61 a −0,10 a pro *r~s~* −0,73 a −0,13. Vyšší stres souvisí spíše s horší kvalitou spánku, přesná těsnost vztahu je ale nejistá.
 
 - Bootstrap předpokládá nezávislé případy. Opakovaným losováním z týchž lidí také nenapravíme nereprezentativní výběr. Ve zprávě uvedeme počet opakování a zvlášť výsledek permutačního testu nezávislosti.
 
-- **Otázka k zamyšlení:** *Proč nestačí 50 opakování?* Dolní mez by závisela téměř výhradně na několika nejmenších hodnotách. Po novém losování by proto mohla výrazně kolísat.
+- **Otázka k zamyšlení:** *Proč nestačí 50 opakování?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Dolní mez by závisela téměř výhradně na několika nejmenších hodnotách. Po novém losování by proto mohla výrazně kolísat.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-39 .prez-snimek data-snimek="39" data-titulek="Co mění korelaci, volba postupu a sdělení" data-start="1663.6799999999998"}
+:::: {#snimek-39 .prez-snimek data-snimek="39" data-titulek="Co mění korelaci, volba postupu a sdělení" data-start="1596.19"}
 
 ## Snímek 39: Co mění korelaci, volba postupu a sdělení {#nadpis-snimek-39 .unnumbered .prez-nadpis}
 
@@ -842,7 +1048,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 27:44]{.prez-cas-snimku}
+[Výklad od 26:36]{.prez-cas-snimku}
 
 - Korelace nezávisí jen na tom, jak spolu proměnné souvisejí, ale i na tom, koho jsme změřili a jak. Pátá část ukáže situace, kvůli nimž se korelace ve výběru liší od té, která nás zajímá, a shrne, jak zvolit postup a sdělit výsledek.
 
@@ -850,7 +1056,7 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::
 
-:::: {#snimek-40 .prez-snimek data-snimek="40" data-titulek="Jedno odlehlé pozorování: tři různé účinky" data-start="1673.7599999999998"}
+:::: {#snimek-40 .prez-snimek data-snimek="40" data-titulek="Jedno odlehlé pozorování: tři různé účinky" data-start="1604.32"}
 
 ## Snímek 40: Jedno odlehlé pozorování: tři různé účinky {#nadpis-snimek-40 .unnumbered .prez-nadpis}
 
@@ -860,19 +1066,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 27:54]{.prez-cas-snimku}
+[Výklad od 26:44]{.prez-cas-snimku}
 
 - Původní *r* = 0,67 se po přidání jediného bodu změní podle toho, kde bod leží. Bod A ve směru vztahu zvýší *r* na 0,76. Bod B s neobvyklou kombinací jinak běžných hodnot jej sníží na 0,50. Bod C daleko proti směru vztahu jej změní až na −0,03.
 
 - Odlehlá hodnota může mít velký součin odchylek a převážit příspěvky ostatních lidí. Pořadové koeficienty zde reagují mírněji. S bodem C zůstává Spearmanův koeficient kladný (0,43).
 
-- **Otázka k zamyšlení:** *Proč bod B unikne kontrole jednotlivých proměnných?* Každá jeho hodnota zvlášť je obvyklá. Neobvyklá je až jejich kombinace, kterou vidíme v bodovém grafu.
+- **Otázka k zamyšlení:** *Proč bod B unikne kontrole jednotlivých proměnných?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Každá jeho hodnota zvlášť je obvyklá. Neobvyklá je až jejich kombinace, kterou vidíme v bodovém grafu.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-41 .prez-snimek data-snimek="41" data-titulek="Co s odlehlým pozorováním" data-start="1719.2799999999997"}
+:::: {#snimek-41 .prez-snimek data-snimek="41" data-titulek="Co s odlehlým pozorováním" data-start="1648.27"}
 
 ## Snímek 41: Co s odlehlým pozorováním {#nadpis-snimek-41 .unnumbered .prez-nadpis}
 
@@ -882,19 +1094,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 28:39]{.prez-cas-snimku}
+[Výklad od 27:28]{.prez-cas-snimku}
 
 - U odlehlého bodu nejprve ověříme záznam. Doloženou chybu opravíme. Pokud jde o skutečnou hodnotu, může být pro výzkumnou otázku stejně důležitá jako ostatní pozorování.
 
 - **Analýza citlivosti** ukáže, nakolik závěr stojí na jediném člověku. Porovnáme výsledky s ním a bez něj a případný rozdíl vysvětlíme.
 
-- **Otázka k zamyšlení:** *Bez bodu vyšlo p = 0,03, s ním p = 0,20. Co uvedeme?* Oba výsledky a původ bodu. Volbu hlavní analýzy zdůvodníme povahou údaje. Výběrem podle statistické významnosti bychom závěr zkreslili.
+- **Otázka k zamyšlení:** *Bez bodu vyšlo p = 0,03, s ním p = 0,20. Co uvedeme?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Oba výsledky a původ bodu. Volbu hlavní analýzy zdůvodníme povahou údaje. Výběrem podle statistické významnosti bychom závěr zkreslili.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-42 .prez-snimek data-snimek="42" data-titulek="Omezení rozsahu, krajní skupiny, sloučení skupin" data-start="1761.9199999999998"}
+:::: {#snimek-42 .prez-snimek data-snimek="42" data-titulek="Omezení rozsahu, krajní skupiny, sloučení skupin" data-start="1689.05"}
 
 ## Snímek 42: Omezení rozsahu, krajní skupiny, sloučení skupin {#nadpis-snimek-42 .unnumbered .prez-nadpis}
 
@@ -904,19 +1122,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 29:22]{.prez-cas-snimku}
+[Výklad od 28:09]{.prez-cas-snimku}
 
 - Po omezení souboru na přijaté uchazeče klesla korelace z 0,56 na 0,37. Naopak u samotných krajních skupin vzrostla na 0,72. Výběr mění rozsah hodnot i skupinu lidí, kterou korelace popisuje.
 
 - Také sloučení skupin může výklad změnit. Uvnitř dvou tříd vyšlo *r* = −0,20 a 0,09, společně však 0,66. Celkový vztah zachycuje především rozdíl mezi třídami.
 
-- **Otázka k zamyšlení:** *Co říká korelace inteligence a prospěchu 0,2 na výběrové škole o všech žácích?* Popisuje žáky této školy. Pro odhad vztahu u všech žáků nám chybějí údaje z části rozsahu, kterou přijímací řízení vyloučilo.
+- **Otázka k zamyšlení:** *Co říká korelace inteligence a prospěchu 0,2 na výběrové škole o všech žácích?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Popisuje žáky této školy. Pro odhad vztahu u všech žáků nám chybějí údaje z části rozsahu, kterou přijímací řízení vyloučilo.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-43 .prez-snimek data-snimek="43" data-titulek="Chyba měření korelaci oslabuje" data-start="1840.5599999999997"}
+:::: {#snimek-43 .prez-snimek data-snimek="43" data-titulek="Chyba měření korelaci oslabuje" data-start="1765.81"}
 
 ## Snímek 43: Chyba měření korelaci oslabuje {#nadpis-snimek-43 .unnumbered .prez-nadpis}
 
@@ -926,19 +1150,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 30:41]{.prez-cas-snimku}
+[Výklad od 29:26]{.prez-cas-snimku}
 
 - **Pravý skór** je v modelu měření hodnota zbavená nahodilé chyby. Vlevo mají pravé skóry korelaci 0,62. Vpravo po přidání nezávislých nahodilých chyb vychází při reliabilitě obou měření 0,6 korelace naměřených skórů 0,35.
 
 - Chyba zvětšuje variabilitu naměřených hodnot a zakrývá část jejich společného kolísání. Toto oslabení korelace označujeme jako **atenuaci**.
 
-- **Otázka k zamyšlení:** *Dokládá korelace 0,25 dvou dotazníků s reliabilitou 0,5 slabý vztah měřených vlastností?* Nízká reliabilita obou měření může pozorovanou korelaci výrazně oslabit. Vztah pravých skórů proto může být těsnější.
+- **Otázka k zamyšlení:** *Dokládá korelace 0,25 dvou dotazníků s reliabilitou 0,5 slabý vztah měřených vlastností?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nízká reliabilita obou měření může pozorovanou korelaci výrazně oslabit. Vztah pravých skórů proto může být těsnější.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-44 .prez-snimek data-snimek="44" data-titulek="Vysoká korelace není shoda" data-start="1884.3199999999997"}
+:::: {#snimek-44 .prez-snimek data-snimek="44" data-titulek="Vysoká korelace není shoda" data-start="1807.76"}
 
 ## Snímek 44: Vysoká korelace není shoda {#nadpis-snimek-44 .unnumbered .prez-nadpis}
 
@@ -948,17 +1178,23 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 31:24]{.prez-cas-snimku}
+[Výklad od 30:08]{.prez-cas-snimku}
 
 - Dvě měření mají průměry 13,5 a 17,5 bodu. Kdyby každý při druhém měření získal přesně o čtyři body více, korelace by byla 1. **Relativní shoda** vyjadřuje podobné vzájemné postavení lidí. Pro **absolutní shodu** nás zajímá také rozdíl hodnot u téhož člověka.
 
-- **Otázka k zamyšlení:** *Může krátká verze testu používat normy plné verze, když spolu korelují 0,95?* Ke stejnému pořadí lidí mohou vést i soustavně posunutá skóre. Před převzetím norem proto porovnáme také úroveň a variabilitu skórů obou verzí.
+- **Otázka k zamyšlení:** *Může krátká verze testu používat normy plné verze, když spolu korelují 0,95?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ke stejnému pořadí lidí mohou vést i soustavně posunutá skóre. Před převzetím norem proto porovnáme také úroveň a variabilitu skórů obou verzí.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-45 .prez-snimek data-snimek="45" data-titulek="Korelace s dichotomickou proměnnou" data-start="1929.2799999999997"}
+:::: {#snimek-45 .prez-snimek data-snimek="45" data-titulek="Korelace s dichotomickou proměnnou" data-start="1850.79"}
 
 ## Snímek 45: Korelace s dichotomickou proměnnou {#nadpis-snimek-45 .unnumbered .prez-nadpis}
 
@@ -968,19 +1204,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 32:09]{.prez-cas-snimku}
+[Výklad od 30:51]{.prez-cas-snimku}
 
 - Zakódujeme-li běžný spánek jako 0 a krátký jako 1, můžeme Pearsonovým *r* vyjádřit vztah skupiny k výkonu. Tato **bodově biseriální korelace** je −0,35. Záporné znaménko odpovídá nižšímu průměru u skupiny s kódem 1 (42 oproti 50 bodům).
 
 - Jsou-li obě proměnné dichotomické, odpovídá korelace jejich kódů koeficientu φ se znaménkem podle kódování. V příkladu tabulky 2 × 2 je velikost koeficientu 0,105.
 
-- **Otázka k zamyšlení:** *Co udělá prohození kódů spánku?* Změní *r* z −0,35 na +0,35. Rozdíl mezi skupinami zůstává stejný, obrátí se jen to, kterou z nich označuje vyšší kód.
+- **Otázka k zamyšlení:** *Co udělá prohození kódů spánku?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Změní *r* z −0,35 na +0,35. Rozdíl mezi skupinami zůstává stejný, obrátí se jen to, kterou z nich označuje vyšší kód.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-46 .prez-snimek data-snimek="46" data-titulek="Který postup?" data-start="1995.7599999999998"}
+:::: {#snimek-46 .prez-snimek data-snimek="46" data-titulek="Který postup?" data-start="1915.33"}
 
 ## Snímek 46: Který postup? {#nadpis-snimek-46 .unnumbered .prez-nadpis}
 
@@ -990,19 +1232,25 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 33:16]{.prez-cas-snimku}
+[Výklad od 31:55]{.prez-cas-snimku}
 
 - Nejprve si prohlédneme **bodový graf**. Pro přibližně lineární vztah číselných veličin volíme Pearsonovo *r*. Pro monotónní vztah pořadových veličin můžeme použít Spearmanův koeficient nebo Kendallovo τ*~b~*, které zohledňuje shody při porovnávání dvojic.
 
 - Mění-li vztah směr, popíšeme jeho tvar. Zajímá-li nás shoda metod v hodnotách, porovnáme také rozdíly měření. Zkoušet více koeficientů a zveřejnit jen ten s nejnižší *p*-hodnotou zvyšuje riziko falešně pozitivního závěru.
 
-- **Otázka k zamyšlení:** *Co zvolíme pro škálu 1 až 5 se zakřiveným, stále klesajícím vztahem?* Pořadový koeficient zachytí soustavný pokles i bez stejných vzdáleností mezi kategoriemi. Nezávislost můžeme testovat permutací a velikost vztahu odhadnout s bootstrapovým intervalem.
+- **Otázka k zamyšlení:** *Co zvolíme pro škálu 1 až 5 se zakřiveným, stále klesajícím vztahem?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Pořadový koeficient zachytí soustavný pokles i bez stejných vzdáleností mezi kategoriemi. Nezávislost můžeme testovat permutací a velikost vztahu odhadnout s bootstrapovým intervalem.
+
+  </details>
 
 :::::
 
 ::::
 
-:::: {#snimek-47 .prez-snimek data-snimek="47" data-titulek="Jak výsledek sdělit" data-start="2051.04"}
+:::: {#snimek-47 .prez-snimek data-snimek="47" data-titulek="Jak výsledek sdělit" data-start="1968.86"}
 
 ## Snímek 47: Jak výsledek sdělit {#nadpis-snimek-47 .unnumbered .prez-nadpis}
 
@@ -1012,13 +1260,19 @@ Zvukový výklad provází snímky 1–47 a trvá 35 minut. Namluvil jej synteti
 
 ::::: prez-poznamky
 
-[Výklad od 34:11]{.prez-cas-snimku}
+[Výklad od 32:49]{.prez-cas-snimku}
 
 - „U 30 studentů souvisel vyšší stres s horší kvalitou spánku (Spearmanův koeficient −0,48, 95% percentilový bootstrapový interval \[−0,73; −0,13\], 1 999 opakování). Permutační test nezávislosti s 1 999 přeskupeními vyšel *p* = 0,007.“
 
 - V korelační matici uvádíme počet úplných dvojic pro každou korelaci. Při chybějících údajích se tyto počty mohou lišit. Kauzální výklad musí mít oporu v uspořádání studie.
 
-- **Otázka k zamyšlení:** *Co ještě potřebujeme vědět ze zprávy „korelace byla významná (p = 0,01)“?* Kolik lidí přispělo úplnou dvojicí, který koeficient byl použit, jakou měl hodnotu a interval a co to znamená pro vztah měřených vlastností.
+- **Otázka k zamyšlení:** *Co ještě potřebujeme vědět ze zprávy „korelace byla významná (p = 0,01)“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kolik lidí přispělo úplnou dvojicí, který koeficient byl použit, jakou měl hodnotu a interval a co to znamená pro vztah měřených vlastností.
+
+  </details>
 
 :::::
 

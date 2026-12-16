@@ -12,7 +12,10 @@
    přehrávání, jehož čas se 8 s nepohne. */
 (() => {
   'use strict';
-  const RYCHLOSTI = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  // Rychlost přehrávání: posuvník s krokem 0,05.
+  const RYCHLOST = { min: 0.75, max: 2, krok: 0.05 };
+  const naKrok = r => Math.round(r / RYCHLOST.krok) / Math.round(1 / RYCHLOST.krok);
+  const fmtRychlost = r => `${naKrok(r).toFixed(2).replace('.', ',')}×`;
   const fmt = s => {
     s = Math.max(0, Math.floor(s || 0));
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = String(s % 60).padStart(2, '0');
@@ -76,11 +79,18 @@
       znacky.append(z);
     }
     osa.append(znacky, posuvnik);
-    const rychlost = el('select', { 'aria-label': 'Rychlost přehrávání' });
-    for (const r of RYCHLOSTI) rychlost.append(el('option', { value: String(r) }, `${String(r).replace('.', ',')}×`));
-    rychlost.value = '1';
-    const rychlostLabel = el('label', { class: 'prez-pole' });
-    rychlostLabel.append(el('span', {}, 'Rychlost'), rychlost);
+    const rychlost = el('input', { type: 'range', min: String(RYCHLOST.min), max: String(RYCHLOST.max), step: String(RYCHLOST.krok), value: '1', 'aria-label': 'Rychlost přehrávání', 'aria-valuetext': fmtRychlost(1) });
+    const rychlostHodnota = el('span', { class: 'prez-rychlost-hodnota', 'aria-hidden': 'true' }, fmtRychlost(1));
+    const rychlostLabel = el('label', { class: 'prez-pole prez-rychlost' });
+    rychlostLabel.append(el('span', {}, 'Rychlost'), rychlost, rychlostHodnota);
+    const nastavRychlost = r => {
+      r = Math.min(RYCHLOST.max, Math.max(RYCHLOST.min, naKrok(r)));
+      rychlost.value = String(r);
+      rychlost.setAttribute('aria-valuetext', fmtRychlost(r));
+      rychlostHodnota.textContent = fmtRychlost(r);
+      // load() při obnově zdroje vrací rychlost na výchozí, proto se nastavuje i ta.
+      audio.defaultPlaybackRate = audio.playbackRate = r;
+    };
     const osnova = el('select', { 'aria-label': 'Přejít na snímek' });
     const skupiny = [
       [el('optgroup', { label: 'Výklad se zvukem' }), info.filter(s => s.start !== null)],
@@ -107,6 +117,7 @@
     let aktualni = null;
     let cekajiciCas = null;   // pozice, na kterou se má nahrávka posunout po načtení
     let cilPosunu = null;     // cíl posledního posunu, dokud se nedokončí (seeked)
+    let nasPosun = false;     // právě začíná posun spuštěný přehrávačem (ne ovládáním systému)
     let posledniCas = 0;
     let obnoveni = 0;
     let posledniObnoveni = 0;
@@ -146,7 +157,7 @@
       t = Math.min(Math.max(0, t), Math.max(0, delka - 0.5));
       posledniCas = t;
       cilPosunu = t;
-      if (audio.readyState >= 1) audio.currentTime = t;
+      if (audio.readyState >= 1) { nasPosun = true; audio.currentTime = t; }
       else cekajiciCas = t;
       aktualizujCas(t);
     }
@@ -181,10 +192,23 @@
     audio.addEventListener('loadedmetadata', () => {
       if (cekajiciCas !== null) { audio.currentTime = cekajiciCas; cekajiciCas = null; }
     });
-    audio.addEventListener('seeked', () => { cilPosunu = null; });
+    // WebKit při odmítnutém požadavku (vypršená adresa) posun někdy tiše zruší a hraje dál ze staré
+    // pozice. Skončí-li posun jinde než v cíli, obnovíme zdroj a posuneme se znovu (obnov() použije cíl).
+    const overPosun = () => {
+      if (cilPosunu === null || audio.seeking) return false;
+      if (Math.abs(audio.currentTime - cilPosunu) > 1.5) { obnov(); return true; }
+      cilPosunu = null;
+      return false;
+    };
+    audio.addEventListener('seeked', overPosun);
+    // Posun zvenčí (ovládání systému, klávesy médií) se nehlídá: jeho cíl je platný sám o sobě.
+    audio.addEventListener('seeking', () => {
+      if (!nasPosun && cilPosunu !== null && Math.abs(audio.currentTime - cilPosunu) > 1.5) cilPosunu = null;
+      nasPosun = false;
+    });
     audio.addEventListener('timeupdate', () => {
       // Během posunu (i zaseknutého) platí jeho cíl; hlášený čas může být ještě starý.
-      if (audio.seeking || cekajiciCas !== null) return;
+      if (audio.seeking || cekajiciCas !== null || overPosun()) return;
       posledniCas = audio.currentTime;
       if (hlidac && Math.abs(posledniCas - hlidacCas) > 0.5) zrusHlidace();
       aktualizujCas(posledniCas);
@@ -218,6 +242,7 @@
       const ted = Date.now();
       if (ted - posledniObnoveni > 60000) obnoveni = 0;
       if (obnoveni >= 3) {
+        cilPosunu = null;
         stav.textContent = 'Nahrávku se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu, případně si ji stáhněte odkazem nad přehrávačem.';
         return;
       }
@@ -254,8 +279,8 @@
     bBack.addEventListener('click', () => posun(-10));
     bFwd.addEventListener('click', () => posun(10));
     osnova.addEventListener('change', () => jdiNa(info[Number(osnova.value)]));
-    // load() při obnově zdroje vrací rychlost na výchozí, proto se nastavuje i ta.
-    rychlost.addEventListener('change', () => { audio.defaultPlaybackRate = audio.playbackRate = Number(rychlost.value); ulozit(); });
+    rychlost.addEventListener('input', () => nastavRychlost(Number(rychlost.value)));
+    rychlost.addEventListener('change', ulozit);
     posuvnik.addEventListener('input', () => {
       tazeni = true;
       const t = Number(posuvnik.value);
@@ -300,7 +325,7 @@
 
     // --- Výchozí stav --------------------------------------------------------------------
     const ulozeno = nacist();
-    if (ulozeno && RYCHLOSTI.includes(ulozeno.r)) { rychlost.value = String(ulozeno.r); audio.playbackRate = ulozeno.r; audio.defaultPlaybackRate = ulozeno.r; }
+    if (ulozeno && Number.isFinite(ulozeno.r) && ulozeno.r >= RYCHLOST.min && ulozeno.r <= RYCHLOST.max) nastavRychlost(ulozeno.r);
     if (!zHashe()) {
       const s = ulozeno && info.find(x => x.cislo === ulozeno.s);
       if (s && ulozeno.t > 0) {

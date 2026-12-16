@@ -28,21 +28,26 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
 
    Vytvoří `assets/prezentace/kapitola_10/snimek-NN.png` (1600 × 900 px) a `snimky.json`
    s titulky, textem snímků a SHA-256 PPTX. Výstup nejdřív sestaví v `tmp/prezentace-snimky/`.
-3. **Webová verze nahrávky** (jen poprvé nebo po nové syntéze). Převod z originálu do mono
-   se zachováním značek kapitol, datový tok podle volby autora:
+3. **Webová verze nahrávky** (jen poprvé nebo po nové syntéze). Skript ověří SHA-256
+   originálu podle manifestu, vystřihne oznámení snímků a uvedené věty z prvního snímku,
+   zakóduje mono MP3 se zvoleným datovým tokem a přepočtenými značkami kapitol a zapíše
+   `web_audio` do manifestu (adresa ve vydání, velikost, SHA-256, délka, časy snímků
+   a vystřižené úseky). Cesty k nástrojům předává proměnná `FFPROBE` (případně `FFMPEG`):
 
    ```powershell
-   ffmpeg -i presentations/kapitola_10/kapitola_10_korelace_Adam.mp3 -map 0:a -map_metadata 0 -map_chapters 0 -c:a libmp3lame -b:a 96k -ac 1 -ar 44100 -id3v2_version 3 presentations/kapitola_10/kapitola_10_korelace_Adam_96k.mp3
+   $env:FFPROBE = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffprobe.exe"
    ```
-
-   Zápis do manifestu (adresa ve vydání, velikost, SHA-256, datový tok, délka a počet značek)
-   a vygenerování stránky:
 
    ```powershell
-   node scripts/prezentace-prehravac.cjs --kapitola 10 --web-audio presentations/kapitola_10/kapitola_10_korelace_Adam_96k.mp3
+   node scripts/prezentace-web-audio.cjs --kapitola 10 --tok 96 --vynechat "Otevřete si prezentaci desáté kapitoly o korelaci a postupujte podle čísel snímků." --ukazky
    ```
 
-   Generátor odmítne nahrávku, jejíž délka se od originálu liší o více než 0,5 s.
+   Oznámení najde podle pauz v řeči u času snímku z manifestu (ten bývá o desetiny sekundy
+   posunutý). Délku každého vystřiženého úseku porovná s odhadem podle počtu slabik a tempa
+   řeči snímku a při nesouladu skončí chybou. Pauzu na přechodu snímků ponechá aspoň 0,6 s.
+   Volba `--vynechat` přijme jen věty, které ve scénáři následují hned za oznámením prvního
+   snímku; u jiných kapitol je vyberte podle jejich úvodu. `--ukazky` vytvoří
+   `tmp/prezentace-audio/kapitola_NN_prechody.mp3` se všemi místy střihu k poslechu.
 4. **Stránka.** Po každé změně PPTX, DOCX nebo manifestu:
 
    ```powershell

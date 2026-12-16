@@ -96,7 +96,13 @@ const server = http.createServer((req, res) => {
       for (const width of [1360, 1920]) {
         await page.setViewportSize({ width, height: 1000 });
         const layout = await page.locator('main').boundingBox();
-        assert(Math.abs(layout.x + layout.width / 2 - width / 2) < 2, `Centered content at ${width}px: ${file}`);
+        if (await page.locator('main .prehravac').count()) {
+          // Prezentace s výkladem nemá pravý sloupec obsahu a má širší hlavní sloupec (grid body-width):
+          // na středu je dvojice nabídka + hlavní sloupec; mezera vpravo je navíc jen o okraj sloupce (25 px).
+          const sidebar = await page.locator('#quarto-sidebar').boundingBox();
+          const gap = width - layout.x - layout.width - sidebar.x;
+          assert(gap >= 0 && gap < 30, `Centered sidebar and player at ${width}px: ${file}`);
+        } else assert(Math.abs(layout.x + layout.width / 2 - width / 2) < 2, `Centered content at ${width}px: ${file}`);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Desktop overflow: ${file}`);
       }
       await page.setViewportSize({ width: 1360, height: 1000 });

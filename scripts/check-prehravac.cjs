@@ -35,8 +35,9 @@ const stranka = `quarto/prezentace_${nn}.html`;
 const presDir = path.resolve(`presentations/kapitola_${nn}`);
 const manifest = JSON.parse(fs.readFileSync(path.join(presDir, fs.readdirSync(presDir).find(f => f.endsWith('_scenar_manifest.json'))), 'utf8'));
 const snimkyJson = JSON.parse(fs.readFileSync(path.resolve(`assets/prezentace/kapitola_${nn}/snimky.json`), 'utf8').replace(/^﻿/, ''));
-const starts = manifest.audio.chapter_starts;
 const web = manifest.web_audio;
+// Časy snímků ve webové verzi (bez oznámení snímků).
+const starts = web.chapter_starts;
 const mp3 = path.resolve(web.path);
 const maMp3 = github || fs.existsSync(mp3);
 if (!maMp3) console.log(`Místní nahrávka ${web.path} chybí; přehrávání se neověří.`);
@@ -142,6 +143,12 @@ async function zkontroluj(nazev) {
   assert.equal((await page.request.get(new URL(sesit, page.url()).href)).status(), 200, 'Doprovodný sešit je ve webu');
   assert.equal(await page.locator('a', { hasText: 'nahrávka výkladu' }).getAttribute('href'), web.url, 'Odkaz na nahrávku');
 
+  // Otázky k zamyšlení: otázka je vidět, odpověď až po rozbalení.
+  const otazky = await page.evaluate(() => [...document.querySelectorAll('.prez-poznamky li')]
+    .filter(li => /^Otázka k zamyšlení:/.test(li.textContent.trim()))
+    .map(li => ({ id: li.closest('.prez-snimek').id, odpoved: !!li.querySelector(':scope > details.prez-odpoved:not([open]) > summary') })));
+  assert(otazky.length > 0 && otazky.every(o => o.odpoved), 'Každá otázka k zamyšlení má sbalenou odpověď');
+
   // Výchozí stav a rozložení na počítači.
   let s = await stav(page);
   assert.deepEqual(s.viditelne, [1], 'Na začátku je vidět jen snímek 1');
@@ -173,9 +180,18 @@ async function zkontroluj(nazev) {
     const zpet = [...starts].reverse().find(c => c.start_seconds <= startOf(30) - 10).slide;
     await page.getByRole('button', { name: 'O 10 sekund zpět' }).click();
     await cekej(page, n => !document.querySelector(`#snimek-${n}`).hidden, String(zpet).padStart(2, '0'), `zpět o 10 s na snímek ${zpet}`);
-    // Rychlost.
-    await page.locator('.prez-pole select[aria-label="Rychlost přehrávání"]').selectOption('1.5');
+    // Rychlost: posuvník s krokem 0,05; šipky na něm mění rychlost, ne snímek.
+    const rychlost = page.locator('input[aria-label="Rychlost přehrávání"]');
+    await rychlost.fill('1.5');
     assert.equal((await stav(page)).rate, 1.5, 'Rychlost 1,5×');
+    const predRychlosti = (await stav(page)).viditelne;
+    await rychlost.focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal((await stav(page)).rate, 1.55, 'Šipka na posuvníku zvýší rychlost o 0,05');
+    assert.equal(await page.locator('.prez-rychlost-hodnota').textContent(), '1,55×');
+    assert.deepEqual((await stav(page)).viditelne, predRychlosti, 'Šipka na posuvníku rychlosti nemění snímek');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal((await stav(page)).rate, 1.5, 'Rychlost zpět 1,5×');
     // Klávesnice: šipka vpravo a mezerník (fokus mimo ovládací prvky).
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.keyboard.press('ArrowRight');
@@ -253,9 +269,30 @@ async function zkontroluj(nazev) {
   await cekej(page, () => !document.querySelector('#snimek-07').hidden, null, 'odkaz #snimek-07');
   assert.deepEqual((await stav(page)).viditelne, [7], 'Odkaz #snimek-07');
 
+  // Odpověď na otázku k zamyšlení: rozbalí se kliknutím i mezerníkem, mezerník přitom nespustí nahrávku.
+  await page.locator('.prez-osnova select').selectOption({ label: `1. ${data[0].t}` });
+  const odpoved = page.locator('#snimek-01 details.prez-odpoved').first();
+  assert.equal(await odpoved.locator(':scope > p').first().isVisible(), false, 'Odpověď je na začátku skrytá');
+  await odpoved.locator('summary').click();
+  assert(await odpoved.locator(':scope > p').first().isVisible(), 'Kliknutí zobrazí odpověď');
+  await odpoved.locator('summary').focus();
+  await page.keyboard.press(' ');
+  await cekej(page, () => !document.querySelector('#snimek-01 details.prez-odpoved').open, null, 'mezerník na „Zobrazit odpověď“ odpověď sbalí');
+  assert.equal((await stav(page)).paused, true, 'Mezerník na „Zobrazit odpověď“ nespustí nahrávku');
+
+  // Široké okno: hlavní sloupec s přehrávačem je spolu s nabídkou na středu (bez přetékání doprava).
+  await page.setViewportSize({ width: 2400, height: 1300 });
+  const okraje = await page.evaluate(() => {
+    const nab = document.querySelector('#quarto-sidebar').getBoundingClientRect();
+    const pr = document.querySelector('.prehravac').getBoundingClientRect();
+    return { vlevo: nab.left, vpravo: innerWidth - pr.right, sirka: pr.width };
+  });
+  assert(Math.abs(okraje.vlevo - okraje.vpravo) < 80 && okraje.sirka > 1000, `Rozvržení je na středu (${JSON.stringify(okraje)})`);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
   // Mobil: snímek nad poznámkami, bez vodorovného přetečení.
   await page.setViewportSize({ width: 375, height: 812 });
-  const [mi, mp] = [await page.locator('#snimek-07 .prez-obraz').boundingBox(), await page.locator('#snimek-07 .prez-poznamky').boundingBox()];
+  const [mi, mp] = [await page.locator('#snimek-01 .prez-obraz').boundingBox(), await page.locator('#snimek-01 .prez-poznamky').boundingBox()];
   assert(mp.y >= mi.y + mi.height - 1, 'Na mobilu jsou poznámky pod snímkem');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na mobilu');
   await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-mobile.png` });
