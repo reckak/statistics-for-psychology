@@ -18,6 +18,8 @@ project:
     - /data/kapitola_11/jasp/reseni/*.jasp
     - /data/kapitola_11/spss/*.sav
     - /data/kapitola_11/csv/*.csv
+    # Doprovodné sešity k procvičování, na které odkazují stránky „Prezentace s výkladem“ (R96).
+    - /presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx
     - "!data/*.csv"
     - "!sources/**"
     - "!quarto/README.md"
@@ -49,6 +51,7 @@ book:
         - quarto/kapitola_09.qmd
         - quarto/kapitola_10.qmd
         - quarto/kapitola_11.qmd
+        - quarto/kapitola_12.qmd
     - part: "Interaktivní vizualizace"
       chapters:
         - quarto/viz_posun_a_jednotky.qmd
@@ -72,6 +75,9 @@ book:
         - quarto/app_jeden_podil.qmd
         - quarto/app_dva_podily.qmd
         - quarto/app_jeden_prumer.qmd
+    - part: "Prezentace s výkladem"
+      chapters:
+        - quarto/prezentace_10.qmd
     - part: "Literatura a přehledy"
       chapters:
         - quarto/literatura.qmd

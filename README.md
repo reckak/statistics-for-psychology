@@ -7,7 +7,8 @@ uvažování s psychologickými příklady a cvičeními se sbaleným řešením
 
 **[Otevřít webovou učebnici](https://reckak.github.io/statistics-for-psychology/)**
 
-Kniha obsahuje deset výkladových kapitol, společnou literaturu a tři
+Kniha obsahuje deset výkladových kapitol, kapitolu o práci v JASP, kapitolu
+s otázkami k procvičení před testem, společnou literaturu a tři
 průběžně doplňované přehledy: slovníček, značení a vzorce a funkce Excelu.
 Každá výkladová kapitola má jeden excelový sešit se vstupy k příkladům
 a cvičením. Podrobný obsah a návaznosti zachycuje [mapa knihy](docs/OSNOVA.md),
@@ -66,6 +67,7 @@ výstupy a dočasné soubory se do Gitu neukládají.
 | [ROZHODNUTI.md](docs/ROZHODNUTI.md) | Schválené volby, platnost a odkazy na doklady. |
 | [PREZENTACE.md](docs/PREZENTACE.md) | Pravidla prezentací, poznámek a doprovodných cvičení. |
 | [TEXT2SPEECH.md](docs/TEXT2SPEECH.md) | Scénáře a doprovodné audio k prezentacím, pouze na výslovné vyžádání. |
+| [PREZENTACE_S_VYKLADEM.md](docs/PREZENTACE_S_VYKLADEM.md) | Webové stránky se snímky, poznámkami a synchronizovaným zvukovým výkladem, pouze na výslovné vyžádání. |
 | [AITUTORS.md](docs/AITUTORS.md) | Pravidla tvorby, vydání a ověřování AI tutorů pro ChatGPT, Claude a Gemini. |
 | [Autorská historie](quarto/README.md) | Provedené změny, výsledky kontrol a jejich omezení. |
 

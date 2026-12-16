@@ -82,7 +82,9 @@ d <- cti('02_spanek_tiz_studenti'); D <- na.omit(d$bezny-d$kratky); stopifnot(nr
 x <- t.test(D); rq(x$statistic,5.07,2); rq(x$conf.int,c(1.98,5.02),2); rq(x$p.value,.0004,4); b <- binom.test(sum(D>0),sum(D!=0)); rq(b$p.value,.006,3)
 shoda('02_spanek_tiz_studenti',1,'ttest',1,c('t','df','p','md','lowerCIlocationParameter','upperCIlocationParameter','d'),
       c(x$statistic,11,x$p.value,3.5,x$conf.int,3.5/sd(D)))
-shoda('02_spanek_tiz_studenti',2,'binomialTable',1,c('counts','total','p'),c(11,12,b$p.value))
+# Sign test: JASP lists the categories alphabetically, "běžný < krátký" (1 of 12) before "běžný > krátký" (11 of 12).
+shoda('02_spanek_tiz_studenti',2,'binomialTable',1,c('counts','total','p'),c(1,12,b$p.value))
+shoda('02_spanek_tiz_studenti',2,'binomialTable',2,c('counts','total','p'),c(11,12,b$p.value))
 shoda('02_spanek_tiz_studenti',3,'mainTable',1,c('pearson_estimate','sample.size'),c(cor(d$bezny,d$kratky,use='complete'),12))
 rq(cor(d$bezny,d$kratky,use='complete'),.95,2)
 

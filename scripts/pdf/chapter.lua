@@ -36,7 +36,6 @@ function Pandoc(doc)
   end
   assert(count > 0, 'No exercise solutions found')
   assert(not exercise, 'Last exercise has no solution')
-  body:insert(pandoc.RawBlock('typst', '#pagebreak()'))
   body:insert(pandoc.Header(2, 'Řešení cvičení', pandoc.Attr('pdf-solutions')))
   body:extend(solutions)
   body:insert(pandoc.RawBlock('typst', '#pagebreak()'))

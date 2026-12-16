@@ -2,7 +2,7 @@
 
 **Uspořádání dokumentace od 2026-10-13:** tento rozcestník obsahuje celkovou strukturu a tematické návaznosti. Podrobné karty devíti kapitol a samostatný plán pokračování otevírej podle tabulky níže; každá karta propojuje obsah s relevantními zdrojovými kartami. Datum reorganizace není novou kontrolou obsahu kapitol.
 
-**Poslední kontrola mapy: 2026-12-07** (nová karta kapitoly 11 a dotčené řádky rozcestníku podle jejího textu; pozdější dílčí kontroly karet 1–10 uvádějí jejich záhlaví a řádky. Předchozí celková kontrola 2026-11-11 přidala kartu kapitoly 10; tehdy byla karta 9 naposledy 2026-11-09; karta 8 naposledy 2026-11-01 včetně odborné revize;
+**Poslední kontrola mapy: 2026-12-16** (revize a sedm nových dvojic otázek v kapitole 12; 2026-12-15 nová karta kapitoly 12 podle jejího textu; kontrola 2026-12-07: nová karta kapitoly 11 a dotčené řádky rozcestníku podle jejího textu; pozdější dílčí kontroly karet 1–10 uvádějí jejich záhlaví a řádky. Předchozí celková kontrola 2026-11-11 přidala kartu kapitoly 10; tehdy byla karta 9 naposledy 2026-11-09; karta 8 naposledy 2026-11-01 včetně odborné revize;
 karta 7 naposledy 2026-10-18, karty 1, 5 a 6 2026-10-12 a 2026-10-15, karty 2–4 2026-10-11). Dokument
 popisuje aktuální zdrojové texty jedenácti výkladových kapitol. Kapitola 11
 nezavádí nové metody, ale učí provést postupy kapitol 3, 4 a 7–10 v programu JASP; další kapitola není schválena ([plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly)).
@@ -69,10 +69,10 @@ PDF celé učebnice (od 2026-11-14, [R80](rozhodnuti/postupy-a-dokumentace.md#r8
 Za [úvodem](../index.qmd) je
 nečíslovaná stránka [AI tutor: stažení a instalace](../quarto/ai_tutor.qmd)
 (od 2026-11-14, [R79](rozhodnuti/ai-tutor.md#r79-vydani-tutora-na-githubu));
-nejde o výklad učiva. Následuje deset výkladových kapitol; za nimi jsou části „Interaktivní vizualizace“
-a „Statistické aplikace“, potom [literatura](../quarto/literatura.qmd) a tři výše uvedené přehledy
+nejde o výklad učiva. Následuje deset výkladových kapitol; za nimi jsou části „Interaktivní vizualizace“,
+„Statistické aplikace“ a „Prezentace s výkladem“, potom [literatura](../quarto/literatura.qmd) a tři výše uvedené přehledy
 v pořadí slovníček → značení a vzorce → Excel. Nové výkladové kapitoly
-patří před vizualizace, aplikace, literaturu a přehledy.
+patří před vizualizace, aplikace, prezentace, literaturu a přehledy.
 
 **Interaktivní vizualizace od 2026-11-05** ([R65](rozhodnuti/vizualizace-a-aplikace.md#r65-interaktivni-vizualizace)):
 jedna stránka na vizualizaci, nikoli na kapitolu. Vizualizace doplňují
@@ -123,6 +123,13 @@ a doplňkovým přesným intervalem podle Agrestiho a Mina
 párovými daty, Cohenovým *d* s intervaly a diagnostikou normality
 ([karta 7](kapitoly/07-interval-t-test-ekvivalence.md#aplikace-07)); další aplikace
 se schvalují samostatně ([plán](kapitoly/plan-pokracovani.md#plan-aplikace)).
+
+**Prezentace s výkladem od 2026-12-16** ([R96](rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+jedna stránka na kapitolu se snímky prezentace, podrobnými poznámkami a zvukovým výkladem
+synchronizovaným se snímky; závěrečné procvičování prezentace je bez zvuku a s řešeními
+ve sbalených blocích. Stránky nezavádějí nové pojmy a nejsou samostatným procvičením ve smyslu
+této mapy. Pilotem je [kapitola 10](../quarto/prezentace_10.qmd)
+([karta](kapitoly/10-korelace.md#prezentace-10)); další kapitoly vznikají jen na vyžádání.
 Čísla v této mapě
 jsou autorské orientační údaje; studentské křížové odkazy nadále používají
 stabilní identifikátory Quarta.
@@ -139,8 +146,9 @@ stabilní identifikátory Quarta.
 | [8. Porovnání dvou průměrů: párová data a nezávislé skupiny](kapitoly/08-porovnani-dvou-prumeru.md#mapa-kapitola-08) | Párová data a neúplné dvojice, párový t-test, podmíněný přínos párování; rozdíl dvou nezávislých průměrů, klasický a Welchův t-test (doporučení podle velikostí skupin, robustnost); Cohenovo *d*; intervaly vedle sebe; změna ve dvou skupinách s aktivní kontrolou; ekvivalence dvou skupin. Nepovinně korelace obou měření a variabilita rozdílů (přesunuto z kap. 10) a interval pro *d*. | 12 základních a 2 nepovinné úlohy; tři základní vyžadují Excel. |
 | [9. Podíly a kategoriální data](kapitoly/09-podily-kategorialni-data.md#mapa-kapitola-09) | Interval pro podíl (Wilson) a pro rozdíl podílů (Newcombe), dobrá shoda, test jednoho podílu přesně z binomického a přibližně z normálního a chí-kvadrát rozdělení, nezávislost a homogenita, řádkové podíly a rezidua, předpoklady, Fisherův test a simulovaná *p*-hodnota, rozdíl podílů, poměr rizik a šancí, φ a V, McNemarův a znaménkový test. | 13 základních a 2 nepovinné úlohy; sedm základních vyžaduje Excel. |
 | [10. Korelace](kapitoly/10-korelace.md#mapa-kapitola-10) | Bodový graf (včetně překrývání bodů, jitteru a průhlednosti), kovariance, Pearsonovo *r*, Spearmanův koeficient, Kendallovo τ<sub>a</sub> a τ<sub>b</sub>; test a Fisherův interval pro *r*; permutační test a percentilový bootstrapový interval pro pořadové koeficienty; vlivy na korelaci, volba a zpráva; *r*<sub>pb</sub> a φ. Vizualizace korelace v bodovém grafu (od 2026-11-23). | 16 základních a 2 nepovinné úlohy; osm vyžaduje Excel, dvě s dynamickými poli. |
-| [11. Základy práce s JASP](kapitoly/11-zaklady-jasp.md#mapa-kapitola-11) | Ovládání JASP 0.99.0: otevření a uložení dat, nastavení, úroveň měření a popis proměnných, vypočítaný sloupec (`ifelse`, `is.na`), kontrola chybějících údajů a možného zkreslení; popisné statistiky a grafy; jednovýběrový, párový a nezávislý *t*-test, znaménkový, binomický, dobrá shoda, dva podíly, kontingenční tabulky, Fisherův a McNemarův test, korelace; údaje výstupu počítané jinak než v knize (Clopperův–Pearsonův a Waldův interval, podmíněný odhad poměru šancí, přibližná *p*-hodnota pořadových koeficientů); Leveneův a Shapirův–Wilkův test jen jako doplněk. Nové metody nezavádí. | 7 úloh, z toho 5 v JASP. |
-| [Plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly) | Po kapitole 11 není schválen směr ani rozsah další kapitoly. | — |
+| [11. Základy práce s JASP](kapitoly/11-zaklady-jasp.md#mapa-kapitola-11) | Ovládání JASP 0.99.0: otevření a uložení dat, nastavení, úroveň měření a popis proměnných, vypočítaný sloupec (`ifelse`, `is.na`), kontrola chybějících údajů a možného zkreslení; popisné statistiky a grafy včetně sloupcového grafu podílů pro srovnání skupin a bodového grafu s jitterem a přímkou v Plot Builderu (přímka jako podmíněný průměr, pás jako nejistota její polohy); jednovýběrový, párový a nezávislý *t*-test, znaménkový, binomický, dobrá shoda, dva podíly, kontingenční tabulky, Fisherův a McNemarův test, korelace; údaje výstupu počítané jinak než v knize (Clopperův–Pearsonův a Waldův interval, podmíněný odhad poměru šancí, přibližná *p*-hodnota pořadových koeficientů); Leveneův a Shapirův–Wilkův test jen jako doplněk. Nové metody nezavádí. | 8 úloh, z toho 6 v JASP. |
+| [12. Procvičování před zápočtovým testem](kapitoly/12-procvicovani.md#mapa-kapitola-12) | Otázky ke kapitolám 1–10 ve formátu testu bez Excelu a kalkulačky, s novými příklady a okamžitou zpětnou vazbou; přehled vztahů potřebných zpaměti. Učivo nezavádí. | 70 uzavřených a 70 otevřených otázek, z toho čtyři obrázkové. |
+| [Plán pokračování](kapitoly/plan-pokracovani.md#plan-dalsi-kapitoly) | Po kapitole 12 není schválen směr ani rozsah další kapitoly. | — |
 
 <a id="tematicky-rozcestnik"></a>
 

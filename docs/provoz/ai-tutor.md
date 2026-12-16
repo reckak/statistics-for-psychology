@@ -20,10 +20,14 @@ node scripts/export-tutor.cjs
 
 ### Co export přibaluje
 
-- **Všechny výkladové kapitoly knihy** podle `_quarto.yml` (nyní 1–10) včetně
-  nepovinných částí, zadání a řešení, úvod, citovanou literaturu a celé tři
-  přehledy. Další kapitola se přibalí sama; potřebuje kapitolovou kartu,
-  skript `scripts/kapitola_NN.R` a údaj o počtu řešení v `check-tutor.cjs`.
+- **Kapitoly knihy** podle `_quarto.yml` (nyní 1–10) včetně nepovinných částí,
+  zadání a řešení, úvod, citovanou literaturu a celé tři přehledy. Kapitoly 11
+  a 12 se nepřibalují ([R95](../rozhodnuti/ai-tutor.md#r95-tutor-bez-kapitol-11-12)):
+  vyjmenovává je seznam `webOnlyChapters` v `scripts/tutor/common.cjs`
+  a katalog je uvádí jen s webovou adresou. Přibalené kapitoly musí tvořit
+  souvislou řadu 1–n. Další kapitola se přibalí sama, pokud není v seznamu;
+  potřebuje kapitolovou kartu, skript `scripts/kapitola_NN.R` a údaj o počtu
+  řešení v `check-tutor.cjs`.
 - **Výukový plán každé kapitoly** (`scripts/tutor/plans.cjs`): hloubku výkladu,
   návaznosti a procvičení přebírá z kapitolové karty, cíle a strukturu z textu,
   rejstřík pojmů z přehledů. Uvádí **rozsahy řádků** oddílů a jejich úvodů,
@@ -207,8 +211,9 @@ odkazy `releases/latest/download/…` ze stránky
 Přepínač `--report <soubor>` slouží jen k vyzkoušení pojistek nad upravenou
 kopií `overeni.json`; s `--draft` jej nelze použít.
 
-Registr `KAPITOLY.json` má od 0.3.0 `schema_version: 2`: `chapters` obsahuje
-všechny kapitoly knihy, nyní deset (`number`, `availability`, `web_url`, `plan`), přibalené
-záznamy mají místní `path` a otisk, nepřibalené mají `path` a `plan` rovné
-`null`. Pole `plans` obsahuje šest plánů s otisky a vazbou na zdrojové karty.
-Skript čtoucí plné texty musí filtrovat `availability: bundled`.
+Registr `KAPITOLY.json` (`schema_version: 3`) uvádí v `chapters` všechny
+kapitoly knihy, nyní dvanáct (`id`, `number`, `title`, `path`, `plan`, `source`,
+`availability`, `web_url`). Přibalené kapitoly 1–10 mají místní `path`
+a `plan`, kapitoly 11 a 12 mají `availability: web_only` a `path` i `plan`
+rovné `null`. Otisky, plány a další údaje pro kontrolu jsou v `kontrola.json`
+mimo archivy. Skript čtoucí plné texty musí filtrovat `availability: bundled`.

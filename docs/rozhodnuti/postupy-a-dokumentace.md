@@ -750,6 +750,28 @@ velikost písma usnadňuje čtení a linka vyznačuje hranice bloku i při
 černobílém tisku. U nepovinných cvičení stačí označení u čísla.
 Sazbu popisuje [provozní návod](../provoz/pdf.md#pdf-cele-ucebnice).
 
+<a id="r80-doplneni-2026-12-16"></a>
+
+### Doplnění R80 z 2026-12-16
+
+Cvičení ani řešení cvičení nemusí v PDF začínat na nové straně; oddíl
+„Řešení cvičení“ navazuje na poslední zadání (v souhrnném PDF i v PDF
+kapitol). Proti prázdným místům na stranách se obrázek nebo krátká tabulka
+z běžného textu, která se nevejde na konec strany, přesune na začátek další
+strany a mezeru zaplní text, který za ní následuje. Kde se umístění při
+sazbě neustálí, blok zůstává na místě. V kapitole 11 (postup v JASP krok
+za krokem) se obrázky nepřesouvají. Pravidla a výjimky popisuje
+[provozní návod](../provoz/pdf.md#pdf-cele-ucebnice).
+
+**Doklad:** autor 2026-12-16 k návrhu podmíněného zlomu před řešeními:
+„Myslím, že cvičení ani řešení není potřeba začínat na nové straně.“
+Zároveň vyjmenoval strany s „zbytečně moc volného místa“ s otázkou, kdy
+se s tím dá něco udělat bez rozhození návaznosti okolního textu. Na zprávu,
+že přesun obrázků se ustálí jen v části kapitol, odpověděl: „Nemůžeš to
+tedy udělat pro těch 8 kapitol, u kterých to funguje?“ Na otázku, zda
+přesouvání snímků JASP v kapitole 11 vypnout, aby postup zůstal v pořadí
+textu, odpověděl: „Vypnout v kapitole 11“.
+
 <a id="r82-poznamky-bez-casu-a-odkazu"></a>
 
 ## R82 — Poznámky k prezentacím bez času a odkazu na oddíl kapitoly
@@ -857,3 +879,99 @@ hypotézy, které budeme na daném datestu testovat.“ K návrhu plánu doplnil
 kód při tvorbě nových, vypočtených proměnných, nějak odlišně formátovaný
 a čitelný pro člověka (např. rozdělený na řádky jako v R)“, a upravený plán
 téhož dne schválil.
+
+<a id="r96-prezentace-s-vykladem"></a>
+
+## R96 — Prezentace s výkladem: snímky, poznámky a nahrávka na webu
+
+*[Aktuální platnost a hlavní místo pravidla](../ROZHODNUTI.md#r96-prezentace-s-vykladem). Původní záznam dohody:*
+
+**Stav:** schváleno 2026-12-16. **Rozsah:** nová část webové učebnice
+„Prezentace s výkladem“, její generátor, přehrávač a webové verze nahrávek;
+pilotem je kapitola 10. PDF, balíček AI tutora ani výklad kapitol se nemění.
+
+**Volba:**
+
+- **Podoba stránky:** jedna webová stránka na kapitolu. Vedle snímku stojí
+  podrobné poznámky z DOCX a zvukový výklad je synchronizovaný se snímky.
+  Část stojí za statistickými aplikacemi a před přehledy a v nabídce je
+  sbalená.
+- **Rozsah snímků:** stránka obsahuje všechny snímky včetně závěrečného
+  procvičování. Procvičování je bez zvuku a řešení úloh jsou ve sbalených
+  blocích. Doprovodný sešit cvičení je ke stažení.
+- **Nahrávky:** ukládají se do vydání `prezentace-audio` na GitHubu, ne do
+  repozitáře ani na GitHub Pages. Webová verze je mono s datovým tokem podle
+  volby autora; k pilotu vznikly zkušební verze 128 a 96 kb/s. Originál
+  zůstává beze změny.
+- **Soulad s učebnicí:** před vytvořením stránky se prezentace a obě podoby
+  poznámek porovnají s aktuální kapitolou. Nyní jen kapitola 10, u dalších
+  kapitol vždy před vytvořením jejich stránky.
+- **Starší nahrávka:** nesoulad nahrávky kapitoly 10 s upravenými snímky se
+  pro pilot ponechává bez placeného přegenerování.
+- **Instrukce:** pravidla jsou ve vlastním dokumentu
+  [PREZENTACE_S_VYKLADEM.md](../PREZENTACE_S_VYKLADEM.md), na který odkazuje
+  AGENTS.md i s tím, kdy ho použít.
+
+**Důvod:**
+
+- **Potřeba studentů.** Část studentů se učí z prezentací. Dosud museli
+  snímky (PPTX nebo PDF), poznámky (DOCX) a samostatnou MP3 srovnávat sami.
+- **Proč vlastní přehrávač.** Komerční převaděče prezentací na webový
+  přehrávač vyžadují licenci. PowerPoint s vloženým zvukem vyžaduje
+  PowerPoint a podrobné poznámky neukazuje. Projekt přitom už má všechny
+  podklady včetně časů začátků snímků v manifestech nahrávek.
+- **Proč vydání na GitHubu.** Podle dokumentace GitHubu (ověřeno 2026-12-16)
+  vydání nemá limit celkové velikosti ani přenosu. Repozitář odmítá soubory
+  nad 100 MiB a web na Pages smí mít nejvýš 1 GB.
+
+**Doklad:**
+
+- **Podnět, 2026-12-16:** „Existuje nějaký formát prezentací, které
+  kombinují slide s poznámkami vedle + možnost pustit si audio? Někteří
+  studenti se totiž rádi učí z prezentací a hodilo by se jim to.“
+- **Volby v dotazníku:** „Web učebnice“, „Podrobné poznámky z DOCX“
+  a „Pilot na kapitole 10“. Ke kvalitě MP3 autor odpověděl: „Byl bych pro
+  ponechání současné kvality, ale nevím, jestli githubu nevadí tak velké
+  soubory?“
+- **Připomínky k plánu:**
+  - „Pro menší velikost mp3 souborů bych nejprve vyzkoušel soubory nižší
+    kvality 96 kbps a 128 96 kbps“;
+  - „Některé kapitoly jsem dost přepracoval, např. 1 a 3 ale i jinde jsem
+    dělal drobné změny, takže bych prezentace doporučoval zkontrolovat, jestli
+    odpovídají současné verzi učebnice. Stejně tak doprovodné poznámky by se
+    musely aktualizovat.“
+- **Následné volby:** „Teď kap. 10, další postupně“ a „Ponechat staré audio“.
+- **Další požadavky:**
+  - „Taky bych pro tento druh prezentací asi založit vlastní doc
+    s instrukcemi a zajistil, aby v AGENTS.md byl doplněn vhodný odkaz na
+    tuto instrukce a kdy je použít.“
+  - „závěrečné procvičování bych tam přece jen nakonec nechal, ale bez audia“.
+- **Schválení:** upravený plán autor schválil téhož dne.
+- **Volba datového toku, 2026-12-16:** na otázku, kterou ze zkušebních verzí
+  chce na webu a zda ji nahrát do vydání, autor odpověděl „Nahrát 96 kb/s“.
+  Kapitola 10 má proto na webu verzi 96 kb/s a odpověď je zároveň pokynem
+  k jejímu zveřejnění ve vydání `prezentace-audio`.
+
+<a id="r96-upresneni-2026-12-16"></a>
+
+**Upřesnění 2026-12-16 (připomínky autora po prohlédnutí stránky):**
+
+- **Rozložení:** „ve standardním rozbalení je levá část stránky prázdná,
+  zatímco prezentace samotná zabírá skoro celou pravou stranu, jinými slovy
+  layout už není vycentrovaný. Při zobrazení na celou obrazovku je sice
+  layout vycentrovaný, ale myslím, že je příliš malý.“ Stránka proto má
+  širší hlavní sloupec a na celé obrazovce se snímek řídí velikostí okna.
+- **Otázky k zamyšlení:** „Otázky k zamyšlení už nedávají smysl, pokud se
+  hned vedle nich zobrazí odpověď. Takže bych … odpověď zobrazovat až po
+  kliknutí na nějaký prvek (např. "zobrazit odpověď")“. Odpověď je skrytá
+  pod „Zobrazit odpověď“.
+- **Oznámení snímků:** „V audiu jsou zmiňována čísla snímků, což už působí
+  nadbytečně, protože se snímky automaticky přepínají s audiem.“ Webová
+  verze nahrávky proto oznámení snímků a úvodní pokyn postupovat podle
+  čísel snímků nemá. Originál pro poslech se staženou prezentací je
+  zachovává a pravidlo scénářů v TEXT2SPEECH.md se nemění.
+- **Rychlost:** „rychlost přehrávání bych nechal nastavovat nějakým
+  jemnějším sliderem s kroky po 0,05“. Rozsah 0,75–2× zůstává.
+
+Provedení a kontroly eviduje
+[autorská historie](../../quarto/README.md#prezentace-s-vykladem-2026-12-16).

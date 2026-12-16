@@ -122,7 +122,8 @@ function Table(tbl)
       for _, cell in ipairs(row.cells) do pandoc.Blocks(cell.contents):walk(find_formula) end
     end
   end
-  if has_formula then
+  -- The PDF overviews (scripts/pdf/book.lua) set their own widths and mark them keep-widths.
+  if has_formula and not tbl.classes:includes('keep-widths') then
     for i, spec in ipairs(tbl.colspecs) do tbl.colspecs[i] = {spec[1], pandoc.ColWidthDefault} end
   end
   return tbl:walk(wrap_cell)

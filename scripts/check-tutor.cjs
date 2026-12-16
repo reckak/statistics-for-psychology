@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {root, name, source, web, read, files, hash, quarto, pandoc, parseSource,
-  nodes, attr, text, documents, skillName, splitSkill, imageLine, pngName, textSkill, geminiSkill, geminiRenames, geminiAllowed, geminiNames,
+  nodes, attr, text, documents, webOnlyChapters, skillName, splitSkill, imageLine, pngName, textSkill, geminiSkill, geminiRenames, geminiAllowed, geminiNames,
   headingLines, divEnd, solutionOpen, figuresLine, figureDataChapters, figureRowLimit, figureDataBlock, markColumns, hasData, dataLabel, registerPath} = require('./tutor/common.cjs');
 const {bookChapters, scopes} = require('./tutor/plans.cjs');
 const args = process.argv.slice(2);
@@ -76,7 +76,9 @@ assert.deepEqual(registry.chapters, data.chapters.map(d => ({id: d.id, number: d
   plan: d.plan, source: d.source, availability: d.availability, web_url: d.web_url})), 'Registry catalog and verification data');
 const bundled = data.chapters.filter(d => d.availability === 'bundled');
 const packagedChapters = documents.filter(d => d.kind === 'chapter');
-assert.deepEqual(bundled.map(d => d.id), packagedChapters.map(d => d.id), 'Every chapter of the book is bundled');
+assert.deepEqual(bundled.map(d => d.id), packagedChapters.map(d => d.id), 'Every chapter outside webOnlyChapters is bundled');
+assert.deepEqual(data.chapters.filter(d => d.availability === 'web_only').map(d => d.id), webOnlyChapters,
+  'Exactly the chapters listed in webOnlyChapters stay on the web (R95)');
 assert.equal(data.plans.length, bundled.length);
 const book = bookChapters(q);
 assert.deepEqual(registry.chapters.map(d => d.source), book.map(d => d.source));

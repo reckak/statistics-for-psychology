@@ -23,6 +23,59 @@ $output = Join-Path $repo 'output/pdf'
 $target = Join-Path $output 'zaklady-statistiky-pro-psychology.pdf'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $previousLocale = $env:LC_ALL
+
+# Figures and tables that move to the next page (pdf-float in book-page.typ). A layout
+# follows the given choices and reports those it calls for; the next round takes them
+# over until they no longer change (about seven rounds of 15 s). Each choice depends on
+# the earlier ones. A block that Typst placed on its own page instead of the next
+# returns to the flow, and one whose choice has switched three times stays there.
+# The typst binary is called directly: quarto typst prints the result to stderr.
+function Complete-PdfFloats($Quarto, $TypPath, $Root) {
+    $typst = Join-Path (Split-Path -Parent $Quarto) 'tools/x86_64/typst.exe'
+    if (-not (Test-Path -LiteralPath $typst)) { throw "Typst not found next to Quarto: $typst" }
+    $quartoShare = (& $Quarto --paths)[-1]
+    $common = @('--root', $Root, '--package-path', "$quartoShare/formats/typst/packages",
+        '--font-path', "$quartoShare/formats/typst/fonts")
+    $ids = @([regex]::Matches([IO.File]::ReadAllText($TypPath), '#pdf-float\(id: "([^"]+)"') |
+        ForEach-Object { $_.Groups[1].Value })
+    $floats = @{}; $pinned = @{}; $switches = @{}
+    for ($round = 1; $round -le 20; $round++) {
+        $seed = ($ids | Where-Object { $floats[$_] }) -join ','
+        # Without string literals: Windows PowerShell 5.1 drops quotes inside arguments.
+        $reported = & $typst eval '(floated: query(<pdf-floated>).map(m => m.value), back: query(<pdf-float-back>).map(m => m.value))' --in $TypPath --input "pdf-floats=$seed" @common
+        if ($LASTEXITCODE -ne 0) { throw 'Typst failed while placing figures; previous output preserved.' }
+        $report = ConvertFrom-Json ($reported -join "`n")
+        # A block placed on its own page, above the preceding text, returns to the flow.
+        $back = @{}
+        foreach ($id in $report.back) { if ($id) { $back[$id] = $true } }
+        $want = @{}
+        foreach ($id in $report.floated) {
+            if ($id -and -not $pinned[$id] -and -not $back[$id]) { $want[$id] = $true }
+        }
+        $next = @{}; $changed = 0
+        foreach ($id in $ids) {
+            if ([bool]$want[$id] -ne [bool]$floats[$id]) {
+                $changed++
+                $switches[$id] = 1 + [int]$switches[$id]
+                if ($switches[$id] -gt 2) { $pinned[$id] = $true; continue }
+            }
+            if ($want[$id]) { $next[$id] = $true }
+        }
+        $floats = $next
+        if ($changed -eq 0) {
+            # Kept beside the Typst file for checks (pdf-floats=...).
+            [IO.File]::WriteAllText([IO.Path]::ChangeExtension($TypPath, '.floats.txt'), $seed)
+            $pdf = [IO.Path]::ChangeExtension($TypPath, '.pdf')
+            & $typst compile $TypPath $pdf --input "pdf-floats=$seed" @common
+            if ($LASTEXITCODE -ne 0) { throw 'Final PDF compilation failed; previous output preserved.' }
+            Write-Output ("PDF: {0} figures and tables moved to the next page after {1} rounds; {2} left in place: {3}" -f
+                $floats.Count, $round, $pinned.Count, (($pinned.Keys | Sort-Object) -join ', '))
+            return
+        }
+    }
+    throw 'Figure placement did not settle within 20 rounds; previous output preserved.'
+}
+
 # Start from an empty helper folder; it is regenerated on every run.
 if (Test-Path -LiteralPath $build) { Get-ChildItem -LiteralPath $build -Force | Remove-Item -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $build, "$build/quarto", "$build/assets", $output | Out-Null
@@ -31,7 +84,9 @@ try {
     $env:LC_ALL = 'Czech_Czechia.utf8'
     foreach ($chapter in $chapters) {
         $number = '{0:00}' -f $chapter
-        # The existing generators are the single source for the chapters' diagrams.
+        # The existing generators are the single source for the chapters' diagrams;
+        # a chapter without figures has no generator.
+        if (-not (Test-Path -LiteralPath "scripts/kapitola_$number.R")) { continue }
         & $rscript --vanilla -e "Sys.setlocale('LC_CTYPE', '.UTF-8'); source('scripts/kapitola_$number.R', encoding='UTF-8')"
         if ($LASTEXITCODE -ne 0) { throw "Figure generation failed for chapter $number." }
         Copy-Item -LiteralPath "assets/chapter-$number" -Destination "$build/assets" -Recurse -Force
@@ -58,6 +113,10 @@ try {
         }
         'quarto/kapitola_03.qmd' = @{
             'Řešení otevírejte až po vlastním pokusu.' = 'Řešení na konci kapitoly čtěte až po vlastním pokusu.'
+        }
+        'quarto/kapitola_12.qmd' = @{
+            'Nejprve si odpověď zdůvodněte a teprve potom klikněte na možnost. Správná možnost zezelená a chybná zčervená; pod možnostmi se objeví vysvětlení. U chybné volby se dozvíte, v čem je úvaha chybná, ale ne která možnost je správná, takže můžete zkusit jinou. Vysvětlení všech možností najdete pod „Ukázat řešení“.' = 'Nejprve si odpověď zdůvodněte a teprve potom si na konci kapitoly přečtěte řešení s vysvětlením všech možností. Webová verze kapitoly vyhodnotí odpověď hned po kliknutí na možnost.'
+            'Nevíte-li, jak začít, otevřete „Ukázat nápovědu“.' = 'Nevíte-li, jak začít, přečtěte si nápovědu na začátku řešení.'
         }
         'quarto/slovnicek.qmd' = @{ ' Vyhledávání zahrnuje i anglické názvy, alternativy a vysvětlení.' = '' }
         'quarto/znaceni.qmd' = @{ ' Vyhledávat lze i podle slovního významu.' = '' }
@@ -122,6 +181,7 @@ try {
         & $quarto render --to typst
         if ($LASTEXITCODE -ne 0) { throw 'PDF rendering failed; the previous output was preserved.' }
         Complete-PdfTypography $quarto "$build/quarto/kniha.typ" $build 'pdf-literatura'
+        Complete-PdfFloats $quarto "$build/quarto/kniha.typ" $build
     } finally { Pop-Location }
     $pdf = "$build/quarto/kniha.pdf"
     if (-not (Test-Path -LiteralPath $pdf)) { throw "Missing rendered PDF: $pdf" }

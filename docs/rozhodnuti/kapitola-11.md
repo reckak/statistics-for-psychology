@@ -112,3 +112,20 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 **Důvod:** u části snímků čísla vysvětlovala jen tabulka nebo odstavec mimo obrázek, nebo je nevysvětlovalo nic, takže student musel význam čísla dohledávat.
 
 **Doklad:** autor po prohlédnutí kapitoly napsal: „když jsou jednotlivé prvky grafu očíslovány červenými čísly, měla by tato čísla být vysvětlena buď ve žlutém boxu v rámci grafu (pokud se do něj vejde a nepřekrývá důležité prvky nebo v poznámce pod grafem (pokud se žlutý box do grafu nevejde, protože by překrýval důležité prvky). U některých grafů to tak je, ale u jiných nikoli.“ Na otázku, zda u 13 snímků voleb a výstupů stačí tabulka s očíslovanými řádky přímo pod obrázkem, nebo se má doplnit žlutý rámeček, odpověděl: „Tabulka stačí“. Jak bylo pravidlo uplatněno, uvádí [historie](../../quarto/README.md#legendy-snimku-11).
+
+<a id="r91-upresneni-2026-12-14"></a>
+
+### Upřesnění 2026-12-14: popisky znaménka, sloupcový graf a Plot Builder
+
+**Stav:** schváleno 2026-12-14 (odpovědi autora a schválený plán úprav).
+
+- **Popisky znaménka:** vypočítaný sloupec `znamenko` souboru `02_spanek_tiz_studenti` má kategorie „běžný > krátký“ a „běžný < krátký“ místo „kladné“ a „záporné“. JASP řadí kategorie abecedně, výklad proto čte druhý řádek výstupu binomického testu.
+- **Sloupcový graf:** povinný pododdíl [Sloupcový graf řádkových podílů](../../quarto/kapitola_11.qmd#sec-jasp-sloupcovy-graf) ukazuje graf **Frequency plots** analýzy **Descriptive Statistics** s volbou **Conditional proportions** a české popisky os v okně **Edit Image**. Cvičení 5 má navíc podúlohu f) s grafem pro pohlaví.
+- **Plot Builder:** povinný pododdíl [Bodový graf s jitterem a přímkou v Plot Builderu](../../quarto/kapitola_11.qmd#sec-jasp-plot-builder) s výchozím jitterem a průhledností, přímkou **Linear** a pásem **SE**. Pás se vykládá jako nejistota polohy přímky, nikoli rozptyl bodů, a jeho výpočet se nevykládá. Při lineárním vztahu se přímka čte jako odhad podmíněného průměru proměnné na ose *y* podle hodnoty proměnné na ose *x*. Termín „regresní přímka“ kapitola nezavádí; zůstává jen ve vizualizaci podle [upřesnění R65](vizualizace-a-aplikace.md#r65-upresneni-2026-11-23-korelace).
+- **Nové heslo:** [podmíněný průměr](../SLOVNIK.md#pojem-podmineny-prumer) (*conditional mean*) s prvním výkladem v kapitole 11.
+- **Cvičení:** nové cvičení 7 „Bodový graf s jitterem: stres a kvalita spánku“; dosavadní cvičení 7 je nyní cvičení 8. Kapitola má 8 cvičení, tedy v rozsahu 6–8 podle R91.
+- **Postup živé ukázky:** `presentations/kapitola_11/kapitola_11_ukazka_v_jasp.docx` se neupravuje a ponechává dřívější popisky znaménka.
+
+**Důvody:** popisky kategorií přímo říkají, po kterém spánku byl skór vyšší, a student si nemusí pamatovat směr odečítání. Sloupcový graf podmíněných podílů porovná rozdělení kategorií mezi skupinami stejně jako řádková procenta z kapitoly 9. Bodový graf analýzy **Correlation** kreslí shodné body přes sebe, zatímco Plot Builder umí jitter a průhlednost z kapitoly 10 ([R86](kapitola-10.md#r86-prekryvani-bodu)). Pás kolem přímky JASP kreslí ve výchozím stavu, a student proto potřebuje vědět, co ukazuje.
+
+**Doklad:** autor 2026-12-14 napsal: „V kapitole 11 By myslím bylo výmluvnější místo ifelse(bezny > kratky, "kladné", ifelse(bezny < kratky, "záporné", NA)) použít: ifelse(bezny > kratky, "běžný > krátký", ifelse(bezny < kratky, "běžný < krátký", NA)) Taky bych ukázal, jak vytvořit sloupcový graf pro srovnání skupin. A u korelací, jak vytvořit ty bodové grafy s jitterem a lineárním trendem“ a připojil snímky nastavení a výsledných grafů. Na otázku, zda Plot Builder zařadit povinně, zvolil „Povinný pododdíl (doporučeno)“. K pásu kolem přímky napsal: „Napsal bych, že pás ukazuje nejistotu polohy přímky, ne rozptyl bodů, a jeho výpočet kniha Zatím nevykládá. A že pokud je vztah lineární, lze to považovat za odhad podmíněného průměru proměnné na ose y v závislosti na hodnotě proměnné na ose x“. U postupu živé ukázky zvolil „Neupravovat“. Plán úprav s novým cvičením 7 a heslem podmíněný průměr schválil týž den.

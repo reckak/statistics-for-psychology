@@ -46,7 +46,9 @@ if (!args.includes('--skip-figures')) {
 const webOnly = book.filter(d => !bundled.some(b => b.id === d.id));
 assert.deepEqual(bundled.map(d => d.number), bundled.map((_, i) => i + 1), 'Bundled chapters form the range 1–n');
 const bundledRange = `1–${bundled.length}`;
-const webOnlyRange = webOnly.length ? `${webOnly[0].number}–${webOnly.at(-1).number}` : '';
+// Two chapters read "11 a 12", a longer run "11–13".
+const webOnlyRange = webOnly.length === 2 ? `${webOnly[0].number} a ${webOnly[1].number}` :
+  webOnly.length ? `${webOnly[0].number}–${webOnly.at(-1).number}` : '';
 
 const sourceRevision = run('git', ['rev-parse', 'HEAD']).trim();
 const inputPaths = [...new Set([...documents.map(d => d.source), ...book.map(d => d.source),
@@ -233,7 +235,7 @@ fs.writeFileSync(path.join(stage, 'README.md'), `# Statistika pro psychology –
   `Verze ${version}; autor Karel Rečka.\n\n` +
   'Vyber plugin v ChatGPT a uveď téma a režim: vysvětlení, sokratovské vedení, procvičování nebo zkoušení.\n\n' +
   `Kapitoly ${bundledRange} a tři celé aktuální přehledy jsou přibalené; nemusíš je nahrávat.` +
-  (webOnly.length ? ` Úplné kapitoly ${webOnlyRange} nejsou součástí této verze.` : '') + '\n\n' +
+  (webOnly.length ? ` Úplné kapitoly ${webOnlyRange} nejsou přibalené; najdeš je ve webové učebnici.` : '') + '\n\n' +
   '[Obsah podkladů](skills/statistika-tutor/references/INDEX.md) · ' +
   '[Původ a licence](skills/statistika-tutor/references/LICENCE.md)\n\n' +
   'Instrukce usměrňují jazykový model, nezaručují bezchybnost odpovědí. Zkoušení je formativní nácvik.\n', 'utf8');
@@ -336,11 +338,11 @@ const checkData = {
 };
 const index = [`# Obsah podkladů AI tutora`, '', `Verze ${version}; snímek učebnice z ${stamp}.`, '',
   `Student nemusí nahrávat kapitoly ${bundledRange} ani tři přehledy. Načítej potřebný oddíl, nikoli všechny soubory najednou; rozsahy řádků oddílů, zadání a řešení uvádí výukový plán kapitoly.`, '',
-  ...(webOnly.length ? [`Úplné kapitoly ${webOnlyRange} nejsou přibalené. Hesla z těchto kapitol jsou dostupná ve třech přehledech; jejich odkazy na výklad vedou na web.`, ''] : []),
+  ...(webOnly.length ? [`Úplné kapitoly ${webOnlyRange} nejsou přibalené. Hesla, která tyto kapitoly zavádějí, jsou ve třech přehledech; jejich odkazy na výklad vedou na web. Na dotaz k těmto kapitolám uveď adresu z katalogu; tvrzení o jejich obsahu nevydávej za přečtený text učebnice.`, ''] : []),
   '[O učebnici a původu dat](uvod.md) · [Krátká reference](REFERENCE.md) · [Literatura](literatura.md) · [Licence](LICENCE.md)', '',
   '## Výkladové kapitoly', ''];
 index.push('### Katalog celé učebnice', '', '| Kapitola | Dostupnost |', '|---|---|');
-for (const d of chapterEntries) index.push(`| ${d.number}. ${d.title} | ${d.availability === 'bundled' ? `[Úplný text](${d.path}) · [výukový plán](${d.plan})` : `[Webový výklad](${d.web_url}); v balíčku pouze hesla přehledů`} |`);
+for (const d of chapterEntries) index.push(`| ${d.number}. ${d.title} | ${d.availability === 'bundled' ? `[Úplný text](${d.path}) · [výukový plán](${d.plan})` : `[Kapitola na webu](${d.web_url}); úplný text v balíčku není`} |`);
 index.push('', '### Oddíly přibalených kapitol', '');
 for (const d of exported.filter(d => d.kind === 'chapter')) {
   index.push(`### ${d.number}. ${d.title}`, '', `[Celá kapitola](${d.output}) · [Výukový plán](plany/${d.id}.md)`, '');

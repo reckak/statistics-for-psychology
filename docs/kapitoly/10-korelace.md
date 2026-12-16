@@ -12,7 +12,7 @@ sestavena podle výkladu, zadání a řešení 2026-11-11. Dohodu dokládají
 [R73](../rozhodnuti/kapitola-10.md#r73-terminologie-kapitoly-10) s
 [historií dohody](../../quarto/README.md#dohoda-kapitola-10). Vznik textu
 a rozsah ověření eviduje [záznam o vytvoření](../../quarto/README.md#vytvoreni-kapitoly-10).
-Soulad karty s textem zkontrolován 2026-11-11 a po revizi podle [R84](../rozhodnuti/kapitola-10.md#r84-revize-kapitoly-10) znovu 2026-11-20; oddíl o vizualizaci a dva bloky „Vyzkoušejte si“ zkontrolovány 2026-11-23; pododdíl o překrývání bodů, řešení cvičení 1c a nové rozvržení tří obrázků podle [R86](../rozhodnuti/kapitola-10.md#r86-prekryvani-bodu) zkontrolovány 2026-11-25; pododdíl o tvarech souvislosti, obrázek kvadrantů s kovariančními obdélníky a obrázek dvojic zkontrolovány 2026-11-30. Terminologické návrhy K10-N1 až K10-N4
+Pododdíl o hypotéze permutačního testu zkontrolován 2026-12-16. Soulad karty s textem zkontrolován 2026-11-11 a po revizi podle [R84](../rozhodnuti/kapitola-10.md#r84-revize-kapitoly-10) znovu 2026-11-20; oddíl o vizualizaci a dva bloky „Vyzkoušejte si“ zkontrolovány 2026-11-23; pododdíl o překrývání bodů, řešení cvičení 1c a nové rozvržení tří obrázků podle [R86](../rozhodnuti/kapitola-10.md#r86-prekryvani-bodu) zkontrolovány 2026-11-25; pododdíl o tvarech souvislosti, obrázek kvadrantů s kovariančními obdélníky a obrázek dvojic zkontrolovány 2026-11-30. Terminologické návrhy K10-N1 až K10-N4
 autor schválil 2026-11-11 ([doplnění R73](../rozhodnuti/kapitola-10.md#r73-schvaleni-navrhu-2026-11-11)). Revize 2026-11-20 vychází z autorových připomínek ke konkrétním místům textu; průběh a kontroly eviduje [záznam o revizi](../../quarto/README.md#revize-kapitoly-10).
 
 **Vstup:** souvislost a příčina, role proměnných, ordinální úroveň, reliabilita a validita
@@ -53,7 +53,7 @@ určuje konkrétní **procvičení**. Třináct hlavních oddílů odpovídá č
 | [Kendallovo τ](../../quarto/kapitola_10.qmd#sec-kendall) | 15 dvojic šesti studentů (2 konkordantní, 13 diskordantních; od 2026-11-30 obrázek dvojic jako úseček); τ<sub>a</sub> = −0,733 jako rozdíl pravděpodobností; hranice vůči neshodným dvojicím; dvojice nejsou pozorování; shody a τ<sub>b</sub> = −0,741 (tab. 10.4); 30 studentů τ<sub>b</sub> = −0,38; srovnání tří koeficientů (věcné vysvětlení místo přirovnání km/míle). | 7, 8. |
 | [Zobecnění](../../quarto/kapitola_10.qmd#sec-zobecneni) | Spočítat, popsat, zobecnit; nezávislé případy, cílová populace, data celé populace; dvourozměrné normální rozdělení, homo- a heteroskedasticita i jiného tvaru než vějíř (Wilcox s. 223–224). | 8c. |
 | [Test a interval pro *r*](../../quarto/kapitola_10.qmd#sec-test-interval-r) | Simulace 10 000 výběrů po 20 (ρ 0 a 0,8); *t* = −3,79, *p* 0,0005; společná příčina (příprava na test); Fisherova transformace s přirozeným logaritmem (ln, zmínka $\log_e$), obrázek převodu a rozdělení před a po něm, interval (−0,72; −0,25) (tab. 10.5); *n* = 400 a *r* = 0,15; nula jako nevhodná reference (reliabilita 0,82, Chan podle Cumminga). | 9, 10. |
-| [Permutační test](../../quarto/kapitola_10.qmd#sec-permutacni-test) | Přeskupení; tabulka pozorovaného přiřazení a tří přeskupení (`tbl-k10-preskupeni`); přesný test 6 studentů (48/720 = 0,067) s obrázkem přesného permutačního rozdělení; tabulka přeskupení má číslo 10.6; 1 999 přeskupení pro 30 (*p* 0,005 a 0,007; tab. 10.7); hypotéza nezávislosti vs. nulová korelace, výklad zamítnutí a nezamítnutí (Wilcox s. 224, 275). | 11, 12. |
+| [Permutační test](../../quarto/kapitola_10.qmd#sec-permutacni-test) | Přeskupení; tabulka pozorovaného přiřazení a tří přeskupení (`tbl-k10-preskupeni`); přesný test 6 studentů (48/720 = 0,067) s obrázkem přesného permutačního rozdělení; tabulka přeskupení má číslo 10.6; 1 999 přeskupení pro 30 (*p* 0,005 a 0,007; tab. 10.7); hypotéza nezávislosti vs. nulová korelace; přeskupování určuje nulovou hypotézu, koeficient citlivost testu (od 2026-12-16); výklad zamítnutí a nezamítnutí (Wilcox s. 224, 275; s. 275 jen obdobně, pro dvě skupiny). | 11, 12. |
 | [Bootstrap](../../quarto/kapitola_10.qmd#sec-bootstrap) | Převzorkování (*resampling*); výběr jako zástupce populace, proč s vracením; výběr celých dvojic (Howell s. 659–664), přepočet pořadí jen u pořadových koeficientů; percentilový interval (−0,73; −0,13) a (−0,61; −0,10); 1 999 vs. 9 999 (tab. 10.8); omezení a vlastní simulace pokrytí (94–96 % pro 30, 96–97 % a široké pro 10; Wilcox s. 227–228); „Častý omyl“ interval vs. test. | 13, 14. |
 | [Nepovinné: interval BCa](../../quarto/kapitola_10.qmd#rozsireni-bca) | Od 2026-11-20 podrobněji: co percentilový interval předpokládá, význam $z_0$ (podíl 0,520) a zrychlení *a* z hodnot bez jednoho člověka (vzorec se značkami $\mathrm{τ}_{b(i)}$, $m_{\mathrm{τ}}$, $u_i$), jak opravy posunou meze; $z_0=0{,}050$, $a=-0{,}005$, percentily 3,0 a 97,9; (−0,60; −0,09) a (−0,72; −0,11); list `BCa`. Bez zdroje v podkladech, ověřeno proti balíčku `boot`. | 17. |
 | [Co mění korelaci](../../quarto/kapitola_10.qmd#sec-co-meni-korelaci) | Odlehlé pozorování (překlep 300: *r* 0,01, *r*<sub>s</sub> −0,49), tři druhy odlehlého bodu opisem (*r* 0,67 → 0,76 / 0,50 / −0,03), cílem je porozumět vlivu, ne odstranit; analýza citlivosti; omezení rozsahu 0,56 → 0,37 a krajní skupiny 0,72; sloučené třídy 0,66 vs. −0,20 a 0,09; chyba měření: pravý skór, atenuace (Aron s. 514–515), simulace 0,62 → 0,35; hodnotitelé *r* 0,97, relativní vs. absolutní shoda. | 1d, 15, 16. |
@@ -202,6 +202,17 @@ tento převod uvádí jen jako funkci FISHERINV. Scénář a nahrávka k těmto 
 Rozsah kapitoly se nemění; postup a kontroly jsou v
 [autorské historii](../../quarto/README.md#prezentace-kapitoly-10). Soulad tohoto doplnění s prezentací
 zkontrolován 2026-11-30; datum kontroly výkladu kapitoly výše se tím nemění.
+
+Od 2026-12-16 má prezentace webovou stránku [Kapitola 10: Korelace](../../quarto/prezentace_10.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+55 snímků, z toho 1–47 se zvukovým výkladem a 48–55 procvičování bez zvuku se sbalenými řešeními;
+text vedle snímků jsou podrobné poznámky z DOCX bez organizačních pokynů. Před jejím vytvořením byly
+prezentace a obě podoby poznámek porovnány s kapitolou ve znění po commitech `6f095e3` (rozptyl párových
+rozdílů) a `1ecde85` (hypotéza permutačního testu): upraveny heslovité poznámky snímků 5 a 36,
+podrobné poznámky snímku 36 a nadpis snímku 33 (rozpracovaná změna autora dokončena jako „Statisticky
+významná korelace ještě neznamená dostatečně silnou souvislost“). Nahrávka zůstala beze změny; rozdíly
+eviduje manifest (`post_audio_presentation_edits`). Soulad prezentace s kapitolou zkontrolován 2026-12-16
+v rozsahu změn kapitoly a registru terminologie od 2026-12-01.
 
 ## Vazby na podklady
 

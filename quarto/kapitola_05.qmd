@@ -886,13 +886,13 @@ Přiblížení je použitelné, když je rozdělení přibližně souměrné a m
 
 $$n\times\mathrm{π}\ge10\quad\text{a zároveň}\quad n\times(1-\mathrm{π})\ge10.$$
 
-Není to přesná hranice. Některé učebnice uvádějí mírnější požadavek, přibližně pět [@howell, s. 128]. Čím blíže je $\mathrm{π}$ k 0 nebo 1, tím více pokusů je potřeba.
+Není to přesná hranice. Některé učebnice uvádějí mírnější požadavek, přibližně pět [@howell, s. 128]; s touto hranicí se setkáme u testů s četnostmi v [kapitole 9](kapitola_09.qmd#sec-male-cetnosti). Čím blíže je $\mathrm{π}$ k 0 nebo 1, tím více pokusů je potřeba.
 
 **Příklad.** V rozpoznávací úloze má účastník 200 pokusů. Předpokládejme, že v každém odpoví správně s pravděpodobností 0,6 a že jsou pokusy nezávislé. Jaká je pravděpodobnost, že správně odpoví 135krát nebo vícekrát?
 
 1.  *Podmínka.* Očekáváme $200\times0{,}6=120$ úspěchů a $200\times0{,}4=80$ neúspěchů. Obě hodnoty jsou větší než 10.
 2.  *Parametry.* $\mathrm{μ}=120$ a $\mathrm{σ}=\sqrt{200\times0{,}6\times0{,}4}$, tedy $\sqrt{48}\approx6{,}928$.
-3.  **z*-skór hranice.* $z=(135-120)/6{,}928\approx2{,}165$. Hranice leží více než dvě směrodatné odchylky nad střední hodnotou; čekáme nízkou pravděpodobnost.
+3.  *z-skór hranice.* $z=(135-120)/6{,}928\approx2{,}165$. Hranice leží více než dvě směrodatné odchylky nad střední hodnotou; čekáme nízkou pravděpodobnost.
 4.  *Plocha nad hranicí.* `=1-NORM.S.DIST(2,165;PRAVDA)` vrátí přibližně 0,015.
 
 Podle normální aproximace dosáhne účastník 135 nebo více správných odpovědí s pravděpodobností přibližně 1,5 %.

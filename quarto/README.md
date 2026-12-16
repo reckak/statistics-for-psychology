@@ -9,6 +9,553 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-s-vykladem-2026-12-16"></a>
+
+## 2026-12-16 — Prezentace s výkladem: snímky, poznámky a nahrávka na webu (pilot kapitola 10)
+
+**Podnět a rozsah.** Autor chtěl studentům, kteří se učí z prezentací, nabídnout snímky s poznámkami
+vedle a zvukový výklad. Schválený rozsah a důvody eviduje
+[R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem); pravidla jsou v novém
+[PREZENTACE_S_VYKLADEM.md](../docs/PREZENTACE_S_VYKLADEM.md) s odkazem v AGENTS.md,
+příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
+
+**Provedení:**
+
+- **Větev:** `codex/infrastructure`, znovu založená z `origin/main`. Plán počítal s
+  `codex/presentations`, ta má ale otevřený rozpracovaný PR #265 s nesouvisejícím obsahem.
+- **Soulad prezentace kapitoly 10 s učebnicí.** Prezentaci a obě podoby poznámek jsem porovnal
+  s kapitolou. Scénář vycházel z verze kapitoly `980eac8`; od té doby ji změnily commity
+  `6f095e3` (rozptyl párových rozdílů) a `1ecde85` (hypotéza permutačního testu). Registr
+  terminologie se od 2026-12-01 v ničem, co se týká kapitoly 10, nezměnil. Upraveno:
+  - heslovité poznámky snímku 5 v PPTX;
+  - poznámky snímku 36 v PPTX i DOCX;
+  - nadpis snímku 33 v PPTX i DOCX: rozpracovaná změna autora („… neznamená dostatečně silná“)
+    dokončena jako „Statisticky významná korelace ještě neznamená dostatečně silnou souvislost“;
+  - drobná necommitovaná změna autora v poznámkách snímku 10 (formátování slova *jitter*)
+    zachována;
+  - PDF export prezentace obnoven.
+
+  Nahrávka se nepřegenerovávala; rozdíly eviduje manifest (`post_audio_presentation_edits`).
+- **Webová verze nahrávky.** Pro poslech jsou připravené dvě zkušební verze v mono: 128 kb/s
+  (34 MB) a 96 kb/s (25 MB), originál 192 kb/s má 51 MB. Obě mají délku originálu a 47 značek
+  kapitol; jejich časy jsou o 25 ms dřívější. ffmpeg 9.1 nainstalován přes winget. Autor
+  zvolil 96 kb/s (doklad v R96).
+- **Zveřejnění nahrávky.** Vydání `prezentace-audio` vzniklo s `--latest=false`, protože odkazy
+  tutora `releases/latest/download/…` musí dál vést na `tutor-v0.4.3`. Do vydání je nahraná
+  `kapitola_10_korelace_Adam_96k.mp3`. Původní návod tuto volbu neuváděl; doplněna je
+  do [provozního návodu](../docs/provoz/prezentace-s-vykladem.md).
+- **Nové skripty a soubory:**
+  - `scripts/prezentace-snimky.ps1`: export 55 snímků do
+    `assets/prezentace/kapitola_10/` (PNG 1600 × 900 px, celkem 4,6 MB);
+  - `scripts/prezentace-prehravac.cjs`: generátor stránky
+    [quarto/prezentace_10.qmd](prezentace_10.qmd);
+  - `assets/prezentace/prehravac.js` a styly v `assets/styles.css`: přehrávač;
+  - `scripts/check-prehravac.cjs`: kontrola přehrávače.
+- **Úpravy existujících souborů:**
+  - nová část „Prezentace s výkladem“ v `_quarto.yml`, mezi zdroje přidán doprovodný sešit
+    cvičení;
+  - `assets/sidebar-collapse.js`: nová část je v nabídce sbalená;
+  - `check-html.cjs`: pět skupin nabídky a zobrazení skrytého snímku před rozbalením řešení;
+  - krok `check-prehravac.cjs` v CI (bez MP3 ověří vše kromě přehrávání).
+- **Vlastnosti stránky:**
+  - snímky 1–47 mají zvukový výklad, procvičování 48–55 je bez zvuku a s řešeními ve sbalených
+    blocích;
+  - organizační pokyny z poznámek jsou vynechané;
+  - poznámky stojí vedle snímku, pokud je přehrávač široký aspoň 880 px; jinak jsou pod ním.
+- **Úpravy během kontrol:**
+  - WebKit při odmítnutém požadavku (HTTP 403) nehlásí chybu a nahrávka se zasekne. Přehrávač
+    proto obnoví zdroj i po 8 s bez postupu a během posunu drží cílovou pozici.
+  - Výběr snímku v osnově přetékal ve WebKitu na mobilu, proto ho nově ořezává popisek.
+  - Obnova zdroje vracela rychlost přehrávání na výchozí; zvolená rychlost se proto nastavuje
+    i jako výchozí.
+  - WebKit načítá nahrávku hned po otevření stránky (nedodrží `preload="none"`). Bez
+    nahrávky proto chybu načtení ohlásí ihned. Testovací server v takovém případě vrací 404
+    a kontrola počká na přepnutí snímku po změně `#snimek-NN`.
+
+**Kontroly:**
+
+- PPTX i DOCX se otevřou v PowerPointu a ve Wordu (Word: 14 stran). Snímek 33 a strana poznámek
+  se snímkem 36 jsem vizuálně zkontroloval.
+- Generátor ověřil obrázky proti PPTX, shodu 55 titulků v PPTX a DOCX a časy 47 snímků.
+  Změněný titulek snímku 33 proti nahrávce ohlásil. `--kontrola` potvrdila, že uložená stránka
+  odpovídá zdrojům.
+- `node scripts/check-prehravac.cjs --kapitola 10 --prohlizece chromium,webkit` s místní
+  96kb/s verzí prošel v Chromiu i WebKitu. Ověřil:
+  - synchronizaci, tlačítka, osnovu, posun o 10 s, rychlost a klávesnici;
+  - procvičování a událost `prez-zobraz`;
+  - konec nahrávky a obnovu po HTTP 403;
+  - uloženou pozici a `#snimek-07`;
+  - rozložení vedle sebe při 1440 px a pod sebou při 375 px bez přetečení.
+
+  Bez místní MP3 kontrola prošla v obou prohlížečích také (v CI běží v Chromiu). Úplná
+  kontrola s nahrávkou prošla po posledních úpravách dvakrát po sobě.
+- Rozložení jsem prohlédl v náhledu při 1024, 1440 a 375 px.
+- Celá kniha je vykreslená s R 4.5.1 bez varování; stránka přehrávače byla po posledních
+  úpravách vykreslena znovu.
+- `check-html.cjs` prošel: 38 stránek, 289 řešení, bez chyb.
+- `check-doc-maps.cjs` prošel bez chyb.
+- **Nahrávka ve vydání:**
+  - `gh release view --json tagName` po založení vydání i po nahrání vrací `tutor-v0.4.3`;
+  - soubor stažený z vydání má stejný SHA-256 jako manifest;
+  - GitHub přesměruje na podepsanou adresu, vrátí `application/octet-stream` a na dotaz
+    na rozsah odpoví HTTP 206;
+  - `check-prehravac.cjs --github` prošel v Chromiu i WebKitu;
+  - v náhledu aplikace se z vydání přehrával výklad snímku 14.
+
+  Vypršení podepsané adresy ověřuje jen místní varianta kontroly (s volbou `--github` ji nelze
+  vyvolat).
+
+**Úpravy po připomínkách autora** (doklad v
+[upřesnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-upresneni-2026-12-16)):
+
+- **Rozložení.** Přehrávač přetékal až k pravému okraji okna (`column-screen-inset-right`),
+  takže stránka nebyla na středu. Stránka má nově v hlavičce `grid: body-width: 1200px`
+  (Quarto pro ni sestaví vlastní styly, ostatní stránky se nemění) a přehrávač zůstává
+  v hlavním sloupci. Úvodní text drží šířku 47rem. Na celé obrazovce se šířka obsahu řídí
+  výškou okna, aby se snímek vešel celý (při 2000 × 1130 px má snímek 1227 × 691 px,
+  dříve asi 670 px na šířku).
+- **Otázky k zamyšlení.** Generátor rozdělí 41 odrážek „Otázka k zamyšlení“ na otázku
+  a odpověď skrytou v `<details>` „Zobrazit odpověď“ (funguje i bez JavaScriptu). Tvar,
+  který nejde rozdělit, generátor odmítne.
+- **Rychlost.** Místo nabídky šesti hodnot je posuvník 0,75–2× s krokem 0,05 a údajem
+  o rychlosti.
+- **Nahrávka bez oznámení snímků.** Nový skript `scripts/prezentace-web-audio.cjs` vytváří
+  webovou verzi z originálu: vystřihne 47 oznámení „Snímek …“ a na snímku 1 i větu
+  „Otevřete si prezentaci … postupujte podle čísel snímků.“, celkem 83,5 s. Nahrávka má
+  nově 33:47 a 24,3 MB. Časy snímků přepočítá do manifestu (`web_audio.chapter_starts`)
+  i do značek kapitol. Volba `--web-audio` generátoru stránky tím zanikla.
+  - **Nepřesné časy snímků v manifestu.** Pocházejí z časování slov a v každé ze tří částí
+    syntézy se posouvají: skutečný nástup oznámení je až o 0,35 s dřív a čas může padnout
+    doprostřed slova „Snímek“. Skript proto nástup hledá zpětně k nejbližší pauze.
+  - **Spoje částí syntézy.** Na začátku druhé a třetí části (snímky 20 a 35) je před
+    oznámením jen asi 0,16 s ticha a cvaknutí. Záblesky kratší než 30 ms skript bere jako
+    ticho a pauzu na přechodu snímků doplní z pauzy za oznámením na nejméně 0,6 s
+    (výsledek 0,53–1,06 s, medián 0,60 s; 0,09 s na úplném začátku nahrávky).
+  - **Snímek 28.** Za „Snímek dvacet osm.“ hlas zastavil jen na 0,18 s a oznámení splynulo
+    s výkladem. Skript ho rozdělil v pauze, po které délka nejlépe odpovídá odhadu.
+- **Přehrávač ve WebKitu.** Při odmítnutém požadavku (403) WebKit posun někdy tiše zruší
+  a hraje dál ze staré pozice (při kontrole jednou ze dvou běhů). Přehrávač nově ověří,
+  že vlastní posun skončil v cíli, jinak obnoví zdroj a posune se znovu. Posun zvenčí
+  (ovládání systému, klávesy médií) nehlídá. První verze kontroly ho omylem vracela,
+  což odhalil krok testu s přímým posunem.
+- **Sdílená kontrola webu.** `check-html.cjs` vyžaduje hlavní sloupec uprostřed okna. Stránka
+  s přehrávačem nemá pravý sloupec obsahu, proto se u ní ověřuje, že na středu je dvojice
+  nabídka + hlavní sloupec (mezera vpravo je navíc jen o okraj sloupce, 25 px). Při šířkách
+  1200–1440 px je hlavní sloupec užší než 1200 px a mezery jsou 26 a 51 px.
+
+**Kontroly úprav:**
+
+- Délka každého vystřiženého úseku odpovídá odhadu z počtu slabik a tempa řeči snímku.
+  Oznámení čte hlas 1,30× pomaleji než výklad; po tomto přepočtu je poměr 0,73–1,24. Věta
+  ze snímku 1 trvá 5,53 s při odhadu 6,21 s.
+- Nezávislá spektrální kontrola (24 pásem, DTW, šablona z jednoho oznámení): všech 47
+  vystřižených úseků začíná stejným slovem (vzdálenost 0–2,52). Žádný ponechaný začátek
+  výkladu mu neodpovídá (4,06–6,85).
+- Výsledek zkontroloval sám skript: délka, mono, 47 značek kapitol, součet střihů a že každý
+  střih leží v tichu pod −70 dBFS.
+- Celá kniha vykreslená znovu bez varování. `check-html.cjs` prošel: 38 stránek, bez chyb.
+  `check-doc-maps.cjs` prošel a `--kontrola` generátoru také.
+- `check-prehravac.cjs` s upravenou nahrávkou prošel v Chromiu i WebKitu třikrát po sobě.
+  Nově ověřuje:
+  - skryté odpovědi u všech otázek k zamyšlení; rozbalení kliknutím a mezerníkem, který
+    přitom nespustí nahrávku;
+  - posuvník rychlosti (šipka změní rychlost o 0,05, ne snímek) a zachování rychlosti
+    po obnově zdroje;
+  - středění při šířce 2400 px.
+
+  Bez místní MP3 prošel v obou prohlížečích.
+- Celá obrazovka v Chromiu: snímek 1227 × 691 px při 2000 × 1130, 823 × 464 px při
+  1366 × 768, bez posouvání. Rozvržení jsem prohlédl v náhledu při 2000 px.
+
+**Omezení:**
+
+- WebKit pro Windows není Safari: chování na iPhonu a v Safari je neověřené.
+- Celou webovou verzi nahrávky jsem neposlouchal; ověřené jsou technické údaje (délka,
+  datový tok, značky kapitol) a přehrávání. Místa střihu jsou pro autora v ukázce
+  `tmp/prezentace-audio/kapitola_10_prechody.mp3` (47 přechodů, 4 min).
+- Kapitoly 1–9 se neporovnávaly.
+
+**Synchronizace snímků (2026-12-17, po připomínce autora):** autor při zkoušce stránky slyšel
+výklad předchozího snímku, když už byl zobrazen další.
+
+- **Příčina:** stránka přehrává soubor ze vydání `prezentace-audio`, kde je dosud předchozí
+  verze s oznámeními snímků (2110,56 s). Časy snímků na stránce platí pro upravenou verzi
+  (2027,03 s). Se starou verzí se proto každý snímek zobrazí dřív: snímek 2 o 7,6 s,
+  snímek 10 o 18,4 s, snímek 30 o 50,3 s a snímek 47 o 81,9 s. Délku přehrávaného souboru
+  jsem ověřil v náhledu stránky.
+- **Ověření upravené verze:** soubor určený k nahrání (SHA-256 `0372290d…`) jsem dekódoval
+  a u každé změny snímku 2–47 vyhledal vzájemnou korelací, odkud pochází zvuk 2,5 s před
+  časem snímku a 2,5 s po něm. Před změnou je to vždy konec výkladu před oznámením
+  „Snímek N“ v originále, po změně výklad hned za ním, s odchylkou pod 1 ms (korelace aspoň
+  0,996). Výklad předchozího snímku končí 0,16–1,03 s před změnou snímku (medián 0,45 s),
+  nový začne 0,03–0,44 s po ní (medián 0,14 s).
+- **Pojistka v přehrávači:** liší-li se délka načtené nahrávky od délky, pro kterou je stránka
+  vytvořena, o víc než 2 s, přehrávač zobrazí varování, že se snímky nemusí přepínat současně
+  s výkladem. `check-prehravac.cjs` ověřuje shodu délky (s `--github` tedy verzi ve vydání)
+  a zobrazení varování u stránky s jinou délkou.
+- **Kontroly:** `check-prehravac.cjs` s místní nahrávkou prošel v Chromiu i WebKitu.
+  S `--github` podle očekávání selže na délce 2110,56 s místo 2027,03 s, dokud se upravená
+  verze nenahraje. Varování jsem prohlédl v náhledu se starou nahrávkou z vydání.
+- **Zveřejnění (2026-12-17, pokyn autora „Nahrát“):** upravená verze nahrazuje ve vydání
+  `prezentace-audio` předchozí (`gh release upload … --clobber`). Stažený soubor má
+  SHA-256 `0372290d…` a 24 332 295 B, požadavek na rozsah vrací 206 a nejnovějším vydáním
+  zůstává `tutor-v0.4.3`. `check-prehravac.cjs --github` prošel v Chromiu i WebKitu.
+
+<a id="tutor-0-4-3"></a>
+
+## 2026-12-16 — AI tutoři 0.4.3: aktuální kapitoly 1–10 bez kapitol 11 a 12
+
+Na pokyn autora připraveny nové verze tutorů po drobných úpravách kapitol. Kapitoly 11 a 12 se podle
+[R95](../docs/rozhodnuti/ai-tutor.md#r95-tutor-bez-kapitol-11-12) nepřibalují. Větev `codex/infrastructure`
+založená znovu z `origin/main` po sloučení PR #274.
+
+**Provedeno:**
+
+- `scripts/tutor/common.cjs`: seznam `webOnlyChapters` (kapitoly 11 a 12) vyřadí kapitoly z přibalených a pojistka
+  hlídá, že v `_quarto.yml` existují. `check-tutor.cjs` ověřuje, že jen na webu zůstávají právě tyto kapitoly.
+  Podpora kapitol „jen na webu“ z verzí 0.3.x zůstala beze změny.
+- Katalog: řádek nepřibalené kapitoly zní „Kapitola na webu; úplný text v balíčku není“ místo „Webový výklad; v balíčku
+  pouze hesla přehledů“, protože kapitola 12 hesla nemá. `INDEX.md` nově žádá uvést adresu z katalogu a obsah
+  nepřibalené kapitoly nevydávat za přečtený text. README pluginu pro ChatGPT místo „nejsou součástí této verze“
+  (naznačovalo pozdější zařazení) uvádí „Úplné kapitoly 11 a 12 nejsou přibalené; najdeš je ve webové učebnici“.
+- Verze 0.4.3 v obou manifestech. Stránka [AI tutor: stažení a instalace](ai_tutor.qmd#sec-ai-tutor-nabidka) místo
+  „všech deseti kapitol“ uvádí kapitoly 1–10 a odkazuje na kapitoly 11 a 12. Upraveny také README zdroje pluginu,
+  [provozní návod](../docs/provoz/ai-tutor.md#export-ai-tutora) (včetně zastaralého popisu `KAPITOLY.json` ve schématu 2),
+  karty kapitol 11 a 12 a [testovací scénáře](../scripts/tutor/smoke-prompts.md) (katalog dvanácti kapitol, dotaz
+  na nepřibalenou kapitolu).
+- Balíčky oproti 0.4.2 obsahují úpravy kapitol 1, 2, 5, 6, 8, 9 a 10, úvodu, slovníčku a značení z 2026-12-01 až
+  2026-12-16, mimo jiné efekt podlahy a stropu (kap. 2), interval pro *d* bez předpokladu shodných rozptylů (kap. 8),
+  co testuje permutační test (kap. 10) a popisek tabulky 1.4.
+
+**Kontroly:** první export z `ed1cfa9` znovu vytvořil obrázky a data všech deseti kapitol (R 4.5.1, Quarto 1.10.19,
+Node.js 24.21.0). Po úpravě znění README proběhl druhý export z `2838d66` s `--skip-figures`; ten je kandidátem
+(`source_dirty: false`). `check-tutor.cjs` prošel: 10 přibalených kapitol, katalog 12 kapitol, 10 plánů,
+152 obrázků (126 s daty), 1 528 rozsahů řádků, 4 148 odkazů, 134 řešení a 552 hesel přehledů. Archivy: ChatGPT
+49 souborů (1,6 MB), Claude 197 (9,2 MB), Gemini 45, jen `.md` a `.txt` (0,8 MB). V žádném není soubor kapitol 11
+a 12; odkazy na ně z úvodu, slovníčku a katalogu vedou na web. Vzorkem ověřeny nové pasáže kapitol 2, 8 a 10
+a popisek tabulky 1.4. Suchý běh `release-tutor.cjs` připravil `tmp/tutor-release-0.4.3/` se SHA-256 shodnými
+s `ai-tutor/overeni.json`. `check-doc-maps.cjs` bez chyb. Stránka `ai_tutor` vykreslena; odstavec a oba odkazy
+zkontrolovány ve vykresleném HTML.
+
+**Zjištění:** místní archivy `ai-tutor/*/…-0.4.2.zip` nejsou vydané soubory. Přepsal je neodeslaný zkušební export
+s kapitolou 11 z 2026-12-07 (archiv pro Claude měl 294 souborů a 20,8 MB); vydaná verze 0.4.2 je jen na GitHubu.
+Archiv pro Claude 0.4.3 má 9,2 MB, podobně jako 0.4.1 (8,5 MB), kdežto vydaný 0.4.2 jen 4,9 MB. Příčinu rozdílu
+jsem bez stažení vydaného archivu neověřoval.
+
+**Omezení:** přijetí archivů klienty a chování podle [podmínek vydání](../docs/AITUTORS.md#podminky-vydani)
+1, 2, 4, 5 a 6 ověří autor; bod 3 odpadá, žádná kapitola nepřibyla. Koncept vydání nevznikl a nic se nenahrálo.
+Celá kniha ani `check-html.cjs` se nespouštěly, protože se změnil jen jeden odstavec stránky.
+
+**Testy a koncept vydání (doplněno téhož dne):** autor sdělil „Testy prošly, vytvoř koncept vydání“; průběh testů
+v klientech (platformy, modely, scénáře) v tomto záznamu není. Po sloučení PR #275 vytvořil
+`release-tutor.cjs --draft` koncept `tutor-v0.4.3` s cílem `2838d66` (revize exportu). Tři přílohy mají na GitHubu
+stejné SHA-256 jako `ai-tutor/overeni.json`. Zveřejnění, ověření odkazů `releases/latest/download/` a nahrání nové
+verze do pluginu ChatGPT zbývají podle [provozního návodu](../docs/provoz/ai-tutor.md#vydani-ai-tutora-na-githubu).
+
+**Zveřejnění a nahrání (doplněno téhož dne):** na pokyn autora („Můžeš nové vydání tutorů zveřejnit?“) bylo vydání
+`tutor-v0.4.3` zveřejněno (2026-12-16 20:14 UTC) a označeno jako nejnovější; štítek ukazuje na `2838d66`. Soubory
+stažené ze tří stálých odkazů `releases/latest/download/` mají stejné SHA-256 jako `ai-tutor/overeni.json`. Autor
+poté sdělil, že novou verzi nahrál do existujícího pluginu ChatGPT; stav pluginu po nahrání jsem neověřoval.
+
+<a id="pdf-ucebnice-2026-12-16"></a>
+
+## 2026-12-16 — PDF celé učebnice s kapitolami 11 a 12: kontrola sazby a opravy
+
+Na pokyn autora připraveno nové PDF celé knihy k vydání podle
+[R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-pdf-cele-ucebnice). Poprvé obsahuje kapitoly 11 a 12.
+Má 643 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
+opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
+
+**Vydání:** Na pokyn autora („Můžeš tedy připravit vydání nové pdf verze učebnice?“) bylo PDF téhož dne nahráno do vydání `ucebnice-pdf` (`gh release upload --clobber`, poznámky s `--latest=false`). Zdrojem je `main` po sloučení PR #274 (`fb72af8`); pozdější commit `ed1cfa9` mění jen AI tutora, který v PDF není. Ověřeno: soubor stažený ze stálé adresy z úvodu knihy se shoduje s místním PDF (SHA-256) a nejnovějším vydáním repozitáře zůstává vydání tutora (`tutor-v0.4.2`).
+
+**Opravy převodu a sazby (jen PDF):**
+
+- `render-book-pdf.ps1` pro PDF přepisuje větu o nápovědě v úvodu kapitoly 12. Hledal však znění platné před úpravou téhož dne, a export se proto zastavil. Náhrada nyní odpovídá novému znění.
+- Odkazy „Zpět na zadání“ v kapitolách 3–11 (116 odkazů) mířily na jmenné cíle s diakritikou, které MuPDF (např. SumatraPDF) nenajde. Nadpis cvičení proto v PDF dostane identifikátor `pdf-kNN-exercise-N`.
+- V přehledu značení zůstaly dva vzorce se znakem `<` jako surový TeX ($H_1{:}\ \mathrm{μ}<50$ a vzorec testu ekvivalence). Převod nyní escapuje `<`, který neotevírá značku.
+- V přehledu značení a v přehledu funkcí Excelu bylo všech pět sloupců stejně širokých. Příčinou je `table-style.lua`, který podle [R78](../docs/rozhodnuti/spolecne-konvence.md#r78-zalamovani-vzorcu) ruší šířky tabulek se vzorci. Vzorce proto přetékaly do sloupců Alternativy a Výklad a ve více než 20 řádcích překrývaly jejich text. Oba přehledy nyní nesou třídu `keep-widths` a upravené šířky; jde o odchylku od automatických šířek podle R78, jen pro přehledy v PDF. Dlouhý vzorec Excelu se v nich může zalomit také za středníkem nebo `&`. Prázdný box mezi částmi nepřidává do kopírovaného textu žádný znak, na rozdíl od zkoušeného zero-width space. Varianta se samostatnými boxy kolem částí byla zamítnuta, protože u části širší než sloupec měnila pořadí čtení.
+- Popisek 13 tabulek zůstával sám dole na straně a tabulka začínala až na další (např. tab. 2.6, 4.2, 5.4, 6.2, 9.1, 11.2). Popisek je nyní `sticky`. Tabulky nižší než 9 cm se nedělí; dříve se dělily i po jediném řádku (např. tab. 2.9, 3.1, 3.10, 6.20, 9.6).
+- Typst četl „1. “ na začátku nadpisu nebo buňky tabulky jako číslovaný seznam. Týkalo se to 526 nadpisů cvičení a otázek a 7 buněk, např. „1. kvartil“ v tabulce 12.1 s převislým odsazením. `typography.lua` tečku escapuje a nově také váže číslo se znakem % a součin typu 2 × 2 (dříve se lámalo „95 / %“).
+- Quarto čte ID bloku jako typ a označení křížového odkazu. U připomínky `rozsireni-rozptyl-rozdilu` v kapitole 10 proto při převodu do PDF varovalo o neznámém typu a kotvu zahodilo; na webu varování nevzniká. `book.lua` takové ID přesouvá na obalový blok, takže kotva zůstane a varování zmizí.
+- Nadpisy se nedělí; název kapitoly 9 se dělil „souvi-/slosti“. Tabulka 11.14 má šířky sloupců pro PDF, protože vzorec poměru šancí přesahoval okraj o 7 pt. Nepojmenovaný první sloupec s čísly značek v tabulkách kapitoly 11 zabíral čtvrtinu šířky; nyní má 6 %.
+- Dělené tabulky (na pokyn autora, doplněno téhož dne):
+  - Na poslední straně zůstával jediný řádek u tabulek 6.10, 6.24, 9.8, 10.2 a u slovníčku a přehledu značení. Na první straně zůstával jediný řádek u tabulek 7.5, 11.8 a 11.17. Nyní drží první dva a poslední dva řádky těla pohromadě prázdná nedělitelná buňka přes ně v přidaném sloupci nulové šířky (`pdf-table` v `layout.typ`).
+  - Poznámka byla samostatný blok za tabulkou a mohla přejít na další stranu bez ní. `book.lua` ji nyní předá spolu s tabulkou funkci `pdf-noted-table`. Tabulka s poznámkou nižší než 9 cm se nedělí. U vyšší je poznámka posledním řádkem tabulky, drží s posledními dvěma řádky a je široká jako tabulka.
+  - Pod záhlavím opakovaným na další straně byla jen slabá šedá linka místo silné (64 pokračovacích stran). Záhlaví nyní nese silnou linku samo.
+  - Typst uzavírá každý útržek dělené tabulky linkou, kterou tabulka končí. Útržek s poznámkou by proto zůstal otevřený a ostatní ne. Silnou závěrečnou linku proto nese horní okraj posledního řádku: poznámky, nebo prázdného řádku nulové výšky. Útržky na konci strany jsou tak jednotně otevřené.
+  - Úprava `layout.typ` se týká i PDF kapitol, tam ale jen silné linky pod opakovaným záhlavím. Vázání řádků a poznámky zapíná jen souhrnné PDF.
+- Volné místo na stranách (na pokyn autora, doplněno téhož dne; [doplnění R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-16)):
+  - Oddíl „Řešení cvičení“ už nezačíná na nové straně (`book.lua`, `chapter.lua`). Zmizela tím téměř prázdná strana na konci cvičení kapitoly 9 (dříve s. 361) a obdobné strany v kapitolách 2, 4, 7 a 11.
+  - Většinu ostatních mezer způsoboval obrázek, který se nevešel na konec strany a celý přešel na další. Obrázek nebo nedělená tabulka z běžného textu, která by nechala prázdné aspoň 4 cm, nyní přejde na začátek další strany a mezeru zaplní text za ní, nejvýše po další nadpis (`pdf-float` v `book-page.typ`). Na místě zůstávají bloky uvedené větou s dvojtečkou (56 ze 429), obsah cvičení, bloky uvnitř rámečků a na pokyn autora celá kapitola 11, kde snímky JASP provázejí postup krok za krokem (dřívější sestavení z nich přesunulo 35).
+  - Typst neumí volbu ustálit v jednom sestavení: každá závisí na předchozích a obrázek, který mezi průchody změní umístění, ztratí číslo. První pokus proto dal chybná čísla obrázků (např. několikrát „2.4“). Sazba nyní následuje zadaný výběr a `render-book-pdf.ps1` sází opakovaně, dokud se výběr nemění (7 kol, asi 2 min). Blok, který Typst umístí nad předcházející text na téže straně, se vrací do toku. Blok, jehož volba se přepne potřetí, zůstává na místě. Přesunuto 37 bloků, na místě zůstalo 8.
+  - Vyprázdnění čekajících obrázků v pravidle pro nadpis kapitoly (před zlomem strany) přesunulo umístění nadpisu, a tím všech 17 záložek kapitol v PDF, na předchozí stranu. Zjistila to kontrola záložek; před nadpisem kapitoly nyní vyprázdnění vkládá `book.lua`.
+
+**Opravy obsahu (projeví se i na webu):**
+
+- V přehledu značení bylo 15 indexů a symbolů zapsaných prostým textem s podtržítkem (n_j, x_i, p_j, φ_c aj.) a ve slovníčku vztah y_i = a + b x_i. Sousední buňky přitom symboly sázejí matematicky. Nyní jde o matematiku, ve slovníčku o `<em>` a `<sub>` jako ve zbytku slovníčku. Spolu s nimi se sjednotila i písmena ve stejných buňkách. Unicode `rᵩ`, které PDF sázelo náhradním písmem, je nyní $r_{\mathrm{φ}}$.
+- Na obrázku 9.10 byl titulek pravého panelu „Aproximace: chí-kvadrát rozdělení (1 st. volnosti)“ oříznutý okrajem obrázku, a to i na webu. Titulky obou panelů mají nyní `cex.main = 0.92`.
+- Poznámka pod tabulkou 12.1 nyní začíná „*Poznámka.*“ jako ostatní poznámky. Bez toho ji `check-rendered-pdf.py` nenajde.
+
+**Kontroly:** `check-book-pdf.cjs` (282 řešení, 70 nápověd, 1 136 cílů odkazů, 45 boxů rozšíření);
+`check-pdf-typography.cjs` s novými případy; `check-chapter-12.R`; `check-table-layout.cjs` (web, kód 0).
+`check-rendered-pdf.py` byl spuštěn jen pro knihu: 42 poznámek o velikosti 9 pt a šedé linky. Společný běh se zastavuje u starého místního PDF kapitoly 3.
+Vlastní kontroly PDF v PyMuPDF (skripty se neuchovávají):
+
+- znaky mimo sazební obrazec, kromě převislé interpunkce: 0;
+- znaky bez glyfu: 0;
+- surový TeX, Markdown a HTML: 0;
+- nevyřešené vnitřní odkazy: 0 ze 2 587;
+- popisky tabulek samotné na konci strany: 0;
+- překrývající se text: 0, kromě falešných nálezů u ohraničení odmocnin a složených závorek.
+
+Náhledy všech stran prvního sestavení (653 stran) prošli čtyři pomocní agenti a podezřelá místa ověřili ve 110 dpi. Po opravách byly vizuálně
+zkontrolovány změněné strany, tj. přehledy, tabulky přesunuté celé na další stranu a obrázek 9.10. Stránky přehledů a kapitoly 12 byly vykresleny pro web a matematika v opravených buňkách ověřena.
+
+Po úpravě dělených tabulek bylo PDF sestaveno znovu (650 stran). Všechny uvedené kontroly prošly se stejným výsledkem.
+Kontrola linek tabulek v PyMuPDF hledá útržky tabulek a jejich návaznost přes stranu. Výsledek:
+
+| Nález | Předchozí sestavení | Nové sestavení |
+|---|---|---|
+| Dělených tabulek | 21 | 20 |
+| Jediný řádek na poslední straně | 6 | 0 |
+| Jediný řádek na první straně | 3 | 0 |
+| Slabá linka pod opakovaným záhlavím | 64 | 0 |
+| Poznámka mimo stranu konce tabulky | 0 | 0 |
+
+V předchozím sestavení byla odtržená poznámka nulová jen náhodou. Před úpravou proto proběhl zátěžový test v Typstu: 90 tabulek začínajících po 9 pt níže na straně. Dosavadní sazba v něm dala 4 osamocené poslední řádky, 4 osamocené první řádky a 3 odtržené poznámky, nová žádné. Vizuálně byly zkontrolovány strany tabulek 1.1, 6.10, 7.5, 9.3, 9.8, 10.2, 11.8, 11.17 a 12.1 a konce slovníčku a přehledu značení.
+
+**Volné místo na stranách** (porovnání se sestavením o 650 stranách, strany párované podle textu na konci strany a na začátku další):
+
+- Stran s více než 30 % prázdné sazební plochy je 40 místo 50; průměrně prázdných 7,8 % místo 9,0 %. Kniha má o 7 stran méně.
+- Strany, které autor uvedl (čísla předchozího sestavení, prázdná plocha před → po): 83 (67 → 1 %), 126 (31 → 4 %), 134 (32 → 1 %), 138 (34 → 1 %), 158 (22 → 0 %), 249 (42 → 12 %), 361 (86 → 4 %), 67 (28 → 14 %), 71 (29 → 14 %), 372 (36 → 23 %).
+- Beze změny nebo s malým zlepšením: 102 (53 → 46 %, obr. 3.17), 123 (48 → 37 %, obr. 4.5), 376 (63 → 38 %, obr. 10.8) a 392 (28 → 27 %, obr. 10.16). Typst tyto obrázky při přesunu umístil nad text na téže straně, a proto zůstávají v toku. Strana 341 (33 %): tabulku 9.9 uvádí věta s dvojtečkou. Strany 551 a 554 (32 a 56 %): otázky kapitoly 12 s obrázkem se nedělí.
+
+Po úpravě bylo PDF sestaveno celé znovu. Všechny výše uvedené kontroly prošly se stejným výsledkem (dělené tabulky: 0 osamocených řádků, 0 odtržených poznámek; 42 poznámek o 9 pt). Typst při sazbě nehlásí žádné varování. Kontrola přes `typst eval` ukázala, že všech 37 přesunutých bloků leží na začátku strany následující po jejich místě v textu. Čísla obrázků a tabulek se shodují s předchozím sestavením (262 popisků obrázků ve stejném pořadí). Všech 1 084 záložek PDF (17 kapitol, 167 oddílů, 900 pododdílů) vede na stranu se svým nadpisem. Vizuálně byly zkontrolovány strany 83–84, 244–245, 354–355 a 411–412.
+
+**Omezení a neřešené nálezy:**
+
+- Výřez snímku na obrázku 11.30 zasahuje do popisku osy „Theoretical quantiles“. Oprava vyžaduje nový snímek z JASP.
+- Přesunutý obrázek stojí za textem, který na něj odkazuje, někdy až na další straně (např. obr. 7.1 na s. 245 k textu na s. 244).
+- Přeuspořádání otázek kapitoly 12 (s. 551 a 554) by změnilo i web a zlomy se posunou s každou úpravou textu před nimi; odloženo k finální sazbě.
+- PDF kapitol se zlomem před řešeními (`chapter.lua`) nebyla sestavena; změna je jen odebrání jednoho bloku.
+- Vázání řádků a poznámky potřebuje tabulku bez sloučených buněk; v knize žádná tabulka sloučené buňky nemá. Tabulka se sloučenými buňkami by se dělila jako dosud.
+- Některé zarovnané řádky končí o 2–3 mm dříve. Velké snímky výstupu JASP (obr. 11.28, 11.43, 11.53, 11.58) mají v tisku drobné písmo.
+- PDF jednotlivých kapitol se znovu nesestavovala. Změny ve `layout.typ` a `typography.lua` se jich týkají. Ověřil je jen převodní test `check-pdf-typography.cjs` a překlad vzorového dokumentu s rozvržením kapitol v Typstu.
+
+<a id="hypoteza-permutace-2026-12-16"></a>
+
+## 2026-12-16 — Kapitola 10: co testuje permutační test a na co je citlivý
+
+Na podnět autora přepsán začátek pododdílu
+[Jakou hypotézu permutační test testuje](kapitola_10.qmd#sec-hypoteza-permutace); znění autor schválil.
+
+- **Opravená chyba:** věta, že hodnoty smíme přeskupovat jen u nezávislých proměnných, vydávala nulovou
+  hypotézu za podmínku použití testu. Nezávislost se pro výpočet jen předpokládá; přeskupení ukazuje, jak by
+  koeficient kolísal, kdyby platila.
+- **Odstraněné napětí:** text nyní odlišuje, že nulovou hypotézu (nezávislost) určuje přeskupování, kdežto
+  citlivost testu zvolený koeficient.
+- **Citace:** Wilcox (s. 275) píše o porovnání dvou skupin, u korelace jde o obdobu; citace to nově uvádí.
+
+Nové pojmy ani značení nevznikly; slovníček, Shrnutí a cvičení beze změny. Větev `codex/chapter-10`.
+
+**Kontroly:** kapitola 10 vykreslena s R 4.5.1, text, odkazy a citace pododdílu ověřeny ve vykresleném HTML, při šířce 375 px
+se text pododdílu vejde do stránky; `check-doc-maps.cjs` bez chyb. Orientační simulace pro *r*<sub>s</sub> (R, seed 1, α = 0,05,
+10 000 výběrů, *n* = 30, 100, 300; skript se neuchovává): podíl zamítnutí za nezávislosti 5 %, u monotónního vztahu
+66 %, 99,5 % a 100 %, u silného obráceného U 13–14 % bez ohledu na *n*. Text simulaci neuvádí.
+
+**Omezení:** PDF, balíček AI tutora ani prezentace se neupravovaly a neověřovaly.
+
+<a id="podlaha-strop-2026-12-16"></a>
+
+## 2026-12-16 — Kapitola 2: kdy zešikmení není efektem podlahy či stropu
+
+Na podnět autora rozšířen odstavec za obrázkem `fig-podlaha-strop` v oddílu
+[Hranice měření](kapitola_02.qmd#sec-podlaha-strop). Místo holého konstatování, že ne každé zešikmení
+vzniká efektem podlahy či stropu, uvádí text kritérium (lidé se stejným krajním výsledkem by se
+citlivějším nástrojem dále odlišili), dva kontrastní případy skutečně nesouměrného jevu (počet záchvatů
+paniky s hranicí danou proměnnou; doba úlohy bez hromadění na krajní hodnotě) a závislost posouzení na
+výzkumné otázce. Nové pojmy ani značení nevznikly; slovníček a Shrnutí beze změny. Větev `codex/chapter-02`.
+
+**Kontroly:** kapitola 2 vykreslena s R 4.5.1, oddíl prohlédnut ve vykresleném HTML i při šířce 375 px
+(bez vodorovného přetékání); `check-chapter-02.R` a `check-doc-maps.cjs` bez chyb.
+
+**Omezení:** odlišení od nesouměrného jevu se samostatně neprocvičuje; PDF se neověřovalo.
+
+<a id="kapitola-12-doplneni-2026-12-15"></a>
+
+## 2026-12-15 — Kapitola 12: šest nových dvojic otázek a starší testové otázky v mapě zdrojů
+
+Doplnění [kapitoly 12](kapitola_12.qmd) podle [doplnění R94](../docs/rozhodnuti/kapitola-12.md#r94-doplneni-2026-12-15), týž PR #268.
+
+**Provedeno:**
+
+- Soubor `starsi_testy.txt` zmapován jako [C10](../docs/zdroje/C10-starsi-testy.md#c10). Karta uvádí témata podle řádků a nálezy (mimo jiné chybný klíč u stupňů volnosti tabulky R × S a dvě platné možnosti u otázky o normálním rozdělení); znění otázek nepřebírá.
+- Šest nových dvojic (+12 otázek, celkem 126): kap. 1 úroveň měření při kategorii spojující oba okraje (6, 12); kap. 3 průměr pod mediánem při chvostu vpravo, medián a mezikvartilové rozpětí dvou skupin (27, 34); kap. 5 nezávislost jevů z tabulky (50, 56); kap. 6 chyby I. a II. druhu podle skutečného stavu (64, 72); kap. 10 popis vztahu v bodovém grafu, interval pro *r*, odhad *r* ze čtyř grafů a analýza jen s pořadím (117, 118, 125, 126). Ostatní otázky se přečíslovaly včetně ID; čísla v záznamu níže platí před přečíslováním (46 → 51, 53 → 59, 69 → 77, 81 → 89).
+- Tabulka vztahů má nový řádek o nezávislých jevech. Ze zadání otázek 77 a 89 zmizela věta o násobku směrodatné chyby, která prozrazovala postup; pravidlo „2 místo 1,96“ zůstává v úvodu kapitoly.
+- Grafy kreslí nový `scripts/kapitola_12.R` (modelová data, *r* nastavené přesně: −0,85 a 0,80, −0,40, 0, 0); skript je zapojen do `render-figures.R` a výstupy jsou v `.gitignore`.
+
+**Kontroly:** `check-chapter-12.R` (126 otázek, klíč, odkazy, délky možností, 184 přepočtených hodnot včetně *r* grafů a Fisherových intervalů); kapitola 12 vykreslena s R 4.5.1; `check-html.cjs` nad 37 stránkami (kliknutí na všech 315 možností, oba obrázky s textovou alternativou, matematika na 375 a 360 px); `check-table-layout.cjs`; `check-doc-maps.cjs`; zkušební PDF celé knihy a `check-book-pdf.cjs` (268 řešení, 63 nápověd), strany s obrázkovými otázkami prohlédnuty.
+
+**Nezávislé ověření nových otázek:** agent bez klíče vyřešil šest nových uzavřených otázek shodně s klíčem a jeho odpovědi na šest otevřených odpovídají řešením. Do jeho výpočtů ale nechtěně nahlédl úryvek řešení otázky 56 a); tu měl spočítanou předem. Z jeho připomínek vzešly úpravy: v otázce 72 jsou nová čísla (podíl falešných mezi významnými 36 % místo 6 %), v otázce 56 b) se ptá na příčinu, ne na časové pořadí, v otázce 6 jsou dokončené roky, v otázce 126 vyjmenované koeficienty a v otázce 125 kritérium směru. Druhý agent tipoval odpověď jen z podoby možností: u otázek 27, 50, 64 a 117 se správná možnost dala odvodit, protože ležela na průniku vlastností opakovaných v distraktorech; jejich možnosti byly přepsány. Třetí agent pak u nich nejprve tipoval jen z možností (trefil pouze 117) a poté je vyřešil shodně s klíčem. Podle jeho připomínek dostala otázka 50 v možnosti E nepravdivé tvrzení (dříve byla chybná jen příčinná vazba) a otázka 117 symetrické možnosti (těsný/slabý × lineární/monotónní) a zadání „různě často“; po této úpravě se tipování neopakovalo.
+
+**Omezení:** textová alternativa obou grafů tvar vztahu záměrně neprozrazuje, takže nevidomý student obrázkové otázky 117 a 125 nevyřeší. Tolerance ±0,15 pro odhad *r* není ověřena na studentech. Balíček AI tutora a vydané PDF se nesestavovaly.
+
+<a id="kapitola-12-2026-12-15"></a>
+
+## 2026-12-15 — Kapitola 12: procvičování před zápočtovým testem
+
+Nová [kapitola 12](kapitola_12.qmd) s 57 uzavřenými a 57 otevřenými otázkami ke kapitolám 1–10 podle
+[R94](../docs/rozhodnuti/kapitola-12.md#r94-procvicovani). Větev `codex/chapter-12` z `origin/main`.
+Obsah eviduje [karta kapitoly 12](../docs/kapitoly/12-procvicovani.md#mapa-kapitola-12), techniku
+[provozní návod](../docs/PROVOZ.md#procvicovani-12).
+
+**Provedeno:** otázky vznikly v deseti samostatných konverzacích, jedna na kapitolu, a poté se spojily
+a sjednotily (mimo jiné „skór“ místo střídání se „skóre“). Skript `assets/procvicovani.js` a styly dávají
+uzavřeným otázkám okamžitou zpětnou vazbu. `scripts/pdf/book.lua` tiskne nápovědu na začátku řešení a u této
+kapitoly mluví o otázkách místo cvičení; `render-book-pdf.ps1` počítá s kapitolou bez obrázků a nahrazuje
+v úvodu věty o klikání. Úvod knihy na kapitolu odkazuje.
+
+**Odchylka od schváleného plánu:** námět „výpovědi svědků“ pro kapitolu 9 nahradilo lhaní, protože svědek
+vystupuje ve cvičení kapitoly 5.
+
+**Nezávislé kontroly otázek:**
+
+- Agent bez klíče a řešení vyřešil všech 57 uzavřených otázek shodně s klíčem. Jiný agent vyřešil 57 otevřených
+  otázek před čtením řešení, také shodně. Z jejich připomínek vzešly úpravy zadání (otázky žádají právě to, co
+  řešení uvádí pod „Nesmí chybět“; test homogenity v otázkách 97 a 99; doplněná hladina významnosti).
+- Třetí agent tipoval odpověď jen z podoby možností bez zadání. Silné vodítko našel u 24 sad, nejčastěji
+  jedinou opatrnou možnost typu „…, ale …“. Po přepsání možností u 33 otázek je nový agent ohlásil u deseti;
+  z nich se ještě upravilo pět. Přepsané otázky vyřešil další agent bez klíče shodně ve všech 33 případech.
+  Číselně se vodítka po posledních úpravách znovu neměřila.
+
+**Kontroly:** `check-chapter-12.R` (struktura, klíč, odkazy na výklad, délky možností, přepočet 144 hodnot;
+záměrně změněné číslo zachytil); celá kniha vykreslena s R 4.5.1; `check-html.cjs` nad 37 stránkami včetně
+kliknutí na všech 285 možností, ovládání klávesnicí, šířky 375 px a stavu bez JavaScriptu; `check-doc-maps.cjs`;
+zkušební PDF celé knihy a `check-book-pdf.cjs` (256 řešení, 57 nápověd), vybrané strany prohlédnuty.
+Kmeny vyhrazených námětů se v kapitolách 1–11 nevyskytují.
+CI v PR #268 nejprve selhalo v `check-table-layout.cjs`: vzorec v řešení otázky 46 přetékal při šířce
+390 px, protože kontrola kapitoly 12 v `check-html.cjs` otevírala jen některá řešení. Dlouhé vzorce
+v otázkách 46 a 53 jsou rozdělené a `check-html.cjs` nově při 375 a 360 px otevře všechny nápovědy
+a řešení a hlídá přetékání matematiky.
+
+**Omezení:** otázky neověřovali studenti, jejich obtížnost a čas na vyplnění jsou odhad. PDF se nezveřejnilo.
+Balíček AI tutora se znovu nesestavoval; `check-tutor.cjs` proto nad dosavadním místním balíčkem hlásí 11 kapitol
+místo 12 až do příštího exportu. Vydané PDF na GitHubu kapitolu 12 neobsahuje.
+
+<a id="opravy-1-5-6-2026-12-15"></a>
+
+## 2026-12-15 — Kapitoly 1, 5 a 6: popisek tabulky a formátování
+
+Opravy nalezené při psaní otázek kapitoly 12; význam výkladu se nemění.
+
+- Kapitola 1: tabulka 1.4 je o zaznamenání věku, popisek však zněl „Různé způsoby měření odpočatosti“.
+  Nový popisek „Různé způsoby zaznamenání věku a jejich úroveň měření“.
+- Kapitoly 5 a 6: chybně vnořené hvězdičky se na webu zobrazovaly jako text („**z-skór hranice“,
+  „**z-skór průměru“, „z-test (z-test)**“). Popisky kroků jsou nyní celé kurzivou, nový pojem *z*-test
+  má obvyklou podobu „tučný termín (anglický ekvivalent kurzivou)“.
+- Kapitola 6, Shrnutí: „s využitím normálního modelem“ → „modelu“.
+
+**Kontroly:** kapitoly 1, 5 a 6 vykresleny s R 4.5.1 a opravená místa zkontrolována ve vykresleném HTML.
+Prohledání textu celého webu nenašlo jiné zobrazené dvojité hvězdičky (zbývající jsou značky
+statistické významnosti v kapitole 10). PDF se neověřovalo.
+
+<a id="voditka-5-a-10-2026-12-14"></a>
+
+## 2026-12-14 — Normální aproximace: vztah vodítek 5 a 10 (doplnění R68)
+
+Autor upozornil na nesoulad: kapitola 5 doporučuje pro normální aproximaci binomického rozdělení alespoň deset
+očekávaných úspěchů i neúspěchů, kapitola 9 a aplikace jednoho podílu pracují s pětkou a kapitola 9 ji nazývá
+„konzervativní“. Podle schváleného postupu ([doplnění R68](../docs/rozhodnuti/kapitola-09.md#r68-doplneni-2026-12-14))
+zůstávají obě hranice a text je výslovně propojuje. Větev `codex/cross-chapter` (nově z `origin/main`).
+
+**Provedeno:**
+
+- [Kapitola 9, Malé očekávané četnosti](kapitola_09.qmd#sec-male-cetnosti): „konzervativní“ upřesněno vůči dalším
+  doporučením pro tabulky. Nový blok „Připomenutí: podmínka normální aproximace z kapitoly 5“ vysvětluje, že
+  u dvou kategorií jde o tutéž aproximaci, že literatura používá obě hranice, proč kapitola 5 volí přísnější
+  a že mezi 5 a 10 je přibližná *p*-hodnota jen hrubá (0,0098 proti 0,017). U jednoho podílu proto dává
+  přednost přesnému testu.
+- [Kapitola 9, Jeden podíl třemi způsoby](kapitola_09.qmd#sec-tri-rozdeleni): věta, že příklad nesplňuje podmínku
+  deseti očekávaných úspěchů z kapitoly 5.
+- [Kapitola 5](kapitola_05.qmd#sec-aproximace-postup): k mírnější hranici 5 odkaz na její použití u testů
+  s četnostmi v kapitole 9.
+- Aplikace [Test jednoho podílu](app_jeden_podil.qmd) (text o podmínce ve výsledcích a „Co aplikace počítá“)
+  a [Test dvou podílů](app_dva_podily.qmd) (věta o pravidle bez slova „konzervativní“). Práh upozornění
+  ve výpočetních modulech (`assets/stat/`) se nemění.
+- Přehledy: řádek `vztah-normalni-aproximace` v [přehledu značení](znaceni.qmd) a heslo
+  `pojem-normalni-aproximace` ve [slovníčku](slovnicek.qmd) odkazují na hranici 5 v kapitole 9.
+- Evidence: karty kapitol [5](../docs/kapitoly/05-pravdepodobnost.md#mapa-kapitola-05) a
+  [9](../docs/kapitoly/09-podily-kategorialni-data.md#mapa-kapitola-09), registr rozhodnutí,
+  [karta Howella](../docs/zdroje/U01-howell.md#voditka-5-a-10-20261214) (s. 128 a 151–152 znovu přečteny
+  v textové extrakci).
+
+**Kontroly:** stránky `kapitola_05`, `kapitola_09`, `app_jeden_podil`, `app_dva_podily`, `znaceni`
+a `slovnicek` vykresleny Quartem 1.10.19 s R 4.5.1. S R-devel selhala předběžná kontrola písma grafů
+(STIX Two Math jako prázdné obdélníky); verze 4.5.1 prošla. `check-chapter-05.R` a `check-chapter-09.R`
+prošly, čísla se nemění. V prohlížeči (localhost) se zobrazuje nový blok se třemi funkčními odkazy
+a text o podmínce v obou aplikacích (výchozí data 7 z 8 s očekávanými četnostmi 4).
+`check-doc-maps.cjs` bez chyb; `check-html.cjs` nad 36 stránkami bez chyb (odkazy, řešení, přehledy,
+mobilní šířka 390 px). Didaktické čtení dotčených odstavců proběhlo jen interně: žádný nový pojem, věty do 35 slov.
+**Omezení:** celá kniha, PDF, balíček tutora ani prezentace se znovu nesestavovaly. Tutor převezme
+změnu při příštím exportu kapitol 5 a 9.
+
+<a id="jasp-grafy-2026-12-14"></a>
+
+## 2026-12-14 — Kapitola 11: popisky znaménka, sloupcový graf a bodový graf v Plot Builderu
+
+Podle [upřesnění R91](../docs/rozhodnuti/kapitola-11.md#r91-upresneni-2026-12-14) (návrh autora, odpovědi
+na otázky k rozsahu a k výkladu pásu kolem přímky) se kapitola 11 rozšířila takto:
+
+- **Popisky znaménka.** Vypočítaný sloupec `znamenko` má vzorec
+  `ifelse(bezny > kratky, "běžný > krátký", ifelse(bezny < kratky, "běžný < krátký", NA))`. Upraven výklad
+  `ifelse` v oddílu o vypočítaném sloupci, čtení výstupu binomického testu (JASP řadí kategorie abecedně, čte se
+  druhý řádek „běžný > krátký“: 11 z 12), oba snímky (`vypocet-znamenko`, `znamenko-vystup`), deklarace
+  v `scripts/jasp-datasety.py` a řešení `02_spanek_tiz_studenti_reseni.jasp` s výstupem `.html`
+  ([přehled dat](../docs/DATA.md#datasety-jasp)). JASP 0.99.0 ukládá chybějící hodnotu textového vypočítaného
+  sloupce jako prázdný řetězec; generátor ji nově čte jako chybějící údaj.
+- **Sloupcový graf řádkových podílů** (nový pododdíl `#sec-jasp-sloupcovy-graf`, pět snímků): Descriptive
+  Statistics s `rocnik`, Frequency plots se `strategie` v Separate frequencies a Conditional proportions, popisky
+  os přes Edit Image, čtení grafu. Nová část f) cvičení 5 (ženy a muži).
+- **Bodový graf v Plot Builderu** (nový povinný pododdíl `#sec-jasp-plot-builder`, šest snímků): body s výchozím
+  jitterem a průhledností, přímka Linear s pásem SE, popisky os; přímka jako odhad podmíněného průměru při
+  lineárním vztahu a pás jako nejistota polohy přímky. Nové cvičení 7 (stres a kvalita spánku); dosavadní
+  cvičení 7 je nyní cvičením 8. Výchozí hodnoty voleb jsou převzaty z `jaspPlotBuilder.qml` modulu
+  jaspDescriptives 0.99.0; rozsah posunu (svisle nejvýš 0,3, vodorovně nejvýš 0,1 jednotky) a stejná náhodná
+  čísla při každém překreslení jsou odvozeny z kódu funkcí `tidyplots` a `position_jitterdodge` (ggplot2)
+  dodaných s JASP, nikoli změřeny v grafu.
+- Doplněny úvodní seznam dovedností, tabulka 11.18 (sedm řádků s volbami grafů), osmá myšlenka shrnutí,
+  úvod cvičení, heslo **podmíněný průměr** ve [slovníčku](slovnicek.qmd) a [registru](../docs/SLOVNIK.md#kapitola-11),
+  [karta kapitoly](../docs/kapitoly/11-zaklady-jasp.md#mapa-kapitola-11), [osnova](../docs/OSNOVA.md) a
+  [přehled dat](../docs/DATA.md#datasety-jasp).
+- Snímky vznikly při ovládání JASP na pozadí, aby autor mohl počítač dál používat; skript
+  `scripts/jasp-pozadi.ps1` popisuje [provozní návod](../docs/PROVOZ.md#snimky-jasp). V řešení
+  `06_dotaznik_studentu` JASP při otevření okna Edit Image obnovil analýzu „Sloupcový graf“ uloženou bez stavu;
+  řešení bylo uloženo znovu, výstup `.html` se nezměnil. Zálohy původních řešení jsou jen ve scratchpadu relace.
+
+**Ověření 2026-12-14:**
+
+- `check-chapter-11.R` (nově: znaménkový test s novými kategoriemi, řádkové podíly obou sloupcových grafů,
+  38 z 40 a 26 z 30 různých dvojic hodnot, čtyři shodné dvojice stresu a spánku, hodnoty přímky 23,0 a 18,5
+  a meze pásu při úzkosti 25 z `lm` a `predict`) a `check-jasp.R` (nové pořadí řádků binomického testu) prošly
+  v R 4.5.1. `py -I scripts/jasp-datasety.py --check`: všech osm datasetů a řešení v pořádku.
+- `py -I scripts/kapitola_11-snimky.py --check`: 105 SVG odpovídá deklaracím; všech 13 nových a změněných SVG
+  prohlédnuto. Rozměry bodů, rámečků a čísel ve snímcích nejsou automaticky porovnány s rozhraním.
+- Vykresleny kapitola 11 a slovníček; `check-html.cjs` bez chyb (osm řešení kapitoly 11, 105 obrázků,
+  skrytí a rozbalení řešení, odkazy, mobil 390 px). Oba nové pododdíly prohlédnuty v šířce 1 360 a 390 px,
+  bez vodorovného přetékání. `check-doc-maps.cjs` bez chyb. Didaktická revize nových pododdílů a cvičení
+  očima začátečníka: upřesněna věta o tvaru souvislosti (slovo „pás“ se jinak objevovalo ve dvou významech).
+- Pro vykreslení musí být R 4.5.1 na začátku `PATH`: `pre-render` volá `Rscript` z `PATH` a na tomto počítači
+  tam bylo R 4.6.2, které vykreslování podle [kontroly písma](#kontrola-pisma-r-4-6) zastaví.
+
+**Neověřeno a omezení:** celá kniha znovu vykreslena nebyla (jen kapitola 11 a slovníček; zbytek `_book/`
+pochází z dřívějšího vykreslení). Přesný význam volby **Proportions** sloupcového grafu se z kódu modulu
+jednoznačně určit nepodařilo; text proto říká jen, že se podíly nepočítají zvlášť pro každou skupinu. Graf stresu
+a spánku z cvičení 7 je jen v řešení `08_…`, snímek z něj kapitola nemá; počty bodů v řešení vycházejí z dat.
+JASP v legendě sloupcového grafu zkracuje popisek „vysvětlování druhým“ (uvedeno v popisku obrázku). Podle
+pokynu autora se neupravil [postup živé ukázky](../presentations/kapitola_11/kapitola_11_ukazka_v_jasp.docx):
+uvádí dřívější popisky „kladné“ a „záporné“ a neobsahuje sloupcový graf ani Plot Builder. Balíček AI tutora
+a PDF kapitoly se nesestavovaly.
+
 ## 2026-12-13 — Kontrola seminárního projektu před odevzdáním
 
 [Samostatný dokument pro studenty](../presentations/seminarni_projekt/Kontrola_seminarniho_projektu_pred_odevzdanim.docx)
