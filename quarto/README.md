@@ -9,6 +9,54 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="pdf-ucebnice-2026-12-16"></a>
+
+## 2026-12-16 — PDF celé učebnice s kapitolami 11 a 12: kontrola sazby a opravy
+
+Na pokyn autora připraveno nové PDF celé knihy k vydání podle
+[R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-pdf-cele-ucebnice). Poprvé obsahuje kapitoly 11 a 12.
+Má 649 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
+opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
+
+**Opravy převodu a sazby (jen PDF):**
+
+- `render-book-pdf.ps1` pro PDF přepisuje větu o nápovědě v úvodu kapitoly 12. Hledal však znění platné před úpravou téhož dne, a export se proto zastavil. Náhrada nyní odpovídá novému znění.
+- Odkazy „Zpět na zadání“ v kapitolách 3–11 (116 odkazů) mířily na jmenné cíle s diakritikou, které MuPDF (např. SumatraPDF) nenajde. Nadpis cvičení proto v PDF dostane identifikátor `pdf-kNN-exercise-N`.
+- V přehledu značení zůstaly dva vzorce se znakem `<` jako surový TeX ($H_1{:}\ \mathrm{μ}<50$ a vzorec testu ekvivalence). Převod nyní escapuje `<`, který neotevírá značku.
+- V přehledu značení a v přehledu funkcí Excelu bylo všech pět sloupců stejně širokých. Příčinou je `table-style.lua`, který podle [R78](../docs/rozhodnuti/spolecne-konvence.md#r78-zalamovani-vzorcu) ruší šířky tabulek se vzorci. Vzorce proto přetékaly do sloupců Alternativy a Výklad a ve více než 20 řádcích překrývaly jejich text. Oba přehledy nyní nesou třídu `keep-widths` a upravené šířky; jde o odchylku od automatických šířek podle R78, jen pro přehledy v PDF. Dlouhý vzorec Excelu se v nich může zalomit také za středníkem nebo `&`. Prázdný box mezi částmi nepřidává do kopírovaného textu žádný znak, na rozdíl od zkoušeného zero-width space. Varianta se samostatnými boxy kolem částí byla zamítnuta, protože u části širší než sloupec měnila pořadí čtení.
+- Popisek 13 tabulek zůstával sám dole na straně a tabulka začínala až na další (např. tab. 2.6, 4.2, 5.4, 6.2, 9.1, 11.2). Popisek je nyní `sticky`. Tabulky nižší než 9 cm se nedělí; dříve se dělily i po jediném řádku (např. tab. 2.9, 3.1, 3.10, 6.20, 9.6).
+- Typst četl „1. “ na začátku nadpisu nebo buňky tabulky jako číslovaný seznam. Týkalo se to 526 nadpisů cvičení a otázek a 7 buněk, např. „1. kvartil“ v tabulce 12.1 s převislým odsazením. `typography.lua` tečku escapuje a nově také váže číslo se znakem % a součin typu 2 × 2 (dříve se lámalo „95 / %“).
+- Quarto čte ID bloku jako typ a označení křížového odkazu. U připomínky `rozsireni-rozptyl-rozdilu` v kapitole 10 proto při převodu do PDF varovalo o neznámém typu a kotvu zahodilo; na webu varování nevzniká. `book.lua` takové ID přesouvá na obalový blok, takže kotva zůstane a varování zmizí.
+- Nadpisy se nedělí; název kapitoly 9 se dělil „souvi-/slosti“. Tabulka 11.14 má šířky sloupců pro PDF, protože vzorec poměru šancí přesahoval okraj o 7 pt. Nepojmenovaný první sloupec s čísly značek v tabulkách kapitoly 11 zabíral čtvrtinu šířky; nyní má 6 %.
+
+**Opravy obsahu (projeví se i na webu):**
+
+- V přehledu značení bylo 15 indexů a symbolů zapsaných prostým textem s podtržítkem (n_j, x_i, p_j, φ_c aj.) a ve slovníčku vztah y_i = a + b x_i. Sousední buňky přitom symboly sázejí matematicky. Nyní jde o matematiku, ve slovníčku o `<em>` a `<sub>` jako ve zbytku slovníčku. Spolu s nimi se sjednotila i písmena ve stejných buňkách. Unicode `rᵩ`, které PDF sázelo náhradním písmem, je nyní $r_{\mathrm{φ}}$.
+- Na obrázku 9.10 byl titulek pravého panelu „Aproximace: chí-kvadrát rozdělení (1 st. volnosti)“ oříznutý okrajem obrázku, a to i na webu. Titulky obou panelů mají nyní `cex.main = 0.92`.
+- Poznámka pod tabulkou 12.1 nyní začíná „*Poznámka.*“ jako ostatní poznámky. Bez toho ji `check-rendered-pdf.py` nenajde.
+
+**Kontroly:** `check-book-pdf.cjs` (282 řešení, 70 nápověd, 1 136 cílů odkazů, 45 boxů rozšíření);
+`check-pdf-typography.cjs` s novými případy; `check-chapter-12.R`; `check-table-layout.cjs` (web, kód 0).
+`check-rendered-pdf.py` byl spuštěn jen pro knihu: 42 poznámek o velikosti 9 pt a šedé linky. Společný běh se zastavuje u starého místního PDF kapitoly 3.
+Vlastní kontroly PDF v PyMuPDF (skripty se neuchovávají):
+
+- znaky mimo sazební obrazec, kromě převislé interpunkce: 0;
+- znaky bez glyfu: 0;
+- surový TeX, Markdown a HTML: 0;
+- nevyřešené vnitřní odkazy: 0 ze 2 587;
+- popisky tabulek samotné na konci strany: 0;
+- překrývající se text: 0, kromě falešných nálezů u ohraničení odmocnin a složených závorek.
+
+Náhledy všech stran prvního sestavení (653 stran) prošli čtyři pomocní agenti a podezřelá místa ověřili ve 110 dpi. Po opravách byly vizuálně
+zkontrolovány změněné strany, tj. přehledy, tabulky přesunuté celé na další stranu a obrázek 9.10. Stránky přehledů a kapitoly 12 byly vykresleny pro web a matematika v opravených buňkách ověřena.
+
+**Omezení a neřešené nálezy:**
+
+- Výřez snímku na obrázku 11.30 zasahuje do popisku osy „Theoretical quantiles“. Oprava vyžaduje nový snímek z JASP.
+- Poznámka pod tabulkou 9.8 může přejít na další stranu bez tabulky. Poslední řádek nebo konec řádku dlouhé tabulky může zůstat sám pod opakovaným záhlavím (např. tab. 6.10, poslední řádek přehledu značení).
+- Některé zarovnané řádky končí o 2–3 mm dříve. Velké snímky výstupu JASP (obr. 11.28, 11.43, 11.53, 11.58) mají v tisku drobné písmo.
+- PDF jednotlivých kapitol se znovu nesestavovala. Změny ve `layout.typ` a `typography.lua` se jich týkají, ale ověřil je jen převodní test `check-pdf-typography.cjs`.
+
 <a id="hypoteza-permutace-2026-12-16"></a>
 
 ## 2026-12-16 — Kapitola 10: co testuje permutační test a na co je citlivý

@@ -15,12 +15,15 @@ local chapterRules = {
 -- Column shares of the reference tables (the web lets them scroll).
 local referenceWidths = {
   ['glossary-table'] = {0.17, 0.15, 0.25, 0.43},
-  ['notation-table'] = {0.14, 0.30, 0.24, 0.20, 0.12},
-  ['excel-table'] = {0.20, 0.26, 0.18, 0.27, 0.09}
+  ['notation-table'] = {0.15, 0.26, 0.29, 0.18, 0.12},
+  ['excel-table'] = {0.18, 0.24, 0.17, 0.31, 0.10}
 }
 
 -- Row anchors of the reference tables, written as raw Typst labels.
 local rowIds = {}
+-- Exercise headings whose automatic identifier has diacritics get an ASCII one:
+-- viewers built on MuPDF do not resolve such named destinations in the PDF.
+local renamedIds = {}
 
 local function raw(text) return pandoc.RawBlock('typst', text) end
 
@@ -60,7 +63,9 @@ local function arrange_chapter(blocks, number)
       if n then
         assert(not exercise, 'Exercise without a solution in chapter ' .. number)
         assert(tonumber(n) == count + 1, 'Exercise numbers must be consecutive in chapter ' .. number)
-        if block.identifier == '' then block.identifier = 'pdf-' .. key .. '-exercise-' .. n end
+        local ascii = 'pdf-' .. key .. '-exercise-' .. n
+        if block.identifier:find('[\128-\255]') then renamedIds[block.identifier] = ascii end
+        if block.identifier == '' or renamedIds[block.identifier] then block.identifier = ascii end
         exercise = {number = n, title = block.content, id = block.identifier}
         if label:match(' otázka$') then one, many = 'otázky', 'otázek' end
         block.classes:insert('unnumbered')
@@ -101,6 +106,26 @@ local function arrange_chapter(blocks, number)
   return body
 end
 
+-- An unlabelled first column of short numbers (callouts in chapter 11 screenshots)
+-- would get an equal share of a pipe table with long rows; keep it narrow.
+local function narrow_number_column(tbl)
+  local specs = tbl.colspecs
+  if #specs < 3 or type(specs[1][2]) ~= 'number' then return nil end
+  local head = tbl.head.rows[1]
+  if not head or pandoc.utils.stringify(head.cells[1].contents) ~= '' then return nil end
+  for _, body in ipairs(tbl.bodies) do
+    for _, row in ipairs(body.body) do
+      if not pandoc.utils.stringify(row.cells[1].contents):match('^%d?%d?$') then return nil end
+    end
+  end
+  local rest = 0
+  for i = 2, #specs do rest = rest + specs[i][2] end
+  specs[1] = {specs[1][1], 0.06}
+  for i = 2, #specs do specs[i] = {specs[i][1], specs[i][2] / rest * 0.94} end
+  tbl.colspecs = specs
+  return tbl
+end
+
 -- A reference table written as raw HTML becomes a native Pandoc table.
 local function reference_table(html)
   local id = html:match('<table id="([^"]+)"')
@@ -110,6 +135,8 @@ local function reference_table(html)
   assert(page, 'Unknown reference table: ' .. tostring(id))
   html = html:gsub('href="#', 'href="' .. page .. '.html#')
   -- Inline TeX and *emphasis* are Markdown in the web source; mark them as HTML.
+  -- A < that opens no tag (as in $\mathrm{μ}<50$) is escaped first, so math may contain it.
+  html = html:gsub('<([^%a/!])', '&lt;%1')
   html = html:gsub('%$([^$<]+)%$', '<span class="math inline">%1</span>')
   html = html:gsub('%*([^%s*<][^*<]-)%*', '<em>%1</em>')
   local table = pandoc.read(html, 'html').blocks[1]
@@ -136,6 +163,8 @@ local function reference_table(html)
   local widths = referenceWidths[id]
   if widths then
     for i, spec in ipairs(table.colspecs) do table.colspecs[i] = {spec[1], widths[i]} end
+    -- table-style.lua would otherwise reset the widths of a table with Excel formulas (R78).
+    table.classes:insert('keep-widths')
   end
   io.stderr:write('PDF: ' .. id .. ': omitted ' .. dropped .. ' rows for chapters outside the PDF.\n')
   return table:walk({
@@ -143,6 +172,25 @@ local function reference_table(html)
       if span.classes:includes('math') then
         return pandoc.Math('InlineMath', pandoc.utils.stringify(span.content))
       end
+    end,
+    -- A long Excel formula has no break opportunity after ; or & and would run into
+    -- the next column. An empty box between its pieces allows a break there (outside
+    -- quotes); unlike a zero-width space it adds no character to text copied from the PDF.
+    Code = function(code)
+      local pieces, start, quoted = pandoc.List(), 1, false
+      for i = 1, #code.text - 1 do
+        local c = code.text:sub(i, i)
+        if c == '"' then
+          quoted = not quoted
+        elseif not quoted and (c == ';' or c == '&') then
+          pieces:insert(pandoc.Code(code.text:sub(start, i), code.attr))
+          pieces:insert(pandoc.RawInline('typst', '#box[]'))
+          start = i + 1
+        end
+      end
+      if #pieces == 0 then return nil end
+      pieces:insert(pandoc.Code(code.text:sub(start), code.attr))
+      return pieces
     end })
 end
 
@@ -236,6 +284,15 @@ function Pandoc(doc)
         if optional then blocks:insert(raw(']')) end
         return pandoc.Div(blocks, pandoc.Attr(div.identifier))
       end
+      -- Quarto reads a callout ID as type-label; with an unknown type (rozsireni-…)
+      -- it warns and drops the anchor. A plain wrapper keeps the anchor quietly.
+      local id = div.identifier
+      if id ~= '' and div.classes:find_if(function(c) return c:match('^callout%-') end)
+          and not id:match('^nte%-') and not id:match('^tip%-') and not id:match('^wrn%-')
+          and not id:match('^imp%-') and not id:match('^cau%-') then
+        div.identifier = ''
+        return pandoc.Div({div}, pandoc.Attr(id))
+      end
     end
   })
 
@@ -250,6 +307,7 @@ function Pandoc(doc)
     return site .. path .. (anchor ~= '' and '#' .. anchor or '')
   end
   return doc:walk({
+    Table = narrow_number_column,
     Link = function(link)
       local target = link.target
       if target:match('^%.%./data/') or target:match('^data/') then
@@ -257,7 +315,12 @@ function Pandoc(doc)
         return link
       end
       local name, anchor = page_of(target)
-      if not name then return nil end
+      if not name then
+        local id = target:match('^#(.+)$')
+        if id and renamedIds[id] then link.target = '#' .. renamedIds[id]; return link end
+        return nil
+      end
+      anchor = renamedIds[anchor] or anchor
       if pages[name] and anchor == '' then
         link.target = '#' .. pages[name]
       elseif pages[name] and ids[anchor] then

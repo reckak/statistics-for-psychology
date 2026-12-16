@@ -9,7 +9,8 @@
 #show figure.where(kind: "quarto-float-tbl"): it => {
   show figure.caption: cap => context {
     let label = [#cap.supplement #counter(figure.where(kind: "quarto-float-tbl")).display(it.numbering)]
-    block(above: 0pt, below: 6pt)[#strong(label) #linebreak()#emph(cap.body)]
+    // Sticky: a caption never stays alone at the foot of a page above a breakable table.
+    block(above: 0pt, below: 6pt, sticky: true)[#strong(label) #linebreak()#emph(cap.body)]
   }
   // A table narrower than the text width is centred together with its caption,
   // which keeps the table's left edge. The auto column takes the natural width

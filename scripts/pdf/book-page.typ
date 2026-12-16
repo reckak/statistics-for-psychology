@@ -11,8 +11,14 @@
     text(size: 8pt, fill: rgb("666666"))[Základy statistiky pro psychology · #label]
   }
 })
-// Long reference tables continue on the following pages with a repeated header.
-#show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+// Long tables, such as the reference overviews, continue on the following pages
+// with a repeated header. A table shorter than 9 cm moves whole to the next page,
+// so that no single row is left on either page (measured at the text width).
+#show figure.where(kind: "quarto-float-tbl"): it => context {
+  if measure(it, width: 170mm).height > 9cm { set block(breakable: true); it } else { it }
+}
+// Chapter and section titles are not hyphenated.
+#show heading: set text(hyphenate: false)
 
 // Each page fragment of an optional explanation keeps the fill and left rule.
 #let pdf-optional(body) = block(

@@ -70,8 +70,11 @@ nenahrazuje vizuální prohlédnutí tabulek a nového kapitolového exportu.
 
 Typografické případy převodu (desetinná čísla včetně indexů a zlomků,
 unární minus a koncová tečka u desetinného čísla, oddělovací čárky,
-nezlomitelné vazby přes zvýraznění a odkazy, zachování
-matematiky a kódu) ověří `node scripts/check-pdf-typography.cjs`.
+nezlomitelné vazby přes zvýraznění a odkazy, číslo se znakem % a součin
+typu 2 × 2 na jednom řádku, zachování matematiky a kódu) ověří
+`node scripts/check-pdf-typography.cjs`. Číslo s tečkou na začátku nadpisu
+nebo buňky tabulky („1. kvartil“) filtr zapisuje s escapovanou tečkou;
+Typst by z něj jinak udělal číslovaný seznam s převislým odsazením.
 Typst v matematice zachovává mezeru vedle textového čísla `upright(…)`.
 Filtr proto spojuje unární minus i koncovou tečku s číslem a skript po převodu
 odstraňuje mezeru u lomítka, spojuje popisek typu *p*-hodnota a zapisuje
@@ -103,9 +106,9 @@ Z kořene projektu v PowerShellu spusťte:
 
 Platí stejné závislosti, parametry `-QuartoPath` a `-RscriptPath` a zákaz
 přesměrování výstupu jako u PDF jednotlivé kapitoly. Výsledek je
-`output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 430 stran).
-Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
-uvedené v `book.chapters` v `_quarto.yml` (nyní 1–10; nová kapitola se
+`output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 2026-12-16
+653 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
+uvedené v `book.chapters` v `_quarto.yml` (nyní 1–12; nová kapitola se
 přidá sama), literaturu, slovníček, přehled značení a přehled funkcí Excelu.
 Řešení cvičení jsou vždy v oddílu „Řešení cvičení“ na konci své kapitoly,
 s obousměrnými odkazy. Obrázky a tabulky se číslují podle kapitol, odkazy
@@ -129,6 +132,22 @@ v kapitolách 5 a 9), dostane v pozdější kapitole jen v PDF příponu `-kNN`;
 skript upraví i odkazy na ni a přejmenování vypíše. Opakování mimo kapitoly
 export zastaví. Šířky sloupců širokých tabulek jen pro PDF sdílí
 s PDF kapitol tabulka `$PdfColumnWidths` v `scripts/pdf/common.ps1`.
+Nadpis cvičení, jehož automatický identifikátor obsahuje diakritiku, dostane
+v PDF identifikátor `pdf-kNN-exercise-N`, na který vede odkaz „Zpět na zadání“:
+prohlížeče založené na MuPDF (např. SumatraPDF) jmenné cíle s diakritikou
+nenajdou. Přehledy značení a funkcí Excelu mají v PDF pevné šířky sloupců
+(`referenceWidths` v `book.lua`, třída `keep-widths`), které `filters/table-style.lua`
+na rozdíl od ostatních tabulek se vzorci podle R78 nepřepíše. Dlouhý vzorec Excelu
+se v nich může zalomit také za středníkem nebo `&` mimo uvozovky; prázdný box
+mezi částmi nepřidá do kopírovaného textu žádný znak. Nepojmenovaný první
+sloupec krátkých čísel (značky ve snímcích kapitoly 11) dostane jen 6 % šířky.
+ID bloku (callout) s prefixem, který Quarto nezná jako typ křížového odkazu
+(např. `rozsireni-`), se přesune na obalový blok; jinak by převod do PDF
+hlásil varování a kotvu zahodil.
+
+Popisek tabulky drží se začátkem tabulky (`sticky` v `layout.typ`). Tabulka nižší
+než 9 cm se v souhrnném PDF nedělí a celá přejde na další stranu; vyšší tabulky
+pokračují s opakovaným záhlavím (`book-page.typ`). Nadpisy se nedělí.
 
 Nastavení je v `scripts/pdf/book.yml`, `book.lua` (rozdělení na kapitoly,
 přesun řešení, převod HTML přehledů na tabulky, odkazy) a `book-page.typ`

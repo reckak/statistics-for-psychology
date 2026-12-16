@@ -64,7 +64,7 @@ Při výpočtu **přibližného 95% intervalu spolehlivosti** podle normálního
 :::
 
 ::: {.table-note}
-Odkazy ve sloupci Výklad vedou na oddíl, který vztah vysvětluje i s významem symbolů.
+*Poznámka.* Odkazy ve sloupci Výklad vedou na oddíl, který vztah vysvětluje i s významem symbolů.
 :::
 
 ## Kapitola 1: Od psychologické otázky k datům {#sec-procvicovani-01}

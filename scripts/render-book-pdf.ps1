@@ -63,7 +63,7 @@ try {
         }
         'quarto/kapitola_12.qmd' = @{
             'Nejprve si odpověď zdůvodněte a teprve potom klikněte na možnost. Správná možnost zezelená a chybná zčervená; pod možnostmi se objeví vysvětlení. U chybné volby se dozvíte, v čem je úvaha chybná, ale ne která možnost je správná, takže můžete zkusit jinou. Vysvětlení všech možností najdete pod „Ukázat řešení“.' = 'Nejprve si odpověď zdůvodněte a teprve potom si na konci kapitoly přečtěte řešení s vysvětlením všech možností. Webová verze kapitoly vyhodnotí odpověď hned po kliknutí na možnost.'
-            'Nevíte-li, jak začít, otevřete „Ukázat nápovědu“; výsledek neprozradí.' = 'Nevíte-li, jak začít, přečtěte si nápovědu na začátku řešení; výsledek neprozradí.'
+            'Nevíte-li, jak začít, otevřete „Ukázat nápovědu“.' = 'Nevíte-li, jak začít, přečtěte si nápovědu na začátku řešení.'
         }
         'quarto/slovnicek.qmd' = @{ ' Vyhledávání zahrnuje i anglické názvy, alternativy a vysvětlení.' = '' }
         'quarto/znaceni.qmd' = @{ ' Vyhledávat lze i podle slovního významu.' = '' }

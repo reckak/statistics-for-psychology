@@ -454,13 +454,14 @@ ch9_fig('fisher-tabulky','sloupce',note='Deset sloupců, pod každým malá tabu
 ch9_draw('monte-carlo', {
   par(mfrow=c(1,2),mar=c(4.6,4.6,3,.8)); obs <- ch9_pilot_tab$chi2
   tb <- table(round(ch9_pilot_mc,2))/length(ch9_pilot_mc); v <- as.numeric(sub(',','.',names(tb)))
-  plot(NA,xlim=c(0,18),ylim=c(0,.78),xlab='',ylab='Podíl z 10 000 přeskupení',main='Simulace: 10 000 přeskupení tabulky',bty='l')
+  # Slightly smaller titles: the right one would otherwise run past the edge of the figure.
+  plot(NA,xlim=c(0,18),ylim=c(0,.78),xlab='',ylab='Podíl z 10 000 přeskupení',main='Simulace: 10 000 přeskupení tabulky',bty='l',cex.main=.92)
   fl_title(xlab='Hodnota χ² po přeskupení')
   segments(v,0,v,tb,lwd=10,lend=1,col=ifelse(v>=obs-.01,ch9_orange,ch9_mute)); text(v,as.numeric(tb)+.035,ifelse(tb<.0005,'< 0,001',ch9_num(as.numeric(tb),3)),cex=.78)
   arrows(obs,.3,obs,.12,length=.08,col=ch9_orange,lwd=1.6); fl_text(obs,.34,paste0('naše χ² = ',ch9_num(obs)),cex=.8,col=ch9_orange)
   fl_text(12,.56,paste0('podíl hodnot alespoň ',ch9_num(obs),':\n',ch9_num(ch9_pilot_mc_p,3),' (simulovaná *p*-hodnota)'),col=ch9_orange,font=2,cex=.82)
   x <- seq(.04,18,length.out=600)
-  plot(x,dchisq(x,1),type='n',ylim=c(0,.78),xlab='',ylab='Hustota',main='Aproximace: chí-kvadrát rozdělení (1 st. volnosti)',bty='l')
+  plot(x,dchisq(x,1),type='n',ylim=c(0,.78),xlab='',ylab='Hustota',main='Aproximace: chí-kvadrát rozdělení (1 st. volnosti)',bty='l',cex.main=.92)
   fl_title(xlab='Hodnota χ²')
   xx <- seq(obs,18,length.out=200); polygon(c(xx,rev(xx)),c(dchisq(xx,1),rep(0,200)),col=adjustcolor(ch9_orange,.6),border=NA)
   lines(x,dchisq(x,1),lwd=2,col=ch9_blue); arrows(obs,.3,obs,.06,length=.08,col=ch9_orange,lwd=1.6); fl_text(obs,.34,paste0('naše χ² = ',ch9_num(obs)),cex=.8,col=ch9_orange)
