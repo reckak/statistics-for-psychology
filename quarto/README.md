@@ -15,7 +15,7 @@ Původní adresy přesunutých záznamů zachovává [rejstřík na konci soubor
 
 Na pokyn autora připraveno nové PDF celé knihy k vydání podle
 [R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-pdf-cele-ucebnice). Poprvé obsahuje kapitoly 11 a 12.
-Má 639 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
+Má 643 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
 opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
 
 **Opravy převodu a sazby (jen PDF):**
@@ -36,8 +36,9 @@ opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisu
   - Úprava `layout.typ` se týká i PDF kapitol, tam ale jen silné linky pod opakovaným záhlavím. Vázání řádků a poznámky zapíná jen souhrnné PDF.
 - Volné místo na stranách (na pokyn autora, doplněno téhož dne; [doplnění R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-16)):
   - Oddíl „Řešení cvičení“ už nezačíná na nové straně (`book.lua`, `chapter.lua`). Zmizela tím téměř prázdná strana na konci cvičení kapitoly 9 (dříve s. 361) a obdobné strany v kapitolách 2, 4, 7 a 11.
-  - Většinu ostatních mezer způsoboval obrázek, který se nevešel na konec strany a celý přešel na další. Obrázek nebo nedělená tabulka z běžného textu, která by nechala prázdné aspoň 4 cm, nyní přejde na začátek další strany a mezeru zaplní text za ní, nejvýše po další nadpis (`pdf-float` v `book-page.typ`). Na místě zůstávají bloky uvedené větou s dvojtečkou (56 ze 429), obsah cvičení a bloky uvnitř rámečků.
-  - Typst neumí volbu ustálit v jednom sestavení: každá závisí na předchozích a obrázek, který mezi průchody změní umístění, ztratí číslo. První pokus proto dal chybná čísla obrázků (např. několikrát „2.4“). Sazba nyní následuje zadaný výběr a `render-book-pdf.ps1` sází opakovaně, dokud se výběr nemění (7 kol, asi 2 min). Blok, který Typst umístí nad předcházející text na téže straně, se vrací do toku. Blok, jehož volba se přepne potřetí, zůstává na místě. Přesunuto 72 bloků, 35 z nich jsou snímky JASP v kapitole 11; na místě zůstalo 12.
+  - Většinu ostatních mezer způsoboval obrázek, který se nevešel na konec strany a celý přešel na další. Obrázek nebo nedělená tabulka z běžného textu, která by nechala prázdné aspoň 4 cm, nyní přejde na začátek další strany a mezeru zaplní text za ní, nejvýše po další nadpis (`pdf-float` v `book-page.typ`). Na místě zůstávají bloky uvedené větou s dvojtečkou (56 ze 429), obsah cvičení, bloky uvnitř rámečků a na pokyn autora celá kapitola 11, kde snímky JASP provázejí postup krok za krokem (dřívější sestavení z nich přesunulo 35).
+  - Typst neumí volbu ustálit v jednom sestavení: každá závisí na předchozích a obrázek, který mezi průchody změní umístění, ztratí číslo. První pokus proto dal chybná čísla obrázků (např. několikrát „2.4“). Sazba nyní následuje zadaný výběr a `render-book-pdf.ps1` sází opakovaně, dokud se výběr nemění (7 kol, asi 2 min). Blok, který Typst umístí nad předcházející text na téže straně, se vrací do toku. Blok, jehož volba se přepne potřetí, zůstává na místě. Přesunuto 37 bloků, na místě zůstalo 8.
+  - Vyprázdnění čekajících obrázků v pravidle pro nadpis kapitoly (před zlomem strany) přesunulo umístění nadpisu, a tím všech 17 záložek kapitol v PDF, na předchozí stranu. Zjistila to kontrola záložek; před nadpisem kapitoly nyní vyprázdnění vkládá `book.lua`.
 
 **Opravy obsahu (projeví se i na webu):**
 
@@ -75,16 +76,16 @@ V předchozím sestavení byla odtržená poznámka nulová jen náhodou. Před 
 
 **Volné místo na stranách** (porovnání se sestavením o 650 stranách, strany párované podle textu na konci strany a na začátku další):
 
-- Stran s více než 30 % prázdné sazební plochy je 42 místo 50; průměrně prázdných 8,3 % místo 9,0 %. Kniha má o 11 stran méně.
+- Stran s více než 30 % prázdné sazební plochy je 40 místo 50; průměrně prázdných 7,8 % místo 9,0 %. Kniha má o 7 stran méně.
 - Strany, které autor uvedl (čísla předchozího sestavení, prázdná plocha před → po): 83 (67 → 1 %), 126 (31 → 4 %), 134 (32 → 1 %), 138 (34 → 1 %), 158 (22 → 0 %), 249 (42 → 12 %), 361 (86 → 4 %), 67 (28 → 14 %), 71 (29 → 14 %), 372 (36 → 23 %).
 - Beze změny nebo s malým zlepšením: 102 (53 → 46 %, obr. 3.17), 123 (48 → 37 %, obr. 4.5), 376 (63 → 38 %, obr. 10.8) a 392 (28 → 27 %, obr. 10.16). Typst tyto obrázky při přesunu umístil nad text na téže straně, a proto zůstávají v toku. Strana 341 (33 %): tabulku 9.9 uvádí věta s dvojtečkou. Strany 551 a 554 (32 a 56 %): otázky kapitoly 12 s obrázkem se nedělí.
 
-Po úpravě bylo PDF sestaveno celé znovu. Všechny výše uvedené kontroly prošly se stejným výsledkem (dělené tabulky: 0 osamocených řádků, 0 odtržených poznámek; 42 poznámek o 9 pt). Typst při sazbě nehlásí žádné varování. Kontrola přes `typst eval` ukázala, že všech 72 přesunutých bloků leží na začátku strany následující po jejich místě v textu. Čísla obrázků a tabulek se shodují s předchozím sestavením (262 popisků obrázků). Vizuálně byly zkontrolovány strany 83–84, 244–245, 354–355 a 411–412.
+Po úpravě bylo PDF sestaveno celé znovu. Všechny výše uvedené kontroly prošly se stejným výsledkem (dělené tabulky: 0 osamocených řádků, 0 odtržených poznámek; 42 poznámek o 9 pt). Typst při sazbě nehlásí žádné varování. Kontrola přes `typst eval` ukázala, že všech 37 přesunutých bloků leží na začátku strany následující po jejich místě v textu. Čísla obrázků a tabulek se shodují s předchozím sestavením (262 popisků obrázků ve stejném pořadí). Všech 1 084 záložek PDF (17 kapitol, 167 oddílů, 900 pododdílů) vede na stranu se svým nadpisem. Vizuálně byly zkontrolovány strany 83–84, 244–245, 354–355 a 411–412.
 
 **Omezení a neřešené nálezy:**
 
 - Výřez snímku na obrázku 11.30 zasahuje do popisku osy „Theoretical quantiles“. Oprava vyžaduje nový snímek z JASP.
-- Přesunutý obrázek stojí za textem, který na něj odkazuje, někdy až na další straně (např. obr. 7.1 na s. 245 k textu na s. 244). V kapitole 11 se přesouvá polovina snímků JASP; postup po krocích je vhodné při čtení PDF zkontrolovat.
+- Přesunutý obrázek stojí za textem, který na něj odkazuje, někdy až na další straně (např. obr. 7.1 na s. 245 k textu na s. 244).
 - Přeuspořádání otázek kapitoly 12 (s. 551 a 554) by změnilo i web a zlomy se posunou s každou úpravou textu před nimi; odloženo k finální sazbě.
 - PDF kapitol se zlomem před řešeními (`chapter.lua`) nebyla sestavena; změna je jen odebrání jednoho bloku.
 - Vázání řádků a poznámky potřebuje tabulku bez sloučených buněk; v knize žádná tabulka sloučené buňky nemá. Tabulka se sloučenými buňkami by se dělila jako dosud.

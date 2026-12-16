@@ -1,9 +1,10 @@
 // Book PDF: each top-level heading opens a page; the running header names it.
 // A figure moved to the next page (pdf-float) is placed before any heading,
-// so it never leaves its section.
+// so it never leaves its section. Before a top-level heading book.lua flushes:
+// here, a flush before the page break would leave the heading's location (and
+// its PDF bookmark) on the previous page.
 #show heading: it => {
-  place.flush()
-  if it.level == 1 { pagebreak(weak: true) }
+  if it.level == 1 { pagebreak(weak: true) } else { place.flush() }
   it
 }
 #set page(header: context {

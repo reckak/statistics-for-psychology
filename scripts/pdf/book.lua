@@ -158,13 +158,17 @@ local function float_limit(block)
 end
 
 -- Each wrapped block gets an id from its part and order (e.g. k03-7), by which
--- render-book-pdf.ps1 passes the choices to Typst.
+-- render-book-pdf.ps1 passes the choices to Typst. Chapter 11 guides through JASP
+-- step by step: its screenshots stay with their steps (author's choice, 2026-12-16).
+local fixedParts = { k11 = true }
+
 local function float_blocks(blocks)
   local out, count, total, part, i = pandoc.List(), 0, 0, 'start', 1
   while i <= #blocks do
     if blocks[i].t == 'Header' and blocks[i].level == 1 then
       local n = blocks[i].identifier:match('^sec%-kapitola%-(%d+)$')
       part, count = n and ('k' .. n) or blocks[i].identifier, 0
+      out:insert(raw('#place.flush()'))
     end
     local group, limit = {blocks[i]}, float_limit(blocks[i])
     if blocks[i].t == 'RawBlock' and blocks[i].text == '#pdf-noted-table[' then
@@ -179,7 +183,7 @@ local function float_blocks(blocks)
     end
     local announced = previous and (previous.t == 'Para' or previous.t == 'Plain')
       and pandoc.utils.stringify(previous):match(':%s*$')
-    if limit and not announced then
+    if limit and not announced and not fixedParts[part] then
       count, total = count + 1, total + 1
       out:insert(raw('#pdf-float(id: "' .. part .. '-' .. count .. '"' .. limit .. ')['))
       out:extend(group)

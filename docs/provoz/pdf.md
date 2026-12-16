@@ -108,7 +108,7 @@ Z kořene projektu v PowerShellu spusťte:
 Platí stejné závislosti, parametry `-QuartoPath` a `-RscriptPath` a zákaz
 přesměrování výstupu jako u PDF jednotlivé kapitoly. Výsledek je
 `output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 2026-12-16
-639 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
+643 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
 uvedené v `book.chapters` v `_quarto.yml` (nyní 1–12; nová kapitola se
 přidá sama), literaturu, slovníček, přehled značení a přehled funkcí Excelu.
 Řešení cvičení jsou vždy v oddílu „Řešení cvičení“ na konci své kapitoly,
@@ -164,7 +164,9 @@ na konec strany a nechala by na ní prázdné aspoň 4 cm, přejde na začátek 
 strany; mezeru zaplní text, který za ní následuje, nejvýše po další nadpis.
 `book.lua` takový blok obalí funkcí `pdf-float` z `book-page.typ`. Na místě
 zůstávají obrázky a tabulky uvedené větou zakončenou dvojtečkou, obsah cvičení
-(cvičení se nedělí, `pdf-exercise`) a vše uvnitř rámečků a jiných bloků.
+(cvičení se nedělí, `pdf-exercise`), vše uvnitř rámečků a jiných bloků a celá
+kapitola 11: snímky JASP provázejí postup krok za krokem (`fixedParts`
+v `book.lua`).
 Přesunutý obrázek se umístí dřív než další obrázek nebo tabulka a před začátkem
 kapitoly, takže pořadí i číslování zůstávají zachovány.
 

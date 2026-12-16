@@ -759,7 +759,8 @@ Cvičení ani řešení cvičení nemusí v PDF začínat na nové straně; odd�
 kapitol). Proti prázdným místům na stranách se obrázek nebo krátká tabulka
 z běžného textu, která se nevejde na konec strany, přesune na začátek další
 strany a mezeru zaplní text, který za ní následuje. Kde se umístění při
-sazbě neustálí, blok zůstává na místě. Pravidla a výjimky popisuje
+sazbě neustálí, blok zůstává na místě. V kapitole 11 (postup v JASP krok
+za krokem) se obrázky nepřesouvají. Pravidla a výjimky popisuje
 [provozní návod](../provoz/pdf.md#pdf-cele-ucebnice).
 
 **Doklad:** autor 2026-12-16 k návrhu podmíněného zlomu před řešeními:
@@ -767,7 +768,9 @@ sazbě neustálí, blok zůstává na místě. Pravidla a výjimky popisuje
 Zároveň vyjmenoval strany s „zbytečně moc volného místa“ s otázkou, kdy
 se s tím dá něco udělat bez rozhození návaznosti okolního textu. Na zprávu,
 že přesun obrázků se ustálí jen v části kapitol, odpověděl: „Nemůžeš to
-tedy udělat pro těch 8 kapitol, u kterých to funguje?“
+tedy udělat pro těch 8 kapitol, u kterých to funguje?“ Na otázku, zda
+přesouvání snímků JASP v kapitole 11 vypnout, aby postup zůstal v pořadí
+textu, odpověděl: „Vypnout v kapitole 11“.
 
 <a id="r82-poznamky-bez-casu-a-odkazu"></a>
 
