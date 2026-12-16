@@ -9,6 +9,89 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="pdf-ucebnice-2026-12-16"></a>
+
+## 2026-12-16 — PDF celé učebnice s kapitolami 11 a 12: kontrola sazby a opravy
+
+Na pokyn autora připraveno nové PDF celé knihy k vydání podle
+[R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-pdf-cele-ucebnice). Poprvé obsahuje kapitoly 11 a 12.
+Má 643 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
+opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
+
+**Opravy převodu a sazby (jen PDF):**
+
+- `render-book-pdf.ps1` pro PDF přepisuje větu o nápovědě v úvodu kapitoly 12. Hledal však znění platné před úpravou téhož dne, a export se proto zastavil. Náhrada nyní odpovídá novému znění.
+- Odkazy „Zpět na zadání“ v kapitolách 3–11 (116 odkazů) mířily na jmenné cíle s diakritikou, které MuPDF (např. SumatraPDF) nenajde. Nadpis cvičení proto v PDF dostane identifikátor `pdf-kNN-exercise-N`.
+- V přehledu značení zůstaly dva vzorce se znakem `<` jako surový TeX ($H_1{:}\ \mathrm{μ}<50$ a vzorec testu ekvivalence). Převod nyní escapuje `<`, který neotevírá značku.
+- V přehledu značení a v přehledu funkcí Excelu bylo všech pět sloupců stejně širokých. Příčinou je `table-style.lua`, který podle [R78](../docs/rozhodnuti/spolecne-konvence.md#r78-zalamovani-vzorcu) ruší šířky tabulek se vzorci. Vzorce proto přetékaly do sloupců Alternativy a Výklad a ve více než 20 řádcích překrývaly jejich text. Oba přehledy nyní nesou třídu `keep-widths` a upravené šířky; jde o odchylku od automatických šířek podle R78, jen pro přehledy v PDF. Dlouhý vzorec Excelu se v nich může zalomit také za středníkem nebo `&`. Prázdný box mezi částmi nepřidává do kopírovaného textu žádný znak, na rozdíl od zkoušeného zero-width space. Varianta se samostatnými boxy kolem částí byla zamítnuta, protože u části širší než sloupec měnila pořadí čtení.
+- Popisek 13 tabulek zůstával sám dole na straně a tabulka začínala až na další (např. tab. 2.6, 4.2, 5.4, 6.2, 9.1, 11.2). Popisek je nyní `sticky`. Tabulky nižší než 9 cm se nedělí; dříve se dělily i po jediném řádku (např. tab. 2.9, 3.1, 3.10, 6.20, 9.6).
+- Typst četl „1. “ na začátku nadpisu nebo buňky tabulky jako číslovaný seznam. Týkalo se to 526 nadpisů cvičení a otázek a 7 buněk, např. „1. kvartil“ v tabulce 12.1 s převislým odsazením. `typography.lua` tečku escapuje a nově také váže číslo se znakem % a součin typu 2 × 2 (dříve se lámalo „95 / %“).
+- Quarto čte ID bloku jako typ a označení křížového odkazu. U připomínky `rozsireni-rozptyl-rozdilu` v kapitole 10 proto při převodu do PDF varovalo o neznámém typu a kotvu zahodilo; na webu varování nevzniká. `book.lua` takové ID přesouvá na obalový blok, takže kotva zůstane a varování zmizí.
+- Nadpisy se nedělí; název kapitoly 9 se dělil „souvi-/slosti“. Tabulka 11.14 má šířky sloupců pro PDF, protože vzorec poměru šancí přesahoval okraj o 7 pt. Nepojmenovaný první sloupec s čísly značek v tabulkách kapitoly 11 zabíral čtvrtinu šířky; nyní má 6 %.
+- Dělené tabulky (na pokyn autora, doplněno téhož dne):
+  - Na poslední straně zůstával jediný řádek u tabulek 6.10, 6.24, 9.8, 10.2 a u slovníčku a přehledu značení. Na první straně zůstával jediný řádek u tabulek 7.5, 11.8 a 11.17. Nyní drží první dva a poslední dva řádky těla pohromadě prázdná nedělitelná buňka přes ně v přidaném sloupci nulové šířky (`pdf-table` v `layout.typ`).
+  - Poznámka byla samostatný blok za tabulkou a mohla přejít na další stranu bez ní. `book.lua` ji nyní předá spolu s tabulkou funkci `pdf-noted-table`. Tabulka s poznámkou nižší než 9 cm se nedělí. U vyšší je poznámka posledním řádkem tabulky, drží s posledními dvěma řádky a je široká jako tabulka.
+  - Pod záhlavím opakovaným na další straně byla jen slabá šedá linka místo silné (64 pokračovacích stran). Záhlaví nyní nese silnou linku samo.
+  - Typst uzavírá každý útržek dělené tabulky linkou, kterou tabulka končí. Útržek s poznámkou by proto zůstal otevřený a ostatní ne. Silnou závěrečnou linku proto nese horní okraj posledního řádku: poznámky, nebo prázdného řádku nulové výšky. Útržky na konci strany jsou tak jednotně otevřené.
+  - Úprava `layout.typ` se týká i PDF kapitol, tam ale jen silné linky pod opakovaným záhlavím. Vázání řádků a poznámky zapíná jen souhrnné PDF.
+- Volné místo na stranách (na pokyn autora, doplněno téhož dne; [doplnění R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-doplneni-2026-12-16)):
+  - Oddíl „Řešení cvičení“ už nezačíná na nové straně (`book.lua`, `chapter.lua`). Zmizela tím téměř prázdná strana na konci cvičení kapitoly 9 (dříve s. 361) a obdobné strany v kapitolách 2, 4, 7 a 11.
+  - Většinu ostatních mezer způsoboval obrázek, který se nevešel na konec strany a celý přešel na další. Obrázek nebo nedělená tabulka z běžného textu, která by nechala prázdné aspoň 4 cm, nyní přejde na začátek další strany a mezeru zaplní text za ní, nejvýše po další nadpis (`pdf-float` v `book-page.typ`). Na místě zůstávají bloky uvedené větou s dvojtečkou (56 ze 429), obsah cvičení, bloky uvnitř rámečků a na pokyn autora celá kapitola 11, kde snímky JASP provázejí postup krok za krokem (dřívější sestavení z nich přesunulo 35).
+  - Typst neumí volbu ustálit v jednom sestavení: každá závisí na předchozích a obrázek, který mezi průchody změní umístění, ztratí číslo. První pokus proto dal chybná čísla obrázků (např. několikrát „2.4“). Sazba nyní následuje zadaný výběr a `render-book-pdf.ps1` sází opakovaně, dokud se výběr nemění (7 kol, asi 2 min). Blok, který Typst umístí nad předcházející text na téže straně, se vrací do toku. Blok, jehož volba se přepne potřetí, zůstává na místě. Přesunuto 37 bloků, na místě zůstalo 8.
+  - Vyprázdnění čekajících obrázků v pravidle pro nadpis kapitoly (před zlomem strany) přesunulo umístění nadpisu, a tím všech 17 záložek kapitol v PDF, na předchozí stranu. Zjistila to kontrola záložek; před nadpisem kapitoly nyní vyprázdnění vkládá `book.lua`.
+
+**Opravy obsahu (projeví se i na webu):**
+
+- V přehledu značení bylo 15 indexů a symbolů zapsaných prostým textem s podtržítkem (n_j, x_i, p_j, φ_c aj.) a ve slovníčku vztah y_i = a + b x_i. Sousední buňky přitom symboly sázejí matematicky. Nyní jde o matematiku, ve slovníčku o `<em>` a `<sub>` jako ve zbytku slovníčku. Spolu s nimi se sjednotila i písmena ve stejných buňkách. Unicode `rᵩ`, které PDF sázelo náhradním písmem, je nyní $r_{\mathrm{φ}}$.
+- Na obrázku 9.10 byl titulek pravého panelu „Aproximace: chí-kvadrát rozdělení (1 st. volnosti)“ oříznutý okrajem obrázku, a to i na webu. Titulky obou panelů mají nyní `cex.main = 0.92`.
+- Poznámka pod tabulkou 12.1 nyní začíná „*Poznámka.*“ jako ostatní poznámky. Bez toho ji `check-rendered-pdf.py` nenajde.
+
+**Kontroly:** `check-book-pdf.cjs` (282 řešení, 70 nápověd, 1 136 cílů odkazů, 45 boxů rozšíření);
+`check-pdf-typography.cjs` s novými případy; `check-chapter-12.R`; `check-table-layout.cjs` (web, kód 0).
+`check-rendered-pdf.py` byl spuštěn jen pro knihu: 42 poznámek o velikosti 9 pt a šedé linky. Společný běh se zastavuje u starého místního PDF kapitoly 3.
+Vlastní kontroly PDF v PyMuPDF (skripty se neuchovávají):
+
+- znaky mimo sazební obrazec, kromě převislé interpunkce: 0;
+- znaky bez glyfu: 0;
+- surový TeX, Markdown a HTML: 0;
+- nevyřešené vnitřní odkazy: 0 ze 2 587;
+- popisky tabulek samotné na konci strany: 0;
+- překrývající se text: 0, kromě falešných nálezů u ohraničení odmocnin a složených závorek.
+
+Náhledy všech stran prvního sestavení (653 stran) prošli čtyři pomocní agenti a podezřelá místa ověřili ve 110 dpi. Po opravách byly vizuálně
+zkontrolovány změněné strany, tj. přehledy, tabulky přesunuté celé na další stranu a obrázek 9.10. Stránky přehledů a kapitoly 12 byly vykresleny pro web a matematika v opravených buňkách ověřena.
+
+Po úpravě dělených tabulek bylo PDF sestaveno znovu (650 stran). Všechny uvedené kontroly prošly se stejným výsledkem.
+Kontrola linek tabulek v PyMuPDF hledá útržky tabulek a jejich návaznost přes stranu. Výsledek:
+
+| Nález | Předchozí sestavení | Nové sestavení |
+|---|---|---|
+| Dělených tabulek | 21 | 20 |
+| Jediný řádek na poslední straně | 6 | 0 |
+| Jediný řádek na první straně | 3 | 0 |
+| Slabá linka pod opakovaným záhlavím | 64 | 0 |
+| Poznámka mimo stranu konce tabulky | 0 | 0 |
+
+V předchozím sestavení byla odtržená poznámka nulová jen náhodou. Před úpravou proto proběhl zátěžový test v Typstu: 90 tabulek začínajících po 9 pt níže na straně. Dosavadní sazba v něm dala 4 osamocené poslední řádky, 4 osamocené první řádky a 3 odtržené poznámky, nová žádné. Vizuálně byly zkontrolovány strany tabulek 1.1, 6.10, 7.5, 9.3, 9.8, 10.2, 11.8, 11.17 a 12.1 a konce slovníčku a přehledu značení.
+
+**Volné místo na stranách** (porovnání se sestavením o 650 stranách, strany párované podle textu na konci strany a na začátku další):
+
+- Stran s více než 30 % prázdné sazební plochy je 40 místo 50; průměrně prázdných 7,8 % místo 9,0 %. Kniha má o 7 stran méně.
+- Strany, které autor uvedl (čísla předchozího sestavení, prázdná plocha před → po): 83 (67 → 1 %), 126 (31 → 4 %), 134 (32 → 1 %), 138 (34 → 1 %), 158 (22 → 0 %), 249 (42 → 12 %), 361 (86 → 4 %), 67 (28 → 14 %), 71 (29 → 14 %), 372 (36 → 23 %).
+- Beze změny nebo s malým zlepšením: 102 (53 → 46 %, obr. 3.17), 123 (48 → 37 %, obr. 4.5), 376 (63 → 38 %, obr. 10.8) a 392 (28 → 27 %, obr. 10.16). Typst tyto obrázky při přesunu umístil nad text na téže straně, a proto zůstávají v toku. Strana 341 (33 %): tabulku 9.9 uvádí věta s dvojtečkou. Strany 551 a 554 (32 a 56 %): otázky kapitoly 12 s obrázkem se nedělí.
+
+Po úpravě bylo PDF sestaveno celé znovu. Všechny výše uvedené kontroly prošly se stejným výsledkem (dělené tabulky: 0 osamocených řádků, 0 odtržených poznámek; 42 poznámek o 9 pt). Typst při sazbě nehlásí žádné varování. Kontrola přes `typst eval` ukázala, že všech 37 přesunutých bloků leží na začátku strany následující po jejich místě v textu. Čísla obrázků a tabulek se shodují s předchozím sestavením (262 popisků obrázků ve stejném pořadí). Všech 1 084 záložek PDF (17 kapitol, 167 oddílů, 900 pododdílů) vede na stranu se svým nadpisem. Vizuálně byly zkontrolovány strany 83–84, 244–245, 354–355 a 411–412.
+
+**Omezení a neřešené nálezy:**
+
+- Výřez snímku na obrázku 11.30 zasahuje do popisku osy „Theoretical quantiles“. Oprava vyžaduje nový snímek z JASP.
+- Přesunutý obrázek stojí za textem, který na něj odkazuje, někdy až na další straně (např. obr. 7.1 na s. 245 k textu na s. 244).
+- Přeuspořádání otázek kapitoly 12 (s. 551 a 554) by změnilo i web a zlomy se posunou s každou úpravou textu před nimi; odloženo k finální sazbě.
+- PDF kapitol se zlomem před řešeními (`chapter.lua`) nebyla sestavena; změna je jen odebrání jednoho bloku.
+- Vázání řádků a poznámky potřebuje tabulku bez sloučených buněk; v knize žádná tabulka sloučené buňky nemá. Tabulka se sloučenými buňkami by se dělila jako dosud.
+- Některé zarovnané řádky končí o 2–3 mm dříve. Velké snímky výstupu JASP (obr. 11.28, 11.43, 11.53, 11.58) mají v tisku drobné písmo.
+- PDF jednotlivých kapitol se znovu nesestavovala. Změny ve `layout.typ` a `typography.lua` se jich týkají. Ověřil je jen převodní test `check-pdf-typography.cjs` a překlad vzorového dokumentu s rozvržením kapitol v Typstu.
+
 <a id="hypoteza-permutace-2026-12-16"></a>
 
 ## 2026-12-16 — Kapitola 10: co testuje permutační test a na co je citlivý

@@ -35,7 +35,8 @@ Quarto a Rscript se hledají v PATH a poté v běžných místních umístěníc
 jinde použijte parametry `-QuartoPath` a `-RscriptPath` s cestami k programům.
 
 PDF obsahuje výklad, všechna zadání (15 v kapitole 3, 10 v kapitole 4, 12 v kapitole 5, 16 v kapitole 6, 14 v kapitole 7, 14 v kapitole 8, 15 v kapitole 9, 18 v kapitole 10), samostatný oddíl řešení s obousměrnými
-odkazy a literaturu citovanou v kapitole. Nepovinná rozšíření jsou rozepsaná.
+odkazy (navazuje na zadání bez zlomu strany) a literaturu citovanou v kapitole.
+Nepovinná rozšíření jsou rozepsaná.
 Závěrečný slovníček, přehled značení ani přehled funkcí Excelu se nepřipojují.
 Odkazy mimo kapitolu a na XLSX vedou na veřejný web a potřebují internet;
 pro práci offline si sešit stáhněte samostatně.
@@ -70,8 +71,11 @@ nenahrazuje vizuální prohlédnutí tabulek a nového kapitolového exportu.
 
 Typografické případy převodu (desetinná čísla včetně indexů a zlomků,
 unární minus a koncová tečka u desetinného čísla, oddělovací čárky,
-nezlomitelné vazby přes zvýraznění a odkazy, zachování
-matematiky a kódu) ověří `node scripts/check-pdf-typography.cjs`.
+nezlomitelné vazby přes zvýraznění a odkazy, číslo se znakem % a součin
+typu 2 × 2 na jednom řádku, zachování matematiky a kódu) ověří
+`node scripts/check-pdf-typography.cjs`. Číslo s tečkou na začátku nadpisu
+nebo buňky tabulky („1. kvartil“) filtr zapisuje s escapovanou tečkou;
+Typst by z něj jinak udělal číslovaný seznam s převislým odsazením.
 Typst v matematice zachovává mezeru vedle textového čísla `upright(…)`.
 Filtr proto spojuje unární minus i koncovou tečku s číslem a skript po převodu
 odstraňuje mezeru u lomítka, spojuje popisek typu *p*-hodnota a zapisuje
@@ -103,13 +107,14 @@ Z kořene projektu v PowerShellu spusťte:
 
 Platí stejné závislosti, parametry `-QuartoPath` a `-RscriptPath` a zákaz
 přesměrování výstupu jako u PDF jednotlivé kapitoly. Výsledek je
-`output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 430 stran).
-Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
-uvedené v `book.chapters` v `_quarto.yml` (nyní 1–10; nová kapitola se
+`output/pdf/zaklady-statistiky-pro-psychology.pdf` (při ověření 2026-12-16
+643 stran). Obsahuje titulní stranu s datem sestavení, úvod, obsah, všechny kapitoly
+uvedené v `book.chapters` v `_quarto.yml` (nyní 1–12; nová kapitola se
 přidá sama), literaturu, slovníček, přehled značení a přehled funkcí Excelu.
 Řešení cvičení jsou vždy v oddílu „Řešení cvičení“ na konci své kapitoly,
-s obousměrnými odkazy. Obrázky a tabulky se číslují podle kapitol, odkazy
-mezi kapitolami vedou uvnitř PDF.
+s obousměrnými odkazy; oddíl navazuje na poslední cvičení bez zlomu strany.
+Obrázky a tabulky se číslují podle kapitol, odkazy mezi kapitolami vedou
+uvnitř PDF.
 
 Nepovinná rozšíření ve výkladu mají světle šedý podklad, svislou linku vlevo
 a tučný titulek. Podklad i linka pokračují po zalomení na další stranu.
@@ -129,6 +134,54 @@ v kapitolách 5 a 9), dostane v pozdější kapitole jen v PDF příponu `-kNN`;
 skript upraví i odkazy na ni a přejmenování vypíše. Opakování mimo kapitoly
 export zastaví. Šířky sloupců širokých tabulek jen pro PDF sdílí
 s PDF kapitol tabulka `$PdfColumnWidths` v `scripts/pdf/common.ps1`.
+Nadpis cvičení, jehož automatický identifikátor obsahuje diakritiku, dostane
+v PDF identifikátor `pdf-kNN-exercise-N`, na který vede odkaz „Zpět na zadání“:
+prohlížeče založené na MuPDF (např. SumatraPDF) jmenné cíle s diakritikou
+nenajdou. Přehledy značení a funkcí Excelu mají v PDF pevné šířky sloupců
+(`referenceWidths` v `book.lua`, třída `keep-widths`), které `filters/table-style.lua`
+na rozdíl od ostatních tabulek se vzorci podle R78 nepřepíše. Dlouhý vzorec Excelu
+se v nich může zalomit také za středníkem nebo `&` mimo uvozovky; prázdný box
+mezi částmi nepřidá do kopírovaného textu žádný znak. Nepojmenovaný první
+sloupec krátkých čísel (značky ve snímcích kapitoly 11) dostane jen 6 % šířky.
+ID bloku (callout) s prefixem, který Quarto nezná jako typ křížového odkazu
+(např. `rozsireni-`), se přesune na obalový blok; jinak by převod do PDF
+hlásil varování a kotvu zahodil.
+
+Popisek tabulky drží se začátkem tabulky (`sticky` v `layout.typ`). Tabulka nižší
+než 9 cm se v souhrnném PDF nedělí a celá přejde na další stranu; vyšší tabulky
+pokračují s opakovaným záhlavím a silnou linkou pod ním (`book-page.typ`).
+Dělená tabulka nechá na každé straně aspoň dva řádky: první dva a poslední dva
+řádky těla drží pohromadě prázdná nedělitelná buňka přes ně v přidaném sloupci
+nulové šířky (`pdf-table` v `layout.typ`; jen tabulky bez sloučených buněk).
+Útržek na konci strany zůstává otevřený; silná linka tabulku uzavře až na její
+poslední straně. Poznámku (`table-note`) za tabulkou spojí `book.lua`
+s tabulkou (`pdf-noted-table` v `book-page.typ`): tabulka s poznámkou nižší
+než 9 cm se nedělí, u vyšší se poznámka stane posledním řádkem tabulky
+a zůstane s posledními dvěma řádky; je pak široká jako tabulka. Nadpisy se nedělí.
+
+Obrázek nebo nedělená tabulka (nižší než 9 cm) z běžného textu, která se nevejde
+na konec strany a nechala by na ní prázdné aspoň 4 cm, přejde na začátek další
+strany; mezeru zaplní text, který za ní následuje, nejvýše po další nadpis.
+`book.lua` takový blok obalí funkcí `pdf-float` z `book-page.typ`. Na místě
+zůstávají obrázky a tabulky uvedené větou zakončenou dvojtečkou, obsah cvičení
+(cvičení se nedělí, `pdf-exercise`), vše uvnitř rámečků a jiných bloků a celá
+kapitola 11: snímky JASP provázejí postup krok za krokem (`fixedParts`
+v `book.lua`).
+Přesunutý obrázek se umístí dřív než další obrázek nebo tabulka a před začátkem
+kapitoly, takže pořadí i číslování zůstávají zachovány.
+
+Typst rozhodnutí neumí ustálit sám: každé závisí na předchozích a obrázek, který
+mezi dvěma průchody sazby změní umístění, ztratí číslo. Sazba proto vždy
+umístí bloky podle zadaného výběru (vstup `pdf-floats`) a nahlásí, které by
+přesunula. `render-book-pdf.ps1` (`Complete-PdfFloats`) sází znovu s nahlášeným
+výběrem, dokud se nemění; sestavení se tím prodlouží asi o dvě minuty (při
+ověření 7 kol po 13–15 s). Typst někdy umístí blok na jeho vlastní stranu nad
+text, který mu předchází; sazba to nahlásí a blok se v dalším kole vrátí do
+toku. Blok, jehož volba se přepne potřetí, zůstane na místě; skript vypíše
+počet přesunutých bloků i seznam ponechaných. Volá přitom přímo Typst
+přibalený ke Quartu, protože `quarto typst` posílá výsledek dotazu do
+chybového výstupu. Výběr posledního sestavení zůstává pro kontroly
+v `tmp/pdf-book/quarto/kniha.floats.txt`.
 
 Nastavení je v `scripts/pdf/book.yml`, `book.lua` (rozdělení na kapitoly,
 přesun řešení, převod HTML přehledů na tabulky, odkazy) a `book-page.typ`

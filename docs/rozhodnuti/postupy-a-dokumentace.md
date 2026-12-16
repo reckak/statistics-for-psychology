@@ -750,6 +750,28 @@ velikost písma usnadňuje čtení a linka vyznačuje hranice bloku i při
 černobílém tisku. U nepovinných cvičení stačí označení u čísla.
 Sazbu popisuje [provozní návod](../provoz/pdf.md#pdf-cele-ucebnice).
 
+<a id="r80-doplneni-2026-12-16"></a>
+
+### Doplnění R80 z 2026-12-16
+
+Cvičení ani řešení cvičení nemusí v PDF začínat na nové straně; oddíl
+„Řešení cvičení“ navazuje na poslední zadání (v souhrnném PDF i v PDF
+kapitol). Proti prázdným místům na stranách se obrázek nebo krátká tabulka
+z běžného textu, která se nevejde na konec strany, přesune na začátek další
+strany a mezeru zaplní text, který za ní následuje. Kde se umístění při
+sazbě neustálí, blok zůstává na místě. V kapitole 11 (postup v JASP krok
+za krokem) se obrázky nepřesouvají. Pravidla a výjimky popisuje
+[provozní návod](../provoz/pdf.md#pdf-cele-ucebnice).
+
+**Doklad:** autor 2026-12-16 k návrhu podmíněného zlomu před řešeními:
+„Myslím, že cvičení ani řešení není potřeba začínat na nové straně.“
+Zároveň vyjmenoval strany s „zbytečně moc volného místa“ s otázkou, kdy
+se s tím dá něco udělat bez rozhození návaznosti okolního textu. Na zprávu,
+že přesun obrázků se ustálí jen v části kapitol, odpověděl: „Nemůžeš to
+tedy udělat pro těch 8 kapitol, u kterých to funguje?“ Na otázku, zda
+přesouvání snímků JASP v kapitole 11 vypnout, aby postup zůstal v pořadí
+textu, odpověděl: „Vypnout v kapitole 11“.
+
 <a id="r82-poznamky-bez-casu-a-odkazu"></a>
 
 ## R82 — Poznámky k prezentacím bez času a odkazu na oddíl kapitoly

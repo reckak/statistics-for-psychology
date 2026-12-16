@@ -9,17 +9,40 @@ local function last_word(el)
   end
 end
 
+-- A number keeps its percent sign and a product such as 2 × 2 stays on one line.
+local function number_bound(before, after)
+  if before.t ~= 'Str' or after.t ~= 'Str' then return false end
+  local digit_before, digit_after = before.text:match('%d$'), after.text:match('^%d')
+  return (digit_before and (after.text:match('^%%') or after.text:match('^\u{00D7}')))
+    or (digit_after and before.text:match('\u{00D7}$')) or false
+end
+
 local function bind(inlines)
   for i=2,#inlines-1 do
     if (inlines[i].t == 'Space' or inlines[i].t == 'SoftBreak') and
-        singles[last_word(inlines[i-1]) or ''] then
+        (singles[last_word(inlines[i-1]) or ''] or number_bound(inlines[i-1], inlines[i+1])) then
       inlines[i] = pandoc.Str('\u{00A0}')
     end
   end
   return inlines
 end
 
+-- Typst reads "1. " at the start of a heading or table cell as a numbered list,
+-- which adds a hanging indent; an escaped full stop keeps the number as text.
+local function escape_enum(inlines)
+  local n = #inlines > 1 and inlines[1].t == 'Str' and inlines[1].text:match('^(%d+)%.$')
+  if n and (inlines[2].t == 'Space' or inlines[2].t == 'SoftBreak') then
+    inlines[1] = pandoc.RawInline('typst', n .. '\\.')
+    return true
+  end
+end
+
 return {
+  { Header = function(el) if escape_enum(el.content) then return el end end,
+    Table = function(el)
+      return el:walk({ Plain = function(p) if escape_enum(p.content) then return p end end,
+        Para = function(p) if escape_enum(p.content) then return p end end })
+    end },
   { Div = function(el)
       local changed = false
       local title = el.attributes.title
