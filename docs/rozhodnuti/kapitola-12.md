@@ -40,3 +40,11 @@ Níže jsou zachovány původní záznamy schválených voleb, jejich důvody a 
 - **Zadání uzavřené otázky neprozrazuje postup, jehož volbu otázka ověřuje**, například že se interval počítá ze směrodatné chyby.
 
 **Doklad:** autor 2026-12-15 upozornil, že otázka 69 (nyní 77) má „až moc velkou nápovědu“, a požádal o zařazení souboru `starsi_testy.txt` do mapy zdrojů a o posouzení, zda se jeho otázkami „nechat inspirovat pro přidání dalších otázek“; plán se čtyřmi dvojicemi schválil. Během práce doplnil: „zvaž také, jestli do vzorců nepřidat rovnici na ověření závislosti/nezávislosti a jeden navazující příklad“ (na otázku zvolil „Dvojice otázek“) a „U korelací bych také zvážil obrázkové otázky, např popsat vztah na obrázku z hlediska těsnosti, linearity/monotónnosti a směru. nebo odhadnout korelaci z obrázku s nějakou tolerancí.“ Toleranci ±0,15 zvolila tato práce; autor ji výslovně neschvaloval.
+
+<a id="r94-doplneni-2026-12-16"></a>
+
+### Doplnění R94 — 2026-12-16
+
+**Rozsah a důvod.** Zachovat všech 126 dosavadních otázek a doplnit dvě dvojice, celkem tedy 65 uzavřených a 65 otevřených otázek. V kapitole 6 vedle významu síly ověřit, jak se mění s velikostí skutečného rozdílu, velikostí výběru, variabilitou a hladinou významnosti. V kapitole 10 vedle chyby přepisu procvičit rozpoznání vlivu jednoho bodu na Pearsonovo *r* ve třech grafech a odůvodněný postup při práci s odlehlým pozorováním včetně zprávy o výsledcích. Rozhodující je úsudek bez náročného počítání.
+
+**Doklad.** Autor navrhl obě dvojice a na otázku, zda je zapracovat přímo do kapitoly, odpověděl „Ano, přidat obě dvojice a zachovat všech 126 dosavadních otázek.“ [Aktuální obsah](../kapitoly/12-procvicovani.md#mapa-kapitola-12) a [kontroly](../historie/2026-12-16-kapitola-12.md#revize-kapitola-12-2026-12-16).

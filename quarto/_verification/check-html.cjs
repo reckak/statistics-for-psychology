@@ -285,17 +285,17 @@ const server = http.createServer((req, res) => {
       if (file === 'quarto/kapitola_12.html') {
         // R94: practice questions with immediate feedback (closed) and folded hints and solutions (open).
         assert.equal(await page.locator('merror').count(),0,'Chapter 12 mathematics parses');
-        assert.equal(await solutions.count(),126,'Every question of chapter 12 has a solution');
-        // Picture questions on correlation: both figures load and have a description.
+        assert.equal(await solutions.count(),130,'Every question of chapter 12 has a solution');
+        // Picture questions on correlation: all figures load and have a description.
         const imgs12=page.locator('main figure img');
-        assert.equal(await imgs12.count(),2,'Two figures in chapter 12');
+        assert.equal(await imgs12.count(),3,'Three figures in chapter 12');
         for (const img of await imgs12.all()) {
           assert(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'Chapter 12 figure loads');
           assert((await img.getAttribute('alt')).length>30,'Chapter 12 figure has a description');
         }
         const closed12=page.locator('.uzavrena-otazka.interaktivni');
-        assert.equal(await closed12.count(),63,'All closed questions are interactive');
-        assert.equal(await page.locator('.callout[title="Ukázat nápovědu"]').count(),63,'Every open question has a hint');
+        assert.equal(await closed12.count(),65,'All closed questions are interactive');
+        assert.equal(await page.locator('.callout[title="Ukázat nápovědu"]').count(),65,'Every open question has a hint');
         for(const title of ['Ukázat nápovědu','Ukázat řešení']) {
           const open12=await page.locator(`.callout[title="${title}"] .callout-collapse`).evaluateAll(items=>items.filter(e=>e.classList.contains('show')||e.getClientRects().length).length);
           assert.equal(open12,0,`${title}: folded at the start`);
@@ -3291,8 +3291,8 @@ const server = http.createServer((req, res) => {
     assert.equal(await plain.locator('.callout[title="Ukázat řešení"] .callout-collapse:visible').count(),14);
     assert(await plain.locator('#rozsireni-welch-stupne .callout-collapse').isVisible());
     await plain.goto(base + 'quarto/kapitola_12.html');
-    assert.equal(await plain.locator('.callout[title="Ukázat řešení"] .callout-collapse:visible').count(),126);
-    assert.equal(await plain.locator('.uzavrena-otazka ol > li:visible').count(),63*5,'Options readable without JavaScript');
+    assert.equal(await plain.locator('.callout[title="Ukázat řešení"] .callout-collapse:visible').count(),130);
+    assert.equal(await plain.locator('.uzavrena-otazka ol > li:visible').count(),65*5,'Options readable without JavaScript');
     assert.equal(await plain.locator('.moznost').count(),0);
     for (const file of ['znaceni','excel']) {
       await plain.goto(base + `quarto/${file}.html`);

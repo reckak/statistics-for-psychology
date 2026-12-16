@@ -57,3 +57,21 @@ ch12_draw('odhad-r', {
     title(main = k, adj = 0, font.main = 2, cex.main = 1.1, col.main = ch12_ink)
   }
 }, width = 7.2, height = 6.4)
+
+# The same ten pairs of scores in each panel, with one additional observation.
+ch12_body <- data.frame(x = 8:17, y = c(9, 12, 8, 13, 10, 15, 11, 16, 13, 17))
+ch12_navic <- data.frame(x = c(12, 39, 38), y = c(38, 0, 37), row.names = c('I', 'II', 'III'))
+ch12_korelace <- function(d) cor(d$x, d$y)
+ch12_s_bodem <- sapply(1:3, function(i) ch12_korelace(rbind(ch12_body, ch12_navic[i, ])))
+ch12_bez_bodu <- ch12_korelace(ch12_body)
+ch12_draw('vliv-bodu', {
+  par(mfrow = c(1, 3), mar = c(3.2, 2.4, 1.8, .6), mgp = c(1.8, .4, 0),
+      oma = c(.2, 1.5, 0, 0), cex = .95, tcl = -.2)
+  for (i in 1:3) {
+    ch12_points(ch12_body$x, ch12_body$y, xlim = c(0, 40), ylim = c(0, 40),
+                xlab = 'První měření', ylab = '', asp = 1)
+    points(ch12_navic$x[i], ch12_navic$y[i], pch = 23, bg = '#E88737', col = '#873D10', cex = 1.5)
+    title(main = rownames(ch12_navic)[i], cex.main = 1, col.main = ch12_ink, line = .3)
+  }
+  mtext('Druhé měření', side = 2, outer = TRUE, las = 0, line = .1, cex = .94)
+}, width = 8.4, height = 3.25)

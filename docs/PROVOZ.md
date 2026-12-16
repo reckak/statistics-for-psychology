@@ -133,12 +133,14 @@ a `title="Ukázat řešení"`.
 
 Nadpisy otázek se číslují průběžně od 1 v celé kapitole (`### N. Uzavřená otázka
 {#otazka-12-NNN .unnumbered}`); podle nich `scripts/pdf/book.lua` přesouvá řešení na
-konec kapitoly a nápovědu na jejich začátek. Při přidání, odebrání nebo přesunu otázky
-upravte klíč v `quarto/_verification/check-chapter-12.R`. Skript kontroluje strukturu,
+konec kapitoly a nápovědu na jejich začátek. Číslo v ID zůstává při přečíslování stejné,
+takže se může lišit od pořadového čísla otázky. Při přidání, odebrání nebo přesunu otázky
+upravte klíč, pořadí ID a čísla kontrolovaných otázek v `quarto/_verification/check-chapter-12.R`.
+Skript kontroluje strukturu,
 odkazy na výklad, délky možností a nezávisle přepočítává číselné odpovědi. Všechny
 možnosti ve vykresleném webu proklikává `check-html.cjs`; počty otázek a ID otázky pro test
 klávesnicí jsou v něm zadané pevně. Bodové grafy obrázkových otázek kreslí `scripts/kapitola_12.R`
-(spouští jej `render-figures.R`) z modelových dat s přesně nastaveným *r*; uvedené hodnoty *r*
+(spouští jej `render-figures.R`) z modelových dat. Uvedené hodnoty *r*
 přepočítává `check-chapter-12.R`.
 
 <a id="datasety-jasp"></a>
