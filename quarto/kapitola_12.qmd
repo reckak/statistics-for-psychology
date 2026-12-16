@@ -1,6 +1,6 @@
 # Procvičování před zápočtovým testem {#sec-kapitola-12}
 
-Tato kapitola nabízí 130 otázek ke kapitolám 1–10. Stejně jako v zápočtovém testu je polovina otázek uzavřených a polovina otevřených. Při řešení se obejdete bez Excelu i bez kalkulačky. Na nových příkladech si ověříte, zda dokážete použít to, co jste se naučili. Práce v programu JASP z kapitoly 11 se zde nezkouší.
+Tato kapitola nabízí 140 otázek ke kapitolám 1–10. Stejně jako v zápočtovém testu je polovina otázek uzavřených a polovina otevřených. Při řešení se obejdete bez Excelu i bez kalkulačky. Na nových příkladech si ověříte, zda dokážete použít to, co jste se naučili. Práce v programu JASP z kapitoly 11 se zde nezkouší.
 
 ::: {.callout-note title="Co si procvičíte"}
 - Rozpoznáte, kterého pojmu nebo postupu se otázka týká, a odlišíte jej od podobných.
@@ -417,7 +417,33 @@ E.  Spojnice polygonu naznačuje uspořádanou číselnou stupnici, po níž se 
 Výklad: [Proč vždy potřebujeme vědět „z čeho“](kapitola_02.qmd#sec-jmenovatel); [Sloupcový graf](kapitola_02.qmd#sec-sloupcovy-graf); [Výsečový graf](kapitola_02.qmd#sec-vysecovy-graf).
 :::
 
-### 17. Otevřená otázka {#otazka-12-017 .unnumbered}
+### 17. Uzavřená otázka {#otazka-12-131 .unnumbered}
+
+Vyšší skór chronotypu znamená výraznější příklon k rannímu typu. Na obrázku [-@fig-k12-chronotyp] patří hodnota na hranici dvou intervalů do intervalu vpravo. Které tvrzení o výsledcích těchto studentů je správné?
+
+![Skóry chronotypu u 25 studentů](../assets/chapter-12/plots/chronotyp.svg){#fig-k12-chronotyp fig-alt="Histogram skórů chronotypu. Vodorovná osa udává skór v bodech od 0 do 35, svislá absolutní četnost od 0 do 10. Intervaly mají šířku pěti bodů."}
+
+::: {.uzavrena-otazka data-spravne="D"}
+A.  Nejčastějším jednotlivým skórem bylo přesně 5 bodů.
+B.  Přesně 10 bodů získalo celkem šest studentů.
+C.  Delší chvost rozdělení směřuje k nižším skórům.
+D.  Alespoň 15 bodů získalo celkem pět studentů.
+E.  Každý student získal méně než 25 bodů.
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Správně je **D**.
+
+A.  Výška sloupce se vztahuje k celému intervalu. K určení nejčastější jednotlivé hodnoty bychom potřebovali podrobnější údaje.
+B.  Šest studentů je v intervalu od 10 do méně než 15 bodů. Kolik z nich dosáhlo právě dolní hranice, nevíme.
+C.  Porovnejte, jak daleko od nejčetnějšího intervalu sahají pozorované hodnoty na každou stranu.
+D.  Od 15 bodů výše jsou četnosti 3, 1, 0 a 1. Dohromady tedy $3+1+0+1=5$ studentů. Skór 15 do součtu patří.
+E.  Prázdný interval nemusí znamenat konec rozdělení. Podívejte se i na sloupec vpravo od mezery.
+
+Výklad: [Histogram](kapitola_02.qmd#sec-histogram).
+:::
+
+### 18. Otevřená otázka {#otazka-12-017 .unnumbered}
 
 Osm studentů uvedlo, kdy se o víkendu bez budíku probouzejí, v hodinách po půlnoci (6,5 znamená 6:30): 6,5; 7,0; 7,5; 8,0; 8,0; 8,5; 9,0; 10,0.
 
@@ -441,7 +467,7 @@ b)  Přesunuly by se jen hodnoty ležící přesně na mezích: 7,0 do intervalu
 Výklad: [Intervalové třídění číselných údajů](kapitola_02.qmd#sec-tridni-intervaly); [Které meze do intervalu patří](kapitola_02.qmd#sec-hranice-intervalu).
 :::
 
-### 18. Otevřená otázka {#otazka-12-018 .unnumbered}
+### 19. Otevřená otázka {#otazka-12-018 .unnumbered}
 
 Krátký test porozumění vtipům má 10 položek, za každou správně vysvětlenou pointu je 1 bod. @tbl-k12-018 ukazuje výsledky 40 studentů; méně než 4 body nezískal nikdo. Dvěma až třemi větami popište tvar rozdělení včetně směru zešikmení a vysvětlete, co nahromadění výsledků u 10 bodů znamená pro porovnání studentů s nejlepším porozuměním.
 
@@ -467,7 +493,7 @@ Samotný tvar je podnětem k této úvaze, nikoli jejím důkazem; k posouzení 
 Výklad: [Co nám říká tvar rozdělení](kapitola_02.qmd#sec-tvar-rozdeleni); [Hranice měření: efekt podlahy a stropu](kapitola_02.qmd#sec-podlaha-strop).
 :::
 
-### 19. Otevřená otázka {#otazka-12-019 .unnumbered}
+### 20. Otevřená otázka {#otazka-12-019 .unnumbered}
 
 Infografika porovnává počet studentů, kteří se označili za večerní typ: v prvním ročníku 20 a ve třetím ročníku 40. Každý počet znázorňuje jeden budík; budík třetího ročníku je dvakrát vyšší a zároveň dvakrát širší než budík prvního ročníku.
 
@@ -489,7 +515,7 @@ b)  Použijeme stejně široké sloupce s osou od nuly nebo stejně velké ikony
 Výklad: [Čtení grafů a zavádějící zobrazení](kapitola_02.qmd#sec-zavadejici-grafy); [Podíly, procenta a jejich základ](kapitola_02.qmd#sec-relativni-cetnost).
 :::
 
-### 20. Otevřená otázka {#otazka-12-020 .unnumbered}
+### 21. Otevřená otázka {#otazka-12-020 .unnumbered}
 
 Studentka chce ukázat rozdělení skórů ve škále smyslu pro humor (celá čísla 0–60 bodů) u 200 studentů. Vytvořila sloupcový graf, v němž má každý skór, který se vyskytl, samostatný sloupec, a sloupce seřadila od nejčetnějšího skóru po nejméně četný. Dvěma až třemi větami vysvětlete, proč z tohoto grafu tvar rozdělení nepoznáme, a navrhněte vhodnější zobrazení.
 
@@ -507,9 +533,34 @@ Přijatelný je také polygon četností nebo jiné zobrazení, které zachová 
 Výklad: [Grafy četností](kapitola_02.qmd#sec-grafy-cetnosti); [Histogram](kapitola_02.qmd#sec-histogram); [Jak intervaly mění obraz dat](kapitola_02.qmd#sec-volba-intervalu).
 :::
 
+### 22. Otevřená otázka {#otazka-12-132 .unnumbered}
+
+Deset studentů uvedlo, kolik ze tří kreseb jim připadalo vtipných. Odpovědi byly 2, 1, 3, 2, 0, 1, 2, 3, 2 a 2. Sestavte tabulku absolutních a relativních četností pro všechny čtyři možné odpovědi. Co vyjadřuje součet $\sum_{j=1}^{4}p_j$ a jakou má hodnotu?
+
+::: {.callout-tip collapse="true" title="Ukázat nápovědu"}
+Číslo řádku $j$ a počet vtipných kreseb jsou dvě různé věci. Která odpověď patří do prvního řádku, když začnete nejnižší hodnotou?
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+| Počet vtipných kreseb | Absolutní četnost | Relativní četnost |
+|---:|---:|---:|
+| 0 | 1 | 0,1 |
+| 1 | 2 | 0,2 |
+| 2 | 5 | 0,5 |
+| 3 | 2 | 0,2 |
+
+: Četnosti odpovědí deseti studentů {#tbl-k12-kresby}
+
+Každou absolutní četnost vydělíme deseti. Součet $0{,}1+0{,}2+0{,}5+0{,}2=1$ představuje podíl všech studentů, protože každý patří právě do jednoho ze čtyř řádků.
+
+**Nesmí chybět:** četnosti všech čtyř odpovědí, jejich podíly a vysvětlení, proč součet podílů odpovídá 100 % studentů.
+
+Výklad: [Podíly, procenta a jejich základ](kapitola_02.qmd#sec-relativni-cetnost) a [součty četností a znak sumace](kapitola_02.qmd#sec-sumace).
+:::
+
 ## Kapitola 3: Ukazatele polohy, variability a tvaru {#sec-procvicovani-03}
 
-### 21. Uzavřená otázka {#otazka-12-021 .unnumbered}
+### 23. Uzavřená otázka {#otazka-12-021 .unnumbered}
 
 Šest studentů mělo za pět minut vymyslet co nejvíce neobvyklých způsobů, jak použít kancelářskou sponku. Zapsané počty nápadů byly 2, 3, 3, 5, 6 a 11. Při kontrole se ukázalo, že u posledního studenta bylo místo skutečných 29 nápadů omylem zapsáno 11. Jak se po opravě změní průměr, medián a modus počtu nápadů?
 
@@ -533,7 +584,7 @@ E.  Průměr využívá velikost každé hodnoty, nejen její pořadí. Jakákol
 Výklad: [Aritmetický průměr](kapitola_03.qmd#sec-prumer); [Výhody a omezení modu, mediánu a průměru](kapitola_03.qmd#sec-volba-stredu).
 :::
 
-### 22. Uzavřená otázka {#otazka-12-022 .unnumbered}
+### 24. Uzavřená otázka {#otazka-12-022 .unnumbered}
 
 V kurzu s 25 studenty vyučující zjišťoval, jak dlouho po zadání seminární práce trvalo studentům, než se do ní pustili. Za celý kurz činil průměr 8 dní. Ve skupině A s 20 studenty byl průměr 7 dní. Jak dlouho v průměru odkládalo začátek práce zbývajících pět studentů ze skupiny B?
 
@@ -557,7 +608,7 @@ E.  Průměry skupin nelze jen sečíst. Do celkového průměru vstupuje každ�
 Výklad: [Průměr více skupin](kapitola_03.qmd#sec-vazeny-prumer).
 :::
 
-### 23. Uzavřená otázka {#otazka-12-023 .unnumbered}
+### 25. Uzavřená otázka {#otazka-12-023 .unnumbered}
 
 Devět studentů vymýšlelo názvy pro nový výrobek. Počty jejich nápadů v pořadí, v jakém byly zapsány, byly 6, 3, 20, 2, 9, 3, 12, 4 a 7. Jaký je 3. kvartil počtu nápadů podle konvence této učebnice (lineární interpolace)?
 
@@ -581,7 +632,7 @@ E.  Úroveň kvantilu neurčuje, jakou část vzdálenosti mezi minimem a maxime
 Výklad: [Hlavní konvence v této učebnici: kvantily s interpolací](kapitola_03.qmd#sec-vypocet-kvantilu).
 :::
 
-### 24. Uzavřená otázka {#otazka-12-024 .unnumbered}
+### 26. Uzavřená otázka {#otazka-12-024 .unnumbered}
 
 Pět studentů si dva týdny zapisovalo, kolikrát odložili naplánované učení. Zaznamenali 3, 9, 6, 3 a 9 odložení. Z těchto dat chceme odhadnout rozptyl v populaci studentů. Jaký je výběrový rozptyl $s^2$?
 
@@ -605,7 +656,7 @@ E.  Průměr je $30/5=6$, odchylky jsou $-3$, 3, 0, $-3$ a 3, součet jejich čt
 Výklad: [Druhé mocniny a rozptyl](kapitola_03.qmd#sec-rozptyl); [Proč při odhadování používáme $n-1$](kapitola_03.qmd#sec-korekce-rozptylu).
 :::
 
-### 25. Uzavřená otázka {#otazka-12-025 .unnumbered}
+### 27. Uzavřená otázka {#otazka-12-025 .unnumbered}
 
 V krabicovém grafu počtu nápadů v úloze na tvořivost je 1. kvartil 6 a 3. kvartil 10 nápadů. Tři nejvyšší pozorované hodnoty jsou 13, 15 a 25 nápadů. Graf se kreslí podle pravidla 1,5násobku mezikvartilového rozpětí. Které tvrzení o horní části grafu je správné?
 
@@ -629,7 +680,7 @@ E.  Mezikvartilové rozpětí je $10-6=4$, jeho 1,5násobek 6, horní mez $10+6=
 Výklad: [Krabicový graf](kapitola_03.qmd#sec-boxplot).
 :::
 
-### 26. Uzavřená otázka {#otazka-12-026 .unnumbered}
+### 28. Uzavřená otázka {#otazka-12-026 .unnumbered}
 
 U 200 studentů vyšla v dotazníku prokrastinace šikmost 1,1 a exces 2,5. Která interpretace těchto dvou ukazatelů je nejpřiměřenější? Srovnání se týká normálního modelu se stejným průměrem a směrodatnou odchylkou.
 
@@ -653,7 +704,7 @@ E.  Tento popis bychom očekávali spíše při záporné šikmosti a záporném
 Výklad: [Šikmost](kapitola_03.qmd#sec-koeficient-sikmosti); [Exces](kapitola_03.qmd#sec-spicatost).
 :::
 
-### 27. Uzavřená otázka {#otazka-12-027 .unnumbered}
+### 29. Uzavřená otázka {#otazka-12-027 .unnumbered}
 
 Sto studentů uvedlo, kolikrát včera odložili úkol, který si naplánovali: 40 studentů ani jednou, 45 jednou a po pěti studentech dvakrát, třikrát a čtyřikrát. Rozdělení má delší chvost vpravo. Které tvrzení o průměru a mediánu platí?
 
@@ -677,7 +728,7 @@ E.  Obě míry se počítají ze všech 100 hodnot, ne z pěti různých hodnot 
 Výklad: [Střed a tvar rozdělení](kapitola_03.qmd#sec-stred-tvar); [Medián: prostřední poloha](kapitola_03.qmd#sec-median).
 :::
 
-### 28. Otevřená otázka {#otazka-12-028 .unnumbered}
+### 30. Otevřená otázka {#otazka-12-028 .unnumbered}
 
 Deset studentů vymyslelo v úloze na tvořivost 1, 2, 3, 3, 4, 5, 5, 5, 8 a 11 nápadů. Spolužák tvrdí, že 80. percentil je 5 nápadů. Ověřte jeho tvrzení lineární interpolací a určete také inkluzivní percentilové pořadí pěti nápadů. V čem se oba údaje liší?
 
@@ -693,7 +744,7 @@ Pěti nebo méně nápadů dosáhlo 8 z 10 studentů, percentilové pořadí vý
 Výklad: [Percentilové pořadí není hodnota percentilu](kapitola_03.qmd#sec-percentilove-poradi); [Hlavní konvence v této učebnici: kvantily s interpolací](kapitola_03.qmd#sec-vypocet-kvantilu).
 :::
 
-### 29. Otevřená otázka {#otazka-12-029 .unnumbered}
+### 31. Otevřená otázka {#otazka-12-029 .unnumbered}
 
 Výzkumnice změřila skór prokrastinace u 12 studentů a chce odhadnout rozptyl skórů v populaci všech studentů oboru. Předpokládejte nezávislý náhodný výběr. Kolega jí radí dělit součet čtverců odchylek od průměru dvanácti, protože „máme 12 lidí a nikoho nevyřazujeme“. Dvěma až třemi větami vysvětlete, proč se při tomto odhadu dělí 11, a uveďte, co tato volba zaručuje a co ne.
 
@@ -709,7 +760,7 @@ Součet čtverců odchylek od výběrového průměru je nejvýše tak velký ja
 Výklad: [Proč při odhadování používáme $n-1$](kapitola_03.qmd#sec-korekce-rozptylu).
 :::
 
-### 30. Otevřená otázka {#otazka-12-030 .unnumbered}
+### 32. Otevřená otázka {#otazka-12-030 .unnumbered}
 
 Pět studentů uvedlo, o kolik dní odložili začátek přípravy na zkoušku: 2, 3, 4, 6 a 25 dní. Vypočtěte medián absolutních odchylek od mediánu (MedAD). Potom uveďte, jak by se MedAD a výběrová směrodatná odchylka změnily, kdyby poslední student uvedl místo 25 dní 60 dní. Směrodatnou odchylku nepočítejte, jen určete směr změny a zdůvodněte jej jednou větou.
 
@@ -725,7 +776,7 @@ Medián je 4 dny, absolutní odchylky od něj jsou 2, 1, 0, 2 a 21, po seřazen�
 Výklad: [Medián absolutních odchylek od mediánu](kapitola_03.qmd#sec-median-absolutnich); [Směrodatná odchylka a původní jednotky](kapitola_03.qmd#sec-smerodatna-odchylka).
 :::
 
-### 31. Otevřená otázka {#otazka-12-031 .unnumbered}
+### 33. Otevřená otázka {#otazka-12-031 .unnumbered}
 
 Aplikace zaznamenávala, kolik času denně studenti tráví na sociálních sítích místo učení. V hodinách vyšel průměr 1,5 h, medián 1,2 h a směrodatná odchylka 0,5 h. Převeďte časy na minuty a určete průměr, medián, směrodatnou odchylku a rozptyl v příslušných jednotkách. Potom uveďte, jak se tyto čtyři hodnoty změní, když zjistíme, že aplikace ke každému záznamu omylem přičetla 6 minut, a tuto chybu opravíme. Jednou větou vysvětlete, zda vyšší číselná hodnota rozptylu po převodu znamená větší rozdíly mezi studenty.
 
@@ -741,7 +792,7 @@ Po převodu na minuty: průměr $1{,}5\times60=90$ min, medián $1{,}2\times60=7
 Výklad: [Co mění posun a změna jednotek](kapitola_03.qmd#sec-zmena-skaly); [Co od ukazatelů polohy a variability očekáváme](kapitola_03.qmd#sec-vlastnosti-ukazatelu).
 :::
 
-### 32. Otevřená otázka {#otazka-12-032 .unnumbered}
+### 34. Otevřená otázka {#otazka-12-032 .unnumbered}
 
 Ve velkém souboru studentů vymyslela v úloze na tvořivost většina 3 až 8 nápadů, nikdo méně než 2, ale několik studentů 20 až 30 nápadů. Jaké znaménko šikmosti počtu nápadů očekáváte a proč? Kolega u jiného souboru dostal šikmost přesně 0 a usoudil, že rozdělení je souměrné. Jednou až dvěma větami posuďte, zda je jeho závěr oprávněný.
 
@@ -757,7 +808,7 @@ Očekávám kladnou šikmost: několik výsledků 20 až 30 nápadů tvoří del
 Výklad: [Šikmost](kapitola_03.qmd#sec-koeficient-sikmosti); [Střed a tvar rozdělení](kapitola_03.qmd#sec-stred-tvar).
 :::
 
-### 33. Otevřená otázka {#otazka-12-033 .unnumbered}
+### 35. Otevřená otázka {#otazka-12-033 .unnumbered}
 
 Vyučující zaznamenal u 40 studentů, o kolik dní po termínu odevzdali seminární práci; kdo odevzdal včas, má 0 dní. Nejvíce studentů odevzdalo včas, většina do dvou dnů po termínu a pět studentů až po 20 až 40 dnech. Pro každou ze tří otázek zvolte ukazatel středu a volbu zdůvodněte jednou větou: (a) Jaký výsledek se vyskytoval nejčastěji? (b) Která hodnota rozdělí seřazená zpoždění na dvě poloviny a nezávisí na přesné délce pěti největších zpoždění? (c) Vyučující chce z jednoho čísla dopočítat celkový počet dní zpoždění, které musí při hodnocení zohlednit.
 
@@ -773,7 +824,7 @@ Každý ukazatel středu odpovídá na jinou otázku: co je nejčastější, kde
 Výklad: [Výhody a omezení modu, mediánu a průměru](kapitola_03.qmd#sec-volba-stredu); [Aritmetický průměr](kapitola_03.qmd#sec-prumer).
 :::
 
-### 34. Otevřená otázka {#otazka-12-034 .unnumbered}
+### 36. Otevřená otázka {#otazka-12-034 .unnumbered}
 
 Dvě skupiny po šesti studentech vymýšlely neobvyklá použití cihly. Skupina, která předtím poslouchala hudbu, měla počty nápadů 8, 3, 13, 6, 9 a 5, skupina bez hudby 12, 17, 9, 7, 13 a 10. Určete u obou skupin medián, 1. a 3. kvartil a mezikvartilové rozpětí. Výsledky můžete zapsat do dvou řádků. Jednou větou popište, čím se skupiny liší a čím ne.
 
@@ -793,7 +844,7 @@ Výklad: [Hlavní konvence v této učebnici: kvantily s interpolací](kapitola_
 
 ## Kapitola 4: Normální rozdělení a standardní skóry {#sec-procvicovani-04}
 
-### 35. Uzavřená otázka {#otazka-12-035 .unnumbered}
+### 37. Uzavřená otázka {#otazka-12-035 .unnumbered}
 
 Studentka psychologie získala v dotazníku empatie 42 bodů. V normách pro obecnou dospělou populaci je průměr 36 bodů a směrodatná odchylka 6 bodů, v normách pro studenty psychologie je průměr 48 bodů a směrodatná odchylka 3 body. Jaké *z*-skóry má její výsledek vůči těmto dvěma referenčním skupinám?
 
@@ -817,7 +868,7 @@ E.  Rozdíl od průměru je vyjádřen v bodech, nikoli v jednotkách směrodatn
 Výklad: [Výsledek vždy k něčemu vztahujeme](kapitola_04.qmd#sec-referencni-skupina); [Poloha výsledku a *z*-skór](kapitola_04.qmd#sec-z-skor).
 :::
 
-### 36. Uzavřená otázka {#otazka-12-036 .unnumbered}
+### 38. Uzavřená otázka {#otazka-12-036 .unnumbered}
 
 V dotazníku perfekcionismu má většina z 300 respondentů nízký skór a jen několik lidí velmi vysoký. Rozdělení je výrazně zešikmené doprava a směrodatná odchylka je 6 bodů. Výzkumník převede každý skór na *z*-skór pomocí průměru a směrodatné odchylky téhož souboru. Co platí o získaných *z*-skórech?
 
@@ -841,7 +892,7 @@ E.  Průměr *z*-skórů je 0, ale medián se posune stejně jako ostatní hodno
 Výklad: [Standardizace nemění tvar rozdělení](kapitola_04.qmd#sec-standardizace).
 :::
 
-### 37. Uzavřená otázka {#otazka-12-037 .unnumbered}
+### 39. Uzavřená otázka {#otazka-12-037 .unnumbered}
 
 Skór dotazníku extraverze popisujeme modelem $N(30,5)$, tedy s průměrem 30 a směrodatnou odchylkou 5 bodů. Výška hustoty tohoto modelu je u 30 bodů přibližně 0,08 a u 35 bodů přibližně 0,048 na bod. Které tvrzení je správné?
 
@@ -865,7 +916,7 @@ E.  Hustota se udává na jednotku skóru. Při převodu na jiné jednotky se zm
 Výklad: [Co znamená výška a co plocha](kapitola_04.qmd#sec-hustota).
 :::
 
-### 38. Uzavřená otázka {#otazka-12-038 .unnumbered}
+### 40. Uzavřená otázka {#otazka-12-038 .unnumbered}
 
 Skór perfekcionismu má v normativním souboru přibližně normální rozdělení s průměrem 40 bodů a směrodatnou odchylkou 6 bodů. Jaký podíl lidí má podle pravidla 68–95–99,7 skór mezi 34 a 52 body?
 
@@ -889,7 +940,7 @@ E.  Meze mají *z*-skóry $(34-40)/6=-1$ a $(52-40)/6=2$. Mezi průměrem a $z=-
 Výklad: [Orientační pravidlo 68–95–99,7](kapitola_04.qmd#sec-pravidlo-normalni); [Od hodnoty k podílu](kapitola_04.qmd#sec-hodnota-podil).
 :::
 
-### 39. Uzavřená otázka {#otazka-12-039 .unnumbered}
+### 41. Uzavřená otázka {#otazka-12-039 .unnumbered}
 
 Dotazník empatie má nejvyšší možný skór 40 bodů. U 150 studentů ošetřovatelství má normální Q–Q graf (teoretické kvantily vodorovně, pozorované skóry svisle) tento tvar: nejnižší body leží hluboko pod přímkou, střední body mírně nad ní a nejvyšší body se zplošťují pod přímkou. Který popis nejlépe odpovídá grafu?
 
@@ -913,7 +964,7 @@ E.  Bod nad přímkou znamená, že pozorovaná hodnota je vyšší než hodnota
 Výklad: [Jak číst odchylky od přímky](kapitola_04.qmd#sec-qq-odchylky).
 :::
 
-### 40. Otevřená otázka {#otazka-12-040 .unnumbered}
+### 42. Otevřená otázka {#otazka-12-040 .unnumbered}
 
 Výsledek dotazníku extraverze je ve zprávě vyjádřen na škále IQ-skórů (průměr 100, směrodatná odchylka 15) jako 130. Převeďte jej na *z*-skór a na T-skór. Odhadněte podíl lidí s vyšším výsledkem, pokud pro rozdělení skórů použijeme normální model. Které převody by platily i pro zešikmené rozdělení?
 
@@ -931,7 +982,7 @@ Vyjádření na škále IQ-skórů nic neříká o inteligenci: jde stále o vý
 Výklad: [Společná poloha, různá čísla](kapitola_04.qmd#sec-prepocty-skoru); [Orientační pravidlo 68–95–99,7](kapitola_04.qmd#sec-pravidlo-normalni).
 :::
 
-### 41. Otevřená otázka {#otazka-12-041 .unnumbered}
+### 43. Otevřená otázka {#otazka-12-041 .unnumbered}
 
 Skór empatie má v normativním souboru přibližně normální rozdělení $N(60,8)$, tedy s průměrem 60 a směrodatnou odchylkou 8 bodů. Autoři metodiky chtějí uvést dvě orientační hranice: skór, pod nímž leží přibližně 2,5 % lidí, a skór, nad nímž leží přibližně 16 % lidí. Pomocí pravidla 68–95–99,7 určete obě hranice a u každé napište, o kolik směrodatných odchylek a kterým směrem leží od průměru a jak to z pravidla plyne.
 
@@ -949,7 +1000,7 @@ V normálním modelu leží pod 44 body přibližně 2,3 % výsledků a nad 68 b
 Výklad: [Od podílu zpět k hodnotě](kapitola_04.qmd#sec-podil-hodnota); [Orientační pravidlo 68–95–99,7](kapitola_04.qmd#sec-pravidlo-normalni).
 :::
 
-### 42. Otevřená otázka {#otazka-12-042 .unnumbered}
+### 44. Otevřená otázka {#otazka-12-042 .unnumbered}
 
 Tři lidé mají v dotazníku perfekcionismu *z*-skóry 0,6; 0,95 a 1,05. Ve zprávě se uvádějí jen steny: sten 7 odpovídá *z*-skórům větším než 0,5 a nejvýše 1, sten 8 *z*-skórům větším než 1 a nejvýše 1,5. Určete steny všech tří lidí a dvěma až třemi větami vysvětlete, jak zařazení do stenů zkreslí rozdíly mezi nimi.
 
@@ -965,7 +1016,7 @@ První dva lidé mají sten 7, třetí sten 8. Rozdíl 0,35 směrodatné odchylk
 Výklad: [Steny a staniny: intervaly místo jemné škály](kapitola_04.qmd#sec-steny-staniny).
 :::
 
-### 43. Otevřená otázka {#otazka-12-043 .unnumbered}
+### 45. Otevřená otázka {#otazka-12-043 .unnumbered}
 
 Kolega popisuje skór extraverze spojitým normálním modelem a tvrdí: „Podle modelu je pravděpodobnost výsledku přesně 30 bodů nulová, takže skór 30 se ve zprávě nemůže objevit.“ Skóry se přitom zaznamenávají zaokrouhlené na celé body. Dvěma až třemi větami vysvětlete, v čem se kolega mýlí a jak by se podíl výsledků zaznamenaných jako 30 z modelu určil.
 
@@ -981,7 +1032,7 @@ Každé jednotlivé přesné hodnotě odpovídá ve spojitém normálním modelu
 Výklad: [Jednotlivá hodnota a zaokrouhlený výsledek](kapitola_04.qmd#sec-bod-a-interval).
 :::
 
-### 44. Otevřená otázka {#otazka-12-044 .unnumbered}
+### 46. Otevřená otázka {#otazka-12-044 .unnumbered}
 
 Výzkumnice chce z normálního modelu odhadnout, kolik procent dospělých má skór empatie více než dvě směrodatné odchylky pod průměrem. Histogram 400 skórů má jeden vrchol a je přibližně souměrný. V Q–Q grafu (teoretické kvantily vodorovně, pozorované skóry svisle) leží střední body na přímce, nejnižší body nad přímkou a nejvyšší pod ní. Pod sledovanou hranicí leží 3 ze 400 skórů. Dvěma až třemi větami posuďte, zda je normální model pro tento účel vhodný a zda k jeho volbě stačí souměrný histogram, a navrhněte, jak podíl odhadnout lépe.
 
@@ -999,7 +1050,7 @@ Výklad: [Jak číst odchylky od přímky](kapitola_04.qmd#sec-qq-odchylky); [Je
 
 ## Kapitola 5: Pravděpodobnost {#sec-procvicovani-05}
 
-### 45. Uzavřená otázka {#otazka-12-045 .unnumbered}
+### 47. Uzavřená otázka {#otazka-12-045 .unnumbered}
 
 Silný strach z pavouků má 20 % dospělých. Výzkumník náhodně vybere z velké populace dva dospělé; předpokládejte, že výběry obou lidí jsou nezávislé. Jaká je pravděpodobnost, že silný strach z pavouků bude mít alespoň jeden z nich?
 
@@ -1023,7 +1074,7 @@ E.  Hodnota $0{,}8\times0{,}8=0{,}64$ je pravděpodobnost, že silný strach nem
 Výklad: [Opačný jev](kapitola_05.qmd#sec-doplnkovy-jev); [Nezávislé jevy](kapitola_05.qmd#sec-nezavislost).
 :::
 
-### 46. Uzavřená otázka {#otazka-12-046 .unnumbered}
+### 48. Uzavřená otázka {#otazka-12-046 .unnumbered}
 
 V tabulce [-@tbl-k12-046] je 100 zaměstnanců jedné firmy rozděleno podle toho, zda pravidelně pracují přesčas a zda mají podle dotazníku příznaky vyhoření. Které tvrzení o tomto souboru je správné?
 
@@ -1059,7 +1110,7 @@ E.  Podíl $20/100$ je marginální pravděpodobnost příznaků ve všech 100 z
 Výklad: [Podmínka zužuje celek](kapitola_05.qmd#sec-podminena); [Kontingenční tabulka a tři druhy pravděpodobností](kapitola_05.qmd#sec-kontingencni-tabulka); [Co nezávislost neznamená](kapitola_05.qmd#sec-nezavislost-meze).
 :::
 
-### 47. Uzavřená otázka {#otazka-12-047 .unnumbered}
+### 49. Uzavřená otázka {#otazka-12-047 .unnumbered}
 
 Dotazník strachu z pavouků zařadí každého člověka do právě jedné ze tří kategorií: nízký, střední, nebo silný strach. Náhodně vybraný dospělý patří do kategorie „střední strach“ (jev $A$) s pravděpodobností 0,3 a do kategorie „silný strach“ (jev $B$) s pravděpodobností 0,2. Které tvrzení o jevech $A$ a $B$ platí?
 
@@ -1083,7 +1134,7 @@ E.  Kategorie se vylučují, takže mezi lidmi se silným strachem nikdo nepatř
 Výklad: [Co nezávislost neznamená](kapitola_05.qmd#sec-nezavislost-meze); [Součtové pravidlo](kapitola_05.qmd#sec-souctove-pravidlo).
 :::
 
-### 48. Uzavřená otázka {#otazka-12-048 .unnumbered}
+### 50. Uzavřená otázka {#otazka-12-048 .unnumbered}
 
 Na herním automatu je pravděpodobnost výhry v každé hře 0,1 a výsledky her jsou na sobě nezávislé. Hráč prohrál patnáct her po sobě a tvrdí, že teď už musí vyhrát. Které tvrzení o jeho příští hře je správné?
 
@@ -1107,7 +1158,7 @@ E.  Šestnáct proher po sobě je méně pravděpodobných než patnáct, jen po
 Výklad: [Relativní četnost v dlouhé řadě pokusů](kapitola_05.qmd#sec-dlouha-rada); [Jev a jeho pravděpodobnost](kapitola_05.qmd#sec-jev).
 :::
 
-### 49. Uzavřená otázka {#otazka-12-049 .unnumbered}
+### 51. Uzavřená otázka {#otazka-12-049 .unnumbered}
 
 Krátký screeningový dotazník syndromu vyhoření má senzitivitu 0,9 a specificitu 0,9. Ve velké firmě má syndrom vyhoření 10 % zaměstnanců. Jaká je pravděpodobnost, že zaměstnanec této firmy s pozitivním výsledkem dotazníku má syndrom vyhoření?
 
@@ -1131,7 +1182,7 @@ E.  Přibližně 0,99 vychází pravděpodobnost, že zaměstnanec s negativním
 Výklad: [Přirozené četnosti a strom](kapitola_05.qmd#sec-prirozene-cetnosti); [Screening: co víme a na co se ptáme](kapitola_05.qmd#sec-screening).
 :::
 
-### 50. Uzavřená otázka {#otazka-12-050 .unnumbered}
+### 52. Uzavřená otázka {#otazka-12-050 .unnumbered}
 
 V tabulce [-@tbl-k12-050] je 200 pravidelných hráčů hazardních her rozděleno podle toho, zda sázejí online a zda mají dluhy z hraní. Náhodně vybereme jednoho z těchto hráčů, každý má stejnou pravděpodobnost výběru. Které tvrzení o jevech „sází online“ a „má dluhy“ je správné?
 
@@ -1167,7 +1218,65 @@ E.  Spočítejte podíly hráčů s dluhy v obou řádcích: liší se opravdu? 
 Výklad: [Nezávislé jevy](kapitola_05.qmd#sec-nezavislost); [Co nezávislost neznamená](kapitola_05.qmd#sec-nezavislost-meze).
 :::
 
-### 51. Otevřená otázka {#otazka-12-051 .unnumbered}
+### 53. Uzavřená otázka {#otazka-12-133 .unnumbered}
+
+Petr sleduje fotbal a s přáteli často rozebírá kurzy na výsledky zápasů. Jana odhaduje, že je pravděpodobnější, že Petr minulý týden sázel na sport a sledoval fotbal, než že minulý týden sázel na sport bez ohledu na to, co sledoval. Jak její úsudek posoudíte?
+
+::: {.uzavrena-otazka data-spravne="E"}
+A.  Je správný, protože obě činnosti dohromady lépe odpovídají popisu Petra.
+B.  Je správný, pokud lidé sledující fotbal sázejí častěji než ostatní lidé.
+C.  Je chybný, protože dvě činnosti současně jsou vždy méně pravděpodobné než jedna.
+D.  Bez údaje o tom, jak často Petr sází a jak často sleduje fotbal, to nelze posoudit.
+E.  Je chybný, protože každý případ, kdy Petr dělal obojí, je i případem, kdy sázel.
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Správně je **E**.
+
+A.  Podrobnější příběh může působit věrohodněji. Zvažte, kterému popisu vyhoví více možných průběhů týdne.
+B.  Toto srovnání se týká sázení mezi diváky a ostatními. Jana porovnává společný výskyt obou činností se samotným sázením.
+C.  Slovo „vždy“ vylučuje rovnost. Co kdyby Petr v každém týdnu, kdy sází na sport, také sledoval fotbal?
+D.  Přesná čísla potřebujeme k výpočtu obou pravděpodobností. K jejich porovnání zkuste určit, zda může nastat první jev bez druhého.
+E.  Jde o konjunkční klam. Pravděpodobnost obou činností dohromady může být nejvýše rovna pravděpodobnosti sázení.
+
+Výklad: [Konjunkční klam](kapitola_05.qmd#sec-konjunkcni-klam).
+:::
+
+### 54. Uzavřená otázka {#otazka-12-134 .unnumbered}
+
+Student může ve dvou kolech hry vyhrát celkem 0, 1 nebo 2 kola. Který řádek tabulky [-@tbl-k12-vyhry] může udávat pravděpodobnosti těchto tří výsledků? O pravidlech hry nic dalšího nevíme.
+
+| Řádek | 0 výher | 1 výhra | 2 výhry |
+|:---:|---:|---:|---:|
+| I | 0,2 | 0,4 | 0,8 |
+| II | 0,1 | 0,6 | 0,2 |
+| III | 0,2 | 0,5 | 0,3 |
+| IV | −0,1 | 0,7 | 0,4 |
+| V | 0,2 | 0,7 | 1,0 |
+
+: Pět návrhů rozdělení pravděpodobnosti počtu výher {#tbl-k12-vyhry}
+
+::: {.uzavrena-otazka data-spravne="C"}
+A.  Řádek I
+B.  Řádek II
+C.  Řádek III
+D.  Řádek IV
+E.  Řádek V
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Správně je **C**.
+
+A.  Každé číslo zvlášť leží mezi nulou a jednou. Kolik ale vyjde, když je sečtete?
+B.  Součet je 0,9. Jaký další počet výher by mohl připadnout na zbývající pravděpodobnost 0,1?
+C.  Všechny pravděpodobnosti jsou nezáporné a jejich součet je $0{,}2+0{,}5+0{,}3=1$. Tři vzájemně se vylučující výsledky pokrývají všechny možnosti.
+D.  Součet je sice jedna, ale první výsledek by měl zápornou pravděpodobnost.
+E.  Tato čísla by mohla vyjadřovat pravděpodobnosti nejvýše nula, nejvýše jedné a nejvýše dvou výher. Záhlaví se však ptá na přesné počty.
+
+Výklad: [Náhodná proměnná a rozdělení pravděpodobnosti](kapitola_05.qmd#sec-nahodna-promenna).
+:::
+
+### 55. Otevřená otázka {#otazka-12-051 .unnumbered}
 
 Silný strach z pavouků má 20 % studentů a silný strach z hadů 25 % studentů. Mezi studenty se silným strachem z pavouků má polovina také silný strach z hadů. Určete pravděpodobnost, že náhodně vybraný student má a) silný strach z obou, b) silný strach alespoň z jednoho z nich. U každého výsledku uveďte, které pravidlo jste použili.
 
@@ -1185,7 +1294,7 @@ Prostý součet 0,45 by byl chybný, protože jevy nejsou vzájemně výlučné.
 Výklad: [Součinové pravidlo](kapitola_05.qmd#sec-soucinove-pravidlo); [Součtové pravidlo](kapitola_05.qmd#sec-souctove-pravidlo).
 :::
 
-### 52. Otevřená otázka {#otazka-12-052 .unnumbered}
+### 56. Otevřená otázka {#otazka-12-052 .unnumbered}
 
 Hráčka hraje na automatu, kde je pravděpodobnost výhry v každé hře 0,1 a výsledky her jsou nezávislé. Rozhodněte, zda lze binomickým rozdělením popsat a) počet výher ve 20 hrách, jestliže po každé prohře zdvojnásobí sázku, b) počet her, které odehraje, než poprvé vyhraje. U každé situace odpovězte ano, či ne a zdůvodněte jednou větou podmínkami binomického modelu.
 
@@ -1201,7 +1310,7 @@ a) Ano: počet her je předem daný (20), každá hra končí výhrou, nebo proh
 Výklad: [Kdy binomický model použít](kapitola_05.qmd#sec-binomicke-predpoklady).
 :::
 
-### 53. Otevřená otázka {#otazka-12-053 .unnumbered}
+### 57. Otevřená otázka {#otazka-12-053 .unnumbered}
 
 Screeningový dotazník problémového hraní hazardních her má senzitivitu 0,9 a specificitu 0,9. V ambulanci má problém s hraním polovina klientů. Z klientů s pozitivním výsledkem jej má 90 %. Tentýž dotazník se použije v celé populaci, kde má tento problém 1 % lidí; předpokládejte stejnou senzitivitu i specificitu. Pomocí přirozených četností pro 10 000 lidí určete prediktivní hodnotu pozitivního testu v populaci a jednou větou vysvětlete, proč se liší od hodnoty v ambulanci.
 
@@ -1217,7 +1326,7 @@ Problém má $10\,000\times0{,}01=100$ lidí a pozitivní výsledek z nich má 9
 Výklad: [Stejný dotazník, jiná prevalence](kapitola_05.qmd#sec-dve-prevalence); [Přirozené četnosti a strom](kapitola_05.qmd#sec-prirozene-cetnosti).
 :::
 
-### 54. Otevřená otázka {#otazka-12-054 .unnumbered}
+### 58. Otevřená otázka {#otazka-12-054 .unnumbered}
 
 V sázkové hře se čtyřikrát hodí mincí a hráč vyhraje sázku pokaždé, když padne panna. Panna padá s pravděpodobností 0,5 a hody jsou nezávislé. Pomocí kombinačního čísla spočítejte pravděpodobnost, že hráč vyhraje právě dvě sázky ze čtyř, a jednou větou vysvětlete, co kombinační číslo v tomto výpočtu udává.
 
@@ -1233,7 +1342,7 @@ Každá konkrétní posloupnost dvou výher a dvou proher má pravděpodobnost $
 Výklad: [Kombinace a kombinační číslo](kapitola_05.qmd#sec-kombinace); [Odvození na malém příkladu](kapitola_05.qmd#sec-binomicke-odvozeni).
 :::
 
-### 55. Otevřená otázka {#otazka-12-055 .unnumbered}
+### 59. Otevřená otázka {#otazka-12-055 .unnumbered}
 
 Syndrom vyhoření má 20 % učitelů. Výzkumník z této velmi početné populace náhodně vybere 400 učitelů a zjistí, kolik z nich má syndrom vyhoření. Předpokládejte binomický model. Určete střední hodnotu a směrodatnou odchylku tohoto počtu a jednou až dvěma větami vysvětlete, co obě čísla říkají.
 
@@ -1249,7 +1358,7 @@ $\mathrm{μ}=n\times\mathrm{π}=400\times0{,}2=80$ učitelů a $\mathrm{σ}=\sqr
 Výklad: [Tvar, střední hodnota a směrodatná odchylka](kapitola_05.qmd#sec-binomicke-tvar); [Střední hodnota](kapitola_05.qmd#sec-stredni-hodnota).
 :::
 
-### 56. Otevřená otázka {#otazka-12-056 .unnumbered}
+### 60. Otevřená otázka {#otazka-12-056 .unnumbered}
 
 Ve výběru 200 dospělých vyrostlo 50 lidí na venkově a 150 ve městě. Silný strach z pavouků má 40 lidí, z toho 5 z těch, kdo vyrostli na venkově. a) Rozhodněte, zda jsou v tomto souboru jevy „vyrostl(a) na venkově“ a „má silný strach z pavouků“ nezávislé, a to dvěma způsoby: porovnáním podmíněné a nepodmíněné pravděpodobnosti a porovnáním pravděpodobnosti průniku se součinem. b) Jednou větou vysvětlete, proč z výsledku neplyne, že vyrůstání na venkově chrání před strachem z pavouků.
 
@@ -1267,9 +1376,41 @@ b) Závislost popisuje souvislost v tomto souboru. Lidé z venkova a z města se
 Výklad: [Nezávislé jevy](kapitola_05.qmd#sec-nezavislost); [Kontingenční tabulka a tři druhy pravděpodobností](kapitola_05.qmd#sec-kontingencni-tabulka); [Souvislost a příčina](kapitola_01.qmd#sec-souvislost-pricina).
 :::
 
+### 61. Otevřená otázka {#otazka-12-135 .unnumbered}
+
+Psycholog po rozhovoru s klientem říká, že podle jeho osobního úsudku klient s pravděpodobností 70 % do roka přestane hrát hazardní hry. Kolegyně uvádí, že ze 100 podobných klientů v její evidenci jich do roka přestalo hrát 70. Co v každém výroku znamená údaj 70 %? Musí se oba údaje shodovat?
+
+::: {.callout-tip collapse="true" title="Ukázat nápovědu"}
+Který údaj lze přímo spočítat ze záznamů? Jaké další informace má psycholog o konkrétním klientovi?
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+První údaj vyjadřuje míru přesvědčení psychologa o budoucím chování konkrétního klienta. Druhý je pozorovaná relativní četnost ve skupině, tedy $70/100=0{,}70$. Psycholog může tuto zkušenost zohlednit, ale podle informací o klientovi může dospět i k jinému odhadu.
+
+**Nesmí chybět:** rozlišení subjektivní pravděpodobnosti a pozorovaného podílu i vysvětlení, proč se mohou lišit.
+
+Výklad: [Tři pojetí pravděpodobnosti](kapitola_05.qmd#sec-pojeti-pravdepodobnosti).
+:::
+
+### 62. Otevřená otázka {#otazka-12-136 .unnumbered}
+
+Ve dvou studiích pokaždé 100 lidí nezávisle na sobě posoudí jednu fotografii. V první studii má každý člověk pravděpodobnost 0,5, že při pohledu na fotografii pocítí strach, ve druhé 0,02. Ve které studii byste pro počet lidí, kteří pocítí strach, spíše použili normální aproximaci binomického rozdělení? Zdůvodněte svou volbu pomocí očekávaných četností.
+
+::: {.callout-tip collapse="true" title="Ukázat nápovědu"}
+Kolik lidí v každé studii podle modelu strach pocítí a kolik jich strach nepocítí?
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+V první studii očekáváme $100\times0{,}5=50$ lidí se strachem a 50 bez něj, ve druhé $100\times0{,}02=2$ se strachem a 98 bez něj. Normální aproximaci bych použil spíše v první studii, protože jen tam očekáváme v obou kategoriích alespoň deset lidí. Ve druhé studii leží střední hodnota blízko nuly a rozdělení je výrazně zešikmené doprava.
+
+**Nesmí chybět:** volba první studie a srovnání očekávaných četností v obou studiích s vysvětlením, proč samotný počet 100 lidí nestačí.
+
+Výklad: [Kdy a jak použít normální aproximaci](kapitola_05.qmd#sec-aproximace-postup).
+:::
+
 ## Kapitola 6: Výběrové rozdělení a testování hypotéz {#sec-procvicovani-06}
 
-### 57. Uzavřená otázka {#otazka-12-057 .unnumbered}
+### 63. Uzavřená otázka {#otazka-12-057 .unnumbered}
 
 Sto dospělých drželo ruku v ledové vodě, dokud to vydrželi. Průměrná doba byla 60 s a směrodatná odchylka 20 s. Co vyjadřuje odhad směrodatné chyby průměru 2 s?
 
@@ -1293,7 +1434,7 @@ E.  Směrodatná chyba porovnává celé výběry stejné velikosti, nesleduje r
 Výklad: [Směrodatná chyba průměru](kapitola_06.qmd#sec-chyba-prumeru).
 :::
 
-### 58. Uzavřená otázka {#otazka-12-058 .unnumbered}
+### 64. Uzavřená otázka {#otazka-12-058 .unnumbered}
 
 Výzkumnice chtěla poznat výběrové rozdělení průměrného skóru v dotazníku sebekontroly. Nechala počítač vylosovat z modelové populace 10 000 výběrů po 40 lidech; směrodatná odchylka simulovaných průměrů vyšla 1,5 bodu. Co může při stejném nastavení histogramu očekávat, když simulaci zopakuje se 40 000 výběry po 40 lidech?
 
@@ -1317,7 +1458,7 @@ E.  Tvar výběrového rozdělení průměru určuje tvar populace a velikost v�
 Výklad: [Když výběry nelze vypsat: simulace](kapitola_06.qmd#sec-simulace-prumeru); [Populace, jeden výběr a výběrové rozdělení](kapitola_06.qmd#sec-tri-urovne).
 :::
 
-### 59. Uzavřená otázka {#otazka-12-059 .unnumbered}
+### 65. Uzavřená otázka {#otazka-12-059 .unnumbered}
 
 V populaci dospělých uvádí 20 % lidí, že během posledního týdne neodolali nákupu, který si předem zakázali. Z populace se losují náhodné výběry po 400 lidech a v každém se zjistí podíl takových lidí. Jaká je směrodatná chyba výběrového podílu?
 
@@ -1341,7 +1482,7 @@ E.  Hodnota $\sqrt{0{,}2\times0{,}8}$ je směrodatná odchylka odpovědi jednoho
 Výklad: [Od počtu k podílu a první směrodatná chyba](kapitola_06.qmd#sec-chyba-podilu).
 :::
 
-### 60. Uzavřená otázka {#otazka-12-060 .unnumbered}
+### 66. Uzavřená otázka {#otazka-12-060 .unnumbered}
 
 Doby, po které lidé v laboratorní zkoušce snesou bolestivý podnět, mají v populaci rozdělení výrazně zešikmené doprava. Výzkumník přesto chce pravděpodobnost, že průměr náhodného výběru 200 lidí překročí určitou hranici, spočítat z normálního modelu. Která věta vysvětluje, proč lze u dostatečně velkých výběrů uvažovat o normální aproximaci rozdělení průměru?
 
@@ -1365,7 +1506,7 @@ E.  Normální populace zaručuje normální rozdělení průměru pro jakoukoli
 Výklad: [Co centrální limitní věta říká](kapitola_06.qmd#sec-clv-zneni); [Zákon velkých čísel a centrální limitní věta vedle sebe](kapitola_06.qmd#sec-zvc-a-clv); [Co věta netvrdí](kapitola_06.qmd#sec-clv-meze).
 :::
 
-### 61. Uzavřená otázka {#otazka-12-061 .unnumbered}
+### 67. Uzavřená otázka {#otazka-12-061 .unnumbered}
 
 Test mentální rotace má podle norem průměr 20 bodů. Výzkumnice se ptá, zda lidé, kteří pravidelně hrají šachy, dosahují v průměru vyššího skóru. Nižší průměr by ji nezajímal, a proto před sběrem dat zvolila jednostranný test. Jak znějí její hypotézy?
 
@@ -1389,7 +1530,7 @@ E.  Tato alternativa vyjadřuje nižší průměr šachistů, tedy směr, který
 Výklad: [Výzkumná a statistická hypotéza](kapitola_06.qmd#sec-vyzkumna-statisticka); [Směr testu a extrémnější výsledky](kapitola_06.qmd#sec-smer-testu).
 :::
 
-### 62. Uzavřená otázka {#otazka-12-062 .unnumbered}
+### 68. Uzavřená otázka {#otazka-12-062 .unnumbered}
 
 Studie porovnala průměrný skór sebekontroly v náhodném výběru studentů prvního ročníku s populační normou. Oboustranný *z*-test na hladině 0,05 vyšel s *p*-hodnotou 0,02. Který výrok výsledek vystihuje?
 
@@ -1413,7 +1554,7 @@ E.  Jak často test zamítne platnou nulovou hypotézu, určuje předem zvolená
 Výklad: [Jak neobvyklý je náš výsledek](kapitola_06.qmd#sec-p-hodnota-vypocet); [Rozhodnutí testu a věcná interpretace](kapitola_06.qmd#sec-zaver-parkovani); [Chyba I. a II. druhu](kapitola_06.qmd#sec-dve-chyby).
 :::
 
-### 63. Uzavřená otázka {#otazka-12-063 .unnumbered}
+### 69. Uzavřená otázka {#otazka-12-063 .unnumbered}
 
 Výzkumník zjišťuje, zda přítomnost blízkého přítele prodlužuje průměrnou dobu, po kterou lidé snesou bolestivý podnět. Jeho test má pro skutečné prodloužení o 10 s statistickou sílu 0,40. Co toto číslo znamená?
 
@@ -1437,7 +1578,7 @@ E.  Síla se počítá za předpokladu, že rozdíl dané velikosti existuje. O 
 Výklad: [Chyba I. a II. druhu](kapitola_06.qmd#sec-dve-chyby); [Statistická síla pro konkrétní alternativy](kapitola_06.qmd#sec-statisticka-sila).
 :::
 
-### 64. Uzavřená otázka {#otazka-12-064 .unnumbered}
+### 70. Uzavřená otázka {#otazka-12-064 .unnumbered}
 
 Nový trénink sebekontroly ve skutečnosti prodlužuje průměrnou dobu, po kterou lidé odolají sladkosti; nulová hypotéza, že trénink nepůsobí, tedy neplatí. Výzkumník to neví a testuje na hladině 0,05. Jeho test má pro skutečný účinek tréninku sílu 0,70. Které tvrzení o možných chybách jeho rozhodnutí platí?
 
@@ -1461,7 +1602,7 @@ E.  Síla 0,70 je pravděpodobnost, že test skutečný účinek odhalí, tedy p
 Výklad: [Chyba I. a II. druhu](kapitola_06.qmd#sec-dve-chyby); [Statistická síla pro konkrétní alternativy](kapitola_06.qmd#sec-statisticka-sila).
 :::
 
-### 65. Uzavřená otázka {#otazka-12-127 .unnumbered}
+### 71. Uzavřená otázka {#otazka-12-127 .unnumbered}
 
 Výzkumnice plánuje oboustranným *z*-testem ověřit, zda se průměrný skór mentální rotace u studentů architektury liší od normy. Počítá s 50 nezávislými pozorováními, skutečným rozdílem 2 body a populační směrodatnou odchylkou 10 bodů. Jak se změní síla testu, pokud se oproti tomuto plánu změní vždy jen jeden údaj?
 
@@ -1489,7 +1630,7 @@ E.  Přidáním nezávislých pozorování se odhad průměru zpřesní. Zvažte
 Výklad: [Statistická síla pro konkrétní alternativy](kapitola_06.qmd#sec-statisticka-sila).
 :::
 
-### 66. Otevřená otázka {#otazka-12-065 .unnumbered}
+### 72. Otevřená otázka {#otazka-12-065 .unnumbered}
 
 Skóry testu mentální rotace mají v populaci průměr 20 a směrodatnou odchylku 5 bodů. Předpokládejte nezávislá pozorování a přibližně normální rozdělení výběrových průměrů. Přibližně jaký podíl náhodných výběrů o 25 lidech bude mít průměr nad 22 bodů? Uveďte výpočet a výsledek vysvětlete jednou větou.
 
@@ -1505,7 +1646,7 @@ Směrodatná chyba je $5/\sqrt{25}=1$ bod, takže 22 bodů leží dvě směrodat
 Výklad: [Směrodatná chyba průměru](kapitola_06.qmd#sec-chyba-prumeru); [Orientační pravidlo 68–95–99,7](kapitola_04.qmd#sec-pravidlo-normalni).
 :::
 
-### 67. Otevřená otázka {#otazka-12-066 .unnumbered}
+### 73. Otevřená otázka {#otazka-12-066 .unnumbered}
 
 Ve výběru 50 lidí odhadla výzkumnice směrodatnou chybu průměrné doby, po kterou lidé snesou bolestivý podnět, na 6 s. V další studii chce směrodatnou chybu přibližně 3 s a kolega navrhuje zdvojnásobit výběr na 100 lidí. Posuďte návrh a uveďte, kolik lidí je potřeba; předpokládejte, že se směrodatná odchylka dob nezmění.
 
@@ -1523,7 +1664,7 @@ Přijatelná je i odpověď bez hodnoty 4,2 s, pokud správně říká, že při
 Výklad: [Směrodatná chyba průměru](kapitola_06.qmd#sec-chyba-prumeru); [Směrodatnou chybu obvykle odhadujeme](kapitola_06.qmd#sec-odhad-chyby).
 :::
 
-### 68. Otevřená otázka {#otazka-12-067 .unnumbered}
+### 74. Otevřená otázka {#otazka-12-067 .unnumbered}
 
 Dotazník aktuální sebekontroly má podle norem průměr 60 a směrodatnou odchylku 12 bodů. Výzkumník jej zadal 36 účastníkům po hodině náročné úlohy, při níž museli potlačovat spontánní reakce; jejich průměr byl 54 bodů. Předpokládejte nezávislá pozorování a normální rozdělení skórů se známou směrodatnou odchylkou 12 bodů i po úloze. Proveďte oboustranný *z*-test na hladině 0,05: zapište hypotézy, spočítejte testovou statistiku a přibližnou *p*-hodnotu a uveďte rozhodnutí testu.
 
@@ -1541,7 +1682,7 @@ Uznává se i 0,002, pokud jste sečetli dva chvosty zaokrouhlené každý na 0,
 Výklad: [*z*-test: průměr proti známé normě](kapitola_06.qmd#sec-z-test); [Orientační pravidlo 68–95–99,7](kapitola_04.qmd#sec-pravidlo-normalni).
 :::
 
-### 69. Otevřená otázka {#otazka-12-068 .unnumbered}
+### 75. Otevřená otázka {#otazka-12-068 .unnumbered}
 
 Ve studii se 16 účastníky snášeli lidé po nácviku pomalého dýchání bolestivý podnět v průměru o 8 s déle než lidé bez nácviku. Při porovnání průměrných dob vyšla *p*-hodnota 0,30. Autor píše: „Pomalé dýchání na snášení bolesti nepůsobí.“ Na hladině 0,05 posuďte autorův závěr a navrhněte přesnější formulaci.
 
@@ -1557,7 +1698,7 @@ Test na hladině 0,05 neprokázal rozdíl průměrných dob. Skutečné prodlou�
 Výklad: [Když nulovou hypotézu nezamítneme](kapitola_06.qmd#sec-nezamitnuti); [Statistická síla pro konkrétní alternativy](kapitola_06.qmd#sec-statisticka-sila).
 :::
 
-### 70. Otevřená otázka {#otazka-12-069 .unnumbered}
+### 76. Otevřená otázka {#otazka-12-069 .unnumbered}
 
 Studie porovnala dvě již existující skupiny, 10 000 hráčů počítačových her a 10 000 lidí, kteří tyto hry nehrají. Hráči měli v testu mentální rotace průměr o 0,5 bodu vyšší. Směrodatná odchylka skórů je 10 bodů a *p*-hodnota je menší než 0,001. Novinový titulek zní: „Hraní her výrazně zlepšuje prostorovou představivost.“ Uveďte dva důvody, proč titulek z výsledku neplyne.
 
@@ -1573,7 +1714,7 @@ Rozdíl průměrů odpovídá jen 0,05 směrodatné odchylky a z malé *p*-hodno
 Výklad: [Tři různé významnosti](kapitola_06.qmd#sec-tri-vyznamnosti); [Velikost účinku v původních jednotkách](kapitola_06.qmd#sec-velikost-ucinku-jednotky); [Od rozhodnutí testu k odpovědi na výzkumnou otázku](kapitola_06.qmd#sec-zaver-testu).
 :::
 
-### 71. Otevřená otázka {#otazka-12-070 .unnumbered}
+### 77. Otevřená otázka {#otazka-12-070 .unnumbered}
 
 Výzkumnice porovnala dvě skupiny studentů ve 12 různých úlohách na sebekontrolu, každou testem na hladině 0,05. Předpokládejte, že každý test při platnosti své nulové hypotézy zamítá s pravděpodobností 0,05. Statisticky významně vyšla jediná úloha; tu uvedla jako hlavní zjištění a ostatní testy nezmínila. Kolik statisticky významných výsledků by v průměru vyšlo, kdyby se skupiny v žádné úloze nelišily? Vysvětlete, proč je zpráva zavádějící a co by měla obsahovat.
 
@@ -1591,7 +1732,7 @@ Pro zajímavost: kdyby byly testy navzájem nezávislé, vyšel by alespoň jede
 Výklad: [Více testů najednou](kapitola_06.qmd#sec-vice-testu); [Rozhodnutí učiněná až podle dat](kapitola_06.qmd#sec-volby-po-datech).
 :::
 
-### 72. Otevřená otázka {#otazka-12-071 .unnumbered}
+### 78. Otevřená otázka {#otazka-12-071 .unnumbered}
 
 Výzkumník porovnával dvě skupiny v době, po kterou lidé snesou bolestivý podnět. S daty všech účastníků vyšla *p*-hodnota 0,09. Poté vyřadil tři lidi s nejdelšími dobami (*p*-hodnota 0,07) a nakonec analyzoval všechny ženy z původního souboru (*p*-hodnota 0,04). Ve zprávě uvedl jen poslední analýzu jako statisticky významný výsledek. Proč při tomto postupu není zaručena hladina 0,05 a jak měl postupovat?
 
@@ -1607,7 +1748,7 @@ Výběr analýzy podle výsledku může zvýšit pravděpodobnost alespoň jedno
 Výklad: [Rozhodnutí učiněná až podle dat](kapitola_06.qmd#sec-volby-po-datech).
 :::
 
-### 73. Otevřená otázka {#otazka-12-072 .unnumbered}
+### 79. Otevřená otázka {#otazka-12-072 .unnumbered}
 
 Časopis dostal 200 studií o postupech, které mají zvýšit snášení bolesti. Ve 20 z nich zkoumaný postup skutečně působí a test má pro jeho účinek sílu 0,80; ve zbylých 180 postup nepůsobí. Při platné nulové hypotéze každý test zamítá s pravděpodobností 0,05. a) V kolika studiích lze čekat chybu I. druhu a v kolika chybu II. druhu? b) V kolika studiích očekáváme statisticky významný výsledek a kolik z nich se bude týkat postupu, který nepůsobí? c) Jednou větou vysvětlete, proč podíl vypočtený z očekávaných četností v části b) neodpovídá 5 %.
 
@@ -1627,7 +1768,7 @@ c) Hladina 0,05 se vztahuje ke studiím bez skutečného účinku, kdežto v č�
 Výklad: [Chyba I. a II. druhu](kapitola_06.qmd#sec-dve-chyby); [Statistická síla pro konkrétní alternativy](kapitola_06.qmd#sec-statisticka-sila); [Screening: co víme a na co se ptáme](kapitola_05.qmd#sec-screening).
 :::
 
-### 74. Otevřená otázka {#otazka-12-128 .unnumbered}
+### 80. Otevřená otázka {#otazka-12-128 .unnumbered}
 
 Výzkumník plánuje oboustranný *z*-test průměrného skóru sebekontroly proti normě. Před sběrem dat sníží hladinu významnosti z 0,05 na 0,01. Ostatní podmínky zatím ponechá stejné. Jak se změní pravděpodobnost chyby I. druhu při platnosti nulové hypotézy a pravděpodobnost chyby II. druhu při skutečném rozdílu 3 body? Vysvětlete proč a navrhněte, jak při nové hladině zachovat alespoň původní sílu testu.
 
@@ -1645,7 +1786,7 @@ Výklad: [Chyba I. a II. druhu](kapitola_06.qmd#sec-dve-chyby) a [statistická s
 
 ## Kapitola 7: Interval spolehlivosti pro populační průměr, jednovýběrový *t*-test a test ekvivalence {#sec-procvicovani-07}
 
-### 75. Uzavřená otázka {#otazka-12-073 .unnumbered}
+### 81. Uzavřená otázka {#otazka-12-073 .unnumbered}
 
 Výzkumnice změřila sklon k nudě u 100 studentů a vypočítala 95% interval spolehlivosti pro populační průměr skóru: (31; 35) bodů. Který výrok tento interval interpretuje správně?
 
@@ -1669,7 +1810,7 @@ E.  Interval zachycuje výběrovou variabilitu, a ta působí i u nezkresleného
 Výklad: [Co znamená „95 %“](kapitola_07.qmd#sec-co-znamena-95).
 :::
 
-### 76. Uzavřená otázka {#otazka-12-074 .unnumbered}
+### 82. Uzavřená otázka {#otazka-12-074 .unnumbered}
 
 Výrobce parfémů pozval na test rozlišování vůní zákazníky ze svého věrnostního programu a přihlásilo se jich 900. 95% interval spolehlivosti pro průměrný počet správně rozlišených vůní vyšel (24,6; 25,4). Výrobce chce výsledek vztáhnout na všechny dospělé. Co úzký interval dokládá?
 
@@ -1693,7 +1834,7 @@ E.  Velký výběr zmenšuje výběrovou nejistotu, ale ne zkreslení způsoben�
 Výklad: [Předpoklady a co interval nezachytí](kapitola_07.qmd#sec-interval-predpoklady); [Šířka intervalu a přesnost odhadu](kapitola_07.qmd#sec-sirka-intervalu).
 :::
 
-### 77. Uzavřená otázka {#otazka-12-075 .unnumbered}
+### 83. Uzavřená otázka {#otazka-12-075 .unnumbered}
 
 Výzkumník měří stydlivost u 10 dospívajících z normálně rozdělené populace, jejíž směrodatnou odchylku nezná. Do výpočtu intervalu proto dosadí výběrovou směrodatnou odchylku *s*. Proč musí místo násobku 1,96 použít kvantil *t*-rozdělení?
 
@@ -1717,7 +1858,7 @@ E.  Interval s jakýmkoli kvantilem zachycuje jen výběrovou variabilitu. Syste
 Výklad: [Proč nestačí dosadit s](kapitola_07.qmd#sec-proc-nestaci-s); [Studentovo *t*-rozdělení](kapitola_07.qmd#sec-studentovo-t).
 :::
 
-### 78. Uzavřená otázka {#otazka-12-076 .unnumbered}
+### 84. Uzavřená otázka {#otazka-12-076 .unnumbered}
 
 Výzkumnice předem stanovila hypotézu, že průměrná stydlivost studentů prvního ročníku je vyšší než norma 20 bodů. Do studie se zapojilo 25 studentů. Jednostranný *t*-test na hladině 0,05 nulovou hypotézu zamítl (*p*-hodnota 0,041), ale 95% interval spolehlivosti (19,73; 24,27) normu 20 obsahuje. Jak tento výsledek vysvětlit?
 
@@ -1741,7 +1882,7 @@ E.  Obsah 95% oboustranného intervalu jednostrannou *p*-hodnotu nezpochybňuje.
 Výklad: [Jednostranný test a jednostranný interval](kapitola_07.qmd#sec-jednostranny-a-interval).
 :::
 
-### 79. Uzavřená otázka {#otazka-12-077 .unnumbered}
+### 85. Uzavřená otázka {#otazka-12-077 .unnumbered}
 
 Škálu sklonu k nudě vyplnilo 64 studentů. Průměr vyšel 30 bodů a výběrová směrodatná odchylka 8 bodů. Jaký je přibližný 95% interval spolehlivosti pro populační průměr?
 
@@ -1765,7 +1906,7 @@ E.  Směrodatná chyba vzniká dělením odmocninou z velikosti výběru, ne sam
 Výklad: [Výpočet intervalu](kapitola_07.qmd#sec-interval-z-vypocet); [Odhad směrodatné chyby](kapitola_06.qmd#sec-odhad-chyby).
 :::
 
-### 80. Uzavřená otázka {#otazka-12-078 .unnumbered}
+### 86. Uzavřená otázka {#otazka-12-078 .unnumbered}
 
 Výrobce testu rozlišování vůní přechází na nového dodavatele vonných fixů. Norma testu je 12 správně určených vůní a výrobce před studií stanovil hranice ekvivalence 11 a 13 vůní. Za zanedbatelnou považuje odchylku průměru od normy menší než jedna vůně v obou směrech. U 400 dospělých s novými fixy vyšel 95% interval spolehlivosti (12,20; 12,80) a 90% interval (12,25; 12,75). Který závěr odpovídá výsledkům na hladině 0,05?
 
@@ -1789,7 +1930,7 @@ E.  Pásmo ekvivalence obsahuje i nenulové rozdíly, které jsou jen zanedbatel
 Výklad: [Čtyři kombinace výsledků](kapitola_07.qmd#sec-ctyri-kombinace); [Co ekvivalence vůči normě dokládá a co ne](kapitola_07.qmd#sec-meze-ekvivalence).
 :::
 
-### 81. Otevřená otázka {#otazka-12-079 .unnumbered}
+### 87. Otevřená otázka {#otazka-12-079 .unnumbered}
 
 Dotazník sklonu k nudě má podle norem průměr 40 bodů. U 25 pracovníků noční směny ve skladu vyšel průměr 43 bodů s výběrovou směrodatnou odchylkou 5 bodů. Výzkumnice předem zvolila oboustranný *t*-test na hladině 0,05; kvantil $t_{0{,}975}$ je 2,064 pro 24, 2,060 pro 25 a 2,056 pro 26 stupňů volnosti. Spočítejte odhad směrodatné chyby, stupně volnosti a testovou statistiku, zformulujte rozhodnutí testu a jednou větou věcnou interpretaci.
 
@@ -1807,7 +1948,7 @@ Z porovnání s normou nelze vyvodit, že vyšší sklon k nudě způsobuje noč
 Výklad: [Pozornost po krátkém spánku znovu](kapitola_07.qmd#sec-t-test-pozornost); [Kvantily *t*-rozdělení](kapitola_07.qmd#sec-t-kvantily).
 :::
 
-### 82. Otevřená otázka {#otazka-12-080 .unnumbered}
+### 88. Otevřená otázka {#otazka-12-080 .unnumbered}
 
 Výzkumník měří počet správně rozlišených vůní a populační směrodatnou odchylku σ zná. Při 25 účastnících má 95% interval spolehlivosti šířku 4 vůně. Jak široký bude 95% interval (a) při 100 účastnících, (b) při 25 účastnících, kdyby σ byla dvakrát větší? (c) Bude 99% interval při 25 účastnících a původní hodnotě σ širší, nebo užší? U každé části připojte krátké zdůvodnění.
 
@@ -1823,7 +1964,7 @@ Výzkumník měří počet správně rozlišených vůní a populační směroda
 Výklad: [Šířka intervalu a přesnost odhadu](kapitola_07.qmd#sec-sirka-intervalu).
 :::
 
-### 83. Otevřená otázka {#otazka-12-081 .unnumbered}
+### 89. Otevřená otázka {#otazka-12-081 .unnumbered}
 
 Průměrný skór stydlivosti 36 studentů vyšel 24 bodů. Směrodatnou odchylku v populaci známe a směrodatná chyba průměru je 1,5 bodu. Kolega namítá: „Výběrové průměry kolísají kolem neznámého μ, ne kolem našich 24 bodů. Proč tedy stavíme interval kolem 24?“ Dvěma až třemi větami vysvětlete, proč je to oprávněné, a uveďte přibližný 95% interval (násobek 2).
 
@@ -1841,7 +1982,7 @@ Samotný bodový odhad 24 bodů neříká, jak daleko od něj může μ ležet; 
 Výklad: [Obrácení úvahy z minulé kapitoly](kapitola_07.qmd#sec-obraceni-uvahy); [Bodový a intervalový odhad](kapitola_07.qmd#sec-bodovy-intervalovy).
 :::
 
-### 84. Otevřená otázka {#otazka-12-082 .unnumbered}
+### 90. Otevřená otázka {#otazka-12-082 .unnumbered}
 
 Psycholožka ověřuje, zda je současný populační průměr skóru v dotazníku sklonu k nudě dostatečně blízký původní normě 40 bodů. Hranice ekvivalence 38 a 42 bodů stanovila předem. U 100 současných studentů vyšel průměr 40,1 bodu, 95% interval spolehlivosti (38,41; 41,79) a 90% interval (38,69; 41,51). Na hladině 0,05 rozhodněte o testu rozdílu od normy i o testu ekvivalence a jednou až dvěma větami vysvětlete, proč se o ekvivalenci rozhoduje podle 90% intervalu.
 
@@ -1857,7 +1998,7 @@ Každý interval slouží jinému testu. Test ekvivalence se skládá ze dvou je
 Výklad: [Proč 90% interval](kapitola_07.qmd#sec-proc-90); [Čtyři kombinace výsledků](kapitola_07.qmd#sec-ctyri-kombinace).
 :::
 
-### 85. Otevřená otázka {#otazka-12-083 .unnumbered}
+### 91. Otevřená otázka {#otazka-12-083 .unnumbered}
 
 Norma škály stydlivosti je 30 bodů. U 12 studentů herectví vyšel oboustranný 95% *t*-interval spolehlivosti pro populační průměr (26; 36) bodů. (a) Zamítne oboustranný *t*-test na hladině 0,05 hodnotu 30? A hodnotu 24? Zdůvodněte to polohou hodnot vůči intervalu. (b) Autor studie píše: „Studenti herectví se ve stydlivosti od populace neliší.“ Posuďte tento závěr jednou až dvěma větami.
 
@@ -1875,7 +2016,7 @@ Uvažte, které testované hodnoty odpovídající oboustranný test nezamítá.
 Výklad: [Vnitřek intervalu jako množina nezamítnutých hodnot](kapitola_07.qmd#sec-mnozina-nezamitnutych); [Čtyři kombinace výsledků](kapitola_07.qmd#sec-ctyri-kombinace).
 :::
 
-### 86. Otevřená otázka {#otazka-12-084 .unnumbered}
+### 92. Otevřená otázka {#otazka-12-084 .unnumbered}
 
 Výrobce chce ověřit, zda zkrácený test rozlišování vůní dává v průměru stejné výsledky jako plná verze. Výsledky obou verzí jsou na společné škále. Kdo v plné verzi dosáhne velmi nízkého skóru, je odeslán na lékařské vyšetření čichu. Analytik navrhuje stanovit hranice ekvivalence až po sběru dat, tak aby 90% interval ležel uvnitř. Dvěma až třemi větami vysvětlete, proč je to chybné, a z čeho by měl výrobce hranice odvodit.
 
@@ -1893,7 +2034,7 @@ Výklad: [Hranice ekvivalence a jejich zdůvodnění](kapitola_07.qmd#sec-hranic
 
 ## Kapitola 8: Porovnání dvou průměrů: párová data a nezávislé skupiny {#sec-procvicovani-08}
 
-### 87. Uzavřená otázka {#otazka-12-085 .unnumbered}
+### 93. Uzavřená otázka {#otazka-12-085 .unnumbered}
 
 Výzkumný tým chce zjistit, zda pravidelná jóga snižuje napětí měřené dotazníkem. Zvažuje několik uspořádání studie. Ve kterém z nich vzniknou párová data?
 
@@ -1917,7 +2058,7 @@ E.  Měření ve stejný den hodnoty do dvojic nespojuje. Účastníci kurzu a l
 Výklad: [Párová data a nezávislé skupiny](kapitola_08.qmd#sec-parova-nezavisla).
 :::
 
-### 88. Uzavřená otázka {#otazka-12-086 .unnumbered}
+### 94. Uzavřená otázka {#otazka-12-086 .unnumbered}
 
 Šestnáct lidí se strachem z výšek absolvovalo expozici ve virtuální realitě. Skór strachu byl změřen před expozicí a po ní; jeho směrodatná odchylka byla v obou měřeních 12 bodů. Průměrný pokles skóru (před minus po) činil 6 bodů se směrodatnou odchylkou poklesů 8 bodů. Jakou hodnotu má testová statistika *t* párového testu nulové hypotézy, že populační průměrný pokles je nulový?
 
@@ -1941,7 +2082,7 @@ E.  Párový test pracuje s poklesy jednotlivých lidí: $s_m=8/\sqrt{16}=2$ bod
 Výklad: [Rozdílové skóre a párový *t*-test](kapitola_08.qmd#sec-parovy-t-test); [Proč rozdíly kolísají méně](kapitola_08.qmd#sec-proc-rozdily).
 :::
 
-### 89. Uzavřená otázka {#otazka-12-087 .unnumbered}
+### 95. Uzavřená otázka {#otazka-12-087 .unnumbered}
 
 Pětadvacet lidí se strachem z létání absolvovalo šest sezení expozice ve virtuální realitě. Skór strachu byl změřen před prvním a po posledním sezení. Párový *t*-test ukázal statisticky významný průměrný pokles strachu ($p=0{,}002$); kontrolní skupina ve studii nebyla. Které tvrzení o studii je správné?
 
@@ -1965,7 +2106,7 @@ E.  Výsledek podporuje závěr o průměrném poklesu strachu. K posouzení ú�
 Výklad: [Co párování neřeší](kapitola_08.qmd#sec-co-parovani-neresi).
 :::
 
-### 90. Uzavřená otázka {#otazka-12-088 .unnumbered}
+### 96. Uzavřená otázka {#otazka-12-088 .unnumbered}
 
 Výzkumnice plánuje experiment o konformitě: sleduje, v kolika z 12 úloh se účastník přizpůsobí chybným odpovědím skupiny. Náhodně přiřadí 40 lidí k odpovídání nahlas a 12 lidí k anonymnímu písemnému odpovídání. Z pilotní studie čeká, že malá anonymní skupina bude mnohem variabilnější. Jakou volbu testu a zdůvodnění má uvést v plánu analýzy?
 
@@ -1989,7 +2130,7 @@ E.  Klasický test lze spočítat pro libovolné velikosti skupin, společný od
 Výklad: [Kterou variantu zvolit](kapitola_08.qmd#sec-volba-varianty).
 :::
 
-### 91. Uzavřená otázka {#otazka-12-089 .unnumbered}
+### 97. Uzavřená otázka {#otazka-12-089 .unnumbered}
 
 Jedna skupina osm týdnů cvičila jógu, druhá se věnovala strečinku. Poté se v obou nezávislých skupinách měřilo napětí. Odhad směrodatné chyby průměru je ve skupině s jógou 1,2 bodu a ve skupině se strečinkem 1,6 bodu, odhad směrodatné chyby rozdílu průměrů je 2,0 bodu. Jakou mezní chybu má přibližný 95% interval spolehlivosti pro rozdíl průměrů?
 
@@ -2013,7 +2154,7 @@ E.  Hodnota 5,6 bodu je součet mezních chyb obou intervalů, $2{,}4+3{,}2$. U 
 Výklad: [Dvě nezávislé skupiny: jak kolísá rozdíl dvou průměrů](kapitola_08.qmd#sec-rozdil-nezavislych); [Dva intervaly vedle sebe nejsou interval rozdílu](kapitola_08.qmd#sec-dva-intervaly).
 :::
 
-### 92. Uzavřená otázka {#otazka-12-090 .unnumbered}
+### 98. Uzavřená otázka {#otazka-12-090 .unnumbered}
 
 Ve studii konformity se dvěma nezávislými skupinami po 20 lidech se průměrné počty přizpůsobených odpovědí lišily o 2 odpovědi a společná směrodatná odchylka činila 4 odpovědi. Vyšlo Cohenovo $d=0{,}5$ a testová statistika $t\approx1{,}58$. Replikace se 80 lidmi v každé skupině přinesla stejné průměry i směrodatné odchylky. Jak se v replikaci změní *d* a *t*?
 
@@ -2037,7 +2178,7 @@ E.  Cohenovo *d* zůstává $2/4=0{,}5$, protože se nezměnil rozdíl průměr�
 Výklad: [Cohenovo *d* pro nezávislé skupiny](kapitola_08.qmd#sec-d-nezavisle).
 :::
 
-### 93. Otevřená otázka {#otazka-12-091 .unnumbered}
+### 99. Otevřená otázka {#otazka-12-091 .unnumbered}
 
 Šest lidí vyplnilo dotazník napětí před zahájením kurzu jógy. Po měsíci jej znovu vyplnilo pět z nich. Výsledky jsou v tabulce [-@tbl-k12-091]; člověk s ID 4 na druhé měření nepřišel. Určete, kolik dvojic vstoupí do párové analýzy, průměrnou změnu napětí (po minus před) a počet stupňů volnosti párového testu. Jednou větou vysvětlete, proč nestačí odečíst průměry vypočtené ze všech dostupných hodnot v každém sloupci.
 
@@ -2068,7 +2209,7 @@ Do párové analýzy vstupují jen lidé, kteří mají obě hodnoty; změnu spo
 Výklad: [Úplné a neúplné dvojice](kapitola_08.qmd#sec-neuplne-dvojice); [Rozdílové skóre a párový *t*-test](kapitola_08.qmd#sec-parovy-t-test).
 :::
 
-### 94. Otevřená otázka {#otazka-12-092 .unnumbered}
+### 100. Otevřená otázka {#otazka-12-092 .unnumbered}
 
 Ve studii konformity odpovídal každý z 30 účastníků ve dvou podmínkách, nahlas před skupinou a anonymně, ve vyváženém pořadí. Počet přizpůsobených odpovědí měl v obou podmínkách směrodatnou odchylku asi 3, směrodatná odchylka rozdílů mezi podmínkami však byla jen 1. Při srovnání intervalů předpokládejte stejnou hladinu spolehlivosti a směrodatnou odchylku asi 3 i v každé nezávislé skupině. Každou odpověď napište jednou větou: (a) Proč rozdíly kolísají méně než samotné počty? (b) Jak široký bude interval průměrného rozdílu ve srovnání se studií se dvěma nezávislými skupinami po 30 lidech? (c) Za jaké okolnosti by se tato výhoda ztratila?
 
@@ -2086,7 +2227,7 @@ Pro představu: u dvou nezávislých skupin by byl odhad směrodatné chyby rozd
 Výklad: [Proč rozdíly kolísají méně](kapitola_08.qmd#sec-proc-rozdily); [Stejná data, chybná analýza](kapitola_08.qmd#sec-chybna-analyza).
 :::
 
-### 95. Otevřená otázka {#otazka-12-093 .unnumbered}
+### 101. Otevřená otázka {#otazka-12-093 .unnumbered}
 
 Padesát lidí bylo náhodně rozděleno do dvou skupin po 25. Jedna skupina odpovídala před ostatními nahlas a přizpůsobila se chybné většině v průměru v 5,0 z 12 úloh, druhá odpovídala anonymně a přizpůsobila se v průměru ve 3,5 úlohy. Odhad směrodatné chyby rozdílu průměrů podle klasického postupu se společným odhadem rozptylu je 0,6 úlohy. Průměry i odhad směrodatné chyby jsou zaokrouhlené. Počítejte s uvedenými čísly. Spočítejte testovou statistiku, počet stupňů volnosti a přibližný 95% interval pro rozdíl průměrů (odhad ± 2 × směrodatná chyba) a výsledek interpretujte jednou větou.
 
@@ -2104,7 +2245,7 @@ Správně je i interval s přesným kvantilem $t_{0{,}975\,(v=48)}\approx2{,}01$
 Výklad: [Klasický *t*-test se společným odhadem rozptylu](kapitola_08.qmd#sec-klasicky-t-test).
 :::
 
-### 96. Otevřená otázka {#otazka-12-094 .unnumbered}
+### 102. Otevřená otázka {#otazka-12-094 .unnumbered}
 
 Čtyřicet lidí se strachem z výšek bylo náhodně rozděleno do dvou skupin po 20. Jedna skupina absolvovala expozici ve virtuální realitě, druhá stejně dlouhé prohlížení virtuální krajiny bez výšek. Strach se po expozici snížil v průměru o 8 bodů (párový test, $p=0{,}01$), v kontrolní skupině o 5 bodů ($p=0{,}09$). Autoři píší: „Expozice je účinná, protože strach statisticky významně poklesl jen po ní.“ Dvěma až třemi větami vysvětlete, proč tento závěr není oprávněný, a uveďte, který výsledek mají autoři spočítat a uvést.
 
@@ -2120,7 +2261,7 @@ Statisticky významná změna v jedné skupině a nevýznamná ve druhé nedokl�
 Výklad: [Rozdíl změn posoudíme přímo](kapitola_08.qmd#sec-rozdil-zmen).
 :::
 
-### 97. Otevřená otázka {#otazka-12-095 .unnumbered}
+### 103. Otevřená otázka {#otazka-12-095 .unnumbered}
 
 Lidé se strachem z výšek byli náhodně přiřazeni k expozici ve virtuální realitě, nebo k expozici na skutečné vyhlídkové věži, 40 v každé skupině. Autoři předem stanovili, že rozdíl průměrných změn strachu v absolutní hodnotě menší než 2,5 bodu je zanedbatelný. Změnu počítali jako skór před expozicí minus skór po ní. Rozdíl průměrných změn (virtuální minus skutečná expozice) činil −0,5 bodu, 95% interval (−2,8; 1,8) bodu a 90% interval (−2,4; 1,4) bodu. Na hladině 0,05 rozhodněte, zda je rozdíl statisticky významný a zda je doložena ekvivalence, a obě rozhodnutí zdůvodněte.
 
@@ -2136,7 +2277,7 @@ Každé rozhodnutí se opírá o jiný interval a jiné referenční hodnoty: te
 Výklad: [Jsou dvě podmínky prakticky rovnocenné? Ekvivalence dvou skupin](kapitola_08.qmd#sec-ekvivalence-skupin).
 :::
 
-### 98. Otevřená otázka {#otazka-12-096 .unnumbered}
+### 104. Otevřená otázka {#otazka-12-096 .unnumbered}
 
 Třicet lidí vyplnilo dotazník napětí před kurzem jógy a po něm. Skóry jsou v obou měřeních výrazně zešikmené (většina lidí má nízké napětí, několik velmi vysoké), rozdíly „před minus po“ však mají podle krabicového grafu přibližně souměrné rozdělení bez odlehlých hodnot. Kolega tvrdí, že párový *t*-test kvůli zešikmeným skórům použít nelze. Jednou až dvěma větami jeho tvrzení posuďte.
 
@@ -2154,7 +2295,7 @@ Výklad: [Předpoklady a odolnost porovnání průměrů](kapitola_08.qmd#sec-pr
 
 ## Kapitola 9: Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti {#sec-procvicovani-09}
 
-### 99. Uzavřená otázka {#otazka-12-097 .unnumbered}
+### 105. Uzavřená otázka {#otazka-12-097 .unnumbered}
 
 Neznámý člověk požádal 20 náhodně vybraných kolemjdoucích, aby mu na chvíli půjčili mobilní telefon. Nevyhověl mu nikdo, tedy 0 z 20. Proč pro odhad podílu ochotných lidí v populaci použijeme Wilsonův interval, a ne výpočet „podíl ± 1,96 směrodatné chyby“?
 
@@ -2178,7 +2319,7 @@ E.  Pokud je výběr zkreslený, Wilsonův interval to sám nenapraví.
 Výklad: [Známá konstrukce a kde selhává](kapitola_09.qmd#sec-wald); [Wilsonův interval](kapitola_09.qmd#sec-wilson).
 :::
 
-### 100. Uzavřená otázka {#otazka-12-098 .unnumbered}
+### 106. Uzavřená otázka {#otazka-12-098 .unnumbered}
 
 Neznámý člověk na chodníku „nechtěně“ upustil tašku s nákupem. Ze 120 sledovaných kolemjdoucích šlo 40 bez doprovodu a 80 ve skupině přátel (z každé skupiny byl sledován jeden člověk). Pomohlo 22 lidí, kteří šli sami, a 26 lidí, kteří šli se skupinou, celkem 48. Jaká je očekávaná četnost lidí, kteří šli ve skupině a pomohli, pokud by pomoc nesouvisela s tím, zda člověk jde sám?
 
@@ -2202,7 +2343,7 @@ E.  Při nezávislosti je podíl pomáhajících v obou skupinách stejný jako 
 Výklad: [Očekávané četnosti v tabulce](kapitola_09.qmd#sec-ocekavane-tabulka).
 :::
 
-### 101. Uzavřená otázka {#otazka-12-099 .unnumbered}
+### 107. Uzavřená otázka {#otazka-12-099 .unnumbered}
 
 Každý ze 60 účastníků v soukromí jednou hodil spravedlivou šestistěnnou kostkou a nahlásil výsledek. Za vyšší číslo dostal vyšší odměnu, takže měl důvod zalhat. Čísla 1 až 6 nahlásilo postupně 6, 8, 10, 10, 12 a 14 účastníků. Nulová hypotéza tvrdí, že každé číslo se hlásí s pravděpodobností 1/6, jak by tomu bylo při poctivém hlášení. Kritická hodnota chí-kvadrát rozdělení pro hladinu 0,05 je 11,07 při 5 a 12,59 při 6 stupních volnosti. Které tvrzení je správné?
 
@@ -2226,7 +2367,7 @@ E.  Nule je roven součet odchylek $f_j-e_j$, protože kladné a záporné se vy
 Výklad: [Statistika chí-kvadrát](kapitola_09.qmd#sec-statistika-chi); [Chí-kvadrát rozdělení a stupně volnosti](kapitola_09.qmd#sec-stupne-volnosti-chi); [Když nulovou hypotézu nezamítneme](kapitola_06.qmd#sec-nezamitnuti).
 :::
 
-### 102. Uzavřená otázka {#otazka-12-100 .unnumbered}
+### 108. Uzavřená otázka {#otazka-12-100 .unnumbered}
 
 Kuřáci, kteří chtěli přestat, byli náhodně přiřazeni k podpůrné aplikaci (60 lidí), nebo do kontrolní skupiny bez ní (80 lidí). Po třech měsících abstinovalo, tedy vůbec nekouřilo, 30 lidí s aplikací a 20 lidí bez ní. Referenční skupinou je kontrolní skupina. Které tvrzení správně porovnává skupinu s aplikací s referenční skupinou?
 
@@ -2250,7 +2391,7 @@ E.  Hodnota 0,5 je poměr podílů s opačnou referenční skupinou, $0{,}25/0{,
 Výklad: [Rozdíl podílů v procentních bodech](kapitola_09.qmd#sec-rozdil-bodech); [Poměr rizik a poměr šancí](kapitola_09.qmd#sec-pomer-rizik-sanci).
 :::
 
-### 103. Uzavřená otázka {#otazka-12-101 .unnumbered}
+### 109. Uzavřená otázka {#otazka-12-101 .unnumbered}
 
 Třicet studentů odpovídalo na deset otázek o svých studijních výsledcích, 15 pod časovým tlakem a 15 bez něj. Podle toho, co studenti později přiznali, výzkumnice u každé odpovědi zaznamenala, zda byla pravdivá. Všech 300 odpovědí zapsala do tabulky 2 × 2: pod tlakem 30 lživých a 120 pravdivých, bez tlaku 15 lživých a 135 pravdivých. Na těchto 300 odpovědích chce provést běžný test chí-kvadrát. V čem spočívá problém?
 
@@ -2274,7 +2415,7 @@ E.  Nestejný počet lživých a pravdivých odpovědí testu nevadí. Rozhoduje
 Výklad: [Každý případ v jedné buňce](kapitola_09.qmd#sec-nezavislost-pozorovani); [Četnosti, ne procenta, a také nevýskyty](kapitola_09.qmd#sec-nevyskyty).
 :::
 
-### 104. Uzavřená otázka {#otazka-12-102 .unnumbered}
+### 110. Uzavřená otázka {#otazka-12-102 .unnumbered}
 
 Sto účastníků hrálo dvě kola hry, ve kterých mohli zalhat o výsledku hodu kostkou; první kolo hráli anonymně, druhé pod svým jménem. Dvacet lidí zalhalo v obou kolech, jen v anonymním kole 15, jen v kole pod jménem 5 a ani jednou 60. Kolik dvojic určuje testovou statistiku McNemarova testu a jaký je rozdíl podílů lidí, kteří zalhali (anonymní kolo minus kolo pod jménem)?
 
@@ -2298,7 +2439,7 @@ E.  Je třeba odlišit dva jmenovatele: rozdíl podílů se vztahuje ke všem ú
 Výklad: [Tabulka párových dat](kapitola_09.qmd#sec-tabulka-prechodu); [McNemarův test](kapitola_09.qmd#sec-mcnemaruv-test).
 :::
 
-### 105. Uzavřená otázka {#otazka-12-103 .unnumbered}
+### 111. Uzavřená otázka {#otazka-12-103 .unnumbered}
 
 V náhodném výběru 10 000 zaměstnaných dospělých se zjišťovalo, zda kouří a zda pracují na směny. Test nezávislosti vyšel $\mathrm{χ}^2=25$ s jedním stupněm volnosti, *p* < 0,001; kritická hodnota pro hladinu 0,05 je 3,84. Které tvrzení je správné?
 
@@ -2322,7 +2463,62 @@ E.  Statistika $\mathrm{χ}^2$ sčítá čtverce odchylek, a je proto vždy nez�
 Výklad: [Koeficient φ a Cramérovo V](kapitola_09.qmd#sec-phi-v); [Tři různé významnosti](kapitola_06.qmd#sec-tri-vyznamnosti).
 :::
 
-### 106. Otevřená otázka {#otazka-12-104 .unnumbered}
+### 112. Uzavřená otázka {#otazka-12-137 .unnumbered}
+
+Z 20 náhodně vybraných studentů se pět přiznalo k opisování. Odpovědi jsou nezávislé a pravděpodobnost přiznání je pro všechny stejná. Výzkumnice chce ověřit nulovou hypotézu, že tato pravděpodobnost je 0,10. Který postup a jeho zdůvodnění jsou nejvhodnější?
+
+::: {.uzavrena-otazka data-spravne="B"}
+A.  Test dobré shody chí-kvadrát, protože pozorované četnosti jsou alespoň pět.
+B.  Přesný binomický test, protože za nulové hypotézy očekáváme jen dvě přiznání.
+C.  Fisherův exaktní test, protože obě kategorie mají dohromady jen 20 odpovědí.
+D.  Test s normální aproximací, protože při 20 odpovědích už velikost výběru stačí.
+E.  McNemarův test, protože u každého studenta rozlišujeme dvě možné odpovědi.
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Správně je **B**.
+
+A.  Vodítko pro použití testu chí-kvadrát se týká očekávaných četností. Zvažte, z jakého podílu je máte spočítat.
+B.  Za nulové hypotézy očekáváme $20\times0{,}10=2$ přiznání a 18 ostatních odpovědí. Přesný binomický test vychází přímo z pravděpodobností počtu přiznání a při tak malé očekávané četnosti se vyhneme nepřesné aproximaci.
+C.  Fisherovým testem bychom například porovnali podíly přiznání ve dvou nezávislých skupinách. Zde máme jedinou skupinu a předem určenou hodnotu podílu.
+D.  Přesnost normální aproximace závisí také na pravděpodobnosti přiznání za nulové hypotézy. Samotný počet studentů nestačí.
+E.  Dvě možné odpovědi na jednu otázku nevytvářejí párová data. Každý student odpověděl jen jednou.
+
+Výklad: [Jeden podíl třemi způsoby](kapitola_09.qmd#sec-tri-rozdeleni).
+:::
+
+### 113. Uzavřená otázka {#otazka-12-138 .unnumbered}
+
+Dvě studie zkoumaly souvislost mezi typem žádosti o pomoc a reakcí osloveného člověka. Obě použily stejné tři typy žádosti a stejné tři kategorie reakce. Ve které studii ukazují výsledky v tabulce [-@tbl-k12-tesnost] těsnější souvislost ve výběru a podle čeho to poznáte?
+
+| Studie | $n$ | $\mathrm{χ}^2$ | Cramérovo V |
+|:---:|---:|---:|---:|
+| I | 100 | 18 | 0,30 |
+| II | 1 000 | 20 | 0,10 |
+
+: Souvislost typu žádosti s reakcí ve dvou tabulkách 3 × 3 {#tbl-k12-tesnost}
+
+::: {.uzavrena-otazka data-spravne="A"}
+A.  V první studii, protože Cramérovo V je v ní třikrát vyšší.
+B.  Ve druhé studii, protože statistika chí-kvadrát je v ní vyšší.
+C.  Ve druhé studii, protože vychází z desetkrát více pozorování.
+D.  V obou stejně, protože obě tabulky mají čtyři stupně volnosti.
+E.  Bez obou *p*-hodnot nelze těsnost souvislosti ve výběrech porovnat.
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Správně je **A**.
+
+A.  Cramérovo V zohledňuje velikost výběru i rozměry tabulky. Hodnota 0,30 ukazuje v první studii těsnější souvislost než 0,10 ve druhé.
+B.  Při stejných podílech v buňkách roste statistika chí-kvadrát s velikostí výběru. Samotné hodnoty 18 a 20 proto mohou při srovnání těsnosti klamat.
+C.  Větší výběr zpravidla zpřesňuje odhad. Může však přesněji zachytit i velmi slabou souvislost.
+D.  Stupně volnosti zde vyplývají z počtu řádků a sloupců. Při stejných rozměrech tabulek se mohou podíly v buňkách výrazně lišit.
+E.  Pomocí *p*-hodnot posuzujeme výsledky za předpokladu nezávislosti. K popisu těsnosti ve výběrech už potřebný údaj v tabulce máme.
+
+Výklad: [Koeficient φ a Cramérovo V](kapitola_09.qmd#sec-phi-v).
+:::
+
+### 114. Otevřená otázka {#otazka-12-104 .unnumbered}
 
 Ze 200 náhodně vybraných studentů jedné univerzity kouří denně 30, tedy $p=0{,}15$. 95% Wilsonův interval je (0,11; 0,21). Interpretujte interval jednou větou. Další větou odhadněte, jak široký by zhruba byl interval, kdyby se stejným podílem odpovědělo 800 studentů, a odhad zdůvodněte.
 
@@ -2340,7 +2536,7 @@ Přesný výpočet pro 120 z 800 dává interval (0,127; 0,176) o šířce 0,049
 Výklad: [Wilsonův interval](kapitola_09.qmd#sec-wilson); [Co znamená „95 %“: opakované vytváření intervalů](kapitola_07.qmd#sec-co-znamena-95).
 :::
 
-### 107. Otevřená otázka {#otazka-12-105 .unnumbered}
+### 115. Otevřená otázka {#otazka-12-105 .unnumbered}
 
 Neznámý člověk žádal kolemjdoucí o drobné na jízdenku. Kolemjdoucí byli náhodně přiřazeni ke dvěma podmínkám: u 50 z nich připojil krátké zdůvodnění, u dalších 50 ne. Se zdůvodněním mu pomohlo 30 lidí, bez zdůvodnění 20. Použijte Pearsonův test chí-kvadrát bez korekce. Spočítejte očekávané četnosti, statistiku chí-kvadrát a stupně volnosti a rozhodněte na hladině 0,05; kritická hodnota je 3,84 pro 1, 5,99 pro 2 a 7,81 pro 3 stupně volnosti. Výsledek interpretujte jednou větou.
 
@@ -2356,7 +2552,7 @@ Pomohlo celkem 50 lidí a 50 nepomohlo, takže každá očekávaná četnost je 
 Výklad: [Očekávané četnosti v tabulce](kapitola_09.qmd#sec-ocekavane-tabulka); [Statistika chí-kvadrát](kapitola_09.qmd#sec-statistika-chi).
 :::
 
-### 108. Otevřená otázka {#otazka-12-106 .unnumbered}
+### 116. Otevřená otázka {#otazka-12-106 .unnumbered}
 
 Výzkumnice předem stanovila, že vybere zvlášť 80 pětiletých jedináčků a 80 pětiletých dětí se sourozencem. V jednoduché hře mohly děti získat více nálepek, pokud zalhaly. Výzkumnice zaznamenala, zda dítě alespoň jednou zalhalo. Test chí-kvadrát vyšel s *p*-hodnotou 0,01. Je to test nezávislosti, nebo test homogenity, a podle čeho to poznáte? Zformulujte nulovou hypotézu a jednou větou uveďte, zda výsledek dokládá, že sourozenec ovlivňuje sklon dětí ke lhaní.
 
@@ -2374,7 +2570,7 @@ Výpočet je v obou testech stejný; liší se formulace hypotéz a závěru. Od
 Výklad: [Test nezávislosti a test homogenity](kapitola_09.qmd#sec-nezavislost-homogenita); [Souvislost a příčina](kapitola_01.qmd#sec-souvislost-pricina).
 :::
 
-### 109. Otevřená otázka {#otazka-12-107 .unnumbered}
+### 117. Otevřená otázka {#otazka-12-107 .unnumbered}
 
 Neznámý člověk oslovil na ulici 150 kolemjdoucích, 50 s každou ze tří žádostí: o informaci o cestě, o drobné, nebo o půjčení mobilního telefonu. Pomohlo postupně 35, 25 a 15 lidí. Test chí-kvadrát vyšel $\mathrm{χ}^2=16$ se 2 stupni volnosti, *p* < 0,001. Standardizované reziduum buňky „informace o cestě × pomohl“ je 3,46, buňky „drobné × pomohl“ 0 a buňky „telefon × pomohl“ −3,46. Popište dvěma až třemi větami pomocí řádkových podílů, kde se tabulka odchyluje od stejného podílu pomáhajících u všech tří žádostí, a vysvětlete, co znamená kladné a záporné reziduum.
 
@@ -2390,7 +2586,7 @@ Celkem pomohlo 75 ze 150 oslovených, tedy 50 %: při žádosti o informaci o ce
 Výklad: [Řádkové podíly](kapitola_09.qmd#sec-radkove-podily); [Pearsonova a standardizovaná rezidua](kapitola_09.qmd#sec-pearson-upravena).
 :::
 
-### 110. Otevřená otázka {#otazka-12-108 .unnumbered}
+### 118. Otevřená otázka {#otazka-12-108 .unnumbered}
 
 V malé studii hrály děti hru, ve které mohly zalhat. Ve skupině dětí, které výzkumníci předem pochválili za upřímnost, zalhaly dvě z deseti. V kontrolní skupině zalhalo šest z deseti dětí. Student zapsal do tabulky procenta 20, 80, 60 a 40 a test chí-kvadrát mu vyšel s *p* < 0,001. Napište, jakou tabulku měl použít, spočítejte v ní očekávané četnosti a uveďte, který test je vhodný a proč.
 
@@ -2408,7 +2604,7 @@ Procenta předstírala 100 dětí v každé skupině a statistiku desetkrát nad
 Výklad: [Četnosti, ne procenta, a také nevýskyty](kapitola_09.qmd#sec-nevyskyty); [Malé očekávané četnosti](kapitola_09.qmd#sec-male-cetnosti); [Fisherův exaktní test](kapitola_09.qmd#sec-fisher).
 :::
 
-### 111. Otevřená otázka {#otazka-12-109 .unnumbered}
+### 119. Otevřená otázka {#otazka-12-109 .unnumbered}
 
 Ve školách s preventivním programem začalo během roku kouřit 10 z 1 000 žáků, ve školách bez programu 20 z 1 000. Spočítejte rozdíl rizik v procentních bodech a poměr rizik s referenční skupinou škol bez programu. Jednou větou vysvětlete, proč by poměr šancí vyšel téměř stejně jako poměr rizik, a jednou větou, proč ve zprávě nestačí uvést jen poměr rizik.
 
@@ -2424,7 +2620,7 @@ Riziko je 0,01 ve školách s programem a 0,02 bez něj, rozdíl rizik je −1 p
 Výklad: [Rozdíl podílů v procentních bodech](kapitola_09.qmd#sec-rozdil-bodech); [Poměr rizik a poměr šancí](kapitola_09.qmd#sec-pomer-rizik-sanci).
 :::
 
-### 112. Otevřená otázka {#otazka-12-110 .unnumbered}
+### 120. Otevřená otázka {#otazka-12-110 .unnumbered}
 
 Osm kuřáků ohodnotilo chuť na cigaretu těsně před začátkem používání nikotinové náplasti a znovu po týdnu. Použili škálu od 1 (žádná) do 5 (velmi silná). U šesti z nich chuť klesla, u nikoho nevzrostla a u dvou zůstala stejná. Jednou větou zdůvodněte, proč použijete znaménkový test, spočítejte oboustrannou *p*-hodnotu a uveďte rozhodnutí na hladině 0,05.
 
@@ -2442,9 +2638,41 @@ Bez kontrolní skupiny nelze pokles připsat samotné náplasti; chuť mohla kle
 Výklad: [Znaménkový test](kapitola_09.qmd#sec-znamenkovy-test); [Který postup?](kapitola_09.qmd#sec-ktery-postup-09).
 :::
 
+### 121. Otevřená otázka {#otazka-12-139 .unnumbered}
+
+Ve dvou nezávislých skupinách studentů porovnáváme podíly kuřáků. Rozdíl výběrových podílů (první skupina minus druhá) je 0,08 a 95% Newcombův interval spolehlivosti pro rozdíl populačních podílů je (−0,04; 0,20). Vyložte obě meze v procentních bodech. Dokládá výsledek, že jsou podíly v populacích stejné?
+
+::: {.callout-tip collapse="true" title="Ukázat nápovědu"}
+Ve které skupině je podíl větší, když je rozdíl záporný? Která hodnota rozdílu odpovídá rovnosti podílů?
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+S daty je slučitelné, že v první populaci je podíl kuřáků až o 4 procentní body nižší nebo až o 20 procentních bodů vyšší než ve druhé. Interval zahrnuje i nulu, takže stejné podíly jsou s daty slučitelné, ale jejich rovnost tím prokázána není.
+
+**Nesmí chybět:** správný směr obou mezí, převod na procentní body a rozlišení slučitelnosti s nulovým rozdílem od prokázané rovnosti.
+
+Výklad: [Rozdíl podílů a jeho interval](kapitola_09.qmd#sec-newcombe).
+:::
+
+### 122. Otevřená otázka {#otazka-12-140 .unnumbered}
+
+V první skupině pomohlo neznámému člověku 40 ze 100 oslovených, ve druhé 5 z 50. Skupiny jsou nezávislé. Jaký společný podíl použijete při výpočtu směrodatné chyby rozdílu podílů v testu jejich rovnosti? Proč nestačí vzít prostý průměr obou výběrových podílů?
+
+::: {.callout-tip collapse="true" title="Ukázat nápovědu"}
+Co za nulové hypotézy předpokládáme o pravděpodobnosti pomoci v obou skupinách? Kolik lidí přispělo k odhadu v každé z nich?
+:::
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+Za nulové hypotézy předpokládáme stejnou pravděpodobnost pomoci v obou skupinách, a proto ji odhadneme ze všech oslovených dohromady. Pomohlo $40+5=45$ ze $100+50=150$ lidí, tedy $45/150=0{,}30$. Prostý průměr podílů 0,40 a 0,10 by vyšel 0,25 a přisoudil by stejnou váhu oběma skupinám, přestože první má dvakrát více lidí.
+
+**Nesmí chybět:** společný podíl 0,30 s výpočtem a vysvětlení, proč se skupiny při výpočtu váží podle počtu oslovených.
+
+Výklad: [Test se společným podílem](kapitola_09.qmd#sec-test-dvou-podilu).
+:::
+
 ## Kapitola 10: Korelace: souvislost dvou proměnných, její velikost a nejistota {#sec-procvicovani-10}
 
-### 113. Uzavřená otázka {#otazka-12-111 .unnumbered}
+### 123. Uzavřená otázka {#otazka-12-111 .unnumbered}
 
 V dotazníkové studii u 80 dospělých korelovala četnost nostalgického vzpomínání (0–30 bodů) s pocitem smysluplnosti života (0–40 bodů) $r=0{,}45$. Bodový graf neukazuje zakřivení ani odlehlá pozorování. Které tvrzení tento výsledek správně vystihuje?
 
@@ -2468,7 +2696,7 @@ E.  Korelace ze studie, v níž se proměnné jen měřily, popisuje souvislost,
 Výklad: [Jak číst znaménko a velikost](kapitola_10.qmd#sec-cist-r); [A znovu: souvislost není příčina](kapitola_10.qmd#sec-souvislost-pricina-10).
 :::
 
-### 114. Uzavřená otázka {#otazka-12-112 .unnumbered}
+### 124. Uzavřená otázka {#otazka-12-112 .unnumbered}
 
 U 50 dospělých změřili v bodech sklon k odpouštění a zahořklost vůči lidem, kteří jim ublížili. Kovariance obou proměnných je $s_{xy}=-3$, směrodatná odchylka odpouštění 3 body a zahořklosti 5 bodů. Výzkumník obrátí škálu zahořklosti tak, že původní skór odečte od 40. Vyšší nový skór tedy znamená menší zahořklost. Jaké je Pearsonovo $r$ mezi skórem odpouštění a novým skórem?
 
@@ -2492,7 +2720,7 @@ E.  Hodnota $3/\sqrt{3\times5}\approx0{,}77$ odmocňuje součin, jako by 3 a 5 b
 Výklad: [Vydělíme směrodatnými odchylkami](kapitola_10.qmd#sec-vydelime); [Jak číst znaménko a velikost](kapitola_10.qmd#sec-cist-r).
 :::
 
-### 115. Uzavřená otázka {#otazka-12-113 .unnumbered}
+### 125. Uzavřená otázka {#otazka-12-113 .unnumbered}
 
 Výzkumnice ukázala 60 lidem zrakovou iluzi, každému jen při jednom náhodně přiděleném z devíti stupňů kontrastu čar, a změřila sílu iluze v milimetrech. Bodový graf ukazuje, že iluze je nejsilnější při středním kontrastu a slabší při nízkém i vysokém. Pearsonovo $r=0{,}03$. Který závěr je správný?
 
@@ -2516,7 +2744,7 @@ E.  Podle grafu síla iluze s kontrastem nejprve roste a pak klesá. Hodnota $r=
 Výklad: [Tvary souvislosti](kapitola_10.qmd#sec-tvary-souvislosti); [Jak číst znaménko a velikost](kapitola_10.qmd#sec-cist-r).
 :::
 
-### 116. Uzavřená otázka {#otazka-12-114 .unnumbered}
+### 126. Uzavřená otázka {#otazka-12-114 .unnumbered}
 
 Sto seniorů odpovědělo, jak často prožívají nostalgii (1 = nikdy až 5 = velmi často), a ohodnotilo svou spokojenost se životem (1 až 7). Mnoho lidí zvolilo stejnou odpověď. Graf ukazuje, že s častější nostalgií spokojenost spíš roste. Která volba koeficientu je správně zdůvodněná?
 
@@ -2540,7 +2768,7 @@ E.  $\mathrm{τ}_b$ pracuje jen s uspořádáním hodnot a jeho jmenovatel poč�
 Výklad: [Co převod na pořadí zachová a co nikoli](kapitola_10.qmd#sec-co-zachova); [Shodné hodnoty a τ~b~](kapitola_10.qmd#sec-tau-b); [Rozhodovací tabulka](kapitola_10.qmd#sec-rozhodovaci-tabulka).
 :::
 
-### 117. Uzavřená otázka {#otazka-12-115 .unnumbered}
+### 127. Uzavřená otázka {#otazka-12-115 .unnumbered}
 
 U 30 lidí korelovala ochota odpouštět (0–40 bodů) se spokojeností se životem (0–40 bodů) $r=0{,}46$; Spearmanovo $r_s$ činilo 0,50. Jeden člověk měl spokojenost 40 bodů, nejvyšší ve výběru a nikým dalším nedosaženou, ale při přepisu dat se u něj omylem objevila hodnota 400. S chybnou hodnotou vyšlo $r=0{,}21$, kdežto $r_s$ zůstalo 0,50. Proč se Spearmanovo $r_s$ nezměnilo?
 
@@ -2564,7 +2792,7 @@ E.  Konkordantní a diskordantní dvojice používá Kendallův korelační koef
 Výklad: [Co převod na pořadí zachová a co nikoli](kapitola_10.qmd#sec-co-zachova); [Odlehlé pozorování](kapitola_10.qmd#sec-odlehle-korelace).
 :::
 
-### 118. Uzavřená otázka {#otazka-12-116 .unnumbered}
+### 128. Uzavřená otázka {#otazka-12-116 .unnumbered}
 
 Sílu zrakové iluze měří úloha, v níž člověk nastaví délku úsečky; odchylka v milimetrech udává sílu iluze. Dvě počítačové verze úlohy vyzkoušelo 30 lidí. Výsledky verzí korelují $r=0{,}96$, a u každého člověka je výsledek ve verzi B o 2 až 4 mm vyšší než ve verzi A. Které tvrzení je správné?
 
@@ -2588,7 +2816,7 @@ E.  Rozdíly v milimetrech popisují shodu obou měření. I když se hodnoty ne
 Výklad: [Vysoká korelace není shoda](kapitola_10.qmd#sec-korelace-shoda); [Jak číst znaménko a velikost](kapitola_10.qmd#sec-cist-r).
 :::
 
-### 119. Uzavřená otázka {#otazka-12-117 .unnumbered}
+### 129. Uzavřená otázka {#otazka-12-117 .unnumbered}
 
 Šedesát lidí různě často trénovalo hledání skrytého obrazce ve dvojznačných obrázcích. Obrázek [-@fig-k12-117] ukazuje počet jejich předchozích tréninků a dobu, za kterou při závěrečném testu skrytý obrazec rozpoznali. Který popis vztahu odpovídá grafu?
 
@@ -2614,7 +2842,7 @@ E.  Po zhruba deseti trénincích už body neklesají, ale ani znovu nestoupají
 Výklad: [Tvary souvislosti](kapitola_10.qmd#sec-tvary-souvislosti); [Spearmanův korelační koeficient: souvislost založená na pořadích](kapitola_10.qmd#sec-spearman).
 :::
 
-### 120. Uzavřená otázka {#otazka-12-118 .unnumbered}
+### 130. Uzavřená otázka {#otazka-12-118 .unnumbered}
 
 Pět studií zkoumalo souvislost mezi sklonem k odpouštění a spokojeností v partnerském vztahu. Každá uvádí Pearsonovo $r$, jeho 95% interval spolehlivosti a počet lidí. Ve které studii podporuje uvedený interval závěr o kladné populační korelaci na hladině 0,05 při odpovídajícím oboustranném testu?
 
@@ -2638,7 +2866,7 @@ E.  Kladný bodový odhad nestačí. Interval zahrnuje i nulovou korelaci.
 Výklad: [Interval spolehlivosti přes Fisherovu transformaci](kapitola_10.qmd#sec-fisher-interval); [Kolísání *r* mezi výběry](kapitola_10.qmd#sec-kolisani-r).
 :::
 
-### 121. Uzavřená otázka {#otazka-12-129 .unnumbered}
+### 131. Uzavřená otázka {#otazka-12-129 .unnumbered}
 
 Lidé si dvakrát prohlédli fotografie a pokaždé ohodnotili intenzitu nostalgie (0–40 bodů). Na obrázku [-@fig-k12-vliv-bodu] ukazují modré kroužky ve všech třech grafech výsledky stejných deseti lidí. Oranžový kosočtverec představuje v každém grafu jiný možný výsledek jedenáctého člověka. Jak se po vynechání kosočtverce změní Pearsonova korelace v každém grafu? Rozlište zesílení a zeslabení při zachování znaménka a změnu znaménka. Počítat nemusíte.
 
@@ -2664,7 +2892,7 @@ E.  Samotné modré body mají ve všech grafech $r=0{,}72$. V grafu I přidáv�
 Výklad: [Odlehlé pozorování](kapitola_10.qmd#sec-odlehle-korelace).
 :::
 
-### 122. Otevřená otázka {#otazka-12-119 .unnumbered}
+### 132. Otevřená otázka {#otazka-12-119 .unnumbered}
 
 Pět lidí si prohlédlo dvě různé zrakové iluze. U každé změřili sílu iluze jako chybu v nastavení délky úsečky: u iluze A měli lidé 2, 5, 6, 8 a 11 mm, u iluze B ve stejném pořadí lidí 6, 3, 4, 10 a 9 mm. Spočítejte Kendallovo $\mathrm{τ}_a$ a vyložte je jednou větou jako rozdíl dvou pravděpodobností.
 
@@ -2680,7 +2908,7 @@ Z pěti lidí vznikne $5\times4/2=10$ dvojic. Diskordantní jsou tři dvojice: 1
 Výklad: [Konkordantní a diskordantní dvojice](kapitola_10.qmd#sec-konkordantni); [Kendallovo τ~a~](kapitola_10.qmd#sec-tau-a).
 :::
 
-### 123. Otevřená otázka {#otazka-12-120 .unnumbered}
+### 133. Otevřená otázka {#otazka-12-120 .unnumbered}
 
 Dvě studie zjistily mezi sklonem k odpouštění a spokojeností se životem stejnou korelaci $r=0{,}60$, první u 18 lidí, druhá u 6 lidí. V obou studiích předpokládejte nezávislé dvojice pozorování z dvourozměrného normálního rozdělení. Pro obě spočítejte testovou statistiku $t=r\sqrt{n-2}/\sqrt{1-r^2}$ a rozhodněte o nulové hypotéze $\mathrm{ρ}=0$ na hladině 0,05; oboustranná kritická hodnota *t* je 2,12 pro 16 stupňů volnosti a 2,78 pro 4 stupně volnosti. Jednou větou vysvětlete, proč se rozhodnutí liší.
 
@@ -2696,7 +2924,7 @@ Pro obě studie je $\sqrt{1-0{,}36}=0{,}8$. Pro 18 lidí je $t=0{,}60\times\sqrt
 Výklad: [Test nulové korelace](kapitola_10.qmd#sec-test-nulove); [Kolísání *r* mezi výběry](kapitola_10.qmd#sec-kolisani-r).
 :::
 
-### 124. Otevřená otázka {#otazka-12-121 .unnumbered}
+### 134. Otevřená otázka {#otazka-12-121 .unnumbered}
 
 Výzkumnice má u 30 lidí skóry nostalgie a skóry smysluplnosti života. Pro Spearmanův korelační koeficient chce provést permutační test a spočítat 95% percentilový bootstrapový interval. Ve třech větách vysvětlete, co se v obou postupech losuje (a zda s vracením), co tím postup napodobuje a proč bootstrap musí losovat celé dvojice hodnot.
 
@@ -2712,7 +2940,7 @@ Permutační test ponechá skóry nostalgie na místě a skóry smysluplnosti me
 Výklad: [Myšlenka: co kdyby hodnoty k sobě nepatřily?](kapitola_10.qmd#sec-myslenka-permutace); [Výběr z výběru](kapitola_10.qmd#sec-vyber-z-vyberu); [Percentilový interval](kapitola_10.qmd#sec-percentilovy).
 :::
 
-### 125. Otevřená otázka {#otazka-12-122 .unnumbered}
+### 135. Otevřená otázka {#otazka-12-122 .unnumbered}
 
 Dvě studie se zabývaly silou zrakové iluze (mm). V první, u 60 studentů ve věku 19 až 23 let, vyšla korelace věku se silou iluze $r=0{,}05$ a autoři uzavřeli, že síla iluze s věkem nesouvisí. Ve druhé studii vyšla u 25 dětí a 25 dospělých dohromady korelace síly iluze s dobou prohlížení obrázku $r=0{,}60$; v bodovém grafu tvoří děti a dospělí dva oddělené shluky. Ke každé studii napište jednu větu, proč její korelace může být zavádějící, chceme-li vědět, jak spolu obě proměnné u lidí obecně souvisejí.
 
@@ -2728,7 +2956,7 @@ Všimněte si, koho studie zahrnuly a jaké hodnoty proměnných proto mohly vů
 Výklad: [Omezení rozsahu a krajní skupiny](kapitola_10.qmd#sec-omezeni-rozsahu); [Sloučení skupin](kapitola_10.qmd#sec-slouceni-skupin).
 :::
 
-### 126. Otevřená otázka {#otazka-12-123 .unnumbered}
+### 136. Otevřená otázka {#otazka-12-123 .unnumbered}
 
 Studentka změřila u 150 lidí nostalgii krátkou škálou se třemi otázkami (reliabilita 0,5) a smysluplnost života krátkou škálou s reliabilitou 0,6. Korelace skórů vyšla $r=0{,}20$ a studentka napsala: „Nostalgie a smysluplnost života spolu souvisejí jen slabě.“ Předpokládejte, že chyby obou měření nesouvisejí ani mezi sebou, ani s pravými skóry. Dvěma až třemi větami vysvětlete, proč je závěr unáhlený, a navrhněte, jak výzkum zlepšit.
 
@@ -2744,7 +2972,7 @@ Za uvedených předpokladů chyby měření zvětšují rozptyly skórů, ale ne
 Výklad: [Chyba měření](kapitola_10.qmd#sec-chyba-mereni).
 :::
 
-### 127. Otevřená otázka {#otazka-12-124 .unnumbered}
+### 137. Otevřená otázka {#otazka-12-124 .unnumbered}
 
 Ve firmě vyplnilo 120 zaměstnanců dotazník ochoty odpouštět kolegům a dotazník spokojenosti v práci; korelace vyšla $r=0{,}35$. Personalistka navrhuje: „Naučíme zaměstnance odpouštět, a budou spokojenější.“ Uveďte příklad opačného směru působení i příklad společné příčiny a jednou větou popište, jaká studie by mohla účinek kurzu odpouštění ověřit.
 
@@ -2760,7 +2988,7 @@ Spokojenější zaměstnanci mohou kolegům snáze odpouštět. Dobré vztahy v 
 Výklad: [A znovu: souvislost není příčina](kapitola_10.qmd#sec-souvislost-pricina-10).
 :::
 
-### 128. Otevřená otázka {#otazka-12-125 .unnumbered}
+### 138. Otevřená otázka {#otazka-12-125 .unnumbered}
 
 Obrázek [-@fig-k12-125] ukazuje čtyři studie; v každé 50 lidí vyplnilo škálu nostalgie a měřila se ještě jedna další proměnná. a) Odhadněte u každého grafu Pearsonovo *r*; za správný se považuje odhad, který se od skutečné hodnoty liší nejvýše o 0,15. b) Rozlište přibližně lineární vztah, zakřivený vztah bez změny směru, vztah měnící směr a situaci bez zřetelného vztahu. U patrných vztahů popište těsnost a směr. Odpovědi na a) a b) můžete zapsat do čtyř řádků. c) Jednou větou vysvětlete, proč *r* nevystihuje vztah v grafu D.
 
@@ -2780,7 +3008,7 @@ c) Pearsonovo *r* měří jen lineární složku vztahu. V grafu D se vzestup v 
 Výklad: [Tvary souvislosti](kapitola_10.qmd#sec-tvary-souvislosti); [Jak číst znaménko a velikost](kapitola_10.qmd#sec-cist-r).
 :::
 
-### 129. Otevřená otázka {#otazka-12-126 .unnumbered}
+### 139. Otevřená otázka {#otazka-12-126 .unnumbered}
 
 U každého z 15 účastníků studie zrakových iluzí známe jeho pořadí podle doby, po kterou ho iluze klamala, a podle skóru pozornosti. V obou proměnných má nejnižší hodnota pořadí 1 a žádní dva lidé nemají stejnou hodnotu. Původní hodnoty se ztratily. U Spearmanova $r_s$, Kendallova τ a Pearsonova *r* rozhodněte, zda lze z těchto údajů určit hodnotu koeficientu pro původní data. Každou odpověď zdůvodněte jednou větou.
 
@@ -2800,7 +3028,7 @@ Pearsonovo *r* původních hodnot jednoznačně neurčíme, protože neznáme vz
 Výklad: [Co převod na pořadí zachová a co nikoli](kapitola_10.qmd#sec-co-zachova); [Kendallovo τ: kolik dvojic je seřazeno souhlasně?](kapitola_10.qmd#sec-kendall).
 :::
 
-### 130. Otevřená otázka {#otazka-12-130 .unnumbered}
+### 140. Otevřená otázka {#otazka-12-130 .unnumbered}
 
 Ve studii vztahu mezi ochotou odpouštět a zahořklostí vyšlo u 24 lidí Pearsonovo $r=-0{,}18$. Po vynechání jediného člověka s nezvykle vysokými skóry na obou škálách vyšlo $r=-0{,}64$. Kolega navrhuje uvést jen druhý výsledek, protože lépe odpovídá očekávání. Co byste nejprve ověřili? Jak byste postupovali a co byste uvedli ve zprávě, kdyby se oba skóry potvrdily a účastník splňoval podmínky studie?
 
