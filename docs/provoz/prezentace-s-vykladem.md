@@ -92,7 +92,9 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
 
   Testovací server podává nahrávku zpomaleně a s „podepsanými“ adresami jako GitHub a ověří
   shodu se zdroji, synchronizaci, ovládání, procvičování, konec nahrávky, obnovu po HTTP 403,
-  uloženou pozici a rozložení na počítači i mobilu. Snímky obrazovky ukládá do `tmp/verification/`.
+  shodu délky nahrávky se stránkou a varování při jiné délce, uloženou pozici a rozložení
+  na počítači i mobilu. Snímky obrazovky ukládá do `tmp/verification/`.
   Bez místní MP3 (CI) ověří vše kromě přehrávání.
 - Po zveřejnění nahrávky totéž se skutečným vydáním: přidejte `--github` (vyžaduje síť;
-  obnovu po 403 tato varianta nesimuluje).
+  obnovu po 403 tato varianta nesimuluje). Selže-li na délce nahrávky, je ve vydání jiná
+  verze, než pro jakou je stránka vytvořena.

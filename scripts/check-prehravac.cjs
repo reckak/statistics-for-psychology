@@ -169,6 +169,10 @@ async function zkontroluj(nazev) {
     await page.getByRole('button', { name: 'Přehrát výklad' }).click();
     await cekej(page, t => { const a = document.querySelector('.prehravac audio'); return !a.paused && a.currentTime >= t && a.currentTime < t + 5; }, startOf(2) - 0.1, 'přehrávání od snímku 2');
     assert.deepEqual((await stav(page)).viditelne, [2]);
+    // Časy snímků platí jen pro verzi nahrávky, pro kterou je stránka vytvořena (s --github: verze ve vydání).
+    const delkaAudia = await page.evaluate(() => document.querySelector('.prehravac audio').duration);
+    assert(Math.abs(delkaAudia - web.duration_seconds) < 0.5, `Nahrávka má ${delkaAudia} s, stránka počítá s ${web.duration_seconds} s (je ve vydání jiná verze?)`);
+    assert(await page.locator('.prez-varovani').isHidden(), 'Bez varování o jiné délce nahrávky');
     // Posun nahrávky zobrazí odpovídající snímek i poznámky.
     await page.evaluate(t => { document.querySelector('.prehravac audio').currentTime = t; }, startOf(14) + 1);
     await cekej(page, () => !document.querySelector('#snimek-14').hidden, null, 'snímek 14 podle času');
@@ -296,6 +300,24 @@ async function zkontroluj(nazev) {
   assert(mp.y >= mi.y + mi.height - 1, 'Na mobilu jsou poznámky pod snímkem');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na mobilu');
   await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-mobile.png` });
+
+  // Nahrávka jiné délky, než pro jakou je stránka (např. jiná verze ve vydání): přehrávač varuje.
+  if (mp3Ok && maMp3) {
+    const jina = await context.newPage();
+    jina.on('pageerror', e => errors.push(e.message));
+    await jina.route(u => u.pathname.endsWith(stranka), async route => {
+      const r = await route.fetch();
+      route.fulfill({ response: r, body: (await r.text()).replace(/data-delka="[^"]*"/, 'data-delka="1800"') });
+    });
+    await jina.goto(base + prefix + stranka);
+    await jina.waitForSelector('.prez-aktivni');
+    // WebKit načte údaje nahrávky hned (preload="none" nedodrží), Chromium až po spuštění.
+    await jina.getByRole('button', { name: 'Přehrát výklad' }).click();
+    await jina.locator('.prez-varovani').waitFor({ state: 'visible', timeout: 15000 });
+    const text = await jina.locator('.prez-varovani').textContent();
+    assert(text.includes('30:00') && text.includes(`(${Math.floor(web.duration_seconds / 60)}:`), `Varování uvádí obě délky: ${text}`);
+    await jina.close();
+  }
 
   assert.deepEqual(errors, [], `Chyby na stránce (${nazev})`);
   await browser.close();

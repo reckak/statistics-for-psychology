@@ -79,6 +79,10 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   Po chybě načtení, po 8 s zaseknutého přehrávání nebo po posunu, který
   neskončil v cíli, přehrávač nastaví zdroj znovu a pokračuje na zvoleném
   místě.
+- **Jiná verze nahrávky:** časy snímků platí jen pro verzi nahrávky, pro
+  kterou byla stránka vytvořena (její délka je v `data-delka`). Liší-li se
+  délka načtené nahrávky o víc než 2 s, přehrávač zobrazí varování, že se
+  snímky nemusí přepínat současně s výkladem.
 
 ## Nahrávka na webu
 
@@ -99,9 +103,14 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 - **Zveřejnění** nahrávky ve vydání proveď jen na výslovný pokyn autora.
   Stránka odkazuje na stabilní adresu
   `releases/download/prezentace-audio/<soubor>`. Nahrazením souboru téhož
-  názvu se změní nahrávka na webu bez nového renderu. Nahrávka má být ve
-  vydání dřív, než se stránka zveřejní sloučením do `main`; jinak přehrávač
-  hlásí chybu načtení (Safari a WebKit hned po otevření stránky).
+  názvu se změní nahrávka na webu bez nového renderu; to je bezpečné jen
+  při stejných časech snímků (např. jiný datový tok). Nová verze s jinými
+  časy (jiný střih nebo syntéza) patří do vydání současně se zveřejněním
+  stránky s novými časy: na dosud zveřejněné stránce by se snímky
+  přepínaly jinde než výklad a přehrávač by hlásil jinou délku nahrávky.
+  Nahrávka má být ve vydání dřív, než se stránka zveřejní sloučením do
+  `main`; jinak přehrávač hlásí chybu načtení (Safari a WebKit hned po
+  otevření stránky).
 
 ## Nesoulad nahrávky s upravenými snímky
 
@@ -125,7 +134,8 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   `check-html.cjs`.
 - **Přehrávač:** spusť `check-prehravac.cjs` v Chromiu i ve WebKitu
   s místní webovou verzí MP3. Po zveřejnění nahrávky spusť kontrolu ještě
-  s volbou `--github`.
+  s volbou `--github`; ověří i to, že ve vydání je verze, pro kterou je
+  stránka vytvořena.
 - **Vizuální kontrola:** prohlédni stránku na počítači i na mobilu.
 - **Omezení:** WebKit pro Windows není Safari. Chování na iPhonu
   a v Safari uváděj jako neověřené, dokud neproběhne skutečná zkouška.

@@ -178,6 +178,28 @@ příkazy v [provozním návodu](../docs/provoz/prezentace-s-vykladem.md).
   sloučením PR je třeba do vydání nahrát.
 - Kapitoly 1–9 se neporovnávaly.
 
+**Synchronizace snímků (2026-12-17, po připomínce autora):** autor při zkoušce stránky slyšel
+výklad předchozího snímku, když už byl zobrazen další.
+
+- **Příčina:** stránka přehrává soubor ze vydání `prezentace-audio`, kde je dosud předchozí
+  verze s oznámeními snímků (2110,56 s). Časy snímků na stránce platí pro upravenou verzi
+  (2027,03 s). Se starou verzí se proto každý snímek zobrazí dřív: snímek 2 o 7,6 s,
+  snímek 10 o 18,4 s, snímek 30 o 50,3 s a snímek 47 o 81,9 s. Délku přehrávaného souboru
+  jsem ověřil v náhledu stránky.
+- **Ověření upravené verze:** soubor určený k nahrání (SHA-256 `0372290d…`) jsem dekódoval
+  a u každé změny snímku 2–47 vyhledal vzájemnou korelací, odkud pochází zvuk 2,5 s před
+  časem snímku a 2,5 s po něm. Před změnou je to vždy konec výkladu před oznámením
+  „Snímek N“ v originále, po změně výklad hned za ním, s odchylkou pod 1 ms (korelace aspoň
+  0,996). Výklad předchozího snímku končí 0,16–1,03 s před změnou snímku (medián 0,45 s),
+  nový začne 0,03–0,44 s po ní (medián 0,14 s).
+- **Pojistka v přehrávači:** liší-li se délka načtené nahrávky od délky, pro kterou je stránka
+  vytvořena, o víc než 2 s, přehrávač zobrazí varování, že se snímky nemusí přepínat současně
+  s výkladem. `check-prehravac.cjs` ověřuje shodu délky (s `--github` tedy verzi ve vydání)
+  a zobrazení varování u stránky s jinou délkou.
+- **Kontroly:** `check-prehravac.cjs` s místní nahrávkou prošel v Chromiu i WebKitu.
+  S `--github` podle očekávání selže na délce 2110,56 s místo 2027,03 s, dokud se upravená
+  verze nenahraje. Varování jsem prohlédl v náhledu se starou nahrávkou z vydání.
+
 <a id="tutor-0-4-3"></a>
 
 ## 2026-12-16 — AI tutoři 0.4.3: aktuální kapitoly 1–10 bez kapitol 11 a 12

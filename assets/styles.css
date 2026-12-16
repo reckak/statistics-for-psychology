@@ -450,6 +450,8 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-osnova select:focus-visible { outline-offset: 0; }
 .prez-stav { margin: .45rem 0 0; font-size: .9rem; color: #4D5A63; }
 .prez-stav:empty { display: none; }
+.prez-varovani { margin: .45rem 0 0; padding: .4rem .6rem; font-size: .9rem; color: #5c3b00; background: #fff6e0; border-left: 3px solid #e0a100; }
+.prez-varovani[hidden] { display: none; }
 .prez-stav .prez-pokracovat { margin-left: .4rem; min-height: 2.2rem; }
 .prehravac.viz:is(:fullscreen, :-webkit-full-screen) > .prez-snimek > section { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
 /* Na celé obrazovce využije snímek šířku i výšku okna: šířka obsahu je nejvýš taková, aby snímek

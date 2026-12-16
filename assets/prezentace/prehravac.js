@@ -104,11 +104,13 @@
     const osnovaLabel = el('label', { class: 'prez-pole prez-osnova' });
     osnovaLabel.append(el('span', {}, 'Snímek'), osnova);
     const stav = el('p', { class: 'prez-stav', 'aria-live': 'polite' });
+    const varovani = el('p', { class: 'prez-varovani', role: 'alert' });
+    varovani.hidden = true;
     const radek1 = el('div', { class: 'prez-radek' });
     radek1.append(bPrev, bBack, bPlay, bFwd, bNext, cas, osa);
     const radek2 = el('div', { class: 'prez-radek' });
     radek2.append(osnovaLabel, rychlostLabel);
-    panel.append(radek1, radek2, stav, audio);
+    panel.append(radek1, radek2, varovani, stav, audio);
     root.prepend(panel);
     root.classList.add('prez-aktivni');
     root.tabIndex = -1;
@@ -191,6 +193,12 @@
     // --- Události nahrávky ---------------------------------------------------------------
     audio.addEventListener('loadedmetadata', () => {
       if (cekajiciCas !== null) { audio.currentTime = cekajiciCas; cekajiciCas = null; }
+      // Časy snímků platí jen pro nahrávku, pro kterou byla stránka vytvořena. Jiná verze téhož souboru
+      // ve vydání (např. nahraná před obnovou stránky nebo po ní) by snímky přepínala jinde než výklad.
+      const d = audio.duration;
+      const jina = Number.isFinite(d) && delka > 0 && Math.abs(d - delka) > 2;
+      varovani.hidden = !jina;
+      varovani.textContent = jina ? `Nahrávka má jinou délku (${fmt(d)}), než pro jakou je stránka připravena (${fmt(delka)}). Snímky se proto nemusí přepínat současně s výkladem; zkuste stránku později znovu načíst.` : '';
     });
     // WebKit při odmítnutém požadavku (vypršená adresa) posun někdy tiše zruší a hraje dál ze staré
     // pozice. Skončí-li posun jinde než v cíli, obnovíme zdroj a posuneme se znovu (obnov() použije cíl).
