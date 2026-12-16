@@ -54,6 +54,12 @@ jsem bez stažení vydaného archivu neověřoval.
 1, 2, 4, 5 a 6 ověří autor; bod 3 odpadá, žádná kapitola nepřibyla. Koncept vydání nevznikl a nic se nenahrálo.
 Celá kniha ani `check-html.cjs` se nespouštěly, protože se změnil jen jeden odstavec stránky.
 
+**Testy a koncept vydání (doplněno téhož dne):** autor sdělil „Testy prošly, vytvoř koncept vydání“; průběh testů
+v klientech (platformy, modely, scénáře) v tomto záznamu není. Po sloučení PR #275 vytvořil
+`release-tutor.cjs --draft` koncept `tutor-v0.4.3` s cílem `2838d66` (revize exportu). Tři přílohy mají na GitHubu
+stejné SHA-256 jako `ai-tutor/overeni.json`. Zveřejnění, ověření odkazů `releases/latest/download/` a nahrání nové
+verze do pluginu ChatGPT zbývají podle [provozního návodu](../docs/provoz/ai-tutor.md#vydani-ai-tutora-na-githubu).
+
 <a id="pdf-ucebnice-2026-12-16"></a>
 
 ## 2026-12-16 — PDF celé učebnice s kapitolami 11 a 12: kontrola sazby a opravy
