@@ -9,6 +9,51 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="tutor-0-4-3"></a>
+
+## 2026-12-16 — AI tutoři 0.4.3: aktuální kapitoly 1–10 bez kapitol 11 a 12
+
+Na pokyn autora připraveny nové verze tutorů po drobných úpravách kapitol. Kapitoly 11 a 12 se podle
+[R95](../docs/rozhodnuti/ai-tutor.md#r95-tutor-bez-kapitol-11-12) nepřibalují. Větev `codex/infrastructure`
+založená znovu z `origin/main` po sloučení PR #274.
+
+**Provedeno:**
+
+- `scripts/tutor/common.cjs`: seznam `webOnlyChapters` (kapitoly 11 a 12) vyřadí kapitoly z přibalených a pojistka
+  hlídá, že v `_quarto.yml` existují. `check-tutor.cjs` ověřuje, že jen na webu zůstávají právě tyto kapitoly.
+  Podpora kapitol „jen na webu“ z verzí 0.3.x zůstala beze změny.
+- Katalog: řádek nepřibalené kapitoly zní „Kapitola na webu; úplný text v balíčku není“ místo „Webový výklad; v balíčku
+  pouze hesla přehledů“, protože kapitola 12 hesla nemá. `INDEX.md` nově žádá uvést adresu z katalogu a obsah
+  nepřibalené kapitoly nevydávat za přečtený text. README pluginu pro ChatGPT místo „nejsou součástí této verze“
+  (naznačovalo pozdější zařazení) uvádí „Úplné kapitoly 11 a 12 nejsou přibalené; najdeš je ve webové učebnici“.
+- Verze 0.4.3 v obou manifestech. Stránka [AI tutor: stažení a instalace](ai_tutor.qmd#sec-ai-tutor-nabidka) místo
+  „všech deseti kapitol“ uvádí kapitoly 1–10 a odkazuje na kapitoly 11 a 12. Upraveny také README zdroje pluginu,
+  [provozní návod](../docs/provoz/ai-tutor.md#export-ai-tutora) (včetně zastaralého popisu `KAPITOLY.json` ve schématu 2),
+  karty kapitol 11 a 12 a [testovací scénáře](../scripts/tutor/smoke-prompts.md) (katalog dvanácti kapitol, dotaz
+  na nepřibalenou kapitolu).
+- Balíčky oproti 0.4.2 obsahují úpravy kapitol 1, 2, 5, 6, 8, 9 a 10, úvodu, slovníčku a značení z 2026-12-01 až
+  2026-12-16, mimo jiné efekt podlahy a stropu (kap. 2), interval pro *d* bez předpokladu shodných rozptylů (kap. 8),
+  co testuje permutační test (kap. 10) a popisek tabulky 1.4.
+
+**Kontroly:** první export z `ed1cfa9` znovu vytvořil obrázky a data všech deseti kapitol (R 4.5.1, Quarto 1.10.19,
+Node.js 24.21.0). Po úpravě znění README proběhl druhý export z `2838d66` s `--skip-figures`; ten je kandidátem
+(`source_dirty: false`). `check-tutor.cjs` prošel: 10 přibalených kapitol, katalog 12 kapitol, 10 plánů,
+152 obrázků (126 s daty), 1 528 rozsahů řádků, 4 148 odkazů, 134 řešení a 552 hesel přehledů. Archivy: ChatGPT
+49 souborů (1,6 MB), Claude 197 (9,2 MB), Gemini 45, jen `.md` a `.txt` (0,8 MB). V žádném není soubor kapitol 11
+a 12; odkazy na ně z úvodu, slovníčku a katalogu vedou na web. Vzorkem ověřeny nové pasáže kapitol 2, 8 a 10
+a popisek tabulky 1.4. Suchý běh `release-tutor.cjs` připravil `tmp/tutor-release-0.4.3/` se SHA-256 shodnými
+s `ai-tutor/overeni.json`. `check-doc-maps.cjs` bez chyb. Stránka `ai_tutor` vykreslena; odstavec a oba odkazy
+zkontrolovány ve vykresleném HTML.
+
+**Zjištění:** místní archivy `ai-tutor/*/…-0.4.2.zip` nejsou vydané soubory. Přepsal je neodeslaný zkušební export
+s kapitolou 11 z 2026-12-07 (archiv pro Claude měl 294 souborů a 20,8 MB); vydaná verze 0.4.2 je jen na GitHubu.
+Archiv pro Claude 0.4.3 má 9,2 MB, podobně jako 0.4.1 (8,5 MB), kdežto vydaný 0.4.2 jen 4,9 MB. Příčinu rozdílu
+jsem bez stažení vydaného archivu neověřoval.
+
+**Omezení:** přijetí archivů klienty a chování podle [podmínek vydání](../docs/AITUTORS.md#podminky-vydani)
+1, 2, 4, 5 a 6 ověří autor; bod 3 odpadá, žádná kapitola nepřibyla. Koncept vydání nevznikl a nic se nenahrálo.
+Celá kniha ani `check-html.cjs` se nespouštěly, protože se změnil jen jeden odstavec stránky.
+
 <a id="pdf-ucebnice-2026-12-16"></a>
 
 ## 2026-12-16 — PDF celé učebnice s kapitolami 11 a 12: kontrola sazby a opravy
@@ -17,6 +62,8 @@ Na pokyn autora připraveno nové PDF celé knihy k vydání podle
 [R80](../docs/rozhodnuti/postupy-a-dokumentace.md#r80-pdf-cele-ucebnice). Poprvé obsahuje kapitoly 11 a 12.
 Má 643 stran: kapitoly 1–12, literaturu a tři přehledy. Zdroje kapitol odpovídají `origin/main` (8ff6e6f) s níže uvedenými
 opravami. Větev `codex/infrastructure`. Postup a nová pravidla převodu popisuje [návod k PDF](../docs/provoz/pdf.md#pdf-cele-ucebnice).
+
+**Vydání:** Na pokyn autora („Můžeš tedy připravit vydání nové pdf verze učebnice?“) bylo PDF téhož dne nahráno do vydání `ucebnice-pdf` (`gh release upload --clobber`, poznámky s `--latest=false`). Zdrojem je `main` po sloučení PR #274 (`fb72af8`); pozdější commit `ed1cfa9` mění jen AI tutora, který v PDF není. Ověřeno: soubor stažený ze stálé adresy z úvodu knihy se shoduje s místním PDF (SHA-256) a nejnovějším vydáním repozitáře zůstává vydání tutora (`tutor-v0.4.2`).
 
 **Opravy převodu a sazby (jen PDF):**
 

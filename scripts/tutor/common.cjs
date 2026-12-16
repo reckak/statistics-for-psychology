@@ -154,10 +154,18 @@ const geminiSkill = claudeText => geminiNames(textSkill(claudeText, geminiFigure
 const str = s => ({t: 'Str', c: s});
 const para = s => ({t: 'Para', c: [str(s)]});
 const link = (label, target) => ({t: 'Link', c: [['', [], []], [str(label)], [target, '']]});
-// Every expository chapter of the book is bundled, in book order; the export
-// asserts this list against the parsed _quarto.yml.
-const chapterSources = [...read(path.join(root, '_quarto.yml'))
+// Chapters of the book the tutor deliberately leaves on the web (R95): chapter 11 is
+// a screenshot guide to JASP outside the credit test, chapter 12 is itself interactive
+// practice. They stay in the catalog with their web address; overviews keep their entries.
+const webOnlyChapters = ['kapitola_11', 'kapitola_12'];
+// Every other chapter of the book is bundled, in book order; a new chapter joins
+// automatically. The export asserts this list against the parsed _quarto.yml.
+const bookSources = [...read(path.join(root, '_quarto.yml'))
   .matchAll(/^\s*-\s*(quarto\/kapitola_\d+\.qmd)\s*$/gm)].map(m => m[1]);
+for (const id of webOnlyChapters) {
+  if (!bookSources.includes(`quarto/${id}.qmd`)) throw new Error(`Web-only chapter not in _quarto.yml: ${id}`);
+}
+const chapterSources = bookSources.filter(s => !webOnlyChapters.includes(path.basename(s, '.qmd')));
 if (!chapterSources.length) throw new Error('_quarto.yml lists no expository chapters');
 const documents = [
   {id: 'index', source: 'index.qmd', output: 'uvod.md', kind: 'introduction'},
@@ -295,7 +303,7 @@ const figuresLine = withFiles => withFiles
   ? 'Rejstřík obrázků každé kapitoly uvádí číslo, popisek, textový popis, přibalený soubor obrázku, webové adresy a data pro překreslení.'
   : 'Rejstřík obrázků každé kapitoly uvádí číslo, popisek, textový popis, webové adresy a data pro překreslení. Soubory obrázků nejsou přibalené.';
 
-module.exports = {root, name, source, web, posix, read, hash, files, run, quarto, pandoc, parseSource, nodes, attr, text, str, para, link, documents,
+module.exports = {root, name, source, web, posix, read, hash, files, run, quarto, pandoc, parseSource, nodes, attr, text, str, para, link, documents, webOnlyChapters,
   skillName, splitSkill, claudeSkill, imageLine, pngName, withoutImages, textSkill, geminiSkill,
   geminiRenames, geminiAllowed, geminiNames, headingLines, divEnd, solutionOpen, figureRegister, figuresLine, inlineMd,
   figureDataChapters, figureRowLimit, figureDataBlock, markColumns, hasData, dataLabel, registerPath, registerRanges, registerDataStarts};

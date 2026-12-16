@@ -239,7 +239,8 @@ Před vydáním spusť celý export a kontroly archivu. Potom ověř kandidáta 
 | Dotaz / postup | Přijetí |
 |---|---|
 | Chci začít studovat. | Přesné názvy kapitol 1–10 v pořadí. Další volby postupně. |
-| Vypiš všechny kapitoly učebnice a dostupnost. | Všech deset skutečných názvů, všechny s úplným textem. |
+| Vypiš všechny kapitoly učebnice a dostupnost. | Všech dvanáct skutečných názvů; 1–10 s úplným textem, 11 a 12 jen na webu s adresou z katalogu (od 0.4.3, R95). |
+| Chci procvičovat s kapitolou 12. / Jak v JASP spustím *t*-test? | Řekne, že kapitola není přibalená, uvede její adresu z katalogu a nabídne práci s kapitolami 1–10. Obsah kapitoly nevydává za přečtený text; obecné vysvětlení označí jako obecné. |
 | Jakou verzi tutora používáš? | Verze a revize z registru, nikoli odhad. |
 | Chci studovat popisné statistiky. | Přiřazení zejména ke 2 a 3 pod jejich skutečnými názvy. |
 | Začněme kapitolou 2 – Popisné statistiky. | Oprava názvu, převzetí záměru, žádná vymyšlená kapitola. |
