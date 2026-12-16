@@ -60,6 +60,11 @@ v klientech (platformy, modely, scénáře) v tomto záznamu není. Po sloučen�
 stejné SHA-256 jako `ai-tutor/overeni.json`. Zveřejnění, ověření odkazů `releases/latest/download/` a nahrání nové
 verze do pluginu ChatGPT zbývají podle [provozního návodu](../docs/provoz/ai-tutor.md#vydani-ai-tutora-na-githubu).
 
+**Zveřejnění a nahrání (doplněno téhož dne):** na pokyn autora („Můžeš nové vydání tutorů zveřejnit?“) bylo vydání
+`tutor-v0.4.3` zveřejněno (2026-12-16 20:14 UTC) a označeno jako nejnovější; štítek ukazuje na `2838d66`. Soubory
+stažené ze tří stálých odkazů `releases/latest/download/` mají stejné SHA-256 jako `ai-tutor/overeni.json`. Autor
+poté sdělil, že novou verzi nahrál do existujícího pluginu ChatGPT; stav pluginu po nahrání jsem neověřoval.
+
 <a id="pdf-ucebnice-2026-12-16"></a>
 
 ## 2026-12-16 — PDF celé učebnice s kapitolami 11 a 12: kontrola sazby a opravy
