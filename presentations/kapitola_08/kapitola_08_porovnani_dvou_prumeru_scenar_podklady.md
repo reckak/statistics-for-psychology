@@ -107,8 +107,8 @@ podoby poznámek byly opraveny.
 | Odborný zápis | Zápis pro syntézu | Původ a stav |
 |---|---|---|
 | kvantil | kvantyl a tvary | Závazný požadavek autora (TEXT2SPEECH.md). |
-| statistika, statistický, statisticky | statystyka, statystycký, statystycky a tvary | Tvrdé ti podle R53; návaznost na scénáře kapitol 1, 3 a 7–10. |
-| studie | studyje, studyji, studyjí, studyí | Tvrdé di; návaznost na scénáře kapitol 1–3 a 7–10. |
+| statistika, statistický, statisticky | statystyka, statystycký, statystycky a tvary | Tvrdé ti podle R53; návaznost na scénáře kapitol 1, 3 a 6–10. |
+| studie | studyje, studyji, studyjí, studyí | Tvrdé di; návaznost na scénáře kapitol 1, 2 a 6–10. |
 | standardizace, standardizovaný | standardyzace, standardyzovaný a tvary | Tvrdé di; návaznost na předchozí scénář. |
 | identifikační | identyfikační | Tvrdé di; návaznost na scénáře kapitol 1 a 8. |
 | trénink | trénynk a tvary | Tvrdé ni; návaznost na scénář kapitoly 10. |
