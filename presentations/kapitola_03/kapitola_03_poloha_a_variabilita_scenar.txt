@@ -1,0 +1,229 @@
+[Snímek 1: Ukazatele polohy, variability a tvaru]
+Vítejte u výkladu ke třetí kapitole. Nahrávku si pouštějte spolu se snímky prezentace. Kdykoli ji můžete pozastavit a projít si graf nebo výpočet vlastním tempem.
+
+V minulé kapitole jsme data třídili do tabulek četností a zobrazovali v grafech. Dnes se naučíme s​hrnout rozdělení několika čísly. Budeme se ptát na tři věci: kde data na škále leží, jak moc se od sebe jednotlivé hodnoty liší a jaký tvar má jejich rozdělení. Souhrnné číslo je užitečné jen tehdy, když víme, kterou vlastnost dat vystihuje a kterou ponechává stranou. Proto budeme u každého ukazatele sledovat, na jakou otázku odpovídá. Většinu výkladu nás bude provázet malý příklad: pět účastníků dokončilo úlohu za čtyři, pět, pět, šest a deset minut. Na tak malých datech můžeme každý výpočet sledovat krok za krokem.
+
+[Snímek 2: Obsah přednášky]
+Výklad má šest částí. V první porovnáme tři způsoby, jak vyjádřit střed rozdělení: modus, medyán a průměr. Ve druhé se naučíme kvantyly, které popisují libovolné místo rozdělení, a percentylové pořadí, které popisuje postavení konkrétního výsledku. Třetí část zavádí ukazatele variability od variačního rozpětí po rozptyl a směrodatnou odchylku. Čtvrtá ukazuje s​hrnutí odolná vůči krajním hodnotám, krabicový graf a variabilitu kategorií. V páté zjistíme, co se stane se statystykami po změně jednotek a jak výsledky vybrat a zapsat. Šestá část se věnuje tvaru rozdělení a výpočtům v Excelu. Samostatné procvičování najdete na konci prezentace.
+
+[Snímek 3: Souhrnné ukazatele a střed rozdělení]
+První část odpovídá na otázku, proč k popisu dat potřebujeme více čísel, a porovná tři způsoby vyjádření středu. Uvidíme také, jak jejich vzájemná poloha souvisí s tvarem rozdělení.
+
+[Snímek 4: Stejný průměr, jiná variabilita]
+Začneme příkladem, který ukazuje, proč jedno číslo nestačí. Graf má dva řádky se stejnou vodorovnou osou, dobou dokončení úlohy v minutách. Každý bod je jeden účastník. V horní skupině jsou doby pět, šest, šest, šest a sedm minut, v dolní dvě, čtyři, šest, osm a deset minut. Oranžová přerušovaná čára ukazuje, že průměr je v obou skupinách šest minut. Přesto se skupiny zřetelně liší. Nahoře se všichni vešli mezi pět a sedm minut, dole mezi dvě a deset minut. Kdybyste podle průměru plánovali délku vyšetření, horní skupině by odpovídal dobře, ale v dolní by někteří potřebovali mnohem víc času.
+
+K popisu dat proto potřebujeme dva druhy ukazatelů. Ukazatele polohy vyjadřují, kde se rozdělení na škále nachází. Při popisu středu jim říkáme také ukazatele střední tendence. Ukazatele variability zachycují, jak se hodnoty navzájem liší. V popiscích grafu vidíte i směrodatnou odchylku, nula​celá​sedm​jedna a tři​celé​jedna​šest minuty. Vysvětlíme ji později. Zatím stačí, že je větší tam, kde se hodnoty liší víc.
+
+Ještě jedno rozlišení. Číslu vypočtenému z dat říkáme statystyka. Číselné charakteristyce celé populace nebo modelu říkáme parametr. Průměr našich pěti účastníků je statystika. Průměr všech lidí, o které se zajímáme, je parametr, který z výběru jen odhadujeme.
+
+[Snímek 5: Modus: nejčastější hodnota]
+Střed rozdělení lze vyjádřit třemi způsoby. Prvním je modus, hodnota nebo kategorie s nejvyšší četností. V našem příkladu je modem pět minut, protože pětka se vyskytuje dvakrát a ostatní hodnoty jednou. Modem je hodnota pět, nikoli její četnost dvě.
+
+Modus můžeme určit i u nominální proměnné, třeba u nejčastějšího způsobu přípravy na zkoušku. Průměr ani medyán tam smysl nemají.
+
+Nejčastější ale neznamená většinový. Pět minut mají jen dva z pěti účastníků, tedy čtyřicet​celých​nula procenta. Modus také nemusí být jediný. Soubor čtyři, čtyři, šest, šest a devět má dva mody, čtyři a šest, a uvedeme oba. Jsou-li všechny hodnoty stejně časté, jednoznačný modus neexistuje. U jemně měřených veličin, například u reakčních časů, se téměř žádná hodnota neopakuje. Pak je užitečnější podívat se na histogram a jeho nejčetnější interval.
+
+[Snímek 6: Medián: prostřední poloha]
+Druhý způsob vyjádření středu se neptá na četnost, ale na pořadí. Medyán vyjadřuje prostřední polohu seřazeného souboru. Hodnoty nejprve seřadíme od nejmenší po největší. Při lichém počtu hodnot je medyánem prostřední hodnota. V řadě čtyři, pět, pět, šest a deset je to třetí hodnota, pět minut. Medyán značíme písmenem iks s vlnovkou.
+
+Při sudém počtu hodnot vezmeme průměr dvou prostředních. Pro čtyři, pět, šest a deset minut sečteme pět a šest a vydělíme dvěma. Medyán je pět​celých​pět minuty. Takovou dobu nikdo nenaměřil, je to hranice uprostřed řady.
+
+Přesná definyce říká, že alespoň polovina hodnot je menší nebo rovna medyánu a alespoň polovina je větší nebo rovna. Slovo alespoň je důležité kvůli s​hodným hodnotám. V naší řadě leží pod pěti minutami jen jedna hodnota z pěti, ale nejvýše pět minut mají tři z pěti. Hodnota, pod níž leží přesně polovina dat, tedy často vůbec neexistuje.
+
+U slovních ordynálních kategorií, například vůbec, trochu, dost a zcela, stačí k určení prostřední kategorie pořadí. Padnou-li dvě prostřední odpovědi do různých kategorií, uvedeme obě. Průměr jejich kódů by nebyl žádnou měřenou kategorií.
+
+[Snímek 7: Aritmetický průměr]
+Třetí způsob vyjádření středu využívá velikost všech hodnot. Arytmetycký průměr značíme v této učebnici malým kurzivním písmenem em. Představme si, že celkový čas všech pěti účastníků, třicet minut, rozdělíme rovnoměrně. Každý dostane stejný díl.
+
+Vzorec na snímku říká totéž. Velké řecké písmeno sigma znamená součet hodnot iks s indexem í od prvního do posledního pozorování. Písmeno en je počet pozorování. Zlomek jedna lomeno en před součtem znamená, že součet vydělíme počtem pozorování. Dosadíme: čtyři plus pět plus pět plus šest plus deset je třicet a třicet děleno pěti je šest minut. Šest minut žádný účastník nenaměřil. Průměr nemusí být pozorovanou hodnotou.
+
+Průměr souvisí přímo se součtem. Proto je vhodný, když nás zajímá celková velikost rozdělená mezi případy, například celkový čas vyšetření. Jeho význam ale závisí na tom, co čísla představují. Průměrný čas s​hrnuje naměřené doby. Průměr bodů v dotazníku s​hrnuje přidělené body a sám nedokládá, že stejné rozdíly bodů znamenají stejné rozdíly měřené vlastnosti.
+
+[Snímek 8: Jedno vzdálenější pozorování]
+Průměr šest minut vyšel vyšší než medyán i modus, protože do součtu vstupuje i nejdelší doba. Co se stane, když ji ještě prodloužíme? Místo deseti minut potřeboval poslední účastník třicet minut.
+
+Graf ukazuje oba soubory nad sebou ve stejném měřítku. Osa sahá od nuly do třiceti minut. Oranžová plná čára je průměr, modrozelená přerušovaná medyán. Součet vzroste o dvacet minut, takže průměr se zvýší o dvacet děleno pěti, tedy o čtyři minuty, ze šesti na deset. Plná čára se proto posunula doprava. Medyán i modus zůstaly pět minut, protože prostřední ani nejčastější hodnota se nezměnila.
+
+Průměr je citlivý na vzdálené hodnoty, medyán je vůči nim odolný. Ani jedno není samo o sobě výhoda nebo vada. Zajímá-li nás celková časová zátěž, má průměr změnu zachytit. Chceme-li popsat prostřední dobu, je užitečné, že se medyán nezměnil. Odolnost medyánu ale neznamená, že dlouhou dobu smíme automatycky vyřadit. Může jít o chybu záznamu, ale také o platný pomalý výkon. To je třeba ověřit v původním záznamu.
+
+[Snímek 9: Tři středy, tři otázky]
+Tabulka ukazuje tři ukazatele středu vedle sebe. Žádný není nejlepší pro všechny situace, protože každý odpovídá na jinou otázku.
+
+Modus odpovídá na otázku, co se vyskytuje nejčastěji. Hodí se i pro nominální kategorie, ale nemusí být jediný ani většinový. Medyán říká, kde leží prostředek seřazených hodnot. Stačí mu pořadí a krajní hodnoty ho neovlivní. Nezachytí však změny mimo prostředek řady a nezjistíme z něj součet. Průměr říká, kolik připadá na jeden případ, když součet rozdělíme rovnoměrně. Vyžaduje smysluplné sčítání a reaguje i na jedinou vzdálenou hodnotu.
+
+Pro představu: modus leží pod nejvyšším místem křivky rozdělení, medyán dělí plochu pod ní na dvě stejné poloviny a průměr je bod, v němž by se plocha vyvážila jako na páce. Při volbě zvažujeme otázku, úroveň měření a tvar rozdělení. U výrazně nesouměrných dat je vhodné uvést průměr i medyán, vysvětlit jejich rozdíl a doplnit graf.
+
+[Snímek 10: Střed a tvar rozdělení]
+Vzájemná poloha tří středů souvisí s tvarem rozdělení. Tři grafy ukazují modelová rozdělení testových skórů na škále od nuly do sta bodů: souměrné, zešikmené doleva a zešikmené doprava. Průměr je oranžová plná čára, medyán modrozelená přerušovaná a modus fialová tečkovaná.
+
+Připomeňme, že směr zešikmení pojmenováváme podle delšího chvostu, tedy podle strany, kam rozdělení vybíhá ke vzdáleným hodnotám. U souměrného rozdělení s jedním vrcholem leží všechny tři ukazatele na stejném místě, na padesáti bodech. Při zešikmení doleva, například u lehkého testu s několika velmi nízkými skóry, je modus osmdesát, medyán sedmdesát​tři​celé​šest a průměr sedmdesát​jedna​celá​čtyři bodu. Při zešikmení doprava je pořadí zrcadlové: modus dvacet, medyán dvacet​šest​celých​čtyři a průměr dvacet​osm​celých​šest bodu. Vzdálené hodnoty v chvostu táhnou průměr za sebou nejvíce.
+
+Toto pořadí je ale vodítko, ne test šikmosti. Existují data s delším pravým chvostem, v nichž je průměr menší než medyán. Třeba u počtů pokusů sta lidí vyšel průměr jedna​celá​osm​dva, tedy méně než medyán dva. Ani s​hoda průměru s medyánem souměrnost nedokazuje. Tvar posuzujeme z grafu celého rozdělení.
+
+[Snímek 11: Průměr více skupin]
+Protože průměr souvisí se součtem, umíme spojit průměry několika skupin, když známe jejich velikosti. S​chéma ukazuje dvě skupiny. Deset účastníků dokončilo úlohu v průměru za čtyři minuty, třicet účastníků za osm minut.
+
+První skupina strávila úlohou celkem deset krát čtyři, tedy čtyřicet minut. Druhá třicet krát osm, tedy dvě​stě​čtyřicet minut. Dohromady je to dvě​stě​osmdesát minut. Součet vydělíme počtem všech lidí, čtyřiceti, a dostaneme sedm minut. Tomuto postupu říkáme vážený průměr: každý skupinový průměr dostává váhu podle velikosti své skupiny. Na úsečce dole vidíte, že společný průměr sedm minut leží blíže k osmi minutám, protože větší skupina přispívá více.
+
+Prostý průměr obou skupinových průměrů, tedy čtyři plus osm děleno dvěma, je šest. Dal by oběma skupinám stejnou váhu, přestože jedna má třikrát víc lidí, a odpovídá tedy na jinou otázku. Stejný princip platí pro tabulku četností: každou hodnotu započítáme tolikrát, kolikrát se vyskytla. U medyánu to nejde. Ze skupinových medyánů a velikostí skupin společný medyán obecně neurčíme, protože neznáme uspořádání jednotlivých hodnot.
+
+[Snímek 12: Kvantily a percentilové pořadí]
+Druhá část se ptá, jak popsat jiné místo rozdělení než jeho prostředek. Například dobu, do níž úlohu dokončí většina účastníků. Potom otázku obrátíme a zjistíme, jaké postavení má konkrétní výsledek mezi ostatními.
+
+[Snímek 13: Kvantily, percentily a kvartily]
+Medyán popisuje prostřední polohu. Často nás ale zajímá jiné místo rozdělení, například doba, do níž úlohu dokončí devět z deseti účastníků. K tomu slouží kvantyly.
+
+Kvantyl je hodnota na škále spojená se zvolenou úrovní kumulatyvního zastoupení. Úroveň značíme písmenem pé a volíme ji jako podíl od nuly do jedné. Kvantyl pak zapisujeme jako kvé s indexem pé. Percentyly vyjadřují tutéž úroveň v procentech. Dvacátý​pátý percentyl je kvantyl pro úroveň nula​celá​dva​pět. Kvartyly jsou kvantyly pro čtvrtinu, polovinu a tři čtvrtiny dat. Druhý kvartyl je medyán.
+
+Tabulka ukazuje tyto vztahy a v posledním řádku hodnoty pro náš příklad. První kvartyl je pět minut, medyán pět minut a třetí kvartyl šest minut. Kvartyl je tedy hraniční hodnota na škále, ne čtvrtina lidí. Věta Petr je v prvním kvartylu je proto nepřesná. Přesněji řekneme, že Petrův skór je nejvýše roven prvnímu kvartylu.
+
+V konečném souboru nelze vždy oddělit přesně požadovaný podíl dat, a proto existuje více konvencí výpočtu. Pro číselná data používáme lineární interpolaci, kterou v Excelu počítá funkce percentyl​tečka​ink. U ordynálních kategorií používáme kumulatyvní odečet. Oba postupy si teď ukážeme.
+
+[Snímek 14: Výpočet kvantilu s interpolací]
+Jak kvantyl číselných dat vypočítat? Ukážeme si to na jedenácti dobách dokončení úlohy, seřazených od čtyř do dvaceti​dvou minut. Horní graf je má na svislé ose. Na vodorovné ose je úroveň, kterou jednotlivým pozicím přiřadíme. Mezi jedenácti pozicemi je deset mezer. Nejmenší hodnotě přiřadíme nula procent, největší sto procent a mezi sousedními pozicemi postupujeme vždy o deset procentních bodů.
+
+Pro zvolenou úroveň pé určíme pozici v seřazené řadě. Pozice se rovná jedné plus počtu pozorování zmenšenému o jedna a vynásobenému úrovní pé. Pro sedmnáctý percentyl je to jedna plus deset krát nula​celá​jedna​sedm, tedy dvě​celé​sedm. Hledaná hodnota leží mezi druhým časem, pěti minutami, a třetím časem, sedmi minutami. Desetinná část pozice, nula​celá​sedm, říká, jakou část cesty mezi nimi urazíme. Tomu říkáme lineární interpolace. K nižší hodnotě pět přičteme nula​celá​sedm z rozdílu mezi sedmi a pěti minutami, tedy jedna​celá​čtyři minuty. Výsledek je šest​celých​čtyři minuty. Dolní graf ukazuje tento úsek zvětšený: na spojnici mezi pěti a sedmi minutami odpovídá úrovni sedmnáct procent právě šest​celých​čtyři minuty.
+
+Výsledek nemusí být pozorovanou hodnotou. A přiřazené úrovně nejsou podíly lidí. Nejvýše pět minut potřebovali dva z jedenácti účastníků, tedy osmnáct​celých​dva procenta, ne deset procent. Je-li pozice celé číslo, vezmeme přímo příslušnou hodnotu. U našich pěti časů má první kvartyl pozici přesně dvě, a je to tedy druhá hodnota, pět minut.
+
+[Snímek 15: Kvantil jako pozorovaná hodnota nebo kategorie]
+Interpolace vytváří hodnoty mezi pozorováními. Někdy ale potřebujeme, aby kvantyl byl hodnotou nebo kategorií, která v datech skutečně je. Pak použijeme kumulatyvní odečet. Kvantyl je nejnižší pozorovaná hodnota nebo kategorie, u níž kumulatyvní podíl poprvé dosáhne zvolené úrovně.
+
+Tabulka ukazuje kumulatyvní podíly našich pěti časů: dvacet procent u čtyř minut, šedesát procent u pěti, osmdesát u šesti a sto procent u deseti minut. Pro devadesátý percentyl šest minut nestačí. Teprve u deseti minut dosáhne kumulatyvní podíl úrovně devadesát procent, a devadesátý percentyl je proto deset minut. Odpovídá na otázku, jaký nejnižší časový limit by v tomto souboru stačil alespoň devadesáti procentům účastníků. Interpolací by vyšlo osm​celých​čtyři minuty. Nejde o chybu, ale o jiné pravidlo. Limit osm​celých​čtyři minuty by stačil jen čtyřem z pěti účastníků.
+
+U ordynálních kategorií používáme vždy kumulatyvní odečet. Odpovědi na otázku o odpočatosti mají v kategorii trochu kumulatyvní podíl padesát​celých​nula procenta a v kategorii dost osmdesát​tři​celé​tři procenta. Sedmdesátý​pátý percentyl je proto kategorie dost. Kódy kategorií neinterpolujeme. Výsledek jako odpočatost tři​celé​pět by nebyl žádnou kategorií a závisel by na libovolném očíslování.
+
+[Snímek 16: Percentil a percentilové pořadí]
+S percentylem se snadno plete podobně znějící pojem, percentylové pořadí. Odpovídají ale na opačné otázky, jak ukazuje s​chéma. Horní řada se ptá, jaký je padesátý percentyl. Známe úroveň a hledáme hodnotu. Prostřední pozice dává pět minut. Dolní řada se ptá obráceně: jaké percentylové pořadí má čas pět minut? Známe hodnotu a ptáme se na její postavení v souboru.
+
+V této učebnici používáme inkluzivní konvenci. Percentylové pořadí je procento výsledků menších nebo rovných dané hodnotě. Nejvýše pět minut potřebovali tři z pěti účastníků, tedy šedesát procent. Percentylové pořadí času pět minut je šedesát. Hodnota pět minut je tedy padesátým percentylem a současně má percentylové pořadí šedesát. Kvůli s​hodným hodnotám nejde o vratné převody.
+
+Konvence se liší zacházením se s​hodami. Exkluzivní konvence počítá jen menší hodnoty a dá dvacet, kompromisní přičte polovinu s​hodných a dá čtyřicet. Při čtení testových norem proto potřebujeme znát použitou konvenci i referenční skupinu. Percentylové pořadí devadesát také neznamená, že student vyřešil devadesát procent úloh. Znamená, že jeho skór je vyšší nebo roven skórům devadesáti procent referenční skupiny.
+
+[Snímek 17: Rozpětí, rozptyl a směrodatná odchylka]
+Třetí část přechází od polohy k variabilitě. Začneme ukazateli, které vycházejí ze dvou vybraných hodnot, a skončíme rozptylem a směrodatnou odchylkou, které využívají odchylky všech pozorování.
+
+[Snímek 18: Rozpětí celku a prostřední části]
+Nejjednodušší ukazatele variability vycházejí z hodnot, které už známe. Variační rozpětí je rozdíl největší a nejmenší pozorované hodnoty. U našich dob je to deset minus čtyři, tedy šest minut. Jde o skutečně pozorované krajní hodnoty, ne o nejnižší a nejvyšší možný výsledek. Zápis od čtyř do deseti minut popisuje obě krajní hodnoty, kdežto šířka šest minut je jedno číslo.
+
+Variační rozpětí využívá jen dvě krajní hodnoty, a je proto velmi citlivé na jediné vzdálené pozorování. Po nahrazení deseti minut třiceti minutami vzroste na dvacet​šest minut.
+
+Mezikvartylové rozpětí je rozdíl třetího a prvního kvartylu, tedy šest minus pět, jedna minuta. Zachycuje šířku prostřední části rozdělení a krajní hodnoty ho neovlivní. Po změně deseti minut na třicet zůstane stejné. Na snímku vidíte i jeho běžnou anglickou zkratku. Označení prostřední polovina dat je užitečné zjednodušení. U malých souborů a při s​hodných hodnotách nemusí interval mezi kvartyly obsahovat přesně polovinu pozorování.
+
+[Snímek 19: Odchylky od průměru]
+Rozpětí pracují jen s vybranými hodnotami. Další ukazatele variability využívají všechna pozorování a ptají se, jak daleko je každá hodnota od středu. Odchylka je rozdíl hodnoty od zvoleného referenčního bodu, zde od průměru šest minut.
+
+Graf ukazuje pět dob podle pořadí pozorování. Vodorovná přerušovaná čára je průměr a svislé úsečky spojují body s průměrem. Odchylky jsou minus dva, minus jedna, minus jedna, nula a čtyři minuty. Záporná odchylka znamená hodnotu pod průměrem, kladná nad průměrem.
+
+Tabulka vlevo ukazuje, že součet odchylek od průměru je nula. To platí pro každý soubor. Záporné a kladné odchylky se přesně vyruší, průměr je těžištěm hodnot. Proto nemůžeme měřit variabilitu prostým průměrem odchylek. Jedna možnost je vzít absolutní hodnotu, tedy vzdálenost bez ohledu na směr: dvě, jedna, jedna, nula a čtyři minuty. Na grafu jsou to délky úseček a jejich součet je osm minut. Průměrná absolutní odchylka od průměru je osm děleno pěti, tedy jedna​celá​šest minuty. Doby jsou od svého průměru vzdálené v průměru o jedna​celá​šest minuty.
+
+[Snímek 20: Čtverce odchylek a rozptyl]
+Druhý způsob, jak zabránit vyrušení kladných a záporných odchylek, je umocnit je na druhou. Na tomto postupu stojí rozptyl a směrodatná odchylka. Druhá mocnina čili čtverec znamená vynásobit číslo samo sebou. Minus dva na druhou jsou čtyři, čtyři na druhou je šestnáct.
+
+Na grafu je každá odchylka stranou čtverce a čtverec odchylky je jeho plocha. Plochy jsou čtyři, jedna, jedna, nula a šestnáct. Všimněte si, jak velký je čtverec u desetiminutové doby. Dvojnásobná vzdálenost znamená čtyřnásobnou plochu. Součet čtverců odchylek od průměru je dvacet​dva minut čtverečních.
+
+Rozptyl je založen na tomto součtu. Chceme-li popsat právě těchto pět hodnot, vydělíme součet pěti a dostaneme čtyři​celé​čtyři minuty čtvereční. Když z výběru odhadujeme rozptyl populace, používáme výběrový rozptyl, který značíme es na druhou. Ve vzorci na snímku dělíme součet čtverců počtem pozorování zmenšeným o jedna. Dvacet​dva děleno čtyřmi je pět​celých​pět minuty čtvereční. Rozptyl je ve čtverečních jednotkách, a proto se špatně interpretuje. K původním jednotkám se vrátíme směrodatnou odchylkou.
+
+[Snímek 21: Proč při odhadu dělíme n − 1]
+Proč při odhadu populačního rozptylu dělíme počtem pozorování zmenšeným o jedna, a ne počtem pozorování? Důvod souvisí s tím, že průměr počítáme ze stejných dat jako odchylky.
+
+U populace mluvíme o populačním průměru mí a populačním rozptylu sigma na druhou. Výběrový průměr em a výběrový rozptyl es na druhou počítáme z dat. Mí a sigma na druhou zpravidla neznáme. Výběrový průměr je bod, od něhož je součet čtverců odchylek nejmenší možný. Kdybychom znali mí a počítali odchylky od něj, vyšel by součet stejný nebo větší. Variabilita měřená kolem průměru přizpůsobeného týmž datům proto vychází soustavně o něco menší. Dělení počtem pozorování zmenšeným o jedna toto podhodnocení vyrovnává a dává nestranný odhad.
+
+Graf ukazuje simulaci. Modelová populace má hodnoty dvě, čtyři, šest, osm a deset minut a rozptyl osm. Pro velikosti výběru pět, dvacet a sto jsme vytvořili vždy dvacet​tisíc náhodných výběrů. Oranžové body jsou rozptyly s dělením en, modrozelené s dělením en minus jedna. Křížky označují průměry ze všech výběrů a přerušovaná čára populační rozptyl osm. Při dělení en vyšly průměry šest​celých​čtyři​jedna, sedm​celých​šest​dva a sedm​celých​devět​tři, tedy pod osmi. Při dělení en minus jedna vyšly osm​celých​nula​jedna, osm​celých​nula​dva a osm​celých​nula​jedna. Jednotlivé body přitom u výběrů pěti hodnot sahají od téměř nuly až k devatenácti. Nestranný je postup, ne každý jednotlivý výsledek.
+
+S tím souvisejí stupně volnosti. Odchylky od průměru se musí sečíst na nulu. Známe-li čtyři z pěti odchylek, například minus dva, minus jedna, minus jedna a nulu, pátá už musí být čtyři. Volně lze tedy určit jen o jednu odchylku méně, než je pozorování. Žádného účastníka přitom nevyřazujeme.
+
+[Snímek 22: Směrodatná odchylka]
+Výběrový rozptyl našich dob je pět​celých​pět ve čtverečních minutách. Abychom variabilitu vyjádřili v minutách, vezmeme druhou odmocninu. Směrodatná odchylka, značená es, je druhá odmocnina výběrového rozptylu. Vychází přibližně dvě​celé​tři​pět minuty. Mezivýpočty přitom nezaokrouhlujeme. Populační směrodatnou odchylku značíme sigma.
+
+Směrodatná odchylka vyjadřuje typickou vzdálenost hodnot od průměru v původních jednotkách, ale vypočtenou přes druhé mocniny. Proto se nes​hoduje s průměrnou absolutní odchylkou jedna​celá​šest minuty a je citlivější na vzdálené hodnoty. Po nahrazení deseti minut třiceti minutami by vzrostla na jedenáct​celých​dva​nula minuty. Nestrannost rozptylu se na odmocninu nepřenáší. V simulaci s pěti hodnotami vyšel průměr výběrových směrodatných odchylek dvě​celé​sedm​tři minuty, zatímco populační hodnota je přibližně dvě​celé​osm​tři minuty.
+
+Co směrodatná odchylka neříká? Netvrdí, že se každý účastník liší od průměru právě o dvě​celé​tři​pět minuty. A bez dalšího předpokladu o tvaru rozdělení neurčuje, jaký podíl hodnot leží do jedné směrodatné odchylky od průměru. Taková pravidla přinese až normální rozdělení v další kapitole. Nulová směrodatná odchylka znamená, že jsou všechny hodnoty stejné.
+
+[Snímek 23: Odolná shrnutí, krabicový graf a entropie]
+Čtvrtá část se ptá, jak s​hrnout data tak, aby několik krajních hodnot výsledek výrazně nezměnilo, jak takové hodnoty ukázat v krabicovém grafu a jak popsat variabilitu kategorií, u nichž průměr ani směrodatná odchylka nemají smysl.
+
+[Snímek 24: Medián absolutních odchylek od mediánu]
+Průměr i směrodatná odchylka reagují na vzdálené hodnoty. Někdy chceme ukazatel variability, který několik krajních hodnot výrazně nezmění. Takovým ukazatelem je medyán absolutních odchylek od medyánu. Na snímku ho najdete pod zkratkou med​á​dé.
+
+Vypočteme ho ve třech krocích, které ukazují tři řady políček. V první řadě jsou naše doby a jejich medyán je pět minut. Ve druhé řadě je vzdálenost každé doby od medyánu: jedna, nula, nula, jedna a pět minut. Ve třetí řadě jsou tyto vzdálenosti seřazené a jejich medyán je jedna minuta.
+
+Nahradíme-li deset minut třiceti minutami, poslední vzdálenost vzroste na dvacet​pět, ale medyán vzdáleností zůstane jedna minuta. Výběrová směrodatná odchylka by přitom vzrostla až na jedenáct​celých​dva​nula minuty. Takový ukazatel nazýváme robustní, tedy odolný vůči krajním hodnotám. Odolnost ale neznamená úplnou necitlivost. Ukazatel může přehlédnout variabilitu menší části souboru. Pro hodnoty pět, pět, pět, osm a deset vyjde nula, i když hodnoty stejné nejsou. Některé programy výsledek ještě násobí konstantou, proto u výstupu z programu vždy ověříme, jak je ukazatel definován.
+
+[Snímek 25: Ořezaný a winsorizovaný průměr]
+Odolná s​hrnutí existují i pro polohu. Kromě medyánu se používají průměry, které omezí vliv krajních hodnot. Na snímku je deset časů od dvou do třiceti​jedné minuty. Jejich průměr je osm minut, kdežto medyán pět​celých​pět minuty. Průměr táhne nahoru jediná doba třicet​jedna minut.
+
+Při ořezání vynecháme určitý podíl hodnot na každém konci. Deset procent z deseti hodnot je jedna hodnota. Ve druhé řadě políček proto škrtneme nejnižší čas dvě minuty a nejvyšší čas třicet​jedna minut. Ořezaný průměr zbylých osmi hodnot je čtyřicet​sedm děleno osmi, tedy pět​celých​osm​sedm​pět minuty.
+
+Vinzorizace krajní hodnoty nevynechá, ale nahradí je nejbližšími ponechanými. Ve třetí řadě nahradíme dvojku trojkou a hodnotu třicet​jedna devítkou. Vinzorizovaný průměr všech deseti hodnot je padesát​devět děleno deseti, tedy pět​celých​devět minuty.
+
+Tyto postupy odpovídají na jinou otázku než běžný průměr. Nesmíme je volit dodatečně podle toho, jaký výsledek chceme. Pravidlo zvolíme předem, uvedeme ho ve zprávě a původní data uchováme. Zajímá-li nás celkový čas všech účastníků, dlouhé platné časy vynechat nelze.
+
+[Snímek 26: Krabicový graf]
+Kvartyly, medyán a krajní hodnoty umíme zobrazit jedním úsporným grafem, krabicovým. Použijeme modelový soubor testových skórů, účastníků je čtyřicet​jedna. Na svislé ose jsou body testu. Vlevo vidíte všechna pozorování jako body, vpravo krabicový graf.
+
+Krabice sahá od prvního kvartylu, čtyřiceti bodů, ke třetímu kvartylu, šedesáti bodům. Čára uvnitř označuje medyán padesát bodů. Výška krabice je mezikvartylové rozpětí, dvacet bodů. Mezikvartylové rozpětí vynásobíme číslem jedna​celá​pět a dostaneme třicet bodů. Tak určíme pomocné meze: dolní čtyřicet minus třicet je deset bodů a horní šedesát plus třicet je devadesát bodů. V běžném krabicovém grafu se meze nekreslí. Zde jsou vyznačeny tečkovaně jen kvůli výkladu.
+
+Vousy sahají k nejnižšímu a nejvyššímu skutečnému pozorování uvnitř mezí, tedy k patnácti a osmdesáti​pěti bodům. Pozorování za mezemi, dva, pět, devadesát​pět a devadesát​osm bodů, jsou samostatné oranžové body. Nazýváme je podezřelá odlehlá pozorování. Pravidlo je pomůcka k označení neobvyklých hodnot, ne důkaz chyby ani pokyn k vyřazení. Krabicový graf také některé vlastnosti skrývá, například dva vrcholy rozdělení. Proto k němu rádi přidáváme jednotlivá pozorování.
+
+[Snímek 27: Variabilita kategorií: entropie]
+Dosud jsme měřili variabilitu číselných dat. U nominálních kategorií, například strategií učení, nemá rozptyl kódů ani směrodatná odchylka smysl. Přesto se skupiny mohou lišit tím, jak rozmanitě jsou kategorie zastoupeny. Rozdělení kategorií úplně popisují četnosti a podíly. Chceme-li rozmanitost s​hrnout jedním číslem, můžeme použít entropii. Vyjadřuje nejistotu ohledně toho, do které kategorie patří náhodně vybraný člověk.
+
+Tři sloupcové grafy ukazují podíly čtyř strategií učení. Vlevo používají všichni stejnou strategii. Entropie je nula bitů, protože o kategorii nevládne žádná nejistota. Uprostřed jsou podíly nula​celá​pět, nula​celá​dva​pět, nula​celá​dva​pět a nula. Entropie je jedna​celá​pět bitu. Vpravo jsou všechny čtyři strategie zastoupeny stejně, každá podílem nula​celá​dva​pět. To je pro čtyři kategorie největší možná entropie, dva bity. Samotný výpočet entropie je nepovinný.
+
+Entropie nerozlišuje pořadí ani vzdálenosti kategorií a závisí na tom, jak kategorie vymezíme. Rozdělením jedné kategorie na dvě se může zvýšit, aniž se změnilo chování lidí. Skupiny proto porovnáváme jen při stejném vymezení kategorií. Entropie také není ukazatelem kvality strategií.
+
+[Snímek 28: Změna jednotek a sdělení výsledků]
+Pátá část odpovídá na dvě praktycké otázky. Co se stane se statystykami, když změníme jednotky nebo hodnoty jinak převedeme? A jak z mnoha ukazatelů vybrat ty vhodné a výsledek zapsat?
+
+[Snímek 29: Posun a změna jednotek]
+Transformace je pravidlo převodu hodnot. Lineární transformace převádí každou původní hodnotu iks na novou hodnotu ypsilon podle vzorce ypsilon rovná se á plus bé krát iks. Konstanta á je společný posun a bé společný násobitel.
+
+Tabulka ukazuje dva příklady. Přičteme-li ke každé době dvě minuty přípravy, posunou se všechny hodnoty stejně. Průměr i medyán se zvýší o dvě minuty, průměr na osm a medyán na sedm minut. Rozdíly mezi hodnotami ale zůstanou stejné, takže směrodatná odchylka i rozptyl se nezmění. Převedeme-li minuty na sekundy, násobíme každou hodnotu šedesáti. Průměr, medyán i směrodatná odchylka se vynásobí šedesáti. Průměr je tři​sta​šedesát sekund a směrodatná odchylka sto​čtyřicet​celých​sedm​jedna sekundy. Rozptyl se vynásobí druhou mocninou šedesáti, tedy třemi​tisíci​šesti​sty, a vyjde devatenáct​tisíc​osm​set sekund čtverečních. Vyšší číslo neznamená, že se lidé začali více lišit. Změnila se jen jednotka.
+
+Obecně platí, že posun mění polohu, ne variabilitu. Směrodatná odchylka se násobí absolutní hodnotou násobitele bé a rozptyl jeho druhou mocninou. Při obrácení skórování je násobitel minus jedna. Obrátí se pořadí hodnot, ale směrodatná odchylka zůstane stejná. Nelineární transformace, například druhá mocnina, tato pravidla nesplňuje. Po takovém převodu statystiky počítáme znovu z převedených hodnot.
+
+[Snímek 30: Jak vybrat a sdělit statistiky]
+Probrali jsme řadu ukazatelů. Jak z nich vybrat? Postupujeme od otázky přes význam měření a graf k číselnému souhrnu. Tabulka dává několik příkladů.
+
+U nominálních kategorií, třeba strategií učení, uvádíme četnosti, podíly a modus, případně entropii. U ordynálních kategorií, třeba slovně hodnocené odpočatosti, uvádíme četnosti, kumulatyvní podíly a prostřední kategorii. Ptáme-li se, kolik času připadá v průměru na jednoho člověka, potřebujeme průměr, doplněný směrodatnou odchylkou a grafem. U silně zešikmených dob popíšeme prostřední část medyánem a kvartyly, ale chvost musíme ukázat zvlášť. Porovnáváme-li skupiny, použijeme u všech stejné ukazatele i stejná měřítka grafů, například krabicové grafy s body, a uvedeme velikosti skupin.
+
+Poslední řádek snímku připomíná, že ani průměr spolu se směrodatnou odchylkou neurčují tvar rozdělení. Souhrn proto doplňujeme grafem. Samotný popis také nedokládá příčinu rozdílu ani rozdíl v populaci.
+
+[Snímek 31: Popis dat a zápis podle APA 7]
+Vybrané ukazatele musíme také srozumitelně zapsat. Ukážeme si popis doby spánku. Dotazník vyplnilo třicet​šest účastníků a dobu spánku uvedlo třicet​tři z nich. Popis začíná počtem platných údajů. Potom uvádí průměr sedm​celých​nula​šest hodiny, směrodatnou odchylku jedna​celá​dva​devět hodiny a medyán sedm​celých​jedna​nula hodiny. První kvartyl je šest​celých​dva​nula hodiny a třetí osm​celých​nula​nula hodiny. Nejkratší uvedená doba je čtyři​celé​pět​nula hodiny, nejdelší devět​celých​pět​nula hodiny.
+
+V odborném textu podle á​pé​á sedm se používají zkratky velké em pro průměr, es​dé pro směrodatnou odchylku, em​dé​en pro medyán, velké en pro celý soubor a malé en pro dílčí skupinu. Ve výpočtech učebnice zůstávají naše značky em a es. V češtině oddělujeme údaje v závorce středníkem, protože čárka je desetinná.
+
+U celočíselných dat uvádíme průměr a směrodatnou odchylku na jedno desetinné místo, u ostatních na dvě. V testu paměti proto zapíšeme průměr sedm​celých​nula slova a směrodatnou odchylku dvě​celé​šest. Mezivýpočty nezaokrouhlujeme. A ještě jedno upozornění: zápis průměr plus minus směrodatná odchylka popisuje variabilitu dat. Není to interval nejistoty odhadu průměru.
+
+[Snímek 32: Tvar rozdělení a výpočty v Excelu]
+Šestá část ukáže, co o rozdělení neřeknou průměr a směrodatná odchylka, a zavede dva ukazatele tvaru, šikmost a exces. Na závěr s​hrneme výpočty v Excelu.
+
+[Snímek 33: Stejný průměr i směrodatná odchylka, různé rozdělení]
+Viděli jsme, že stejný průměr nestačí. Nestačí ani stejný průměr a stejná směrodatná odchylka. Tři grafy ukazují modelová rozdělení, která mají všechna průměr nula a směrodatnou odchylku jedna. Vodorovná osa je u všech stejná, svislá měřítka se liší.
+
+Levý model obsahuje jen hodnoty minus jedna a jedna, každou s pravděpodobností nula​celá​pět. V okolí průměru tedy nic neleží. Prostřední model je souměrný zvonovitý a pravý je zešikmený doprava. Dvě čísla obecně neurčují celé rozdělení.
+
+Řekneme-li ale normální rozdělení s průměrem nula a směrodatnou odchylkou jedna, určíme jedinou křivku. Takovému popisu říkáme parametrycký: zvolíme rodinu modelů a uvedeme její parametry. Neparametrycký popis rodinu modelů nevolí a popisuje rozdělení četnostmi a kvantyly. Odlišujeme tak to, co jsme z dat vypočítali, od toho, co o tvaru rozdělení předpokládáme v modelu. K normálnímu modelu se dostaneme v příští kapitole.
+
+[Snímek 34: Šikmost: směr a míra protažení]
+Tvar rozdělení můžeme kromě grafu s​hrnout ukazateli tvaru. Ty měří vzdálenosti v násobcích směrodatné odchylky, a proto nemají jednotky. Posun ani změna jednotek je nezmění. Prvním z nich je šikmost. Porovnává, jak daleko od průměru sahají hodnoty vlevo a vpravo.
+
+Znaménko šikmosti udává směr delšího chvostu. Kladná šikmost znamená delší pravý chvost, záporná delší levý. Absolutní hodnota udává, jak výrazná je nesouměrnost. Grafy ukazují modely se šikmostí nula, jedna a dvě. Na vodorovné ose jsou směrodatné odchylky od průměru. S rostoucí šikmostí se hodnoty hromadí vlevo a pravý chvost se protahuje. Přerušovaná křivka je pro srovnání normální model. U lehkého testu, kde většina studentů dosáhne vysokého skóre a jen několik velmi nízkého, by šikmost vyšla záporná. Obrácení škály změní znaménko šikmosti.
+
+Souměrné rozdělení má šikmost nula, ale obráceně to neplatí. Šikmost blízká nule je se souměrností slučitelná, ale nedokazuje ji.
+
+[Snímek 35: Exces: jak často se objevují velmi vzdálené hodnoty]
+Druhý ukazatel tvaru se netýká směru, ale chvostů. Ptá se, jak často se objevují hodnoty velmi vzdálené od průměru. Exces porovnává rozdělení s normálním modelem, který má stejný průměr i směrodatnou odchylku. Normální model má exces nula. Kladný exces znamená těžší chvosty: velmi vzdálené hodnoty jsou častější než u normálního modelu. Záporný exces znamená, že jsou vzácnější nebo chybějí.
+
+Horní tři grafy ukazují souměrné modely s excesem nula, jedna a šest. Oranžově jsou vyznačeny plochy, které leží dál než tři směrodatné odchylky od průměru na obě strany. Připadá na ně nula​celá​dva​sedm procenta, nula​celá​sedm​tři procenta a jedna​celá​jedna​sedm procenta hodnot. U excesu šest je to více než čtyřikrát víc než u normálního modelu. Dolní grafy ukazují zvětšené pravé chvosty týchž modelů. S rostoucím excesem leží křivka za hranicí tří směrodatných odchylek stále výše nad přerušovanou normální křivkou.
+
+Častým omylem je číst kladný exces jako ostrý vrchol. Vyšší a užší střed se může objevit jako průvodní jev, ale o excesu rozhodují chvosty. V literatuře se setkáte i se špičatostí, která je rovna excesu zvětšenému o tři. Programy většinou uvádějí exces, ale vždy to ověříme. Zešikmené modely z minulého snímku mají také kladný exces, takže šikmost a exces nejsou nezávislé.
+
+[Snímek 36: Ukazatele v Excelu]
+Ruční výpočet na malých datech pomáhá pochopit postup. U větších souborů použijeme Excel, jehož funkce odpovídají tomu, co jsme počítali ručně. V sešitu ke kapitole jsou na listu Příklad naše časy v buňkách á​dva až á​šest. Používáme české názvy funkcí, desetinnou čárku a středník mezi argumenty.
+
+Tabulka na snímku uvádí vzorce i výsledky. Funkce průměr vrací šest minut a funkce medyán pět minut. Funkce percentyl​tečka​ink má dva argumenty: oblast dat a úroveň zadanou jako podíl. Pro třetí kvartyl zadáme nula​celá​sedm​pět, nikoli sedmdesát​pět, a dostaneme šest minut. Funkce var​tečka​es vrací výběrový rozptyl pět​celých​pět a funkce smodch​tečka​výběr​tečka​es výběrovou směrodatnou odchylku dvě​celé​tři​pět. Funkce skjú vrací šikmost jedna​celá​sedm​čtyři a funkce kurt exces tři​celé​tři​dva. Funkce kurt už trojku odečítá.
+
+Koeficienty tvaru v malých souborech silně kolísají. Když v našich pěti časech nahradíme deset minut třiceti, exces vzroste na čtyři​celé​devět​dva. Z pěti hodnot o chvostech téměř nic nevíme. Obecně platné hranice malé a velké hodnoty neexistují a jedno číslo neukáže, kde se tvar od normálního modelu liší. Šikmost i exces proto čteme vždy spolu s grafem.

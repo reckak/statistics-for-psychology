@@ -1,0 +1,174 @@
+[Snímek 1: Normální rozdělení a standardní skóry]
+Tato nahrávka provází prezentaci ke čtvrté kapitole. U grafů, tabulek a výpočtů si ji můžete kdykoli pozastavit a projít si je vlastním tempem.
+
+V minulé kapitole jsme rozdělení s​hrnuli průměrem, směrodatnou odchylkou a kvantyly. Dnes tyto ukazatele použijeme k odpovědi na jinou otázku: kde leží jednotlivý výsledek vzhledem ke skupině. Výsledek šedesát bodů sám o sobě neříká, zda je vysoký. Záleží na skupině, s níž jej porovnáváme, a na tom, jak moc se výsledky v této skupině liší.
+
+Hlavním nástrojem bude normální rozdělení. Je to matematycký model, který dovoluje odhadnout podíly výsledků, ale jen tehdy, když data přiměřeně popisuje. Proto výklad zakončíme tím, jak přiměřenost modelu posoudit. Průběžným příkladem je ilustrační model skóru pozornosti s průměrem padesát a směrodatnou odchylkou deset bodů. Nejde o normy skutečného testu.
+
+[Snímek 2: Obsah přednášky]
+Přednáška má šest částí. Nejprve vyjádříme polohu výsledku zed​skórem. Potom zavedeme normální rozdělení jako model a naučíme se z něj v Excelu počítat podíly a hranice. Čtvrtá část převede tutéž polohu na standardní skóry, které používají psychologické testy. Pátá část odpovídá na otázku, kdy normálnímu modelu můžeme věřit. Poslední část je věnována procvičování.
+
+[Snímek 3: Kde leží výsledek: z-skór]
+První část odpovídá na otázku, jak vyjádřit polohu výsledku tak, aby šla porovnat i mezi testy s různým počtem bodů.
+
+[Snímek 4: Výsledek posuzujeme vůči skupině]
+Výsledek, se kterým začínáme, je hrubý skór: výsledek před jakýmkoli převodem, například počet správně vyřešených úloh. Hrubý skór vždy vztahujeme k nějaké skupině, které říkáme referenční skupina. U psychologických testů je jí normatyvní soubor, tedy konkrétní soubor lidí, z jehož výsledků vznikly normy testu.
+
+Ve skupině s průměrem padesát leží šedesát bodů deset bodů nad průměrem, kdežto ve skupině s průměrem sedmdesát leží deset bodů pod ním. Poloha vůči průměru tedy závisí na tom, s kým srovnáváme. Ani to ale nestačí. Pokud se výsledky ve skupině liší jen o pár bodů, je deset bodů nad průměrem mimořádný výsledek. Ve velmi různorodé skupině je to výsledek běžný. Proto potřebujeme i směrodatnou odchylku.
+
+Použitelnost norem závisí na věku, jazyce, době jejich vzniku a na způsobu výběru normatyvního souboru. Ani velký normatyvní soubor není automatycky reprezentatyvní.
+
+[Snímek 5: z-skór: vzdálenost v jednotkách směrodatné odchylky]
+Obě potřebné informace, průměr i variabilitu, spojuje zed​skór. Říká, o kolik směrodatných odchylek leží hodnota nad průměrem, nebo pod ním. Výpočet má dva kroky. Od hodnoty odečteme průměr em a dostaneme odchylku v původních bodech. Tuto odchylku pak vydělíme směrodatnou odchylkou es. Vzorec vlevo nahoře to zapisuje zlomkem: zed s indexem í se rovná iks s indexem í minus em, celý rozdíl děleno es.
+
+Obrázek srovnává dva ilustrační testy. V testu Á má člověk šedesát bodů při průměru padesát a směrodatné odchylce deset. Odchylka deset bodů je přesně jeden krok směrodatné odchylky, takže zed se rovná jedné. V testu Bé má čtyřicet​dva bodů při průměru třicet a směrodatné odchylce šest. Odchylka dvanáct bodů obsahuje dva kroky po šesti bodech a zed se rovná dvěma. V testu Bé tedy leží výsledek relatyvně dál nad průměrem, přestože hrubý skór je nižší.
+
+Kladný zed​skór znamená výsledek nad průměrem, záporný pod průměrem a nula přesně průměr. Body se při dělení vykrátí, proto zed​skór nemá jednotku. Převod lze obrátit: iks se rovná em plus es krát zed. Zed​skór porovnává relatyvní polohu, nikoli s​chopnost. Zed rovno dvěma neznamená dvakrát lepší výsledek.
+
+[Snímek 6: Standardizace nemění tvar rozdělení]
+Převedeme-li na zed​skóry všechny hodnoty souboru, provádíme standardyzaci. Je to lineární převod, po němž mají nové hodnoty průměr nula a směrodatnou odchylku jedna.
+
+Obrázek používá příklad z minulé kapitoly: doby dokončení úlohy čtyři, pět, pět, šest a deset minut. Průměr je šest minut a směrodatná odchylka přibližně dvě​celé​tři​pět minuty. Horní osa ukazuje původní minuty, dolní osa zed​skóry. Všimněte si, že body jsou rozmístěné úplně stejně, změnilo se jen měřítko osy. Standardyzace mění souřadnice, ne uspořádání dat. Pořadí, s​hody i vzdálená hodnota deset minut zůstávají a šikmé rozdělení zůstává šikmé.
+
+Proto zed​skór sám neříká, kolik procent lidí má nižší výsledek. K tomu musíme znát tvar rozdělení, nebo percentylové pořadí spočítat přímo z dat. Tvar dodá v další části normální model.
+
+[Snímek 7: Normální rozdělení jako model]
+Zed​skór popisuje polohu, ale neříká, jaký podíl lidí má nižší výsledek. Druhá část zavádí model rozdělení, který to za určitých předpokladů dovolí odhadnout.
+
+[Snímek 8: Normální rozdělení je model, ne data]
+Histogram s​hrnuje konkrétní naměřené hodnoty. Normální rozdělení je naproti tomu matematycký model rozdělení spojité veličiny. Jeho křivka má jeden vrchol a je souměrná kolem průměru, takže průměr, medyán i modus se v modelu s​hodují. Hodnoty blízko průměru jsou nejčastější, a čím dál od průměru hodnota leží, tím je vzácnější.
+
+Oblastem vzdálených hodnot vlevo a vpravo říkáme chvosty. V modelu pokračují neomezeně: žádná hodnota není nemožná, velmi vzdálené hodnoty jsou jen velmi vzácné. Skór omezený na nula až sto bodů proto nemůže být přesně normální. Model ale může dobře přibližovat jeho střed, pokud většina výsledků leží daleko od obou mezí škály.
+
+Slovo normální tu označuje tvar modelu, ne zdraví ani správnost. Mnoho psychologických proměnných se tímto tvarem řídí jen přibližně, nebo vůbec. Například reakční časy nemohou být záporné a několik velmi pomalých reakcí vytvoří dlouhý pravý chvost.
+
+[Snímek 9: Dva parametry: N(μ, σ)]
+Celou rodinu normálních rozdělení určují dva parametry. Řecké písmeno mí označuje průměr modelu a určuje polohu středu. Sigma označuje směrodatnou odchylku modelu, musí být kladná a určuje šířku křivky. Výběrové em a es počítáme z dat. Když podle dat model odhadujeme, slouží jako odhady mí a sigma, přesné hodnoty modelu tím ale neznáme.
+
+Model zapisujeme velkým písmenem en a v závorce uvádíme oba parametry. Náš ilustrační model skóru pozornosti má průměr padesát a směrodatnou odchylku deset bodů. Pozor na konvenci: mnoho učebnic a programů uvádí jako druhý údaj rozptyl a týž model by zapsaly s druhým údajem sto. V naší učebnici je druhým údajem vždy směrodatná odchylka.
+
+Levý graf ukazuje, že posun průměru z padesáti na šedesát​pět posune celou křivku a šířka zůstane. Pravý graf ukazuje, že větší směrodatná odchylka, patnáct místo deseti, křivku rozšíří a sníží její vrchol. Celková plocha pod křivkou totiž musí zůstat stejná.
+
+[Snímek 10: Podíl výsledků je plocha, ne výška křivky]
+Jak z hladké křivky vyčíst podíl výsledků? Začneme histogramem v levé části obrázku. V tomto histogramu vyjadřuje podíl plocha sloupce, tedy šířka krát výška. Patří-li do intervalu širokého deset bodů třicet procent případů, má sloupec plochu nula​celá​tři​nula a výšku nula​celá​nula​tři na bod. Svislá osa proto neukazuje četnost, ale hustotu na bod.
+
+Spojitý model nahrazuje sloupce hladkou křivkou. Její výška vyjadřuje hustotu pravděpodobnosti: kde je křivka výš, tam je v malém okolí soustředěn větší podíl hodnot. Samotná výška ale podílem není. Podíl odpovídá ploše pod křivkou nad celým intervalem a celková plocha je jedna, tedy sto procent. Pravá část obrázku ukazuje model s průměrem padesát a směrodatnou odchylkou deset. Mezi padesáti a šedesáti body leží plocha přibližně nula​celá​tři​čtyři​jedna, tedy třicet​čtyři​celých​jedna procenta modelových výsledků.
+
+Ze všech normálních rozdělení se zvlášť používá normované normální rozdělení s průměrem nula a směrodatnou odchylkou jedna. Z libovolného normálního modelu na něj přejdeme převodem na zed​skór. Šedesát bodů v našem modelu odpovídá zed rovno jedné. Stačí tedy umět pracovat s jediným modelem.
+
+[Snímek 11: Jedna přesná hodnota a zaokrouhlený výsledek]
+Z toho, že podíl je plocha, plyne zvláštní důsledek. Jediný přesný bod má nulovou šířku, a ve spojitém modelu nad ním proto nevzniká žádná plocha. Neznamená to, že člověk nemůže získat zaznamenaných padesát bodů. Zaznamenané číslo obvykle představuje interval: při zaokrouhlování na celé body odpovídá padesáti bodům rozmezí přibližně od čtyřicet​devět​celých​pět do padesát​celých​pět. To už má kladnou plochu, v našem modelu asi čtyři procenta.
+
+Pro plochy modelu se proto výsledek méně než šedesát a výsledek nejvýše šedesát neliší. V datech, kde se hodnoty opakují, se ale četnosti mohou lišit právě o výsledky přesně rovné šedesáti. Počet správných odpovědí je dyskrétní a jeho konkrétní hodnota může mít nenulový podíl. Normální model je pro něj jen přiblížením, užitečným hlavně tehdy, když má škála mnoho možných hodnot.
+
+[Snímek 12: Orientační pravidlo 68–95–99,7]
+V každém normálním modelu, bez ohledu na průměr a směrodatnou odchylku, leží přibližně šedesát​osm​celých​tři procenta hodnot do vzdálenosti jedné směrodatné odchylky od průměru. Do vzdálenosti dvou směrodatných odchylek leží devadesát​pět​celých​čtyři procenta a do vzdálenosti tří devadesát​devět​celých​sedm procenta. Zbytek se díky souměrnosti dělí napůl mezi oba chvosty. Tabulka to ukazuje i pro náš model: mezi čtyřiceti a šedesáti body leží asi šedesát​osm procent výsledků a nad sedmdesáti body jen asi dvě​celé​tři procenta.
+
+Pro orientaci se používá název pravidlo šedesát​osm, devadesát​pět, devadesát​devět​celých​sedm. Přesnějších prostředních devadesát​pět procent však vymezují zed​skóry minus jedna​celá​devět​šest a jedna​celá​devět​šest, nikoli minus dvě a dvě. Pravidlo platí pro normální model. U dat s jiným tvarem rozdělení uvedené podíly nemůžeme předpokládat jen ze znalosti průměru a směrodatné odchylky.
+
+[Snímek 13: Od hodnoty k podílu a zpět]
+Pravidlo pokrývá jen tři vzdálenosti. Třetí část ukazuje, jak v Excelu určit podíl pro libovolnou hranici a naopak hranici pro libovolný podíl.
+
+[Snímek 14: Distribuční funkce kumuluje plochu zleva]
+Ke každé hranici můžeme určit plochu pod křivkou vlevo od ní. Funkce, která hranici přiřazuje tento podíl, se jmenuje dystribuční funkce. Je to modelový protějšek kumulatyvní relatyvní četnosti z druhé kapitoly.
+
+Obrázek má nahoře hustotu a dole dystribuční funkci se stejnou vodorovnou osou. Pro hranici šedesát bodů je oranžová plocha nahoře stejně velká jako výška oranžového sloupce dole: nula​celá​osm​čtyři​jedna. U hustoty tedy čteme podíl z plochy, u dystribuční funkce z výšky. Dystribuční funkce s rostoucí hranicí nikdy neklesá a v průměru má hodnotu nula​celá​pět.
+
+V Excelu hranici nejprve převedeme na zed​skór, zde jedna. Funkce norm​tečka​es​tečka​dyst vrací plochu normovaného normálního rozdělení vlevo od zadaného zed. Druhý argument pravda požaduje právě tuto plochu. S argumentem nepravda by funkce vrátila výšku křivky, tedy hustotu, a ta podílem není. Funkce norm​tečka​dyst počítá totéž bez předchozího převodu, když jí zadáme hranici, průměr a směrodatnou odchylku. Výsledek nula​celá​osm​čtyři​jedna znamená, že v modelu má osmdesát​čtyři​celých​jedna procenta výsledků nejvýše šedesát bodů.
+
+[Snímek 15: Pod hranicí, nad ní a mezi dvěma mezemi]
+Dystribuční funkce vrací vždy plochu zleva. Jiné otázky z ní vyřešíme odečítáním. V obrázku má hledaný podíl oranžovou barvu a odečítaná část modrou, nahoře v hustotě i dole v dystribuční funkci.
+
+Podíl výsledků nejvýše šedesát bodů je přímo výška dystribuční funkce, nula​celá​osm​čtyři​jedna. Podíl nad šedesáti body je zbytek do celkové plochy jedna: jedna minus nula​celá​osm​čtyři​jedna je nula​celá​jedna​pět​devět, tedy patnáct​celých​devět procenta. Podíl mezi šedesáti a sedmdesáti body vyžaduje dvě plochy. Plocha do sedmdesáti bodů, nula​celá​devět​sedm​sedm, obsahuje i celou plochu do šedesáti bodů. Menší plochu proto odečteme od větší: nula​celá​devět​sedm​sedm minus nula​celá​osm​čtyři​jedna je nula​celá​jedna​tři​šest, tedy třináct​celých​šest procenta.
+
+Než začnete počítat, načrtněte si křivku a vyznačte hledanou oblast. Náčrt ukáže, zda má být výsledek menší, nebo větší než polovina. Pomůže i souměrnost: nad zed rovno jedné leží stejný podíl jako pod zed rovno minus jedné.
+
+[Snímek 16: Od podílu zpět k hranici: modelový percentil]
+Nyní postupujeme opačně: známe podíl a hledáme hranici. Ptáme se například, který skór odděluje dolních devadesát procent výsledků. Hledaná hodnota je devadesátý percentyl modelu, tedy kvantyl modelu, nikoli kvantyl spočítaný z konkrétních dat.
+
+Funkce norm​tečka​es​tečka​inv provádí opačný převod než dystribuční funkce. Ze zadaného podílu vlevo vrátí zed​skór hranice. Podíl zadáváme jako nula​celá​devět, ne jako devadesát. Výsledek je přibližně jedna​celá​dva​osm​dva. Zed​skór pak převedeme zpět na body vztahem iks se rovná mí plus sigma krát zed. Padesát plus deset krát jedna​celá​dva​osm​dva je přibližně šedesát​dva​celých​osm​dva bodu. Vlevo má ležet víc než polovina plochy, a hranice proto musí ležet nad průměrem. Funkce norm​tečka​inv vrací hranici rovnou v bodech, když jí zadáme podíl, průměr a směrodatnou odchylku.
+
+Kvantyl normovaného normálního rozdělení zapisujeme jako zed s indexem pé, kde pé je podíl vlevo od hranice. Zed s indexem nula​celá​devět je tedy přibližně jedna​celá​dva​osm​dva. Jiné učebnice index často vztahují k podílu vpravo, a u cizího textu si proto konvenci ověřte.
+
+[Snímek 17: Prostředních 95 % a horních 5 % jsou různé úlohy]
+Častá chyba vzniká záměnou dvou podobných otázek. Chceme-li vymezit prostředních devadesát​pět procent rozdělení, zbývá mimo interval pět procent. Díky souměrnosti připadá na každý chvost dvě​celé​pět procenta. Dolní mez proto odpovídá podílu vlevo nula​celá​nula​dva​pět a horní mez podílu vlevo nula​celá​devět​sedm​pět, protože vlevo od horní meze leží i celý dolní chvost. Pro podíl nula​celá​devět​sedm​pět vrací funkce norm​tečka​es​tečka​inv přibližně jedna​celá​devět​šest​nula. V našem modelu jsou meze padesát minus a plus devatenáct​celých​šest​nula, tedy třicet​celých​čtyři​nula a šedesát​devět​celých​šest​nula bodu.
+
+Hranice horních pěti procent je naproti tomu devadesátý​pátý percentyl: vlevo leží devadesát​pět procent, vpravo pět procent. Chvost tu nepůlíme. Hranice vychází přibližně šedesát​šest​celých​čtyři​pět bodu. Graf obě úlohy staví vedle sebe: vlevo jediná hranice s pěti procenty nad ní, vpravo dvě meze s dvě​celé​pět procenta v každém chvostu. Interval vpravo popisuje rozdělení jednotlivých výsledků v zadaném modelu. Není to interval spolehlivosti průměru a není to ani dyagnostycký práh.
+
+[Snímek 18: Hodnoty z, které je užitečné znát zpaměti]
+Některé hodnoty zed se v dalších výpočtech i kapitolách stále opakují, a proto je užitečné si je zapamatovat. Se zpětným převodem na body pak běžné výpočty zvládnete bez Excelu. Tabulka uvádí devět hodnot. V prvním sloupci je zed, ve druhém jeho zápis jako kvantyl. Další sloupce uvádějí podíl v jednom chvostu, podíl mezi minus zed a plus zed a to, k čemu se hodnota obvykle používá.
+
+Nejčastěji budete potřebovat čtyři hodnoty. nula​celá​šest​sedm​čtyři odděluje horní čtvrtinu a vymezuje prostředních padesát procent. jedna​celá​šest​čtyři​pět odděluje horních pět procent a zároveň vymezuje prostředních devadesát procent. jedna​celá​devět​šest​nula vymezuje prostředních devadesát​pět procent a dvě​celé​pět​sedm​šest prostředních devadesát​devět procent. Hodnoty jedna, dvě a tři známe z orientačního pravidla. Doplňují je dvě​celé​tři​dva​šest pro horní jedno procento a tři​celé​dva​devět​jedna pro prostředních devadesát​devět​celých​devět procenta.
+
+Všimněte si, že stejné zed odpovídá jednostranné i oboustranné otázce. Rozhoduje, zda zbývající podíl přiřadíme jednomu chvostu, nebo oběma. Dolní meze jsou díky souměrnosti tytéž hodnoty se záporným znaménkem. Například prostředních devadesát​devět procent našeho modelu leží mezi padesáti minus a plus dvě​celé​pět​sedm​šest krát deset bodů, tedy přibližně mezi dvacet​čtyři​celých​dva​čtyři a sedmdesát​pět​celých​sedm​šest bodu.
+
+[Snímek 19: Standardní skóry v psychologii]
+Psychologické testy neuvádějí výsledky jako zed​skóry. Čtvrtá část ukazuje, jak tutéž relatyvní polohu vyjadřují běžné standardní škály a pásma.
+
+[Snímek 20: Stejná poloha, různá čísla: standardní skóry]
+Standardní skór vyjadřuje výsledek na škále s určeným průměrem a směrodatnou odchylkou. Zed​skór je jen jedním z nich. Testy používají škály, na kterých se většinou vyhneme záporným a desetinným číslům. Převod ze zed​skóru je lineární: nový skór se rovná novému průměru plus nová směrodatná odchylka krát zed.
+
+Té​skór má průměr padesát a směrodatnou odchylku deset, í​kvé​skór průměr sto a směrodatnou odchylku patnáct. Standardní subtestový skór má často průměr deset a směrodatnou odchylku tři. Tabulka vlevo převádí zed rovno jedna​celá​pět: té​skór vychází šedesát​pět, í​kvé​skór sto​dvacet​dva​celých​pět a subtestový skór čtrnáct​celých​pět. Obrázek vpravo ukazuje totéž graficky: pod sebou ležící body označují tutéž polohu na všech škálách. Převod na škálu í​kvé​skórů přitom nemění, co test měří.
+
+K samotnému lineárnímu převodu normální rozdělení nepotřebujeme. Normální model vyžaduje teprve poslední řada obrázku, percentylové pořadí. Posun zed​skóru z nuly na jedna zvýší modelové percentylové pořadí asi o třicet​čtyři​celých​jedna bodu, posun z jedné na dvě jen o třináct​celých​šest. Percentylové pořadí proto nemá rovnoměrné rozestupy.
+
+[Snímek 21: Steny a staniny: pásma místo jemné škály]
+Sten zařazuje výsledek do jednoho z deseti pásem, stanyn do jednoho z devíti. Na rozdíl od předchozích škál slučují různé hodnoty do společného pásma, a tím se ztrácí jemná informace. Sten získáme ve dvou krocích. Zed​skór nejprve převedeme pomocným vztahem pět​celých​pět plus dvakrát zed. Pro zed rovno jedna​celá​dva vyjde sedm​celých​devět. Toto desetinné číslo zaokrouhlíme na celé, tedy sten osm. Vyjde-li méně než jedna, přiřadíme sten jedna, vyjde-li více než deset, sten deset. Stanyny vznikají stejně z pomocné hodnoty pět plus dvakrát zed v rozsahu od jedné do devíti. Pro zed rovno jedna​celá​dva je to sedm​celých​čtyři, tedy stanyn sedm. Leží-li pomocná hodnota přesně v polovině, zaokrouhlujeme dolů, takže přesné zed rovno nule patří do stenu pět. Manuál konkrétního testu však může mít vlastní pravidlo.
+
+Obrázek ukazuje pásma na normální křivce. Vnitřní pásma mají na škále zed šířku nula​celá​pět a krajní pásma pokračují neomezeně. Stejně široká pásma přitom neobsahují stejné podíly: u stenů od dvě​celé​tři procenta na okrajích po devatenáct​celých​jedna procenta uprostřed, u stanynů od čtyř po devatenáct​celých​sedm procenta. Ze stenu osm už přesný zed​skór nezjistíme. Malé kroužky na horním grafu ukazují, že zed rovno jedna​celá​jedna i jedna​celá​čtyři patří do téhož pásma.
+
+[Snímek 22: Standardizace není normalizace]
+V testových normách se nepoužívá jen lineární převod. Normalizace rozdělení přiřadí každé poloze v souboru odpovídající kvantyl normálního modelu. Z pořadí hodnoty spočítáme podíl a funkcí norm​tečka​es​tečka​inv jej převedeme na zed​skór.
+
+Obrázek ukazuje patnáct dob řešení úlohy od jedenácti do padesáti​dvou sekund s dlouhým pravým chvostem. Vlevo je histogram původních dob, vpravo histogram po normalizaci a spojnice uprostřed vedou od každé doby k jejímu novému zed​skóru. Spojnice se nikde nekříží, takže pořadí zůstává. Rozestupy se ale mění. Jediná sekunda mezi jedenácti a dvanácti sekundami odpovídá kroku zed​skóru nula​celá​sedm​dva, zatímco třináct sekund mezi třiceti​devíti a padesáti​dvěma sekundami jen kroku nula​celá​pět​pět. Pravý histogram je proto souměrnější.
+
+Standardyzace by tvar nezměnila, normalizace jej mění záměrně. Normálně vypadající normalizované skóry proto nedokazují, že normální rozdělení mají hrubé skóry. Normální tvar jim dal až převod přes pořadí.
+
+[Snímek 23: Je normální model přiměřený?]
+Všechny dosavadní výpočty platí přesně pro zadaný model. Pátá část odpovídá na otázku, kdy je normální model pro skutečná data přiměřený.
+
+[Snímek 24: Začínáme významem měření a histogramem]
+Výpočty podílů jsou pro skutečná data užitečné jen tehdy, když model vystihuje podstatné vlastnosti jejich rozdělení. Nejprve si proto ujasníme, kterou proměnnou, kterou skupinu a kterou otázku posuzujeme. Zkontrolujeme přípustné hodnoty, chybějící údaje a chyby záznamu. Hromadí se výsledky u nejvyššího skóru? Mohly se smíchat skupiny s různými průměry? Normální model nelze odůvodnit jen tím, že měříme psychologickou proměnnou.
+
+Potom prohlédneme histogram a vyzkoušíme několik šířek intervalů, protože jedna volba může důležité rysy zakrýt. Histogram lze proložit normální křivkou s průměrem a směrodatnou odchylkou dat. Obrázek ukazuje, proč musí mít histogram na svislé ose hustotu. Vlevo jsou na svislé ose četnosti a křivka téměř splývá s vodorovnou osou. Vpravo je histogram hustoty a křivku lze se sloupci přímo porovnat.
+
+Zvonovitý histogram je užitečné vodítko, ale nezaručuje s​hodu chvostů. Pro odhad podílu velmi vysokých skórů potřebujeme věrný pravý chvost, s​hoda ve středu nestačí.
+
+[Snímek 25: Normální Q–Q graf: data proti kvantilům modelu]
+Normální kvé​kvé​graf porovnává seřazené hodnoty s odpovídajícími kvantyly normálního modelu. Na rozdíl od histogramu pracuje s jednotlivými pořadími, a odhalí proto i odchylky, které volba intervalů histogramu zakryje.
+
+Na vodorovné ose je teoretycký kvantyl normovaného normálního rozdělení, vyjádřený zed​skórem. Na svislé ose je seřazená pozorovaná hodnota v bodech. Nejnižší skór třicet​pět je vlevo dole, nejvyšší šedesát​pět vpravo nahoře. Nejde o dvojice měření dvou vlastností u týchž lidí. U každého pozorování se ptáme, jakou hodnotu by mělo pozorování s tímto pořadím, kdyby data pocházela z normálního modelu. Čárkovaná přímka em plus es krát zed tuto modelovou hodnotu převádí do bodů.
+
+Zde body kolísají kolem přímky bez výrazného oblouku. Data jsou tedy s normálním modelem slučitelná, normalita tím ale dokázána není. Dvanáct bodů o chvostech populace mnoho neřekne.
+
+[Snímek 26: Jak vzniká bod Q–Q grafu]
+Postup má tři kroky. Hodnoty nejprve seřadíme vzestupně a očíslujeme pořadím í od jedné do en. Každému pořadí potom přiřadíme podíl uprostřed jeho dílku: pé se rovná í minus nula​celá​pět, celý rozdíl děleno en. Pro první z dvanácti hodnot je to nula​celá​pět děleno dvanácti, tedy přibližně nula​celá​nula​čtyři​dva. Vyhneme se tak podílům nula a jedna, pro něž normální kvantyl neexistuje. Nakonec funkcí norm​tečka​es​tečka​inv převedeme podíl na teoretycký kvantyl, pro první pořadí přibližně minus jedna​celá​sedm​tři.
+
+S​chéma ukazuje obě větve výpočtu. Levá větev jen přečte první seřazený skór, třicet​pět bodů. Pravá větev najde kvantyl minus jedna​celá​sedm​tři. Bod grafu má tedy souřadnice minus jedna​celá​sedm​tři a třicet​pět. Hodnota minus jedna​celá​sedm​tři není zed​skór skóru třicet​pět spočítaný standardyzací. Je to kvantyl modelu přiřazený prvnímu pořadí.
+
+V Excelu graf vložíme jako bodový graf. První řada má na vodorovné ose kvantyly a na svislé seřazené skóry. Druhá řada má stejné hodnoty na vodorovné ose a na svislé hodnoty přímky a zobrazí se jako čára bez značek.
+
+[Snímek 27: Normální model: body kolísají kolem přímky]
+Jak vypadá kvé​kvé​graf, když data modelu odpovídají, a jak, když ne? Na tomto a dalších pěti obrázcích jsou vždy vedle sebe histogram s normální křivkou a kvé​kvé​graf týchž simulovaných dat, pokaždé dvou​set hodnot. Křivka i přímka používají průměr a směrodatnou odchylku souboru. Barevně zvýrazněné body označují první, dvacátý​pátý, padesátý, sedmdesátý​pátý a devadesátý​devátý percentyl. Podle nich snadno najdeme kvantyly, které by model odhadl špatně.
+
+Jen tento první soubor jsme vygenerovali z normálního modelu. Histogram přesto křivku nekopíruje dokonale a body kvé​kvé​grafu kolísají kolem přímky, nejvíc na krajích. Barevné body leží na přímce nebo těsně u ní. Drobné nepravidelné odchylky nejsou důvodem model odmítnout. Rozdělení s excesem blízkým nule, tedy s chvosty podobnými normálnímu modelu, nazýváme mezokurtycké.
+
+[Snímek 28: Zešikmení doprava: oblouk a vysoký pravý konec]
+Histogram ukazuje hodnoty nahromaděné vlevo a dlouhý pravý chvost. Normální křivka je posunutá doprava a vpravo končí příliš brzy. V kvé​kvé​grafu tvoří body oblouk: dolní část je stlačená a nejvyšší hodnoty leží vysoko nad přímkou. Výška přímky je hodnota, kterou by pro dané pořadí předpověděl model. Bod nad přímkou proto znamená, že model hodnotu podhodnocuje. Model by zde devadesátý​devátý percentyl odhadl na sedmdesát​osm​celých​pět bodu, v datech je devadesát​dva​celých​pět. Šikmost souboru je dvě​celé​nula​jedna. Takto často vypadají reakční časy nebo počty příznaků v běžné populaci.
+
+[Snímek 29: Zešikmení doleva: opačný oblouk pod stropem]
+Zrcadlový případ: skóry nemohou přesáhnout sedmdesát bodů a většina se nahromadila těsně pod touto hranicí, jako u příliš snadného testu s efektem stropu. Histogram má dlouhý levý chvost a normální křivka pokračuje i za strop. V kvé​kvé​grafu tvoří body opačný oblouk: nejnižší hodnoty leží hluboko pod přímkou a horní část se pod stropem zplošťuje. Model by umístil devadesátý​devátý percentyl na osmdesát​čtyři​celých​sedm bodu, tedy na skór, kterého nelze dosáhnout. První percentyl by odhadl na třicet​pět​celých​devět bodu místo dvacet​jedna​celých​osm. Šikmost je minus dvě​celé​nula​pět.
+
+[Snímek 30: Těžší chvosty: leptokurtické rozdělení]
+Histogram je přibližně souměrný, a přesto normálnímu modelu neodpovídá. Velmi vzdálené hodnoty jsou častější, než model se stejnou směrodatnou odchylkou předpokládá. Souměrnost tedy nestačí. V kvé​kvé​grafu se oba konce vzdalují od středu: levý leží pod přímkou, pravý nad ní. Rozdělení s takovými těžšími chvosty a kladným excesem, zde tři​celé​dva​tři, nazýváme leptokurtycké. Model by na obou koncích podcenil krajní výsledky. První percentyl by umístil na dvacet​dva​celých​nula bodu místo patnáct​celých​jedna, devadesátý​devátý na sedmdesát​devět​celých​devět místo osmdesát​sedm​celých​osm. Extrémní výsledky jsou tu tedy častější, než model předpovídá.
+
+[Snímek 31: Lehčí chvosty: platykurtické rozdělení]
+Hodnoty jsou rozmístěné přibližně rovnoměrně mezi třiceti a sedmdesáti body. Velmi vzdálené hodnoty chybějí a normální křivka přesahuje rozsah dat na obou stranách. V kvé​kvé​grafu se konce stáčejí obráceně než u těžších chvostů: levý nad přímku, pravý pod ni. Rozdělení s lehčími chvosty a záporným excesem, zde minus jedna​celá​nula​šest, nazýváme platykurtycké. Model by první a devadesátý​devátý percentyl umístil na dvacet​čtyři​celých​osm a sedmdesát​sedm​celých​nula bodu, tedy mimo rozsah dat. Názvy obou typů svádějí k představě úzkého či plochého vrcholu. Rozhoduje ale tíha chvostů.
+
+[Snímek 32: Směs dvou skupin: dva vrcholy a zlom uprostřed]
+Data pocházejí ze dvou skupin s odlišnými průměry a histogram má dva vrcholy. Jedna společná normální křivka očekává mnoho hodnot uprostřed, kde jich je málo. V kvé​kvé​grafu jsou konce blíž středu, než model předpokládá, a uprostřed je strmý přechod mezi s​hluky. Kvartyly by model umístil příliš blízko středu, devadesátý​devátý percentyl naopak příliš daleko. Šikmost minus nula​celá​nula​čtyři a exces minus jedna​celá​pět​pět dva vrcholy neodhalí. Ukáže je až histogram nebo zlom v kvé​kvé​grafu. Mají-li skupiny věcný význam, například lidé s dyagnózou a bez ní, popíšeme je zvlášť. Netvoříme je ale dodatečně jen kvůli hezčímu grafu.
+
+[Snímek 33: Přiměřenost modelu je závěr s omezeními]
+Při posouzení spojíme význam měření, histogram a kvé​kvé​graf. Napíšeme, pro jaký účel model přijímáme a kde vidíme omezení. Například takto: Ve středu rozdělení seřazené skóry přibližně sledují přímku, nejvyšší hodnoty jsou však větší, než odpovídá normálnímu modelu. Model proto zatím nepoužijeme k odhadu podílu velmi vysokých skórů. Takový závěr sdělí víc než výrok, že data jsou normálně rozdělena.
+
+Větší soubor umožní tvar posoudit podrobněji, data však normálnímu modelu nepřiblíží. Malý soubor naopak může vypadat přijatelně jen proto, že o okrajích nemáme dost informací. Žádný z grafů neověřuje reprezentatyvnost výběru, kvalitu měření ani nezávislost pozorování. Pokud model nevyhovuje, použijeme pro popis souboru pozorované četnosti a empirické kvantyly. Správně zaznamenaná pozorování kvůli hezčímu grafu neodstraňujeme.
