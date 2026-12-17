@@ -11,8 +11,9 @@ příkladů. Vychází z [podrobných poznámek v DOCX](kapitola_02_poznamky.doc
 Vynechává procvičování na snímcích 31–33 (předěl, cvičná studie a doprovodný
 sešit), otázky k zamyšlení, organizační pokyny a bibliografické zápisy.
 
-Text má **4 060 slov**. Při tempu 105–125 slov za minutu vychází odhad na
-**32–39 minut** bez dalších pauz; scénáře kapitol 7–10 mají 4 172 až 5 002 slov.
+Text má **3 913 slov** (slova jednoho čísla spojená nulovou mezerou se počítají
+jako jedno, stejně jako u kapitol 1 a 3). Při tempu 105–125 slov za minutu vychází
+odhad na **31–37 minut** bez dalších pauz.
 Hlas a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Značky snímků a vstup pro syntézu
@@ -20,10 +21,12 @@ Hlas a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 Scénář se řídí pravidly R97 (dohodnuto 2026-12-17; v době přípravy je jejich
 znění v TEXT2SPEECH.md ve větvi `codex/instructions`). Čísla snímků se
 nevyslovují. Každý snímek uvozuje samostatný řádek s nevyslovovanou značkou
-`[Snímek N: titulek]`, jejíž titulek se shoduje s nadpisem snímku. Vstup pro
-syntézu vznikne odstraněním těchto řádků; texty snímků i odstavce zůstanou
-oddělené prázdným řádkem. Manifest uvádí u každého snímku značku (`marker`)
-a pozice jeho textu v tomto vstupu (`start_character`, `end_character`).
+`[Snímek N: titulek]`, jejíž titulek se shoduje s nadpisem snímku. Text snímku
+začíná hned na dalším řádku, snímky i odstavce odděluje jeden prázdný řádek
+(stejný formát jako u kapitol 1 a 3). Vstup pro syntézu vznikne vynecháním řádků
+se značkami i s jejich koncem řádku. Manifest uvádí u každého snímku značku
+(`marker`) a pozice jeho textu v tomto vstupu (`start_character`,
+`end_character`, včetně oddělujícího prázdného řádku).
 
 Desetinná čísla se čtou po číslicích: 0,333 jako „nula celá tři tři tři“,
 33,3 % jako „třicet tři celé tři procenta“, 0,091 jako „nula celá nula devět

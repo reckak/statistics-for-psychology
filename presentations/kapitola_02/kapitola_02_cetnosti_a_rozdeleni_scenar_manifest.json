@@ -1,17 +1,14 @@
 {
   "date": "2026-12-17",
   "script": "presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar.txt",
-  "script_sha256": "34e11dc1a42823ec34289009abf5f1a449db5da26bfd9761d24c93bae28cfec1",
+  "script_sha256": "576424ccd1c7288f10e177be941f5c267957673730be9c4eef366d40ed94f295",
+  "synthesis_input_sha256": "9d2c4eea4c64534e3c684f99ab5f0c90343afffc88c5788ef9ad9fcd82aa74dc",
   "encoding": "UTF-8",
-  "rules": "docs/TEXT2SPEECH.md podle R97 (scénář bez vyslovených čísel snímků, desetinná čísla po číslicích, slova jednoho čísla spojená U+200B); pravidla R97 jsou v době přípravy ve větvi codex/instructions.",
-  "synthesis_input": {
-    "derivation": "Scénář bez řádků se značkami [Snímek N: titulek]; texty snímků oddělené prázdným řádkem, odstavce uvnitř snímku také prázdným řádkem, na konci jeden konec řádku.",
-    "path": "tmp/chapter02-presentation/kapitola_02_vstup_pro_syntezu.txt (ignorovaná pracovní složka; lze znovu odvodit ze scénáře)",
-    "sha256": "9d2c4eea4c64534e3c684f99ab5f0c90343afffc88c5788ef9ad9fcd82aa74dc",
-    "character_count": 26692,
-    "word_count": 4060
-  },
-  "offset_convention": "Zero-based Unicode BMP character offsets in the synthesis input, end exclusive; end_character of a slide is the start of the next slide (separating blank line included).",
+  "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
+  "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
+  "word_count": 3913,
+  "character_count": 26692,
+  "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
       1,
@@ -19,14 +16,13 @@
     ],
     "excluded_slides": [
       31,
-      32,
       33
     ],
     "exclusions": "Procvičování (předěl, cvičná studie a doprovodný sešit), otázky k zamyšlení, organizační pokyny a bibliografické zápisy."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    32.5,
-    38.7
+    31,
+    37
   ],
   "sources": [
     {
@@ -44,6 +40,10 @@
     {
       "path": "data/kapitola_02.csv",
       "sha256": "2a63eeb1d3cb141b94716539b068ba8812230e562a7f0f8358a69656e515e540"
+    },
+    {
+      "path": "scripts/kapitola_02-prezentace-grafy.R",
+      "sha256": "38aa9f124d3f9f3e4889f9b06656c42f7b2ec8a4bfbd5db9f5ae376d2c581bcc"
     }
   ],
   "slides": [
@@ -53,7 +53,7 @@
       "marker": "[Snímek 1: Četnosti, rozdělení dat a jejich zobrazení]",
       "start_character": 0,
       "end_character": 813,
-      "word_count": 120
+      "word_count": 119
     },
     {
       "number": 2,
@@ -61,7 +61,8 @@
       "marker": "[Snímek 2: Obsah přednášky]",
       "start_character": 813,
       "end_character": 1355,
-      "word_count": 79
+      "word_count": 78,
+      "kind": "overview"
     },
     {
       "number": 3,
@@ -69,7 +70,8 @@
       "marker": "[Snímek 3: Četnosti, podíly a jejich základ]",
       "start_character": 1355,
       "end_character": 1546,
-      "word_count": 32
+      "word_count": 32,
+      "kind": "section"
     },
     {
       "number": 4,
@@ -85,7 +87,7 @@
       "marker": "[Snímek 5: Relativní četnost a procenta]",
       "start_character": 2621,
       "end_character": 3595,
-      "word_count": 148
+      "word_count": 135
     },
     {
       "number": 6,
@@ -93,7 +95,7 @@
       "marker": "[Snímek 6: Porovnání různě velkých skupin]",
       "start_character": 3595,
       "end_character": 4344,
-      "word_count": 111
+      "word_count": 99
     },
     {
       "number": 7,
@@ -101,7 +103,7 @@
       "marker": "[Snímek 7: Chybějící údaj mění základ procent]",
       "start_character": 4344,
       "end_character": 5523,
-      "word_count": 178
+      "word_count": 162
     },
     {
       "number": 8,
@@ -109,7 +111,8 @@
       "marker": "[Snímek 8: Součty a kumulativní četnosti]",
       "start_character": 5523,
       "end_character": 5751,
-      "word_count": 33
+      "word_count": 33,
+      "kind": "section"
     },
     {
       "number": 9,
@@ -125,7 +128,7 @@
       "marker": "[Snímek 10: Kumulativní četnosti]",
       "start_character": 6749,
       "end_character": 7867,
-      "word_count": 174
+      "word_count": 170
     },
     {
       "number": 11,
@@ -133,7 +136,8 @@
       "marker": "[Snímek 11: Intervalové třídění a grafy četností]",
       "start_character": 7867,
       "end_character": 8090,
-      "word_count": 37
+      "word_count": 37,
+      "kind": "section"
     },
     {
       "number": 12,
@@ -141,7 +145,7 @@
       "marker": "[Snímek 12: Intervalové třídění spánku]",
       "start_character": 8090,
       "end_character": 9547,
-      "word_count": 235
+      "word_count": 213
     },
     {
       "number": 13,
@@ -149,7 +153,10 @@
       "marker": "[Snímek 13: Sloupcový a výsečový graf]",
       "start_character": 9547,
       "end_character": 10645,
-      "word_count": 157
+      "word_count": 147,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: vysecovy"
+      ]
     },
     {
       "number": 14,
@@ -157,7 +164,10 @@
       "marker": "[Snímek 14: Jednotlivé hodnoty: tečky, stonek a list]",
       "start_character": 10645,
       "end_character": 11744,
-      "word_count": 171
+      "word_count": 169,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: tecky"
+      ]
     },
     {
       "number": 15,
@@ -165,7 +175,7 @@
       "marker": "[Snímek 15: Příliš mnoho listů v řádku: dělení stonků]",
       "start_character": 11744,
       "end_character": 13048,
-      "word_count": 202
+      "word_count": 196
     },
     {
       "number": 16,
@@ -173,7 +183,10 @@
       "marker": "[Snímek 16: Histogram]",
       "start_character": 13048,
       "end_character": 14088,
-      "word_count": 155
+      "word_count": 149,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: histogram"
+      ]
     },
     {
       "number": 17,
@@ -181,7 +194,10 @@
       "marker": "[Snímek 17: Šířka intervalů a obraz dat]",
       "start_character": 14088,
       "end_character": 14915,
-      "word_count": 119
+      "word_count": 118,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: sirka"
+      ]
     },
     {
       "number": 18,
@@ -189,7 +205,10 @@
       "marker": "[Snímek 18: Poloha mezí a obraz dat]",
       "start_character": 14915,
       "end_character": 15781,
-      "word_count": 135
+      "word_count": 134,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: poloha"
+      ]
     },
     {
       "number": 19,
@@ -197,7 +216,10 @@
       "marker": "[Snímek 19: Kumulativní graf jednotlivých hodnot]",
       "start_character": 15781,
       "end_character": 16701,
-      "word_count": 147
+      "word_count": 138,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: kumulativni"
+      ]
     },
     {
       "number": 20,
@@ -205,7 +227,10 @@
       "marker": "[Snímek 20: Kumulativní graf intervalů]",
       "start_character": 16701,
       "end_character": 17778,
-      "word_count": 164
+      "word_count": 151,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: kumulativni-seskupene"
+      ]
     },
     {
       "number": 21,
@@ -213,7 +238,10 @@
       "marker": "[Snímek 21: Polygon četností]",
       "start_character": 17778,
       "end_character": 18726,
-      "word_count": 147
+      "word_count": 137,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: polygon"
+      ]
     },
     {
       "number": 22,
@@ -221,7 +249,8 @@
       "marker": "[Snímek 22: Tvar rozdělení a čtení grafů]",
       "start_character": 18726,
       "end_character": 18975,
-      "word_count": 38
+      "word_count": 38,
+      "kind": "section"
     },
     {
       "number": 23,
@@ -229,7 +258,10 @@
       "marker": "[Snímek 23: Tvar rozdělení]",
       "start_character": 18975,
       "end_character": 20212,
-      "word_count": 173
+      "word_count": 173,
+      "graph": [
+        "scripts/kapitola_02-prezentace-grafy.R: tvary"
+      ]
     },
     {
       "number": 24,
@@ -245,7 +277,7 @@
       "marker": "[Snímek 25: Efekt podlahy a stropu]",
       "start_character": 20938,
       "end_character": 21977,
-      "word_count": 155
+      "word_count": 154
     },
     {
       "number": 26,
@@ -261,7 +293,7 @@
       "marker": "[Snímek 27: Zavádějící grafické porovnání]",
       "start_character": 23275,
       "end_character": 24239,
-      "word_count": 143
+      "word_count": 141
     },
     {
       "number": 28,
@@ -269,7 +301,8 @@
       "marker": "[Snímek 28: Četnosti a grafy v Excelu]",
       "start_character": 24239,
       "end_character": 24413,
-      "word_count": 27
+      "word_count": 27,
+      "kind": "section"
     },
     {
       "number": 29,
@@ -277,7 +310,7 @@
       "marker": "[Snímek 29: Četnosti v Excelu]",
       "start_character": 24413,
       "end_character": 25624,
-      "word_count": 187
+      "word_count": 176
     },
     {
       "number": 30,
@@ -285,12 +318,12 @@
       "marker": "[Snímek 30: Intervaly a histogram v Excelu]",
       "start_character": 25624,
       "end_character": 26692,
-      "word_count": 170
+      "word_count": 164
     }
   ],
   "intended_synthesis": {
-    "status": "not_started",
-    "note": "Syntéza se na pokyn autora neprováděla."
+    "status": "not_synthesized",
+    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
   },
   "pronunciation_dictionary": [
     {
@@ -621,92 +654,100 @@
     "šedesáti",
     "šesti"
   ],
+  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například deseti, nic, ani, nikoli, rozdíl, hodiny, lidi, dolní, horní, hranice, nominální, absolutní a extrémní). Slova desetinná (tři desetinná místa) a setina (procento je setina celku) nejsou čtením desetinného čísla. Poslechové ověření neproběhlo.",
   "numeric_verification": {
-    "engine": "Python 3 (bez dalších balíčků)",
-    "data": "data/kapitola_02.csv",
-    "result": "Přepočteno 2026-12-17: 36 případů; odpočatost 4, 10, 14, 8, kumulativně 4, 14, 28, 36, podíl kódu 1 0,111; 33 platných údajů o spánku, intervaly 3, 5, 8, 10, 5, 2, posunuté meze 1, 4, 7, 10, 7, 4, nejčetnější interval 30,3 %, kumulativně 16/33 = 0,485 a 26/33 = 0,788, podíl prvního intervalu 0,091; počty slov do 6 a do 8 slov 14 (38,9 %) a 26 (72,2 %), stonek 0 má 30 listů. Hodnoty šesti účastníků a ostatní příklady (20 a 50 studentů, 36 studentů podle přípravy, 30 a 32) převzaty ze snímků a kapitoly a přepočteny ručně. 0 rozdílů."
+    "method": "Python 3, nezávislý přepočet hodnot ve výkladu z data/kapitola_02.csv (scenar_build.py a pomocné skripty v ignorované složce tmp/); hodnoty cvičných dat z nezávislého přepočtu sešitu cvičení.",
+    "values": [
+      "36 případů; odpočatost 4, 10, 14, 8; kumulativně 4, 14, 28, 36; podíl kódu 1 0,111",
+      "33 platných údajů o spánku; intervaly 3, 5, 8, 10, 5, 2; posunuté meze 1, 4, 7, 10, 7, 4; nejčetnější interval 30,3 %; kumulativně 16/33 = 0,485 a 26/33 = 0,788; podíl prvního intervalu 0,091",
+      "počty slov: do 6 slov 14 (38,9 %), do 8 slov 26 (72,2 %); stonek 0 má 30 listů",
+      "cvičná data sešitu: nejmenší údaj o spánku 4,0, první interval více než 3,5 až 4,5 h včetně",
+      "šest účastníků, 20 a 50 studentů, 36 studentů podle přípravy, hodnoty 30 a 32: převzato ze snímků a kapitoly a přepočteno ručně"
+    ],
+    "result": "Bez rozdílu."
   },
   "checks": {
-    "markers_present_once_in_order": true,
-    "slide_count": 30,
+    "markers_once_in_order": true,
     "markers_in_synthesis_input": 0,
-    "spoken_slide_numbers": 0,
-    "digits_found": 0,
-    "math_or_markup_symbols_found": 0,
-    "greek_letters_found": 0,
-    "urls_found": 0,
-    "standalone_letter_symbols_found": 0,
-    "uppercase_abbreviations_found": 0,
-    "tenths_hundredths_thousandths_forms": [
+    "spoken_slide_numbers_found": [],
+    "digits_found": [],
+    "math_or_markup_symbols_found": [],
+    "greek_letters_found": [],
+    "urls_found": [],
+    "abbreviations_found": [],
+    "standalone_letters_found": [],
+    "risky_original_forms_found": [],
+    "fraction_words_found": [],
+    "fraction_words_reviewed": [
       "desetinná",
       "setina"
     ],
-    "normal_spaces_inside_numbers": [],
-    "zero_width_spaces_U200B": 147,
-    "zero_width_joined_units": [
-      "Třicet​šest",
-      "devadesát​devět​celých​devět",
-      "devět​celých​pět",
-      "dvaceti​sedmi",
-      "dvacet​jedna",
-      "dvacet​osm",
-      "dvacet​sedm",
-      "dvacet​sedm​celých​osm",
-      "dvacet​tři",
-      "dvacet​šest",
-      "kaunt​ifs",
-      "nula​celá​jedna​jedna​jedna",
-      "nula​celá​nula​devět​jedna",
-      "nula​celá​pět",
-      "nula​celá​pět​nula​nula",
-      "nula​celá​tři​nula​nula",
-      "nula​celá​tři​tři​tři",
-      "nula​celá​čtyři​nula​nula",
-      "nula​celá​čtyři​osm​pět",
-      "nula​celá​šest​nula​nula",
-      "padesát​celých​nula",
-      "padesát​čtyři​celé​pět",
-      "sedmdesáti​dvou",
-      "sedmdesát​dvě​celé​dva",
-      "sedmdesát​osm​celých​osm",
-      "sedm​celých​nula",
-      "sedm​celých​pět",
-      "sto​deset",
-      "s​chodů",
-      "třiceti​tří",
-      "třiceti​šesti",
-      "třicet​celých​nula",
-      "třicet​celých​tři",
-      "třicet​devět",
-      "třicet​dva",
-      "třicet​jedna",
-      "třicet​osm​celých​devět",
-      "třicet​pět",
-      "třicet​tři",
-      "třicet​tři​celé​tři",
-      "třicet​šest",
-      "třicátém​sedmém",
-      "tři​celé​pět",
-      "čtyřicet​celých​nula",
-      "čtyřicet​osm​celých​pět",
-      "čtyři​celé​nula",
-      "čtyři​celé​pět",
-      "šedesát​celých​nula",
-      "šest​celých​dva",
-      "šest​celých​nula",
-      "šest​celých​osm",
-      "šest​celých​pět"
-    ],
-    "risky_original_forms_found": {},
-    "sh_sch_words_without_U200B": [],
-    "sh_sch_words_with_U200B": [
-      "s​chodů"
-    ],
+    "normal_space_inside_numbers_found": [],
+    "sh_sch_without_zwsp_found": [],
+    "zwsp_count": 147,
+    "zwsp_tokens": {
+      "Třicet+U+200B+šest": 1,
+      "devadesát+U+200B+devět+U+200B+celých+U+200B+devět": 1,
+      "devět+U+200B+celých+U+200B+pět": 1,
+      "dvacet+U+200B+jedna": 1,
+      "dvacet+U+200B+osm": 1,
+      "dvacet+U+200B+sedm": 1,
+      "dvacet+U+200B+sedm+U+200B+celých+U+200B+osm": 1,
+      "dvacet+U+200B+tři": 1,
+      "dvacet+U+200B+šest": 2,
+      "dvaceti+U+200B+sedmi": 1,
+      "kaunt+U+200B+ifs": 2,
+      "nula+U+200B+celá+U+200B+jedna+U+200B+jedna+U+200B+jedna": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+devět+U+200B+jedna": 1,
+      "nula+U+200B+celá+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+pět+U+200B+nula+U+200B+nula": 2,
+      "nula+U+200B+celá+U+200B+tři+U+200B+nula+U+200B+nula": 1,
+      "nula+U+200B+celá+U+200B+tři+U+200B+tři+U+200B+tři": 1,
+      "nula+U+200B+celá+U+200B+čtyři+U+200B+nula+U+200B+nula": 1,
+      "nula+U+200B+celá+U+200B+čtyři+U+200B+osm+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+šest+U+200B+nula+U+200B+nula": 1,
+      "padesát+U+200B+celých+U+200B+nula": 1,
+      "padesát+U+200B+čtyři+U+200B+celé+U+200B+pět": 1,
+      "s+U+200B+chodů": 1,
+      "sedm+U+200B+celých+U+200B+nula": 1,
+      "sedm+U+200B+celých+U+200B+pět": 2,
+      "sedmdesát+U+200B+dvě+U+200B+celé+U+200B+dva": 1,
+      "sedmdesát+U+200B+osm+U+200B+celých+U+200B+osm": 1,
+      "sedmdesáti+U+200B+dvou": 1,
+      "sto+U+200B+deset": 1,
+      "tři+U+200B+celé+U+200B+pět": 1,
+      "třicet+U+200B+celých+U+200B+nula": 1,
+      "třicet+U+200B+celých+U+200B+tři": 1,
+      "třicet+U+200B+devět": 1,
+      "třicet+U+200B+dva": 1,
+      "třicet+U+200B+jedna": 1,
+      "třicet+U+200B+osm+U+200B+celých+U+200B+devět": 2,
+      "třicet+U+200B+pět": 1,
+      "třicet+U+200B+tři": 4,
+      "třicet+U+200B+tři+U+200B+celé+U+200B+tři": 3,
+      "třicet+U+200B+šest": 6,
+      "třiceti+U+200B+tří": 3,
+      "třiceti+U+200B+šesti": 3,
+      "třicátém+U+200B+sedmém": 1,
+      "čtyři+U+200B+celé+U+200B+nula": 2,
+      "čtyři+U+200B+celé+U+200B+pět": 2,
+      "čtyřicet+U+200B+celých+U+200B+nula": 1,
+      "čtyřicet+U+200B+osm+U+200B+celých+U+200B+pět": 1,
+      "šedesát+U+200B+celých+U+200B+nula": 1,
+      "šest+U+200B+celých+U+200B+dva": 2,
+      "šest+U+200B+celých+U+200B+nula": 1,
+      "šest+U+200B+celých+U+200B+osm": 2,
+      "šest+U+200B+celých+U+200B+pět": 2
+    },
+    "zwsp_not_between_letters": [],
+    "literal_backslash_u200b_found": false,
     "line_endings": "LF",
     "bom": false
   },
   "limitations": [
-    "Textová kontrola dokládá použití přepisů, nikoli skutečnou výslovnost; poslech ani syntéza neproběhly.",
-    "Čtení COUNTIFS jako kaunt​ifs a přepisy dyskrétní, minymální, multymodální a panyky jsou návrhy k posouzení autorem."
-  ]
+    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
+    "Výslovnost přepisů (zejména kaunt+U+200B+ifs, dyskrétní, minymální, multymodální a panyky) nebyla ověřena poslechem; jde o návrhy k posouzení autorem.",
+    "Časy snímků vzniknou až z časování slov po syntéze."
+  ],
+  "audio": null
 }

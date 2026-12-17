@@ -54,10 +54,15 @@ prezentace dalších kapitol. Kapitola, slovník, osnova ani `data/kapitola_02.x
   následuje řešení autora a pravidlo kapitoly (horní mez patří do intervalu, intervaly začínají pod
   nejnižší hodnotou 4,0). Autor tuto variantu po otevření PR potvrdil (středy 4–9 h); slide 12,
   poznámky k němu a scénář ji nyní zmiňují a generátor už druhou variantu nenabízí.
-- **Scénář:** `kapitola_02_cetnosti_a_rozdeleni_scenar.txt` ke slidům 1–30 (4 060 slov, odhad
-  32–39 minut), `_scenar_podklady.md` se slovníkem výslovnosti a `_scenar_manifest.json` se značkou
-  a pozicemi každého snímku ve vstupu bez značek. Procvičování (31–33) a otázky k zamyšlení vynechány.
-  Do `.gitattributes` přidán scénář (LF kvůli SHA-256 v manifestu).
+- **Scénář:** `kapitola_02_cetnosti_a_rozdeleni_scenar.txt` ke slidům 1–30 (3 913 slov při počítání
+  slov spojených nulovou mezerou jako jednoho, odhad 31–37 minut), `_scenar_podklady.md` se slovníkem
+  výslovnosti a `_scenar_manifest.json` se značkou a pozicemi každého snímku ve vstupu bez značek.
+  Procvičování (31–33) a otázky k zamyšlení vynechány. Rozložení scénáře (text hned pod značkou, mezi
+  snímky jeden prázdný řádek) a klíče manifestu sjednoceny se scénáři kapitol 1 a 3 (`format`,
+  `synthesis_input_sha256`, `word_count`, `character_count`, `pronunciation_review`, `audio`); mluvený
+  text i vstup pro syntézu se tím nezměnily. V `.gitattributes` nahradil jednotlivé řádky scénářů
+  kapitol 8–10 společný vzor `presentations/kapitola_*/*_scenar.txt text eol=lf` (LF kvůli SHA-256
+  v manifestu), podle dohody o shodné změně v PR všech kapitol.
 - **Kontroly:** všech 33 slidů vykresleno PowerPointem do PDF v `tmp/` a prohlédnuto, změněné slidy
   porovnány s původní prezentací. DOCX otevřen ve Wordu: 33 nadpisů shodných s nadpisy slidů, 118
   odrážek, žádný jiný odstavec, 12 stran, celý text česky. Sešit přepočítán v desktopovém Excelu
