@@ -161,7 +161,20 @@ async function zkontroluj(nazev) {
   await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-desktop.png` });
 
   // Tlačítko „Další snímek“ a přehrání: nahrávka začne na výkladu snímku 2.
-  await page.getByRole('button', { name: 'Další snímek' }).click();
+  // Pruh se šipkami pod snímkem: nezakrývá obrázek; na prvním snímku je neaktivní šipka zpět, na posledním vpřed.
+  const sipky = n => page.evaluate(n => [...document.querySelectorAll(`#snimek-${n} .prez-navigace .prez-sipka`)].map(b => `${b.getAttribute('aria-label')}${b.disabled ? ' (neaktivní)' : ''}`), n);
+  assert.deepEqual(await sipky('01'), ['Předchozí snímek (neaktivní)', 'Další snímek'], 'Šipky na snímku 1');
+  assert.deepEqual(await sipky(String(data.length).padStart(2, '0')), ['Předchozí snímek', 'Další snímek (neaktivní)'], 'Šipky na posledním snímku');
+  const [obr1, pruh1] = [await page.locator('#snimek-01 .prez-obraz img').boundingBox(), await page.locator('#snimek-01 .prez-navigace').boundingBox()];
+  assert(pruh1.y >= obr1.y + obr1.height, 'Pruh se šipkami je pod obrázkem snímku');
+  const sirky = await page.evaluate(() => [...document.querySelectorAll('#snimek-01 .prez-navigace .prez-sipka')].map(b => b.getBoundingClientRect().width));
+  assert(Math.abs(sirky[0] - sirky[1]) < 0.5, `Obě šipky mají stejnou šířku (${sirky})`);
+  assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `Snímek 1 z ${data.length}`, 'Číslo snímku v pruhu na počítači');
+  // Ukazatel postupu pod číslem snímku: podíl odpovídá pořadí snímku.
+  const postup = await page.evaluate(() => [...document.querySelectorAll('.prez-postup')].map(p => [Number(p.getAttribute('aria-valuenow')), p.firstElementChild.style.width]));
+  assert(postup.length === data.length && postup.every(([n, w], i) => n === i + 1 && Math.abs(parseFloat(w) - 100 * (i + 1) / data.length) < 0.01), 'Ukazatel postupu u každého snímku');
+  const sipka = (n, smer) => page.locator(`#snimek-${String(n).padStart(2, '0')} .prez-sipka-${smer}`);
+  await page.locator('.prez-ovladani').getByRole('button', { name: 'Další snímek' }).click();
   s = await stav(page);
   assert.deepEqual(s.viditelne, [2]);
   assert.equal(s.posuvnik, Math.floor(startOf(2)), 'Posuvník na začátku snímku 2');
@@ -173,6 +186,17 @@ async function zkontroluj(nazev) {
     const delkaAudia = await page.evaluate(() => document.querySelector('.prehravac audio').duration);
     assert(Math.abs(delkaAudia - web.duration_seconds) < 0.5, `Nahrávka má ${delkaAudia} s, stránka počítá s ${web.duration_seconds} s (je ve vydání jiná verze?)`);
     assert(await page.locator('.prez-varovani').isHidden(), 'Bez varování o jiné délce nahrávky');
+    // Šipka na snímku během přehrávání: další snímek, nahrávka na jeho výkladu a hraje dál.
+    await sipka(2, 'vpravo').click();
+    await cekej(page, t => { const a = document.querySelector('.prehravac audio'); return !document.querySelector('#snimek-03').hidden && !a.paused && a.currentTime >= t - 0.1 && a.currentTime < t + 5; }, startOf(3), 'šipka vpravo při přehrávání: snímek 3 a nahrávka hraje dál');
+    // Při pozastavené nahrávce: předchozí snímek, nahrávka na jeho začátku a zůstane pozastavená.
+    await page.evaluate(() => document.querySelector('.prehravac audio').pause());
+    await sipka(3, 'vlevo').click();
+    await cekej(page, t => { const a = document.querySelector('.prehravac audio'); return !document.querySelector('#snimek-02').hidden && !a.seeking && Math.abs(a.currentTime - t) < 0.5; }, startOf(2), 'šipka vlevo při pozastavení: snímek 2 na začátku výkladu');
+    await page.waitForTimeout(800);
+    assert.equal((await stav(page)).paused, true, 'Šipka nespustí pozastavenou nahrávku');
+    await page.getByRole('button', { name: 'Přehrát výklad' }).click();
+    await cekej(page, () => !document.querySelector('.prehravac audio').paused, null, 'přehrávání znovu spuštěno');
     // Posun nahrávky zobrazí odpovídající snímek i poznámky.
     await page.evaluate(t => { document.querySelector('.prehravac audio').currentTime = t; }, startOf(14) + 1);
     await cekej(page, () => !document.querySelector('#snimek-14').hidden, null, 'snímek 14 podle času');
@@ -237,6 +261,14 @@ async function zkontroluj(nazev) {
       assert.equal(await callout.locator('.callout-collapse').isVisible(), false, 'Řešení je na začátku skryté');
       await callout.locator('[data-bs-toggle="collapse"]').click();
       await callout.locator('.callout-collapse').waitFor({ state: 'visible' });
+      // Šipkou mezi snímky procvičování; nahrávka zůstane pozastavená.
+      if (data[prvni.n]) {
+        await sipka(prvni.n, 'vpravo').click();
+        assert.deepEqual((await stav(page)).viditelne, [prvni.n + 1], 'Šipka vpravo v procvičování');
+        assert.equal((await stav(page)).paused, true);
+        await sipka(prvni.n + 1, 'vlevo').click();
+        assert.deepEqual((await stav(page)).viditelne, [prvni.n], 'Šipka vlevo v procvičování');
+      }
       // Událost „prez-zobraz“ zobrazí skrytý snímek (používá ji check-html.cjs).
       const posledni = procvicovani[procvicovani.length - 1];
       await page.evaluate(n => document.querySelector(`#snimek-${n} .prez-poznamky`).dispatchEvent(new CustomEvent('prez-zobraz', { bubbles: true })), String(posledni.n).padStart(2, '0'));
@@ -257,6 +289,10 @@ async function zkontroluj(nazev) {
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.keyboard.press('ArrowRight');
     assert.deepEqual((await stav(page)).viditelne, [31]);
+    await sipka(31, 'vpravo').click();
+    s = await stav(page);
+    assert.deepEqual(s.viditelne, [32], 'Šipka vpravo na snímku');
+    assert.equal(s.posuvnik, Math.floor(startOf(32)), 'Šipka posune nahrávku na výklad snímku');
   }
 
   // Uložená pozice a odkaz #snimek-NN po novém načtení.
@@ -298,6 +334,9 @@ async function zkontroluj(nazev) {
   await page.setViewportSize({ width: 375, height: 812 });
   const [mi, mp] = [await page.locator('#snimek-01 .prez-obraz').boundingBox(), await page.locator('#snimek-01 .prez-poznamky').boundingBox()];
   assert(mp.y >= mi.y + mi.height - 1, 'Na mobilu jsou poznámky pod snímkem');
+  assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `1 / ${data.length}`, 'Na mobilu je číslo snímku zkrácené');
+  const [mn, mt] = [await page.locator('#snimek-01 .prez-navigace').boundingBox(), await page.locator('#snimek-01 .prez-sipka-vpravo').boundingBox()];
+  assert(mn.height < 50 && Math.abs(mt.height - mn.height) < 12, `Pruh se šipkami se na mobilu vejde na jeden řádek (${JSON.stringify([mn, mt])})`);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na mobilu');
   await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-mobile.png` });
 

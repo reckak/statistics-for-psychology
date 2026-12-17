@@ -65,6 +65,13 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   snímek, osnova s titulky snímků, rychlost 0,75–2× posuvníkem s krokem 0,05
   a časová osa se značkami začátků snímků. Mezerník spouští a pozastavuje,
   šipky přecházejí mezi snímky. Popisky ovládání jsou české.
+- **Šipky pod snímkem:** v pruhu pod obrázkem jsou dvě stejně široká
+  tlačítka na předchozí a další snímek a mezi nimi číslo snímku
+  s ukazatelem postupu (hlavně pro procvičování a prohlížení bez zvuku);
+  obrázek nezakrývají. V úzkém pruhu (mobil) je číslo zkrácené na
+  „49 / 55“. Stejně jako
+  tlačítka nahoře posunou nahrávku na výklad cílového snímku a nemění, zda
+  hraje; snímek procvičování nahrávku pozastaví, protože k němu výklad není.
 - **Otázky k zamyšlení:** v poznámkách zůstane vidět otázka, odpověď se
   zobrazí až po kliknutí na „Zobrazit odpověď“.
 - **Uložení pozice:** prohlížeč si pamatuje snímek, pozici a rychlost.

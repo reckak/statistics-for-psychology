@@ -40,6 +40,8 @@
     next: ikona('M11 2.5h2v11h-2zM2 2.5v11L10 8z'),
     back: ikona('M8 3V1L4 4l4 3V5a4 4 0 1 1-4 4H2a6 6 0 1 0 6-6z'),
     fwd: ikona('M8 3V1l4 3-4 3V5a4 4 0 1 0 4 4h2a6 6 0 1 1-6-6z'),
+    vlevo: ikona('M10.5 1.5 12 3 7 8l5 5-1.5 1.5L4 8z'),
+    vpravo: ikona('M5.5 1.5 4 3l5 5-5 5 1.5 1.5L12 8z'),
   };
 
   function init(root) {
@@ -284,6 +286,36 @@
     bPlay.addEventListener('click', () => (audio.paused ? prehraj() : audio.pause()));
     bPrev.addEventListener('click', () => krok(-1));
     bNext.addEventListener('click', () => krok(1));
+    // Pruh se šipkami pod snímkem (hlavně pro procvičování a prohlížení bez zvuku); snímek
+    // nezakrývá. Stejně jako tlačítka nahoře posune nahrávku na výklad cílového snímku a nemění,
+    // zda hraje; snímek procvičování nahrávku pozastaví, protože k němu výklad není.
+    const posledni = info[info.length - 1].cislo;
+    for (const s of info) {
+      const obraz = s.el.querySelector('.prez-obraz');
+      if (!obraz) continue;
+      const pruh = el('div', { class: 'prez-navigace' });
+      const sipka = (d, ikona, text, popis) => {
+        const b = el('button', { type: 'button', class: `prez-sipka prez-sipka-${d < 0 ? 'vlevo' : 'vpravo'}`, 'aria-label': popis });
+        b.innerHTML = d < 0 ? `${ikona}<span>${text}</span>` : `<span>${text}</span>${ikona}`;
+        if (info[s.i + d]) b.addEventListener('click', () => krok(d));
+        else b.disabled = true;
+        return b;
+      };
+      // Číslo snímku a pod ním ukazatel postupu prezentací (podíl snímků od začátku).
+      const stred = el('div', { class: 'prez-navigace-stred' });
+      const postup = el('div', { class: 'prez-postup', role: 'progressbar', 'aria-label': 'Postup prezentací', 'aria-valuemin': '1', 'aria-valuemax': String(posledni), 'aria-valuenow': String(s.cislo), 'aria-valuetext': `snímek ${s.cislo} z ${posledni}` });
+      const vypln = el('span');
+      vypln.style.width = `${(100 * s.cislo / posledni).toFixed(2)}%`;
+      postup.append(vypln);
+      // V úzkém pruhu (mobil) se místo „Snímek 49 z 55“ ukáže kratší „49 / 55“.
+      const cislo = el('span', { class: 'prez-navigace-cislo' });
+      cislo.append(el('span', { class: 'prez-cislo-dlouhe' }, `Snímek ${s.cislo} z ${posledni}`),
+        el('span', { class: 'prez-cislo-kratke', 'aria-label': `Snímek ${s.cislo} z ${posledni}` }, `${s.cislo} / ${posledni}`));
+      stred.append(cislo, postup);
+      pruh.append(sipka(-1, IKONY.vlevo, 'Předchozí', 'Předchozí snímek'), stred,
+        sipka(1, IKONY.vpravo, 'Další', 'Další snímek'));
+      obraz.append(pruh);
+    }
     bBack.addEventListener('click', () => posun(-10));
     bFwd.addEventListener('click', () => posun(10));
     osnova.addEventListener('change', () => jdiNa(info[Number(osnova.value)]));

@@ -409,6 +409,25 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-uvod { max-width: 47rem; }
 .prez-snimek { margin: 1.5rem 0 2.5rem; }
 .prez-snimek h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
+/* Pruh se šipkami pod snímkem: snímek nezakrývá a na dotykových zařízeních jde dobře trefit. */
+.prez-navigace { container-type: inline-size; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .4rem; }
+.prez-navigace-stred { flex: 1 1 auto; min-width: 0; max-width: 16rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.prez-cislo-kratke { display: none; }
+.prez-postup { width: 100%; height: .3rem; border-radius: .15rem; background: #e3e6e8; overflow: hidden; }
+.prez-postup > span { display: block; height: 100%; background: var(--accent); }
+.prez-navigace-cislo { min-width: 0; font-size: .85rem; text-align: center; color: #4D5A63; font-variant-numeric: tabular-nums; }
+/* Obě tlačítka mají stejnou šířku (podle delšího „Předchozí“). Barvy a rámeček jim dávají společné
+   styly .viz button; zde jsou jen rozměry. */
+.prehravac .prez-sipka { flex: 0 0 auto; width: 7.5rem; display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2.2rem; padding: .2rem .7rem; font-size: .9rem; }
+.prehravac .prez-sipka:disabled { opacity: .4; cursor: default; }
+.prez-sipka svg { width: .85rem; height: .85rem; }
+@container (max-width: 26rem) {
+  .prez-cislo-dlouhe { display: none; }
+  .prez-cislo-kratke { display: inline; }
+  /* V úzkém pruhu (mobil) krátké číslo a menší tlačítka, která si rovným dílem rozdělí zbylé místo. */
+  .prehravac .prez-sipka { flex: 1 1 0; width: auto; gap: .2rem; padding-inline: .3rem; font-size: .85rem; }
+  .prez-navigace-stred { flex: 0 0 3.2rem; }
+}
 .prez-obraz img { display: block; width: 100%; height: auto; border: 1px solid #c8c8c8; border-radius: .25rem; background: #f9f9f7; }
 .prez-poznamky { min-width: 0; margin-top: .8rem; }
 .prez-poznamky > ul { padding-left: 1.2rem; }
@@ -455,8 +474,8 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-stav .prez-pokracovat { margin-left: .4rem; min-height: 2.2rem; }
 .prehravac.viz:is(:fullscreen, :-webkit-full-screen) > .prez-snimek > section { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
 /* Na celé obrazovce využije snímek šířku i výšku okna: šířka obsahu je nejvýš taková, aby snímek
-   (7/11 šířky, poměr 16 : 9) se zhruba 15rem ovládání a nadpisu nad ním vešel na výšku. */
-.prehravac.viz:is(:fullscreen, :-webkit-full-screen) { padding-inline: max(1.5rem, calc((100vw - (100vh - 15rem) * 2.7937 - 1.25rem) / 2)); }
+   (7/11 šířky, poměr 16 : 9) se zhruba 21,5rem ovládání, nadpisu, pruhu se šipkami a okrajů vešel na výšku. */
+.prehravac.viz:is(:fullscreen, :-webkit-full-screen) { padding-inline: max(1.5rem, calc((100vw - (100vh - 21.5rem) * 2.7937 - 1.25rem) / 2)); }
 /* Snímek vedle poznámek jen tehdy, když je přehrávač dost široký; jinak snímek nad poznámkami. */
 @container (max-width: 880px) {
   .prez-aktivni > .prez-snimek > section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

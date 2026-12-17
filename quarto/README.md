@@ -9,6 +9,40 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-sipky-2026-12-17"></a>
+
+## 2026-12-17 — Prezentace s výkladem: šipky na předchozí a další snímek
+
+Na žádost autora přidány šipky pro přechod mezi snímky, hlavně pro procvičování a prohlížení
+bez zvuku ([pravidlo](../docs/PREZENTACE_S_VYKLADEM.md#přehrávač)). Šipky posunou nahrávku na
+výklad cílového snímku a nemění, zda hraje; snímek procvičování nahrávku pozastaví, protože
+k němu výklad není.
+
+- **Umístění:** první verze měla poloprůhledné šipky po stranách obrázku. Autor upozornil, že
+  zakrývají část snímku, hlavně mimo celou obrazovku. Ze tří navržených možností
+  (poloprůhlednost, dolní rohy, zobrazení po najetí myší) zvolil pruh pod obrázkem:
+  „Předchozí“, číslo snímku a „Další“. Na prvním a posledním snímku je příslušná šipka
+  neaktivní. Na další žádost autora mají obě tlačítka stejnou šířku a pod číslem snímku je
+  ukazatel postupu (podíl snímků od začátku). V úzkém pruhu na mobilu je číslo zkrácené na
+  „49 / 55“, aby se pruh vešel na jeden řádek.
+  Ve WebKitu je pruh na mobilu užší (289 px proti 324 px v Chromiu) a tlačítka s plným textem
+  se nevešla; společný styl `.viz button` navíc přepisoval jejich písmo a okraje. Rozměry
+  tlačítek proto mají přesnější selektor a v úzkém pruhu menší písmo a rovným dílem rozdělené
+  místo; barvy zůstávají ze společného stylu.
+- **Celá obrazovka:** výpočet velikosti snímku počítá s pruhem (rezerva výšky 21,5rem místo
+  15rem). Při 1366 × 768 má snímek 716 × 403 px, při 2000 × 1130 px beze změny
+  1227 × 691 px; v obou případech bez posouvání.
+- **Kontroly:** celá kniha vykreslená bez varování, `check-html.cjs` a `check-doc-maps.cjs`
+  bez chyb. `check-prehravac.cjs` prošel v Chromiu i WebKitu s místní nahrávkou i bez ní;
+  nově ověřuje šipky při přehrávání a při pozastavení, v procvičování, neaktivní šipky na
+  okrajích, umístění pruhu pod obrázkem, stejnou šířku tlačítek, ukazatel postupu u každého
+  snímku a zkrácené číslo na mobilu. Pruh jsem prohlédl na snímcích obrazovky při
+  1440 px, 375 px a na celé obrazovce.
+- **Prostředí:** procesy spuštěné z relace neviděly písmo STIX Two Math nainstalované pro
+  uživatele, takže vykreslení grafů se zastavilo. Písmo jsem do relace načetl dočasně
+  (`AddFontResource`, do odhlášení, bez zápisu do registru).
+- **Omezení:** Safari na iPhonu neověřeno.
+
 <a id="tutor-podminky-2026-12-17"></a>
 
 ## 2026-12-17 — Soukromí a podmínky používání tutora
