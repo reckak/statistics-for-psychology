@@ -1,6 +1,7 @@
 # Keep the exact narration text stable for its SHA-256 and slide offsets.
 presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt text eol=lf
 presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar.txt text eol=lf
+presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar.txt text eol=lf
 presentations/kapitola_10/kapitola_10_korelace_scenar.txt text eol=lf
 # Snímky kapitoly 11: scripts/kapitola_11-snimky.py --check porovnává SVG po bajtech.
 assets/chapter-11/*.svg text eol=lf
