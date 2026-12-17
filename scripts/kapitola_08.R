@@ -9,7 +9,7 @@ ch8_num <- function(x,digits=2) sub('^-','−',formatC(x,format='f',digits=digit
 ch8_draw <- function(name,code,width=8,height=4.5) {
   svg(file.path(ch8_out,paste0(name,'.svg')),width=width,height=height,family='sans',bg='white')
   par(mar=c(4.5,4.5,2.6,.8),mgp=c(2.7,.7,0),las=1,col.axis=ch8_ink,col.lab=ch8_ink,fg=ch8_ink,cex=.9)
-  force(code); dev.off()
+  fl_minus_ticks(code); dev.off()
 }
 # Data and descriptions of the figures for the AI tutor (tmp/tutor-figures/kapitola_08/); see scripts/tutor/figure-data.R.
 source('scripts/tutor/figure-data.R',encoding='UTF-8')

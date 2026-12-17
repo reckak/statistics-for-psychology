@@ -48,7 +48,7 @@ rq(cz,matrix(c(2.03,.25,4.13,.02,.42,.40,2.47,.01,2.03),3),2); rq(rowSums(cz),c(
 eq(rowSums(dz),rep(0,3),1e-9); eq(colSums(dz),rep(0,3),1e-9); rq(rsz/190,c(.289,.421,.289),3); rq(csz/190,c(.342,.316,.342),3)
 rq(ch9_zvl_tab$pearson,matrix(c(1.43,.50,-2.03,.15,-.65,.63,-1.57,.12,1.43),3),2); rq(ch9_zvl_tab$upravena,matrix(c(2.09,.82,-2.97,.22,-1.03,.91,-2.30,.20,2.09),3),2)
 rq(c(ez[3,1],dz[3,1]),c(18.816,-8.816),3); rq(c(135/190,125/190),c(.711,.658),3); rq(sqrt(18.816),4.338,3); rq(-8.816/4.338,-2.03,2)
-rq(sqrt(18.816*.711*.658),2.967,3); rq(-8.816/2.967,-2.97,2); rq(cz[3,1],4.13,2); stopifnot(which.max(cz)==3)
+rq(sqrt(18.816*135/190*125/190),2.966,3); rq(sqrt(ez[3,1]*(1-55/190)*(1-65/190)),2.966,3); rq(-8.816/2.966,-2.97,2); rq(cz[3,1],4.13,2); stopifnot(which.max(cz)==3)
 rq(ch9_t20_score,c(2.58,.0098),c(2,4)); rq(sqrt(.25*.75/20),.0968,4); rq(ch9_t20_binom,.014,3)
 rq(c(ch9_ganz['p'],ch9_ganz['dolni'],ch9_ganz['horni'],ch9_ganz['p_binom']),c(.322,.274,.374,.002),3)
 # Sections 4-5: goodness of fit and the simulated distribution.

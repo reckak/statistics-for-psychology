@@ -1,9 +1,11 @@
 # Helper graphs for the Excel exercises of the chapter 9 presentation
 # (presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_cviceni.xlsx, sheets U1 to U5).
-# Inputs are read from the workbook, so the graphs follow its data. Needs the readxl package.
+# Inputs are read from the workbook, so the graphs follow its data. Needs the readxl package and the
+# STIX Two Math font for statistical symbols (R89, scripts/figure-labels.R).
 # Run from the project root: Rscript scripts/kapitola_09-prezentace-cviceni-grafy.R
 # Output: presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_cviceni_grafy.pdf, one page per sheet (16:9).
 suppressPackageStartupMessages(library(readxl))
+source('scripts/figure-labels.R',encoding='UTF-8')
 wb <- 'presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_cviceni.xlsx'
 out_file <- 'presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_cviceni_grafy.pdf'
 old_options <- options(OutDec=',')
@@ -53,7 +55,7 @@ panel <- function(items) {
   for(it in items) {
     if(is.null(it$text)) { y <- y-.035; next }
     nl <- length(strsplit(it$text,'\n')[[1]])
-    text(0,y,it$text,adj=c(0,1),cex=if(isTRUE(it$head)) 1 else .92,font=if(isTRUE(it$head)) 2 else 1,col=if(is.null(it$col)) c_ink else it$col)
+    fl_text(0,y,it$text,adj=c(0,1),cex=if(isTRUE(it$head)) 1 else .92,font=if(isTRUE(it$head)) 2 else 1,col=if(is.null(it$col)) c_ink else it$col)
     y <- y-.047*nl-.02
   }
 }
@@ -75,8 +77,8 @@ page_u1 <- function() {
     text(wa[[j]]['hi'],y+.15,ci_txt(wa[[j]][c('lo','hi')]),pos=4,cex=.85,col=c_orange); text(w[[j]]['hi'],y-.15,ci_txt(w[[j]][c('lo','hi')]),pos=4,cex=.85,col=c_blue) }
   legend('bottomright',c('Waldův interval (počítáte)','Wilsonův interval (uveden pro srovnání)'),col=c(c_orange,c_blue),lwd=4,bty='n',cex=.85)
   heading('U1: stejný podíl, různě velký pokus','bod = podíl ve výběru; úsečky = 95% intervaly')
-  panel(list(H(lab[1]),T(paste0('Waldův ',ci_txt(wa[[1]][c('lo','hi')]),'\nWilsonův ',ci_txt(w[[1]][c('lo','hi')]))),T(paste0('skórový test: z = ',num(z[1]),'; p = ',pval(pv[1]),'\n1/3 uvnitř obou intervalů: H0 nezamítáme')),G,
-    H(lab[2]),T(paste0('Waldův ',ci_txt(wa[[2]][c('lo','hi')]),'\nWilsonův ',ci_txt(w[[2]][c('lo','hi')]))),T(paste0('skórový test: z = ',num(z[2]),'; p = ',pval(pv[2]),'\n1/3 mimo oba intervaly: H0 zamítáme')),G,
+  panel(list(H(lab[1]),T(paste0('Waldův ',ci_txt(wa[[1]][c('lo','hi')]),'\nWilsonův ',ci_txt(w[[1]][c('lo','hi')]))),T(paste0('skórový test: *z* = ',num(z[1]),'; *p* = ',pval(pv[1]),'\n1/3 uvnitř obou intervalů: *H*_{0} nezamítáme')),G,
+    H(lab[2]),T(paste0('Waldův ',ci_txt(wa[[2]][c('lo','hi')]),'\nWilsonův ',ci_txt(w[[2]][c('lo','hi')]))),T(paste0('skórový test: *z* = ',num(z[2]),'; *p* = ',pval(pv[2]),'\n1/3 mimo oba intervaly: *H*_{0} zamítáme')),G,
     H('Čeho si všimnout'),T('Čtyřnásobný počet pokusů zmenší\nšířku intervalu na polovinu.',c_gray),
     T('Wilsonův interval je mírně užší\na posunutý k 0,5.',c_gray)))
 }
@@ -94,13 +96,13 @@ page_u2 <- function() {
   text(1,a['p'],num(a['p'],3),pos=4,cex=.9); text(2,b['p'],num(b['p'],3),pos=4,cex=.9)
   heading('U2: dva podíly','podíl ± 1,96 × směrodatná chyba podílu')
   par(mar=c(4.6,4.8,4.6,1))
-  plot(NA,xlim=c(.5,2.5),ylim=c(-.1,.45),xaxt='n',bty='l',xlab='',ylab='Rozdíl podílů (s − bez)')
+  fl_minus_ticks(plot(NA,xlim=c(.5,2.5),ylim=c(-.1,.45),xaxt='n',bty='l',xlab='',ylab='Rozdíl podílů (s − bez)'))
   axis(1,at=1:2,labels=c('Waldův','Newcombův'))
   abline(h=0,lty=2,col=c_gray); ci_col(1,wd[c('lo','hi')],wd['d'],c_orange); ci_col(2,nc[c('lo','hi')],nc['d'],c_blue)
   text(1,wd['hi'],ci_txt(wd[c('lo','hi')]),pos=3,cex=.8,col=c_orange); text(2,nc['hi'],ci_txt(nc[c('lo','hi')]),pos=3,cex=.8,col=c_blue)
   heading('Rozdíl','95% intervaly; Newcombův uveden pro srovnání')
   panel(list(H('Odhad'),T(paste0('rozdíl ',num(wd['d'],3),'; směrodatná chyba ',num(wd['se'],4))),T(paste0('Waldův interval ',ci_txt(wd[c('lo','hi')]),'\nNewcombův interval ',ci_txt(nc[c('lo','hi')]))),G,
-    H('Test se společným podílem'),T(paste0('společný podíl ',num(te$p,3))),T(paste0('z = ',num(te$z),'; p = ',pval(te$pv))),T(paste0('chí-kvadrát = z² = ',num(te$z^2))),G,
+    H('Test se společným podílem'),T(paste0('společný podíl ',num(te$p,3))),T(paste0('*z* = ',num(te$z),'; *p* = ',pval(te$pv))),T(paste0('chí-kvadrát = *z*² = ',num(te$z^2))),G,
     H('Poměry (referenční: bez připomínky)'),T(paste0('poměr rizik ',num(rr),'; poměr šancí ',num(or))),G,
     H('Čeho si všimnout'),T('Oba intervaly leží nad nulou\na liší se jen o setiny.',c_gray),T('Poměr šancí není poměr rizik.',c_gray)))
 }
@@ -113,8 +115,8 @@ page_u3 <- function() {
   text(bp[1,],f,f,pos=3,cex=.9); text(bp[2,],e,num(e,1),pos=3,cex=.9,col=c_gray)
   legend('topright',c('pozorovaná četnost','očekávaná četnost'),fill=c(c_fill,'white'),border=c_ink,bty='n',cex=.9)
   heading('U3: ročníky ve výběru a na fakultě','očekávaná četnost = počet studentů × podíl ročníku na fakultě')
-  panel(list(H('Příspěvky (f − e)² / e'),T(paste(paste0(1:4,'. ročník: ',num((f-e)^2/e,3)),collapse='\n')),G,
-    H('Test dobré shody'),T(paste0('chí-kvadrát = ',num(chi),'; v = ',v)),T(paste0('p = ',pval(pv),'; kritická hodnota ',num(qchisq(.95,v)))),T('H0 nezamítáme'),G,
+  panel(list(H('Příspěvky (*f* − *e*)² / *e*'),T(paste(paste0(1:4,'. ročník: ',num((f-e)^2/e,3)),collapse='\n')),G,
+    H('Test dobré shody'),T(paste0('chí-kvadrát = ',num(chi),'; *v* = ',v)),T(paste0('*p* = ',pval(pv),'; kritická hodnota ',num(qchisq(.95,v)))),T('*H*_{0} nezamítáme'),G,
     H('Čeho si všimnout'),T('Nejvíc přispívají 1. a 3. ročník.',c_gray),T('Nezamítnutí neznamená, že výběr\nsložení fakulty přesně odpovídá.',c_gray)))
 }
 
@@ -131,7 +133,7 @@ page_u4 <- function() {
   legend('topleft',c(colnames(u4),'podíl z celého výběru'),fill=c(cols,NA),border=c(rep(c_ink,3),NA),lty=c(NA,NA,NA,2),bty='n',cex=.9)
   heading('U4: hlavní zdroj stresu podle ročníku','řádkové podíly; přerušovaně podíl z celého výběru 200 studentů')
   big <- order(-abs(sr))[1:4]; rc <- arrayInd(big,dim(sr))
-  panel(list(H('Test nezávislosti'),T(paste0('chí-kvadrát = ',num(chi),'; v = ',v)),T(paste0('p = ',pval(pv),'; Cramérovo V = ',num(V))),T('H0 zamítáme'),G,
+  panel(list(H('Test nezávislosti'),T(paste0('chí-kvadrát = ',num(chi),'; *v* = ',v)),T(paste0('*p* = ',pval(pv),'; Cramérovo *V* = ',num(V))),T('*H*_{0} zamítáme'),G,
     H('Největší standardizovaná rezidua'),T(paste(paste0(rownames(u4)[rc[,1]],' × ',colnames(u4)[rc[,2]],': ',num(sr[big])),collapse='\n')),G,
     H('Čeho si všimnout'),T('S ročníkem ubývá studia\na přibývá financí.',c_gray),T('Rezidua popisují vzorec;\nnejsou to samostatné testy.',c_gray)))
 }
@@ -145,15 +147,16 @@ page_u5 <- function() {
   text(bp,c(p1,p2),num(c(p1,p2),3),pos=3,cex=.9)
   heading('U5: tíž studenti dvakrát',paste0('všech ',n,' úplných dvojic'))
   bp <- barplot(c(up,down),col=c(c_orange,c_mute),border=c_ink,ylim=c(0,max(up,down)*1.25),ylab='Počet neshodných dvojic',names.arg=c('ne → ano','ano → ne'))
-  text(bp,c(up,down),c(up,down),pos=3,cex=.9); abline(h=nd/2,lty=2,col=c_gray); text(bp[2],nd/2,paste0('očekáváno při H0: ',num(nd/2,1)),pos=3,cex=.82,col=c_gray)
+  text(bp,c(up,down),c(up,down),pos=3,cex=.9); abline(h=nd/2,lty=2,col=c_gray); fl_text(bp[2],nd/2,paste0('očekáváno při *H*_{0}: ',num(nd/2,1)),pos=3,cex=.82,col=c_gray)
   heading('Neshodné dvojice',paste0('shodných dvojic je ',n-nd,' a do testu nevstupují'))
   panel(list(H('Odhad'),T(paste0('podíl před ',num(p1,3),', po ',num(p2,3))),T(paste0('rozdíl (',up,' − ',down,') / ',n,' = ',num(p2-p1,3))),G,
-    H('McNemarův test'),T(paste0('přesně (binomicky): p = ',pval(pv))),T(paste0('přibližně: chí-kvadrát = ',num(chi),';\np = ',pval(pchisq(chi,1,lower.tail=FALSE)))),T('H0 zamítáme'),G,
+    H('McNemarův test'),T(paste0('přesně (binomicky): *p* = ',pval(pv))),T(paste0('přibližně: chí-kvadrát = ',num(chi),';\n*p* = ',pval(pchisq(chi,1,lower.tail=FALSE)))),T('*H*_{0} zamítáme'),G,
     H('Čeho si všimnout'),T('O testu rozhoduje jen 19 neshodných\ndvojic; rozdíl podílů se vztahuje\nke všem 80 dvojicím.',c_gray),
     T('Bez kontrolní skupiny nelze změnu\npřipsat zkouškovému období.',c_gray)))
 }
 
 cairo_pdf(out_file,width=13.33,height=7.5,onefile=TRUE,family='Arial')
+fl_check_font()
 page_u1(); page_u2(); page_u3(); page_u4(); page_u5()
 invisible(dev.off())
 options(old_options)
