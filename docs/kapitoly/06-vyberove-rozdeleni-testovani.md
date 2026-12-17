@@ -341,6 +341,24 @@ hlasem Adam ke snímkům 1–31, se 31 značkami kapitol; její identitu
 a technické kontroly eviduje manifest a průvodní dokument. MP3 se
 necommituje. Rozsah učiva kapitoly se nemění.
 
+<a id="prezentace-06"></a>
+
+**Aktualizace prezentace 2026-12-17:** prezentace v
+[presentations/kapitola_06/](../../presentations/kapitola_06/) byla sladěna s aktuálním textem kapitoly
+(jazykové úpravy podle R76, značení μ<sub>čeká</sub> a μ<sub>nečeká</sub> na snímku 19). Má 38 slidů: přehled
+obsahu, šest částí výkladu s oddělovacími slidy (23 výkladových slidů) a procvičování (32–38) s úlohami bez
+Excelu a závěrečným slidem k sešitu. Grafy jsou obrázky kapitoly vykreslené ve velikosti slidu skriptem
+`scripts/kapitola_06-prezentace-grafy.R` podle [R98](../rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu).
+Poznámky jsou heslovité v PPTX a podrobné v [DOCX](../../presentations/kapitola_06/kapitola_06_poznamky.docx).
+[Sešit cvičení](../../presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_cviceni.xlsx)
+(listy U1_cislice, U2_prumer, U3_binom_test a U4_z_test; adaptace úloh z Howella a vlastní model U4) sestavuje
+nově `scripts/kapitola_06-prezentace-cviceni.py`; doprovází výuku a nenahrazuje
+[datový sešit kapitoly](../../data/kapitola_06.xlsx). Scénář ke snímkům 1–31 je převeden na značky snímků a čtení
+čísel podle [R97](../rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni); místní nahrávka
+z 2026-11-02 patří k předchozí verzi scénáře a nová syntéza neproběhla. Rozsah kapitoly se nemění; postup
+a kontroly jsou v [autorské historii](../../quarto/README.md#prezentace-kapitoly-06). Soulad tohoto doplnění
+s prezentací zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
 ### Doprovodný formát pro AI tutora
 
 Od 2026-11-02 je tato kapitola zahrnuta do [exportu podkladů AI tutora](../PROVOZ.md#export-ai-tutora).

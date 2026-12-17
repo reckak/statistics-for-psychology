@@ -1,684 +1,909 @@
 {
-  "date": "2026-11-02",
+  "date": "2026-12-17",
   "script": "presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt",
-  "script_sha256": "c24a05283850e368cbdb4b1ab3e373fbceae57f8c5bc299d2a36b93c1f2ea45c",
-  "word_count": 5714,
-  "character_count": 40334,
+  "script_sha256": "41533fdbc54f758de69a7ecf29ddd95ee74a78f9975233ca0f0699d0ec7644b1",
+  "synthesis_input_sha256": "27341367086ffe0272a8960c3e970a54d1c6a96c81358965db04212947987b52",
+  "encoding": "UTF-8",
+  "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
+  "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
+  "word_count": 5331,
+  "character_count": 39830,
+  "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
+  "scope": {
+    "included_slides": [
+      1,
+      31
+    ],
+    "excluded_slides": [
+      32,
+      38
+    ],
+    "exclusions": "Závěrečné procvičování (úlohy na snímcích 32–37 a práce v Excelu na snímku 38) a jeho řešení, otázky k zamyšlení a organizační pokyny."
+  },
+  "estimated_duration_minutes_at_105_to_125_wpm": [
+    43,
+    51
+  ],
   "sources": [
     {
       "path": "presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani.pptx",
-      "sha256": "664b7d7026dde1ec1653d9c41c4aaace38a43d4666510b6e2286750f011d4003"
+      "sha256": "936ef2b2b82e9eb01e594261ba65db3587df878e0faf5d4ab82e7621cae82133"
+    },
+    {
+      "path": "presentations/kapitola_06/kapitola_06_poznamky.docx",
+      "sha256": "1ce39124e4cbe4ee8774e072acc75496d102b93dd7718242c170bf5105f02287"
     },
     {
       "path": "quarto/kapitola_06.qmd",
-      "sha256": "05d88cbb99af447e48f0c48c55ba3c04a90891c7a241da05a67664b3c6180a09"
+      "sha256": "eb47c864b015e977ac65c64295c81642d2eb9dcc15dd4c5714ef37a927c164d3"
     },
     {
-      "path": "docs/TEXT2SPEECH.md",
-      "sha256": "5f13df1defb56b4433c7266df1ac92aca05c085e320275f4338f1d9a9cbd6eaf"
+      "path": "scripts/kapitola_06.R",
+      "sha256": "9a053514b64765e2c39101aa8058f0a24310b820b01444524900ea403dd70dfb"
     },
     {
-      "path": "docs/SLOVNIK.md",
-      "sha256": "2c10b7f6c3e0d2e4d1e45a3999b9e55dd7efa5139f91873cfeefad0fd5cf36b0"
+      "path": "scripts/kapitola_06-prezentace-grafy.R",
+      "sha256": "c66344a0b674ed20e607cddb3ac8c8542304a27d7e755cbda012b5f4c28297f2"
     }
   ],
   "slides": [
     {
       "number": 1,
       "title": "Výběrové rozdělení a testování hypotéz",
-      "announcement": "Snímek jedna.",
-      "word_count": 132
+      "marker": "[Snímek 1: Výběrové rozdělení a testování hypotéz]",
+      "start_character": 0,
+      "end_character": 904,
+      "word_count": 124
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
-      "announcement": "Snímek dva.",
-      "word_count": 84
+      "marker": "[Snímek 2: Obsah přednášky]",
+      "start_character": 904,
+      "end_character": 1510,
+      "word_count": 84,
+      "kind": "overview"
     },
     {
       "number": 3,
       "title": "Výběrové rozdělení: jak kolísají výsledky výběrů",
-      "announcement": "Snímek tři.",
-      "word_count": 24
+      "marker": "[Snímek 3: Výběrové rozdělení: jak kolísají výsledky výběrů]",
+      "start_character": 1510,
+      "end_character": 1688,
+      "word_count": 24,
+      "kind": "section"
     },
     {
       "number": 4,
       "title": "Rozdíl necelých sedmi sekund",
-      "announcement": "Snímek čtyři.",
-      "word_count": 196
+      "marker": "[Snímek 4: Rozdíl necelých sedmi sekund]",
+      "start_character": 1688,
+      "end_character": 3079,
+      "word_count": 181
     },
     {
       "number": 5,
       "title": "Počet správných tipů jako statistika",
-      "announcement": "Snímek pět.",
-      "word_count": 215
+      "marker": "[Snímek 5: Počet správných tipů jako statistika]",
+      "start_character": 3079,
+      "end_character": 4627,
+      "word_count": 206,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: podil-rozdeleni"
+      ]
     },
     {
       "number": 6,
       "title": "Všech devět výběrů",
-      "announcement": "Snímek šest.",
-      "word_count": 263
+      "marker": "[Snímek 6: Všech devět výběrů]",
+      "start_character": 4627,
+      "end_character": 6385,
+      "word_count": 238,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: devet-vyberu"
+      ]
     },
     {
       "number": 7,
       "title": "Tři rozdělení, tři významy jedné hodnoty",
-      "announcement": "Snímek sedm.",
-      "word_count": 170
+      "marker": "[Snímek 7: Tři rozdělení, tři významy jedné hodnoty]",
+      "start_character": 6385,
+      "end_character": 7515,
+      "word_count": 164,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: tri-urovne"
+      ]
     },
     {
       "number": 8,
       "title": "Velikost výběru a počet opakování",
-      "announcement": "Snímek osm.",
-      "word_count": 196
+      "marker": "[Snímek 8: Velikost výběru a počet opakování]",
+      "start_character": 7515,
+      "end_character": 8808,
+      "word_count": 181,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: prumery-simulace"
+      ]
     },
     {
       "number": 9,
       "title": "Směrodatná chyba a zákon velkých čísel",
-      "announcement": "Snímek devět.",
-      "word_count": 27
+      "marker": "[Snímek 9: Směrodatná chyba a zákon velkých čísel]",
+      "start_character": 8808,
+      "end_character": 9004,
+      "word_count": 28,
+      "kind": "section"
     },
     {
       "number": 10,
       "title": "Směrodatná chyba průměru",
-      "announcement": "Snímek deset.",
-      "word_count": 269
+      "marker": "[Snímek 10: Směrodatná chyba průměru]",
+      "start_character": 9004,
+      "end_character": 10813,
+      "word_count": 253,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: smerodatna-chyba"
+      ]
     },
     {
       "number": 11,
       "title": "Zákon velkých čísel",
-      "announcement": "Snímek jedenáct.",
-      "word_count": 176
+      "marker": "[Snímek 11: Zákon velkých čísel]",
+      "start_character": 10813,
+      "end_character": 12065,
+      "word_count": 171
     },
     {
       "number": 12,
       "title": "Pět pojmů, které se pletou",
-      "announcement": "Snímek dvanáct.",
-      "word_count": 176
+      "marker": "[Snímek 12: Pět pojmů, které se pletou]",
+      "start_character": 12065,
+      "end_character": 13317,
+      "word_count": 166
     },
     {
       "number": 13,
       "title": "Centrální limitní věta a pravděpodobnost průměru",
-      "announcement": "Snímek třináct.",
-      "word_count": 27
+      "marker": "[Snímek 13: Centrální limitní věta a pravděpodobnost průměru]",
+      "start_character": 13317,
+      "end_character": 13521,
+      "word_count": 27,
+      "kind": "section"
     },
     {
       "number": 14,
       "title": "Šířka a tvar se mění současně",
-      "announcement": "Snímek čtrnáct.",
-      "word_count": 224
+      "marker": "[Snímek 14: Šířka a tvar se mění současně]",
+      "start_character": 13521,
+      "end_character": 14979,
+      "word_count": 213,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: zvc-clv"
+      ]
     },
     {
       "number": 15,
       "title": "Co centrální limitní věta říká",
-      "announcement": "Snímek patnáct.",
-      "word_count": 208
+      "marker": "[Snímek 15: Co centrální limitní věta říká]",
+      "start_character": 14979,
+      "end_character": 16530,
+      "word_count": 205
     },
     {
       "number": 16,
       "title": "Průměr sta řidičů: řešený výpočet",
-      "announcement": "Snímek šestnáct.",
-      "word_count": 318
+      "marker": "[Snímek 16: Průměr sta řidičů: řešený výpočet]",
+      "start_character": 16530,
+      "end_character": 18641,
+      "word_count": 268,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: plocha-prumeru"
+      ]
     },
     {
       "number": 17,
       "title": "Rozdíl dvou průměrů jako statistika",
-      "announcement": "Snímek sedmnáct.",
-      "word_count": 200
+      "marker": "[Snímek 17: Rozdíl dvou průměrů jako statistika]",
+      "start_character": 18641,
+      "end_character": 20065,
+      "word_count": 185,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: rozdil-prumeru"
+      ]
     },
     {
       "number": 18,
       "title": "Princip testu: hypotézy, p-hodnota a rozhodnutí",
-      "announcement": "Snímek osmnáct.",
-      "word_count": 31
+      "marker": "[Snímek 18: Princip testu: hypotézy, p-hodnota a rozhodnutí]",
+      "start_character": 20065,
+      "end_character": 20285,
+      "word_count": 33,
+      "kind": "section"
     },
     {
       "number": 19,
       "title": "Výzkumná a statistická hypotéza",
-      "announcement": "Snímek devatenáct.",
+      "marker": "[Snímek 19: Výzkumná a statistická hypotéza]",
+      "start_character": 20285,
+      "end_character": 21726,
       "word_count": 202
     },
     {
       "number": 20,
       "title": "Směr testu a extrémnější výsledky",
-      "announcement": "Snímek dvacet.",
-      "word_count": 227
+      "marker": "[Snímek 20: Směr testu a extrémnější výsledky]",
+      "start_character": 21726,
+      "end_character": 23379,
+      "word_count": 222,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: extremnejsi"
+      ]
     },
     {
       "number": 21,
       "title": "Jak neobvyklý je náš výsledek: p-hodnota",
-      "announcement": "Snímek dvacet jedna.",
-      "word_count": 253
+      "marker": "[Snímek 21: Jak neobvyklý je náš výsledek: p-hodnota]",
+      "start_character": 23379,
+      "end_character": 25128,
+      "word_count": 225,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: p-hodnota"
+      ]
     },
     {
       "number": 22,
       "title": "Hladina významnosti a kritický obor",
-      "announcement": "Snímek dvacet dva.",
-      "word_count": 226
+      "marker": "[Snímek 22: Hladina významnosti a kritický obor]",
+      "start_character": 25128,
+      "end_character": 26782,
+      "word_count": 205
     },
     {
       "number": 23,
       "title": "Rozhodnutí testu a věcná interpretace",
-      "announcement": "Snímek dvacet tři.",
-      "word_count": 174
+      "marker": "[Snímek 23: Rozhodnutí testu a věcná interpretace]",
+      "start_character": 26782,
+      "end_character": 28088,
+      "word_count": 170
     },
     {
       "number": 24,
       "title": "Chyby rozhodnutí a statistická síla",
-      "announcement": "Snímek dvacet čtyři.",
-      "word_count": 32
+      "marker": "[Snímek 24: Chyby rozhodnutí a statistická síla]",
+      "start_character": 28088,
+      "end_character": 28304,
+      "word_count": 32,
+      "kind": "section"
     },
     {
       "number": 25,
       "title": "Chyba I. a II. druhu",
-      "announcement": "Snímek dvacet pět.",
+      "marker": "[Snímek 25: Chyba I. a II. druhu]",
+      "start_character": 28304,
+      "end_character": 29573,
       "word_count": 175
     },
     {
       "number": 26,
       "title": "Statistická síla pro konkrétní alternativy",
-      "announcement": "Snímek dvacet šest.",
-      "word_count": 255
+      "marker": "[Snímek 26: Statistická síla pro konkrétní alternativy]",
+      "start_character": 29573,
+      "end_character": 31352,
+      "word_count": 237,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: sila"
+      ]
     },
     {
       "number": 27,
       "title": "Když nulovou hypotézu nezamítneme",
-      "announcement": "Snímek dvacet sedm.",
-      "word_count": 158
+      "marker": "[Snímek 27: Když nulovou hypotézu nezamítneme]",
+      "start_character": 31352,
+      "end_character": 32448,
+      "word_count": 148
     },
     {
       "number": 28,
       "title": "Co výsledek znamená a meze testování",
-      "announcement": "Snímek dvacet osm.",
-      "word_count": 31
+      "marker": "[Snímek 28: Co výsledek znamená a meze testování]",
+      "start_character": 32448,
+      "end_character": 32683,
+      "word_count": 31,
+      "kind": "section"
     },
     {
       "number": 29,
       "title": "Statistická významnost není velikost účinku",
-      "announcement": "Snímek dvacet devět.",
-      "word_count": 245
+      "marker": "[Snímek 29: Statistická významnost není velikost účinku]",
+      "start_character": 32683,
+      "end_character": 34467,
+      "word_count": 237,
+      "graph": [
+        "scripts/kapitola_06-prezentace-grafy.R: stejny-rozdil"
+      ]
     },
     {
       "number": 30,
       "title": "Stejné kroky, jiná statistika",
-      "announcement": "Snímek třicet.",
-      "word_count": 456
+      "marker": "[Snímek 30: Stejné kroky, jiná statistika]",
+      "start_character": 34467,
+      "end_character": 37795,
+      "word_count": 433
     },
     {
       "number": 31,
       "title": "Meze testování a poctivé zacházení s testy",
-      "announcement": "Snímek třicet jedna.",
-      "word_count": 272
+      "marker": "[Snímek 31: Meze testování a poctivé zacházení s testy]",
+      "start_character": 37795,
+      "end_character": 39830,
+      "word_count": 263
     }
   ],
-  "excluded_slides": [
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38
-  ],
-  "pronunciation_stems": {
-    "statisti": "statysty",
-    "alternati": "alternaty",
-    "standardi": "standardy",
-    "systemati": "systematy",
-    "automati": "automaty",
-    "prakti": "prakty",
-    "kriti": "krity",
-    "diskré": "dyskré",
-    "poziti": "pozity",
-    "negati": "negaty",
-    "medián": "medyán",
-    "kvantil": "kvantyl",
-    "relati": "relaty",
-    "problemati": "problematy",
-    "tip": "typ",
-    "studiích": "studyjích",
-    "studii": "studyji",
-    "studie": "studyje",
-    "screening": "skrínyng",
-    "howell": "hauel",
-    "studi": "studyj (forms recorded separately)"
+  "intended_synthesis": {
+    "status": "not_synthesized",
+    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md (pro pokračování dosavadní nahrávky Creative Claw, speech/heygen-voice-1, hlas Adam, čeština, rychlost 1); nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
   },
-  "pronunciation_replacements_applied": {
-    "statisti": {
-      "replacement_stem": "statysty",
-      "original_forms": {
-        "statistickou": 3,
-        "statistika": 4,
-        "statistiky": 2,
-        "statistiku": 3,
-        "Statistikou": 1,
-        "statistické": 1,
-        "statisticky": 2,
-        "statistická": 1,
-        "Statistická": 2,
-        "statistikou": 1
-      }
+  "pronunciation_dictionary": [
+    {
+      "term": "statistika, statistický, statisticky",
+      "spoken": "statystyka, statystycký, statystycky a tvary",
+      "origin": "Tvrdé ti podle R53; převzato ze scénáře 2026-11-02.",
+      "text_check": "applied"
     },
-    "alternati": {
-      "replacement_stem": "alternaty",
-      "original_forms": {
-        "Alternativní": 3,
-        "alternativní": 1,
-        "alternativa": 4,
-        "alternativě": 2,
-        "alternativu": 1
-      }
+    {
+      "term": "alternativní, alternativa",
+      "spoken": "alternatyvní, alternatyva a tvary",
+      "origin": "Tvrdé ti; koncovka ní zůstává měkká; převzato.",
+      "text_check": "applied"
     },
-    "standardi": {
-      "replacement_stem": "standardy",
-      "original_forms": {
-        "standardizované": 3,
-        "standardizovaného": 1
-      }
+    {
+      "term": "standardizovaný",
+      "spoken": "standardyzovaný a tvary",
+      "origin": "Tvrdé di; převzato.",
+      "text_check": "applied"
     },
-    "systemati": {
-      "replacement_stem": "systematy",
-      "original_forms": {
-        "systematicky": 1,
-        "Systematické": 1
-      }
+    {
+      "term": "systematický, systematicky",
+      "spoken": "systematycký, systematycky a tvary",
+      "origin": "Tvrdé ti; převzato.",
+      "text_check": "applied"
     },
-    "automati": {
-      "replacement_stem": "automaty",
-      "original_forms": {
-        "automaticky": 3
-      }
+    {
+      "term": "automaticky, praktický, kritický, problematický",
+      "spoken": "automatycky, praktycký, kritycký, problematycký a tvary",
+      "origin": "Tvrdé ti; převzato.",
+      "text_check": "applied"
     },
-    "prakti": {
-      "replacement_stem": "prakty",
-      "original_forms": {
-        "Praktická": 1,
-        "praktický": 1
-      }
+    {
+      "term": "relativní, pozitivní, negativní",
+      "spoken": "relatyvní, pozityvní, negatyvní a tvary",
+      "origin": "Tvrdé ti; koncovky zůstávají měkké; převzato.",
+      "text_check": "applied"
     },
-    "kriti": {
-      "replacement_stem": "krity",
-      "original_forms": {
-        "kritickým": 1,
-        "kritické": 1,
-        "kritický": 2,
-        "kritickém": 1,
-        "Kritický": 1,
-        "Kritická": 1,
-        "kritického": 1
-      }
+    {
+      "term": "medián",
+      "spoken": "medyán",
+      "origin": "Tvrdé di; převzato.",
+      "text_check": "applied"
     },
-    "poziti": {
-      "replacement_stem": "pozity",
-      "original_forms": {
-        "pozitivnímu": 1
-      }
+    {
+      "term": "kvantil",
+      "spoken": "kvantyl a tvary",
+      "origin": "Závazný požadavek autora podle TEXT2SPEECH.md.",
+      "text_check": "applied"
     },
-    "negati": {
-      "replacement_stem": "negaty",
-      "original_forms": {
-        "negativnímu": 1
-      }
+    {
+      "term": "studie",
+      "spoken": "studyje, studyji, studyjích",
+      "origin": "Tvrdé di s vyjádřením přechodu mezi samohláskami; převzato.",
+      "text_check": "applied"
     },
-    "medián": {
-      "replacement_stem": "medyán",
-      "original_forms": {
-        "medián": 1
-      }
+    {
+      "term": "tipování, tipoval, tipů",
+      "spoken": "typování, typoval, typů",
+      "origin": "Účelový přepis tvrdého ti; převzato.",
+      "text_check": "applied"
     },
-    "relati": {
-      "replacement_stem": "relaty",
-      "original_forms": {
-        "relativní": 2
-      }
+    {
+      "term": "screening",
+      "spoken": "skrínyng a tvary",
+      "origin": "Účelový český zápis anglického výrazu; převzato.",
+      "text_check": "applied"
     },
-    "problemati": {
-      "replacement_stem": "problematy",
-      "original_forms": {
-        "problematické": 1
-      }
+    {
+      "term": "Howellovy",
+      "spoken": "Hauelovy",
+      "origin": "Výslovnostní zápis příjmení; převzato.",
+      "text_check": "applied"
     },
-    "tip": {
-      "replacement_stem": "typ",
-      "original_forms": {
-        "tipoval": 2,
-        "tipů": 1,
-        "tipování": 2
-      }
+    {
+      "term": "p-hodnota, z-skór, z-test, t-test",
+      "spoken": "pé+U+200B+hodnota, zed+U+200B+skór, zed+U+200B+test, té+U+200B+test a tvary",
+      "origin": "TEXT2SPEECH.md: spojovník uvnitř mluveného celku nahrazen U+200B.",
+      "text_check": "applied"
     },
-    "studiích": {
-      "replacement_stem": "studyjích",
-      "original_forms": {
-        "studiích": 1
-      }
+    {
+      "term": "NORM.DIST, NORM.S.DIST",
+      "spoken": "norm+U+200B+tečka+U+200B+dyst, norm+U+200B+tečka+U+200B+es+U+200B+tečka+U+200B+dyst",
+      "origin": "TEXT2SPEECH.md (názvy funkcí Excelu).",
+      "text_check": "applied"
     },
-    "studii": {
-      "replacement_stem": "studyji",
-      "original_forms": {
-        "studii": 2
-      }
+    {
+      "term": "H₀, H₁, μ_čeká, μ_nečeká",
+      "spoken": "há s indexem nula, há s indexem jedna, mí s indexem čeká, mí s indexem nečeká",
+      "origin": "Mluvené názvy značek a indexů; indexy podle snímku 19.",
+      "text_check": "applied"
     },
-    "studie": {
-      "replacement_stem": "studyje",
-      "original_forms": {
-        "studie": 14
-      }
+    {
+      "term": "μ, σ, σ_m, s_m, π, α, β, m, n, s, p",
+      "spoken": "mí, sigma, sigma s indexem em, es s indexem em, pí, alfa, beta, em, en, es, pé",
+      "origin": "Mluvené názvy písmen; převzato.",
+      "text_check": "applied"
     },
-    "screening": {
-      "replacement_stem": "skrínyng",
-      "original_forms": {
-        "screeningu": 2
-      }
-    },
-    "howell": {
-      "replacement_stem": "hauel",
-      "original_forms": {
-        "Howellovy": 1
-      }
+    {
+      "term": "víceslovná a desetinná čísla",
+      "spoken": "například dvě+U+200B+stě, třicet+U+200B+pět, deset+U+200B+tisíc, čtyřem+U+200B+stům+U+200B+devadesáti+U+200B+sedmi, šest+U+200B+celých+U+200B+osm+U+200B+osm, nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+jedna+U+200B+dva, minus jedna+U+200B+celá+U+200B+devět+U+200B+šest",
+      "origin": "R97 (dohoda autora 2026-12-17): desetinná místa po číslicích, slova jednoho čísla spojená U+200B, minus samostatně.",
+      "text_check": "applied"
     }
+  ],
+  "remaining_di_ti_ni_words_reviewed": [
+    "alternatyvní",
+    "ani",
+    "centrální",
+    "chování",
+    "chrání",
+    "deseti",
+    "desetitisíc",
+    "desetitisících",
+    "desettisíc",
+    "devíti",
+    "devítina",
+    "devítiny",
+    "dolní",
+    "dolních",
+    "dvaceti",
+    "dvacetidevíti",
+    "dvacetipěti",
+    "dvoutisícpětiset",
+    "dělení",
+    "důležitosti",
+    "důležitostí",
+    "extrémní",
+    "extrémních",
+    "extrémního",
+    "formální",
+    "hladina",
+    "hladinou",
+    "hladinu",
+    "hladiny",
+    "hladině",
+    "hodinami",
+    "horní",
+    "hranice",
+    "hranicemi",
+    "hranici",
+    "hranicí",
+    "hraniční",
+    "ilustračního",
+    "informační",
+    "jediné",
+    "jediného",
+    "jedniček",
+    "jedničku",
+    "jedním",
+    "kolísání",
+    "konkrétní",
+    "konkrétního",
+    "konkrétním",
+    "konkrétnímu",
+    "krajní",
+    "kurzivním",
+    "lidí",
+    "limitní",
+    "losování",
+    "možnosti",
+    "možností",
+    "měnil",
+    "mění",
+    "měníme",
+    "měření",
+    "nahradili",
+    "negatyvnímu",
+    "nejnižší",
+    "nemění",
+    "není",
+    "neodstraní",
+    "neplatí",
+    "nepravdivé",
+    "nezamítnutí",
+    "nezávislosti",
+    "nich",
+    "nichž",
+    "nikdo",
+    "nikoli",
+    "nimi",
+    "nižší",
+    "normální",
+    "normálního",
+    "normálním",
+    "normálnímu",
+    "nyní",
+    "ní",
+    "nízkou",
+    "oblasti",
+    "oblastí",
+    "obrácení",
+    "odečtení",
+    "odhalení",
+    "odlišení",
+    "odmocnina",
+    "odmocninou",
+    "odmocninu",
+    "odpovídání",
+    "odpovědi",
+    "odpovědí",
+    "odstranili",
+    "odvození",
+    "opakování",
+    "opakováních",
+    "osmdesáti",
+    "ostatní",
+    "ověřování",
+    "označení",
+    "parkování",
+    "platil",
+    "platila",
+    "platí",
+    "podíl",
+    "podílem",
+    "podílu",
+    "podíly",
+    "podílů",
+    "populační",
+    "populačních",
+    "populačního",
+    "populačním",
+    "populačnímu",
+    "porovnání",
+    "porušení",
+    "poslední",
+    "posoudili",
+    "posoudit",
+    "pozityvnímu",
+    "pozornosti",
+    "pozorování",
+    "pozorováním",
+    "pořídíme",
+    "pravdivé",
+    "pravděpodobnosti",
+    "pravděpodobností",
+    "procvičování",
+    "procvičováním",
+    "prostřední",
+    "prostředních",
+    "provedení",
+    "první",
+    "prvního",
+    "pěti",
+    "pětina",
+    "pětiprocentní",
+    "pětičlenných",
+    "přehrávání",
+    "přiblížení",
+    "připouští",
+    "přiřazeni",
+    "přiřazení",
+    "příležitostí",
+    "přírodní",
+    "původní",
+    "původními",
+    "referenční",
+    "relatyvní",
+    "rovnosti",
+    "rozdíl",
+    "rozdílu",
+    "rozdíly",
+    "rozdílů",
+    "rozdělení",
+    "rozdělením",
+    "rozhodnutí",
+    "sedmdesátijednom",
+    "sedmdesátipěti",
+    "sečtením",
+    "snímek",
+    "snímku",
+    "snímky",
+    "spojením",
+    "spolehlivosti",
+    "spustíme",
+    "srovnání",
+    "střední",
+    "střídání",
+    "střídáním",
+    "testování",
+    "ti",
+    "totiž",
+    "trojúhelníkem",
+    "tvrdí",
+    "tvrzení",
+    "typování",
+    "tím",
+    "tímto",
+    "třetiny",
+    "třetí",
+    "třetího",
+    "třetím",
+    "třiceti",
+    "třicetidvou",
+    "třicetiosmi",
+    "třicetipěti",
+    "třicetičlenných",
+    "umožnil",
+    "upozornit",
+    "upozorníme",
+    "určení",
+    "uspořádání",
+    "uvnitř",
+    "uvádíme",
+    "učebnice",
+    "velikosti",
+    "velikostí",
+    "vlastní",
+    "vracením",
+    "vrátí",
+    "vrátíme",
+    "vystihuje",
+    "vysvětlení",
+    "vznikají",
+    "vznikl",
+    "vznikne",
+    "vzniknout",
+    "vzniká",
+    "výzkumníci",
+    "významnosti",
+    "zachycení",
+    "zachytit",
+    "zamítnutí",
+    "zamítnutím",
+    "zaměnit",
+    "zatímco",
+    "zešikmení",
+    "zešikmením",
+    "zjištění",
+    "zkreslení",
+    "zkrátíme",
+    "zmenšení",
+    "změnily",
+    "zní",
+    "zobecnění",
+    "zpřesní",
+    "zvláštním",
+    "zákonitost",
+    "četnosti",
+    "činil",
+    "čtyřemstůmdevadesátisedmi",
+    "čtyřicetičtyř",
+    "části",
+    "řidiče",
+    "řidiči",
+    "řidičích",
+    "řidičů"
+  ],
+  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například řidiči, hodina, hladina, tisíc, podíl, třetí, ani, nikoli) a měkké koncovky přejatých slov (normální, centrální, limitní, konkrétní, informační, alternatyvní). Slova se skupinou sh/sch ve scénáři nejsou. Poslechové ověření neproběhlo.",
+  "numeric_verification": {
+    "method": "Python 3 (math, statistics.NormalDist, scipy.stats.gamma), nezávislý přepočet hodnot ve výkladu přímo v build_scenar.py (ignorovaná složka tmp/). Výsledky simulací (6,77; 2,74; 1,51; 34, 73 a 95 %; 2,3, 3,6, 0,5, 2,4 a 2,2 %; 0,02 s; 497 zamítnutí; výběr s průměrem 36,5 s) převzaty z kapitoly 6 a skriptu scripts/kapitola_06-prezentace-grafy.R; simulace se znovu nespouštěla.",
+    "values": {
+      "rozdil_studie": 6.88,
+      "sigma_tri_doby": 12.25,
+      "soucet_devet_prumeru": 315.0,
+      "se_devet_prumeru": 8.66,
+      "se_podilu_20_80": [
+        0.097,
+        0.048
+      ],
+      "se_25_100_400": [
+        3.0,
+        1.5,
+        0.75
+      ],
+      "se_odhad_studie": 1.46,
+      "prumer_nad_38_vlevo_vpravo": [
+        0.9772,
+        0.0228,
+        44
+      ],
+      "ridic_nad_38_gama": 0.37,
+      "meze_95_prumeru": [
+        32.06,
+        37.94
+      ],
+      "se_rozdilu": 2.12,
+      "rozdil_3s": [
+        1.41,
+        0.0786,
+        0.157
+      ],
+      "smer_4s": [
+        0.059,
+        0.03,
+        0.97
+      ],
+      "parkovani_z_p": [
+        3.24,
+        0.0006,
+        0.0012,
+        833
+      ],
+      "kriticke_hodnoty": [
+        1.96,
+        4.16
+      ],
+      "sila_3_5_8": [
+        0.29,
+        0.65,
+        0.96
+      ],
+      "sila_3_n400": 0.81,
+      "smysleny_2_9": [
+        1.37,
+        0.17
+      ],
+      "stejny_rozdil_1_bod": [
+        0.62,
+        0.2,
+        true
+      ],
+      "binom_10_9_8": [
+        0.014,
+        0.041,
+        0.102
+      ],
+      "z_test_spanek": [
+        -2.0,
+        0.023,
+        1.645,
+        46.71
+      ],
+      "dvacet_testu": 0.64
+    },
+    "result": "Bez rozdílu."
   },
   "checks": {
-    "ordered_slide_coverage": true,
-    "spoken_text_scan": true,
-    "original_risky_stems_absent": true,
-    "numeric_checks": {
-      "difference_study": 6.880000000000003,
-      "sd_population_three": 12.24744871391589,
-      "se_nine_means": 8.660254037844387,
-      "se_proportion_20": 0.09682458365518543,
-      "se_proportion_80": 0.04841229182759271,
-      "se_25": 3.0,
-      "se_100": 1.5,
-      "se_400": 0.75,
-      "sample_mean_tail": 0.022750131948179216,
-      "central_95_low": 32.06,
-      "central_95_high": 37.94,
-      "se_difference": 2.1213203435596424,
-      "difference_tail_3": 0.1572992070502851,
-      "direction_two_tails_4": 0.05934643879191985,
-      "direction_right_4": 0.029673219395959925,
-      "direction_left_4": 0.9703267806040401,
-      "park_z": 3.243263103042298,
-      "park_p": 0.0011816903385332652,
-      "critical_difference": 4.157787873376899,
-      "power_3": 0.29298893644798746,
-      "power_5": 0.654345791737225,
-      "power_8": 0.9649506401874381,
-      "power_3_n400": 0.8074304194325572,
-      "p_difference_2_9": 0.1716023907017857,
-      "p_small_study": 0.6170750774519739,
-      "p_large_study": 5.733031437583891e-07,
-      "binom_10": 0.01386441694376117,
-      "binom_9": 0.04092516770651855,
-      "binom_8": 0.10181185692272265,
-      "z_test_p": 0.022750131948179216,
-      "z_test_critical": 46.71,
-      "family_error_20": 0.6415140775914581
+    "markers_once_in_order": true,
+    "markers_in_synthesis_input": 0,
+    "digits_found": [],
+    "math_or_markup_symbols_found": [],
+    "greek_letters_found": [],
+    "urls_found": [],
+    "abbreviations_found": [],
+    "standalone_letters_found": [],
+    "risky_original_forms_found": [],
+    "tip_forms_found": [],
+    "fraction_words_found": [],
+    "half_or_quarter_number_words_found": [],
+    "normal_space_inside_numbers_found": [],
+    "sh_sch_without_zwsp_found": [],
+    "zwsp_count": 435,
+    "zwsp_tokens": {
+      "Deset+U+200B+tisíc": 1,
+      "Dvacet+U+200B+pět": 1,
+      "Pé+U+200B+hodnota": 6,
+      "Pé+U+200B+hodnotu": 1,
+      "Pé+U+200B+hodnoty": 1,
+      "Pé+U+200B+hodnotě": 1,
+      "Zed+U+200B+skór": 1,
+      "deseti+U+200B+tisíc": 2,
+      "deseti+U+200B+tisících": 1,
+      "deset+U+200B+tisíc": 1,
+      "devadesát+U+200B+pět": 2,
+      "devadesát+U+200B+šest": 1,
+      "dvaceti+U+200B+devíti": 2,
+      "dvaceti+U+200B+pěti": 4,
+      "dvacet+U+200B+sedm+U+200B+celých+U+200B+pět": 1,
+      "dvanáct+U+200B+celých+U+200B+dva+U+200B+pět": 1,
+      "dvou+U+200B+tisíc+U+200B+pěti+U+200B+set": 1,
+      "dvě+U+200B+celé+U+200B+devět": 1,
+      "dvě+U+200B+celé+U+200B+dva": 1,
+      "dvě+U+200B+celé+U+200B+jedna+U+200B+dva": 4,
+      "dvě+U+200B+celé+U+200B+pět": 1,
+      "dvě+U+200B+celé+U+200B+sedm+U+200B+čtyři": 2,
+      "dvě+U+200B+celé+U+200B+tři": 2,
+      "dvě+U+200B+celé+U+200B+čtyři": 1,
+      "dvě+U+200B+stě": 1,
+      "jedna+U+200B+celá+U+200B+devět+U+200B+šest": 3,
+      "jedna+U+200B+celá+U+200B+pět": 9,
+      "jedna+U+200B+celá+U+200B+pět+U+200B+jedna": 1,
+      "jedna+U+200B+celá+U+200B+tři+U+200B+sedm": 1,
+      "jedna+U+200B+celá+U+200B+čtyři+U+200B+jedna": 1,
+      "jedna+U+200B+celá+U+200B+čtyři+U+200B+šest": 1,
+      "jedna+U+200B+celá+U+200B+šest+U+200B+čtyři+U+200B+pět": 1,
+      "norm+U+200B+tečka+U+200B+dyst": 1,
+      "norm+U+200B+tečka+U+200B+es+U+200B+tečka+U+200B+dyst": 1,
+      "nula+U+200B+celá+U+200B+devět+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+devět+U+200B+sedm+U+200B+nula": 1,
+      "nula+U+200B+celá+U+200B+devět+U+200B+sedm+U+200B+sedm+U+200B+dva": 1,
+      "nula+U+200B+celá+U+200B+devět+U+200B+šest": 1,
+      "nula+U+200B+celá+U+200B+dva": 1,
+      "nula+U+200B+celá+U+200B+dva+U+200B+devět": 1,
+      "nula+U+200B+celá+U+200B+dva+U+200B+pět": 4,
+      "nula+U+200B+celá+U+200B+jedna+U+200B+nula+U+200B+dva": 1,
+      "nula+U+200B+celá+U+200B+jedna+U+200B+pět+U+200B+sedm": 1,
+      "nula+U+200B+celá+U+200B+jedna+U+200B+sedm": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+devět+U+200B+sedm": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+dva": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+dva+U+200B+dva+U+200B+osm": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+dva+U+200B+tři": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+čtyři": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+jedna": 3,
+      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+jedna+U+200B+dva": 2,
+      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+šest": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+pět": 9,
+      "nula+U+200B+celá+U+200B+nula+U+200B+pět+U+200B+devět": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+pět+U+200B+jedna": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+sedm+U+200B+osm+U+200B+šest": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+tři+U+200B+nula": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+čtyři+U+200B+devět": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+čtyři+U+200B+jedna": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+čtyři+U+200B+osm": 1,
+      "nula+U+200B+celá+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+sedm+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+šest+U+200B+dva": 1,
+      "nula+U+200B+celá+U+200B+šest+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+šest+U+200B+čtyři": 1,
+      "osmdesát+U+200B+jedna": 1,
+      "osmi+U+200B+set": 1,
+      "osm+U+200B+celých+U+200B+šest+U+200B+šest": 1,
+      "padesát+U+200B+jedna": 1,
+      "pé+U+200B+hodnota": 8,
+      "pé+U+200B+hodnotu": 4,
+      "pé+U+200B+hodnoty": 1,
+      "pé+U+200B+hodnotě": 1,
+      "sedmdesáti+U+200B+jednom": 2,
+      "sedmdesáti+U+200B+pěti": 1,
+      "sedmdesát+U+200B+tři": 1,
+      "té+U+200B+test": 1,
+      "třiceti+U+200B+dvou": 1,
+      "třiceti+U+200B+osmi": 4,
+      "třiceti+U+200B+pěti": 5,
+      "třicet+U+200B+devět+U+200B+celých+U+200B+nula+U+200B+tři": 1,
+      "třicet+U+200B+dva+U+200B+celých+U+200B+jedna+U+200B+pět": 1,
+      "třicet+U+200B+dva+U+200B+celých+U+200B+nula+U+200B+šest": 1,
+      "třicet+U+200B+osm": 3,
+      "třicet+U+200B+pět": 19,
+      "třicet+U+200B+sedm": 1,
+      "třicet+U+200B+sedm+U+200B+celých+U+200B+devět+U+200B+čtyři": 1,
+      "třicet+U+200B+čtyři": 1,
+      "třicet+U+200B+šest+U+200B+celých+U+200B+pět": 2,
+      "tři+U+200B+celé+U+200B+dva+U+200B+čtyři": 2,
+      "tři+U+200B+celé+U+200B+šest": 1,
+      "tři+U+200B+sta+U+200B+patnáct": 1,
+      "zed+U+200B+skór": 7,
+      "zed+U+200B+skórem": 1,
+      "zed+U+200B+skóru": 1,
+      "zed+U+200B+skóry": 1,
+      "zed+U+200B+test": 1,
+      "čtrnáct+U+200B+celých+U+200B+šest": 2,
+      "čtyřem+U+200B+stům+U+200B+devadesáti+U+200B+sedmi": 1,
+      "čtyřiceti+U+200B+čtyř": 1,
+      "čtyřicet+U+200B+dva+U+200B+celých+U+200B+pět": 1,
+      "čtyřicet+U+200B+šest": 3,
+      "čtyřicet+U+200B+šest+U+200B+celých+U+200B+sedm+U+200B+jedna": 1,
+      "čtyři+U+200B+celé+U+200B+jedna+U+200B+šest": 4,
+      "čtyři+U+200B+sta": 2,
+      "šest+U+200B+celých+U+200B+osm+U+200B+osm": 8,
+      "šest+U+200B+celých+U+200B+sedm+U+200B+sedm": 1
     },
-    "visual_source_review": "12 embedded figures inspected; slide texts, tables and notes read",
-    "didactic_review": "reviewed model versus study, sampling distributions, hypotheses, denominators, formula scope, approximations and interpretations",
-    "audio_generated": true,
-    "pronunciation_listening_verified": false,
-    "remaining_di_ti_ni_review": {
-      "status": "reviewed in context; remaining groups are soft Czech pronunciations and inflectional/derivational endings",
-      "words": [
-        "alternatyvní",
-        "ani",
-        "centrální",
-        "chování",
-        "chrání",
-        "deseti",
-        "desetin",
-        "desetiny",
-        "desetitisícin",
-        "devadesáti",
-        "devíti",
-        "devítina",
-        "devítiny",
-        "dolní",
-        "dolních",
-        "dvaceti",
-        "dělením",
-        "důležitosti",
-        "důležitostí",
-        "extrémní",
-        "extrémních",
-        "extrémního",
-        "formální",
-        "hladina",
-        "hladinou",
-        "hladinu",
-        "hladiny",
-        "hladině",
-        "hodinami",
-        "horní",
-        "hranice",
-        "hranicemi",
-        "hranici",
-        "hranicí",
-        "hraniční",
-        "ilustračního",
-        "informační",
-        "jediné",
-        "jediného",
-        "jedniček",
-        "jedničku",
-        "jedním",
-        "kolísání",
-        "konkrétní",
-        "konkrétního",
-        "konkrétním",
-        "konkrétnímu",
-        "krajní",
-        "kurzivním",
-        "lidí",
-        "limitní",
-        "losování",
-        "možnosti",
-        "možností",
-        "měnil",
-        "mění",
-        "měníme",
-        "měření",
-        "nahradili",
-        "negatyvnímu",
-        "nejnižší",
-        "nemění",
-        "není",
-        "neodstraní",
-        "neplatí",
-        "nepravdivé",
-        "nezamítnutí",
-        "nezávislosti",
-        "nich",
-        "nichž",
-        "nikdo",
-        "nikoli",
-        "nimi",
-        "nižší",
-        "normální",
-        "normálního",
-        "normálním",
-        "normálnímu",
-        "nyní",
-        "ní",
-        "nízkou",
-        "oblasti",
-        "oblastí",
-        "obrácení",
-        "odečtením",
-        "odhalení",
-        "odlišení",
-        "odmocnina",
-        "odmocninou",
-        "odmocninu",
-        "odpovídání",
-        "odpovědi",
-        "odpovědí",
-        "odstranili",
-        "odvození",
-        "opakování",
-        "opakováních",
-        "osmdesáti",
-        "ostatní",
-        "ověřování",
-        "označení",
-        "parkování",
-        "platil",
-        "platila",
-        "platí",
-        "podíl",
-        "podílem",
-        "podílu",
-        "podíly",
-        "podílů",
-        "populační",
-        "populačních",
-        "populačního",
-        "populačním",
-        "populačnímu",
-        "porovnání",
-        "porušení",
-        "poslední",
-        "posoudili",
-        "posoudit",
-        "pozityvnímu",
-        "pozornosti",
-        "pozorování",
-        "pozorováním",
-        "pořídíme",
-        "pravdivé",
-        "pravděpodobnosti",
-        "pravděpodobností",
-        "procvičování",
-        "procvičováním",
-        "prostřední",
-        "prostředních",
-        "provedení",
-        "první",
-        "prvního",
-        "prvním",
-        "pěti",
-        "pětina",
-        "pětiprocentní",
-        "pětičlenných",
-        "přehrávání",
-        "převedením",
-        "přiblížení",
-        "připouští",
-        "přiřazeni",
-        "přiřazení",
-        "příležitostí",
-        "přírodní",
-        "původní",
-        "původními",
-        "referenční",
-        "relatyvní",
-        "rovnosti",
-        "rozdíl",
-        "rozdílu",
-        "rozdíly",
-        "rozdílů",
-        "rozdělení",
-        "rozdělením",
-        "rozhodnutí",
-        "sedmdesáti",
-        "setin",
-        "setiny",
-        "sečtením",
-        "snímek",
-        "snímku",
-        "snímky",
-        "spojením",
-        "spolehlivosti",
-        "spustíme",
-        "srovnání",
-        "střední",
-        "střídání",
-        "střídáním",
-        "testování",
-        "ti",
-        "tisíc",
-        "tisícin",
-        "tisícina",
-        "tisících",
-        "totiž",
-        "trojúhelníkem",
-        "tvrdí",
-        "tvrzení",
-        "typování",
-        "tím",
-        "tímto",
-        "třetiny",
-        "třetí",
-        "třetího",
-        "třetím",
-        "třiceti",
-        "třicetičlenných",
-        "umožnil",
-        "univerzální",
-        "upozornit",
-        "upozorníme",
-        "určení",
-        "uspořádání",
-        "uvnitř",
-        "uvádíme",
-        "učebnice",
-        "velikosti",
-        "velikostí",
-        "vlastní",
-        "vracením",
-        "vrátí",
-        "vrátíme",
-        "vystihuje",
-        "vysvětlení",
-        "vznikají",
-        "vznikl",
-        "vznikne",
-        "vzniknout",
-        "vzniká",
-        "výzkumníci",
-        "významnosti",
-        "zachycení",
-        "zachytit",
-        "zamítnutí",
-        "zamítnutím",
-        "zaměnit",
-        "zatímco",
-        "zešikmení",
-        "zešikmením",
-        "zjištění",
-        "zkreslení",
-        "zkrátíme",
-        "zmenšení",
-        "změnily",
-        "zní",
-        "zobecnění",
-        "zpřesní",
-        "zvláštním",
-        "zákonitost",
-        "četnosti",
-        "činil",
-        "čtvrtina",
-        "čtvrtiny",
-        "čtyřiceti",
-        "části",
-        "řidiče",
-        "řidiči",
-        "řidičích",
-        "řidičů",
-        "šesti"
-      ]
-    }
+    "zwsp_not_between_letters": [],
+    "literal_backslash_u200b_found": false,
+    "line_endings": "LF",
+    "bom": false
   },
-  "future_synthesis_defaults": {
-    "provider": "Creative Claw",
-    "model": "speech/heygen-voice-1",
-    "voice": "Adam",
-    "voice_id": "32bb79c6f93241b7b956c219aa9bcf75",
-    "language": "cs",
-    "speed": 1,
-    "status": "parameters verified and full synthesis completed 2026-11-02"
-  },
+  "limitations": [
+    "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
+    "Výslovnost přepisů (zejména Hauelovy, skrínyng, studyje a norm+U+200B+tečka+U+200B+es+U+200B+tečka+U+200B+dyst) nebyla ověřena poslechem.",
+    "Časy snímků pro novou nahrávku vzniknou až z časování slov po syntéze; časy v klíči audio patří ke staré nahrávce."
+  ],
   "audio": {
     "date": "2026-11-02",
     "file": "presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_Adam.mp3",
@@ -889,6 +1114,10 @@
     "credits": {
       "speech": 811,
       "merging": 6
-    }
+    },
+    "script_sha256": "bfda32746690a1cfee712d8ee6100155fd1169b04735577b539f136b1d189b69",
+    "script_sha256_crlf_working_copy": "c24a05283850e368cbdb4b1ab3e373fbceae57f8c5bc299d2a36b93c1f2ea45c",
+    "matches_current_script": false,
+    "note": "Místní nahrávka z 2026-11-02 patří k předchozí verzi scénáře se slovním ohlašováním snímků (SHA-256 v script_sha256; původní manifest uváděl hash pracovní kopie s konci řádků CRLF, obsah je shodný). Neodpovídá tomuto scénáři podle R97: liší se úvod, ohlašování snímků, čtení čísel a několik formulací. Časy kapitol platí jen pro starou nahrávku. MP3 se necommituje a v tomto úkolu nebyla měněna."
   }
 }
