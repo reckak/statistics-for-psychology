@@ -1,0 +1,193 @@
+[Snímek 1: Četnosti, rozdělení dat a jejich zobrazení]
+Tato nahrávka provází prezentaci ke druhé kapitole. U tabulek, grafů a výpočtů si ji můžete kdykoli pozastavit a projít si je vlastním tempem.
+
+V první kapitole jsme uspořádali údaje do datové matice: jeden řádek představuje jednoho účastníka a sloupce jeho proměnné. Z matice snadno vyhledáme konkrétního člověka, ale na první pohled z ní nepoznáme, které odpovědi převažují nebo jak dlouho účastníci obvykle spali.
+
+Pomohou nám četnosti, tabulky a grafy. Naučíme se sestavit a interpretovat četnostní tabulku, vždy určit základ procent a zvolit vhodné zobrazení. Naučíme se také třídit číselné hodnoty do intervalů a slovně popsat tvar rozdělení. Příklady navazují na studyji spánku a vybavování slov z první kapitoly. První tabulky používají šest účastníků, hlavní grafy větší soubor třiceti​šesti účastníků.
+
+[Snímek 2: Obsah přednášky]
+Přednáška má šest částí. První ukazuje, jak z jednotlivých záznamů vznikne četnostní tabulka a jak četnosti převedeme na podíly a procenta. Zvláštní pozornost věnujeme tomu, z jakého celku procenta počítáme.
+
+Druhá část zavádí znak sumace jako zkrácený zápis součtu a kumulatyvní četnosti. Třetí se věnuje intervalovému třídění číselných údajů a grafům četností. Čtvrtá učí popsat tvar rozdělení a kritycky číst grafy. Pátá ukazuje stejné postupy v Excelu. V poslední části si je procvičíte na samostatném souboru sedmdesáti​dvou účastníků.
+
+[Snímek 3: Četnosti, podíly a jejich základ]
+První část odpovídá na otázku, kolik případů má určitou hodnotu a jakou část celku tvoří. Uvidíme také, že tatáž četnost může vést k různým procentům podle toho, z jakého celku je počítáme.
+
+[Snímek 4: Absolutní četnost]
+Začneme šesti záznamy ze studyje spánku a vybavování slov. Tabulka vlevo je výřez datové matice. Před paměťovou úlohou odpovídal každý účastník na otázku, jak odpočatě se cítí: vůbec, trochu, dost, nebo zcela. Odpověď trochu se v tabulce objevuje dvakrát, stejně jako odpověď dost.
+
+Absolutní četnost je počet případů s určitou hodnotou nebo v dané kategorii. Četnostní tabulka vpravo přiřazuje každé kategorii její četnost a součet odpovídá šesti účastníkům. Přehled zastoupení hodnot nazýváme rozdělení četností. Tabulka a graf jsou jen způsoby jeho zobrazení, nikoli rozdělování lidí do skupin.
+
+Četnost kategorie zapisujeme ef s indexem jé. Index jé označuje kategorii, nikoli účastníka. Druhou kategorií je trochu, a proto ef s indexem dva se rovná dvěma. Písmeno en označuje počet zahrnutých případů, zde se en rovná šesti.
+
+Četnost nula neznamená chybějící údaj. Šestý účastník si vybavil nula slov, což je skutečný výsledek, kdežto dobu spánku pátého účastníka neznáme. Z četnostní tabulky už nezjistíme, kdo odpověděl dost, proto původní datovou matici uchováváme.
+
+[Snímek 5: Relativní četnost a procenta]
+Absolutní četnosti říkají, kolik lidí zvolilo danou odpověď. Nyní je vztáhneme k celému souboru. Relatyvní četnost je podíl případů dané kategorie ze všech zahrnutých případů. Podle vzorce nahoře vydělíme četnost kategorie, ef s indexem jé, počtem případů en a dostaneme pé s indexem jé.
+
+Pro zvýrazněný řádek trochu vydělíme dvě šesti. Vyjde nula​celá​tři​tři​tři a trojka se dál opakuje bez konce. Procento je setina celku, proto podíl vynásobíme stem a dostaneme přibližně třicet​tři​celé​tři procenta. Podíl i procenta vyjadřují tutéž část celku, jen v jiném zápisu. Relatyvní četnost leží mezi nulou a jedničkou včetně.
+
+Podíly zobrazujeme na tři desetinná místa a procenta na jedno, ale mezivýpočty nezaokrouhlujeme. Tři kategorie po jedné třetině se zobrazí jako třicet​tři​celé​tři procenta, dohromady však jako devadesát​devět​celých​devět procenta. Ve skutečnosti pokrývají celý soubor. Chybějící rozdíl vzniká jen zaokrouhlením a nepřičítáme ho žádné kategorii.
+
+[Snímek 6: Porovnání různě velkých skupin]
+Podíly umožňují porovnat různě velké soubory. Ve skupině dvaceti studentů uvedlo potíže se soustředěním osm lidí, ve skupině padesáti studentů patnáct lidí. Druhá skupina obsahuje více takových odpovědí, ale je také větší.
+
+Každou četnost proto vydělíme počtem lidí v příslušné skupině. Osm z dvaceti je nula​celá​čtyři​nula​nula, tedy čtyřicet​celých​nula procenta. Patnáct z padesáti je nula​celá​tři​nula​nula, tedy třicet​celých​nula procenta. Vyšší absolutní četnost tedy nemusí znamenat vyšší relatyvní četnost.
+
+Při porovnání vždy pojmenujeme, zda nás zajímá počet, nebo zastoupení. Kdybychom obě četnosti dělili součtem sedmdesáti studentů, odpovídali bychom na jinou otázku: jakou část všech studentů tvoří lidé s potížemi z dané skupiny.
+
+[Snímek 7: Chybějící údaj mění základ procent]
+Dosud jsme znali odpovědi všech účastníků. U doby spánku však máme šest účastníků, ale jen pět platných údajů. Platný údaj je takový, který nechybí; pátý účastník dobu spánku neuvedl. Alespoň sedm hodin mají zaznamenáno tři účastníci: druhý, třetí a šestý.
+
+Jmenovatel určuje otázku, na kterou odpovídáme. Ze všech šesti účastníků jsou to tři, tedy nula​celá​pět​nula​nula neboli padesát​celých​nula procenta. Z pěti platných údajů jsou to také tři, tedy nula​celá​šest​nula​nula neboli šedesát​celých​nula procenta. Oba výpočty jsou správné. První výrok však neznamená, že přesně polovina účastníků skutečně spala alespoň sedm hodin: o pátém účastníkovi to nevíme.
+
+Chybějící údaj nenahrazujeme nulou a neodstraňujeme bez upozornění. U tabulky uvádíme počet platných i chybějících údajů. Na základ procent myslíme i u otázek, které dovolují více odpovědí. Když šest z deseti studentů označí učení z poznámek a pět procvičování otázek, dává součet šedesáti a padesáti procent celkem sto​deset procent, protože jednoho studenta započítáváme dvakrát. Procento odpovědí by vycházelo z jedenácti označení, například šest z jedenácti, tedy přibližně padesát​čtyři​celé​pět procenta.
+
+[Snímek 8: Součty a kumulativní četnosti]
+Druhá část ukazuje, jak součet četností zapsat znakem sumace a jak jím zkontrolovat úplnost tabulky. Potom budeme četnosti postupně sčítat od nejnižší kategorie a odpovídat na otázky typu: kolik lidí odpovědělo nejvýše trochu.
+
+[Snímek 9: Součet četností jako kontrola]
+Teď zkontrolujeme, zda tabulka zahrnuje každý případ právě jednou. Sečteme četnosti všech kategorií: jedna plus dvě plus dvě plus jedna je šest, což je počet účastníků.
+
+Sumace je sčítání zapsané znakem velkého řeckého písmene sigma. Znak je pokyn něco sečíst, sám žádnou veličinu neoznačuje. Zápis pod znakem, jé rovná se jedné, říká, kde začneme, a písmeno nad ním, kde skončíme. Horní vzorec tedy čteme: součet ef s indexem jé pro jé od jedné do ká se rovná en. Ve spodním řádku dosazujeme za jé postupně jedna, dvě, tři a čtyři a sečteme ef jedna plus ef dva plus ef tři plus ef čtyři.
+
+Počet kategorií označujeme ká. Rozlišujeme tedy počet případů en a počet kategorií ká: v našem příkladu je en šest a ká čtyři. Součet četností přes všech ká kategorií je en a součet nezaokrouhlených relatyvních četností je jedna. Podmínkou je, že se kategorie navzájem vylučují, pokrývají všechny možné odpovědi a podíly mají stejný jmenovatel. U otázek s více možnými odpověďmi tento vztah platit nemusí.
+
+[Snímek 10: Kumulativní četnosti]
+Otázka, kolik lidí odpovědělo trochu, se týká jedné kategorie. Otázka, kolik lidí odpovědělo nejvýše trochu, zahrnuje i nižší odpověď vůbec. Jedna plus dvě jsou tři lidé, tedy polovina souboru.
+
+Kumulatyvní četnost postupně sčítá četnosti od nejnižší kategorie až po zvolenou mez včetně. Vzorec vlevo nahoře čteme: ef s indexem kum jé se rovná ef jedna plus a tak dále až po ef jé. Část kum v indexu jen připomíná kumulaci a tři tečky zastupují všechny mezilehlé kategorie. Vydělením počtem případů dostaneme kumulatyvní relatyvní četnost, pé s indexem kum jé. Pro druhý řádek tabulky je ef kum dva rovno třem a pé kum dva je tři děleno šesti, tedy nula​celá​pět​nula​nula.
+
+Kumulatyvní sloupec nemůže klesat, protože přičítáme nezáporné četnosti, a končí hodnotou en, tedy sto procenty. Sloupec kumulatyvních četností už dál nesčítáme, protože tytéž případy obsahuje opakovaně. Věcný smysl má kumulace jen u hodnot s přirozeným pořadím. U hlavního způsobu přípravy na zkoušku, tedy čtení, procvičování otázek a vysvětlování, by výrok nejvýše čtení nic neznamenal. Výsledek by závisel na libovolném pořadí kategorií.
+
+[Snímek 11: Intervalové třídění a grafy četností]
+Třetí část nejprve ukazuje, jak číselné hodnoty roztřídit do intervalů tak, aby každá hodnota patřila právě do jednoho z nich. Potom projdeme grafy četností a u každého si řekneme, jaké údaje zobrazuje a co z něj vyčteme.
+
+[Snímek 12: Intervalové třídění spánku]
+U doby spánku je mnoho různých hodnot, například šest​celých​dva nebo šest​celých​osm hodiny. Intervalové třídění proto spojí sousední hodnoty do třídních intervalů vymezených dolní a horní mezí. Šířka intervalu je rozdíl mezí. Získáme přehled, ale ztratíme část podrobností.
+
+Meze volíme tak, aby každá hodnota patřila právě do jednoho intervalu. V učebnici dolní mez do intervalu nepatří a horní ano. Interval více než šest až sedm hodin včetně proto obsahuje šest​celých​dva, šest​celých​osm i sedm​celých​nula hodiny. Hodnota šest​celých​nula do něj nepatří. Na ose ji označuje prázdné kolečko a patří do předchozího intervalu. Šířka intervalu je sedm minus šest, tedy jedna hodina.
+
+Přípustné je i opačné pravidlo, kdy dolní mez patří dovnitř a horní ne. Na stejných datech by však vyšly jiné četnosti, protože se změní zařazení hodnot ležících přesně na mezích. Pravidlo proto musíme uvést a důsledně dodržet a dbát, aby žádná krajní hodnota nevypadla. Kdyby data obsahovala hodnotu čtyři​celé​nula, musel by první interval zahrnout obě své meze. Ve cvičných datech k procvičování je nejmenší údaj právě čtyři​celé​nula. Jejich intervaly proto začínají o půl hodiny níže, prvním je více než tři​celé​pět až čtyři​celé​pět hodiny včetně.
+
+Seskupením ztrácíme přesnost. Víme-li, že do intervalu více než šest až sedm hodin včetně patří osm lidí, nevíme, kolik z nich spalo nejvýše šest​celých​pět hodiny. K přesné odpovědi potřebujeme původní záznamy.
+
+[Snímek 13: Sloupcový a výsečový graf]
+Než graf čteme, zjistíme, co znamenají osy a co je jedním případem. Sloupcový graf přiřazuje každé kategorii samostatný sloupec, jehož výška od nulové základny vyjadřuje četnost. Výsečový graf rozděluje kruh na části odpovídající podílům.
+
+Oba grafy ukazují tatáž čísla. Třicet​šest studentů uvedlo jediný hlavní způsob přípravy. Procvičování otázek zvolilo čtrnáct studentů, tedy třicet​osm​celých​devět procenta. Čtení zvolilo dvanáct studentů, tedy třicet​tři​celé​tři procenta, a vysvětlování látky vlastními slovy deset studentů, tedy dvacet​sedm​celých​osm procenta. Jde o popis jejich volby, nikoli o doklad účinnosti těchto způsobů. Konce sloupců na společné stupnici porovnáme snáze a přesněji než podobně velké výseče, proto pro přesné porovnání volíme sloupce.
+
+Výsečový graf má smysl jen tehdy, když části tvoří jeden vymezený celek; u otázek s více možnými odpověďmi se nehodí. U uspořádaných odpovědí zachováme jejich pořadí, nominální kategorie můžeme seřadit podle četnosti. Porovnáváme-li různě velké skupiny, zobrazíme relatyvní četnosti a uvedeme počet případů v každé skupině.
+
+[Snímek 14: Jednotlivé hodnoty: tečky, stonek a list]
+Vedle souhrnných četností můžeme zachovat i jednotlivá pozorování. Tečkový graf vlevo umístí každý výsledek jako jednu tečku nad jeho hodnotu a opakované hodnoty skládá nad sebe. Svislá poloha tečky jen uvolňuje místo, nepředstavuje druhou měřenou proměnnou.
+
+V grafu je třicet​šest výsledků úlohy s dvanácti slovy. Nejvíce teček je nad hodnotami sedm a osm, po šesti. Nad nulou je jedna tečka: jeden účastník si nevybavil žádné slovo. Nad jedničkou žádná tečka není, protože přesně jedno slovo si nevybavil nikdo. Nulový výsledek jednoho člověka a nulová četnost hodnoty jedna jsou dvě různé informace.
+
+Vpravo jsou stejná data jako graf stonek a list. Stonek označuje desítky a list jednotky. Klíč říká, jak obě části spojit: stonek jedna a list dva znamenají dvanáct slov. Řádek se stonkem jedna a listy nula, nula, nula, jedna, jedna a dva tedy znamená deset, deset, deset, jedenáct, jedenáct a dvanáct slov. Každý list je jeden účastník, takže listů je stejně jako teček, třicet​šest. Obě zobrazení zachovávají všechny hodnoty včetně opakování, nikoli však pořadí záznamů ani přiřazení lidem.
+
+[Snímek 15: Příliš mnoho listů v řádku: dělení stonků]
+Graf stonek a list přestává být přehledný, když se v jednom řádku nahromadí mnoho listů. V předchozím příkladu měl stonek nula třicet listů. Postup ukážeme na osmi časech dokončení úlohy: dvanáct, čtrnáct, čtrnáct, osmnáct, dvacet​jedna, dvacet​tři, dvacet​sedm a třicet​jedna sekund.
+
+Při dělení po pěticích každý stonek zopakujeme. Do prvního řádku zapisujeme listy nula až čtyři, do druhého pět až devět. Stonek stále označuje desítky. První řádek tedy zachycuje časy dvanáct, čtrnáct a čtrnáct sekund, druhý čas osmnáct sekund. Prázdný řádek pro třicet​pět až třicet​devět sekund ponecháváme, aby bylo členění pravidelné. Pravý sloupec jen vysvětluje, které jednotky do řádku patří; není další proměnnou.
+
+Při dělení po dvojicích má každý stonek pět řádků: pro listy nula a jedna, dva a tři, čtyři a pět, šest a sedm a nakonec osm a devět. Po dvojicích znamená dvě možné číslice listu na řádek, nikoli nejvýše dvě pozorování. Každý výskyt hodnoty stále zapisujeme zvlášť. Ve všech třech zápisech zůstává stejných osm časů.
+
+Jemnější dělení volíme podle přehlednosti a rozdělení hodnot, ne automatycky podle velikosti souboru. Pro osm časů postačí základní zápis; dělení po dvojicích zde vytváří mnoho prázdných řádků. U početnějších dat může naopak odhalit podrobnosti skryté v dlouhém řádku listů.
+
+[Snímek 16: Histogram]
+Pro mnoho různých číselných údajů použijeme histogram. Vodorovná osa je číselná stupnice a každý obdélník se rozkládá přes skutečnou šířku příslušného intervalu. Při stejně širokých intervalech vyjadřuje jeho výška počet případů.
+
+Histogram zahrnuje třicet​tři platných údajů o době spánku, tři údaje chybějí. Jednohodinové intervaly od čtyř do deseti hodin mají četnosti tři, pět, osm, deset, pět a dva; horní mez do intervalu patří. Nejčetnější je interval více než sedm až osm hodin včetně s deseti z třiceti​tří údajů, tedy třicet​celých​tři procenta. Neznamená to, že všech deset lidí spalo přesně sedm​celých​pět hodiny.
+
+Intervaly na sebe navazují bez mezer. Kdyby některý interval neobsahoval žádný případ, zůstalo by na ose prázdné místo odpovídající jeho šířce. Rozdíl proti sloupcovému grafu tedy není jen v mezerách: rozhoduje, zda osa představuje samostatné kategorie, nebo číselné intervaly. Histogram můžeme vytvořit i pro seskupené dyskrétní hodnoty. Pro několik málo celých hodnot je však často přehlednější tečkový graf.
+
+[Snímek 17: Šířka intervalů a obraz dat]
+Histogram je výsledkem volby intervalů. Vidíme stejných třicet​tři dob spánku ve dvou členěních. Vlevo mají intervaly šířku půl hodiny, vpravo dvě hodiny. Vyšší sloupce vpravo neznamenají více účastníků; každý sloupec jen zahrnuje širší rozsah časů.
+
+Úzké intervaly zachovají více podrobností, ale v malém souboru obsahují málo případů, takže obraz snadno ovlivní několik pozorování. Široké intervaly obraz zjednoduší, mohou však skrýt důležité rozdíly. Jednohodinové členění ukazuje nejčetnější interval více než sedm až osm hodin včetně. Ve dvouhodinovém členění se tato informace ztrácí v intervalu více než šest až osm hodin včetně.
+
+Jediná vždy správná šířka neexistuje. Vycházíme z otázky, z jednotek a přesnosti zaznamenaných údajů, z rozsahu hodnot a z počtu pozorování. Pro dobu spánku jsou srozumitelné celé hodiny.
+
+[Snímek 18: Poloha mezí a obraz dat]
+Na obrazu histogramu nezáleží jen na šířce intervalů, ale i na poloze jejich mezí. Oba grafy mají šířku jedné hodiny. Vlevo leží meze na celých hodinách, vpravo jsou posunuté o půl hodiny.
+
+Nové meze jinak seskupí sousední časy, a proto se změní i výšky sloupců, přestože se nezměnil žádný údaj. Vlevo vycházejí četnosti tři, pět, osm, deset, pět a dva, vpravo jedna, čtyři, sedm, deset, sedm a čtyři. V obou grafech zůstává horní mez zahrnutá a součet četností je třicet​tři. Posun mezí je tedy jiná změna než obrácení pravidla, který krajní bod do intervalu patří.
+
+Zvolené členění proto porovnáme s několika blízkými šířkami i posuny mezí. Za přesvědčivější rys dat považujeme takový, který zůstává patrný při více přiměřených nastaveních. Automatycká pravidla programů mohou nabídnout výchozí nastavení, ale nenahrazují posouzení účelu grafu a konkrétních dat.
+
+[Snímek 19: Kumulativní graf jednotlivých hodnot]
+Kumulatyvní četnosti můžeme zobrazit i graficky. Graf kumulatyvních četností ukazuje, jaký podíl případů zahrneme, když postupujeme od nejnižších hodnot až po zvolenou mez včetně. Na vodorovné ose je mez, tedy počet vybavených slov, na svislé kumulatyvní podíl účastníků.
+
+Ptáme se na nejvýše daný počet slov. U meze šest slov sečteme jedna, nula, jedna, jedna, dvě, čtyři a pět. Dostaneme čtrnáct lidí z třiceti​šesti, tedy třicet​osm​celých​devět procenta. U meze osm slov je jich dvacet​šest, tedy sedmdesát​dvě​celé​dva procenta, a u dvanácti slov všichni.
+
+Graf má podobu s​chodů. Mezi pozorovanými hodnotami se podíl nemění a u každé další hodnoty vzroste o její relatyvní četnost. Plný bod ukazuje hodnotu včetně dané meze, prázdný bod úroveň těsně před skokem. U hodnoty jedna skok nevzniká, protože právě jedno slovo si nevybavil nikdo. Úroveň tam však není nulová, protože už zahrnuje účastníka s nulou slov.
+
+[Snímek 20: Kumulativní graf intervalů]
+Pokud máme jen intervalovou tabulku, zakreslíme kumulatyvní četnosti na horních mezích intervalů. Protože horní mez do intervalu patří, vyjadřuje každý bod podíl údajů nejvýše rovných této mezi. Význam je tedy stejný jako u grafu jednotlivých hodnot.
+
+U meze sedm hodin sečteme četnosti prvních tří intervalů: tři plus pět plus osm je šestnáct. Nejvýše sedm hodin tedy uvedlo šestnáct z třiceti​tří účastníků s platným údajem, přibližně nula​celá​čtyři​osm​pět neboli čtyřicet​osm​celých​pět procenta. U meze osm hodin přidáme dalších deset případů a dostaneme dvacet​šest z třiceti​tří, přibližně sedmdesát​osm​celých​osm procenta. Graf začíná u čtyř hodin nulou, protože žádný platný údaj není nejvýše čtyři hodiny. U deseti hodin dosáhne sta procent.
+
+Plné body vyjadřují hodnoty známé z tabulky; přerušované úsečky je pouze propojují. Uvnitř intervalu neznáme rozmístění hodnot, takže výška spojnice uprostřed intervalu mezi šesti a sedmi hodinami není přesně zjištěným podílem. Kdyby horní mez do intervalu nepatřila, znamenal by součet na mezi méně než, nikoli nejvýše.
+
+[Snímek 21: Polygon četností]
+Stejné intervalové četnosti jako v histogramu můžeme zobrazit polygonem četností. Ten umístí bod nad střed každého intervalu a sousední body spojí. Na rozdíl od kumulatyvního grafu vyjadřuje každý bod jen svůj interval.
+
+Střed intervalu leží stejně daleko od obou mezí. Pro interval od šesti do sedmi hodin nejprve spočítáme šířku, sedm minus šest, tedy jednu hodinu. Její polovinu, tedy nula​celá​pět hodiny, přičteme k dolní mezi a dostaneme šest​celých​pět hodiny. Pravidlo zahrnutí mezí polohu středu nemění a střed nemusí být hodnotou žádného pozorování.
+
+Body leží nad středy čtyři​celé​pět až devět​celých​pět hodiny ve výškách tři, pět, osm, deset, pět a dva. Bod nad středem sedm​celých​pět hodiny zastupuje všech deset údajů v intervalu, nikoli deset lidí, kteří spali přesně tak dlouho. Spojnice nepopisuje průběh spánku v čase. Polygony usnadňují porovnání rozdělení více skupin, pokud používají stejné intervaly a relatyvní četnosti.
+
+[Snímek 22: Tvar rozdělení a čtení grafů]
+Čtvrtá část učí rozdělení číselných dat slovně popsat: kde se hodnoty soustřeďují, jak široce jsou rozloženy a jaký tvar má jejich rozdělení. Uvidíme také, proč samotný tvar nevysvětluje, jak data vznikla, a jak graf může vyvolat zavádějící dojem.
+
+[Snímek 23: Tvar rozdělení]
+Graf neslouží jen k odečítání četností, ale i k popisu rozdělení jako celku. Sledujeme, kde se hodnoty soustřeďují, jak široce jsou rozloženy a jaký tvar má rozdělení. Šest panelů ukazuje záměrně sestavené příklady.
+
+Souměrné rozdělení má přibližně zrcadlovou podobu kolem svého středu. Chvost je okrajová oblast, kde se pozorování vyskytují řidčeji. Rozdělení zešikmené doprava, neboli kladně zešikmené, má delší pravý chvost. Obsahuje mnoho nižších či středních a několik výrazně vyšších hodnot, typicky u doby dokončení úlohy. Rozdělení zešikmené doleva má delší chvost směrem k nízkým hodnotám. Směr zešikmení pojmenováváme podle delšího chvostu, nikoli podle místa nejvyššího vrcholu.
+
+Jednovrcholové rozdělení má jeden výrazný vrchol, dvouvrcholové, neboli bimodální, dva a vícevrcholové, neboli multymodální, více. V širším významu se označení multymodální používá už pro dva vrcholy. Rovnoměrné rozdělení nemá výrazný vrchol a o rovnoměrnosti mluvíme jen ve vymezeném rozsahu hodnot. Poslední panel ukazuje jednu hodnotu výrazně vzdálenou od ostatních. Tvar je popisem dat, nikoli vysvětlením jejich vzniku. Dva vrcholy mohou upozornit na smíšení dvou skupin, ale samy je neprokazují a jejich počet ovlivňuje i volba intervalů.
+
+[Snímek 24: Odlehlá pozorování]
+Při popisu tvaru můžeme narazit na jednotlivý neobvyklý výsledek. Odlehlé pozorování je pozorování nápadně vzdálené od ostatních v daném kontextu. Odlehlost sama o sobě neznamená, že je údaj chybný. Může jít o překlep nebo o neobvyklé podmínky měření, ale i o správně zaznamenaný vzácný výsledek, například nulu vybavených slov.
+
+Neobvyklý údaj proto nejprve prozkoumáme. Zkontrolujeme původní záznam, okolnosti měření a pravidla pro zahrnutí údajů do analýzy. Prokazatelnou chybu opravíme, je-li to možné. Případné vyřazení konkrétně zdůvodníme a zaznamenáme; údaj neodstraníme jen proto, aby graf vypadal pravidelněji. Označení extrémní hodnota je širší: nejvyšší hodnota existuje v každém souboru, ale nemusí být odlehlá.
+
+[Snímek 25: Efekt podlahy a stropu]
+Vedle jednotlivých neobvyklých pozorování můžeme narazit na omezení samotného měřicího nástroje. Efekt podlahy vzniká, když nástroj nedokáže dostatečně rozlišit nízké úrovně a výsledky se hromadí u jeho dolní hranice. V příliš obtížném testu mnoho lidí nezíská žádný bod, přestože se jejich znalosti liší. Efekt stropu je obdobná situace u horní hranice v příliš snadném testu.
+
+Oba grafy ukazují třicet​šest výsledků testu s nula až dvanácti správnými odpověďmi. Vlevo se patnáct výsledků hromadí u nuly a směrem k vyšším hodnotám četnosti klesají. Vpravo se patnáct výsledků hromadí u maxima.
+
+Samotný výskyt minymální či maximální hodnoty ještě efekt nedokazuje. Rozhoduje, zda se lidé se stejným krajním výsledkem mohou v měřené vlastnosti skutečně lišit, jen to nástroj už nedokáže zachytit. U příliš snadného testu bychom přidáním obtížnějších úloh lidi s maximem nejspíš rozestoupili. K takové úvaze potřebujeme znát nástroj i to, koho jsme měřili. Tentýž test může u začátečníků rozlišovat dobře a u pokročilých narazit na strop.
+
+[Snímek 26: Zešikmení bez efektu podlahy či stropu]
+Zešikmené rozdělení nemusí vzniknout omezením nástroje. Může vzniknout i tehdy, když nástroj rozlišuje dobře a nesouměrné je už samo rozdělení měřené vlastnosti či chování v souboru. Typické jsou dvě situace.
+
+V první situaci určuje hranici povaha proměnné, nikoli nástroj. Zjišťujeme-li, kolik záchvatů panyky studenti zažili za poslední měsíc, většina uvede nulu a jen několik lidí vyšší počty. Nula zde nic nezakrývá: kdo žádný záchvat neměl, nemůže mít ještě méně. Rozdělení je zešikmené doprava, protože záchvaty jsou v souboru vzácné.
+
+Ve druhé situaci se hodnoty nehromadí na jediné krajní hodnotě. Doba dokončení úlohy má delší pravý chvost, ale stopky zaznamenají přesně i nejkratší časy a rychlí řešitelé se od sebe stále liší. Nesouměrnost vzniká tím, jak lidé úlohu řeší, například proto, že se někteří zaseknou.
+
+Vodítkem je otázka, zda se mnoho pozorování hromadí přímo na hranici dané nástrojem a zda by citlivější nástroj tyto lidi dále odlišil. Posouzení závisí i na tom, na co se ptáme. Nulové skóre v dotazníku příznaků úzkosti je přesným údajem, chceme-li zjistit, kolik studentů příznaky nemá. Chceme-li mezi nimi rozlišit různou míru klidu a pohody, jde o efekt podlahy. Tvar je podnětem k úvahám, které ověřujeme dalšími informacemi o nástroji, lidech a okolnostech měření.
+
+[Snímek 27: Zavádějící grafické porovnání]
+Správná čísla mohou být zobrazena zavádějícím způsobem. Oba grafy obsahují četnosti třicet a třicet​dva u souborů Á a Bé. Vlevo začíná svislá osa nulou, vpravo na dvaceti​sedmi, takže z obou sloupců jsou vidět jen úseky délky tři a pět. Druhý sloupec tak působí o dvě třetiny delší, ačkoli rozdíl je stále jen dva případy.
+
+U sloupců čteme velikost z jejich délky od základny, proto osu četností začínáme nulou. Při srovnávání několika histogramů zachováváme stejné intervaly a měřítka a nevynecháváme prázdné intervaly. Zavádějící jsou i zvětšované obrázky: silueta zvětšená dvakrát do výšky i do šířky má čtyřnásobnou plochu. Přehlednější je použít sloupce nebo opakovat stejně velké siluety.
+
+Před interpretací zkontrolujeme, čemu odpovídá jeden případ, popisky a měřítka os, velikost výběru, zacházení s chybějícími údaji a způsob seskupení. Ani správně nakreslený graf získaného souboru automatycky nepopisuje celou populaci a sám nedokládá příčinu rozdílů.
+
+[Snímek 28: Četnosti a grafy v Excelu]
+Pátá část ukazuje, jak stejné tabulky a grafy vytvořit v Excelu. Postup odpovídá listům Četnosti a Histogram v sešitu ke kapitole a připraví vás na samostatné procvičování.
+
+[Snímek 29: Četnosti v Excelu]
+Na listu Data jsou ve druhém až třicátém​sedmém řádku záznamy třiceti​šesti účastníků. Ve sloupci É jsou kódy odpočatosti jedna až čtyři, ve sloupci Bé doba spánku se třemi prázdnými buňkami.
+
+Funkce počet spočítá buňky s čísly a pro oblast s kódy odpočatosti vrátí třicet​šest. Prázdné a textové buňky ignoruje, ale skutečnou nulu započte. Přípustnost kódu sama nekontroluje. Funkce kaunt​ifs spočítá případy, které splňují zadané podmínky. Jejím prvním argumentem je oblast s kódy odpočatosti, druhým buňka s hledaným kódem. Pro kód jedna vrátí četnost čtyři a po zkopírování dolů deset, čtrnáct a osm. Znaky dolaru drží oblast pevnou, zatímco odkaz na buňku s kódem se při kopírování posouvá. Funkce suma sečte četnosti a výsledek třicet​šest porovnáme s počtem odpovědí.
+
+Podíl vypočítáme vydělením četnosti počtem odpovědí. Jmenovatel ukotvíme znaky dolaru a výsledek zobrazíme na tři desetinná místa, pro první kód nula​celá​jedna​jedna​jedna. Při procentním formátu už podíl nenásobíme stem; převod obstará formát při zobrazení. Kumulatyvní četnost vytvoří funkce suma s oblastí, jejíž začátek je pevný a konec se při kopírování posouvá. Postupně tak dostaneme čtyři, čtrnáct, dvacet​osm a třicet​šest.
+
+[Snímek 30: Intervaly a histogram v Excelu]
+Na listu Histogram jsou ve sloupci Á dolní meze čtyři až devět a ve sloupci Bé horní meze pět až deset. Funkce počet vrátí pro dobu spánku třicet​tři platných údajů.
+
+Četnost intervalu spočítá funkce kaunt​ifs se dvěma dvojicemi oblasti a podmínky. Obě dvojice používají tutéž oblast s dobou spánku. První podmínka žádá hodnotu větší než dolní mez, druhá hodnotu menší nebo rovnou horní mezi. Znak ampersand spojí text podmínky s buňkou meze, takže v prvním řádku dostaneme více než čtyři a nejvýše pět. U každého záznamu musí platit obě podmínky současně. Po zkopírování dolů vyjdou četnosti tři, pět, osm, deset, pět a dva. Podíl prvního intervalu je nula​celá​nula​devět​jedna.
+
+Histogram vytvoříme z hotové tabulky. Označíme slovní popisky intervalů a jejich četnosti, vložíme skupinový sloupcový graf a ve formátu datové řady nastavíme šířku mezery na nula procent. Tento postup se hodí, protože intervaly mají stejnou šířku. Samostatný typ grafu Histogram vytváří intervaly automatycky z původních dat. Jeho meze a zařazení hodnot na mezích proto musíme ověřit.
