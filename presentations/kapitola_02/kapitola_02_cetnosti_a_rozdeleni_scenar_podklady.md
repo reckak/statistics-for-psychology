@@ -18,8 +18,8 @@ Hlas a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Značky snímků a vstup pro syntézu
 
-Scénář se řídí pravidly R97 (dohodnuto 2026-12-17; v době přípravy je jejich
-znění v TEXT2SPEECH.md ve větvi `codex/instructions`). Čísla snímků se
+Scénář se řídí pravidly [R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
+(dohodnuto 2026-12-17). Čísla snímků se
 nevyslovují. Každý snímek uvozuje samostatný řádek s nevyslovovanou značkou
 `[Snímek N: titulek]`, jejíž titulek se shoduje s nadpisem snímku. Text snímku
 začíná hned na dalším řádku, snímky i odstavce odděluje jeden prázdný řádek

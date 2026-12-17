@@ -145,7 +145,7 @@ byla sladěna s kapitolou ve znění po doplnění odlišení efektu podlahy/str
 procvičování. Pořadí a hodnoty odpovídají povinné části kapitoly; proti dřívějším 21 slidům přibyly slidy
 k dělení stonků, poloze mezí histogramu, zešikmení bez efektu podlahy či stropu, intervalům a histogramu
 v Excelu a k doprovodnému sešitu, bez nových pojmů. Grafy kreslí `scripts/kapitola_02-prezentace-grafy.R`
-z `data/kapitola_02.csv` ve formátu slidu podle pravidla R98 o velikosti grafů (dohodnuto 2026-12-17). Poznámky mají heslovitou podobu v PPTX
+z `data/kapitola_02.csv` ve formátu slidu podle pravidla [R98](../rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu) o velikosti grafů. Poznámky mají heslovitou podobu v PPTX
 a podrobnou v [DOCX](../../presentations/kapitola_02/kapitola_02_poznamky.docx).
 
 [Sešit cvičení](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx) nahradil dva
