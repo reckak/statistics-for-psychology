@@ -147,6 +147,26 @@ Kontrola souladu se zde popsaným obsahem byla omezena na tabulky a jejich
 okolí; cíle, návaznosti, hodnoty, zadání a řešení se nemění. Společnou sazbu
 určuje [R54](../rozhodnuti/spolecne-konvence.md#r54-sazba-tabulek-pdf).
 
+<a id="prezentace-01"></a>
+
+### Prezentace a doprovodný scénář
+
+Prezentace ke kapitole je v [presentations/kapitola_01/](../../presentations/kapitola_01/); 2026-12-17
+byla sladěna s aktuálním textem kapitoly. Má 45 slidů: přehled obsahu, sedm částí výkladu s oddělovacími
+slidy podle oddílů kapitoly (24 výkladových slidů) a procvičování s 11 slidy úloh 1–7. Vykládá povinnou
+část kapitoly včetně reliability a validity měření; z nepovinných rozšíření zařazuje jen společnou příčinu
+a společný následek (slide 12, bodové grafy ze simulace kapitoly). Úlohy 1–6 jsou české adaptace úloh
+z Howella, úloha 7 je zkrácená úloha 9 (situace A) z kapitoly; výpočty v Excelu nevyžadují a sešit
+k prezentaci není. Grafy a schémata jsou obrázky kapitoly vykreslené ve velikosti slidu skriptem
+`scripts/kapitola_01-prezentace-grafy.R`. Poznámky jsou heslovité v PPTX a podrobné v
+[DOCX](../../presentations/kapitola_01/kapitola_01_poznamky.docx). Na výslovnou žádost autora připraven také
+[scénář pro syntézu řeči](../../presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar.txt) ke snímkům
+1–33 s [průvodním dokumentem](../../presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar_podklady.md)
+a [manifestem](../../presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar_manifest.json); nahrávka
+nevznikla. Rozsah kapitoly se nemění; postup a kontroly jsou v
+[autorské historii](../../quarto/README.md#prezentace-kapitoly-01). Soulad tohoto doplnění s prezentací
+zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
 ### Doprovodný formát pro AI tutora
 
 Od 2026-11-02 je tato kapitola zahrnuta do [exportu podkladů AI tutora](../PROVOZ.md#export-ai-tutora).

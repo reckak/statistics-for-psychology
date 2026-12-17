@@ -20,8 +20,7 @@ a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
 
-Scénář je připraven podle dohody autora z 2026-12-17 (R97, do projektové
-dokumentace zatím nezapsáno):
+Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)):
 
 - Každý snímek uvádí samostatný řádek `[Snímek N: titulek]`, který se
   nevyslovuje. Titulek odpovídá titulku snímku v PPTX. Snímky se slovně

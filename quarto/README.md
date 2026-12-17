@@ -34,7 +34,7 @@ ani datový sešit kapitoly se neměnily.
   průměr místo jediného slidu „Odolnější shrnutí“), 27 (entropie), 31 (popis dat a zápis podle APA 7),
   33 (stejný průměr i směrodatná odchylka, parametrický popis), 34 (šikmost) a 35 (exces). Kandidáty
   na zkrácení jsou hlavně slidy 15, 27, 31 a 33.
-- **Grafy podle R98** (dohoda autora 2026-12-17, do projektové dokumentace zatím nezapsaná): 15 grafů na
+- **Grafy podle [R98](../docs/rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu)**: 15 grafů na
   15 slidech je vykresleno ve velikosti místa na slidu se zvětšeným písmem popisků a matematickým písmem
   podle [R89](../docs/rozhodnuti/spolecne-konvence.md#r89-matematicke-pismo-grafu); dolní panely grafu
   excesu dostaly více místa, aby se popisky nepřekrývaly s čarami. Všechny obrázky mají alternativní text.
@@ -69,7 +69,7 @@ ani datový sešit kapitoly se neměnily.
   a u úloh úplná řešení, přijatelné odpovědi, zdroj a samostatný organizační pokyn. Heslovité poznámky
   úloh 1, 2 a 5 používají stejné příklady řešení jako DOCX.
 - **Scénář** pro snímky 1–36 (5 045 slov, odhad 40–48 minut) bez procvičování a otázek k zamyšlení, ve
-  formátu R97 (dohoda autora 2026-12-17, do dokumentace zatím nezapsaná): nevyslovované řádky
+  formátu [R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni): nevyslovované řádky
   `[Snímek N: titulek]`, manifest s rozsahy znaků ve vstupu bez značek, desetinná čísla po číslicích
   a slova jednoho čísla spojená znakem U+200B. Nové přepisy výslovnosti (arytmetycký, vinzorizace,
   mezikvartylové, charakteristyce, názvy funkcí VAR.S, SMODCH.VÝBĚR.S a SKEW) a místa ke kontrole uvádí
@@ -99,6 +99,180 @@ přepočteny. Odkazy dokumentace ověřil `node scripts/check-doc-maps.cjs`.
 **Omezení:** poslech ani syntéza neproběhly. Skutečný generátor stránky prezentace s výkladem nebyl
 spuštěn (chybí obrázky snímků a nahrávka); `scripts/prezentace-snimky.ps1` se podle pokynu nespouštěl.
 Prezentace nebyla vyzkoušena při projekci a sešit nebyl prověřen studenty.
+
+<a id="prezentace-02-2026-12-17"></a>
+
+## 2026-12-17 — Prezentace ke kapitole 2: soulad s kapitolou, jeden sešit cvičení a scénář
+
+Na pokyn autora sladěny studentské materiály k prezentaci kapitoly 2 s aktuálním zněním kapitoly
+a s pravidly [PREZENTACE.md](../docs/PREZENTACE.md), [TEXT2SPEECH.md](../docs/TEXT2SPEECH.md) a nově
+dohodnutými [R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni) (scénář bez vyslovených čísel snímků) a [R98](../docs/rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu) (velikost grafů).
+Výjimečně, na pokyn autora z 2026-12-17, probíhala práce ve
+vlastní větvi `codex/presentations-02` místo `codex/presentations`, aby mohly souběžně vznikat
+prezentace dalších kapitol. Kapitola, slovník, osnova ani `data/kapitola_02.xlsx` se neměnily; syntéza
+řeči ani nasazení na web neproběhly. Přehled je v [kartě kapitoly](../docs/kapitoly/02-cetnosti.md#prezentace-02).
+
+- **Prezentace (21 → 33 slidů):** slide 2 je obsah přednášky, šest oddílů uvozují předěly (3, 8, 11, 22,
+  28, 31). Nové výkladové slidy podle kapitoly: dělení stonků po pěticích a dvojicích (15), poloha mezí
+  histogramu (18), zešikmení bez efektu podlahy či stropu (26) a intervaly a histogram v Excelu (30);
+  v procvičování slide 33 s listy doprovodného sešitu. Dřívější slide „Příklady z kapitoly a cvičná
+  studie“ je nyní slide 32 „Cvičná studie: 72 účastníků“. Slide 4 má výřez datové matice šesti účastníků
+  vedle četnostní tabulky, slide 7 mluví o platných údajích, slide 12 upozorňuje na zahrnutí krajní
+  hodnoty a uvádí intervaly cvičných dat (více než 3,5 až 4,5 h včetně, protože nejmenší údaj je 4,0),
+  slide 29 má vzorce větším písmem. Grafy (9 obrázků) kreslí nový skript
+  `scripts/kapitola_02-prezentace-grafy.R` z `data/kapitola_02.csv` ve fyzické velikosti slidu; jsou
+  větší a s čitelnými popisky (R98). Symboly mají skutečné indexy a kurzivu, nadpisy tvar „Nadpis“
+  pro webový přehrávač a všechny texty včetně předloh jazyk kontroly pravopisu čeština (1 454 běhů
+  `cs-CZ`, jiný jazyk žádný). PDF vedle PPTX obnoveno.
+- **Poznámky:** heslovité v PPTX a podrobné v DOCX podle
+  [R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky) a
+  [R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu), formát DOCX
+  převzat z kapitoly 10: nadpisy „Slide N: titulek“, odrážky, otázka k zamyšlení jako odrážka
+  s tučným popiskem. Kurziva jen u symbolů, anglických termínů a otázek.
+- **Sešit:** `kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx` nahradil `kapitola_02_cvicna_data.xlsx`
+  a `kapitola_02_cvicna_data_vyreseno.xlsx` (oba odstraněny až po ověření nového). Generátor
+  `scripts/kapitola_02-prezentace-cviceni.py` (Python s pywin32, vlastní skrytá instance Excelu,
+  rovnice vkládané jako OMML) sestaví list `Prehled` a pět listů úloh v rozvržení sešitů cvičení
+  kapitol 9 a 10. Na každém listu jsou stejná data 72 účastníků (C3:I75, beze změny a v původním
+  pořadí S01–S72), zadání s potřebnými vztahy (12 rovnic Excelu s alternativním textem), žlutá
+  pracovní oblast K:Q a řešení po krocích S:Y ve stejných řádcích, vzorce ve sloupci Z, zelené řádky
+  „Kontrola funkcí Excelu“ se sloupcem „Shoda s kroky“, blok „Postup a interpretace“ po bodech zadání
+  a grafy řešení od sloupce AC. Obsah úloh a řešení převzat z autorova řešeného sešitu včetně jeho devíti grafů.
+  Opraveny popisky („málo“ → „trochu“ podle kódování, „Pohlaví“ → „genderová identita“) a překlepy
+  v názvech grafů. Nově jsou v řešení kroky MIN a MAX u spánku a kumulativní četnosti odpočatosti (U5).
+  Intervaly spánku mají v řešení autora podobu více než 3,5 až 4,5 h včetně … více než 8,5 až 9,5 h
+  včetně. Dřívější popis sešitu uváděl [4; 5) … [9; 10) a dřívější slide [4; 5], (5; 6] …; sešit
+  následuje řešení autora a pravidlo kapitoly (horní mez patří do intervalu, intervaly začínají pod
+  nejnižší hodnotou 4,0). Autor tuto variantu po otevření PR potvrdil (středy 4–9 h); slide 12,
+  poznámky k němu a scénář ji nyní zmiňují a generátor už druhou variantu nenabízí.
+- **Scénář:** `kapitola_02_cetnosti_a_rozdeleni_scenar.txt` ke slidům 1–30 (3 913 slov při počítání
+  slov spojených nulovou mezerou jako jednoho, odhad 31–37 minut), `_scenar_podklady.md` se slovníkem
+  výslovnosti a `_scenar_manifest.json` se značkou a pozicemi každého snímku ve vstupu bez značek.
+  Procvičování (31–33) a otázky k zamyšlení vynechány. Rozložení scénáře (text hned pod značkou, mezi
+  snímky jeden prázdný řádek) a klíče manifestu sjednoceny se scénáři kapitol 1 a 3 (`format`,
+  `synthesis_input_sha256`, `word_count`, `character_count`, `pronunciation_review`, `audio`); mluvený
+  text i vstup pro syntézu se tím nezměnily. V `.gitattributes` nahradil jednotlivé řádky scénářů
+  kapitol 8–10 společný vzor `presentations/kapitola_*/*_scenar.txt text eol=lf` (LF kvůli SHA-256
+  v manifestu), podle dohody o shodné změně v PR všech kapitol.
+- **Kontroly:** všech 33 slidů vykresleno PowerPointem do PDF v `tmp/` a prohlédnuto, změněné slidy
+  porovnány s původní prezentací. DOCX otevřen ve Wordu: 33 nadpisů shodných s nadpisy slidů, 118
+  odrážek, žádný jiný odstavec, 12 stran, celý text česky. Sešit přepočítán v desktopovém Excelu
+  (`CalculateFullRebuild`): 0 chyb vzorců, všech 17 kontrol „ano“, 12 rovnic s matematickou zónou,
+  210 žlutých buněk prázdných; nezávislý přepočet všech 226 hodnot řešení v Pythonu bez rozdílu.
+  Listy prohlédnuty v PDF exportu. Čísla scénáře přepočtena z `data/kapitola_02.csv`;
+  textová kontrola scénáře bez číslic, značek, zkratek a vyslovených čísel snímků, nulové mezery
+  ověřeny podle kódu znaku. Kontrola odkazů `check-doc-maps.cjs` bez chyb.
+- **Sjednocení sešitu se vzory (po otevření PR):** na pokyn autora porovnán sešit s nejnovějšími sešity
+  cvičení kapitol 9 a 10 (výpis stylů, šířek, výšek, ukotvení a obsahu buněk v Excelu). Sjednoceno:
+  šířky sloupců (popisky kroků 60, vzorce 50, „Shoda s kroky“ 13, vstupy 12), záhlaví „Výsledek“ místo
+  sloučeného záhlaví, nadpis „Kontrola funkcí Excelu“ a řádky „Kontrola: FUNKCE (FUNCTION)(argumenty)“
+  se sloupcem „Shoda s kroky“ přímo proti buňce kroku (bez pomocného sloupce), „Postup a interpretace“
+  po bodech a), b) …, bílé popisky a zadané meze v tabulkách řešení, texty „Postup“ a „Zdroj“, názvy
+  rovnic „Rovnice 1“ až „Rovnice n“ na listu a na listu `Prehled` šířky, výšky řádků, legenda „Jak
+  s listy pracovat“, „Zdroj a původ údajů“ a závěrečná věta o sešitu kapitoly. Kontrola odpočatosti
+  „poslední kumulativní četnost“ nahrazena přímou funkcí COUNTIFS(odpocatost; "<=2"). Ponechané
+  odchylky dané obsahem: tabulky četností stojí ve sloupci kroků (výsledkem jsou tabulky, ne pomocné
+  tabulky ve zvláštních sloupcích), vstupem je 72řádková datová matice C:I, a proto pracovní oblast
+  začíná ve sloupci K a řešení ve sloupci S; grafy řešení od sloupce AC; indexy a kurziva symbolů
+  v buňkách jsou formátovaný text (vzory se liší i mezi sebou: podtržítko v kapitole 10, znaky
+  dolního indexu v kapitole 9).
+- **Omezení:** sešit nebyl procházen interaktivně v okně Excelu, jen přes PDF export (ten zobrazuje
+  u sloupců tenké bílé okraje, které v sešitu nastavené nejsou). Scénář nebyl syntetizován ani
+  poslechnut; přepisy kaunt-ifs, dyskrétní, minymální, multymodální a panyky jsou k posouzení.
+  Pomocné sestavovací skripty prezentace, poznámek a scénáře zůstaly v ignorovaném
+  `tmp/chapter02-presentation/` jako u kapitoly 10.
+
+<a id="prezentace-kapitoly-01"></a>
+
+## 2026-12-17 — Prezentace ke kapitole 1: soulad s kapitolou, poznámky a scénář
+
+Na pokyn autora aktualizovány studentské materiály v `presentations/kapitola_01/` podle aktuální
+[kapitoly 1](kapitola_01.qmd) a pravidel prezentací: [PPTX](../presentations/kapitola_01/kapitola_01_od_otazky_k_datum.pptx)
+(dříve 29 slidů, nyní 45) a jeho PDF exportované z PowerPointu, podrobné
+[poznámky v DOCX](../presentations/kapitola_01/kapitola_01_poznamky.docx) a nový scénář výkladu
+(`_scenar.txt`, `_scenar_manifest.json`, `_scenar_podklady.md`). Grafy a schémata vykresluje nový skript
+`scripts/kapitola_01-prezentace-grafy.R`. Syntéza řeči ani stránka prezentace s výkladem na webu nevznikly
+a autor materiály zkontroluje sám. Práce proběhla ve **vlastní větvi `codex/presentations-01`**, což je
+jednorázová odchylka od pravidla jediné větve `codex/presentations` z [AGENTS.md](../AGENTS.md) na pokyn
+autora z 2026-12-17. Kapitola, slovník, osnova ani data se neměnily.
+
+- **Struktura** podle [R50](../docs/rozhodnuti/postupy-a-dokumentace.md#r50-struktura-prezentaci): nový
+  druhý slide s přehledem obsahu a osm oddělovacích slidů (sedm částí výkladu podle kapitoly
+  a Procvičování). Výkladových slidů je 24 místo 18, tedy nad orientačních 15–20 z
+  [PREZENTACE.md](../docs/PREZENTACE.md). Nové jsou slidy 12 (společná příčina a společný následek,
+  nepovinné rozšíření kapitoly), 19 (co ukazatel zachytí a co ne), 23 (co se zachová při změně zápisu),
+  28 (výběrová variabilita a zkreslení neúčastí), 29 a 30 (reliabilita a validita měření a jejich vztah,
+  dosud v prezentaci chyběly). Při zkracování přicházejí v úvahu hlavně slidy 12, 23 a 28.
+- **Grafy podle [R98](../docs/rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu)**: na deseti
+  slidech je 11 obrázků kapitoly vykreslených ve velikosti místa na slidu se zvětšeným písmem popisků.
+  Schéma místo tabulky mají slidy 16 (pravděpodobnostní výběr a náhodné přiřazení) a 18 (od konstruktu
+  k zaznamenané proměnné), graf vedle textu slidy 7, 11 a 25. Bodové grafy slidu 12 vycházejí ze simulace
+  kapitoly (`scripts/kapitola_01-simulace.R`).
+- **Soulad s kapitolou a slovníkem:** „pravděpodobnostní výběr“ místo „náhodný výběr“ (slidy 9, 16, 27
+  a úloha 5 d), „pravděpodobnost“ místo „šance“, „chyba měření“ a „systematické zkreslení“ ve slidu 27,
+  „přehled proměnných a jejich kódování“ ve slidu 32. Slide 14 má místo dvojice nezávislá a závislá
+  proměnná tabulku rolí podle kontextu jako kapitola (vysvětlující a výsledná proměnná, prediktor,
+  kritérium); úloha 5 a) se proto ptá na vysvětlující a výslednou proměnnou. Nová úloha 7 je zkrácená
+  úloha 9 (situace A) z kapitoly. Ostatní úlohy, jejich zadání a zdroje zůstaly; čeština je nastavena
+  jako jazyk kontroly pravopisu všech textů, autorovy úpravy původních slidů zůstaly zachovány.
+- **Poznámky:** heslovité v PPTX a podrobné v DOCX (asi 9 700 slov, dříve 7 500) odpovídají novým slidům,
+  bez času a odkazu na oddíl ([R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu)).
+  DOCX má formát kapitoly 10: nadpisy „Slide N: titulek“ shodné se slidy, poznámky jako odrážky, 25 otázek
+  k zamyšlení ve tvaru pro přehrávač prezentací s výkladem a u úloh samostatný organizační pokyn.
+  Řešení úlohy 5 uvádí rozdíl průměrů 0,55 USD, tedy asi o 20,9 % více (zpráva uvádí 21 %).
+- **Scénář** pro snímky 1–33 (3 954 slov, odhad 32–38 minut) bez procvičování, otázek k zamyšlení
+  a jmen autorů, ve formátu [R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni): nevyslovované
+  řádky `[Snímek N: titulek]`, manifest s rozsahy znaků ve vstupu bez značek, desetinná čísla po
+  číslicích a slova jednoho čísla spojená znakem U+200B. Nové přepisy výslovnosti (dyskrétní, definyce,
+  motyvace, mechanysmus, predyktor) zdůvodňuje
+  [průvodní dokument](../presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar_podklady.md).
+- **Sešit:** kapitola 1 sešit nemá a úlohy prezentace výpočty v Excelu nevyžadují; žádný nevznikl.
+- **Nálezy:** věcný rozpor mezi kapitolou a prezentací ani chyba kapitoly zjištěny nebyly; samostatná
+  odborná revize kapitoly nebyla součástí úkolu.
+
+**Kontroly:** všech 45 slidů vykresleno z PowerPointu do PNG a prohlédnuto, změněné slidy porovnány
+s vykreslením původní verze (obsah původních slidů zachován). Popisky grafů mají přibližně 18–22 pt,
+bez přetečení a překryvů. PDF má 45 stran. Kontrola PPTX: tvar s titulkem každého slidu se jmenuje
+„Nadpis“, poznámky bez zbylých značek markdownu, 11 obrázků s alternativním textem. DOCX otevřen ve Wordu:
+22 stran A4, 45 nadpisů shodných s titulky slidů, 228 odrážek, žádný jiný odstavec, žádný odstavec v jiném jazyce
+než češtině; stránkování prohlédnuto v exportu do PDF a hlášení kontroly pravopisu se týkají jen anglických
+termínů, jmen a odborných slov. Rozdělení DOCX na slidy a tvar otázek ověřeny skriptem napodobujícím
+generátor přehrávače (pandoc, 0 chyb). U scénáře skript ověřil pořadí a titulky značek, nepřítomnost
+číslic, značek, řeckých písmen, URL, samostatných písmen, původních rizikových podob, tvarů
+„desetin/setin/tisícin“ a běžných mezer uvnitř čísel, slova se sh/sch bez U+200B a 55 znaků U+200B
+podle kódu znaku; zbylé skupiny di/ti/ni posouzeny slovně. Hodnoty ve scénáři přepočteny. Odkazy
+dokumentace ověřil `node scripts/check-doc-maps.cjs`.
+
+**Omezení:** poslech ani syntéza neproběhly. Skutečný generátor stránky prezentace s výkladem nebyl
+spuštěn (chybí obrázky snímků a nahrávka); `scripts/prezentace-snimky.ps1` se podle pokynu nespouštěl.
+Prezentace nebyla vyzkoušena při projekci.
+
+<a id="scenare-r97-r98-2026-12-17"></a>
+
+## 2026-12-17 — Pravidla scénářů a grafů před aktualizací prezentací 1–9
+
+Před aktualizací prezentací, poznámek, sešitů a scénářů kapitol 1–9 autor upřesnil tři pravidla.
+Jsou zapsaná jako [R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
+a [R98](../docs/rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu).
+
+- **Scénáře bez oznámení snímků** ([TEXT2SPEECH.md](../docs/TEXT2SPEECH.md#znacky-snimku)):
+  - místo vyslovovaného „Snímek N.“ uvozuje snímek nevyslovovaná značka `[Snímek N: titulek]`;
+  - vstup pro syntézu je scénář bez značek a manifest uvádí pozice snímků v něm;
+  - seskupit krátké snímky do úseku lze jen s časováním slov od služby;
+  - kapitoly MP3 se jmenují podle snímků.
+- **Webová verze:** u takových nahrávek se nestříhá ([PREZENTACE_S_VYKLADEM.md](../docs/PREZENTACE_S_VYKLADEM.md#nahrávka-na-webu)).
+  Střih zůstává pro starší nahrávky s oznámeními, tedy kapitoly 4–10.
+- **Čísla:** desetinná čísla se čtou po číslicích („nula celá šest pět čtyři“) a slova jednoho čísla
+  spojuje nulová mezera ([pravidlo](../docs/TEXT2SPEECH.md#desetinna-cisla)).
+- **Grafy ve slidech** co největší s čitelnými popisky ([PREZENTACE.md](../docs/PREZENTACE.md#velikost-grafu)).
+- **Evidence:** u R53 a u upřesnění R96 přibyla poznámka o částečném nahrazení. Provozní návod
+  webové verze uvádí, že skript zatím zpracuje jen nahrávky s oznámeními.
+- **Rozdělení práce:** aktualizace kapitol 1–9 běží v samostatných relacích, po vlnách 1–3, 4–6
+  a 7–9. Každá kapitola má na pokyn autora vlastní větev `codex/presentations-NN` a vlastní pracovní
+  kopii; je to jednorázová odchylka od jediné větve `codex/presentations`.
+- **Omezení:** skript `scripts/prezentace-web-audio.cjs` se pro nahrávky bez oznámení zatím
+  neupravil, upraví se u první z nich. Posluchač stažené MP3 v přehrávači bez kapitol neuslyší,
+  kdy přejít na další snímek.
 
 <a id="prezentace-sipky-2026-12-17"></a>
 
