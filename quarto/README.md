@@ -9,6 +9,23 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="tutor-podminky-2026-12-17"></a>
+
+## 2026-12-17 — Soukromí a podmínky používání tutora
+
+Na žádost autora přidány dvě [samostatné stránky webu](../docs/OSNOVA.md)
+odkazované z [návodu k tutorovi](ai_tutor.qmd). Popis podpory vychází z autorova
+potvrzení o vyřizování dotazů, uchování korespondence a výmazu údajů na žádost.
+Rozlišení úprav hlášení a mazání příloh vychází z dokumentace GitHubu odkazované
+v [zásadách](../tutor/soukromi.html). Neproběhlo právní posouzení.
+
+Oba manifesty znovu sestavené publikační kopie 0.4.3 obsahují odkazy na obě
+stránky. Kontrola ostatních 47 souborů proti studentské verzi prošla. Po zastavení
+prvního renderu kvůli písmu grafů v R 4.6.2 prošel celý render s R 4.5.1.
+V Chromu při šířkách 360 a 1280 px ověřeny místní odkazy, styly obou stránek
+a šířka obsahu včetně návodu. Kontrola map prošla. Před nasazením obě nové
+veřejné adresy vracely HTTP 404. Vydání v katalogu ani nasazení webu se neprovádělo.
+
 <a id="tutor-katalog-2026-12-17"></a>
 
 ## 2026-12-17 — Samostatný archiv tutora pro katalog OpenAI

@@ -37,8 +37,11 @@ Oba manifesty publikační kopie přebírají identitu a verzi pluginu.
 Skript ověřuje shodu všech ostatních souborů se studentskou variantou pro
 ChatGPT. V `scripts/tutor/submission.cjs` se udržují údaje pro katalog, včetně
 anglického popisu, překladu `cs-CZ` a poznámek k jednotlivým verzím v `notes`.
-Chybějící poznámku skript vynechá. Před odesláním zkontrolujte aktuálnost
-popisů, veřejné odkazy včetně zásad ochrany soukromí a podmínek používání
+Chybějící poznámku skript vynechá. [Zásady ochrany soukromí](../../tutor/soukromi.html)
+a [podmínky používání](../../tutor/podminky.html) kopíruje Quarto z adresáře
+`tutor/` do webu jako samostatné stránky. Export kontroluje místní zdroje
+a zapisuje adresy do obou manifestů. Před odesláním zkontrolujte aktuálnost
+popisů, dostupnost všech čtyř odkazů bez přihlášení po nasazení webu
 a výsledky kontrol v [portálu OpenAI](https://developers.openai.com/plugins/deploy/submission).
 
 ### Co export přibaluje

@@ -33,8 +33,14 @@ function buildSubmission({chatgpt_directory, version, files, chapters}, work, ou
     shortDescription: 'Statistics tutor in Czech',
     longDescription: `Study introductory statistics in Czech with a tutor for psychology students. Ask for an explanation, work through an exercise one question at a time, or take a practice quiz with feedback. Includes chapters 1–${chapters} of Základy statistiky pro psychology, exercises, solutions, a glossary, formulas, and Excel guidance.`,
     websiteURL: web + 'quarto/ai_tutor.html',
+    privacyPolicyURL: web + 'tutor/soukromi.html',
+    termsOfServiceURL: web + 'tutor/podminky.html',
     supportURL: 'https://github.com/reckak/statistics-for-psychology/issues'
   });
+  for (const url of [listing.privacyPolicyURL, listing.termsOfServiceURL]) {
+    const page = read(path.join(root, url.slice(web.length)));
+    assert(page.includes(listing.displayName) && page.includes(listing.developerName), url);
+  }
   assert.equal(listing.developerName, 'Karel Rečka');
   assert.equal(listing.category, 'Education & Research');
   assert(listing.displayName.length <= 30 && listing.shortDescription.length <= 30);

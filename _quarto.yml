@@ -13,6 +13,7 @@ project:
   # copies matching folders from tmp/, plugins/ and node_modules/.
   resources:
     - /assets/
+    - /tutor/
     - /data/*.xlsx
     - /data/kapitola_11/jasp/*.jasp
     - /data/kapitola_11/jasp/reseni/*.jasp

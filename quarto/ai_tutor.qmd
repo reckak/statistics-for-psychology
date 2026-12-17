@@ -2,6 +2,8 @@
 
 Tato stránka popisuje, jak si stáhnout AI tutora k učebnici, nainstalovat jej do chatovacího asistenta a začít s ním studovat. Tutora nemusíte používat; výklad, příklady i cvičení v učebnici jsou úplné i bez něj.
 
+Pro plugin **Statistika pro psychology** v ChatGPT a Codexu si přečtěte [zásady ochrany soukromí](../tutor/soukromi.html) a [podmínky používání](../tutor/podminky.html). Při procvičování používejte smyšlená data. Do chatu nevkládejte údaje o skutečných klientech ani účastnících výzkumu.
+
 ## Co vám AI tutor nabízí {#sec-ai-tutor-nabidka}
 
 AI tutor je doplněk k učebnici. Nainstalujete si jej do chatovacího asistenta, kterého používáte (ChatGPT, Claude nebo Gemini), a potom s ním můžete probírat učivo podobně jako s lektorem. Tutor má k dispozici úplný text kapitol 1–10 včetně cvičení a řešení, slovníček pojmů, přehled značení a vzorců a přehled funkcí Excelu. Kapitoly ani přehledy do chatu nenahráváte, jsou součástí tutora. [Kapitolu 11](kapitola_11.qmd) o programu JASP a otázky k procvičování v [kapitole 12](kapitola_12.qmd) tutor neobsahuje; najdete je jen v učebnici.
