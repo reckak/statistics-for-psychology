@@ -95,12 +95,21 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 
 - **Originál zůstává.** Původní MP3 ze syntézy se nemění.
 - **Webová verze** je převod originálu do mono s datovým tokem podle volby
-  autora. Na webu se snímky přepínají samy, proto se z ní vystřihnou
-  oznámení snímků („Snímek dvacet tři.“) a na prvním snímku i věty, které
-  vysvětlují postup podle čísel snímků. Originál je zachovává pro poslech
-  se staženou prezentací. Ukládá se vedle originálu jako
-  `<základ>_<hlas>_<tok>k.mp3`; časy snímků a vystřižené úseky zapisuje
-  skript do manifestu (`web_audio`).
+  autora. Ukládá se vedle originálu jako
+  `<základ>_<hlas>_<tok>k.mp3`; časy snímků zapisuje skript do manifestu
+  (`web_audio`).
+- **Nahrávky bez oznámení snímků:** scénáře podle
+  [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
+  čísla snímků nevyslovují ([značky snímků](TEXT2SPEECH.md#znacky-snimku)).
+  Webová verze takové nahrávky je jen převod bez střihu a časy snímků
+  přebírá z manifestu nahrávky. Skript `scripts/prezentace-web-audio.cjs`
+  zatím počítá jen se staršími nahrávkami s oznámeními; upraví se při
+  převodu první nahrávky bez nich.
+- **Starší nahrávky s oznámeními** (kapitoly 4–10 do 2026-12-17): na webu
+  se snímky přepínají samy, proto se z webové verze vystřihnou oznámení
+  snímků („Snímek dvacet tři.“) a na prvním snímku i věty, které vysvětlují
+  postup podle čísel snímků. Originál je zachovává. Vystřižené úseky zapisuje
+  skript do manifestu.
 - **Kontrola střihu:** skript ověří délku každého vystřiženého úseku proti
   textu scénáře a tempu řeči a vytvoří ukázku všech míst střihu za sebou.
   Před zveřejněním ji předej autorovi k poslechu.
