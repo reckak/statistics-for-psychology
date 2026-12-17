@@ -134,3 +134,27 @@ pro odvozený výukový plán v balíčku tutora. Cíle, přesné lokátory
 a nepovinné bloky se přebírají z textu kapitoly; pojmy a značky z přehledů.
 [Postup a ověření](../PROVOZ.md#export-ai-tutora). Doplnění nemění učivo
 ani datum původní obsahové kontroly karty.
+
+<a id="prezentace-02"></a>
+
+### Prezentace a doprovodný scénář
+
+Prezentace ke kapitole je v [presentations/kapitola_02/](../../presentations/kapitola_02/). Dne 2026-12-17
+byla sladěna s kapitolou ve znění po doplnění odlišení efektu podlahy/stropu od nesouměrného jevu (2026-12-16):
+33 slidů, z toho titulek, obsah, šest předělů (3, 8, 11, 22, 28, 31), 23 výkladových slidů a dva slidy
+procvičování. Pořadí a hodnoty odpovídají povinné části kapitoly; proti dřívějším 21 slidům přibyly slidy
+k dělení stonků, poloze mezí histogramu, zešikmení bez efektu podlahy či stropu, intervalům a histogramu
+v Excelu a k doprovodnému sešitu, bez nových pojmů. Grafy kreslí `scripts/kapitola_02-prezentace-grafy.R`
+z `data/kapitola_02.csv` ve formátu slidu podle pravidla R98 o velikosti grafů (dohodnuto 2026-12-17). Poznámky mají heslovitou podobu v PPTX
+a podrobnou v [DOCX](../../presentations/kapitola_02/kapitola_02_poznamky.docx).
+
+[Sešit cvičení](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx) nahradil dva
+dřívější sešity s cvičnými daty a řešením. Má list `Prehled` a pět listů úloh (U1_podminka, U2_gender,
+U3_spanek, U4_slova, U5_odpocatost) se stejnými fiktivními daty 72 účastníků, která nejsou součástí kapitoly
+ani `data/kapitola_02.xlsx`; generátor je `scripts/kapitola_02-prezentace-cviceni.py`. Na výslovnou žádost
+autora připraven [scénář pro syntézu řeči](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar.txt)
+ke slidům 1–30 se [značkami snímků](../TEXT2SPEECH.md), [průvodním dokumentem](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar_podklady.md)
+a [manifestem](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar_manifest.json), bez nahrávky.
+Rozsah kapitoly se nemění; postup a kontroly jsou v
+[autorské historii](../../quarto/README.md#prezentace-02-2026-12-17). Soulad tohoto doplnění s prezentací
+zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
