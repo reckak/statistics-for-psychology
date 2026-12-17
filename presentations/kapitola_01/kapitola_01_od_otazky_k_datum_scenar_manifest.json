@@ -1,0 +1,785 @@
+{
+  "date": "2026-12-17",
+  "script": "presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar.txt",
+  "script_sha256": "7187b1ec5400638247d6d3cb2e6e8d0dbb8722c07c501573491aa2a4ef0e8d50",
+  "synthesis_input_sha256": "d8ec7255c557f42dce10e0a1869fb5ac06fcd527ab85ea565ac4a3358e1b0fb1",
+  "encoding": "UTF-8",
+  "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
+  "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
+  "word_count": 3954,
+  "character_count": 27123,
+  "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
+  "scope": {
+    "included_slides": [
+      1,
+      33
+    ],
+    "excluded_slides": [
+      34,
+      45
+    ],
+    "exclusions": "Závěrečné procvičování (úlohy 1–7) a jeho řešení, otázky k zamyšlení, organizační pokyny a bibliografické údaje citovaných zdrojů."
+  },
+  "estimated_duration_minutes_at_105_to_125_wpm": [
+    32,
+    38
+  ],
+  "sources": [
+    {
+      "path": "presentations/kapitola_01/kapitola_01_od_otazky_k_datum.pptx",
+      "sha256": "166a2dee86bbf11e1de39f0f5df063800c3d6983e0f31278701a79ede816c2f6"
+    },
+    {
+      "path": "presentations/kapitola_01/kapitola_01_poznamky.docx",
+      "sha256": "f3f909320260bf5739c02903b8229ab5e8653640c86a91f4724a2a2451b7f96b"
+    },
+    {
+      "path": "quarto/kapitola_01.qmd",
+      "sha256": "3856437e8c630f520f2b382eb6e3aa92cbab02707ed8d112458cc78db7743ab8"
+    },
+    {
+      "path": "scripts/kapitola_01-prezentace-grafy.R",
+      "sha256": "51e9eb227190ff0c5be58a786b3bb6b9b3ae0ee5417b7fa8b3fa8894278df109"
+    }
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "title": "Od psychologické otázky k datům",
+      "marker": "[Snímek 1: Od psychologické otázky k datům]",
+      "start_character": 0,
+      "end_character": 643,
+      "word_count": 94
+    },
+    {
+      "number": 2,
+      "title": "Obsah přednášky",
+      "marker": "[Snímek 2: Obsah přednášky]",
+      "start_character": 643,
+      "end_character": 1189,
+      "word_count": 84,
+      "kind": "overview"
+    },
+    {
+      "number": 3,
+      "title": "Od otázky k proměnným",
+      "marker": "[Snímek 3: Od otázky k proměnným]",
+      "start_character": 1189,
+      "end_character": 1315,
+      "word_count": 20,
+      "kind": "section"
+    },
+    {
+      "number": 4,
+      "title": "Psychologická otázka a statistika",
+      "marker": "[Snímek 4: Psychologická otázka a statistika]",
+      "start_character": 1315,
+      "end_character": 2517,
+      "word_count": 184
+    },
+    {
+      "number": 5,
+      "title": "Případ, proměnná a hodnota",
+      "marker": "[Snímek 5: Případ, proměnná a hodnota]",
+      "start_character": 2517,
+      "end_character": 3589,
+      "word_count": 164
+    },
+    {
+      "number": 6,
+      "title": "Populace, výběr a druhy závěrů",
+      "marker": "[Snímek 6: Populace, výběr a druhy závěrů]",
+      "start_character": 3589,
+      "end_character": 3745,
+      "word_count": 28,
+      "kind": "section"
+    },
+    {
+      "number": 7,
+      "title": "Populace a výběr",
+      "marker": "[Snímek 7: Populace a výběr]",
+      "start_character": 3745,
+      "end_character": 4699,
+      "word_count": 139,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: populace-vyber-inference"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Popis, zobecnění a příčina",
+      "marker": "[Snímek 8: Popis, zobecnění a příčina]",
+      "start_character": 4699,
+      "end_character": 5506,
+      "word_count": 118
+    },
+    {
+      "number": 9,
+      "title": "Jak získáme účastníky",
+      "marker": "[Snímek 9: Jak získáme účastníky]",
+      "start_character": 5506,
+      "end_character": 6764,
+      "word_count": 172
+    },
+    {
+      "number": 10,
+      "title": "Souvislost, příčina a experiment",
+      "marker": "[Snímek 10: Souvislost, příčina a experiment]",
+      "start_character": 6764,
+      "end_character": 6916,
+      "word_count": 23,
+      "kind": "section"
+    },
+    {
+      "number": 11,
+      "title": "Souvislost a příčina",
+      "marker": "[Snímek 11: Souvislost a příčina]",
+      "start_character": 6916,
+      "end_character": 7746,
+      "word_count": 121,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: souvislost-pricina"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Společná příčina a společný následek",
+      "marker": "[Snímek 12: Společná příčina a společný následek]",
+      "start_character": 7746,
+      "end_character": 9014,
+      "word_count": 180,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: podpora-motivace",
+        "scripts/kapitola_01-prezentace-grafy.R: jednickari-motivace"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Experiment: ticho a rušivé zvuky",
+      "marker": "[Snímek 13: Experiment: ticho a rušivé zvuky]",
+      "start_character": 9014,
+      "end_character": 9958,
+      "word_count": 140
+    },
+    {
+      "number": 14,
+      "title": "Role proměnných ve výzkumné otázce",
+      "marker": "[Snímek 14: Role proměnných ve výzkumné otázce]",
+      "start_character": 9958,
+      "end_character": 10983,
+      "word_count": 143
+    },
+    {
+      "number": 15,
+      "title": "Interní a externí validita",
+      "marker": "[Snímek 15: Interní a externí validita]",
+      "start_character": 10983,
+      "end_character": 11877,
+      "word_count": 130
+    },
+    {
+      "number": 16,
+      "title": "Pravděpodobnostní výběr a náhodné přiřazení",
+      "marker": "[Snímek 16: Pravděpodobnostní výběr a náhodné přiřazení]",
+      "start_character": 11877,
+      "end_character": 12733,
+      "word_count": 127,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: vyber-prideleni"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Co vlastně měříme",
+      "marker": "[Snímek 17: Co vlastně měříme]",
+      "start_character": 12733,
+      "end_character": 12867,
+      "word_count": 20,
+      "kind": "section"
+    },
+    {
+      "number": 18,
+      "title": "Konstrukt a operacionalizace",
+      "marker": "[Snímek 18: Konstrukt a operacionalizace]",
+      "start_character": 12867,
+      "end_character": 14022,
+      "word_count": 166,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: od-konstruktu-k-zaznamu"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Co ukazatel zachytí a co ne",
+      "marker": "[Snímek 19: Co ukazatel zachytí a co ne]",
+      "start_character": 14022,
+      "end_character": 15132,
+      "word_count": 164,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: rozsah-konstruktu"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Úrovně měření",
+      "marker": "[Snímek 20: Úrovně měření]",
+      "start_character": 15132,
+      "end_character": 15268,
+      "word_count": 18,
+      "kind": "section"
+    },
+    {
+      "number": 21,
+      "title": "Nominální a ordinální měření",
+      "marker": "[Snímek 21: Nominální a ordinální měření]",
+      "start_character": 15268,
+      "end_character": 16012,
+      "word_count": 107
+    },
+    {
+      "number": 22,
+      "title": "Intervalové a poměrové měření",
+      "marker": "[Snímek 22: Intervalové a poměrové měření]",
+      "start_character": 16012,
+      "end_character": 16888,
+      "word_count": 135
+    },
+    {
+      "number": 23,
+      "title": "Co se zachová při změně zápisu",
+      "marker": "[Snímek 23: Co se zachová při změně zápisu]",
+      "start_character": 16888,
+      "end_character": 18198,
+      "word_count": 196,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: zmena-zapisu"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Psychologické skóry a význam rozdílů",
+      "marker": "[Snímek 24: Psychologické skóry a význam rozdílů]",
+      "start_character": 18198,
+      "end_character": 19061,
+      "word_count": 127
+    },
+    {
+      "number": 25,
+      "title": "Diskrétnost, spojitost a přesnost",
+      "marker": "[Snímek 25: Diskrétnost, spojitost a přesnost]",
+      "start_character": 19061,
+      "end_character": 20163,
+      "word_count": 159,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: diskretnost-a-zaznam"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Chyba, nejistota a kvalita měření",
+      "marker": "[Snímek 26: Chyba, nejistota a kvalita měření]",
+      "start_character": 20163,
+      "end_character": 20302,
+      "word_count": 22,
+      "kind": "section"
+    },
+    {
+      "number": 27,
+      "title": "Rozdíly, chyby a nejistota",
+      "marker": "[Snímek 27: Rozdíly, chyby a nejistota]",
+      "start_character": 20302,
+      "end_character": 21378,
+      "word_count": 151
+    },
+    {
+      "number": 28,
+      "title": "Výběrová variabilita a zkreslení neúčastí",
+      "marker": "[Snímek 28: Výběrová variabilita a zkreslení neúčastí]",
+      "start_character": 21378,
+      "end_character": 22265,
+      "word_count": 122,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: variabilita-a-neucast"
+      ]
+    },
+    {
+      "number": 29,
+      "title": "Reliabilita a validita měření",
+      "marker": "[Snímek 29: Reliabilita a validita měření]",
+      "start_character": 22265,
+      "end_character": 23601,
+      "word_count": 200,
+      "graph": [
+        "scripts/kapitola_01-prezentace-grafy.R: terc-reliabilita-validita"
+      ]
+    },
+    {
+      "number": 30,
+      "title": "Jak spolu souvisí reliabilita a validita",
+      "marker": "[Snímek 30: Jak spolu souvisí reliabilita a validita]",
+      "start_character": 23601,
+      "end_character": 24670,
+      "word_count": 154
+    },
+    {
+      "number": 31,
+      "title": "Datová matice",
+      "marker": "[Snímek 31: Datová matice]",
+      "start_character": 24670,
+      "end_character": 24796,
+      "word_count": 21,
+      "kind": "section"
+    },
+    {
+      "number": 32,
+      "title": "Datová matice: modelová data",
+      "marker": "[Snímek 32: Datová matice: modelová data]",
+      "start_character": 24796,
+      "end_character": 25969,
+      "word_count": 165
+    },
+    {
+      "number": 33,
+      "title": "Chybějící údaj, nula a číselný kód",
+      "marker": "[Snímek 33: Chybějící údaj, nula a číselný kód]",
+      "start_character": 25969,
+      "end_character": 27123,
+      "word_count": 160
+    }
+  ],
+  "intended_synthesis": {
+    "status": "not_synthesized",
+    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+  },
+  "pronunciation_dictionary": [
+    {
+      "term": "statistika, statistický, statisticky",
+      "spoken": "statystyka, statystický, statystické a tvary",
+      "origin": "Tvrdé ti podle R53; návaznost na scénáře kapitol 6–10.",
+      "text_check": "applied"
+    },
+    {
+      "term": "studie, studijní",
+      "spoken": "studyje, studyji, studyí; studyjní",
+      "origin": "Tvrdé di; návaznost na předchozí scénáře.",
+      "text_check": "applied"
+    },
+    {
+      "term": "validita",
+      "spoken": "validyta a tvary",
+      "origin": "Tvrdé di; návaznost na scénář kapitoly 10.",
+      "text_check": "applied"
+    },
+    {
+      "term": "ordinální",
+      "spoken": "ordynální a tvary",
+      "origin": "Tvrdé di; návaznost na scénář kapitoly 10.",
+      "text_check": "applied"
+    },
+    {
+      "term": "diskrétní, diskrétnost",
+      "spoken": "dyskrétní, dyskrétnost",
+      "origin": "Tvrdé di v přejatém slově; jazykové posouzení (ve scénáři kapitoly 5 zůstal původní pravopis).",
+      "text_check": "applied"
+    },
+    {
+      "term": "definice",
+      "spoken": "definyce a tvary",
+      "origin": "Tvrdé ni v přejatém slově; jazykové posouzení (ve scénáři kapitoly 8 zůstal tvar definici).",
+      "text_check": "applied"
+    },
+    {
+      "term": "motivace, motivovaný",
+      "spoken": "motyvace, motyvovaný a tvary",
+      "origin": "Tvrdé ti v přejatém slově; jazykové posouzení.",
+      "text_check": "applied"
+    },
+    {
+      "term": "mechanismus",
+      "spoken": "mechanysmus a tvary",
+      "origin": "Tvrdé ni v přejatém slově; jazykové posouzení.",
+      "text_check": "applied"
+    },
+    {
+      "term": "prediktor",
+      "spoken": "predyktor a tvary",
+      "origin": "Tvrdé di; jazykové posouzení (ve scénáři kapitoly 5 zůstal tvar prediktivní).",
+      "text_check": "applied"
+    },
+    {
+      "term": "identifikační, identifikátor",
+      "spoken": "identyfikační, identyfikátor",
+      "origin": "Tvrdé ti; návaznost na scénář kapitoly 9 (identyfikační).",
+      "text_check": "applied"
+    },
+    {
+      "term": "reprezentativnost, reprezentativní",
+      "spoken": "reprezentatyvnost, reprezentatyvní",
+      "origin": "Tvrdé ti; obdoba relatyvní a alternatyvní.",
+      "text_check": "applied"
+    },
+    {
+      "term": "teoreticky, automaticky, systematický",
+      "spoken": "teoretycky, automatycky, systematycké",
+      "origin": "Tvrdé ti; návaznost na předchozí scénáře.",
+      "text_check": "applied"
+    },
+    {
+      "term": "schéma, schopnost, shrnout, shrnuje, shora, shodně",
+      "spoken": "s+U+200B+chéma, s+U+200B+chopnost, s+U+200B+hrnout, s+U+200B+hrnuje, s+U+200B+hora, s+U+200B+hodně",
+      "origin": "Pravidlo sh/sch v TEXT2SPEECH.md.",
+      "text_check": "applied"
+    },
+    {
+      "term": "P01, P04, P05, P06",
+      "spoken": "pé+U+200B+nula+U+200B+jedna a obdobně",
+      "origin": "Jeden mluvený celek kódu (R53).",
+      "text_check": "applied"
+    },
+    {
+      "term": "IQ",
+      "spoken": "í+U+200B+kvé",
+      "origin": "Ukázka v TEXT2SPEECH.md (í+U+200B+kvé+U+200B+skór).",
+      "text_check": "applied"
+    },
+    {
+      "term": "víceslovná čísla a desetinná čísla",
+      "spoken": "například dvacet+U+200B+pět, sto+U+200B+pět, šedesát+U+200B+osm, jedna+U+200B+celá+U+200B+tři+U+200B+šest, šest+U+200B+celých+U+200B+osm, minus devadesát+U+200B+devět",
+      "origin": "R97 (dohoda autora 2026-12-17): desetinná místa po číslicích, slova jednoho čísla spojená U+200B, minus samostatně.",
+      "text_check": "applied"
+    }
+  ],
+  "remaining_di_ti_ni_words_reviewed": [
+    "ani",
+    "aniž",
+    "bakalářští",
+    "bdění",
+    "bezchybnosti",
+    "bezprostřední",
+    "bodování",
+    "budoucnosti",
+    "chybění",
+    "deseti",
+    "desetinnou",
+    "desetinná",
+    "desetiprocentní",
+    "devíti",
+    "dobrovolníci",
+    "dobrovolníky",
+    "dobrovolníků",
+    "dolní",
+    "dostupnosti",
+    "dotazníku",
+    "dvaceti",
+    "dvacetipěti",
+    "dvanácti",
+    "dvousetčtyřiceti",
+    "dyskrétní",
+    "externí",
+    "hledisek",
+    "hlediska",
+    "hodin",
+    "hodiny",
+    "hodinách",
+    "hodnocení",
+    "horní",
+    "identyfikační",
+    "inferenční",
+    "interní",
+    "jedinou",
+    "jediný",
+    "jedničkou",
+    "jedničkáři",
+    "jemností",
+    "kauzální",
+    "kolísání",
+    "konkrétní",
+    "konkrétního",
+    "konstantní",
+    "kódování",
+    "laboratorní",
+    "lidi",
+    "lidí",
+    "losování",
+    "matice",
+    "možnosti",
+    "mění",
+    "měníme",
+    "měření",
+    "nahodilý",
+    "naproti",
+    "nemění",
+    "neměníme",
+    "není",
+    "neochrání",
+    "neodstraní",
+    "neodstraníme",
+    "netvrdí",
+    "nezachránil",
+    "nezměnili",
+    "neúčasti",
+    "nic",
+    "nich",
+    "nikoli",
+    "nimi",
+    "ničím",
+    "nižší",
+    "nominální",
+    "nominálních",
+    "ní",
+    "ním",
+    "nízkou",
+    "níž",
+    "obtížnost",
+    "obtížnější",
+    "ochotní",
+    "odhadování",
+    "odpovědi",
+    "odpovědí",
+    "odpovědím",
+    "odpočatosti",
+    "odstranit",
+    "odvodit",
+    "ohodnotil",
+    "okolnosti",
+    "omezení",
+    "omezeními",
+    "opakování",
+    "opakováním",
+    "opatření",
+    "operacionální",
+    "ordynální",
+    "ordynálních",
+    "osobní",
+    "ostatní",
+    "ovlivní",
+    "označení",
+    "označením",
+    "očekávání",
+    "padesáti",
+    "paměti",
+    "pamětí",
+    "patnácti",
+    "platil",
+    "platit",
+    "podílům",
+    "podívejme",
+    "pojmenování",
+    "posoudíme",
+    "potíž",
+    "použití",
+    "pozorování",
+    "pořadí",
+    "pravděpodobnostní",
+    "procvičování",
+    "prodloužení",
+    "promění",
+    "prostředí",
+    "první",
+    "prvním",
+    "pěti",
+    "přesností",
+    "převádí",
+    "přečnívá",
+    "přiblížení",
+    "přibíráním",
+    "přidání",
+    "přihlédnutím",
+    "přiřazení",
+    "přiřazením",
+    "přání",
+    "přítomnosti",
+    "působení",
+    "původní",
+    "původního",
+    "reprezentatyvní",
+    "rodina",
+    "rozdíl",
+    "rozdíly",
+    "rozdílů",
+    "rozhodování",
+    "rozlišení",
+    "rozpoznávání",
+    "rozšíření",
+    "ročník",
+    "ročníku",
+    "různí",
+    "schopnosti",
+    "seřadíme",
+    "simulovaní",
+    "složení",
+    "snímek",
+    "snímku",
+    "snímky",
+    "souvislosti",
+    "společností",
+    "statystické",
+    "statystický",
+    "studenti",
+    "studyjní",
+    "stupnic",
+    "stupnice",
+    "stupních",
+    "střední",
+    "testování",
+    "ti",
+    "ticho",
+    "tichu",
+    "tisíce",
+    "totiž",
+    "trojúhelníky",
+    "trvání",
+    "tvrdit",
+    "tvrdí",
+    "tvrzení",
+    "tím",
+    "třetí",
+    "události",
+    "ujasnit",
+    "uspořádání",
+    "uvažování",
+    "uvnitř",
+    "uvádí",
+    "učebnici",
+    "učení",
+    "učením",
+    "vidíte",
+    "vizuální",
+    "vlastnosti",
+    "vlastností",
+    "vlastního",
+    "vlastním",
+    "vrátit",
+    "vstávání",
+    "vybavení",
+    "vybavování",
+    "vybrání",
+    "vybírání",
+    "vyhodnocení",
+    "vylosovaní",
+    "vymezení",
+    "vyměnit",
+    "vystihuje",
+    "vysvětlení",
+    "vznikla",
+    "vznikne",
+    "vzniká",
+    "výzkumník",
+    "všichni",
+    "zachytit",
+    "zachytí",
+    "zajistit",
+    "zaměnit",
+    "zaměnitelné",
+    "zaokrouhlení",
+    "zapamatování",
+    "zapsání",
+    "zařadíme",
+    "zdůvodnit",
+    "zdůvodnění",
+    "zkoumání",
+    "zkreslení",
+    "zkušenosti",
+    "změnil",
+    "změnila",
+    "změnit",
+    "změní",
+    "zní",
+    "zobecnitelnost",
+    "zobecnění",
+    "zpřesnit",
+    "zpřesnění",
+    "ztratil",
+    "zvláštním",
+    "zvýšení",
+    "základních",
+    "západních",
+    "získaní",
+    "získání",
+    "zúčastnit",
+    "zčásti",
+    "úrovni",
+    "úspěšnosti",
+    "úspěšností",
+    "úzkosti",
+    "účastníci",
+    "účastník",
+    "účastníka",
+    "účastníkovi",
+    "účastníky",
+    "účastníků",
+    "češtiny",
+    "čtyřsetosmdesáti",
+    "části",
+    "částí",
+    "řešení",
+    "šesti",
+    "školní"
+  ],
+  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například rozdíl, ticho, tisíce, nic, rodina, studenti, deseti, konkrétní, nominální, kauzální, laboratorní, operacionální). Slova diakritika, politický, respondenti a alternativní byla ve výkladu obejita jiným vyjádřením. Poslechové ověření neproběhlo.",
+  "numeric_verification": {
+    "method": "Python 3.15, přepočet hodnot ve výkladu proti kapitole a prezentaci (build_scenar.py v ignorované složce tmp/).",
+    "values": [
+      "°F = °C × 9/5 + 32: 10→50, 15→59, 20→68, 25→77; rozdíl 5 °C = 9 °F; 20/10 = 2, 68/50 = 1,36",
+      "8 h = 480 min, 4 h = 240 min, poměr 2",
+      "1 000 studentů, výběr 100 → pravděpodobnost 10 %",
+      "skupiny ve schématu výběrové variability: 2, 3 a 4 podporovatelé ze 6",
+      "datová matice P01 6 h / 5 slov / dopoledne / 2; P05 chybí spánek; P06 0 slov; P04 50 → 5 podle formuláře",
+      "zaokrouhlení 6,8 h a 7,2 h na celé hodiny = 7 h; přípustný kód chybění −99 mimo rozsah 0–24 h"
+    ],
+    "result": "Bez rozdílu."
+  },
+  "checks": {
+    "markers_once_in_order": true,
+    "markers_in_synthesis_input": 0,
+    "digits_found": [],
+    "math_or_markup_symbols_found": [],
+    "greek_letters_found": [],
+    "urls_found": [],
+    "standalone_letters_found": [],
+    "risky_original_forms_found": [],
+    "fraction_words_found": [],
+    "normal_space_inside_numbers_found": [],
+    "sh_sch_without_zwsp_found": [],
+    "zwsp_count": 55,
+    "zwsp_tokens": {
+      "S+U+200B+chéma": 5,
+      "devadesát+U+200B+devět": 1,
+      "dvaceti+U+200B+pěti": 1,
+      "dvacet+U+200B+pět": 1,
+      "dvou+U+200B+set+U+200B+čtyřiceti": 1,
+      "jedna+U+200B+celá+U+200B+tři+U+200B+šest": 1,
+      "nula+U+200B+celá+U+200B+pět": 1,
+      "pé+U+200B+nula+U+200B+jedna": 6,
+      "pé+U+200B+nula+U+200B+pět": 1,
+      "pé+U+200B+nula+U+200B+čtyři": 1,
+      "pé+U+200B+nula+U+200B+šest": 1,
+      "pět+U+200B+celých+U+200B+pět": 1,
+      "sedm+U+200B+celých+U+200B+dva": 1,
+      "sto+U+200B+deset": 1,
+      "sto+U+200B+pět": 2,
+      "s+U+200B+chopnost": 1,
+      "s+U+200B+chopnosti": 1,
+      "s+U+200B+chéma": 2,
+      "s+U+200B+chématu": 1,
+      "s+U+200B+hodně": 1,
+      "s+U+200B+hora": 1,
+      "s+U+200B+hrnout": 1,
+      "s+U+200B+hrnuje": 1,
+      "í+U+200B+kvé": 1,
+      "čtyř+U+200B+set+U+200B+osmdesáti": 1,
+      "šedesát+U+200B+osm": 1,
+      "šest+U+200B+celých+U+200B+osm": 1
+    },
+    "zwsp_not_between_letters": [],
+    "literal_backslash_u200b_found": false,
+    "line_endings": "LF",
+    "bom": false
+  },
+  "limitations": [
+    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
+    "Výslovnost přepisů (zejména nových: dyskrétní, definyce, motyvace, mechanysmus, predyktor) nebyla ověřena poslechem.",
+    "Časy snímků vzniknou až z časování slov po syntéze."
+  ],
+  "audio": null
+}
