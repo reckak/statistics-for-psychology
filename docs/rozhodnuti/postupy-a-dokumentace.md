@@ -641,6 +641,9 @@ spojovník uvnitř mluveného celku má nahradit znak U+200B. Tím se mění
 původní pravidlo R53 o spojovnících. Aktuální zápis a příklady udržuje
 [TEXT2SPEECH.md](../TEXT2SPEECH.md#úplný-mluvený-zápis).
 
+*Doplnění evidence 2026-12-17:* oznámení snímků a zápis desetinných čísel
+částečně nahrazuje [R97](#r97-scenare-bez-oznameni).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace
@@ -975,3 +978,93 @@ pilotem je kapitola 10. PDF, balíček AI tutora ani výklad kapitol se nemění
 
 Provedení a kontroly eviduje
 [autorská historie](../../quarto/README.md#prezentace-s-vykladem-2026-12-16).
+
+*Doplnění evidence 2026-12-17:* věta „pravidlo scénářů v TEXT2SPEECH.md
+se nemění“ platila do 2026-12-17. Nové scénáře čísla snímků nevyslovují
+podle [R97](#r97-scenare-bez-oznameni); originály stávajících nahrávek
+oznámení zachovávají.
+
+<a id="r97-scenare-bez-oznameni"></a>
+
+## R97 — Scénáře bez oznámení snímků, desetinná čísla po číslicích
+
+*[Aktuální platnost a hlavní místo pravidla](../ROZHODNUTI.md#r97-scenare-bez-oznameni). Původní záznam dohody:*
+
+**Stav:** schváleno 2026-12-17. **Rozsah:** nové a upravované scénáře
+pro syntézu řeči (při aktualizaci prezentací kapitol 1–9 a dále) a jejich
+manifesty; webové verze nahrávek z nich. Stávající nahrávky a jejich
+webové verze se nemění.
+
+**Volba:**
+
+- **Bez oznámení snímků.** Scénář nevyslovuje „Snímek N.“ a úvod
+  nevysvětluje postup podle čísel snímků. Každý snímek uvozuje
+  nevyslovovaná značka `[Snímek N: titulek]`; vstup pro syntézu je scénář
+  bez značek a manifest uvádí pozice snímků v tomto vstupu.
+- **Časy snímků** se určí z časování slov od služby; seskupit krátké
+  snímky do jednoho úseku lze jen s ním, jinak se každý snímek syntetizuje
+  zvlášť. Značky kapitol v MP3 nesou název „Snímek N: titulek“.
+- **Web:** webová verze takové nahrávky se nestříhá.
+- **Desetinná čísla** se čtou po číslicích: „nula celá šest pět čtyři“
+  pro 0,654; tvary „… tisícin“ a „… desetin“ se nepoužívají.
+- **Slova jednoho čísla** se spojují nulovou mezerou U+200B (desetinná čísla
+  i víceslovné celé a řadové číslovky).
+
+Aktuální znění udržují [TEXT2SPEECH.md](../TEXT2SPEECH.md#znacky-snimku)
+a [PREZENTACE_S_VYKLADEM.md](../PREZENTACE_S_VYKLADEM.md#nahrávka-na-webu).
+Částečně nahrazuje R53 (oznámení snímků, dosavadní vzory zápisu
+desetinných čísel) a dovětek upřesnění R96 z 2026-12-16, podle něhož
+se pravidlo scénářů neměnilo.
+
+**Důvod:** snímky se na webu přepínají samy, takže oznámení jsou
+nadbytečná, a jejich vystřihování z webové verze přináší místa střihu,
+která je třeba kontrolovat poslechem. Začátky snímků k tomu vyslovené
+číslo nepotřebují: známe je z časování slov. Desetinná čísla čtená po
+číslicích se vyslovují jednotně a čísla spojená nulovou mezerou zazní
+bez zbytečných pauz.
+
+**Omezení:** posluchač stažené MP3 v přehrávači bez kapitol neuslyší,
+kdy přejít na další snímek. Skript webové verze se pro nahrávky bez
+oznámení upraví až u první z nich.
+
+**Doklad:**
+
+- **Podnět, 2026-12-17:** „Jak vyřešit to, že nahrávka už nepotřebuje říkat
+  slovo Slide 1, Slide 2 atd. Je možné ho ze scénářů vynechat, nebo je to
+  potřeba pro udělení značek, aby se vědělo, kde každý slide začíná
+  a končí? Jak toto optimálně vyřešit?“ Na otázku, zda nové scénáře
+  kapitol 1–9 mají oznámení vynechat a ponechat nevyslovovanou značku,
+  autor zvolil „Vynechat (Doporučeno)“.
+- **Čísla, 2026-12-17:** „Co se týče výslovnosti, ještě bych pohlídal
+  konzistenci ve výslovnosti čísel s desetinnými místy, asi nejsnadnější
+  je desetinnou část vyjmenovat po číslicích např. 0,654 = nula celá šest
+  pět čtyři a mezi jednotlivá slova pro čísla vložit nulovou mezeru, aby
+  se četla dohromady a ne se zbytečnými pauzami“. Rozšíření nulové mezery
+  na víceslovné celé číslovky bylo v plánu výslovně uvedeno a autor plán
+  schválil.
+
+<a id="r98-velikost-grafu"></a>
+
+## R98 — Grafy ve slidech co největší, s čitelnými popisky
+
+*[Aktuální platnost a hlavní místo pravidla](../ROZHODNUTI.md#r98-velikost-grafu). Původní záznam dohody:*
+
+**Stav:** schváleno 2026-12-17. **Rozsah:** nové a upravované prezentace,
+poprvé při aktualizaci prezentací kapitol 1–9.
+
+**Volba:** grafy, schémata a obrázky se na slidu zvětší co nejvíc
+v mezích estetiky a jednotného vzhledu. Rozhoduje čitelnost i drobných
+popisků v nich. Kvůli tomu lze posunout nebo upravit textová pole s čísly
+stránek, poznámkami či zdroji; příliš malý popisek se řeší novým
+vykreslením grafu s větším písmem. Aktuální znění udržuje
+[PREZENTACE.md](../PREZENTACE.md#velikost-grafu).
+
+**Důvod:** autor tyto úpravy dosud dělal ručně; drobné popisky grafů
+byly při promítání i na webu špatně čitelné.
+
+**Doklad:** zpráva autora 2026-12-17 k plánu aktualizace prezentací:
+„snažil bych se, aby grafy byly co největší v mezích možností
+a estetičnosti, hlavní je, aby i případné malé popisky v nich byly dobře
+čitelné. To byly hlavní úpravy, které jsem v nich ručně dělal, někdy jsem
+kvůli tomu musel trochu posunout nebo jinak upravit texboxy s čísly
+stránek nebo poznámkami“. Plán s tímto pravidlem autor schválil.

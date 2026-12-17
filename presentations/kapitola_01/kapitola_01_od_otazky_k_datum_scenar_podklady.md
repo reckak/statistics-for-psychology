@@ -19,8 +19,7 @@ Syntéza nebyla spuštěna; hlas a nastavení popisuje
 
 ## Formát scénáře
 
-Scénář je připraven podle dohody autora z 2026-12-17 (R97, do projektové
-dokumentace zatím nezapsáno):
+Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)):
 
 - Každý snímek uvádí samostatný řádek `[Snímek N: titulek]`, který se
   nevyslovuje. Snímky se slovně neohlašují a úvod nevysvětluje čísla snímků.
