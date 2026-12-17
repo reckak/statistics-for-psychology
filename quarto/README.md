@@ -27,10 +27,11 @@ prezentace dalších kapitol. Kapitola, slovník, osnova ani `data/kapitola_02.x
   v procvičování slide 33 s listy doprovodného sešitu. Dřívější slide „Příklady z kapitoly a cvičná
   studie“ je nyní slide 32 „Cvičná studie: 72 účastníků“. Slide 4 má výřez datové matice šesti účastníků
   vedle četnostní tabulky, slide 7 mluví o platných údajích, slide 12 upozorňuje na zahrnutí krajní
-  hodnoty, slide 29 má vzorce větším písmem. Grafy (9 obrázků) kreslí nový skript
+  hodnoty a uvádí intervaly cvičných dat (více než 3,5 až 4,5 h včetně, protože nejmenší údaj je 4,0),
+  slide 29 má vzorce větším písmem. Grafy (9 obrázků) kreslí nový skript
   `scripts/kapitola_02-prezentace-grafy.R` z `data/kapitola_02.csv` ve fyzické velikosti slidu; jsou
   větší a s čitelnými popisky (R98). Symboly mají skutečné indexy a kurzivu, nadpisy tvar „Nadpis“
-  pro webový přehrávač a všechny texty včetně předloh jazyk kontroly pravopisu čeština (1 452 běhů
+  pro webový přehrávač a všechny texty včetně předloh jazyk kontroly pravopisu čeština (1 454 běhů
   `cs-CZ`, jiný jazyk žádný). PDF vedle PPTX obnoveno.
 - **Poznámky:** heslovité v PPTX a podrobné v DOCX podle
   [R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky) a
@@ -40,29 +41,45 @@ prezentace dalších kapitol. Kapitola, slovník, osnova ani `data/kapitola_02.x
 - **Sešit:** `kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx` nahradil `kapitola_02_cvicna_data.xlsx`
   a `kapitola_02_cvicna_data_vyreseno.xlsx` (oba odstraněny až po ověření nového). Generátor
   `scripts/kapitola_02-prezentace-cviceni.py` (Python s pywin32, vlastní skrytá instance Excelu,
-  rovnice vkládané jako OMML) sestaví list `Prehled` a pět listů úloh. Na každém listu jsou stejná
-  data 72 účastníků (C3:I75, beze změny a v původním pořadí S01–S72), zadání s potřebnými vztahy
-  (12 rovnic Excelu s alternativním textem), žlutá pracovní oblast K:Q a řešení po krocích S:Y ve
-  stejných řádcích, vzorce ve sloupci Z, kontroly jinými funkcemi se sloupcem „Shoda s kroky“ a grafy
-  řešení od sloupce AC. Obsah úloh a řešení převzat z autorova řešeného sešitu včetně jeho devíti grafů.
+  rovnice vkládané jako OMML) sestaví list `Prehled` a pět listů úloh v rozvržení sešitů cvičení
+  kapitol 9 a 10. Na každém listu jsou stejná data 72 účastníků (C3:I75, beze změny a v původním
+  pořadí S01–S72), zadání s potřebnými vztahy (12 rovnic Excelu s alternativním textem), žlutá
+  pracovní oblast K:Q a řešení po krocích S:Y ve stejných řádcích, vzorce ve sloupci Z, zelené řádky
+  „Kontrola funkcí Excelu“ se sloupcem „Shoda s kroky“, blok „Postup a interpretace“ po bodech zadání
+  a grafy řešení od sloupce AC. Obsah úloh a řešení převzat z autorova řešeného sešitu včetně jeho devíti grafů.
   Opraveny popisky („málo“ → „trochu“ podle kódování, „Pohlaví“ → „genderová identita“) a překlepy
   v názvech grafů. Nově jsou v řešení kroky MIN a MAX u spánku a kumulativní četnosti odpočatosti (U5).
   Intervaly spánku mají v řešení autora podobu více než 3,5 až 4,5 h včetně … více než 8,5 až 9,5 h
   včetně. Dřívější popis sešitu uváděl [4; 5) … [9; 10) a dřívější slide [4; 5], (5; 6] …; sešit
   následuje řešení autora a pravidlo kapitoly (horní mez patří do intervalu, intervaly začínají pod
-  nejnižší hodnotou 4,0). Druhou variantu sestaví `--intervaly b`.
-- **Scénář:** `kapitola_02_cetnosti_a_rozdeleni_scenar.txt` ke slidům 1–30 (4 027 slov, odhad
-  32–38 minut), `_scenar_podklady.md` se slovníkem výslovnosti a `_scenar_manifest.json` se značkou
+  nejnižší hodnotou 4,0). Autor tuto variantu po otevření PR potvrdil (středy 4–9 h); slide 12,
+  poznámky k němu a scénář ji nyní zmiňují a generátor už druhou variantu nenabízí.
+- **Scénář:** `kapitola_02_cetnosti_a_rozdeleni_scenar.txt` ke slidům 1–30 (4 060 slov, odhad
+  32–39 minut), `_scenar_podklady.md` se slovníkem výslovnosti a `_scenar_manifest.json` se značkou
   a pozicemi každého snímku ve vstupu bez značek. Procvičování (31–33) a otázky k zamyšlení vynechány.
   Do `.gitattributes` přidán scénář (LF kvůli SHA-256 v manifestu).
 - **Kontroly:** všech 33 slidů vykresleno PowerPointem do PDF v `tmp/` a prohlédnuto, změněné slidy
   porovnány s původní prezentací. DOCX otevřen ve Wordu: 33 nadpisů shodných s nadpisy slidů, 118
   odrážek, žádný jiný odstavec, 12 stran, celý text česky. Sešit přepočítán v desktopovém Excelu
   (`CalculateFullRebuild`): 0 chyb vzorců, všech 17 kontrol „ano“, 12 rovnic s matematickou zónou,
-  210 žlutých buněk prázdných; nezávislý přepočet všech 226 hodnot řešení v Pythonu bez rozdílu (také
-  pro variantu b). Listy prohlédnuty v PDF exportu. Čísla scénáře přepočtena z `data/kapitola_02.csv`;
+  210 žlutých buněk prázdných; nezávislý přepočet všech 226 hodnot řešení v Pythonu bez rozdílu.
+  Listy prohlédnuty v PDF exportu. Čísla scénáře přepočtena z `data/kapitola_02.csv`;
   textová kontrola scénáře bez číslic, značek, zkratek a vyslovených čísel snímků, nulové mezery
   ověřeny podle kódu znaku. Kontrola odkazů `check-doc-maps.cjs` bez chyb.
+- **Sjednocení sešitu se vzory (po otevření PR):** na pokyn autora porovnán sešit s nejnovějšími sešity
+  cvičení kapitol 9 a 10 (výpis stylů, šířek, výšek, ukotvení a obsahu buněk v Excelu). Sjednoceno:
+  šířky sloupců (popisky kroků 60, vzorce 50, „Shoda s kroky“ 13, vstupy 12), záhlaví „Výsledek“ místo
+  sloučeného záhlaví, nadpis „Kontrola funkcí Excelu“ a řádky „Kontrola: FUNKCE (FUNCTION)(argumenty)“
+  se sloupcem „Shoda s kroky“ přímo proti buňce kroku (bez pomocného sloupce), „Postup a interpretace“
+  po bodech a), b) …, bílé popisky a zadané meze v tabulkách řešení, texty „Postup“ a „Zdroj“, názvy
+  rovnic „Rovnice 1“ až „Rovnice n“ na listu a na listu `Prehled` šířky, výšky řádků, legenda „Jak
+  s listy pracovat“, „Zdroj a původ údajů“ a závěrečná věta o sešitu kapitoly. Kontrola odpočatosti
+  „poslední kumulativní četnost“ nahrazena přímou funkcí COUNTIFS(odpocatost; "<=2"). Ponechané
+  odchylky dané obsahem: tabulky četností stojí ve sloupci kroků (výsledkem jsou tabulky, ne pomocné
+  tabulky ve zvláštních sloupcích), vstupem je 72řádková datová matice C:I, a proto pracovní oblast
+  začíná ve sloupci K a řešení ve sloupci S; grafy řešení od sloupce AC; indexy a kurziva symbolů
+  v buňkách jsou formátovaný text (vzory se liší i mezi sebou: podtržítko v kapitole 10, znaky
+  dolního indexu v kapitole 9).
 - **Omezení:** sešit nebyl procházen interaktivně v okně Excelu, jen přes PDF export (ten zobrazuje
   u sloupců tenké bílé okraje, které v sešitu nastavené nejsou). Scénář nebyl syntetizován ani
   poslechnut; přepisy kaunt-ifs, dyskrétní, minymální, multymodální a panyky jsou k posouzení.

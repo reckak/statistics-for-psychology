@@ -80,7 +80,7 @@ U doby spánku je mnoho různých hodnot, například šest​celých​dva nebo
 
 Meze volíme tak, aby každá hodnota patřila právě do jednoho intervalu. V učebnici dolní mez do intervalu nepatří a horní ano. Interval více než šest až sedm hodin včetně proto obsahuje šest​celých​dva, šest​celých​osm i sedm​celých​nula hodiny. Hodnota šest​celých​nula do něj nepatří. Na ose ji označuje prázdné kolečko a patří do předchozího intervalu. Šířka intervalu je sedm minus šest, tedy jedna hodina.
 
-Přípustné je i opačné pravidlo, kdy dolní mez patří dovnitř a horní ne. Na stejných datech by však vyšly jiné četnosti, protože se změní zařazení hodnot ležících přesně na mezích. Pravidlo proto musíme uvést a důsledně dodržet a dbát, aby žádná krajní hodnota nevypadla. Kdyby data obsahovala hodnotu čtyři​celé​nula, musel by první interval zahrnout obě své meze.
+Přípustné je i opačné pravidlo, kdy dolní mez patří dovnitř a horní ne. Na stejných datech by však vyšly jiné četnosti, protože se změní zařazení hodnot ležících přesně na mezích. Pravidlo proto musíme uvést a důsledně dodržet a dbát, aby žádná krajní hodnota nevypadla. Kdyby data obsahovala hodnotu čtyři​celé​nula, musel by první interval zahrnout obě své meze. Ve cvičných datech k procvičování je nejmenší údaj právě čtyři​celé​nula. Jejich intervaly proto začínají o půl hodiny níže, prvním je více než tři​celé​pět až čtyři​celé​pět hodiny včetně.
 
 Seskupením ztrácíme přesnost. Víme-li, že do intervalu více než šest až sedm hodin včetně patří osm lidí, nevíme, kolik z nich spalo nejvýše šest​celých​pět hodiny. K přesné odpovědi potřebujeme původní záznamy.
 

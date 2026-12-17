@@ -151,7 +151,9 @@ a podrobnou v [DOCX](../../presentations/kapitola_02/kapitola_02_poznamky.docx).
 [Sešit cvičení](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx) nahradil dva
 dřívější sešity s cvičnými daty a řešením. Má list `Prehled` a pět listů úloh (U1_podminka, U2_gender,
 U3_spanek, U4_slova, U5_odpocatost) se stejnými fiktivními daty 72 účastníků, která nejsou součástí kapitoly
-ani `data/kapitola_02.xlsx`; generátor je `scripts/kapitola_02-prezentace-cviceni.py`. Na výslovnou žádost
+ani `data/kapitola_02.xlsx`; generátor je `scripts/kapitola_02-prezentace-cviceni.py`. Rozvržení listů
+odpovídá sešitům cvičení kapitol 9 a 10. Intervaly spánku jsou podle volby autora více než 3,5 až 4,5 h
+včetně až více než 8,5 až 9,5 h včetně se středy 4–9 h; slide 12 na ně upozorňuje. Na výslovnou žádost
 autora připraven [scénář pro syntézu řeči](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar.txt)
 ke slidům 1–30 se [značkami snímků](../TEXT2SPEECH.md), [průvodním dokumentem](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar_podklady.md)
 a [manifestem](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar_manifest.json), bez nahrávky.

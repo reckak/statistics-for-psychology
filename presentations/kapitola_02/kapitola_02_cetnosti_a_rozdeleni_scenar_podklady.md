@@ -11,8 +11,8 @@ příkladů. Vychází z [podrobných poznámek v DOCX](kapitola_02_poznamky.doc
 Vynechává procvičování na snímcích 31–33 (předěl, cvičná studie a doprovodný
 sešit), otázky k zamyšlení, organizační pokyny a bibliografické zápisy.
 
-Text má **4 027 slov**. Při tempu 105–125 slov za minutu vychází odhad na
-**32–38 minut** bez dalších pauz; scénáře kapitol 7–10 mají 4 172 až 5 002 slov.
+Text má **4 060 slov**. Při tempu 105–125 slov za minutu vychází odhad na
+**32–39 minut** bez dalších pauz; scénáře kapitol 7–10 mají 4 172 až 5 002 slov.
 Hlas a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Značky snímků a vstup pro syntézu
@@ -59,7 +59,9 @@ kumulativně 4, 14, 28 a 36, podíl kódu 1 0,111; 33 platných údajů o spánk
 jednohodinové intervaly 3, 5, 8, 10, 5 a 2 a po posunu mezí 1, 4, 7, 10, 7 a 4;
 nejčetnější interval 10/33 = 30,3 %; kumulativně 16/33 = 0,485 a 26/33 = 0,788;
 podíl prvního intervalu 3/33 = 0,091; do šesti slov 14 výsledků (38,9 %),
-do osmi slov 26 (72,2 %); stonek 0 má 30 listů. Příklady se šesti účastníky,
+do osmi slov 26 (72,2 %); stonek 0 má 30 listů. Nejmenší údaj o spánku
+v cvičných datech doprovodného sešitu je 4,0, jejich první interval více než 3,5
+až 4,5 h včetně (ověřeno nad daty sešitu). Příklady se šesti účastníky,
 skupinami 20 a 50 studentů, 36 studenty podle přípravy a hodnotami 30 a 32
 jsou převzaty ze snímků a kapitoly a ručně přepočteny.
 
@@ -107,7 +109,7 @@ typografickou značku, řecké písmeno, URL, samostatné písmeno latinky mimo
 předložky a spojky, zkratku velkými písmeny, běžnou mezeru mezi slovy
 jednoho čísla, tvar desetin, setin či tisícin mimo dvě posouzená slova,
 slovo na sh či sch bez nulové mezery nebo původní podobu ze slovníku
-výslovnosti. Nulové mezery (141 znaků v 51 různých celcích) jsou ověřeny
+výslovnosti. Nulové mezery (147 znaků v 52 různých celcích) jsou ověřeny
 podle kódu znaku. Konce řádků jsou LF bez BOM (`.gitattributes`).
 
 Poslech ani syntéza neproběhly; textová kontrola dokládá použití přepisů,
