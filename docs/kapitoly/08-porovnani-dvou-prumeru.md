@@ -190,9 +190,30 @@ a více skupin, korekce pro více testů, neparametrické a robustní postupy,
 bootstrap, výpočet síly a plánování velikosti výběru, částečně párovaná data,
 výpočet a inference korelace.
 
-### Doprovodný scénář k prezentaci
+<a id="prezentace-08"></a>
 
-Na výslovnou žádost autora připraven 2026-11-17
+### Prezentace a doprovodný scénář
+
+Prezentace ke kapitole je v [presentations/kapitola_08/](../../presentations/kapitola_08/); 2026-12-17
+byla sladěna s aktuálním textem kapitoly. Má 39 slidů: přehled obsahu, sedm částí výkladu s oddělovacími
+slidy (22 výkladových slidů) a procvičování s oddělovacím slidem, šesti úlohami a závěrečným slidem k sešitu. Grafy slidů 16,
+19 a 27 jsou obrázky kapitoly vykreslené ve velikosti slidu skriptem `scripts/kapitola_08-prezentace-grafy.R`
+(graf poměru velikostí skupin se třemi panely jako v kapitole). Poznámky jsou heslovité v PPTX a podrobné
+v [DOCX](../../presentations/kapitola_08/kapitola_08_poznamky.docx).
+[Sešit cvičení](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_cviceni.xlsx) k prezentaci
+(listy U1–U4) vytváří generátor `scripts/kapitola_08-prezentace-cviceni.py`; doprovází výuku a nenahrazuje
+[datový sešit kapitoly](../../data/kapitola_08.xlsx).
+[Scénář pro syntézu řeči](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt)
+ke snímkům 1–31 je převeden do formátu
+[R97](../rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni) s
+[průvodním dokumentem](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_podklady.md)
+a [manifestem](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json);
+místní nahrávka z 2026-11-17 patří k předchozímu znění a nová nevznikla. Rozsah kapitoly se nemění;
+postup, nález zaokrouhlení na slidu 19 a kontroly jsou v
+[autorské historii](../../quarto/README.md#prezentace-kapitoly-08). Soulad tohoto doplnění s prezentací
+zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
+Předchozí stav: na výslovnou žádost autora připraven 2026-11-17
 [scénář pro syntézu řeči](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt)
 ke snímkům 1–31 prezentace, podle aktuálních podrobných poznámek v DOCX.
 Zahrnuje řešené příklady; samostatné procvičování na snímcích 32–39
