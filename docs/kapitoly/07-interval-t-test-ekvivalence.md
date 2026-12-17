@@ -91,6 +91,24 @@ Jde o komentář k prezentaci, rozsah kapitoly se nemění. Na následnou žádo
 vytvořena místní nahrávka hlasem Adam (38:43, 32 značek snímků); technicky ověřena,
 bez skutečného poslechu. Podrobnosti a omezení jsou v průvodním dokumentu.
 
+<a id="prezentace-07"></a>
+
+**Aktualizace prezentace 2026-12-17:** prezentace v
+[presentations/kapitola_07/](../../presentations/kapitola_07/) byla sladěna s aktuálním textem kapitoly
+(jazykové úpravy podle R76 na slidech 4 a 17 a v poznámkách, skutečné dolní indexy v rovnicích). Má 40 slidů:
+přehled obsahu, šest částí výkladu s oddělovacími slidy (24 výkladových slidů) a procvičování (33–40) s úlohami
+bez Excelu a závěrečným slidem k sešitu. Grafy jsou obrázky kapitoly vykreslené ve velikosti slidu skriptem
+`scripts/kapitola_07-prezentace-grafy.R` podle [R98](../rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu).
+Poznámky jsou heslovité v PPTX a podrobné v [DOCX](../../presentations/kapitola_07/kapitola_07_poznamky.docx).
+[Sešit cvičení](../../presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_cviceni.xlsx)
+(listy U1_Kruger_Dunning, U2_SAT_bez_textu, U3_lez_skala a U4_tablet_ekvivalence; adaptace úloh z Howella
+a vlastní modelová data U4) sestavuje nově `scripts/kapitola_07-prezentace-cviceni.py`; doprovází výuku
+a nenahrazuje [datový sešit kapitoly](../../data/kapitola_07.xlsx). Scénář ke snímkům 1–32 je převeden na
+značky snímků a čtení čísel podle [R97](../rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni);
+místní nahrávka z 2026-11-09 patří k předchozí verzi scénáře a nová syntéza neproběhla. Rozsah kapitoly se
+nemění; postup a kontroly jsou v [autorské historii](../../quarto/README.md#prezentace-kapitoly-07). Soulad
+tohoto doplnění s prezentací zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
 [Sešit kapitoly 7](../../data/kapitola_07.xlsx) má 19 listů (stav 2026-11-09): `Prehled`, čtyři
 výpočtové listy (`Interval_z`, `Interval_t`, `T_test`, `Ekvivalence`), tři
 vstupní listy výkladu (`Pozornost`, `PDI`, `Studie_ekv`), simulovaný list
