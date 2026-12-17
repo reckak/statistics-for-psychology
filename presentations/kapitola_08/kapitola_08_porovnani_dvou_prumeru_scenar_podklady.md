@@ -1,133 +1,172 @@
 # Scénář k prezentaci kapitoly 8
 
-Připraveno 2026-11-17. Pro syntézu použijte pouze
-[mluvený text v UTF-8](kapitola_08_porovnani_dvou_prumeru_scenar.txt).
-Tento dokument ani [manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json)
-se nepředčítají.
+Připraveno 2026-12-17; nahrazuje scénář z 2026-11-17 s úpravami
+z 2026-12-07. Mluvený text je v souboru
+[kapitola_08_porovnani_dvou_prumeru_scenar.txt](kapitola_08_porovnani_dvou_prumeru_scenar.txt)
+(UTF-8, konce řádků LF, bez BOM). Tento dokument ani
+[manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json) se nepředčítají.
 
-Scénář doprovází **snímky 1–31** aktuální
-[prezentace](kapitola_08_porovnani_dvou_prumeru.pptx), včetně titulku,
-obsahu, předělů a řešených příkladů. Vychází z podrobných
-[poznámek v DOCX](kapitola_08_poznamky.docx). Vynechává závěrečné
-procvičování na snímcích 32–39, otázky k zamyšlení a jejich odpovědi,
-časové pokyny pro vyučujícího a bibliografické zápisy.
-Nezařazuje výpočet nepovinných rozšíření kapitoly.
+Scénář doprovází **snímky 1–31** [prezentace](kapitola_08_porovnani_dvou_prumeru.pptx),
+včetně titulku, obsahu a sedmi předělů (snímky 3, 7, 11, 15, 22, 25 a 29).
+Vychází z [podrobných poznámek](kapitola_08_poznamky.docx), zkrácených pro
+poslech, a z aktuálního znění snímků. Vynechává závěrečné procvičování na
+snímcích 32–39 (úlohy 1–6 a práci v Excelu), otázky k zamyšlení
+a organizační pokyny.
 
-Text má **4 934 slov**. Při tempu 105–125 slov za minutu odpovídá
-přibližně **39–47 minutám** bez dalších pauz. Jde o odhad z počtu slov,
-nikoli o změřenou délku zvuku. Při přípravě scénáře nahrávka nevznikla;
-následný úplný převod na výslovnou žádost autora je zaznamenán níže.
+Text má **5 204 slov**. Při tempu 105–125 slov za minutu vychází odhad na
+**42–50 minut** bez dalších pauz. Předchozí scénář měl 5 030 slov. Nový
+doplňuje výpočet s nenulovou testovanou hodnotou (snímek 9), popis nového
+rozvržení grafu (snímek 16), riziko opačně zešikmených skupin (snímek 21)
+a údaje zprávy o variantě A (snímek 31); slova přidává i čtení desetinných
+čísel po číslicích. Syntéza nebyla spuštěna; hlas a nastavení popisuje
+[TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
-## Podklady a obsahová kontrola
+## Formát scénáře
 
-Pořadí, texty, tabulky a vzorce byly načteny z místního PPTX, podrobný
-výklad z aktuálního DOCX. Vizuálně bylo prohlédnuto všech sedm vložených
-obrázků: schéma obou uspořádání, párové hodnoty a rozdíly, poměr velikostí
-skupin, hodnoty varianty B, intervaly vedle sebe, změny ve skupinách
-a ekvivalence. Ve scénáři je vysvětlen význam os, spojnic, bodů a intervalů.
-PPTX ani DOCX nebyly měněny; prezentace nebyla znovu renderována
-v PowerPointu a stránkování DOCX nebylo znovu ověřováno ve Wordu.
+Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)):
 
-Výklad byl porovnán s relevantními pasážemi
-[kapitoly 8](../../quarto/kapitola_08.qmd), její
-[karty](../../docs/kapitoly/08-porovnani-dvou-prumeru.md),
-[terminologického registru](../../docs/SLOVNIK.md#kapitola-08)
-a platnými konvencemi R53, R59–R61, R74, R76 a R77.
-Scénář respektuje užší rozsah prezentace: ruční výpočet Welchových stupňů
-volnosti ani intervalů pro Cohenovo *d* nevyučuje.
-Původ dat anorexie a parkovací studie přebírá z kapitoly a poznámek;
-původní odborné zdroje nebyly v tomto úkolu nově nezávisle ověřovány.
+- Každý snímek uvádí samostatný řádek `[Snímek N: titulek]`, který se
+  nevyslovuje. Titulek odpovídá titulku snímku v PPTX. Snímky se slovně
+  neohlašují a úvod nevysvětluje čísla snímků.
+- **Vstup pro syntézu** je scénář bez řádků se značkami (řádek značky se
+  vynechá i se svým koncem řádku). Manifest u každého snímku uvádí značku
+  (`marker`) a rozsah znaků `start_character`–`end_character` v tomto vstupu;
+  časy snímků vzniknou až z časování slov po syntéze.
+- Desetinná čísla se čtou po číslicích: celá část číslovkou, potom „celá“,
+  „celé“ nebo „celých“ a jednotlivé číslice včetně nul, například
+  „tři​celé​pět​nula“, „nula​celá​nula​nula​nula​čtyři“ nebo
+  „minus jedna​celá​dva​dva“. Po předložce zůstává číslo v základním tvaru
+  jako ve scénáři kapitoly 3 („od jedna​celá​devět​osm do pět​celých​nula​dva
+  bodu“). Tvary „desetin“, „setin“ a „tisícin“ se nepoužívají.
+- Slova jednoho čísla spojuje přímo ve scénáři nulová mezera U+200B
+  („dvaceti​pěti“, „sto​devadesáti​osmi“, „tři​sta​devadesát​osm“); mezi
+  číslem a jednotkou či jiným slovem zůstává běžná mezera, „minus“ je
+  samostatné slovo. Totéž platí pro mluvené značky (té​test, pé​hodnota,
+  kvé​kvé​graf, zed​test), název funkce Excelu, zkratky čtené po písmenech
+  a pravidlo sh/sch („s​chéma“, „s​hodné“, „s​hrnutí“). Do vstupu se už nic
+  nedoplňuje.
 
-Mluvené znění zpřesňuje některé zkratky podkladů. U párování výslovně
-rozlišuje variabilitu rozdílů od přesnosti odhadu. U anorexie zachovává
-informaci, že celý výzkum měl také kontrolní skupinu; omezení se týká
-samotné párové analýzy. U rozdílných rozptylů nepovažuje větší variabilitu
-automaticky za doklad rozdílných individuálních účinků. Aktivní kontrola
-pomáhá vyrovnávat očekávání, ale nezaručuje jejich shodu. U ekvivalence
-vysvětluje vazbu 90% intervalu na dva jednostranné testy na hladině 0,05.
-Nejde o změnu prezentace ani novou terminologickou konvenci.
+## Změny proti předchozímu scénáři
 
-Interní didaktická revize se zaměřila na jednotku analýzy, zachování
-dvojic, směr odečítání, význam čitatele a jmenovatele, sčítání rozptylů,
-volbu testu před výsledkem, přímé porovnání změn, ekvivalenci průměrů
-a oddělení statistického a kauzálního závěru. Nenahrazuje ověření
-porozumění na studentech.
+- **Formát podle R97:** vypuštěna slovní oznámení „Snímek …“ i pokyn
+  postupovat podle čísel snímků; desetinná čísla se čtou po číslicích
+  (dříve například „tři celé pět desetin“ nebo „nula celých šest set
+  devadesát jedna tisícin“).
+- **Výslovnost:** jména Welch, Cohen, Howell a slovo online mají původní
+  pravopis podle [doplnění R53 z 2026-12-01](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-doplneni-2026-12-01)
+  o výrazech k anglické výslovnosti (dříve Velčův, Kouenovo, Hauel, onlajn;
+  shodně s Pearsonem a Cohenem ve scénáři kapitoly 10). Nově se uplatňuje
+  pravidlo sh/sch a přepis „trénynk“ podle kapitoly 10. Slovo „definice“
+  nový text nepoužívá; předchozí scénář měl na snímku 24 „definici“ bez
+  přepisu, který by podle scénáře kapitoly 1 zněl „definyci“.
+- **Obsah podle aktuálních snímků a poznámek:** snímek 9 přidává výpočet
+  testu s nenulovou hodnotou (*t* ≈ 1,17; *p* ≈ 0,26); snímky 12, 17, 19
+  a 27 mluví o odhadu směrodatné chyby; snímek 13 doplňuje, že i u příkladu
+  s trojnásobnými hodnotami je párový odhad přesnější (2,31 proti 3,65);
+  snímek 16 popisuje tři panely vedle sebe; snímek 19 krabicové grafy
+  a opravenou hodnotu 3,41 (dříve 3,42); snímek 20 odkazuje na prostřední
+  a pravý panel; snímek 21 řádek o normalitě; snímek 27 Gelmana a Sterna;
+  snímek 31 náležitosti zprávy o variantě A.
+
+## Místa ke kontrole
+
+- **Délka.** Nejdelší úseky mají snímky 31 (347 slov), 16 (301), 9 (293),
+  28 (288) a 27 (286). Kandidáti na zkrácení bez ztráty hlavní linie: údaje
+  zprávy o variantě A (snímek 31), výpočet s nenulovou testovanou hodnotou
+  (snímek 9) a popis pravého panelu (snímek 16).
+- **Jména v původním pravopisu** (Welch, Cohen, Howell, Everitt, Gelman,
+  Stern) a slovo online nebyla ověřena poslechem; dřívější nahrávka
+  používala české přepisy.
+- **Zkratky APA** na snímku 31 zní „velké em“, „es​dé“, „sí​aj“
+  a „á​pé​á“ (velké em podle scénáře kapitoly 3).
+- **Snímek 18** čte dva zlomky pod odmocninou slovy („jedna děleno sto plus
+  jedna děleno sto“), aby nezazněl tvar „setina“.
+- **Hodnoty s nulou za čárkou** (3,50, 50,00, 1,00, 4,0 aj.) zní se všemi
+  číslicemi podle pravidla o zachování číslic; slovní shrnutí bez desetinné
+  čárky („o dva body víc“) zůstávají celými čísly.
 
 ## Číselná kontrola
 
-Nezávislý přepočet v základním R 4.5.1 pomocí `stats::t.test`
-ověřil párový příklad spánku, chybnou analýzu jako nezávislých skupin,
-klasický a Welchův test varianty B, parkovací studii, změnu hmotnosti,
-příklad překrývajících se intervalů, změny v obou skupinách i jejich
-přímé porovnání a oba intervaly obou studií ekvivalence.
-Ověřeny byly také použité standardizace a krajní hodnoty směrodatných
-chyb v grafu poměru velikostí skupin. Výsledky odpovídají podkladům
-v uvedeném zaokrouhlení. Ve výpočtech se používají přesnější vstupy,
-ne již zaokrouhlené mezivýsledky.
-
-Kontrola vycházela z pevných vstupů a zdrojových souhrnů v
-[kapitolovém skriptu](../../scripts/kapitola_08.R); nepoužívala jeho výpočetní
-funkce. U souhrnných vstupů vytvořila deterministické pomocné vektory
-se zadanými průměry a výběrovými směrodatnými odchylkami pro kontrolu
-testu a intervalu. Nejde o rekonstrukci skutečných individuálních dat.
-Přesné výsledky obsahuje manifest v části `numeric_verification`.
-Pracovní kontrolní skript a tabulkové výsledky jsou v ignorovaném
-`tmp/ch08-scenar/`. Desktopový Excel nebyl při přípravě scénáře spouštěn;
-název funkce je převzat z aktuálních podkladů.
+Hodnoty ve výkladu byly dne 2026-12-17 přepočteny v Pythonu se SciPy přímo
+ve skriptu, který scénář sestavuje, bez rozdílu: párový test varianty A
+z rozdílů na snímku 10, chybná analýza jako dvou nezávislých skupin,
+příklad s trojnásobnými hodnotami, test s nenulovou testovanou hodnotou,
+anorexie, směrodatné chyby v grafu poměru velikostí skupin, parkovací
+studie a její *d*, klasický i Welchův test varianty B včetně korigovaných
+stupňů volnosti a *d*, obě standardizace u anorexie, překrývající se
+intervaly, změny ve dvou skupinách a obě studie ekvivalence. Průměry
+sloupců 50,54 a 46,83, směrodatné odchylky 7,34 a 6,42, hmotnosti 37,75
+a 41,05 kg, rozpětí skórů 23–59 a interval pro *d* [−0,13; 2,13] jsou
+převzaty z kapitoly. Přepočet odhalil chybu zaokrouhlení v prezentaci:
+klasický odhad směrodatné chyby varianty B je 3,4148 (kapitola: 3,415),
+na dvě desetinná místa tedy 3,41, nikoli 3,42; tabulka na snímku 19 i obě
+podoby poznámek byly opraveny.
 
 ## Slovník výslovnosti
 
-Při přípravě scénáře bylo zamýšlené pokračování dosavadních nahrávek podle
-[projektových pravidel](../../docs/TEXT2SPEECH.md) je Creative Claw,
-model `speech/heygen-voice-1`, český hlas Adam, rychlost 1.
-Dostupnost ani parametry služby nebyly při přípravě samotného textu
-ověřovány. Před následným převodem bylo ověřeno aktuální rozhraní
-a podle nového výslovného zadání použit jiný model a veřejný hlas níže.
-Textové přepisy jsou již součástí scénáře.
-
 | Odborný zápis | Zápis pro syntézu | Původ a stav |
 |---|---|---|
-| kvantil | kvantyl | Závazný požadavek autora podle R53; použit v celém textu. |
-| statistika, statistický | statystyka, statystycký a tvary | Tvrdé ti podle R53; textově ověřeno. |
-| studie | studyje, studyji, studyjí | Tvrdé di a přechod mezi samohláskami; návaznost na předchozí scénáře. |
-| standardizace | standardyzace | Tvrdé di; textově ověřeno. |
-| identifikační | identyfikační | Tvrdé di; jazykové posouzení. |
+| kvantil | kvantyl a tvary | Závazný požadavek autora (TEXT2SPEECH.md). |
+| statistika, statistický, statisticky | statystyka, statystycký, statystycky a tvary | Tvrdé ti podle R53; návaznost na scénáře kapitol 1, 3 a 6–10. |
+| studie | studyje, studyji, studyjí, studyí | Tvrdé di; návaznost na scénáře kapitol 1, 2 a 6–10. |
+| standardizace, standardizovaný | standardyzace, standardyzovaný a tvary | Tvrdé di; návaznost na předchozí scénář. |
+| identifikační | identyfikační | Tvrdé di; návaznost na scénáře kapitol 1 a 8. |
+| trénink | trénynk a tvary | Tvrdé ni; návaznost na scénář kapitoly 10. |
 | aktivní, praktický | aktyvní, praktycký a tvary | Tvrdé ti; měkké koncovky zachovány. |
-| Welchův | Velčův, Velčova a tvary | Český výslovnostní přepis příjmení; bez poslechového ověření. |
-| Cohenovo d | Kouenovo dé | Výslovnostní přepis příjmení a názvu písmene; bez poslechového ověření. |
-| Howell | Hauel a tvary | Návaznost na předchozí scénáře; bez poslechového ověření. |
-| Everitt | Everitt | Ponechaný pravopis; přednes konkrétního hlasu neověřen. |
-| online | onlajn | Český výslovnostní přepis. |
-| t-test, t-rozdělení | té-test, té-rozdělení | Mluvené názvy se spojovníky podle R53. |
-| p-hodnota, Q–Q graf | pé-hodnota, kvé-kvé-graf | Mluvené názvy se spojovníky podle R53. |
-| m, s, μ, n, indexy D, p, 0 | em, es, mí, en; indexem dé, pé, nula | Názvy písmen a mluvené indexy. |
-| T.DIST.2T | té-tečka-dyst-tečka-dva-té | Projektové čtení souvislých částí funkce. |
-| M, SD, CI, APA | em, es-dé, sí-aj, á-pé-á | Mluvené zkratky v reportování. |
+| Welch, Cohen, Howell, Everitt, Gelman, Stern | původní pravopis s českými koncovkami (Welchův, Cohenovo, Howellovy) | Doplnění R53 z 2026-12-01; nahrazuje přepisy Velčův, Kouenovo a Hauel. |
+| online | online | Doplnění R53 z 2026-12-01; nahrazuje přepis onlajn. |
+| *t*-test, *t*-rozdělení, *t*-postup, *z*-test | té​test, té​rozdělení, té​postup, zed​test | Mluvené značky s U+200B. |
+| *p*-hodnota, Q–Q graf | pé​hodnota, kvé​kvé​graf | Mluvené značky s U+200B. |
+| *d*, *t*, *m*<sub>D</sub>, *s*<sub>D</sub>, μ<sub>0</sub>, *n*, *s*<sub>p</sub>, σ | dé, té, em s indexem dé, es s indexem dé, mí s indexem nula, en, es s indexem pé, sigma | Mluvené názvy písmen a indexů. |
+| varianty A a B | Á, Bé | Mluvené názvy písmen. |
+| T.DIST.2T | té​tečka​dyst​tečka​dva​té | Pravidlo pro funkce Excelu v TEXT2SPEECH.md. |
+| *M*, *SD*, CI, APA | velké em, es​dé, sí​aj, á​pé​á | Názvy písmen. |
+| schéma, shodný, shoda, shrnutí | s​chéma, s​hodný, s​hoda, s​hrnutí a tvary | Pravidlo sh/sch; U+200B ověřen kódem znaku. |
+| víceslovná a desetinná čísla | dvaceti​pěti, sto​devadesáti​osmi, tři​celé​pět​nula, minus jedna​celá​dva​dva | R97 (2026-12-17). |
 
-Zbývající výskyty di/ti/ni a dí/tí/ní byly posouzeny v kontextu.
-Ponechány jsou české měkké skupiny například ve slovech rozdíl, hodina,
-podíl, tisíc, pětina, rodinný, lidi, dělení a jejich odvozených
-tvarech; také měkké koncovky normální, kontrolní, aktivní a číslovek.
-Přepis `aktyvní` mění tvrdé ti, nikoli měkké ní. Nejde o plošnou
-náhradu skupin písmen. Výpis ponechaných slov je v manifestu.
+Slovo diagnostika výklad nevyslovuje (snímek 28 mluví o dalším vyšetření).
+Zbývající výskyty di/ti/ni a dí/tí/ní byly posouzeny v kontextu. Ponechány
+jsou české měkké skupiny, například ve slovech rozdíl, podíl, deseti, ani,
+lidi, totiž, matice, technickou a učebnice, a měkké koncovky slov
+kontrolní, normální, mentální, populační či testováni. Výpis ponechaných
+slov je v manifestu.
 
-## Kontroly textu a následné použití
+## Kontroly textu
 
-Ověřeno všech 31 oznámení snímků právě jednou a ve správném pořadí.
-Text neobsahuje číslice, nezpracované matematické značky, URL, markdown,
-režijní značky ani původní rizikové podoby vyžadující přepis.
-Čísla, procenta, jednotky, indexy a operace jsou zapsány mluveně;
-dlouhé tabulky a řady hodnot nejsou mechanicky předčítány.
+Scénář, vstup pro syntézu a manifest vytváří skript
+`tmp/chapter08-presentation/build_scenar.py` ze šablony
+`tmp/chapter08-presentation/scenar_sablona.txt` (ignorovaná pracovní složka,
+spouští se z kořene projektu). Skončí chybou, pokud značky snímků 1–31 nejsou
+právě jednou a v pořadí, liší se od titulků v PPTX nebo zůstanou ve vstupu,
+pokud je za značkou prázdný řádek, a pokud vstup obsahuje číslici,
+matematickou či typografickou značku (kromě spojovníku u částice „-li“),
+řecké písmeno, URL, zkratku z velkých písmen, samostatné písmeno latinky mimo
+předložky a spojky, původní rizikovou podobu ze slovníku (i uvnitř složených
+slov), tvary „desetin“, „setin“ a „tisícin“, běžnou mezeru uvnitř čísla,
+slovo začínající sh/sch bez U+200B nebo U+200B mimo písmena. Ve vstupu je
+487 znaků U+200B ve 133 různých slovech; jejich výpis je v manifestu.
+Manifest uchovává SHA-256 scénáře, vstupu a podkladů, rozsah znaků a počet
+slov každého snímku, slovník a výsledky přepočtu.
 
-Manifest obsahuje SHA-256 podkladů a scénáře, skutečné titulky snímků,
-hranice úseků v textu, počty slov, slovník a výsledky kontrol.
-Pro soubor scénáře je v `.gitattributes` zachováno LF, aby převod konců
-řádků při práci s Gitem nezměnil jeho otisk a hranice úseků.
-Po změně prezentace nebo podrobných poznámek je třeba před syntézou
-ověřit soulad dotčených úseků. Textová kontrola **nepotvrzuje skutečnou
-výslovnost konkrétního hlasu**. Při přípravě scénáře zvuk ani automatický
-přepis nevznikly. Následná syntéza a technické ověření jsou uvedeny níže;
-skutečný poslech nebyl proveden.
+## Nahrávka
+
+Nová nahrávka nevznikla; syntéza ani poslech neproběhly. Místní MP3
+`kapitola_08_porovnani_dvou_prumeru_Adam.mp3` z 2026-11-17 patří
+k předchozímu scénáři s vyslovovanými oznámeními snímků (SHA-256
+`d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0`)
+a novému scénáři neodpovídá. Manifest ji eviduje v části `audio`: údaje
+o nahrávce, částech a značkách kapitol (`audio.recording`), nastavení
+syntézy, předchozí plán a neúspěšné pokusy, technické kontroly a revize
+scénáře z 2026-12-07. Klíče, které oddíly níže uvádějí bez předpony
+(například `revisions` nebo `audio.script_revised_after_audio`), jsou nyní
+v `audio.revisions_after_recording` a `audio.recording`. Úplné znění
+předchozího scénáře, manifestu a tohoto dokumentu je v historii Gitu.
+
+## Historie předchozího scénáře
+
+Následující oddíly jsou ponechány beze změny jako záznam o nahrávce
+a úpravě předchozího scénáře. Popisují tehdejší znění s oznámeními snímků
+a tehdejší výslovnostní přepisy.
 
 <a id="audio-kapitoly-8-20261117"></a>
 

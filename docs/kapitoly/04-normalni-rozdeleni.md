@@ -188,6 +188,29 @@ Hlavní odbornou a didaktickou oporou původní přípravy je Howell, kapitola 3
 podrobnosti pasáží a srovnání podkladů patří do [karty U01](../zdroje/U01-howell.md#u01)
 a historie přípravy, nikoli do druhé mapy zdrojů.
 
+<a id="prezentace-04"></a>
+
+### Prezentace a doprovodný scénář
+
+Prezentace ke kapitole je v [presentations/kapitola_04/](../../presentations/kapitola_04/). Dne 2026-12-17
+byla sladěna s aktuálním zněním kapitoly: 41 slidů, z toho titulek, obsah, šest předělů (3, 7, 13, 19,
+23, 34), 26 výkladových slidů a sedm slidů procvičování; počet ani pořadí slidů se nezměnily. Slide 18
+uvádí stejných devět hodnot *z* k zapamatování jako [tabulka kapitoly](../../quarto/kapitola_04.qmd#tbl-hodnoty-zpameti-04)
+([R40](../rozhodnuti/kapitola-04.md#r40-hodnoty-zpameti)), včetně zápisu kvantilu. Grafy kreslí
+`scripts/kapitola_04-prezentace-grafy.R` funkcemi `scripts/kapitola_04.R` ve formátu slidu podle pravidla
+[R98](../rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu) o velikosti grafů. Poznámky mají heslovitou
+podobu v PPTX a podrobnou v [DOCX](../../presentations/kapitola_04/kapitola_04_poznamky.docx).
+[Sešit cvičení](../../presentations/kapitola_04/kapitola_04_normalni_rozdeleni_cviceni.xlsx) má list `Prehled`
+a osm listů úloh U1_z_skor až U8_QQ v rozvržení sešitů cvičení kapitol 9 a 10; generátor je
+`scripts/kapitola_04-prezentace-cviceni.py`. Úlohy adaptují Howellova cvičení 3.1–3.4, 3.6–3.8,
+3.13–3.16, 3.18 a postup 3.20–3.21; data nejsou součástí kapitoly ani `data/kapitola_04.xlsx`. Na výslovnou
+žádost autora připraven [scénář pro syntézu řeči](../../presentations/kapitola_04/kapitola_04_normalni_rozdeleni_scenar.txt)
+ke slidům 1–33 se [značkami snímků](../TEXT2SPEECH.md), [průvodním dokumentem](../../presentations/kapitola_04/kapitola_04_normalni_rozdeleni_scenar_podklady.md)
+a [manifestem](../../presentations/kapitola_04/kapitola_04_normalni_rozdeleni_scenar_manifest.json), bez nahrávky.
+Rozsah kapitoly se nemění; postup a kontroly jsou v
+[autorské historii](../../quarto/README.md#prezentace-04-2026-12-17). Soulad tohoto doplnění s prezentací
+zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
 
 ## Vazby na podklady
 

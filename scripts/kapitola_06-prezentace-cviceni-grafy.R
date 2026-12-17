@@ -77,7 +77,7 @@ page(function() {
   cnt <- tabulate(u1$digits+1,10)
   start_page('Úkol 1 c): 100 číslic z populace stejně pravděpodobných číslic',
              paste0('List U1_cislice, C4:C103;  m = ',num(mean(u1$digits),2),',  s = ',num(sd(u1$digits),3)),
-             c(-.7,9.7),c(0,22),'Číslice',ylab='Počet výskytů',xat=0:9)
+             c(-.7,9.7),c(0,22),'Číslice',ylab='Četnost',xat=0:9)
   bars(0:9,cnt,c_fill)
   text(0:9,cnt+.5,cnt,adj=c(.5,0),cex=.9,col=c_ink)
   abline(h=10,lty=2,lwd=1.6,col=c_orange)
@@ -97,7 +97,7 @@ page(function() {
   start_page('Úkol 1 c): 50 průměrů výběrů po 5 číslicích',
              paste0('List U1_cislice, D4:D53;  m = ',num(mean(u1$means),3),',  s = ',num(sd(u1$means),3),
                     ';  intervaly o šířce 1 se středem v celých číslech'),
-             c(-.7,9.7),c(0,22),'Průměr výběru pěti číslic',ylab='Počet průměrů',xat=0:9)
+             c(-.7,9.7),c(0,22),'Průměr výběru pěti číslic',ylab='Četnost',xat=0:9)
   bars(0:9,cnt,c_fill,width=.96)
   # Count labels sit above both the bar and the normal curve, so the curve never crosses them.
   top <- pmax(cnt,sapply(0:9,function(k) max(50*dnorm(c(k-.3,k,k+.3),mu1,se5))))

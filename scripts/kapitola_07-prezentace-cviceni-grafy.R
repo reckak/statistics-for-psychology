@@ -108,7 +108,7 @@ page(function() {
 })
 page(function() {
   d <- function(x) dt(x,r1$v); xl <- c(-4.5,6)
-  start_page(bquote('Úkol 1 b): jednostranný '*italic(t)*'-test, '*H[1]*': μ > 50'),
+  start_page(bquote('Úkol 1 b): jednostranný '*italic(t)*'-test, '*italic(H)[1]*': μ > 50'),
              bquote(italic(t)*'-rozdělení s '*.(r1$v)*' stupni volnosti;  '*italic(t)*' = ('*.(num(r1$m,2))*' − 50) / '*.(num(r1$se,3))*' = '*.(num(r1$t,2))),
              xl,c(0,.43),bquote('Hodnota statistiky '*italic(t)),xat=-4:6)
   area(r1$tc,xl[2],d,col=c_sand,border=NA)
@@ -118,13 +118,13 @@ page(function() {
   arrows(r1$t,.12,r1$t,.004,length=.08,lwd=1.8,col=c_orange)
   text(r1$t,.125,paste0('t = ',num(r1$t,2)),adj=c(.5,0),cex=.95,font=2,col=c_orange)
   panel(list(
-    list(type='head',text=bquote('Plochy za '*H[0]*' (μ = 50)')),
+    list(type='head',text=bquote('Plochy za '*italic(H)[0]*' (μ = 50)')),
     list(type='fill',col=c_sand,text='kritický obor: 5 %'),
     list(type='fill',col=c_orange,text=paste0('p-hodnota: ',pval(r1$p_hi)),tcol=c_orange),
     list(type='gap'),
     list(type='text',text='Statistika leží hluboko v kritickém\noboru; plocha vpravo od ní je\ntak malá, že v grafu není vidět.'),
     list(type='gap'),
-    list(type='text',text=bquote(bold('Rozhodnutí: zamítáme ')*bold(H[0])*bold(' (μ ≤ 50).')))))
+    list(type='text',text=bquote(bold('Rozhodnutí: zamítáme ')*bold(italic(H)[0])*bold(' (μ ≤ 50).')))))
 })
 page(function() {
   start_page('Úkol 1 c): 95% a 90% interval vůči hodnotě 50',
@@ -147,7 +147,7 @@ page(function() {
   d <- function(x) dt((x-u2['mu0'])/r2$se,r2$v)/r2$se
   mc <- u2['mu0']+r2$tc*r2$se; xl <- c(10,55)
   start_page('Úkol 2: průměr při tipování a skutečný průměr',
-             bquote('Model za '*H[0]*': průměry 28 studentů kolem 20 ('*italic(t)*'-rozdělení přeškálované o '*italic(s)[m]*' = '*.(num(r2$se,3))*')'),
+             bquote('Model za '*italic(H)[0]*': průměry 28 studentů kolem 20 ('*italic(t)*'-rozdělení přeškálované o '*italic(s)[italic(m)]*' = '*.(num(r2$se,3))*')'),
              xl,c(0,.36),'Počet správných odpovědí ze 100',xat=seq(10,55,5))
   area(mc,xl[2],d,col=c_sand,border=NA)
   curve_line(d,xl,lwd=2.6,col=c_blue)
@@ -170,7 +170,7 @@ page(function() {
 # U3: lie scale -------------------------------------------------------------------
 page(function() {
   d <- function(x) dt(x,r3$v); xl <- c(-4,4)
-  start_page(bquote('Úkol 3 b): jednostranný '*italic(t)*'-test, '*H[1]*': μ > 3,87'),
+  start_page(bquote('Úkol 3 b): jednostranný '*italic(t)*'-test, '*italic(H)[1]*': μ > 3,87'),
              bquote(italic(t)*'-rozdělení s '*.(r3$v)*' stupni volnosti;  '*italic(t)*' = (4,39 − 3,87) / '*.(num(r3$se,3))*' = '*.(num(r3$t,3))),
              xl,c(0,.43),bquote('Hodnota statistiky '*italic(t)),xat=-4:4)
   area(r3$t,xl[2],d,col=c_orange,border=NA)
@@ -179,14 +179,14 @@ page(function() {
   arrows(r3$t-.9,.22,r3$t,dt(r3$t,r3$v)+.004,length=.08,lwd=1.8,col=c_orange)
   text(r3$t-.95,.225,paste0('t = ',num(r3$t,2)),adj=c(1,.5),cex=.95,font=2,col=c_orange)
   panel(list(
-    list(type='head',text=bquote('Plochy za '*H[0]*' (μ = 3,87)')),
+    list(type='head',text=bquote('Plochy za '*italic(H)[0]*' (μ = 3,87)')),
     list(type='fill',col=c_orange,text=paste0('p-hodnota: ',num(r3$p_hi,3)),tcol=c_orange),
     list(type='text',text='Kritický obor tvoří 5 % plochy vpravo
 od kritické hodnoty 1,690.',cex=.9),
     list(type='gap'),
     list(type='text',text='Statistika neleží v kritickém oboru:\nprůměr 4,39 by se při μ = 3,87 vyskytl\nv asi 12 % výběrů 36 dětí.'),
     list(type='gap'),
-    list(type='text',text=bquote(bold('Rozhodnutí: nezamítáme ')*bold(H[0])*bold('.')))))
+    list(type='text',text=bquote(bold('Rozhodnutí: nezamítáme ')*bold(italic(H)[0])*bold('.')))))
 })
 page(function() {
   start_page('Úkol 3 c): soulad intervalů s rozhodnutím testu',
@@ -210,7 +210,7 @@ page(function() {
   br <- seq(77.5,132.5,5); h <- hist(u4$x,breaks=br,plot=FALSE)
   start_page('Úkol 4 a): skóre 60 dětí v tabletové verzi',
              paste0('List U4_tablet_ekvivalence, C4:C63;  m = ',num(r4a$m,2),',  s = ',num(r4a$s,2),' (modelová data)'),
-             c(75,135),c(0,15),'Skóre v testu čtenářského porozumění',ylab='Počet dětí',xat=seq(75,135,5))
+             c(75,135),c(0,15),'Skóre v testu čtenářského porozumění',ylab='Četnost',xat=seq(75,135,5))
   vline(100,13,'norma 100',13.4,col=c_gray,pos=4)
   vline(85,13,'pod 85: doporučení',13.4,col=c_orange,pos=4)
   rect(br[-length(br)],0,br[-1],h$counts,col=c_fill,border='white')
@@ -220,7 +220,7 @@ page(function() {
   text(h$mids[lab],h$counts[lab]+.3,h$counts[lab],adj=c(.5,0),cex=.9,col=c_ink)
   panel(list(
     list(type='head',text='Co graf ukazuje'),
-    list(type='fill',col=c_fill,text='počet dětí v intervalu 5 bodů'),
+    list(type='fill',col=c_fill,text='četnost dětí v intervalu 5 bodů'),
     list(type='gap'),
     list(type='text',text=paste0('Průměr ',num(r4a$m,2),' leží blízko normy 100;\nvariabilita (s = ',num(r4a$s,1),') je o něco menší\nnež SD 15 podle norem.')),
     list(type='gap'),
