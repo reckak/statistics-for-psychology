@@ -1,10 +1,13 @@
 # Companion workbook for the chapter 2 presentation (docs/PREZENTACE.md, R33):
 # presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx
 #
-# One sheet per task, the same 72-row exercise data at the same addresses on every sheet (C3:I75), the task and the
-# equations needed in column A, a yellow work area (K:Q) whose rows mirror the step-by-step solution (S:Y), check rows
-# with direct Excel functions at the end of the solution (green, column AA "Shoda s kroky") and the solution charts
-# from column AC. Equations are native Excel equations (OMML in drawing text boxes) with alternative text.
+# Layout follows the exercise workbooks of chapters 9 and 10 (Prehled sheet, then one sheet per task): title and
+# task, "Potřebné vztahy" with equations in column A; inputs from column C (here the same 72-row exercise data on every
+# sheet, C3:I75); a yellow work area (K labels, L:Q values) whose numbered rows mirror the step-by-step solution
+# (S labels, T:Y values, Z formula text); "Kontrola funkcí Excelu" rows with direct Excel functions at the end of the
+# solution (green, column AA "Shoda s kroky"); "Postup a interpretace" below. Unlike chapters 9 and 10 the results
+# here are mostly frequency tables, so tables stand in the step column, and solution charts follow from column AC.
+# Equations are native Excel equations (OMML in drawing text boxes) with alternative text.
 #
 # Build: desktop Excel for Windows in its own hidden instance (pywin32 COM), Czech formulas through FormulaLocal.
 # pywin32 calls Excel with the user locale, so number formats are written in Czech notation ('0,000', '0,0%');
@@ -15,9 +18,9 @@
 # replaced. The target is not touched when any step fails.
 #
 # Run from the project root (Windows, desktop Excel with Czech formula names, Python 3 with pywin32):
-#   py scripts/kapitola_02-prezentace-cviceni.py [--intervaly a|b]
-# Sleep intervals: a = more than 3.5 to 4.5 h inclusive ... more than 8.5 to 9.5 h inclusive (the author's solution),
-# b = 4 to 5 h including both limits, then more than 5 to 6 h inclusive ... more than 9 to 10 h inclusive.
+#   py scripts/kapitola_02-prezentace-cviceni.py
+# Sleep intervals: more than 3.5 to 4.5 h inclusive ... more than 8.5 to 9.5 h inclusive, midpoints 4-9 h (the
+# author's solution, chosen by the author on 2026-12-17).
 import argparse, json, math, os, re, shutil, sys, zipfile
 from xml.sax.saxutils import escape
 
@@ -25,7 +28,6 @@ import pythoncom
 import win32com.client
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--intervaly', choices=['a', 'b'], default='a')
 ap.add_argument('--out', default='presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx')
 args = ap.parse_args()
 ROOT = os.getcwd()
@@ -124,17 +126,11 @@ def rng(var):
     return f'${c}${R0}:${c}${R1}'
 
 
-# Sleep intervals (lower, upper, include lower limit, label)
-if args.intervaly == 'a':
-    INTERVALS = [(3.5 + k, 4.5 + k, False) for k in range(6)]
-    INT_TEXT = ('Intervaly mají šířku 1 hodina: více než 3,5 až 4,5 hodiny včetně, více než 4,5 až 5,5 hodiny včetně '
-                'atd. až více než 8,5 až 9,5 hodiny včetně. Dolní mez do intervalu nepatří, horní ano, stejně jako '
-                'v kapitole. Intervaly začínají pod nejnižším platným údajem, takže žádná hodnota nevypadne.')
-else:
-    INTERVALS = [(4.0, 5.0, True)] + [(5.0 + k, 6.0 + k, False) for k in range(5)]
-    INT_TEXT = ('Intervaly mají šířku 1 hodina: 4 až 5 hodin včetně obou mezí, dále více než 5 až 6 hodin včetně '
-                'atd. až více než 9 až 10 hodin včetně. Kromě prvního intervalu dolní mez do intervalu nepatří a horní '
-                'ano, stejně jako v kapitole; první interval zahrnuje i dolní mez, aby nevypadl údaj 4,0.')
+# Sleep intervals (lower, upper, include lower limit)
+INTERVALS = [(3.5 + k, 4.5 + k, False) for k in range(6)]
+INT_TEXT = ('Intervaly mají šířku 1 hodina: více než 3,5 až 4,5 hodiny včetně, více než 4,5 až 5,5 hodiny včetně '
+            'atd. až více než 8,5 až 9,5 hodiny včetně. Dolní mez do intervalu nepatří, horní ano, stejně jako '
+            'v kapitole. Intervaly začínají pod nejnižším platným údajem, takže žádná hodnota nevypadne.')
 
 
 def num_cs(x):
@@ -159,10 +155,10 @@ SCOL, SVAL = 'S', 'TUVWXY'    # solution: label column, value columns
 FCOL, CCOL = 'Z', 'AA'        # formula text, check result
 CHART_COL = 'AC'
 OFFSET = {s: w for s, w in zip(SCOL + SVAL, WCOL + WVAL)}
-SOURCE = 'Zdroj: fiktivní data sestavená pro výuku (72 účastníků); nejde o výsledky skutečné studie.'
-POSTUP = ('Postup: počítejte po krocích ve žluté pracovní oblasti; každý žlutý řádek či tabulka má stejné číslo, '
-          'popisek a řádek jako odpovídající krok řešení vpravo. Kontrolní funkce v zelených řádcích řešení '
-          'použijte až nakonec.')
+SOURCE = 'Zdroj: vlastní modelová data pro tuto výuku (72 fiktivních účastníků), nejde o skutečnou studii.'
+POSTUP = ('Postup: počítejte po krocích ve žluté oblasti. Každý žlutý řádek či tabulka je jeden mezivýsledek; stejný '
+          'řádek řešení po krocích ukazuje jeho hodnotu. Funkce ze zelených řádků „Kontrola funkcí Excelu“ použijte '
+          'až jako kontrolu.')
 
 # ---------------------------------------------------------------------------------------------------------------
 # Equations (OMML). Notation of the textbook: f_j, p_j, n, f_kum,j, p_kum,j; sums over categories j = 1..k.
@@ -234,11 +230,13 @@ SHEETS.append(dict(
                              ('hluk', [lambda X: f'={cnt("podminka", crit=X.lab())}', lambda X: f'={X.c(0)}/{X.t("t", "Celkem", 0)}', lambda X: f'={X.c(1)}']),
                              ('Celkem', [lambda X: f'=SUMA({X.col_range("t", 0, ["ticho", "hluk"])})', lambda X: f'={X.c(0)}/{X.t("t", "Celkem", 0)}', lambda X: f'={X.c(1)}'])])),
     ],
-    checks=[('počet záznamů (POČET2)', lambda X: f'=POČET2({rng("id")})', lambda X: X.t('t', 'Celkem', 0)),
-            ('součet podílů = 1', lambda X: f'=SUMA({X.col_range("t", 1, ["ticho", "hluk"])})', lambda X: '1')],
-    interp=('V tichu se učilo 44 účastníků (0,611; 61,1 %), při hluku 28 (0,389; 38,9 %); dohromady n = 72. '
-            'Skupiny nejsou stejně velké. Když budeme porovnávat další proměnné mezi podmínkami, porovnáme proto '
-            'relativní četnosti a u každé skupiny uvedeme počet případů, z něhož jsou spočítány.'),
+    checks=[('POČET2 (COUNTA)(id) = *n*', lambda X: f'=POČET2({rng("id")})', lambda X: X.t('t', 'Celkem', 0)),
+            ('SUMA (SUM)(*p* ticho; *p* hluk) = 1', lambda X: f'=SUMA({X.col_range("t", 1, ["ticho", "hluk"])})', lambda X: '1')],
+    interp=('a) V tichu se učilo 44 účastníků, při hluku 28. b) *n* = 44 + 28 = 72; funkce POČET2 vrací také 72 '
+            'záznamů. c) Relativní četnosti jsou 44 / 72 = 0,611 (61,1 %) a 28 / 72 = 0,389 (38,9 %), jejich součet '
+            'je 1. d) Sloupcový graf má dva sloupce, 44 a 28, a osu četností od nuly. e) Skupiny nejsou stejně velké. '
+            'Když budeme porovnávat další proměnné mezi podmínkami, porovnáme proto relativní četnosti a u každé '
+            'skupiny uvedeme počet případů, z něhož jsou spočítány.'),
     charts=[dict(kind='bar', title='Experimentální podmínka', ytitle='Absolutní četnost', xtitle=None,
                  cats=('t', ['ticho', 'hluk']), series=[('Absolutní četnost', 't', 0, C_TICHO)], legend=False,
                  alt='Sloupcový graf absolutních četností podmínek: ticho 44, hluk 28.')],
@@ -273,13 +271,17 @@ SHEETS.append(dict(
                                                lambda X: f'={X.c(0)}/{X.t("t", "Celkem (všichni)", 0)}',
                                                lambda X: f'={X.c(0)}/{X.t("t", "Platné údaje", 0)}'])])),
     ],
-    checks=[('počet záznamů (POČET2)', lambda X: f'=POČET2({rng("id")})', lambda X: X.t('t', 'Celkem (všichni)', 0)),
-            ('vyplněné údaje gender (POČET2)', lambda X: f'=POČET2({rng("gender")})', lambda X: X.t('t', 'Platné údaje', 0)),
-            ('součet podílů z platných = 1', lambda X: f'=SUMA({X.col_range("t", 2, GEN)})', lambda X: '1')],
-    interp=('Genderovou identitu neuvedli 3 účastníci, platných údajů je 69. Ženy tvoří 35 ze 72 všech účastníků '
-            '(0,486; 48,6 %), ale 35 z 69 platných údajů (0,507; 50,7 %). Oba výsledky jsou správné, odpovídají však '
-            'na jiné otázky: první popisuje všechny účastníky včetně tří, o nichž údaj nemáme, druhý jen ty, kteří '
-            'odpověděli. Proto vždy uvádíme základ procent i počet chybějících údajů.'),
+    checks=[('POČET2 (COUNTA)(id) = počet všech účastníků', lambda X: f'=POČET2({rng("id")})', lambda X: X.t('t', 'Celkem (všichni)', 0)),
+            ('POČET2 (COUNTA)(gender) = platné údaje', lambda X: f'=POČET2({rng("gender")})', lambda X: X.t('t', 'Platné údaje', 0)),
+            ('SUMA (SUM)(*p* z platných) = 1', lambda X: f'=SUMA({X.col_range("t", 2, GEN)})', lambda X: '1')],
+    interp=('a) Žena 35, muž 25, nebinární 9; genderovou identitu neuvedli 3 účastníci. b) Všech účastníků je 72, '
+            'platných údajů 72 − 3 = 69. c) Ze všech účastníků: žena 0,486, muž 0,347, nebinární 0,125, neuvedeno '
+            '0,042; z platných údajů: žena 0,507, muž 0,362, nebinární 0,130. Nezaokrouhlené podíly se v obou '
+            'případech sečtou na 1. d) Graf má čtyři sloupce včetně kategorie neuvedeno, takže chybějící údaje '
+            'zůstávají vidět. e) Ženy tvoří 35 ze 72 všech účastníků (0,486; 48,6 %), ale 35 z 69 platných údajů '
+            '(0,507; 50,7 %). Oba výsledky jsou správné, odpovídají však na jiné otázky: první popisuje všechny '
+            'účastníky včetně tří, o nichž údaj nemáme, druhý jen ty, kteří odpověděli. Proto vždy uvádíme základ '
+            'procent i počet chybějících údajů.'),
     charts=[dict(kind='bar', title='Genderová identita', ytitle='Relativní četnost (ze všech)', xtitle=None,
                  cats=('t', GEN + ['neuvedeno']), series=[('Relativní četnost ze všech', 't', 1, C_TICHO)],
                  legend=False, yfmt='0,00',
@@ -331,12 +333,12 @@ SHEETS.append(dict(
                        rows=[(lab, [(lambda lab, j: lambda X: f'={X.t("t", lab, 3 + j)}/{X.t("t", "Platné údaje", 3 + j)}')(lab, j)
                                     for j in range(3)]) for lab in INT_LABEL])),
     ],
-    checks=[('platné údaje celkem (POČET)', lambda X: f'=POČET({rng("spanek_h")})',
+    checks=[('POČET (COUNT)(spanek_h) = platné údaje celkem', lambda X: f'=POČET({rng("spanek_h")})',
              lambda X: X.t('t', 'Platné údaje', 5)),
-            ('platné údaje v tichu (COUNTIFS)',
+            ('COUNTIFS (COUNTIFS)(podminka; "ticho"; spanek_h; "<>")',
              lambda X: f'=COUNTIFS({rng("podminka")};"ticho";{rng("spanek_h")};"<>")', lambda X: X.t('t', 'Platné údaje', 3)),
-            ('součet podílů ticho = 1', lambda X: f'=SUMA({X.col_range("p", 0, INT_LABEL)})', lambda X: '1'),
-            ('součet podílů hluk = 1', lambda X: f'=SUMA({X.col_range("p", 1, INT_LABEL)})', lambda X: '1')],
+            ('SUMA (SUM)(*p* ticho) = 1', lambda X: f'=SUMA({X.col_range("p", 0, INT_LABEL)})', lambda X: '1'),
+            ('SUMA (SUM)(*p* hluk) = 1', lambda X: f'=SUMA({X.col_range("p", 1, INT_LABEL)})', lambda X: '1')],
     interp=None,  # filled below from the interval choice
     charts=[dict(kind='hist', title='Délka spánku (všechny platné údaje)', ytitle='Absolutní četnost',
                  xtitle='Interval délky spánku (h)', cats=('t', INT_LABEL), series=[('f celkem', 't', 5, C_TICHO)],
@@ -372,16 +374,19 @@ SHEETS.append(dict(
                              ('Platné výsledky', [(lambda j: lambda X: f'=SUMA({X.col_range("t", j, WK)})')(j) for j in range(3)]
                               + [None, None, None])])),
     ],
-    checks=[('platné výsledky celkem (POČET)', lambda X: f'=POČET({rng("slova")})', lambda X: X.t('t', 'Platné výsledky', 2)),
-            ('platné výsledky při hluku (COUNTIFS)',
+    checks=[('POČET (COUNT)(slova) = platné výsledky celkem', lambda X: f'=POČET({rng("slova")})', lambda X: X.t('t', 'Platné výsledky', 2)),
+            ('COUNTIFS (COUNTIFS)(podminka; "hluk"; slova; "<>")',
              lambda X: f'=COUNTIFS({rng("podminka")};"hluk";{rng("slova")};"<>")', lambda X: X.t('t', 'Platné výsledky', 1)),
-            ('součet podílů ticho = 1', lambda X: f'=SUMA({X.col_range("t", 3, WK)})', lambda X: '1'),
-            ('součet podílů hluk = 1', lambda X: f'=SUMA({X.col_range("t", 4, WK)})', lambda X: '1')],
-    interp=('Platných výsledků je 67 (ticho 42, hluk 25), pět chybí. V obou podmínkách je nejčastějším výsledkem '
-            '8 slov (ticho 0,214, hluk 0,200) a většina výsledků leží mezi 6 a 10 slovy; polygony relativních '
-            'četností se překrývají a výrazný rozdíl mezi podmínkami nevidíme. Absolutní četnosti by byly v tichu '
-            'vyšší už jen proto, že v tichu je více platných výsledků (42 proti 25). Nula slov u dvou účastníků je '
-            'platný výsledek, ne chybějící údaj. Jde o popis fiktivních dat, nikoli o doklad účinku hluku.'),
+            ('SUMA (SUM)(*p* ticho) = 1', lambda X: f'=SUMA({X.col_range("t", 3, WK)})', lambda X: '1'),
+            ('SUMA (SUM)(*p* hluk) = 1', lambda X: f'=SUMA({X.col_range("t", 4, WK)})', lambda X: '1')],
+    interp=('a) Nejčastějším výsledkem je v obou podmínkách 8 slov (ticho 9, hluk 5). Výsledek 1 slovo nemá nikdo, '
+            'v tabulce je proto s nulovou četností; nula slov u dvou účastníků je platný výsledek, ne chybějící údaj. '
+            'b) Platných výsledků je 67 (ticho 42, hluk 25), pět chybí. c) Relativní četnost 8 slov je 9 / 42 = 0,214 '
+            'v tichu a 5 / 25 = 0,200 při hluku; relativní četnosti každé skupiny se sečtou na 1. d) Histogram má '
+            '13 sousedících sloupců, jeden pro každý možný výsledek; polygony obou podmínek leží v jednom grafu. '
+            'e) V obou podmínkách leží většina výsledků mezi 6 a 10 slovy a polygony se překrývají, výrazný rozdíl '
+            'mezi podmínkami nevidíme. Absolutní četnosti by byly v tichu vyšší už jen proto, že v tichu je více '
+            'platných výsledků (42 proti 25). Jde o popis fiktivních dat, nikoli o doklad účinku hluku.'),
     charts=[dict(kind='hist', title='Počet vybavených slov (všechny platné výsledky)', ytitle='Absolutní četnost',
                  xtitle='Počet vybavených slov', cats=('t', WK), series=[('f celkem', 't', 2, C_TICHO)], legend=False,
                  alt='Histogram absolutních četností 67 platných výsledků 0 až 12 slov; nejvyšší sloupec u 8 slov '
@@ -431,16 +436,22 @@ SHEETS.append(dict(
                               [(lambda j: lambda X: f'={X.c(j)}/{X.t("t", "Platné údaje", 1 + j)}')(j) for j in range(3)])
                              for o in OK])),
     ],
-    checks=[('platné údaje celkem (POČET)', lambda X: f'=POČET({rng("odpocatost")})', lambda X: X.t('t', 'Platné údaje', 3)),
-            ('poslední *f*_{kum} celkem = platné údaje', lambda X: f'={X.t("k", "zcela", 2)}', lambda X: X.t('t', 'Platné údaje', 3)),
-            ('součet podílů ticho = 1', lambda X: f'=SUMA({X.col_range("p", 0, OK)})', lambda X: '1'),
-            ('součet podílů hluk = 1', lambda X: f'=SUMA({X.col_range("p", 1, OK)})', lambda X: '1')],
-    interp=('Odpočatost neuvedli 3 účastníci (ticho 1, hluk 2); platných údajů je 69 (ticho 43, hluk 26). Nejvýše '
-            'trochu odpočatých bylo v tichu 13 ze 43 (0,302; 30,2 %), při hluku 14 z 26 (0,538; 53,8 %), celkem 27 '
-            'z 69 (0,391; 39,1 %). Skupina učící se při hluku tedy byla už před úlohou méně odpočatá; jde o rozdíl '
-            've výchozím složení skupin, nikoli o účinek hluku, protože odpočatost byla zaznamenána před podmínkou. '
-            'Kumulace má smysl, protože odpovědi mají přirozené pořadí; u genderové identity by výsledek závisel '
-            'na libovolně zvoleném pořadí kategorií.'),
+    checks=[('POČET (COUNT)(odpocatost) = platné údaje celkem', lambda X: f'=POČET({rng("odpocatost")})', lambda X: X.t('t', 'Platné údaje', 3)),
+            ('COUNTIFS (COUNTIFS)(odpocatost; "<=2") = *f*_{kum} celkem',
+             lambda X: f'=COUNTIFS({rng("odpocatost")};"<=2")', lambda X: X.t('k', 'trochu', 2)),
+            ('SUMA (SUM)(*p* ticho) = 1', lambda X: f'=SUMA({X.col_range("p", 0, OK)})', lambda X: '1'),
+            ('SUMA (SUM)(*p* hluk) = 1', lambda X: f'=SUMA({X.col_range("p", 1, OK)})', lambda X: '1')],
+    interp=('a) Odpovědi vůbec, trochu, dost a zcela mají v tichu četnosti 3, 10, 19 a 11, při hluku 4, 10, 9 a 3. '
+            'Odpočatost neuvedli 3 účastníci (ticho 1, hluk 2); platných údajů je 69 (ticho 43, hluk 26). b) Z platných '
+            'údajů převažuje v tichu odpověď dost (19 / 43 = 0,442), při hluku trochu (10 / 26 = 0,385). '
+            'c) Kumulativní četnosti jsou v tichu 3, 13, 32 a 43, při hluku 4, 14, 23 a 26; poslední kumulativní '
+            'četnost se rovná počtu platných údajů a poslední kumulativní relativní četnost je 1. d) První graf '
+            'ukazuje i kategorii neuvedeno; ve skupinovém grafu relativních četností lze obě podmínky porovnat i přes '
+            'různý počet platných údajů. e) Nejvýše trochu odpočatých bylo v tichu 13 ze 43 (0,302; 30,2 %), při '
+            'hluku 14 z 26 (0,538; 53,8 %), celkem 27 z 69 (0,391; 39,1 %). Skupina učící se při hluku tedy byla už '
+            'před úlohou méně odpočatá; jde o rozdíl ve výchozím složení skupin, nikoli o účinek hluku, protože '
+            'odpočatost byla zaznamenána před podmínkou. Kumulace má smysl, protože odpovědi mají přirozené pořadí; '
+            'u genderové identity by výsledek závisel na libovolně zvoleném pořadí kategorií.'),
     charts=[dict(kind='bar', title='Odpočatost (všichni účastníci)', ytitle='Absolutní četnost', xtitle=None,
                  cats=('t', OK + ['neuvedeno']), series=[('f celkem', 't', 3, C_TICHO)], legend=False,
                  alt='Sloupcový graf absolutních četností odpočatosti všech 72 účastníků: vůbec 7, trochu 20, dost 28, '
@@ -487,12 +498,16 @@ def u3_interp():
     cs = lambda x: f'{x:.3f}'.replace('.', ',')
     lo, hi = IND['U3_minmax']
     lo, hi = (f'{x:.1f}'.replace('.', ',') for x in (lo, hi))
-    return (f'Platných údajů je {n[None]} (ticho {n["ticho"]}, hluk {n["hluk"]}), {72 - n[None]} chybí. Nejkratší '
-            f'uvedený spánek je {lo} h a nejdelší {hi} h, takže intervaly pokrývají všechny platné údaje '
-            f'(součet četností je {n[None]}). V tichu je nejčetnější interval {tt} h ({cs(tm)}), při hluku {ht} h '
-            f'(oba {cs(hm)}). Účastníci ve skupině s hlukem tedy uváděli spíše kratší spánek. Jde o rozdíl ve '
-            f'výchozím složení skupin, nikoli o účinek hluku: spánek předcházel podmínce. Porovnání absolutních četností '
-            f'by zkreslil rozdílný počet platných údajů v obou skupinách ({n["ticho"]} a {n["hluk"]}).')
+    mids = ', '.join(num_cs((d + h) / 2) for d, h, _ in INTERVALS)
+    return (f'a) Nejkratší uvedený spánek je {lo} h a nejdelší {hi} h, takže intervaly od více než '
+            f'{num_cs(INTERVALS[0][0])} do {num_cs(INTERVALS[-1][1])} h včetně pokrývají všechny platné údaje. '
+            f'b) Středy intervalů jsou {mids} h. c) Platných údajů je {n[None]} (ticho {n["ticho"]}, hluk '
+            f'{n["hluk"]}), {72 - n[None]} chybí; součet četností intervalů je {n[None]}. d) V tichu je nejčetnější '
+            f'interval {tt} h ({cs(tm)}), při hluku {ht} h ({'oba ' if ' a ' in ht else ''}{cs(hm)}). e) Histogram má sousedící sloupce bez '
+            f'mezer; polygony obou podmínek v jednom grafu ukazují rozdělení při hluku posunuté ke kratšímu spánku. '
+            f'f) Účastníci ve skupině s hlukem tedy uváděli spíše kratší spánek. Jde o rozdíl ve výchozím složení '
+            f'skupin, nikoli o účinek hluku: spánek předcházel podmínce. Porovnání absolutních četností by zkreslil '
+            f'rozdílný počet platných údajů v obou skupinách ({n["ticho"]} a {n["hluk"]}).')
 
 
 SHEETS[2]['interp'] = u3_interp()
@@ -653,14 +668,21 @@ def block(sh, r, text, color=None, italic=False, per_line=56):
     return r + n + 1
 
 
+def row_height(texts, widths):
+    """Row height (pt) for wrapped texts in columns of the given widths (Aptos Narrow 11: ~1.15 characters per
+    width unit, 15 pt per line, 4 pt padding); at least 18 pt."""
+    lines = max(math.ceil(len(parse_rich(t)[0]) / (w * 1.15)) for t, w in zip(texts, widths))
+    return max(18, 15 * lines + 4)
+
+
 def build_prehled(sh):
     sh.Activate(); xlw = sh.Application.ActiveWindow; xlw.DisplayGridlines = False
-    for c, w in zip('ABC', (24, 46, 78)):
+    for c, w in zip('ABC', (22, 44, 70)):
         sh.Columns(c).ColumnWidth = w
     textcell(sh, 'A1', 'Cvičení v Excelu k prezentaci: Četnosti, rozdělení dat a jejich zobrazení (kapitola 2)',
              bold=True, color=INK, size=14, wrap=False)
-    textcell(sh, 'A2', 'Sešit obsahuje zadání, data, potřebné vztahy, pracovní oblast a řešení po krocích. Lze jej '
-                       'použít samostatně, bez prezentace.', color=GREY, wrap=False)
+    textcell(sh, 'A2', 'Sešit obsahuje zadání, vstupní údaje, potřebné vztahy, pracovní oblast a řešení po krocích. '
+                       'Lze jej použít samostatně, bez prezentace.', color=GREY, wrap=False)
     for a, t in zip(('A4', 'B4', 'C4'), ('List', 'Vstupy', 'Úkol')):
         head(sh, a, t)
     rows = [
@@ -672,12 +694,14 @@ def build_prehled(sh):
     ]
     sh.Range('A5:C9').Value = rows
     sh.Range('A5:C9').WrapText = True; sh.Range('A5:C9').VerticalAlignment = -4160
+    for i, row in enumerate(rows):
+        sh.Rows(5 + i).RowHeight = row_height(row, (22, 44, 70))
     textcell(sh, 'A11', 'Jak s listy pracovat', bold=True, color=BLUE, wrap=False)
     legend = [
-        ('Zadání a „Potřebné vztahy“ (sloupec A)', 'Pod zadáním jsou obecné vztahy potřebné k úkolu, zapsané ve značení učebnice a s vysvětlením symbolů. Řešení ukazuje, jak do nich dosadit.'),
-        ('Žlutá pracovní oblast (sloupce K až Q)', 'Prostor pro vlastní výpočty; vyplňte jej dříve, než se podíváte na řešení. Popisky kategorií a zadané meze jsou předvyplněné, žluté buňky jsou prázdné. Každý žlutý řádek či tabulka má stejné číslo, popisek a řádek jako odpovídající krok řešení. Grafy vytvořte pod svými tabulkami.'),
-        ('Modrý blok „Řešení po krocích“ (sloupce S až Y)', 'Hotové výpočty vzorci Excelu: četnosti funkcí COUNTIFS, součty funkcí SUMA, podíly dělením, kumulace postupným sčítáním. Sloupec Z ukazuje použité vzorce.'),
-        ('Zelené řádky „Kontrola“', 'Kontrola jinou funkcí Excelu (například POČET2, který počítá neprázdné buňky, nebo POČET, který počítá čísla). Sloupec AA „Shoda s kroky“ ukazuje, zda kontrola souhlasí s výpočtem po krocích.'),
+        ('Blok „Potřebné vztahy“', 'Pod zadáním jsou obecné rovnice potřebné k úkolu, zapsané ve značení učebnice a s vysvětlením symbolů. Řešení po krocích ukazuje, jak do nich dosadit.'),
+        ('Žluté buňky a tabulky (sloupce K až Q)', 'Pracovní oblast pro vlastní výpočty, vyplňte ji dříve, než se podíváte na řešení. Výpočet je rozdělen na malé kroky: každý žlutý řádek či tabulka je jeden mezivýsledek se stejným číslem, popiskem a řádkem jako v řešení po krocích, takže chybu snadno najdete. Popisky kategorií a zadané meze intervalů jsou předvyplněné. Grafy vytvořte pod svými tabulkami.'),
+        ('Modrý blok „Řešení po krocích“', 'Hotové výpočty vzorci Excelu ve sloupcích S až Y: četnosti funkcí COUNTIFS, součty funkcí SUMA, podíly dělením, kumulace postupným sčítáním. Sloupec Z ukazuje použitý vzorec bez znaků $, u tabulky pro jeden řádek.'),
+        ('Zelené řádky', 'Kontrola přímou funkcí Excelu (s anglickým názvem), například POČET2 (COUNTA), která počítá neprázdné buňky, nebo POČET (COUNT), která počítá čísla. Sloupec AA „Shoda s kroky“ ukazuje, zda funkce vrací totéž co výpočet po krocích.'),
         ('Grafy řešení (od sloupce AC)', 'Hotové grafy k úkolu; sloupcové grafy a histogramy mají osu četností od nuly.'),
         ('Konvence', 'České názvy funkcí, desetinná čárka, středník mezi argumenty. Absolutní četnosti jako celá čísla, podíly na 3 desetinná místa, procenta na 1 desetinné místo; mezivýpočty nezaokrouhlujte. Procenta získáte procentním formátem podílu, stem už nenásobte. Značení učebnice: *f*_{*j*} = absolutní četnost kategorie *j*, *p*_{*j*} = relativní četnost, *n* = počet zahrnutých případů, *k* = počet kategorií, *f*_{kum} a *p*_{kum} = kumulativní absolutní a relativní četnost. Funkce MIN a MAX vracejí nejmenší a největší číselnou hodnotu oblasti.'),
     ]
@@ -685,8 +709,8 @@ def build_prehled(sh):
         r = 12 + i
         sh.Range(f'B{r}:C{r}').Merge(); textcell(sh, f'A{r}', a); textcell(sh, f'B{r}', b)
     fill(sh.Range('A13'), YELLOW); fill(sh.Range('A14'), SOL); fill(sh.Range('A15'), CHECK)
-    for r, h in zip(range(12, 18), (32, 62, 32, 46, 18, 92)):
-        sh.Rows(r).RowHeight = h
+    for i, (a, b) in enumerate(legend):
+        sh.Rows(12 + i).RowHeight = row_height((a, b), (22, 114))
     textcell(sh, 'A19', 'Data (stejná na všech listech, oblast C3:I75)', bold=True, color=BLUE, wrap=False)
     for a, t in zip(('A20', 'B20'), ('Proměnná', 'Popis')):
         head(sh, a, t)
@@ -703,26 +727,28 @@ def build_prehled(sh):
     for i, (a, b) in enumerate(vars_):
         r = 21 + i
         sh.Range(f'A{r}').Value = a; sh.Range(f'B{r}').Value = b; sh.Range(f'B{r}:C{r}').Merge()
-        sh.Range(f'A{r}:C{r}').WrapText = True; sh.Range(f'A{r}:C{r}').VerticalAlignment = -4160; sh.Rows(r).RowHeight = 32
-    textcell(sh, 'A29', 'Původ údajů a jejich omezení', bold=True, color=BLUE, wrap=False)
+        sh.Range(f'A{r}:C{r}').WrapText = True; sh.Range(f'A{r}:C{r}').VerticalAlignment = -4160
+        sh.Rows(r).RowHeight = row_height((a, b), (22, 114))
+    textcell(sh, 'A29', 'Zdroj a původ údajů', bold=True, color=BLUE, wrap=False)
     origin = [
         'Fiktivní studie: před úlohou účastník uvedl genderovou identitu, odhad délky spánku předchozí noci a aktuální odpočatost. Potom se jednu minutu učil seznam 12 slov v tichu, nebo při stejné zvukové nahrávce hluku, a následovala minuta vybavování v tichu. Seznam slov, instrukce i čas jsou pro obě skupiny stejné.',
         'Data byla záměrně sestavena pro výuku (72 fiktivních účastníků); nejde o výsledky skutečné studie. Okrajové četnosti a chybění byly zvoleny didakticky a hodnoty uvnitř skupin promíchány. Data nedokládají randomizaci, skutečný účinek hluku ani realistické vztahy mezi proměnnými.',
         'Spánek, odpočatost a genderová identita byly zaznamenány před podmínkou. Jejich porovnání mezi skupinami popisuje výchozí složení skupin; rozdíly nemohou být následkem pozdějšího hluku.',
         'Pokud úloha neurčí jinak, počítejte podíly z platných údajů dané proměnné v příslušné skupině a zvlášť uveďte počet chybějících údajů. ' + INT_TEXT,
-        'Tento sešit je doprovodným materiálem k prezentaci; nenahrazuje sešit ke kapitole 2 učebnice (data/kapitola_02.xlsx), který obsahuje data příkladů z výkladu.',
+        'Data k výkladu kapitoly 2 jsou ve studentském sešitu kapitoly (data/kapitola_02.xlsx); tento sešit k prezentaci jej nenahrazuje.',
     ]
     for i, t in enumerate(origin):
         r = 30 + i
         sh.Range(f'A{r}').Value = t; sh.Range(f'A{r}:C{r}').Merge()
-        sh.Range(f'A{r}').WrapText = True; sh.Range(f'A{r}').VerticalAlignment = -4160; sh.Rows(r).RowHeight = 46
+        sh.Range(f'A{r}').WrapText = True; sh.Range(f'A{r}').VerticalAlignment = -4160
+        sh.Rows(r).RowHeight = row_height((t,), (136,))
 
 
 def build_task(xl, sh, spec):
     lay = Layout(spec['items'])
     sh.Activate()
-    widths = {'A': 54, 'B': 2, 'C': 6, 'D': 9, 'E': 10, 'F': 9, 'G': 10, 'H': 7, 'I': 34, 'J': 2, 'K': 40,
-              'R': 2, 'S': 40, 'Z': 56, 'AA': 12, 'AB': 2}
+    widths = {'A': 54, 'B': 2, 'C': 12, 'D': 12, 'E': 12, 'F': 12, 'G': 12, 'H': 12, 'I': 34, 'J': 2, 'K': 60,
+              'R': 2, 'S': 60, 'Z': 50, 'AA': 13, 'AB': 2}
     for c in WVAL + SVAL:
         widths[c] = 13
     for c, w in widths.items():
@@ -733,9 +759,13 @@ def build_task(xl, sh, spec):
     head(sh, 'A3', 'Zadání')
     for c, h in zip(D_COLS, D_HEAD):
         head(sh, f'{c}3', h)
-    head(sh, 'K3', 'Pracovní oblast'); sh.Range('L3:Q3').Merge(); head(sh, 'L3', 'Vlastní výpočty (žluté buňky)')
-    head(sh, 'S3', 'Řešení po krocích', BLUE); sh.Range('T3:Y3').Merge(); head(sh, 'T3', 'Výsledky', BLUE)
-    head(sh, 'Z3', 'Použité vzorce (bez znaků $; u tabulek vzorec jednoho řádku)', BLUE); head(sh, 'AA3', 'Shoda s kroky', BLUE)
+    head(sh, 'K3', 'Pracovní oblast'); head(sh, 'L3', 'Výsledek')
+    for c in WVAL[1:]:
+        head(sh, f'{c}3', '')
+    head(sh, 'S3', 'Řešení po krocích', BLUE); head(sh, 'T3', 'Výsledek', BLUE)
+    for c in SVAL[1:]:
+        head(sh, f'{c}3', '', BLUE)
+    head(sh, 'Z3', 'Vzorec pro sloupce T až Y (u tabulky jeden řádek)', BLUE); head(sh, 'AA3', 'Shoda s kroky', BLUE)
     sh.Rows(3).RowHeight = 32
     # data
     vals = [[v for v in row] for row in DATA]
@@ -786,7 +816,7 @@ def build_task(xl, sh, spec):
                     if it.get('numlabels'):
                         lc.NumberFormat = '@'
                     lc.Value = key; lc.HorizontalAlignment = -4131
-                    fill(lc, WHITE if colset == WCOL else SOL)
+                    fill(lc, WHITE)
                     if key.startswith(('Celkem', 'Platné')):
                         lc.Font.Bold = True
                 ctx = Ctx(lay, rr)
@@ -797,7 +827,7 @@ def build_task(xl, sh, spec):
                     if isinstance(cell, tuple) and cell[0] == 'pre':
                         for c_ in (wc, scell):
                             c_.Value = cell[1]; c_.NumberFormat = it['fmts'][k]
-                        fill(wc, WHITE); fill(scell, SOL)
+                        fill(wc, WHITE); fill(scell, WHITE)
                         continue
                     f = cell(ctx)
                     scell.FormulaLocal = f; fill(scell, SOL); scell.NumberFormat = it['fmts'][k]
@@ -817,22 +847,18 @@ def build_task(xl, sh, spec):
                 if chunk:
                     textcell(sh, f'{FCOL}{row + 1 + i}', '   |   '.join(chunk), wrap=False)
     # checks
-    r = lay.end + 1
-    textcell(sh, f'{SCOL}{r}', 'Kontroly (až po výpočtu po krocích)', bold=True, color=BLUE, wrap=False)
-    textcell(sh, f'{SVAL[0]}{r}', 'funkce', bold=True, color=BLUE, wrap=False)
-    textcell(sh, f'{SVAL[1]}{r}', 'kroky', bold=True, color=BLUE, wrap=False)
+    r = lay.end  # the layout already ends with a blank row after the last table
+    textcell(sh, f'{SCOL}{r}', 'Kontrola funkcí Excelu', bold=True, color=BLUE, wrap=False)
     r += 1
     for label, fcheck, fexp in spec['checks']:
         ctx = Ctx(lay, r)
-        textcell(sh, f'{SCOL}{r}', f'Kontrola: {label}', wrap=False)
+        textcell(sh, f'{SCOL}{r}', f'Kontrola: {label}')
         f = fcheck(ctx); exp = fexp(ctx)
         c = sh.Range(f'{SVAL[0]}{r}'); c.FormulaLocal = f; fill(c, CHECK)
         c.NumberFormat = '0' if exp != '1' else '0,000'
-        e = sh.Range(f'{SVAL[1]}{r}'); e.FormulaLocal = f'={exp}'; fill(e, CHECK); e.NumberFormat = c.NumberFormat
-        e.Font.Color = bgr(GREY)
-        textcell(sh, f'{FCOL}{r}', f'{plain_formula(f)}   (porovnáno s {exp.replace("$", "")})', wrap=False)
+        textcell(sh, f'{FCOL}{r}', plain_formula(f), wrap=False)
         s = sh.Range(f'{CCOL}{r}')
-        s.FormulaLocal = f'=KDYŽ(ABS({SVAL[0]}{r}-{SVAL[1]}{r})<0,000001;"ano";"ne")'
+        s.FormulaLocal = f'=KDYŽ(ABS({SVAL[0]}{r}-{exp})<0,000001;"ano";"ne")'
         fill(s, CHECK); s.HorizontalAlignment = -4108
         r += 1
     # interpretation
@@ -918,7 +944,7 @@ RELS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 PT, ROW_PT, WIDTH = 12700, 18, 3560000
 
 
-def eq_shape(it, sid, variant):
+def eq_shape(it, sid, variant, num):
     if variant == 'math':
         paras = ''.join('<a:p><a:pPr algn="l"/><a14:m><m:oMathPara xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">'
                         f'<m:oMathParaPr><m:jc m:val="left"/></m:oMathParaPr><m:oMath>{l}</m:oMath></m:oMathPara></a14:m></a:p>'
@@ -926,7 +952,7 @@ def eq_shape(it, sid, variant):
     else:
         paras = f'<a:p><a:r><a:rPr lang="cs-CZ" sz="1100"/><a:t>{escape(it["alt"])}</a:t></a:r></a:p>'
     cy = it['rows'] * ROW_PT * PT - 50000
-    return (f'<xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="{sid}" name="Rovnice {sid}" '
+    return (f'<xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="{sid}" name="Rovnice {num}" '
             f'descr="{escape(it["alt"], {chr(34): "&quot;"})}"/><xdr:cNvSpPr txBox="1"/></xdr:nvSpPr><xdr:spPr><a:xfrm>'
             f'<a:off x="0" y="0"/><a:ext cx="{WIDTH}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
             '<a:noFill/><a:ln><a:noFill/></a:ln></xdr:spPr><xdr:txBody><a:bodyPr vertOverflow="clip" horzOverflow="clip" '
@@ -942,7 +968,7 @@ def eq_anchors(items, id0):
                    f'</xdr:row><xdr:rowOff>25000</xdr:rowOff></xdr:from><xdr:ext cx="{WIDTH}" cy="{cy}"/>'
                    '<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">'
                    f'<mc:Choice xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" Requires="a14">'
-                   f'{eq_shape(it, id0 + i, "math")}</mc:Choice><mc:Fallback>{eq_shape(it, id0 + i, "text")}</mc:Fallback>'
+                   f'{eq_shape(it, id0 + i, "math", i + 1)}</mc:Choice><mc:Fallback>{eq_shape(it, id0 + i, "text", i + 1)}</mc:Fallback>'
                    '</mc:AlternateContent><xdr:clientData/></xdr:oneCellAnchor>')
     return ''.join(out)
 
@@ -1056,5 +1082,5 @@ if __name__ == '__main__':
     n_eq = inject_equations(STAGE1, STAGE2, eq_layout)
     rep = finalize(n_eq)
     shutil.copyfile(FINAL, TARGET)
-    print(f'Chapter 2 exercise workbook: intervals {args.intervaly}, {rep["equations"]} equations, '
+    print(f'Chapter 2 exercise workbook: {rep["equations"]} equations, '
           f'{rep["charts"]} charts, all checks "ano" -> {args.out}')
