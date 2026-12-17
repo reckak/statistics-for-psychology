@@ -301,8 +301,18 @@
         else b.disabled = true;
         return b;
       };
-      pruh.append(sipka(-1, IKONY.vlevo, 'Předchozí', 'Předchozí snímek'),
-        el('span', { class: 'prez-navigace-cislo' }, `Snímek ${s.cislo} z ${posledni}`),
+      // Číslo snímku a pod ním ukazatel postupu prezentací (podíl snímků od začátku).
+      const stred = el('div', { class: 'prez-navigace-stred' });
+      const postup = el('div', { class: 'prez-postup', role: 'progressbar', 'aria-label': 'Postup prezentací', 'aria-valuemin': '1', 'aria-valuemax': String(posledni), 'aria-valuenow': String(s.cislo), 'aria-valuetext': `snímek ${s.cislo} z ${posledni}` });
+      const vypln = el('span');
+      vypln.style.width = `${(100 * s.cislo / posledni).toFixed(2)}%`;
+      postup.append(vypln);
+      // V úzkém pruhu (mobil) se místo „Snímek 49 z 55“ ukáže kratší „49 / 55“.
+      const cislo = el('span', { class: 'prez-navigace-cislo' });
+      cislo.append(el('span', { class: 'prez-cislo-dlouhe' }, `Snímek ${s.cislo} z ${posledni}`),
+        el('span', { class: 'prez-cislo-kratke', 'aria-label': `Snímek ${s.cislo} z ${posledni}` }, `${s.cislo} / ${posledni}`));
+      stred.append(cislo, postup);
+      pruh.append(sipka(-1, IKONY.vlevo, 'Předchozí', 'Předchozí snímek'), stred,
         sipka(1, IKONY.vpravo, 'Další', 'Další snímek'));
       obraz.append(pruh);
     }

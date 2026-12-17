@@ -167,7 +167,12 @@ async function zkontroluj(nazev) {
   assert.deepEqual(await sipky(String(data.length).padStart(2, '0')), ['Předchozí snímek', 'Další snímek (neaktivní)'], 'Šipky na posledním snímku');
   const [obr1, pruh1] = [await page.locator('#snimek-01 .prez-obraz img').boundingBox(), await page.locator('#snimek-01 .prez-navigace').boundingBox()];
   assert(pruh1.y >= obr1.y + obr1.height, 'Pruh se šipkami je pod obrázkem snímku');
-  assert.equal(await page.locator('#snimek-01 .prez-navigace-cislo').textContent(), `Snímek 1 z ${data.length}`);
+  const sirky = await page.evaluate(() => [...document.querySelectorAll('#snimek-01 .prez-navigace .prez-sipka')].map(b => b.getBoundingClientRect().width));
+  assert(Math.abs(sirky[0] - sirky[1]) < 0.5, `Obě šipky mají stejnou šířku (${sirky})`);
+  assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `Snímek 1 z ${data.length}`, 'Číslo snímku v pruhu na počítači');
+  // Ukazatel postupu pod číslem snímku: podíl odpovídá pořadí snímku.
+  const postup = await page.evaluate(() => [...document.querySelectorAll('.prez-postup')].map(p => [Number(p.getAttribute('aria-valuenow')), p.firstElementChild.style.width]));
+  assert(postup.length === data.length && postup.every(([n, w], i) => n === i + 1 && Math.abs(parseFloat(w) - 100 * (i + 1) / data.length) < 0.01), 'Ukazatel postupu u každého snímku');
   const sipka = (n, smer) => page.locator(`#snimek-${String(n).padStart(2, '0')} .prez-sipka-${smer}`);
   await page.locator('.prez-ovladani').getByRole('button', { name: 'Další snímek' }).click();
   s = await stav(page);
@@ -329,6 +334,9 @@ async function zkontroluj(nazev) {
   await page.setViewportSize({ width: 375, height: 812 });
   const [mi, mp] = [await page.locator('#snimek-01 .prez-obraz').boundingBox(), await page.locator('#snimek-01 .prez-poznamky').boundingBox()];
   assert(mp.y >= mi.y + mi.height - 1, 'Na mobilu jsou poznámky pod snímkem');
+  assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `1 / ${data.length}`, 'Na mobilu je číslo snímku zkrácené');
+  const [mn, mt] = [await page.locator('#snimek-01 .prez-navigace').boundingBox(), await page.locator('#snimek-01 .prez-sipka-vpravo').boundingBox()];
+  assert(mn.height < 50 && Math.abs(mt.height - mn.height) < 12, `Pruh se šipkami se na mobilu vejde na jeden řádek (${JSON.stringify([mn, mt])})`);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na mobilu');
   await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-mobile.png` });
 
