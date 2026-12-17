@@ -193,6 +193,28 @@ Kontrola souladu se zde popsaným obsahem byla omezena na tabulky a jejich
 okolí; cíle, návaznosti, hodnoty, zadání a řešení se nemění. Společnou sazbu
 určuje [R54](../rozhodnuti/spolecne-konvence.md#r54-sazba-tabulek-pdf).
 
+<a id="prezentace-03"></a>
+
+### Prezentace a doprovodný scénář
+
+Prezentace ke kapitole je v [presentations/kapitola_03/](../../presentations/kapitola_03/); 2026-12-17
+byla sladěna s aktuálním textem kapitoly. Má 45 slidů: přehled obsahu, šest částí výkladu s oddělovacími
+slidy podle oddílů kapitoly (28 výkladových slidů) a procvičování se sedmi úlohami bez Excelu a závěrečným
+slidem k sešitu. Vykládá povinnou část kapitoly včetně kvantilu kumulativním odečtem, MedAD, ořezaného
+a winsorizovaného průměru, entropie, zápisu podle APA 7 a ukazatelů tvaru; nepovinná rozšíření (například
+Proč právě n − 1) nezařazuje. Úlohy 1–6 jsou české adaptace úloh z Howella, úloha 7 je vlastní. Grafy jsou
+obrázky kapitoly vykreslené ve velikosti slidu skriptem `scripts/kapitola_03-prezentace-grafy.R`. Poznámky
+jsou heslovité v PPTX a podrobné v [DOCX](../../presentations/kapitola_03/kapitola_03_poznamky.docx).
+[Sešit cvičení](../../presentations/kapitola_03/kapitola_03_poloha_a_variabilita_cviceni.xlsx) k prezentaci
+(listy U1–U7, data dětí a dospělých z Howella a osm hodnot k převodu) doprovází výuku a nenahrazuje
+[datový sešit kapitoly](../../data/kapitola_03.xlsx). Na výslovnou žádost autora připraven také
+[scénář pro syntézu řeči](../../presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar.txt) ke snímkům
+1–36 s [průvodním dokumentem](../../presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar_podklady.md)
+a [manifestem](../../presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar_manifest.json); nahrávka
+nevznikla. Rozsah kapitoly se nemění; postup a kontroly jsou v
+[autorské historii](../../quarto/README.md#prezentace-kapitoly-03). Soulad tohoto doplnění s prezentací
+zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
 ### Doprovodný formát pro AI tutora
 
 Od 2026-11-02 je tato kapitola zahrnuta do [exportu podkladů AI tutora](../PROVOZ.md#export-ai-tutora).

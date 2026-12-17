@@ -1,157 +1,153 @@
 # Scénář k prezentaci kapitoly 6
 
-Připraveno 2026-11-02. Pro syntézu použijte pouze
-[souvislý mluvený text v UTF-8](kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt).
-Tento průvodní dokument a manifest se nepředčítají.
+Připraveno 2026-11-02, převedeno podle R97 2026-12-17. Mluvený text je v souboru
+[kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt](kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt)
+(UTF-8, konce řádků LF, bez BOM). Tento dokument ani
+[manifest](kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json) se nepředčítají.
 
-Scénář doprovází **snímky 1–31** aktuální
-[prezentace](kapitola_06_vyberove_rozdeleni_a_testovani.pptx), včetně
-titulního snímku, přehledu obsahu, tematických předělů a výkladových
-řešených příkladů. Samostatné procvičování na snímcích 32–38,
-diskusní otázky a organizační pokyny v poznámkách jsou vynechány.
+Scénář doprovází **snímky 1–31** [prezentace](kapitola_06_vyberove_rozdeleni_a_testovani.pptx),
+včetně titulku, obsahu, šesti předělů (snímky 3, 9, 13, 18, 24 a 28)
+a výkladových řešených příkladů. Vychází z prezentace a
+[podrobných poznámek](kapitola_06_poznamky.docx), zkrácených pro poslech.
+Vynechává závěrečné procvičování na snímcích 32–38 (úlohy a práci v Excelu),
+otázky k zamyšlení a organizační pokyny.
 
-Text má **5 714 slov**. Orientační délka při tempu 105–125 slov za minutu
-je přibližně 46–55 minut bez dalších pauz. Je to odhad z počtu slov;
-skutečná délka vznikne až převodem. Dlouhé číselné zápisy mohou tempo
-ovlivnit. Při přípravě scénáře nahrávka nevznikla. Úplný převod na následnou
-výslovnou žádost autora je zaznamenán níže; placená ukázka se nevytvářela.
+Text má **5 331 slov** (slova jednoho čísla spojená nulovou mezerou se počítají
+jako jedno slovo; dřívější verze se slovním ohlašováním snímků a běžnými mezerami
+v číslech měla 5 714 slov). Při tempu 105–125 slov za minutu vychází odhad na
+**43–51 minut** bez dalších pauz; stará nahrávka dřívější verze trvala 46:07.
+Nová syntéza nebyla spuštěna; hlas a nastavení popisuje
+[TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
-## Podklady a obsahové ověření
+## Formát scénáře
 
-Pořadí, texty, tabulky, rovnice a poznámky byly načteny z aktuálního
-místního PPTX, které obsahovalo autorovy necommitované úpravy.
-Tyto úpravy jsou na autorův následný výslovný pokyn součástí stejného
-commitu. Prezentace nebyla při přípravě scénáře přepisována ani obnovována
-z generátoru. Bylo prohlédnuto všech 12 vložených grafů a diagramů;
-nejde o novou kontrolu celé sazby prezentace v PowerPointu.
+Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)):
 
-Obsah je porovnán s relevantními pasážemi
-[kapitoly](../../quarto/kapitola_06.qmd), její
-[karty](../../docs/kapitoly/06-vyberove-rozdeleni-testovani.md),
-[terminologického registru](../../docs/SLOVNIK.md#kapitola-06)
-a platnými rozhodnutími R28–R30 a R56. Scénář nerozšiřuje prezentaci
-o nová nepovinná rozšíření kapitoly. Původ čísel parkovací studie a modelu
-se přebírá z kapitoly; původní článek ani Howellova učebnice nebyly
-v tomto úkolu nově nezávisle ověřovány.
+- Každý snímek uvádí samostatný řádek `[Snímek N: titulek]`, který se
+  nevyslovuje. Titulek odpovídá titulku snímku v PPTX. Snímky se slovně
+  neohlašují a úvod nevysvětluje čísla snímků (věta „Na začátku každého úseku
+  uslyšíte jeho číslo“ z dřívější verze je odstraněna).
+- **Vstup pro syntézu** je scénář bez řádků se značkami (řádek značky se
+  vynechá i se svým koncem řádku). Manifest u každého snímku uvádí značku
+  (`marker`) a rozsah znaků `start_character`–`end_character` v tomto vstupu;
+  časy snímků nové nahrávky vzniknou až z časování slov po syntéze.
+- Desetinná čísla se čtou po číslicích: celá část číslovkou, potom „celá“,
+  „celé“ nebo „celých“ a jednotlivé číslice včetně nul, například
+  „šest​celých​osm​osm“, „nula​celá​nula​nula​jedna​dva“ nebo
+  „minus jedna​celá​devět​šest“. Tvary „desetin“, „setin“, „tisícin“
+  a „desetitisícin“ ani „jedna a půl“ či „tři čtvrtiny“ se už nepoužívají.
+- Slova jednoho čísla spojuje přímo ve scénáři nulová mezera U+200B
+  („dvě​stě“, „třicet​pět“, „deset​tisíc“, „čtyřem​stům​devadesáti​sedmi“);
+  mezi číslem a jednotkou či jiným slovem zůstává běžná mezera, „minus“
+  je samostatné slovo. Totéž platí pro výslovnostní přepisy se spojovníkem
+  („pé​hodnota“, „zed​skór“, „té​test“) a názvy funkcí Excelu
+  („norm​tečka​dyst“, „norm​tečka​es​tečka​dyst“). Do vstupu se už nic nedoplňuje.
 
-Výklad výslovně rozlišuje údaje skutečné studie, výukový model a simulaci.
-Připomíná také, že rovnost populačních průměrů sama neurčuje celé
-výběrové rozdělení: potřebujeme i další předpoklady modelu. Výsledky
-výpočtů nejsou vydávány za reprodukci původní analýzy parkovací studie.
+## Obsahové úpravy proti verzi z 2026-11-02
 
-[Manifest](kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json)
-obsahuje SHA-256 podkladů a scénáře, skutečné titulky a přiřazení všech
-31 úseků ke snímkům, počty slov, výsledky číselných kontrol a evidenci
-výslovnostních přepisů. Před převodem po změně PPTX je třeba porovnat
-dotčené úseky s novou verzí podkladů.
+- **Snímek 19** pojmenovává populační průměry jako na snímku: „mí s indexem
+  čeká“ a „mí s indexem nečeká“ (dříve mí s indexem jedna a dvě).
+- Formulace podle jazykových konvencí R76 a aktuálních snímků: „rozdíl průměrů“
+  na snímcích 4, 17, 20, 21, 22, 23 a 27; „vede ke stejnému průměru“ (6),
+  „vede k přesnějšímu odhadu“ (9), „jaké výsledky by z něj vycházely“ (18),
+  „v jiné dvojici výběrů by rozdíl mohl vyjít o několik sekund větší či menší“
+  (23), „průměr skupiny je o čtyři body nižší než norma“ místo „pokles“ (30)
+  a „z levého chvostu vychází pé​hodnota“ (30).
+- Kvůli čtení po číslicích jsou přeformulována místa s desetinnými čísly
+  v nepřímých pádech, například „vydělíme hodnotou jedna​celá​pět“ (16),
+  „součin hodnot jedna​celá​devět​šest a jedna​celá​pět“ (16, 30) nebo „na
+  každý připadá dvě​celé​pět procenta“ (22). Pravděpodobnost 0,25 zní jako
+  „nula​celá​dva​pět“ (5, 30), jak ji uvádějí snímky.
+- Vstup je bez spojovníků: „Ptáme-li se“ a „Je-li“ zní nyní „Pokud se ptáme“
+  a „Pokud je“. Místo „univerzální hranice“ zní „všeobecně platná hranice“.
 
-Nezávisle přepočteny byly směrodatné chyby, rozdělení devíti průměrů,
-normální chvosty, kritické hodnoty, síla pro konkrétní alternativy,
-binomické pravděpodobnosti a riziko alespoň jednoho zamítnutí ve dvaceti
-nezávislých testech. Výpočet používá základní matematické funkce Pythonu,
-binomické součty a komplementární chybovou funkci. Simulovaná čísla
-z grafů byla porovnána s popisy a kapitolou, simulace se znovu nespouštěla.
+## Místa ke kontrole
 
-U velmi malé p-hodnoty parkovacího modelu se pracuje s přibližným údajem
-0,0012; přesný normální výpočet s nezaokrouhlenou směrodatnou chybou
-dává přibližně 0,001182. Scénář vysvětluje zaokrouhlení i to, že nejde
-o pravděpodobnost hypotézy. NORM.DIST a NORM.S.DIST jsou pouze slovně
-popsány podle podkladů; desktopový Excel nebyl v tomto úkolu spouštěn.
+- **Snímek 16:** věta „vyjde přibližně u dvě​celé​tři procenta výběrů“ drží
+  číslo v prvním pádě podle R97; v běžné řeči by zazněl tvar „u dvou celých
+  tří procent“.
+- **Délka:** nejdelší úseky mají snímky 30 (433 slov, dva testy vedle sebe),
+  16 (268 slov, řešený výpočet), 31 (263 slov) a 10 (253 slov). Kandidáti na
+  zkrácení bez ztráty hlavní linie: příklad s vyloučením dvou možností u
+  binomického testu (30), opakované vysvětlení kritického oboru s hranicí osmi
+  správných odpovědí (30) a poslední shrnující odstavec snímku 31.
+- **Snímek 21** čte přibližnou pé​hodnotu jako „nula​celá​nula​nula​jedna​dva“
+  a připomíná, že přesný normální výpočet dává 0,001 18.
+- **Výslovnostní přepisy** převzaté z verze 2026-11-02 (Hauelovy, studyje,
+  skrínyng, typování a norm​tečka​es​tečka​dyst) nebyly ověřeny poslechem.
 
-Interní didaktická revize zahrnula význam jedné hodnoty v každém
-rozdělení, přechod od známého modelu k testu, rozdíl mezi pravidlem
-a výsledkem, podmíněnost chyb a síly, rozsah operací ve vzorcích
-a kauzální omezení závěrů. Nenahrazuje ověření porozumění na studentech.
+## Číselná kontrola
 
-## Slovník výslovnosti pro tento scénář
+Hodnoty ve výkladu byly 2026-12-17 přepočteny v Pythonu přímo ve skriptu,
+který scénář sestavuje (math, `statistics.NormalDist`, `scipy.stats`), bez
+rozdílu: rozdíl průměrů 6,88 s; σ tří dob 12,25 s; součet devíti průměrů 315
+a směrodatná chyba 8,66 s; směrodatné chyby podílu 0,097 a 0,048; směrodatné
+chyby průměru 3, 1,5 a 0,75 s a odhad 1,46 s; plochy 0,9772 a 0,0228 (asi jeden
+výběr ze 44); podíl řidičů nad 38 s v modelu gama 0,37; meze 32,06 a 37,94 s;
+směrodatná chyba rozdílu 2,12 s; *z* = 1,41, jeden chvost 0,0786 a oba 0,157;
+směr testu u rozdílu 4 s 0,059, 0,030 a 0,970; *z* = 3,24, jeden chvost
+0,0006 a pé​hodnota 0,0012 (asi jedna dvojice z 833); kritické hodnoty
+±1,96 a ±4,16 s; síla 0,29, 0,65 a 0,96 a pro 400 řidičů 0,81; smyšlený
+rozdíl 2,9 s s *z* = 1,37 a pé​hodnotou 0,17; stejný rozdíl jednoho bodu
+s pé​hodnotou 0,62 a směrodatnou chybou 0,2 bodu; binomické pravděpodobnosti
+0,014, 0,041 a 0,102; *z*-test s *z* = −2, pé​hodnotou 0,023, kvantilem 1,645
+a kritickou hodnotou 46,71; 1 − 0,95<sup>20</sup> ≈ 0,64. Výsledky simulací
+(6,77; 2,74; 1,51 s; 34, 73 a 95 %; 2,3, 3,6, 0,5, 2,4 a 2,2 %; 0,02 s;
+497 zamítnutí; výběr s průměrem 36,5 s) jsou převzaty z kapitoly 6 a ze
+skriptu `scripts/kapitola_06-prezentace-grafy.R`; simulace se znovu nespouštěla.
 
-Přepisy jsou závazně použity v samotném textu podle
-[TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md#slovník-výslovnosti)
-a upřesnění R53. Výchozí konfigurace případného převodu je Creative Claw,
-model `speech/heygen-voice-1`, český hlas Adam, rychlost 1. Její aktuální
-dostupnost a podporované parametry byly ověřeny před následným převodem.
+## Slovník výslovnosti
 
-Slovník zachycuje účelový zápis pro syntézu. Nejde o nový odborný pravopis
-učebnice ani o poslechem ověřený výkon konkrétního hlasu. Přepisy tvrdých
-skupin jsou použity i v příslušných skloňovaných a odvozených tvarech.
-
-| Odborný zápis | Zápis použitý pro syntézu | Původ / kontrola |
+| Odborný zápis | Zápis pro syntézu | Původ a stav |
 |---|---|---|
-| statistika, statistický, statisticky | statystyka, statystycký, statystycky | Tvrdé skupiny podle R53; původní základ `statisti` v textu nezůstal. |
-| kritický | kritycký | Jazykové posouzení podle R53; kontrola všech tvarů. |
-| alternativní, alternativa | alternatyvní, alternatyva | Tvrdé `ti`; koncovka `ní` zůstává měkká. |
-| standardizace, standardizovaný | standardyzace, standardyzovaný | Tvrdé `di`; ve scénáři jsou skloňované tvary standardizovaný. |
-| systematicky, systematické | systematycky, systematycké | Tvrdé `ti`; textová kontrola. |
-| automaticky | automatycky | Tvrdé `ti`; textová kontrola. |
-| praktická, praktický | praktycká, praktycký | Tvrdé `ti`; textová kontrola. |
-| relativní | relatyvní | Tvrdé `ti`; koncovka `ní` zůstává měkká. |
-| problematické | problematycké | Tvrdé `ti`; textová kontrola. |
-| pozitivnímu, negativnímu | pozityvnímu, negatyvnímu | Tvrdé `ti`; koncovka `nímu` zůstává měkká. |
-| medián | medyán | Tvrdé `di`; textová kontrola. |
-| kvantily | kvantyly | Výslovný požadavek autora; základ `kvantil` v textu nezůstal. |
-| tipování, tipoval, tipů | typování, typoval, typů | Účelový přepis tvrdého `ti`, význam tipování se nemění. |
-| studie, studii, studiích | studyje, studyji, studyjích | Tvrdé `di`, s vyjádřením přechodu mezi samohláskami. |
-| screening, screeningu | skrínyng, skrínyngu | Účelový český zápis anglického výrazu a tvrdého `ni`. |
-| Howellovy | Hauelovy | Český výslovnostní zápis příjmení. |
-| P, p | velké/malé pé; pé-hodnota | Projektový mluvený zápis; označení výsledku testu se neplete s podílem. |
-| H₀, H₁ | há s indexem nula, há s indexem jedna | Projektový mluvený zápis. |
-| μ, σ, π, α, β | mí, sigma, pí, alfa, beta | Slovní čtení značek; indexy jsou vysvětleny v textu. |
-| m, n, s | em, en, es | Mluvené názvy písmen; příslušné indexy zaznívají výslovně. |
-| z-skór, z-test, t-test | zed-skór, zed-test, té-test | Projektový zápis se spojovníkem. |
-| NORM.DIST, NORM.S.DIST | norm-tečka-dyst, norm-tečka-es-tečka-dyst | Projektové pravidlo pro čtení názvů funkcí. |
+| statistika, statistický, statisticky | statystyka, statystycký, statystycky a tvary | Tvrdé ti podle R53; převzato z verze 2026-11-02. |
+| alternativní, alternativa | alternatyvní, alternatyva a tvary | Tvrdé ti; koncovka ní zůstává měkká. |
+| standardizovaný | standardyzovaný a tvary | Tvrdé di. |
+| systematický, automaticky, praktický, kritický, problematický | systematycký, automatycky, praktycký, kritycký, problematycký a tvary | Tvrdé ti. |
+| relativní, pozitivní, negativní | relatyvní, pozityvní, negatyvní a tvary | Tvrdé ti; koncovky zůstávají měkké. |
+| medián | medyán | Tvrdé di. |
+| kvantil | kvantyl a tvary | Závazný požadavek autora (TEXT2SPEECH.md). |
+| studie | studyje, studyji, studyjích | Tvrdé di s vyjádřením přechodu mezi samohláskami. |
+| tipování, tipoval, tipů | typování, typoval, typů | Účelový přepis tvrdého ti. |
+| screening | skrínyng a tvary | Účelový český zápis anglického výrazu. |
+| Howellovy | Hauelovy | Výslovnostní zápis příjmení. |
+| *p*-hodnota, *z*-skór, *z*-test, *t*-test | pé​hodnota, zed​skór, zed​test, té​test a tvary | Spojovník nahrazen U+200B podle TEXT2SPEECH.md. |
+| NORM.DIST, NORM.S.DIST | norm​tečka​dyst, norm​tečka​es​tečka​dyst | Názvy funkcí Excelu podle TEXT2SPEECH.md. |
+| H<sub>0</sub>, H<sub>1</sub>, μ<sub>čeká</sub>, μ<sub>nečeká</sub> | há s indexem nula, há s indexem jedna, mí s indexem čeká, mí s indexem nečeká | Mluvené názvy značek a indexů; indexy podle snímku 19. |
+| μ, σ, σ<sub>*m*</sub>, *s*<sub>*m*</sub>, π, α, β, *m*, *n*, *s*, *p* | mí, sigma, sigma s indexem em, es s indexem em, pí, alfa, beta, em, en, es, pé | Mluvené názvy písmen. |
+| víceslovná a desetinná čísla | dvě​stě, třicet​pět, deset​tisíc, šest​celých​osm​osm, nula​celá​nula​nula​jedna​dva, minus jedna​celá​devět​šest | R97 (2026-12-17). |
 
-Všechny zbývající výskyty `di/ti/ni` a `dí/tí/ní` byly vypsány a posouzeny
-v kontextu. Ponechány jsou české měkké skupiny, například v řidič,
-hodina, hladina, tisíc, desetina, podíl či třetí, a měkké koncovky
-v normální, centrální, limitní, konkrétní či alternativní. Seznam
-ponechaných slov je v manifestu. Nešlo o plošnou náhradu všech `i`.
+Zbývající výskyty di/ti/ni a dí/tí/ní byly posouzeny v kontextu. Ponechány jsou
+české měkké skupiny, například ve slovech řidiči, hodina, hladina, tisíc, podíl,
+třetí, ani a nikoli, a měkké koncovky slov normální, centrální, limitní,
+konkrétní, informační a alternatyvní. Výpis ponechaných slov je v manifestu.
+Slova se skupinou sh/sch scénář neobsahuje.
 
-Jazykové rozlišení tvrdých a měkkých skupin vychází také z oddílu
-[Skupiny di, ti, ni u přejatých slov v Internetové jazykové příručce ÚJČ](https://prirucka.ujc.cas.cz/?id=914#b3),
-načteného 2026-11-02. Obecný výklad není důkazem účinnosti konkrétního
-zápisu v syntetickém hlasu. Samostatná hesla studie a tip se přes webové
-rozhraní nepodařilo načíst; jejich zápisy jsou evidovány jako jazykové
-posouzení, nikoli jako jednotlivě slovníkově ověřené transkripce.
+## Kontroly textu
 
-## Stav předání
+Scénář, vstup pro syntézu a manifest vytváří skript
+`tmp/k06/build_scenar.py` (ignorovaná pracovní složka, spouští se z kořene
+projektu; převzat ze skriptu kapitoly 3). Skončí chybou, pokud značky snímků
+1–31 nejsou právě jednou a v pořadí, liší se od titulků v PPTX nebo zůstanou
+ve vstupu, a pokud vstup obsahuje číslici, matematickou či typografickou
+značku včetně spojovníku, řecké písmeno, URL, zkratku z velkých písmen,
+samostatné písmeno latinky mimo předložky a spojky, původní rizikovou podobu
+ze slovníku, tvar „tip“, tvary „desetin“, „setin“ a „tisícin“, slovní
+„a půl“ či „tři čtvrtiny“ u čísla, běžnou mezeru uvnitř čísla, slovo
+začínající sh/sch bez U+200B nebo U+200B mimo písmena. Ve vstupu je 435
+znaků U+200B ve 107 různých slovech; jejich výpis je v manifestu. Manifest
+uchovává SHA-256 scénáře, vstupu a podkladů, rozsah znaků a počet slov
+každého snímku, grafy na grafových snímcích a slovník.
 
-Ověřeno je pořadí a úplnost všech úseků, slovní přepis čísel a značek,
-shoda s podklady a použití výslovnostních náhrad. Kontrola nenašla
-číslice, nezpracované matematické značky, markdown, URL ani původní
-rizikové slovní základy. Toto textové ověření samo nedokládá výslovnost výsledného zvuku.
+## Nahrávka
 
-
-## Úplná nahrávka — 2026-11-02
-
-Na výslovnou následnou žádost autora vytvořeno audio ke snímkům 1–31
-přes Creative Claw: `speech/heygen-voice-1`, veřejný český hlas Adam
-(`32bb79c6f93241b7b956c219aa9bcf75`), jazyk `cs`, rychlost 1.
-Před převodem načten aktuální `get_model_params`. Kvůli limitu 5 000
-znaků rozdělen nezměněný scénář na deset částí na hranicích snímků;
-uložené náhrady služby vypnuty, protože požadované přepisy již obsahuje
-samotný scénář. Ověřena shoda všech odeslaných textů s tímto scénářem.
-
-Části spojeny ve správném pořadí bez prolínání a bez normalizace,
-s mezivýstupy WAV. Z úplného WAV jednou vytvořen finální MP3 (192 kb/s,
-44,1 kHz, mono) se 31 značkami kapitol. Délka je **46:07**.
-Značky vycházejí z časů slov vrácených poskytovatelem a skutečných délek
-dekódovaných částí, nikoli z počtu slov.
-
-Místní výstup: `presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_Adam.mp3`.
-MP3 se podle pravidel projektu necommituje ani automaticky nepublikuje.
-Manifest obsahuje SHA-256, délku, nastavení, časy všech 31 snímků
-a technické kontroly; přesné úlohy, výstupní URL a pracovní úseky
-zůstávají v místní složce `tmp/ch06-audio/`.
-
-Všechny části i celý MP3 byly úspěšně dekódovány. Délka celku odpovídá
-součtu částí, vložených kapitol je 31 a pořadí bylo dále ověřeno
-porovnáním zvukových úseků každé části s příslušným místem celku.
-Průměrná úroveň jednotlivých částí je −19,7 až −19,5 dB; detektor
-nenašel pauzy delší než dvě sekundy při prahu −50 dB. Finální MP3 má
-průměrnou úroveň −22,9 dB a maximum −3,2 dB; služba při spojování
-převedla zdroje na stereofonní WAV 48 kHz, výsledný MP3 je opět mono
-44,1 kHz. Korelace odpovídajících pětisekundových úseků všech deseti
-částí s celkem je nejméně 0,995 po vyrovnání posunu menšího než
-0,1 milisekundy vzniklého převzorkováním. Jde o technické
-kontroly a časové zarovnání poskytovatele, nikoli o poslechové potvrzení
-výslovnosti. Skutečný poslech nebyl proveden.
+Místní nahrávka `kapitola_06_vyberove_rozdeleni_a_testovani_Adam.mp3`
+(Creative Claw, `speech/heygen-voice-1`, hlas Adam, čeština, rychlost 1,
+46:07, 31 značek kapitol) vznikla 2026-11-02 na výslovnou žádost autora
+z **předchozí verze scénáře** (SHA-256 `bfda3274…`; dřívější manifest uváděl
+hash pracovní kopie s konci řádků CRLF `c24a0528…`, obsah je shodný). Tehdy
+proběhly technické kontroly souboru (dekódování, délka, pořadí, úrovně
+a pauzy), nikoli poslech. Údaje o ní zůstávají v klíči `audio` manifestu
+i s časy kapitol. Nahrávka **neodpovídá** tomuto scénáři: liší se úvodem,
+slovním ohlašováním snímků, čtením čísel a několika formulacemi. Novou syntézu
+je třeba spustit jen na výslovnou žádost; MP3 se necommituje.
