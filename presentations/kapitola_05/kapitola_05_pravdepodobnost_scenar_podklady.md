@@ -1,117 +1,133 @@
-# Scénář ke kapitole 5: podklady a použití
+# Scénář k prezentaci kapitoly 5
 
-Datum přípravy: 2026-10-27.
+Připraveno 2026-12-17 převodem scénáře z 2026-10-27. Mluvený text je
+v souboru [kapitola_05_pravdepodobnost_scenar.txt](kapitola_05_pravdepodobnost_scenar.txt)
+(UTF-8, konce řádků LF, bez BOM). Tento dokument ani
+[manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) se nepředčítají.
 
-Do služby pro syntézu se vkládá pouze
-[mluvený text v UTF-8](kapitola_05_pravdepodobnost_scenar.txt).
-Tento průvodní dokument ani manifest nejsou součástí předčítání.
+Scénář doprovází **snímky 1–35** [prezentace](kapitola_05_pravdepodobnost.pptx),
+včetně titulku, obsahu a šesti předělů (snímky 3, 7, 13, 19, 24 a 32; snímek 32
+uvádí poslední část). Vychází z [podrobných poznámek](kapitola_05_poznamky.docx),
+zkrácených pro poslech. Vynechává předěl a závěrečné procvičování na snímcích
+36–43 (úlohy 1–6 a práci v Excelu), otázky k zamyšlení a organizační pokyny.
 
-Scénář provází **snímky 1–35** aktuální
-[prezentace](kapitola_05_pravdepodobnost.pptx), včetně titulního snímku,
-obsahu a tematických předělů. Snímky 36–43 (procvičování a doprovodný
-sešit) jsou vynechány. Výkladové řešené příklady zůstávají; diskusní
-otázky, organizační pokyny, bibliografické dovětky a časové pokyny
-z poznámek nejsou předčítány.
+Text má **5 310 slov**. Při tempu 105–125 slov za minutu vychází odhad na
+**42–51 minut** bez dalších pauz. Předchozí verze měla 5 708 slov včetně
+slovních oznámení snímků. Syntéza nebyla spuštěna; hlas a nastavení popisuje
+[TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
-Text má 5 708 slov včetně oznámení snímků. Při předpokládaném tempu
-120–140 slov za minutu odpovídá přibližně **41–48 minutám** bez dalších
-pauz. Jde o výpočet z počtu slov, nikoli o změřenou délku nahrávky.
-Dlouhé číselné výrazy a konkrétní hlas mohou skutečné tempo změnit.
+## Formát scénáře
 
-## Vazba na podklady a ověření
+Scénář je připraven podle [R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni):
 
-Pořadí, titulky, viditelný text, tabulky a poznámky byly načteny z PPTX.
-Vizuálně bylo prohlédnuto všech 13 vložených výkladových obrázků
-(grafy a diagramy). Podrobnosti byly porovnány s příslušnými pasážemi
-[kapitoly](../../quarto/kapitola_05.qmd), její
-[karty](../../docs/kapitoly/05-pravdepodobnost.md) a
-[terminologického registru](../../docs/SLOVNIK.md#kapitola-05).
-Postup odpovídá [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
-Nové odborné téma ani terminologická konvence se nezavádí.
+- Každý snímek uvádí samostatný řádek `[Snímek N: titulek]`, který se
+  nevyslovuje. Titulek odpovídá titulku snímku v PPTX. Snímky se slovně
+  neohlašují a úvod nevysvětluje čísla snímků.
+- **Vstup pro syntézu** je scénář bez řádků se značkami (řádek značky se
+  vynechá i se svým koncem řádku). Manifest u každého snímku uvádí značku
+  (`marker`) a rozsah znaků `start_character`–`end_character` v tomto vstupu;
+  časy snímků vzniknou až z časování slov po syntéze.
+- Desetinná čísla se čtou po číslicích včetně nul podle podkladu, například
+  „nula​celá​pět​jedna​čtyři“, „nula​celá​dva​nula“ (0,20 na snímku)
+  nebo „sto​třicet​čtyři​celé​pět“. Tvary „desetin“, „setin“ a „tisícin“
+  se nepoužívají. Zlomky jedna čtvrtina, tři čtvrtiny, šestnáctiny, osminy,
+  třetina a polovina zůstávají zlomky.
+- Slova jednoho čísla spojuje přímo ve scénáři nulová mezera U+200B
+  („třiceti​šesti“, „devět​tisíc​devět​set“, „dvou​set“); mezi číslem
+  a dalším slovem zůstává běžná mezera. Totéž platí pro názvy funkcí Excelu,
+  „zed​skór“ a pravidlo sh/sch („s​hoda“, „s​hora“, „s​hrnout“).
+  Do vstupu se už nic nedoplňuje.
 
-[Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) uchovává
-SHA-256 podkladů a scénáře, mapu všech 35 úseků se skutečnými titulky,
-počty slov a výsledky číselných kontrol. Otisk podkladů vymezuje verzi,
-pro kterou byl text připraven. Před syntézou po změně prezentace je třeba
-znovu porovnat dotčené snímky, jejich poznámky a scénář.
+## Rozsah a místa ke kontrole
 
-Kontrola pokrytí potvrdila všechna oznámení snímků právě jednou
-a ve správném pořadí. Kontrola mluveného zápisu nenašla číslice,
-nezpracované matematické značky, markdown, URL ani řídicí znaky.
-Číselně byly nezávisle přepočteny podíly, součin a sjednocení,
-prediktivní hodnoty, binomické pravděpodobnosti, normální aproximace
-a směrodatná odchylka podílu. Binomické pravděpodobnosti byly počítány
-součtem členů pomocí kombinačního čísla; normální chvost pomocí
-komplementární chybové funkce, bez převzetí výsledků z Excelu.
+Výklad sleduje pořadí snímků a jejich grafy. Oproti předchozí verzi
+se kromě formátu změnilo:
 
-Redakční a interní didaktická kontrola zahrnula určení celku při
-podmínění, rozsah odmocnin a mocnin, předpoklady modelů, interpretaci
-grafů a návaznosti. Nenahrazuje ověření porozumění na studentech.
-PPTX, jeho poznámky, kapitola a datové sešity nebyly upraveny.
+- **Snímek 33** doplňuje větu o mírnější hranici pět pro normální aproximaci,
+  se kterou se studenti setkají u testů s četnostmi (podle současné kapitoly).
+- **Snímky 8 a 25** zmiňují nové prvky překreslených grafů (rámeček jedné
+  kartičky, označení jevu á v diagramu) a snímek 25 doplňuje 0,375 k zápisu
+  tři osminy.
+- **Snímky 11 a 18** mluví o četnostech v buňkách tabulky (R76); věty typu
+  „X dává Y“ jsou nahrazeny tvarem „vychází“.
+- **Snímek 29** připojuje k mocninám jedné čtvrtiny a tří čtvrtin desetinný
+  zápis ze snímku (0,25 a 0,75).
 
-## Slovník výslovnosti pro tento scénář
+Autor by měl zkontrolovat zejména:
 
-Výchozí konfigurace případného budoucího převodu podle projektu:
-Creative Claw, `speech/heygen-voice-1`, Adam, čeština, rychlost 1.
-Nastavení je evidováno v manifestu. Při následné tvorbě nahrávky
-2026-10-27 byly načteny aktuální parametry modelu a katalog, který
-potvrdil přesné ID českého hlasu Adam. Použity byly pouze ovladače
-`extras.speed: 1` a `extras.language: cs`, s `voice_id` na hlavní úrovni.
-Popis hlasu nebyl odesílán jako pokyn a expressiveness boost nebyl použit.
+- **Délku.** Nejdelší úseky mají snímky 31 (245 slov), 23 a 25 (239 slov)
+  a 29 (237 slov). Kandidáti na zkrácení: druhá funkce Excelu na snímku 31
+  (binom​tečka​dyst​tečka​rejndž), výklad apriorní a aposteriorní pravděpodobnosti
+  na snímku 23 a výpis všech čtyř posloupností na snímku 25.
+- **Výslovnostní přepisy** typ a typování (místo tip, podle scénáře kapitoly 6),
+  skrínyng, senzityvita, predyktyvní, dyagram, kontyngenční a manypulujeme;
+  nebyly ověřeny poslechem.
+- **Desetinná čísla s koncovou nulou** (0,20, 0,40, 0,60, 0,90) zní celá
+  podle snímku, například „nula​celá​čtyři​nula“.
 
-**Žádný z níže uvedených zápisů nebyl v tomto úkolu ověřen poslechem.**
-Jde o projektové konvence nebo kandidáty pro konkrétní konfiguraci,
-nikoli o tvrzení o skutečné výslovnosti. Scénář nepoužívá SSML ani IPA.
+## Číselná kontrola
 
-| Odborný zápis | Zápis ve scénáři | Stav a co při budoucím převodu kontrolovat |
+Hodnoty ve výkladu byly dne 2026-12-17 přepočteny v Pythonu přímo ve
+skriptu, který scénář sestavuje, bez rozdílu: 14/36, sjednocení 0,65,
+podmíněné pravděpodobnosti 0,40 a 0,57, dva tahy bez vracení 0,158,
+alespoň jeden správný tip 0,4375, prediktivní hodnoty 0,514, 0,994 a 0,088,
+binomické pravděpodobnosti pro 5 a 20 pokusů (0,0264, 0,264, 0,104, 0,202,
+0,617, 0,014, součet zaokrouhlené tabulky 1,001), μ a σ (1,25, 0,97, 120,
+6,928), *z* = 2,165, přesná pravděpodobnost 0,0173 a aproximace 0,0152
+a 0,0182, nesplněná podmínka 0,0139 a 0,0049 a směrodatné odchylky podílu
+0,0346, 0,069, 0,035 a 0,017. Binomické pravděpodobnosti jsou počítány
+součtem členů s kombinačním číslem, normální chvost komplementární chybovou
+funkcí. Výsledky simulace (rozmezí relativních četností, 26,4 %, data
+40 studentů) jsou převzaty z výstupu `scripts/kapitola_05.R` a z kapitoly.
+
+## Slovník výslovnosti
+
+| Odborný zápis | Zápis pro syntézu | Původ a stav |
 |---|---|---|
-| P, p | velké/malé pé | Projektový mluvený zápis; zkontrolovat rozlišení velikosti a významu. |
-| A, B, A′ | á, bé, á s čárkou | Projektový mluvený zápis; podmínku a opačný jev vysvětluje okolní věta. |
-| X, k, n | iks, ká, en | Projektový mluvený zápis. |
-| μ, σ, π | mí, sigma, pí | Slovní čtení řeckých značek; zkontrolovat zejména „mí“ a „pí“. |
-| S, N v diagramu | es, en; posloupnosti vyjádřeny slovy | Význam „správně/nesprávně“ zazní před popisem diagramu. |
-| z-skór | zed-skór | Projektový zápis se spojovníkem, bez poslechového ověření v tomto úkolu. |
-| BINOM.DIST | binom-tečka-dyst | Použit kandidátní přepis podle pravidla pro souvislé části názvu. Ověřit název jako celek. |
-| BINOM.DIST.RANGE | binom-tečka-dyst-tečka-rejndž | Kandidátní výslovnost zejména části RANGE, dosud neověřená poslechem. |
-| NORM.S.DIST | norm-tečka-es-tečka-dyst | Zápis výslovně určený projektovými pravidly; ověřit konkrétní výstup hlasu. |
-| KOMBINACE, FAKTORIÁL | kombinace, faktoriál | Ve scénáři běžná slova s vysvětlením argumentů. |
-| Bayesova věta | Bayesova věta | Zachován odborný pravopis. Zkontrolovat čtení jména; automatická náhrada nebyla provedena. |
-| kvantil, kvantilu | úroveň kvantilu | Zachován odborný pravopis; u Adama je známé riziko změkčení „t“. Kandidát „kvantylu“ nebyl použit ani ověřen. |
-| senzitivita, specificita, prevalence | odborný pravopis | Při převodu zkontrolovat výslovnost přejatých slov. |
-| apriorní, aposteriorní, binomické | odborný pravopis | Při převodu zkontrolovat srozumitelnost a přízvuk. |
+| relativní | relatyvní a tvary | Tvrdé ti; návaznost na scénáře kapitol 3, 6 a 10. |
+| pozitivní, negativní | pozityvní, negatyvní a tvary | Tvrdé ti; návaznost na scénář kapitoly 6. |
+| prediktivní | predyktyvní | Tvrdé di a ti; obdoba predyktor (kapitola 1). |
+| senzitivita, subjektivní | senzityvita, subjektyvní | Tvrdé ti v přejatých slovech. |
+| diskrétní | dyskrétní a tvary | Tvrdé di; návaznost na scénář kapitoly 1. |
+| diagram, diagnostický | dyagram, dyagnostycký | Tvrdé di a ti; jazykové posouzení. |
+| kontingenční, systematický, technický, detektivky | kontyngenční, systematycký, technycký, detektyvky | Tvrdé ti; jazykové posouzení, systematycký podle kapitol 6 a 7. |
+| manipulovat, studium | manypulujeme, studyju | Tvrdé ni a di; obdoba studyje (kapitola 1). |
+| kvantil | kvantylu | Závazný požadavek autora (TEXT2SPEECH.md). |
+| tip, tipování | typ, typování a tvary | Tvrdé t; návaznost na scénář kapitoly 6. |
+| screening, screeningový | skrínyng, skrínyngový | Fonetický přepis; návaznost na scénář kapitoly 6. |
+| shoda, shora, shrnout | s​hoda, s​hora, s​hrnout a tvary | Pravidlo sh/sch; U+200B ověřeno kódem znaku. |
+| *z*-skór | zed​skór | TEXT2SPEECH.md. |
+| BINOM.DIST, BINOM.DIST.RANGE, NORM.S.DIST | binom​tečka​dyst, binom​tečka​dyst​tečka​rejndž, norm​tečka​es​tečka​dyst | Souvislé části jako slova, tečka vyslovena; NORM.S.DIST podle TEXT2SPEECH.md. |
+| *P*, *p*, *A*, *B*, *A*′, *X*, *k*, *n*, *m* | velké pé, malé pé, á, bé, á s čárkou, iks, ká, en, em | Mluvené názvy písmen. |
+| μ, σ, π; S, N v diagramu | mí, sigma, pí; es, en | Mluvené názvy písmen. |
+| Bayesova věta | Bayesova věta | Odborný pravopis jména ponechán; výslovnost neověřena. |
+| víceslovná a desetinná čísla | třiceti​šesti, sto​osmdesát​pět, nula​celá​tři​osm​devět, dvě​celé​jedna​šest​pět | R97. |
 
-## Dokončená nahrávka — 2026-10-27
+Zbývající výskyty di/ti/ni a dí/tí/ní byly posouzeny v kontextu; ponechány
+jsou české měkké skupiny a koncovky, například ve slovech není, nikoli,
+deseti, tisíc, čtvrtiny, rozdíl, knihovnice, marginální, kombinační,
+konkrétní a orientační. Výpis ponechaných slov je v manifestu.
 
-Na následnou výslovnou žádost autora byla celá výkladová část převedena
-hlasem Adam pomocí Creative Claw. Místní výstup je
-`presentations/kapitola_05/kapitola_05_pravdepodobnost_Adam.mp3`; generované audio
-je podle pravidel ignorované Gitem, není součástí veřejného PR ani webu.
+## Kontroly textu
 
-Skutečná délka je **51 minut 15,63 sekundy**, velikost 98 524 007 bajtů,
-MP3, mono, 44 100 Hz. Původní odhad délky z počtu slov se nepotvrdil;
-skutečná nahrávka je delší. Všechny úseky používají rychlost 1.
+Scénář, vstup pro syntézu a manifest vytváří skript
+`tmp/chapter05-presentation/build_scenar.py` (ignorovaná pracovní složka,
+spouští se z kořene projektu; navazuje na skripty kapitol 1 a 3). Skončí
+chybou, pokud značky snímků 1–35 nejsou právě jednou a v pořadí, liší se od
+titulků v PPTX nebo zůstanou ve vstupu, a pokud vstup obsahuje číslici,
+matematickou či typografickou značku (kromě spojovníku v -li), řecké písmeno,
+URL, zkratku z velkých písmen, samostatné písmeno latinky mimo předložky
+a mluvené názvy písmen á a í, původní rizikovou podobu ze slovníku, tvary
+„desetin“, „setin“ a „tisícin“, běžnou mezeru uvnitř čísla, slovo začínající
+sh/sch bez U+200B nebo U+200B mimo písmena. Ve vstupu je 518 znaků U+200B
+ve 113 různých slovech; jejich výpis je v manifestu. Manifest uchovává
+SHA-256 scénáře, vstupu a podkladů, rozsah znaků a počet slov každého snímku
+a slovník.
 
-Limit modelu 5 000 znaků vyžadoval deset požadavků, vždy na hranicích
-snímků. Souvislý text nebyl zkrácen ani přepsán; nebyly použity automatické
-výslovnostní náhrady (seznam českých pravidel pro HeyGen byl prázdný).
-Všechny části byly dokončeny jedním převodem každého úseku. Služba vykázala
-celkem **806 kreditů** za syntézu.
+## Nahrávka
 
-Části byly lokálně spojeny pomocí FFmpeg kopírováním zvukového proudu,
-bez dalšího ztrátového kódování, prolínání, překrytí nebo zkracování.
-Přidány jsou značky 35 snímků v metadatech ID3 CHAP/CTOC. Časy vycházejí
-z časování slov vráceného HeyGenem a ze skutečných délek částí;
-podpora navigace po kapitolách závisí na přehrávači.
-
-Technická kontrola potvrdila správné pořadí úseků, shodu poskytovatelem
-vrácených slov s celým scénářem, všechna oznámení snímků a soulad celkové
-délky se součtem částí. Celé MP3 prošlo dekódováním; zvuk není prázdný,
-průměrná úroveň je −17,7 dB a detekce při prahu −45 dB nenašla ticha delší
-než tři sekundy. Identita souboru, délky úseků, přesná mapa začátků snímků
-a výsledky kontrol jsou v manifestu. Pracovní texty, identifikátory úloh,
-hotové části, zdrojové časování a protokol dekódování zůstávají v `tmp/`.
-
-**Omezení:** neproběhl skutečný poslech celé nahrávky ani nezávislý
-automatický přepis. Poskytovatelovo přiřazení slov k časům není nezávislou
-kontrolou výslovnosti nebo zárukou bezchybného vyslovení textu.
-Slovník výslovnosti výše proto zůstává poslechem neověřený.
+Místní nahrávka `kapitola_05_pravdepodobnost_Adam.mp3` z 2026-10-27
+(Creative Claw, hlas Adam, 51 minut 16 sekund) patří k **předchozí verzi
+scénáře** se slovně ohlašovanými snímky a starším čtením čísel. Její údaje
+jsou v manifestu pod klíčem `audio` spolu s SHA-256 předchozího scénáře;
+k současnému scénáři neodpovídá. Nová syntéza ani poslech neproběhly.

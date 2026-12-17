@@ -235,18 +235,26 @@ Výběr karet pro dohledání podkladů k tématům této kapitoly vychází z t
 - [E04-GIGERENZER-HOFFRAGE](../zdroje/E04-gigerenzer-hoffrage.md#e04-gigerenzer-hoffrage) — vymezení přirozených četností.
 - [Doplnění kontroly podkladů kapitoly 5](../zdroje/HISTORIE.md#doplnění-kontroly-podkladů-kapitoly-5--2026-10-12) — společný datovaný záznam.
 
+<a id="prezentace-05"></a>
+
 ### Doprovodný scénář k prezentaci
 
 K aktuální [prezentaci](../../presentations/kapitola_05/kapitola_05_pravdepodobnost.pptx)
-je od 2026-10-27 připraven
-[mluvený scénář](../../presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar.txt)
-pro výkladové snímky 1–35, bez závěrečného procvičování. Identitu podkladů,
+je připraven [mluvený scénář](../../presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar.txt)
+pro výkladové snímky 1–35, bez závěrečného procvičování (snímky 36–43). Dne
+2026-12-17 byly prezentace, poznámky, sešit cvičení a scénář sladěny s kapitolou
+a s pravidly [R97](../rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
+a [R98](../rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu): grafy kreslí
+`scripts/kapitola_05-prezentace-grafy.R`, sešit cvičení
+`scripts/kapitola_05-prezentace-cviceni.py`, scénář má nevyslovované značky snímků
+a čte desetinná čísla po číslicích (průběh a kontroly v
+[historii](../../quarto/README.md#prezentace-05-2026-12-17)). Identitu podkladů,
 mapu úseků, slovník výslovnosti a omezení ověření uvádí
 [průvodní dokument](../../presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar_podklady.md).
-Na následnou výslovnou žádost autora vznikla také místní nahrávka hlasem
-Adam (51:15,63; snímky 1–35), ignorovaná Gitem. Technické ověření
-a jeho omezení popisuje tentýž průvodní dokument. Obsah kapitoly ani její
-hranice učiva se tím nemění.
+Místní nahrávka hlasem Adam z 2026-10-27 (51:15,63; snímky 1–35), ignorovaná
+Gitem, patří k předchozí verzi scénáře. Obsah kapitoly ani její hranice učiva
+se tím nemění; prezentace má 27 obsahových slidů, tedy více než orientačních
+15–20 (kandidáti na zkrácení jsou uvedeni v historii).
 
 ### Pracovní PDF
 
