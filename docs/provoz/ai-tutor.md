@@ -18,6 +18,29 @@ projektu:
 node scripts/export-tutor.cjs
 ```
 
+### Samostatný ZIP pro katalog OpenAI
+
+Běžný export automaticky vytváří také
+`ai-tutor/submission/statistika-tutor-chatGPT-submission-<verze>.zip`.
+V `overeni.json` má vlastní záznam `submission` se seznamem souborů a SHA-256.
+Do studentského vydání na GitHubu se tento archiv nepřidává. Export nic
+neodesílá do katalogu.
+
+Pouze publikační ZIP z posledního ověřeného exportu vytvoříte příkazem
+`node scripts/tutor/submission.cjs`. Potřebuje původní `overeni.json`,
+studentský ZIP pro ChatGPT a zachovanou pracovní složku exportu.
+Příkaz vypíše aktuální SHA-256 a původní protokol ponechá beze změny.
+Pro zkoušku všech čtyř archivů bez nahrazení výstupů použijte
+`node scripts/export-tutor.cjs --dry-run` (výstup v `tmp/tutor-test-*/ai-tutor/`).
+
+Oba manifesty publikační kopie přebírají identitu a verzi pluginu.
+Skript ověřuje shodu všech ostatních souborů se studentskou variantou pro
+ChatGPT. V `scripts/tutor/submission.cjs` se udržují údaje pro katalog, včetně
+anglického popisu, překladu `cs-CZ` a poznámek k jednotlivým verzím v `notes`.
+Chybějící poznámku skript vynechá. Před odesláním zkontrolujte aktuálnost
+popisů, veřejné odkazy včetně zásad ochrany soukromí a podmínek používání
+a výsledky kontrol v [portálu OpenAI](https://developers.openai.com/plugins/deploy/submission).
+
 ### Co export přibaluje
 
 - **Kapitoly knihy** podle `_quarto.yml` (nyní 1–10) včetně nepovinných částí,

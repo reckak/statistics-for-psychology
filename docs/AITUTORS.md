@@ -58,6 +58,8 @@ dokládá [R64](rozhodnuti/ai-tutor.md#r64-pravidla-ai-tutoru).
   (revize zdroje, datum sestavení) verzi nemění.
 - Hotové balíčky vznikají v ignorované složce `ai-tutor/` s podsložkami
   `chatgpt/`, `claude/` a `gemini/`; necommitují se.
+  [Kopie pro katalog OpenAI](provoz/ai-tutor.md#samostatný-zip-pro-katalog-openai)
+  v `submission/` má vlastní prezentační údaje v obou manifestech.
 - Studenti je stahují z veřejného vydání na GitHubu `tutor-v<verze>`
   ([R79](rozhodnuti/ai-tutor.md#r79-vydani-tutora-na-githubu)). Vydání
   obsahuje jen tři archivy pod stálými názvy `statistika-tutor-chatGPT.zip`,
