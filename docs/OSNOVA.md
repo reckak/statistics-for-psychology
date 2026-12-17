@@ -69,7 +69,9 @@ PDF celé učebnice (od 2026-11-14, [R80](rozhodnuti/postupy-a-dokumentace.md#r8
 Za [úvodem](../index.qmd) je
 nečíslovaná stránka [AI tutor: stažení a instalace](../quarto/ai_tutor.qmd)
 (od 2026-11-14, [R79](rozhodnuti/ai-tutor.md#r79-vydani-tutora-na-githubu));
-nejde o výklad učiva. Následuje deset výkladových kapitol; za nimi jsou části „Interaktivní vizualizace“,
+odkazuje také na [zásady ochrany soukromí](../tutor/soukromi.html) a
+[podmínky používání](../tutor/podminky.html) pluginu pro ChatGPT a Codex.
+Tyto samostatné stránky nejsou součástí výkladu. Následuje deset výkladových kapitol; za nimi jsou části „Interaktivní vizualizace“,
 „Statistické aplikace“ a „Prezentace s výkladem“, potom [literatura](../quarto/literatura.qmd) a tři výše uvedené přehledy
 v pořadí slovníček → značení a vzorce → Excel. Nové výkladové kapitoly
 patří před vizualizace, aplikace, prezentace, literaturu a přehledy.

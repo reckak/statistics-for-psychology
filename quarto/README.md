@@ -43,6 +43,46 @@ k němu výklad není.
   (`AddFontResource`, do odhlášení, bez zápisu do registru).
 - **Omezení:** Safari na iPhonu neověřeno.
 
+<a id="tutor-podminky-2026-12-17"></a>
+
+## 2026-12-17 — Soukromí a podmínky používání tutora
+
+Na žádost autora přidány dvě [samostatné stránky webu](../docs/OSNOVA.md)
+odkazované z [návodu k tutorovi](ai_tutor.qmd). Popis podpory vychází z autorova
+potvrzení o vyřizování dotazů, uchování korespondence a výmazu údajů na žádost.
+Rozlišení úprav hlášení a mazání příloh vychází z dokumentace GitHubu odkazované
+v [zásadách](../tutor/soukromi.html). Neproběhlo právní posouzení.
+
+Oba manifesty znovu sestavené publikační kopie 0.4.3 obsahují odkazy na obě
+stránky. Kontrola ostatních 47 souborů proti studentské verzi prošla. Po zastavení
+prvního renderu kvůli písmu grafů v R 4.6.2 prošel celý render s R 4.5.1.
+V Chromu při šířkách 360 a 1280 px ověřeny místní odkazy, styly obou stránek
+a šířka obsahu včetně návodu. Kontrola map prošla. Před nasazením obě nové
+veřejné adresy vracely HTTP 404. Vydání v katalogu ani nasazení webu se neprovádělo.
+
+<a id="tutor-katalog-2026-12-17"></a>
+
+## 2026-12-17 — Samostatný archiv tutora pro katalog OpenAI
+
+Na žádost autora přidán [publikační export](../docs/provoz/ai-tutor.md#samostatný-zip-pro-katalog-openai)
+k běžnému sestavení i samostatně z poslední ověřené verze. Společný postup
+komprese a kontroly ZIPů přesunut do `scripts/tutor/archive.cjs`. Výběr tří
+příloh vydání na GitHubu zůstává beze změny.
+
+Z ověřeného exportu [0.4.3](#tutor-0-4-3) vznikla kopie s kratším názvem,
+českým a anglickým popisem, odkazem na web tutora a podporou přes GitHub Issues.
+Autor zvolil osobní identitu Karel Rečka, všechny dostupné země a bezplatné
+použití bez nákupů. Zásady ochrany soukromí ani podmínky používání zatím
+nemají ověřené veřejné adresy. V portálu nebyla ověřena identita ani přijetí
+balíčku, nic se do něj nenahrávalo.
+
+Kontrola obou manifestů a SHA-256 ostatních 47 souborů prošla. Zkušební změna
+verze v pracovní kopii převzala nové číslo bez starých poznámek k vydání,
+kontrola odmítla přidaný soubor. Původní studentské archivy zůstaly zachované.
+Zkušební export `--dry-run --skip-figures` s již připravenými obrázky a daty
+sestavil a ověřil všechny čtyři archivy (10 kapitol, 134 řešení, 152 obrázků
+v rejstřících). Prošla také kontrola odkazů `check-doc-maps.cjs`.
+
 <a id="prezentace-s-vykladem-2026-12-16"></a>
 
 ## 2026-12-16 — Prezentace s výkladem: snímky, poznámky a nahrávka na webu (pilot kapitola 10)
