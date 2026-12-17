@@ -1,11 +1,14 @@
 {
-  "date": "2026-11-17",
+  "date": "2026-12-17",
   "script": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt",
-  "script_sha256": "402f767e0ffb5f86745309a7ab42d3b88d8ebe28733b7b5daa3acb0accc05706",
+  "script_sha256": "d948aa83dd7e444a1281503a1741889163c60ccacbac78c7c96439b530bdcffb",
+  "synthesis_input_sha256": "3e364b08c35ff97168cbaddd1ed62d1775917040ddf05685aa9eebb7a2a69458",
   "encoding": "UTF-8",
-  "word_count": 5030,
-  "character_count": 34926,
-  "offset_convention": "Zero-based Unicode BMP character offsets, end exclusive; offsets include separating whitespace.",
+  "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
+  "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
+  "word_count": 5204,
+  "character_count": 37888,
+  "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
       1,
@@ -15,1191 +18,1291 @@
       32,
       39
     ],
-    "exclusions": "Závěrečné procvičování, jeho řešení, otázky k zamyšlení, organizační a bibliografické pokyny."
+    "exclusions": "Závěrečné procvičování (úlohy 1–6 a práce v Excelu) a jeho řešení, otázky k zamyšlení a organizační pokyny."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    40,
-    48
+    42,
+    50
   ],
   "sources": [
     {
       "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx",
-      "sha256": "e44c81fef466fbbc0b25fbfefbedabafda67e738cfce1f0143c577d0ecc12efb"
+      "sha256": "89659b1307bb82c54c310f15510728f1138cea70aab8d8bf3a7a1ef5cf27ae07"
     },
     {
       "path": "presentations/kapitola_08/kapitola_08_poznamky.docx",
-      "sha256": "21f3e8c4f3d931dda23914ccc5d1643ece3fbae3896cd4864f7cfbbaf542531d"
+      "sha256": "335921519117ac7b998ced3613ab79ed99fdfffa43af4626d41a3f5e3d13b0f4"
     },
     {
       "path": "quarto/kapitola_08.qmd",
-      "sha256": "b3f681ef0076e82e06ef001371f4424a32af00308981d34947892f7debd6bce6"
+      "sha256": "795426503a24abf630b7d2f65091c8280bbdf1ae35432344c297b95a4099b33a"
     },
     {
       "path": "scripts/kapitola_08.R",
-      "sha256": "0a4248caeb6de09e5be441351005163bf23b33e0c447b0d690af9f2dfa59b659"
+      "sha256": "ac68dc11e5284aa069c5fd2df965dfb4ec7f8eafb5af6cf5dc779a4b715285c2"
     },
     {
       "path": "docs/TEXT2SPEECH.md",
-      "sha256": "51dc2b553db156d3a8399c68cb60da83e9396a78f0afbc958c3b3e70be907e69"
-    },
-    {
-      "path": "docs/PREZENTACE.md",
-      "sha256": "bd8cbc1d0feb359f20e863b248740cfc62aba5597c505971221ddc7d25782d1a"
-    },
-    {
-      "path": "docs/SLOVNIK.md",
-      "sha256": "2ed9ff002776027a40512e56f31351df45e76c830dcb4623db2cb95b0cd21c46"
-    },
-    {
-      "path": "docs/rozhodnuti/kapitola-08.md",
-      "sha256": "93ba1c0f7838a7baa809f7500baff9a73d32c8bbb3ee38b684c5b7bdafabe6ff"
+      "sha256": "e3115b226e1be6284b49f80f8141bd979bb30eb96edeb431ba975bb349500d75"
     }
   ],
   "slides": [
     {
       "number": 1,
       "title": "Porovnání dvou průměrů: párová data a nezávislé skupiny",
-      "announcement": "Snímek jedna.",
+      "marker": "[Snímek 1: Porovnání dvou průměrů: párová data a nezávislé skupiny]",
       "start_character": 0,
-      "end_character": 1011,
-      "word_count": 147
+      "end_character": 1070,
+      "word_count": 160
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
-      "announcement": "Snímek dva.",
-      "start_character": 1011,
-      "end_character": 1745,
-      "word_count": 103
+      "marker": "[Snímek 2: Obsah přednášky]",
+      "start_character": 1070,
+      "end_character": 1790,
+      "word_count": 104,
+      "kind": "overview"
     },
     {
       "number": 3,
       "title": "Párová data, nebo nezávislé skupiny?",
-      "announcement": "Snímek tři.",
-      "start_character": 1745,
-      "end_character": 1959,
-      "word_count": 29
+      "marker": "[Snímek 3: Párová data, nebo nezávislé skupiny?]",
+      "start_character": 1790,
+      "end_character": 1991,
+      "word_count": 27,
+      "kind": "section"
     },
     {
       "number": 4,
       "title": "Dvě podoby téže otázky",
-      "announcement": "Snímek čtyři.",
-      "start_character": 1959,
-      "end_character": 2874,
-      "word_count": 140
+      "marker": "[Snímek 4: Dvě podoby téže otázky]",
+      "start_character": 1991,
+      "end_character": 2891,
+      "word_count": 138
     },
     {
       "number": 5,
       "title": "Rozhoduje uspořádání studie, ne čísla",
-      "announcement": "Snímek pět.",
-      "start_character": 2874,
-      "end_character": 3868,
-      "word_count": 152
+      "marker": "[Snímek 5: Rozhoduje uspořádání studie, ne čísla]",
+      "start_character": 2891,
+      "end_character": 3874,
+      "word_count": 150
     },
     {
       "number": 6,
       "title": "Jak vypadají v datové matici",
-      "announcement": "Snímek šest.",
-      "start_character": 3868,
-      "end_character": 4648,
-      "word_count": 116
+      "marker": "[Snímek 6: Jak vypadají v datové matici]",
+      "start_character": 3874,
+      "end_character": 4640,
+      "word_count": 114
     },
     {
       "number": 7,
       "title": "Párový t-test",
-      "announcement": "Snímek sedm.",
-      "start_character": 4648,
-      "end_character": 4839,
-      "word_count": 28
+      "marker": "[Snímek 7: Párový t-test]",
+      "start_character": 4640,
+      "end_character": 4817,
+      "word_count": 26,
+      "kind": "section"
     },
     {
       "number": 8,
       "title": "Úplné a neúplné dvojice",
-      "announcement": "Snímek osm.",
-      "start_character": 4839,
-      "end_character": 6083,
-      "word_count": 181
+      "marker": "[Snímek 8: Úplné a neúplné dvojice]",
+      "start_character": 4817,
+      "end_character": 6013,
+      "word_count": 162
     },
     {
       "number": 9,
       "title": "Rozdílové skóre a párový t-test",
-      "announcement": "Snímek devět.",
-      "start_character": 6083,
-      "end_character": 7387,
-      "word_count": 193
+      "marker": "[Snímek 9: Rozdílové skóre a párový t-test]",
+      "start_character": 6013,
+      "end_character": 7977,
+      "word_count": 293
     },
     {
       "number": 10,
       "title": "Varianta A: výpočet a interpretace",
-      "announcement": "Snímek deset.",
-      "start_character": 7387,
-      "end_character": 8983,
-      "word_count": 228
+      "marker": "[Snímek 10: Varianta A: výpočet a interpretace]",
+      "start_character": 7977,
+      "end_character": 9501,
+      "word_count": 191
     },
     {
       "number": 11,
       "title": "Kdy párování zpřesňuje odhad",
-      "announcement": "Snímek jedenáct.",
-      "start_character": 8983,
-      "end_character": 9208,
-      "word_count": 30
+      "marker": "[Snímek 11: Kdy párování zpřesňuje odhad]",
+      "start_character": 9501,
+      "end_character": 9708,
+      "word_count": 28,
+      "kind": "section"
     },
     {
       "number": 12,
       "title": "Stejná data, chybná analýza",
-      "announcement": "Snímek dvanáct.",
-      "start_character": 9208,
-      "end_character": 10305,
-      "word_count": 166
+      "marker": "[Snímek 12: Stejná data, chybná analýza]",
+      "start_character": 9708,
+      "end_character": 10783,
+      "word_count": 145
     },
     {
       "number": 13,
       "title": "Proč rozdíly kolísají méně",
-      "announcement": "Snímek třináct.",
-      "start_character": 10305,
-      "end_character": 11846,
-      "word_count": 236
+      "marker": "[Snímek 13: Proč rozdíly kolísají méně]",
+      "start_character": 10783,
+      "end_character": 12427,
+      "word_count": 242
     },
     {
       "number": 14,
       "title": "Co párování neřeší",
-      "announcement": "Snímek čtrnáct.",
-      "start_character": 11846,
-      "end_character": 13467,
-      "word_count": 237
+      "marker": "[Snímek 14: Co párování neřeší]",
+      "start_character": 12427,
+      "end_character": 14100,
+      "word_count": 225
     },
     {
       "number": 15,
       "title": "Dvě nezávislé skupiny",
-      "announcement": "Snímek patnáct.",
-      "start_character": 13467,
-      "end_character": 13686,
-      "word_count": 28
+      "marker": "[Snímek 15: Dvě nezávislé skupiny]",
+      "start_character": 14100,
+      "end_character": 14302,
+      "word_count": 26,
+      "kind": "section"
     },
     {
       "number": 16,
       "title": "Směrodatná chyba rozdílu dvou průměrů",
-      "announcement": "Snímek šestnáct.",
-      "start_character": 13686,
-      "end_character": 15221,
-      "word_count": 225
+      "marker": "[Snímek 16: Směrodatná chyba rozdílu dvou průměrů]",
+      "start_character": 14302,
+      "end_character": 16411,
+      "word_count": 301
     },
     {
       "number": 17,
       "title": "Klasický t-test: společný odhad rozptylu",
-      "announcement": "Snímek sedmnáct.",
-      "start_character": 15221,
-      "end_character": 16643,
-      "word_count": 190
+      "marker": "[Snímek 17: Klasický t-test: společný odhad rozptylu]",
+      "start_character": 16411,
+      "end_character": 17969,
+      "word_count": 210
     },
     {
       "number": 18,
       "title": "Parkovací studie bez známé σ",
-      "announcement": "Snímek osmnáct.",
-      "start_character": 16643,
-      "end_character": 18035,
-      "word_count": 201
+      "marker": "[Snímek 18: Parkovací studie bez známé σ]",
+      "start_character": 17969,
+      "end_character": 19393,
+      "word_count": 183
     },
     {
       "number": 19,
       "title": "Welchův t-test: když se rozptyly liší",
-      "announcement": "Snímek devatenáct.",
-      "start_character": 18035,
-      "end_character": 19829,
-      "word_count": 258
+      "marker": "[Snímek 19: Welchův t-test: když se rozptyly liší]",
+      "start_character": 19393,
+      "end_character": 21454,
+      "word_count": 268
     },
     {
       "number": 20,
       "title": "Kterou variantu zvolit",
-      "announcement": "Snímek dvacet.",
-      "start_character": 19829,
-      "end_character": 20925,
-      "word_count": 148
+      "marker": "[Snímek 20: Kterou variantu zvolit]",
+      "start_character": 21454,
+      "end_character": 22758,
+      "word_count": 178
     },
     {
       "number": 21,
       "title": "Předpoklady a odolnost",
-      "announcement": "Snímek dvacet jedna.",
-      "start_character": 20925,
-      "end_character": 22355,
-      "word_count": 197
+      "marker": "[Snímek 21: Předpoklady a odolnost]",
+      "start_character": 22758,
+      "end_character": 24483,
+      "word_count": 237
     },
     {
       "number": 22,
       "title": "Jak velký je rozdíl",
-      "announcement": "Snímek dvacet dva.",
-      "start_character": 22355,
-      "end_character": 22552,
-      "word_count": 29
+      "marker": "[Snímek 22: Jak velký je rozdíl]",
+      "start_character": 24483,
+      "end_character": 24733,
+      "word_count": 40,
+      "kind": "section"
     },
     {
       "number": 23,
       "title": "Původní jednotky a Cohenovo d",
-      "announcement": "Snímek dvacet tři.",
-      "start_character": 22552,
-      "end_character": 24169,
-      "word_count": 230
+      "marker": "[Snímek 23: Původní jednotky a Cohenovo d]",
+      "start_character": 24733,
+      "end_character": 26417,
+      "word_count": 226
     },
     {
       "number": 24,
       "title": "Párová data: kterou směrodatnou odchylku?",
-      "announcement": "Snímek dvacet čtyři.",
-      "start_character": 24169,
-      "end_character": 25413,
-      "word_count": 173
+      "marker": "[Snímek 24: Párová data: kterou směrodatnou odchylku?]",
+      "start_character": 26417,
+      "end_character": 27752,
+      "word_count": 175
     },
     {
       "number": 25,
       "title": "Rozdíl posuzujeme přímo",
-      "announcement": "Snímek dvacet pět.",
-      "start_character": 25413,
-      "end_character": 25657,
-      "word_count": 33
+      "marker": "[Snímek 25: Rozdíl posuzujeme přímo]",
+      "start_character": 27752,
+      "end_character": 27976,
+      "word_count": 30,
+      "kind": "section"
     },
     {
       "number": 26,
       "title": "Dva intervaly vedle sebe nejsou interval rozdílu",
-      "announcement": "Snímek dvacet šest.",
-      "start_character": 25657,
-      "end_character": 27333,
-      "word_count": 244
+      "marker": "[Snímek 26: Dva intervaly vedle sebe nejsou interval rozdílu]",
+      "start_character": 27976,
+      "end_character": 29755,
+      "word_count": 238
     },
     {
       "number": 27,
       "title": "Změna ve dvou skupinách: intervence a kontrola",
-      "announcement": "Snímek dvacet sedm.",
-      "start_character": 27333,
-      "end_character": 29317,
-      "word_count": 289
+      "marker": "[Snímek 27: Změna ve dvou skupinách: intervence a kontrola]",
+      "start_character": 29755,
+      "end_character": 31875,
+      "word_count": 286
     },
     {
       "number": 28,
       "title": "Ekvivalence dvou skupin",
-      "announcement": "Snímek dvacet osm.",
-      "start_character": 29317,
-      "end_character": 31340,
+      "marker": "[Snímek 28: Ekvivalence dvou skupin]",
+      "start_character": 31875,
+      "end_character": 34035,
       "word_count": 288
     },
     {
       "number": 29,
       "title": "Volba postupu a sdělení výsledků",
-      "announcement": "Snímek dvacet devět.",
-      "start_character": 31340,
-      "end_character": 31521,
-      "word_count": 26
+      "marker": "[Snímek 29: Volba postupu a sdělení výsledků]",
+      "start_character": 34035,
+      "end_character": 34194,
+      "word_count": 23,
+      "kind": "section"
     },
     {
       "number": 30,
       "title": "Který postup?",
-      "announcement": "Snímek třicet.",
-      "start_character": 31521,
-      "end_character": 32604,
-      "word_count": 145
+      "marker": "[Snímek 30: Který postup?]",
+      "start_character": 34194,
+      "end_character": 35263,
+      "word_count": 143
     },
     {
       "number": 31,
       "title": "Ukázka sdělení výsledků",
-      "announcement": "Snímek třicet jedna.",
-      "start_character": 32604,
-      "end_character": 34926,
-      "word_count": 340
+      "marker": "[Snímek 31: Ukázka sdělení výsledků]",
+      "start_character": 35263,
+      "end_character": 37888,
+      "word_count": 347
     }
   ],
   "intended_synthesis": {
-    "provider": "Creative Claw",
-    "model": "speech/elevenlabs-v4",
-    "voice": "Adam - Velvety and Conversational",
-    "voice_id": "uYFJyGaibp4N2VwYQshk",
-    "language": "cs",
-    "extras": {
-      "language_code": "cs",
-      "timestamps": true,
-      "output_format": "mp3_44100_192"
-    },
-    "apply_saved_pronunciations": false,
-    "availability_checked": true,
-    "synthesis_performed": true
+    "status": "not_synthesized",
+    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
   },
   "pronunciation_dictionary": [
     {
       "term": "kvantil",
-      "tts": "kvantyl",
-      "origin": "Výslovný požadavek autora, TEXT2SPEECH.md / R53.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "kvantyl a tvary",
+      "origin": "Závazný požadavek autora podle TEXT2SPEECH.md.",
+      "text_check": "applied"
     },
     {
-      "term": "statistika, statistický",
-      "tts": "statystyka, statystycký a tvary",
-      "origin": "Tvrdé ti; projektové pravidlo R53.",
-      "text_checked": true,
-      "listening_checked": false
+      "term": "statistika, statistický, statisticky",
+      "spoken": "statystyka, statystycký, statystycky a tvary",
+      "origin": "Tvrdé ti podle R53; návaznost na scénáře kapitol 1, 3 a 7–10.",
+      "text_check": "applied"
     },
     {
       "term": "studie",
-      "tts": "studyje, studyji, studyjí",
-      "origin": "Tvrdé di a přechod mezi samohláskami; návaznost na scénáře 5–7.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "studyje, studyji, studyjí, studyí",
+      "origin": "Tvrdé di; návaznost na scénáře kapitol 1–3 a 7–10.",
+      "text_check": "applied"
     },
     {
-      "term": "standardizace",
-      "tts": "standardyzace",
-      "origin": "Tvrdé di podle R53.",
-      "text_checked": true,
-      "listening_checked": false
+      "term": "standardizace, standardizovaný",
+      "spoken": "standardyzace, standardyzovaný a tvary",
+      "origin": "Tvrdé di; návaznost na předchozí scénář kapitoly 8 a scénáře 7 a 9.",
+      "text_check": "applied"
     },
     {
       "term": "identifikační",
-      "tts": "identyfikační",
-      "origin": "Tvrdé di podle jazykového posouzení.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "identyfikační",
+      "origin": "Tvrdé di; návaznost na scénáře kapitol 1 a 8.",
+      "text_check": "applied"
+    },
+    {
+      "term": "trénink",
+      "spoken": "trénynk a tvary",
+      "origin": "Tvrdé ni; návaznost na scénář kapitoly 10.",
+      "text_check": "applied"
     },
     {
       "term": "aktivní",
-      "tts": "aktyvní",
-      "origin": "Tvrdé ti; měkká koncovka ní zůstává.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "aktyvní a tvary",
+      "origin": "Tvrdé ti, měkká koncovka ní zůstává; návaznost na předchozí scénář kapitoly 8.",
+      "text_check": "applied"
     },
     {
-      "term": "praktický",
-      "tts": "praktycký",
-      "origin": "Tvrdé ti podle jazykového posouzení.",
-      "text_checked": true,
-      "listening_checked": false
+      "term": "praktický, prakticky",
+      "spoken": "praktycký, praktycky a tvary",
+      "origin": "Tvrdé ti; návaznost na scénáře kapitol 3 a 8.",
+      "text_check": "applied"
     },
     {
-      "term": "Welchův, Welchova",
-      "tts": "Velčův, Velčova a tvary",
-      "origin": "Český výslovnostní přepis příjmení.",
-      "text_checked": true,
-      "listening_checked": false
-    },
-    {
-      "term": "Cohenovo d",
-      "tts": "Kouenovo dé",
-      "origin": "Český výslovnostní přepis příjmení a názvu písmene.",
-      "text_checked": true,
-      "listening_checked": false
-    },
-    {
-      "term": "Howell, Howellova",
-      "tts": "Hauel, Hauelova a tvary",
-      "origin": "Návaznost na předchozí scénáře.",
-      "text_checked": true,
-      "listening_checked": false
+      "term": "Welch, Cohen, Howell, Everitt, Gelman, Stern",
+      "spoken": "Welchův, Welchova, Cohenovo, Howellovy, Howell, Howella, Everitta, Gelman a Stern",
+      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle doplnění R53 z 2026-12-01 (jako Pearson a Cohen ve scénáři kapitoly 10); nahrazuje dřívější přepisy Velčův, Kouenovo a Hauel.",
+      "text_check": "applied"
     },
     {
       "term": "online",
-      "tts": "onlajn",
-      "origin": "Český výslovnostní přepis.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "online",
+      "origin": "Výraz k anglické výslovnosti ponechán v původním pravopisu podle doplnění R53 z 2026-12-01; nahrazuje dřívější přepis onlajn.",
+      "text_check": "applied"
     },
     {
-      "term": "t-test, t-rozdělení",
-      "tts": "té​test, té​rozdělení",
-      "origin": "Mluvené názvy značek se spojovníkem. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
-      "text_checked": true,
-      "listening_checked": false
+      "term": "t-test, t-rozdělení, t-postup, z-test",
+      "spoken": "té+U+200B+test, té+U+200B+rozdělení, té+U+200B+postup, zed+U+200B+test",
+      "origin": "Mluvené názvy značek s U+200B podle doplnění R53 z 2026-12-01.",
+      "text_check": "applied"
     },
     {
       "term": "p-hodnota, Q–Q graf",
-      "tts": "pé​hodnota, kvé​kvé​graf",
-      "origin": "Mluvené názvy značek se spojovníkem. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "pé+U+200B+hodnota, kvé+U+200B+kvé+U+200B+graf a tvary",
+      "origin": "Mluvené názvy značek s U+200B podle doplnění R53 z 2026-12-01.",
+      "text_check": "applied"
     },
     {
-      "term": "m_D, s_D, μ_0, n, s_p",
-      "tts": "em s indexem dé, es s indexem dé, mí s indexem nula, en, es s indexem pé",
+      "term": "d, t (Cohenovo d, statistika t)",
+      "spoken": "dé, té",
+      "origin": "Mluvené názvy písmen.",
+      "text_check": "applied"
+    },
+    {
+      "term": "m_D, s_D, μ_0, n, s_p, σ",
+      "spoken": "em s indexem dé, es s indexem dé, mí s indexem nula, en, es s indexem pé, sigma",
       "origin": "Mluvené názvy písmen a indexů.",
-      "text_checked": true,
-      "listening_checked": false
+      "text_check": "applied"
+    },
+    {
+      "term": "varianty A a B",
+      "spoken": "Á, Bé",
+      "origin": "Mluvené názvy písmen.",
+      "text_check": "applied"
     },
     {
       "term": "T.DIST.2T",
-      "tts": "té​tečka​dyst​tečka​dva​té",
-      "origin": "Projektové pravidlo pro Excel. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "té+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+dva+U+200B+té",
+      "origin": "Pravidlo pro názvy funkcí Excelu v TEXT2SPEECH.md.",
+      "text_check": "applied"
     },
     {
       "term": "M, SD, CI, APA",
-      "tts": "em, es​dé, sí​aj, á​pé​á",
-      "origin": "Mluvené zkratky v ukázce reportování. Spojovníky nahrazeny znakem U+200B 2026-12-07 podle doplnění R53 z 2026-12-01.",
-      "text_checked": true,
-      "listening_checked": false
+      "spoken": "velké em, es+U+200B+dé, sí+U+200B+aj, á+U+200B+pé+U+200B+á",
+      "origin": "Názvy písmen; velké em podle scénáře kapitoly 3.",
+      "text_check": "applied"
     },
     {
-      "term": "Everitt",
-      "tts": "Everitt",
-      "origin": "Ponechaný pravopis; přednes konkrétního hlasu neověřen.",
-      "text_checked": true,
-      "listening_checked": false
+      "term": "schéma, shodný, shoda, shrnutí",
+      "spoken": "s+U+200B+chéma, s+U+200B+hodný, s+U+200B+hoda, s+U+200B+hrnutí a tvary",
+      "origin": "Pravidlo sh/sch v TEXT2SPEECH.md; U+200B ověřen kódem znaku.",
+      "text_check": "applied"
+    },
+    {
+      "term": "víceslovná a desetinná čísla",
+      "spoken": "například dvaceti+U+200B+pěti, sto+U+200B+devadesáti+U+200B+osmi, tři+U+200B+sta+U+200B+devadesát+U+200B+osm, tři+U+200B+celé+U+200B+pět+U+200B+nula, nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+čtyři, minus jedna+U+200B+celá+U+200B+dva+U+200B+dva",
+      "origin": "R97 (2026-12-17).",
+      "text_check": "applied"
     }
   ],
+  "avoided_terms": "Výklad nevyslovuje slovo diagnostika (nahrazeno slovem vyšetření) ani zkratky H0, CI a SD mimo vysvětlení zkratek APA; vzorce a značky popisuje slovy.",
   "remaining_di_ti_ni_words_reviewed": [
+    "aktyvní",
     "ani",
-    "Ani",
+    "chráníme",
     "cvičením",
-    "definici",
-    "deseti",
-    "desetin",
-    "desetinu",
-    "desetiny",
-    "desetitisícin",
-    "desetitisíciny",
-    "devadesáti",
-    "devadesátipětiprocentn",
-    "Devadesátipětiprocentn",
-    "devadesátiprocentn",
-    "Devadesátiprocentn",
+    "devadesátiprocentní",
     "devadesátiprocentním",
-    "devíti",
-    "dívek",
-    "dívkách",
-    "dívky",
-    "dolním",
+    "devadesátipětiprocentní",
+    "dolní",
     "doplníme",
-    "důležitosti",
-    "dvaceti",
+    "dosadíme",
+    "dvaceti+U+200B+dvěma",
+    "dvaceti+U+200B+pěti",
+    "dvaceti+U+200B+tří",
     "dvanácti",
-    "edesáti",
-    "esti",
-    "estnácti",
-    "hladin",
+    "dívek",
+    "dívky",
+    "dívkách",
+    "důležitosti",
     "hladiny",
+    "hladině",
+    "hlavní",
     "hmotnosti",
     "hodinami",
-    "horním",
+    "horní",
     "hranic",
     "hranice",
     "hranicemi",
     "hranici",
-    "chráníme",
-    "idi",
-    "idiči",
-    "inil",
-    "innosti",
+    "identyfikační",
     "jedenácti",
     "jedním",
+    "kauzální",
+    "kolísání",
+    "kontrolní",
     "lidi",
+    "lidí",
     "matice",
-    "měnit",
-    "měřením",
-    "měřeními",
+    "mentální",
+    "mezní",
     "mezních",
     "mocnin",
     "mocniny",
     "možnosti",
+    "možností",
+    "měnit",
+    "mění",
+    "měření",
+    "měřením",
+    "měřeními",
     "nahradíme",
     "neměníme",
+    "není",
+    "neodstraní",
+    "nepostihuje",
     "nevznikl",
-    "nezávislosti",
+    "nezajistí",
+    "nezamítnutí",
     "nezměnilo",
+    "nezodpovědí",
+    "nezávislosti",
     "nezúčastnil",
-    "ni",
     "nikoli",
-    "ním",
     "nimi",
+    "nižší",
+    "normální",
     "normálním",
-    "obrátíme",
+    "ní",
+    "ním",
+    "níž",
     "obrátit",
-    "odmocníme",
+    "obrátíme",
+    "obtížnější",
+    "odečtení",
+    "odečítání",
     "odmocnina",
-    "Odmocnina",
     "odmocninou",
-    "Odmocninou",
     "odmocninu",
+    "odmocníme",
     "odstranili",
-    "osmdesáti",
+    "odstraní",
+    "odstranění",
+    "omezení",
+    "opakování",
+    "ostatní",
     "ovlivnit",
-    "padesáti",
-    "párováním",
-    "pěti",
-    "pětiprocentn",
-    "podílej",
+    "očekávání",
+    "padesáti+U+200B+devíti",
+    "patnácti",
+    "platí",
+    "platí-li",
+    "plynutím",
+    "podcení",
+    "podíl",
+    "podílejí",
+    "podívejme",
+    "podívejte",
     "podíváme",
-    "Podívejme",
-    "Podívejte",
-    "populačního",
+    "populační",
     "populačních",
-    "pořadím",
+    "populačního",
+    "porovnání",
+    "porozumění",
+    "porušení",
+    "poslední",
     "posoudili",
-    "posoudit",
     "pozornosti",
     "pozorováním",
+    "pořadí",
+    "pořadím",
+    "procvičování",
+    "prostřední",
+    "prostředního",
+    "prostředním",
     "proti",
+    "provedení",
+    "první",
     "prvním",
+    "párování",
+    "párováním",
+    "pěti",
+    "pětiprocentní",
+    "přehrávání",
+    "přesností",
     "přiřazeni",
+    "přiřazení",
+    "původní",
     "původních",
     "původními",
-    "rodinn",
     "rodinnou",
-    "rozděleni",
+    "rodinné",
     "rozdíl",
-    "Rozdíl",
     "rozdílem",
     "rozdílnou",
-    "Rozdílnou",
+    "rozdílné",
     "rozdílných",
     "rozdílným",
-    "rozdílov",
-    "Rozdílov",
+    "rozdílová",
+    "rozdílové",
     "rozdílových",
     "rozdílu",
     "rozdíly",
-    "Rozdíly",
-    "sedmdesáti",
+    "rozdílů",
+    "rozděleni",
+    "rozdělení",
+    "rozhodnutí",
+    "s+U+200B+hrnutí",
     "sedmnácti",
     "seřadíme",
-    "setin",
-    "setina",
-    "setiny",
-    "slovního",
+    "slovním",
     "složením",
-    "Snímek",
-    "snímk",
     "snímku",
+    "snímky",
     "spojnic",
     "spolehlivosti",
-    "sti",
+    "srovnání",
+    "stabilní",
+    "sto+U+200B+devadesáti+U+200B+osmi",
     "studenti",
-    "Studenti",
     "stupni",
     "technickou",
     "testováni",
+    "testování",
+    "totiž",
+    "té+U+200B+rozdělení",
     "tím",
-    "Tím",
-    "tisícin",
-    "tisícina",
-    "toti",
-    "tréninku",
+    "tímto",
+    "třetí",
     "třiceti",
-    "třinácti",
-    "tyřiceti",
-    "učebnice",
+    "uspořádání",
     "uspořádáním",
-    "uvádíme",
     "uvedením",
-    "uvnit",
+    "uvnitř",
+    "uvádí",
+    "uvádíme",
+    "učebnice",
+    "variabilní",
     "velikosti",
+    "velikostí",
+    "vlastní",
     "vlastním",
     "volnosti",
+    "vrátí",
     "vrátíme",
-    "všichni",
-    "Všichni",
     "vybráni",
-    "Výzkumnici",
-    "významnosti",
-    "vznikaj",
+    "vysvětlení",
+    "vyvážení",
+    "vyřazení",
+    "vyšetření",
+    "vznikají",
     "vznikla",
     "vznikly",
     "vzniku",
+    "výpočetní",
+    "výzkumnice",
+    "výzkumnici",
+    "významnosti",
+    "všichni",
+    "zachování",
     "zatímco",
-    "zdůvodníme",
+    "zdržení",
     "zdůvodnit",
+    "zdůvodníme",
     "zhoršením",
     "zjistit",
-    "zlepšením",
-    "Změnil",
+    "zkreslení",
+    "zlepšení",
+    "změnil",
+    "znalosti",
+    "značení",
+    "znění",
     "zobecnitelnost",
+    "zobecnění",
+    "zpoždění",
     "zpřesnit",
-    "ztratit"
+    "zpřesní",
+    "ztratit",
+    "úrovní",
+    "činila",
+    "činnosti",
+    "činí",
+    "čtyřiceti+U+200B+osmi",
+    "části",
+    "řidiči",
+    "řidičů",
+    "šesti",
+    "šestnácti",
+    "šikmostí"
   ],
-  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky. Přepisy jsou textově ověřeny, přednes hlasu nikoli.",
+  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například rozdíl, podíl, deseti, ani, lidi, totiž, matice, technickou, učebnice, rodinné, mentální, kontrolní, normální, testováni, dívky). Poslechové ověření neproběhlo.",
   "numeric_verification": {
-    "engine": "Base R 4.5.1, stats::t.test",
-    "input_source": "Fixed data and source summaries in scripts/kapitola_08.R, independently entered; chapter calculation functions were not sourced.",
-    "summary_fixtures": "Parking, anorexia and equivalence calculations use deterministic vectors with exactly the specified sample means and SDs; not reconstructed observations.",
-    "results": [
-      {
-        "example": "paired_sleep",
-        "estimate": 3.5,
-        "t": 5.06622805119022,
-        "df": 11,
-        "p": 0.00036272293948505,
-        "lower": 1.97945098750323,
-        "upper": 5.02054901249677
-      },
-      {
-        "example": "wrong_independent",
-        "estimate": 3.5,
-        "t": 1.24313982444791,
-        "df": 22,
-        "p": 0.22690222263577,
-        "lower": -2.33888923427232,
-        "upper": 9.33888923427232
-      },
-      {
-        "example": "B_classic",
-        "estimate": 8,
-        "t": 2.3427459347893,
-        "df": 40,
-        "p": 0.0242037493107412,
-        "lower": 1.09843936452957,
-        "upper": 14.9015606354704
-      },
-      {
-        "example": "B_welch",
-        "estimate": 8,
-        "t": 1.86245178150338,
-        "df": 13.9477318633612,
-        "p": 0.0837372316780714,
-        "lower": -1.21598506832135,
-        "upper": 17.2159850683214
-      },
-      {
-        "example": "parking",
-        "estimate": 6.88,
-        "t": 3.33211962641332,
-        "df": 198,
-        "p": 0.0010283779587747,
-        "lower": 2.80827336090637,
-        "upper": 10.9517266390936
-      },
-      {
-        "example": "anorexia",
-        "estimate": 3.29521521189322,
-        "t": 4.18490824796507,
-        "df": 16,
-        "p": 0.000700252940540191,
-        "lower": 1.62599242949084,
-        "upper": 4.9644379942956
-      },
-      {
-        "example": "overlapping_intervals",
-        "estimate": 6,
-        "t": 2.12132034355964,
-        "df": 48,
-        "p": 0.0390854943290537,
-        "lower": 0.313066113578141,
-        "upper": 11.6869338864219
-      },
-      {
-        "example": "training_change",
-        "estimate": 4,
-        "t": 2.34551330517574,
-        "df": 15,
-        "p": 0.0331661196862266,
-        "lower": 0.365060831918718,
-        "upper": 7.63493916808128
-      },
-      {
-        "example": "control_change",
-        "estimate": 2,
-        "t": 1.39686059153916,
-        "df": 15,
-        "p": 0.182780307946178,
-        "lower": -1.05177131987266,
-        "upper": 5.05177131987266
-      },
-      {
-        "example": "difference_of_changes",
-        "estimate": 2,
-        "t": 0.898177426278144,
-        "df": 30,
-        "p": 0.376243330036705,
-        "lower": -2.54759248351182,
-        "upper": 6.54759248351182
-      },
-      {
-        "example": "equivalence_200_0.95",
-        "estimate": -0.899999999999999,
-        "t": -0.899999999999999,
-        "df": 398,
-        "p": 0.368664472787111,
-        "lower": -2.86594232397626,
-        "upper": 1.06594232397627
-      },
-      {
-        "example": "equivalence_200_0.9",
-        "estimate": -0.899999999999999,
-        "t": -0.899999999999999,
-        "df": 398,
-        "p": 0.368664472787111,
-        "lower": -2.54869117395983,
-        "upper": 0.748691173959832
-      },
-      {
-        "example": "equivalence_30_0.95",
-        "estimate": -0.899999999999999,
-        "t": -0.348568501158667,
-        "df": 58,
-        "p": 0.728675413701727,
-        "lower": -6.0684123199378,
-        "upper": 4.2684123199378
-      },
-      {
-        "example": "equivalence_30_0.9",
-        "estimate": -0.899999999999999,
-        "t": -0.348568501158667,
-        "df": 58,
-        "p": 0.728675413701727,
-        "lower": -5.21593067419645,
-        "upper": 3.41593067419645
-      }
+    "method": "Python 3 a SciPy, nezávislý přepočet ze souhrnů ve skriptu tmp/chapter08-presentation/build_scenar.py (ignorovaná složka tmp/); rozdíly varianty A ze snímku 10. Průměry sloupců 50,54 a 46,83, směrodatné odchylky 7,34 a 6,42, hmotnosti 37,75 a 41,05 kg, rozpětí skórů 23–59 a interval pro d [−0,13; 2,13] převzaty z kapitoly.",
+    "values": [
+      "varianta A, průměr rozdílů: 3,50",
+      "s_D: 2,393",
+      "odhad směrodatné chyby: 0,691",
+      "t: 5,07",
+      "p: 0,0004",
+      "kvantil t(11): 2,201",
+      "mezní chyba: 1,52",
+      "95% interval: 1,98; 5,02",
+      "chybná nezávislá analýza, odhad směrodatné chyby: 2,82",
+      "t: 1,24",
+      "p: 0,227",
+      "interval: −2,34; 9,34",
+      "příklad 2, 4, 6 a 6, 12, 18: párová směrodatná chyba: 2,31",
+      "nezávislá směrodatná chyba: 3,65",
+      "nenulová testovaná hodnota: t: 1,17",
+      "p: 0,26",
+      "anorexie: t: 4,18",
+      "p: 0,0007",
+      "interval: 1,63; 4,96",
+      "parkovací model: směrodatná chyba rozdílu: 2,12",
+      "poměr skupin, σ = 10: 2,11, 2,24, 2,64, 3,35",
+      "menší skupina σ = 20 (80 a 10): 6,42",
+      "větší skupina σ = 20: 3,33, 3,16, 3,33, 3,87",
+      "parkovací studie: odhad směrodatné chyby: 2,065",
+      "t: 3,33",
+      "p: 0,001",
+      "interval: 2,81; 10,95",
+      "d: 0,47",
+      "varianta B klasicky: odhad směrodatné chyby: 3,41",
+      "t: 2,34",
+      "p: 0,024",
+      "Welch: odhad směrodatné chyby: 4,30",
+      "stupně volnosti: 13,95",
+      "t: 1,86",
+      "p: 0,084",
+      "interval: −1,22; 17,22",
+      "d vůči běžnému spánku: 1,00",
+      "anorexie: d vůči hmotnosti před terapií a vůči změnám: 1,45; 1,01",
+      "překryv intervalů: mezní chyba průměru: 4,13",
+      "směrodatná chyba rozdílu: 2,83",
+      "t: 2,12",
+      "p: 0,039",
+      "mezní chyba rozdílu: 5,69",
+      "interval: 0,31; 11,69",
+      "trénink: p: 0,033",
+      "kontrola: p: 0,183",
+      "rozdíl změn: odhad směrodatné chyby: 2,23",
+      "p: 0,376",
+      "interval: −2,55; 6,55",
+      "ekvivalence 2 × 200: 95% interval: −2,87; 1,07",
+      "p: 0,369",
+      "90% interval: −2,55; 0,75",
+      "2 × 30: odhad směrodatné chyby: 2,58",
+      "90% interval: −5,22; 3,42"
     ],
-    "additional": [
-      {
-        "measure": "paired_sd",
-        "value": 2.3931721056524
-      },
-      {
-        "measure": "paired_se",
-        "value": 0.690849279707757
-      },
-      {
-        "measure": "column_difference",
-        "value": 3.7051282051282
-      },
-      {
-        "measure": "parking_d",
-        "value": 0.471232876712329
-      },
-      {
-        "measure": "B_reference_d",
-        "value": 1.0037930236411
-      },
-      {
-        "measure": "anorexia_baseline_d",
-        "value": 1.44810655146727
-      },
-      {
-        "measure": "anorexia_change_d",
-        "value": 1.01498933763991
-      },
-      {
-        "measure": "balanced_se",
-        "value": 2.10818510677892
-      },
-      {
-        "measure": "unbalanced_se",
-        "value": 3.35410196624968
-      }
-    ]
+    "result": "Bez rozdílu."
   },
   "checks": {
-    "announcements_in_order_once": true,
-    "no_digits": true,
-    "no_unprocessed_math_markdown_or_urls": true,
-    "required_pronunciations_applied": true,
-    "all_seven_embedded_images_visually_inspected": true,
-    "comparison_with_slide_text_and_detailed_docx_notes": true,
-    "internal_didactic_review": true,
-    "pptx_modified": false,
-    "docx_modified": false,
-    "audio_generated": true,
-    "listening_performed": false,
-    "all_31_audio_chapters_verified": true,
-    "all_parts_merged_in_order": true,
-    "source_waveform_sequence_verified": true
+    "markers_once_in_order": true,
+    "markers_in_synthesis_input": 0,
+    "digits_found": [],
+    "math_or_markup_symbols_found": [],
+    "greek_letters_found": [],
+    "urls_found": [],
+    "abbreviations_found": [],
+    "standalone_letters_found": [],
+    "risky_original_forms_found": [],
+    "fraction_words_found": [],
+    "normal_space_inside_numbers_found": [],
+    "sh_sch_without_zwsp_found": [],
+    "zwsp_count": 487,
+    "zwsp_tokens": {
+      "Té+U+200B+postupy": 1,
+      "Třicet+U+200B+dva": 1,
+      "deset+U+200B+celých+U+200B+devět+U+200B+pět": 1,
+      "devět+U+200B+celých+U+200B+tři+U+200B+čtyři": 1,
+      "dvacet+U+200B+pět": 1,
+      "dvaceti+U+200B+dvěma": 1,
+      "dvaceti+U+200B+pěti": 2,
+      "dvaceti+U+200B+tří": 1,
+      "dvě+U+200B+celé+U+200B+dva+U+200B+nula+U+200B+jedna": 1,
+      "dvě+U+200B+celé+U+200B+dva+U+200B+osm": 1,
+      "dvě+U+200B+celé+U+200B+dva+U+200B+tři": 1,
+      "dvě+U+200B+celé+U+200B+jedna+U+200B+dva": 2,
+      "dvě+U+200B+celé+U+200B+jedna+U+200B+jedna": 1,
+      "dvě+U+200B+celé+U+200B+jedna+U+200B+tři": 1,
+      "dvě+U+200B+celé+U+200B+nula": 2,
+      "dvě+U+200B+celé+U+200B+nula+U+200B+šest+U+200B+pět": 1,
+      "dvě+U+200B+celé+U+200B+osm+U+200B+dva": 1,
+      "dvě+U+200B+celé+U+200B+osm+U+200B+jedna": 1,
+      "dvě+U+200B+celé+U+200B+osm+U+200B+sedm": 1,
+      "dvě+U+200B+celé+U+200B+osm+U+200B+tři": 1,
+      "dvě+U+200B+celé+U+200B+pět+U+200B+osm": 1,
+      "dvě+U+200B+celé+U+200B+pět+U+200B+pět": 2,
+      "dvě+U+200B+celé+U+200B+tři+U+200B+devět": 2,
+      "dvě+U+200B+celé+U+200B+tři+U+200B+devět+U+200B+tři": 1,
+      "dvě+U+200B+celé+U+200B+tři+U+200B+jedna": 1,
+      "dvě+U+200B+celé+U+200B+tři+U+200B+čtyři": 2,
+      "dvě+U+200B+stě": 1,
+      "es+U+200B+dé": 1,
+      "jedenáct+U+200B+celých+U+200B+šest+U+200B+devět": 1,
+      "jedna+U+200B+celá+U+200B+devět+U+200B+osm": 2,
+      "jedna+U+200B+celá+U+200B+dva+U+200B+dva": 2,
+      "jedna+U+200B+celá+U+200B+dva+U+200B+čtyři": 1,
+      "jedna+U+200B+celá+U+200B+jedna+U+200B+sedm": 1,
+      "jedna+U+200B+celá+U+200B+nula": 1,
+      "jedna+U+200B+celá+U+200B+nula+U+200B+jedna": 1,
+      "jedna+U+200B+celá+U+200B+nula+U+200B+nula": 2,
+      "jedna+U+200B+celá+U+200B+nula+U+200B+sedm": 1,
+      "jedna+U+200B+celá+U+200B+osm+U+200B+šest": 2,
+      "jedna+U+200B+celá+U+200B+pět": 2,
+      "jedna+U+200B+celá+U+200B+pět+U+200B+dva": 1,
+      "jedna+U+200B+celá+U+200B+čtyři+U+200B+pět": 1,
+      "jedna+U+200B+celá+U+200B+šest+U+200B+tři": 1,
+      "kvé+U+200B+kvé+U+200B+graf": 1,
+      "nula+U+200B+celá+U+200B+devět": 1,
+      "nula+U+200B+celá+U+200B+dva+U+200B+dva+U+200B+sedm": 1,
+      "nula+U+200B+celá+U+200B+dva+U+200B+šest": 1,
+      "nula+U+200B+celá+U+200B+jedna+U+200B+osm+U+200B+tři": 1,
+      "nula+U+200B+celá+U+200B+jedna+U+200B+tři": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+dva+U+200B+čtyři": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+jedna": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+sedm": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+čtyři": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+osm+U+200B+čtyři": 2,
+      "nula+U+200B+celá+U+200B+nula+U+200B+pět": 5,
+      "nula+U+200B+celá+U+200B+nula+U+200B+tři+U+200B+devět": 1,
+      "nula+U+200B+celá+U+200B+nula+U+200B+tři+U+200B+tři": 1,
+      "nula+U+200B+celá+U+200B+sedm+U+200B+pět": 1,
+      "nula+U+200B+celá+U+200B+tři+U+200B+jedna": 1,
+      "nula+U+200B+celá+U+200B+tři+U+200B+sedm+U+200B+šest": 1,
+      "nula+U+200B+celá+U+200B+čtyři+U+200B+sedm": 1,
+      "nula+U+200B+celá+U+200B+šest+U+200B+devět": 1,
+      "nula+U+200B+celá+U+200B+šest+U+200B+devět+U+200B+jedna": 1,
+      "osm+U+200B+celých+U+200B+dva+U+200B+šest": 1,
+      "osm+U+200B+celých+U+200B+nula+U+200B+nula": 2,
+      "padesát+U+200B+celých+U+200B+jedna": 1,
+      "padesát+U+200B+celých+U+200B+nula+U+200B+nula": 2,
+      "padesát+U+200B+celých+U+200B+pět+U+200B+čtyři": 1,
+      "padesát+U+200B+dva": 1,
+      "padesáti+U+200B+devíti": 1,
+      "pé+U+200B+hodnota": 7,
+      "pé+U+200B+hodnotu": 8,
+      "pé+U+200B+hodnoty": 1,
+      "pět+U+200B+celých+U+200B+dva+U+200B+dva": 1,
+      "pět+U+200B+celých+U+200B+nula+U+200B+dva": 2,
+      "pět+U+200B+celých+U+200B+nula+U+200B+sedm": 1,
+      "pět+U+200B+celých+U+200B+šest+U+200B+devět": 2,
+      "s+U+200B+chématu": 2,
+      "s+U+200B+hoda": 1,
+      "s+U+200B+hodné": 3,
+      "s+U+200B+hodných": 1,
+      "s+U+200B+hodu": 2,
+      "s+U+200B+hody": 2,
+      "s+U+200B+hrne": 1,
+      "s+U+200B+hrnuje": 2,
+      "s+U+200B+hrnutí": 1,
+      "sedm+U+200B+celých+U+200B+devět+U+200B+sedm": 3,
+      "sedm+U+200B+celých+U+200B+tři+U+200B+čtyři": 1,
+      "sedmnáct+U+200B+celých+U+200B+dva+U+200B+dva": 2,
+      "sto+U+200B+devadesáti+U+200B+osmi": 1,
+      "sí+U+200B+aj": 1,
+      "té+U+200B+postupu": 1,
+      "té+U+200B+rozdělení": 2,
+      "té+U+200B+test": 12,
+      "té+U+200B+testu": 4,
+      "té+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+dva+U+200B+té": 1,
+      "tři+U+200B+celé+U+200B+dva+U+200B+pět": 2,
+      "tři+U+200B+celé+U+200B+jedna+U+200B+šest": 1,
+      "tři+U+200B+celé+U+200B+osm+U+200B+sedm": 1,
+      "tři+U+200B+celé+U+200B+pět": 3,
+      "tři+U+200B+celé+U+200B+pět+U+200B+nula": 3,
+      "tři+U+200B+celé+U+200B+sedm+U+200B+jedna": 1,
+      "tři+U+200B+celé+U+200B+tři": 1,
+      "tři+U+200B+celé+U+200B+tři+U+200B+nula": 2,
+      "tři+U+200B+celé+U+200B+tři+U+200B+pět": 1,
+      "tři+U+200B+celé+U+200B+tři+U+200B+tři": 1,
+      "tři+U+200B+celé+U+200B+čtyři+U+200B+dva": 1,
+      "tři+U+200B+celé+U+200B+čtyři+U+200B+jedna": 1,
+      "tři+U+200B+celé+U+200B+šest+U+200B+pět": 1,
+      "tři+U+200B+sta+U+200B+devadesát+U+200B+osm": 1,
+      "třicet+U+200B+devět+U+200B+celých+U+200B+nula+U+200B+tři": 1,
+      "třicet+U+200B+dvě+U+200B+celé+U+200B+jedna+U+200B+pět": 1,
+      "třicet+U+200B+sedm+U+200B+celých+U+200B+sedm+U+200B+pět": 1,
+      "třináct+U+200B+celých+U+200B+devět+U+200B+pět": 2,
+      "zed+U+200B+testem": 1,
+      "á+U+200B+pé+U+200B+á": 1,
+      "čtrnáct+U+200B+celých+U+200B+nula+U+200B+nula": 2,
+      "čtrnáct+U+200B+celých+U+200B+šest": 2,
+      "čtyři+U+200B+celé+U+200B+devět+U+200B+šest": 1,
+      "čtyři+U+200B+celé+U+200B+jedna+U+200B+osm": 1,
+      "čtyři+U+200B+celé+U+200B+jedna+U+200B+tři": 2,
+      "čtyři+U+200B+celé+U+200B+nula": 1,
+      "čtyři+U+200B+celé+U+200B+tři+U+200B+nula": 1,
+      "čtyřicet+U+200B+devět+U+200B+celých+U+200B+dva": 1,
+      "čtyřicet+U+200B+dvě+U+200B+celé+U+200B+nula+U+200B+nula": 2,
+      "čtyřicet+U+200B+jedna+U+200B+celá+U+200B+nula+U+200B+pět": 1,
+      "čtyřicet+U+200B+pět": 2,
+      "čtyřicet+U+200B+šest": 1,
+      "čtyřicet+U+200B+šest+U+200B+celých+U+200B+osm+U+200B+tři": 1,
+      "čtyřiceti+U+200B+osmi": 1,
+      "šest+U+200B+celých+U+200B+osm+U+200B+dva": 1,
+      "šest+U+200B+celých+U+200B+osm+U+200B+osm": 2,
+      "šest+U+200B+celých+U+200B+pět+U+200B+pět": 1,
+      "šest+U+200B+celých+U+200B+čtyři+U+200B+dva": 2
+    },
+    "zwsp_not_between_letters": [],
+    "literal_backslash_u200b_found": false,
+    "line_endings": "LF",
+    "bom": false
   },
   "limitations": [
-    "Prezentace nebyla znovu renderována v PowerPointu; vizuální kontrola se týká sedmi vložených grafů a schématu.",
-    "Desktopový Excel nebyl spuštěn; název funkce převzat z podkladů.",
-    "Původní odborné zdroje nebyly v tomto úkolu nově nezávisle ověřovány.",
-    "Textová kontrola nedokládá správnou výslovnost konkrétního hlasu."
+    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
+    "Výslovnost jmen v původním pravopisu (Welch, Cohen, Howell, Everitt, Gelman) a slova online nebyla ověřena poslechem.",
+    "Časy snímků vzniknou až z časování slov po syntéze."
   ],
-  "script_preparation_synthesis_plan": {
-    "provider": "Creative Claw",
-    "model": "speech/heygen-voice-1",
-    "voice": "Adam",
-    "language": "cs",
-    "speed": 1,
-    "availability_checked": false,
-    "synthesis_performed": false
-  },
   "audio": {
-    "date": "2026-11-17",
-    "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_Adam.mp3",
-    "sha256": "f664bb1f0f40042895dc22daa61ac2abc2654175c2af8c675e84a7441da71ded",
-    "duration_seconds": 2589.570612244898,
-    "decoded_duration_seconds": 2589.52,
-    "sum_parts_seconds": 2589.5200000000004,
-    "duration_display": "43:09",
-    "sample_rate": 44100,
-    "channels": 1,
-    "bitrate": 192000,
-    "parts": [
-      {
-        "index": 1,
-        "slides": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11
-        ],
-        "duration_seconds": 707.84,
-        "credits": 185,
-        "word_timing_count": 1362,
-        "timing_text_matches_script": true,
-        "sha256": "93a6ffa002d552e0183f74251a5f0fe77abe120c8377add935bf52b4471290aa"
-      },
-      {
-        "index": 2,
-        "slides": [
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18
-        ],
-        "duration_seconds": 666.88,
-        "credits": 177,
-        "word_timing_count": 1292,
-        "timing_text_matches_script": true,
-        "sha256": "9679b0d0ef154afd8df3d6cea3299295beeaa4e4f3506c5ecb966ebcf72e2d67"
-      },
-      {
-        "index": 3,
-        "slides": [
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26
-        ],
-        "duration_seconds": 700,
-        "credits": 186,
-        "word_timing_count": 1326,
-        "timing_text_matches_script": true,
-        "sha256": "073622f541fa7c09a75adfa662f04a1f51a85671b9c78cab8a3bd3ef10eb2072"
-      },
-      {
-        "index": 4,
-        "slides": [
-          27,
-          28,
-          29,
-          30,
-          31
-        ],
-        "duration_seconds": 514.8,
-        "credits": 140,
-        "word_timing_count": 1005,
-        "timing_text_matches_script": true,
-        "sha256": "81e4cb7bf6b22a99ca8bd8cf958f6b96b08ed7884014ff896ad62e1329863cb3"
-      }
-    ],
-    "chapters": [
-      {
-        "slide": 1,
-        "title": "Porovnání dvou průměrů: párová data a nezávislé skupiny",
-        "start_seconds": 0,
-        "part": 1
-      },
-      {
-        "slide": 2,
-        "title": "Obsah přednášky",
-        "start_seconds": 77.6,
-        "part": 1
-      },
-      {
-        "slide": 3,
-        "title": "Párová data, nebo nezávislé skupiny?",
-        "start_seconds": 136.96,
-        "part": 1
-      },
-      {
-        "slide": 4,
-        "title": "Dvě podoby téže otázky",
-        "start_seconds": 154.48,
-        "part": 1
-      },
-      {
-        "slide": 5,
-        "title": "Rozhoduje uspořádání studie, ne čísla",
-        "start_seconds": 225.52,
-        "part": 1
-      },
-      {
-        "slide": 6,
-        "title": "Jak vypadají v datové matici",
-        "start_seconds": 299.76,
-        "part": 1
-      },
-      {
-        "slide": 7,
-        "title": "Párový t-test",
-        "start_seconds": 357.76,
-        "part": 1
-      },
-      {
-        "slide": 8,
-        "title": "Úplné a neúplné dvojice",
-        "start_seconds": 373.12,
-        "part": 1
-      },
-      {
-        "slide": 9,
-        "title": "Rozdílové skóre a párový t-test",
-        "start_seconds": 466.4,
-        "part": 1
-      },
-      {
-        "slide": 10,
-        "title": "Varianta A: výpočet a interpretace",
-        "start_seconds": 566.72,
-        "part": 1
-      },
-      {
-        "slide": 11,
-        "title": "Kdy párování zpřesňuje odhad",
-        "start_seconds": 690.96,
-        "part": 1
-      },
-      {
-        "slide": 12,
-        "title": "Stejná data, chybná analýza",
-        "start_seconds": 707.84,
-        "part": 2
-      },
-      {
-        "slide": 13,
-        "title": "Proč rozdíly kolísají méně",
-        "start_seconds": 789.84,
-        "part": 2
-      },
-      {
-        "slide": 14,
-        "title": "Co párování neřeší",
-        "start_seconds": 908.24,
-        "part": 2
-      },
-      {
-        "slide": 15,
-        "title": "Dvě nezávislé skupiny",
-        "start_seconds": 1031.12,
-        "part": 2
-      },
-      {
-        "slide": 16,
-        "title": "Směrodatná chyba rozdílu dvou průměrů",
-        "start_seconds": 1047.8400000000001,
-        "part": 2
-      },
-      {
-        "slide": 17,
-        "title": "Klasický t-test: společný odhad rozptylu",
-        "start_seconds": 1164.8,
-        "part": 2
-      },
-      {
-        "slide": 18,
-        "title": "Parkovací studie bez známé σ",
-        "start_seconds": 1272.96,
-        "part": 2
-      },
-      {
-        "slide": 19,
-        "title": "Welchův t-test: když se rozptyly liší",
-        "start_seconds": 1374.72,
-        "part": 3
-      },
-      {
-        "slide": 20,
-        "title": "Kterou variantu zvolit",
-        "start_seconds": 1512.88,
-        "part": 3
-      },
-      {
-        "slide": 21,
-        "title": "Předpoklady a odolnost",
-        "start_seconds": 1594,
-        "part": 3
-      },
-      {
-        "slide": 22,
-        "title": "Jak velký je rozdíl",
-        "start_seconds": 1702.16,
-        "part": 3
-      },
-      {
-        "slide": 23,
-        "title": "Původní jednotky a Cohenovo d",
-        "start_seconds": 1716.4,
-        "part": 3
-      },
-      {
-        "slide": 24,
-        "title": "Párová data: kterou směrodatnou odchylku?",
-        "start_seconds": 1836.96,
-        "part": 3
-      },
-      {
-        "slide": 25,
-        "title": "Rozdíl posuzujeme přímo",
-        "start_seconds": 1929.28,
-        "part": 3
-      },
-      {
-        "slide": 26,
-        "title": "Dva intervaly vedle sebe nejsou interval rozdílu",
-        "start_seconds": 1948.48,
-        "part": 3
-      },
-      {
-        "slide": 27,
-        "title": "Změna ve dvou skupinách: intervence a kontrola",
-        "start_seconds": 2074.7200000000003,
-        "part": 4
-      },
-      {
-        "slide": 28,
-        "title": "Ekvivalence dvou skupin",
-        "start_seconds": 2223.36,
-        "part": 4
-      },
-      {
-        "slide": 29,
-        "title": "Volba postupu a sdělení výsledků",
-        "start_seconds": 2370.1600000000003,
-        "part": 4
-      },
-      {
-        "slide": 30,
-        "title": "Který postup?",
-        "start_seconds": 2384.4800000000005,
-        "part": 4
-      },
-      {
-        "slide": 31,
-        "title": "Ukázka sdělení výsledků",
-        "start_seconds": 2462.6400000000003,
-        "part": 4
-      }
-    ],
-    "chapter_count": 31,
-    "pcm_sequence_matches_exactly": true,
-    "all_timing_text_matches_script": true,
-    "decode_errors": false,
-    "pauses_at_least_3_seconds": [],
-    "mean_volume": "-18.9 dB",
-    "peak_volume": "-1.7 dB",
-    "global_loudness_normalization": {
-      "input_i": "-25.75",
-      "input_tp": "-4.41",
-      "input_lra": "2.90",
-      "input_thresh": "-36.10",
-      "output_i": "-18.01",
-      "output_tp": "-1.50",
-      "output_lra": "2.80",
-      "output_thresh": "-28.37",
-      "normalization_type": "dynamic",
-      "target_offset": "0.01"
-    },
-    "speech_credits": 688,
-    "merge_credits": 2,
-    "listening_performed": false,
-    "independent_transcription_performed": false,
-    "model": "speech/elevenlabs-v4",
-    "voice": "Adam - Velvety and Conversational",
-    "voice_id": "uYFJyGaibp4N2VwYQshk",
-    "language": "cs",
-    "source_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
-    "source_script_unchanged": true,
-    "merge": {
-      "provider": "Creative Claw",
-      "format": "wav",
-      "input_parts": 4,
-      "crossfade_seconds": 0,
-      "normalize_loudness": false,
-      "continuation_required": false
-    },
-    "final_encoding": "From merged WAV, mono 44.1 kHz MP3 192 kb/s, with two-pass global loudness adjustment and ID3 chapters. No per-part fades or overlap.",
-    "verification_limitations": [
-      "No listening or independent transcription; provider word alignment is not independent ASR.",
-      "MP3 chapter navigation depends on player support."
-    ],
-    "script_revised_after_audio": {
-      "date": "2026-12-07",
-      "slides": [
-        31
-      ],
-      "audio_matches_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
-      "note": "Nahrávka nebyla znovu vytvořena; úsek snímku 31 v MP3 odpovídá předchozímu znění scénáře. Po převodu spojovníků na U+200B se od nahrávky liší také zápis výslovnostních přepisů ve všech úsecích."
-    }
-  },
-  "previous_attempts": [
-    {
-      "model": "speech/heygen-voice-1",
-      "status": "voice_not_available_before_submission",
-      "creditsCharged": 0,
-      "audio_generated": false
-    },
-    {
-      "provider": "ElevenLabs web Studio",
-      "status": "export_blocked_by_insufficient_credits",
-      "audio_generated": false
-    }
-  ],
-  "revisions": [
-    {
-      "date": "2026-12-07",
-      "slides": [
-        31
-      ],
-      "previous_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
-      "reason": "Snímek 31 a podrobné poznámky v DOCX nově uvádějí Cohenovo d s intervalem [−0,13; 2,13] podle R92; úsek scénáře proto už nepopisuje ukázku jako zkrácenou zprávu bez d.",
-      "requested_by_author": true,
-      "sources": [
+    "status": "recording_of_previous_script",
+    "note": "Místní MP3 z 2026-11-17 patří k předchozímu scénáři s vyslovovanými oznámeními snímků (SHA-256 v script_sha256). Nový scénář podle R97 mu neodpovídá; nahrávka ani její soubor nebyly změněny, nová syntéza neproběhla.",
+    "script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+    "matches_current_script": false,
+    "recording": {
+      "date": "2026-11-17",
+      "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_Adam.mp3",
+      "sha256": "f664bb1f0f40042895dc22daa61ac2abc2654175c2af8c675e84a7441da71ded",
+      "duration_seconds": 2589.570612244898,
+      "decoded_duration_seconds": 2589.52,
+      "sum_parts_seconds": 2589.5200000000004,
+      "duration_display": "43:09",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bitrate": 192000,
+      "parts": [
         {
-          "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx",
-          "sha256": "3900b6fca4bf927caed4aa88614d82f72674904f90ee46e9613dc12dfda0d0b9"
+          "index": 1,
+          "slides": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "duration_seconds": 707.84,
+          "credits": 185,
+          "word_timing_count": 1362,
+          "timing_text_matches_script": true,
+          "sha256": "93a6ffa002d552e0183f74251a5f0fe77abe120c8377add935bf52b4471290aa"
         },
         {
-          "path": "presentations/kapitola_08/kapitola_08_poznamky.docx",
-          "sha256": "8758edbd39eb645240fcaf5f6e44b5d56f03d91fe7f7fcea77c55d594563c0ef"
+          "index": 2,
+          "slides": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "duration_seconds": 666.88,
+          "credits": 177,
+          "word_timing_count": 1292,
+          "timing_text_matches_script": true,
+          "sha256": "9679b0d0ef154afd8df3d6cea3299295beeaa4e4f3506c5ecb966ebcf72e2d67"
         },
         {
-          "path": "quarto/kapitola_08.qmd",
-          "sha256": "795426503a24abf630b7d2f65091c8280bbdf1ae35432344c297b95a4099b33a"
+          "index": 3,
+          "slides": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "duration_seconds": 700,
+          "credits": 186,
+          "word_timing_count": 1326,
+          "timing_text_matches_script": true,
+          "sha256": "073622f541fa7c09a75adfa662f04a1f51a85671b9c78cab8a3bd3ef10eb2072"
         },
         {
-          "path": "docs/TEXT2SPEECH.md",
-          "sha256": "1db7416b237bceab4ceeea310844dc0c2222706ceeba7d3858d500fcc1111351"
+          "index": 4,
+          "slides": [
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "duration_seconds": 514.8,
+          "credits": 140,
+          "word_timing_count": 1005,
+          "timing_text_matches_script": true,
+          "sha256": "81e4cb7bf6b22a99ca8bd8cf958f6b96b08ed7884014ff896ad62e1329863cb3"
         }
       ],
-      "new_words_with_di_ti_ni_reviewed": [
-        "znění"
+      "chapters": [
+        {
+          "slide": 1,
+          "title": "Porovnání dvou průměrů: párová data a nezávislé skupiny",
+          "start_seconds": 0,
+          "part": 1
+        },
+        {
+          "slide": 2,
+          "title": "Obsah přednášky",
+          "start_seconds": 77.6,
+          "part": 1
+        },
+        {
+          "slide": 3,
+          "title": "Párová data, nebo nezávislé skupiny?",
+          "start_seconds": 136.96,
+          "part": 1
+        },
+        {
+          "slide": 4,
+          "title": "Dvě podoby téže otázky",
+          "start_seconds": 154.48,
+          "part": 1
+        },
+        {
+          "slide": 5,
+          "title": "Rozhoduje uspořádání studie, ne čísla",
+          "start_seconds": 225.52,
+          "part": 1
+        },
+        {
+          "slide": 6,
+          "title": "Jak vypadají v datové matici",
+          "start_seconds": 299.76,
+          "part": 1
+        },
+        {
+          "slide": 7,
+          "title": "Párový t-test",
+          "start_seconds": 357.76,
+          "part": 1
+        },
+        {
+          "slide": 8,
+          "title": "Úplné a neúplné dvojice",
+          "start_seconds": 373.12,
+          "part": 1
+        },
+        {
+          "slide": 9,
+          "title": "Rozdílové skóre a párový t-test",
+          "start_seconds": 466.4,
+          "part": 1
+        },
+        {
+          "slide": 10,
+          "title": "Varianta A: výpočet a interpretace",
+          "start_seconds": 566.72,
+          "part": 1
+        },
+        {
+          "slide": 11,
+          "title": "Kdy párování zpřesňuje odhad",
+          "start_seconds": 690.96,
+          "part": 1
+        },
+        {
+          "slide": 12,
+          "title": "Stejná data, chybná analýza",
+          "start_seconds": 707.84,
+          "part": 2
+        },
+        {
+          "slide": 13,
+          "title": "Proč rozdíly kolísají méně",
+          "start_seconds": 789.84,
+          "part": 2
+        },
+        {
+          "slide": 14,
+          "title": "Co párování neřeší",
+          "start_seconds": 908.24,
+          "part": 2
+        },
+        {
+          "slide": 15,
+          "title": "Dvě nezávislé skupiny",
+          "start_seconds": 1031.12,
+          "part": 2
+        },
+        {
+          "slide": 16,
+          "title": "Směrodatná chyba rozdílu dvou průměrů",
+          "start_seconds": 1047.8400000000001,
+          "part": 2
+        },
+        {
+          "slide": 17,
+          "title": "Klasický t-test: společný odhad rozptylu",
+          "start_seconds": 1164.8,
+          "part": 2
+        },
+        {
+          "slide": 18,
+          "title": "Parkovací studie bez známé σ",
+          "start_seconds": 1272.96,
+          "part": 2
+        },
+        {
+          "slide": 19,
+          "title": "Welchův t-test: když se rozptyly liší",
+          "start_seconds": 1374.72,
+          "part": 3
+        },
+        {
+          "slide": 20,
+          "title": "Kterou variantu zvolit",
+          "start_seconds": 1512.88,
+          "part": 3
+        },
+        {
+          "slide": 21,
+          "title": "Předpoklady a odolnost",
+          "start_seconds": 1594,
+          "part": 3
+        },
+        {
+          "slide": 22,
+          "title": "Jak velký je rozdíl",
+          "start_seconds": 1702.16,
+          "part": 3
+        },
+        {
+          "slide": 23,
+          "title": "Původní jednotky a Cohenovo d",
+          "start_seconds": 1716.4,
+          "part": 3
+        },
+        {
+          "slide": 24,
+          "title": "Párová data: kterou směrodatnou odchylku?",
+          "start_seconds": 1836.96,
+          "part": 3
+        },
+        {
+          "slide": 25,
+          "title": "Rozdíl posuzujeme přímo",
+          "start_seconds": 1929.28,
+          "part": 3
+        },
+        {
+          "slide": 26,
+          "title": "Dva intervaly vedle sebe nejsou interval rozdílu",
+          "start_seconds": 1948.48,
+          "part": 3
+        },
+        {
+          "slide": 27,
+          "title": "Změna ve dvou skupinách: intervence a kontrola",
+          "start_seconds": 2074.7200000000003,
+          "part": 4
+        },
+        {
+          "slide": 28,
+          "title": "Ekvivalence dvou skupin",
+          "start_seconds": 2223.36,
+          "part": 4
+        },
+        {
+          "slide": 29,
+          "title": "Volba postupu a sdělení výsledků",
+          "start_seconds": 2370.1600000000003,
+          "part": 4
+        },
+        {
+          "slide": 30,
+          "title": "Který postup?",
+          "start_seconds": 2384.4800000000005,
+          "part": 4
+        },
+        {
+          "slide": 31,
+          "title": "Ukázka sdělení výsledků",
+          "start_seconds": 2462.6400000000003,
+          "part": 4
+        }
       ],
-      "checks": {
-        "earlier_slides_unchanged": true,
-        "announcements_in_order_once": true,
-        "no_digits": true,
-        "no_unprocessed_math_markdown_or_urls": true,
-        "required_pronunciations_applied": true,
-        "hyphenated_transcriptions_kept_as_in_rest_of_script": true
+      "chapter_count": 31,
+      "pcm_sequence_matches_exactly": true,
+      "all_timing_text_matches_script": true,
+      "decode_errors": false,
+      "pauses_at_least_3_seconds": [],
+      "mean_volume": "-18.9 dB",
+      "peak_volume": "-1.7 dB",
+      "global_loudness_normalization": {
+        "input_i": "-25.75",
+        "input_tp": "-4.41",
+        "input_lra": "2.90",
+        "input_thresh": "-36.10",
+        "output_i": "-18.01",
+        "output_tp": "-1.50",
+        "output_lra": "2.80",
+        "output_thresh": "-28.37",
+        "normalization_type": "dynamic",
+        "target_offset": "0.01"
       },
-      "synthesis_performed": false,
-      "listening_performed": false
+      "speech_credits": 688,
+      "merge_credits": 2,
+      "listening_performed": false,
+      "independent_transcription_performed": false,
+      "model": "speech/elevenlabs-v4",
+      "voice": "Adam - Velvety and Conversational",
+      "voice_id": "uYFJyGaibp4N2VwYQshk",
+      "language": "cs",
+      "source_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+      "source_script_unchanged": true,
+      "merge": {
+        "provider": "Creative Claw",
+        "format": "wav",
+        "input_parts": 4,
+        "crossfade_seconds": 0,
+        "normalize_loudness": false,
+        "continuation_required": false
+      },
+      "final_encoding": "From merged WAV, mono 44.1 kHz MP3 192 kb/s, with two-pass global loudness adjustment and ID3 chapters. No per-part fades or overlap.",
+      "verification_limitations": [
+        "No listening or independent transcription; provider word alignment is not independent ASR.",
+        "MP3 chapter navigation depends on player support."
+      ],
+      "script_revised_after_audio": {
+        "date": "2026-12-07",
+        "slides": [
+          31
+        ],
+        "audio_matches_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+        "note": "Nahrávka nebyla znovu vytvořena; úsek snímku 31 v MP3 odpovídá předchozímu znění scénáře. Po převodu spojovníků na U+200B se od nahrávky liší také zápis výslovnostních přepisů ve všech úsecích."
+      }
     },
-    {
-      "date": "2026-12-07",
-      "slides": "all",
-      "previous_script_sha256": "81ed5ba795507c54018b21170740b386449e5579c793a50967cc726b5bd016c2",
-      "reason": "Spojovníky uvnitř výslovnostních přepisů nahrazeny znakem U+200B podle doplnění R53 z 2026-12-01; spojovník u částice -li ponechán.",
-      "requested_by_author": true,
-      "hyphens_replaced": 42,
-      "offsets_and_word_counts_unchanged": true,
-      "synthesis_performed": false,
-      "listening_performed": false
+    "synthesis_settings": {
+      "provider": "Creative Claw",
+      "model": "speech/elevenlabs-v4",
+      "voice": "Adam - Velvety and Conversational",
+      "voice_id": "uYFJyGaibp4N2VwYQshk",
+      "language": "cs",
+      "extras": {
+        "language_code": "cs",
+        "timestamps": true,
+        "output_format": "mp3_44100_192"
+      },
+      "apply_saved_pronunciations": false,
+      "availability_checked": true,
+      "synthesis_performed": true
+    },
+    "script_preparation_synthesis_plan": {
+      "provider": "Creative Claw",
+      "model": "speech/heygen-voice-1",
+      "voice": "Adam",
+      "language": "cs",
+      "speed": 1,
+      "availability_checked": false,
+      "synthesis_performed": false
+    },
+    "previous_attempts": [
+      {
+        "model": "speech/heygen-voice-1",
+        "status": "voice_not_available_before_submission",
+        "creditsCharged": 0,
+        "audio_generated": false
+      },
+      {
+        "provider": "ElevenLabs web Studio",
+        "status": "export_blocked_by_insufficient_credits",
+        "audio_generated": false
+      }
+    ],
+    "recording_checks": {
+      "audio_generated": true,
+      "listening_performed": false,
+      "all_31_audio_chapters_verified": true,
+      "all_parts_merged_in_order": true,
+      "source_waveform_sequence_verified": true
+    },
+    "revisions_after_recording": [
+      {
+        "date": "2026-12-07",
+        "slides": [
+          31
+        ],
+        "previous_script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
+        "reason": "Snímek 31 a podrobné poznámky v DOCX nově uvádějí Cohenovo d s intervalem [−0,13; 2,13] podle R92; úsek scénáře proto už nepopisuje ukázku jako zkrácenou zprávu bez d.",
+        "requested_by_author": true,
+        "sources": [
+          {
+            "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx",
+            "sha256": "3900b6fca4bf927caed4aa88614d82f72674904f90ee46e9613dc12dfda0d0b9"
+          },
+          {
+            "path": "presentations/kapitola_08/kapitola_08_poznamky.docx",
+            "sha256": "8758edbd39eb645240fcaf5f6e44b5d56f03d91fe7f7fcea77c55d594563c0ef"
+          },
+          {
+            "path": "quarto/kapitola_08.qmd",
+            "sha256": "795426503a24abf630b7d2f65091c8280bbdf1ae35432344c297b95a4099b33a"
+          },
+          {
+            "path": "docs/TEXT2SPEECH.md",
+            "sha256": "1db7416b237bceab4ceeea310844dc0c2222706ceeba7d3858d500fcc1111351"
+          }
+        ],
+        "new_words_with_di_ti_ni_reviewed": [
+          "znění"
+        ],
+        "checks": {
+          "earlier_slides_unchanged": true,
+          "announcements_in_order_once": true,
+          "no_digits": true,
+          "no_unprocessed_math_markdown_or_urls": true,
+          "required_pronunciations_applied": true,
+          "hyphenated_transcriptions_kept_as_in_rest_of_script": true
+        },
+        "synthesis_performed": false,
+        "listening_performed": false
+      },
+      {
+        "date": "2026-12-07",
+        "slides": "all",
+        "previous_script_sha256": "81ed5ba795507c54018b21170740b386449e5579c793a50967cc726b5bd016c2",
+        "reason": "Spojovníky uvnitř výslovnostních přepisů nahrazeny znakem U+200B podle doplnění R53 z 2026-12-01; spojovník u částice -li ponechán.",
+        "requested_by_author": true,
+        "hyphens_replaced": 42,
+        "offsets_and_word_counts_unchanged": true,
+        "synthesis_performed": false,
+        "listening_performed": false
+      }
+    ],
+    "previous_manifest": {
+      "date": "2026-11-17",
+      "script_sha256": "402f767e0ffb5f86745309a7ab42d3b88d8ebe28733b7b5daa3acb0accc05706",
+      "note": "Úplné znění předchozího manifestu (oznámení snímků, slovník a kontroly tehdejšího scénáře) je v historii Gitu."
     }
-  ]
+  }
 }
