@@ -161,10 +161,13 @@ async function zkontroluj(nazev) {
   await page.locator('.prehravac').screenshot({ path: `tmp/verification/prezentace-${nn}-${nazev}-desktop.png` });
 
   // Tlačítko „Další snímek“ a přehrání: nahrávka začne na výkladu snímku 2.
-  // Šipky na snímku: první snímek má jen šipku vpřed, poslední jen zpět.
-  const sipky = n => page.evaluate(n => [...document.querySelectorAll(`#snimek-${n} .prez-sipka`)].map(b => b.getAttribute('aria-label')), n);
-  assert.deepEqual(await sipky('01'), ['Další snímek'], 'Snímek 1 má jen šipku vpřed');
-  assert.deepEqual(await sipky(String(data.length).padStart(2, '0')), ['Předchozí snímek'], 'Poslední snímek má jen šipku zpět');
+  // Pruh se šipkami pod snímkem: nezakrývá obrázek; na prvním snímku je neaktivní šipka zpět, na posledním vpřed.
+  const sipky = n => page.evaluate(n => [...document.querySelectorAll(`#snimek-${n} .prez-navigace .prez-sipka`)].map(b => `${b.getAttribute('aria-label')}${b.disabled ? ' (neaktivní)' : ''}`), n);
+  assert.deepEqual(await sipky('01'), ['Předchozí snímek (neaktivní)', 'Další snímek'], 'Šipky na snímku 1');
+  assert.deepEqual(await sipky(String(data.length).padStart(2, '0')), ['Předchozí snímek', 'Další snímek (neaktivní)'], 'Šipky na posledním snímku');
+  const [obr1, pruh1] = [await page.locator('#snimek-01 .prez-obraz img').boundingBox(), await page.locator('#snimek-01 .prez-navigace').boundingBox()];
+  assert(pruh1.y >= obr1.y + obr1.height, 'Pruh se šipkami je pod obrázkem snímku');
+  assert.equal(await page.locator('#snimek-01 .prez-navigace-cislo').textContent(), `Snímek 1 z ${data.length}`);
   const sipka = (n, smer) => page.locator(`#snimek-${String(n).padStart(2, '0')} .prez-sipka-${smer}`);
   await page.locator('.prez-ovladani').getByRole('button', { name: 'Další snímek' }).click();
   s = await stav(page);

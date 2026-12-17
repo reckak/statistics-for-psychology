@@ -409,15 +409,13 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-uvod { max-width: 47rem; }
 .prez-snimek { margin: 1.5rem 0 2.5rem; }
 .prez-snimek h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
-.prez-obraz { position: relative; }
-/* Šipky na snímku: vždy viditelné (i na dotykových zařízeních), výraznější při najetí a fokusu. */
-.prez-sipka { position: absolute; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(33, 37, 41, .45); cursor: pointer; transition: background-color .15s; }
-.prez-sipka svg { width: 1.2rem; height: 1.2rem; }
-.prez-sipka:hover, .prez-sipka:focus-visible { background: rgba(33, 37, 41, .8); }
-.prez-sipka:focus-visible { outline: 2px solid #fff; box-shadow: 0 0 0 4px #212529; }
-.prez-sipka-vlevo { left: .5rem; }
-.prez-sipka-vpravo { right: .5rem; }
-.prehravac:not(.prez-aktivni) .prez-sipka { display: none; }
+/* Pruh se šipkami pod snímkem: snímek nezakrývá a na dotykových zařízeních jde dobře trefit. */
+.prez-navigace { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .4rem; }
+.prez-navigace-cislo { font-size: .85rem; color: #4D5A63; font-variant-numeric: tabular-nums; }
+.prez-sipka { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.2rem; padding: .2rem .7rem; font-size: .9rem; border: 1px solid #c8c8c8; border-radius: .25rem; background: #fff; color: inherit; cursor: pointer; }
+.prez-sipka:hover:not(:disabled) { background: #f1f3f5; }
+.prez-sipka:disabled { opacity: .4; cursor: default; }
+.prez-sipka svg { width: .85rem; height: .85rem; }
 .prez-obraz img { display: block; width: 100%; height: auto; border: 1px solid #c8c8c8; border-radius: .25rem; background: #f9f9f7; }
 .prez-poznamky { min-width: 0; margin-top: .8rem; }
 .prez-poznamky > ul { padding-left: 1.2rem; }
@@ -464,8 +462,8 @@ p:has(> math[display="block"]) { max-width: 100%; overflow-x: auto; overflow-y: 
 .prez-stav .prez-pokracovat { margin-left: .4rem; min-height: 2.2rem; }
 .prehravac.viz:is(:fullscreen, :-webkit-full-screen) > .prez-snimek > section { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
 /* Na celé obrazovce využije snímek šířku i výšku okna: šířka obsahu je nejvýš taková, aby snímek
-   (7/11 šířky, poměr 16 : 9) se zhruba 15rem ovládání a nadpisu nad ním vešel na výšku. */
-.prehravac.viz:is(:fullscreen, :-webkit-full-screen) { padding-inline: max(1.5rem, calc((100vw - (100vh - 15rem) * 2.7937 - 1.25rem) / 2)); }
+   (7/11 šířky, poměr 16 : 9) se zhruba 21,5rem ovládání, nadpisu, pruhu se šipkami a okrajů vešel na výšku. */
+.prehravac.viz:is(:fullscreen, :-webkit-full-screen) { padding-inline: max(1.5rem, calc((100vw - (100vh - 21.5rem) * 2.7937 - 1.25rem) / 2)); }
 /* Snímek vedle poznámek jen tehdy, když je přehrávač dost široký; jinak snímek nad poznámkami. */
 @container (max-width: 880px) {
   .prez-aktivni > .prez-snimek > section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

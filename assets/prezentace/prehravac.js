@@ -286,18 +286,25 @@
     bPlay.addEventListener('click', () => (audio.paused ? prehraj() : audio.pause()));
     bPrev.addEventListener('click', () => krok(-1));
     bNext.addEventListener('click', () => krok(1));
-    // Šipky přímo na snímku (hlavně pro procvičování a prohlížení bez zvuku). Stejně jako tlačítka
-    // nahoře posunou nahrávku na výklad cílového snímku a nemění, zda hraje; snímek procvičování
-    // nahrávku pozastaví, protože k němu výklad není.
+    // Pruh se šipkami pod snímkem (hlavně pro procvičování a prohlížení bez zvuku); snímek
+    // nezakrývá. Stejně jako tlačítka nahoře posune nahrávku na výklad cílového snímku a nemění,
+    // zda hraje; snímek procvičování nahrávku pozastaví, protože k němu výklad není.
+    const posledni = info[info.length - 1].cislo;
     for (const s of info) {
       const obraz = s.el.querySelector('.prez-obraz');
       if (!obraz) continue;
-      for (const [d, ikona, popis] of [[-1, IKONY.vlevo, 'Předchozí snímek'], [1, IKONY.vpravo, 'Další snímek']]) {
-        if (!info[s.i + d]) continue;
-        const b = tlacitko(ikona, popis, `prez-sipka prez-sipka-${d < 0 ? 'vlevo' : 'vpravo'}`);
-        b.addEventListener('click', () => krok(d));
-        obraz.append(b);
-      }
+      const pruh = el('div', { class: 'prez-navigace' });
+      const sipka = (d, ikona, text, popis) => {
+        const b = el('button', { type: 'button', class: `prez-sipka prez-sipka-${d < 0 ? 'vlevo' : 'vpravo'}`, 'aria-label': popis });
+        b.innerHTML = d < 0 ? `${ikona}<span>${text}</span>` : `<span>${text}</span>${ikona}`;
+        if (info[s.i + d]) b.addEventListener('click', () => krok(d));
+        else b.disabled = true;
+        return b;
+      };
+      pruh.append(sipka(-1, IKONY.vlevo, 'Předchozí', 'Předchozí snímek'),
+        el('span', { class: 'prez-navigace-cislo' }, `Snímek ${s.cislo} z ${posledni}`),
+        sipka(1, IKONY.vpravo, 'Další', 'Další snímek'));
+      obraz.append(pruh);
     }
     bBack.addEventListener('click', () => posun(-10));
     bFwd.addEventListener('click', () => posun(10));
