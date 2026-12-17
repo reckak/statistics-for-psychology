@@ -1,127 +1,142 @@
 # Scénář k prezentaci kapitoly 9
 
-Připraveno 2026-11-24. Pro syntézu použijte pouze
-[mluvený text v UTF-8](kapitola_09_podily_a_kategorialni_data_scenar.txt).
-Tento dokument ani [manifest](kapitola_09_podily_a_kategorialni_data_scenar_manifest.json)
-se nepředčítají.
+Připraveno 2026-12-17 (předchozí verze z 2026-11-24 je v historii Gitu).
+Mluvený text je v souboru
+[kapitola_09_podily_a_kategorialni_data_scenar.txt](kapitola_09_podily_a_kategorialni_data_scenar.txt)
+(UTF-8, konce řádků LF, bez BOM). Tento dokument ani
+[manifest](kapitola_09_podily_a_kategorialni_data_scenar_manifest.json) se nepředčítají.
 
-Scénář doprovází **snímky 1–30** aktuální
-[prezentace](kapitola_09_podily_a_kategorialni_data.pptx), včetně titulku,
-obsahu, předělů a řešených příkladů. Vychází z podrobných
-[poznámek v DOCX](kapitola_09_poznamky.docx). Vynechává závěrečné
-procvičování na snímcích 31–38, otázky k zamyšlení a jejich odpovědi,
-organizační pokyny a bibliografické zápisy. Nezařazuje nepovinná
-rozšíření kapitoly.
+Scénář doprovází **snímky 1–30** [prezentace](kapitola_09_podily_a_kategorialni_data.pptx),
+včetně titulku, obsahu a pěti předělů (snímky 3, 6, 12, 20 a 26). Vychází
+z [podrobných poznámek](kapitola_09_poznamky.docx) a
+[kapitoly 9](../../quarto/kapitola_09.qmd). Vynechává závěrečné procvičování
+na snímcích 31–38 (úlohy 1–6 a práci v Excelu), otázky k zamyšlení
+a organizační pokyny. Nepovinná rozšíření kapitoly nevykládá; retrospektivní
+studii zmiňuje jen jednou větou u poměru šancí, stejně jako poznámky.
 
-Revidovaný text má **5 002 slov**. Při tempu 105–125 slov za minutu
-odpovídá přibližně **40–48 minutám** bez dalších pauz. Na výslovný pokyn
-autora byl pro tuto nahrávku zvolen Creative Claw, ElevenLabs v4 a český
-hlas Adam – Velvety and Conversational. Kvůli limitu 10 000 znaků na
-požadavek je syntéza rozdělena na snímky 1–8, 9–16, 17–23 a 24–30.
+Text má **5 172 slov**. Při tempu 105–125 slov za minutu vychází odhad na
+**41–49 minut** bez dalších pauz; předchozí scénář měl 5 002 slov. Syntéza
+nebyla spuštěna; hlas a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
-## Výsledná nahrávka hlasem Adam
+## Dosavadní nahrávky
 
-Místní soubor `kapitola_09_podily_a_kategorialni_data_Adam.mp3` trvá
-**43:03**. Čtyři úseky byly spojeny v pořadí bez prolínání a zakódovány
-do jednoho mono MP3 (44,1 kHz, 192 kb/s). Obsahuje 30 značek snímků
-odvozených z časování slov a naměřených délek úseků. Soubor je
-ignorovaný Gitem.
+Místní nahrávky hlasem Adam (43:03) a Judita (36:21) vznikly z předchozího
+scénáře se slovně ohlašovanými snímky. Novému scénáři ani aktualizované
+prezentaci neodpovídají a nebyly změněny. Manifest je uchovává beze ztráty
+v položkách `audio` a `alternate_audio` spolu s SHA-256 předchozího scénáře
+a jeho tehdejšími kontrolami (`previous_script`). Nová syntéza je na
+rozhodnutí autora.
 
-Dekódování proběhlo bez chyb. Délka odpovídá součtu úseků, časovaná slova
-služby odpovídají scénáři a přehrávací soubor obsahuje všech 30 značek.
-Technická kontrola nezjistila pauzy dlouhé alespoň tři sekundy pod
-hranicí −50 dB. Podrobnosti a otisk výsledného souboru jsou v manifestu.
-Nahrávka spotřebovala 673 kreditů Creative Claw.
+## Formát scénáře
 
-## Nahrávka hlasem Judita
+Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)):
 
-Stejný scénář snímků 1–30 byl na pokyn autora převeden také hlasem
-Judita v Creative Claw, modelem `speech/heygen-voice-1`, v češtině
-s rychlostí 1. Limit 5 000 znaků vyžadoval osm úseků na hranicích snímků.
-Po spojení bez prolínání vznikl soubor
-`kapitola_09_podily_a_kategorialni_data_Judita.mp3` o délce **36:21**
-s 30 značkami snímků. Syntéza spotřebovala 673 kreditů.
+- Každý snímek uvádí samostatný řádek `[Snímek N: titulek]`, který se
+  nevyslovuje. Titulek odpovídá titulku snímku v PPTX (zalomení řádku
+  v titulku snímku 10 je nahrazeno mezerou). Snímky se slovně neohlašují
+  a úvod nevysvětluje čísla snímků.
+- **Vstup pro syntézu** je scénář bez řádků se značkami (řádek značky se
+  vynechá i se svým koncem řádku). Manifest u každého snímku uvádí značku
+  (`marker`) a rozsah znaků `start_character`–`end_character` v tomto vstupu;
+  časy snímků vzniknou až z časování slov po syntéze.
+- Desetinná čísla se čtou po číslicích včetně nul, například
+  „nula​celá​nula​nula​devět​osm“, „deset​celých​jedna​nula“ nebo
+  „třicet​tři​celé​nula“. Tvary „desetin“, „setin“ a „tisícin“ se nepoužívají.
+- Slova jednoho čísla spojuje přímo ve scénáři nulová mezera U+200B
+  („dvou​set“, „sto​třicet​čtyři“, „sedmdesáti​dvou“); mezi číslem a dalším
+  slovem zůstává běžná mezera, „minus“ je samostatné slovo. Totéž platí pro
+  mluvené celky se spojovníkem („chí​kvadrát“, „pé​hodnota“, „zed​test“,
+  „á​pé​á“) a pravidlo sh/sch („s​hrnout“, „s​hoda“, „nes​hodné“,
+  „s​chopnosti“). Do vstupu se už nic nedoplňuje.
 
-Dekódování proběhlo bez chyb. Délka odpovídá součtu úseků a slova
-v časování služby pokrývají celý scénář. Nastavení, otisk souboru
-a výsledky kontrol jsou v manifestu. Zvuk se samostatně neposlouchal
-ani nepřepisoval.
+## Změny proti předchozímu scénáři
 
-## Podklady a obsahová kontrola
+- Oznámení „Snímek …“ a věta o postupu podle čísel snímků nahrazeny
+  značkami; úvod jen zmiňuje možnost pozastavit přehrávání.
+- Jména určená k anglické výslovnosti mají podle upřesnění R53
+  z 2026-12-01 původní pravopis jako ve scénářích kapitol 8 a 10: Wald,
+  Wilson, Newcomb, Fisher, McNemar, Howell, Field, Pearson a Danielsová
+  (dříve Valdův, Vilsonův, Ňúkomův, Fišerův, Meknemarův, Hauel, Fíld
+  a Denjelsová). Švédské příjmení Cramér zůstává přepsané jako
+  „Kramérovo“, aby počáteční C nezaznělo jako c.
+- Obsah sleduje aktualizovanou prezentaci: snímek 8 ověřuje meze Wilsonova
+  intervalu dosazením, vysvětluje hodnotu 1,96 a uvádí pokrytí 64 %
+  Waldova intervalu; snímek 10 uvádí vzdálenosti Newcombovy konstrukce;
+  snímek 16 je nový výklad jednoho podílu třemi způsoby (přesná *p*-hodnota
+  0,017, přibližná 0,0098, překlopení chvostů); snímek 19 počítá
+  standardizované reziduum seniorů dosazením; snímek 21 doplňuje
+  konzervativní vodítko a hrubost aproximace; snímek 24 převrácený poměr
+  rizik a poměr šancí v retrospektivní studii.
 
-Scénář vznikl společně s prezentací ze stejných zdrojových textů slidů
-a podrobných poznámek. Všech devět vložených obrázků bylo prohlédnuto ve
-vykreslených slidech: Waldův a Wilsonův interval, pokrytí intervalů,
-konstrukce Newcombova intervalu, volby pozic, chí-kvadrát rozdělení,
-překlopení chvostů *z* do chí-kvadrát, řádkové podíly, tabulky Fisherova
-testu a podíly ve studii Danielsové. Scénář u každého vysvětluje osy, barvy
-a to, čeho si má posluchač všimnout; tabulky nečte buňku po buňce.
+## Místa ke kontrole
 
-Výklad odpovídá [kapitole 9](../../quarto/kapitola_09.qmd), její
-[kartě](../../docs/kapitoly/09-podily-kategorialni-data.md),
-[terminologickému registru](../../docs/SLOVNIK.md) a konvencím R53, R68–R70,
-R74, R76, R81 a R82. Respektuje užší rozsah prezentace: vzorec Wilsonova
-intervalu, ruční výpočet Fisherova testu, Holmovu korekci, intervaly pro
-poměry, Simpsonův paradox ani Cohenovo kappa nevyučuje.
-
-Revize zpřesnila mluvený postup výpočtu intervalů a stupňů volnosti,
-interpretaci nezávislosti a srovnání skupin, vysvětlení Fisherova testu
-a simulace i zacházení s nulovými rozdíly ve znaménkovém testu.
-Otisky v manifestu odpovídají aktuálním souborům prezentace a poznámek.
-Názvy funkcí Excelu neuvádí a odkazuje na list sešitu kapitoly. U studie
-Danielsové říká „hodnocení vlastního vzhledu“ místo termínu
-sebeobjektivizace. Nejde o změnu prezentace ani o novou terminologickou konvenci.
+- **Délka.** Nejdelší úseky mají snímky 8 (345 slov), 16 (334 slov),
+  19 (300 slov) a 10 (273 slov). Kandidáti na zkrácení bez ztráty hlavní
+  linie: vysvětlení hodnoty 1,96 a hodnota pro π = 0,40 na snímku 8,
+  věta o kritických hodnotách 1,96² = 3,84 na snímku 16 a Pearsonovo
+  reziduum na snímku 19.
+- **Jména v původním pravopisu** nebyla ověřena poslechem; u ženského tvaru
+  Danielsová může hlas měkce vyslovit „ni“.
+- **Desetinná čísla ve větách s předložkou** zůstávají v základním tvaru
+  („od nula​celá​tři​nula do nula​celá​sedm​nula“, „činil šest​celých​osm
+  procenta“), jak je obvyklé při čtení po číslicích.
+- **Snímek 16** popisuje tři vodorovné osy levého grafu a barvy chvostů
+  podle vykresleného snímku; hodnoty 0,0139, 0,0032 a 0,017 čte stejně
+  jako poznámky.
 
 ## Číselná kontrola
 
-Všechny hodnoty prezentace a poznámek, ze kterých scénář vychází, byly
-nezávisle přepočítány v základním R 4.5.1 (pracovní skript `check.R`
-v ignorované složce `tmp/chapter09-presentation/`): 48 skupin kontrol
-včetně cvičení, žádný zjištěný rozdíl. Hodnoty ve scénáři zachovávají
-přesnost slidů. Desktopový Excel se pro scénář nespouštěl.
+Hodnoty ve výkladu byly dne 2026-12-17 nezávisle přepočteny v Pythonu se
+SciPy přímo ve skriptu, který scénář sestavuje (`tmp/k09/build_scenar.py`
+v ignorované složce): 70 kontrol bez rozdílu. Patří k nim Waldův
+a Wilsonův interval a ověření jeho mezí, skórový test, pokrytí 64 %,
+přesný binomický test (0,0139; 0,0032; 0,017), normální a chí-kvadrát
+aproximace (1,94; 2,58; 6,667; 0,0098), Newcombova konstrukce, test se
+společným podílem, test dobré shody, tabulka stresu, rezidua tabulky
+zvládání včetně jmenovatele 2,967 ze zaokrouhlených činitelů, příklad
+letního času, Fisherův test, míry ve studii Danielsové, McNemarův
+a znaménkový test. Simulovaná *p*-hodnota 6,8 % a aspirinová procenta jsou
+převzaty z kapitoly a výkladového sešitu.
 
 ## Slovník výslovnosti
 
 | Odborný zápis | Zápis pro syntézu | Původ a stav |
 |---|---|---|
-| kvantil | kvantyl | Závazný požadavek autora podle R53; použit v celém textu. |
-| statistika, statisticky | statystyka, statystycky a tvary | Tvrdé ti podle R53; textově ověřeno. |
+| kvantil | kvantyl | Závazný požadavek autora podle TEXT2SPEECH.md. |
+| statistika | statystyka a tvary | Tvrdé ti podle R53. |
 | studie | studyje, studyji | Tvrdé di; návaznost na předchozí scénáře. |
-| standardizované | standardyzované | Tvrdé di; textově ověřeno. |
-| alternativní | alternatyvní | Tvrdé ti; návaznost na předchozí scénáře. |
-| kritická | kritycká a tvary | Tvrdé ti. |
-| homogenita | homogenyta a tvary | Tvrdé ni; jazykové posouzení. |
-| senioři | senyjoři, senyjorů | Tvrdé ni a přechod mezi samohláskami; jazykové posouzení. |
-| Waldův, Wilsonův | Valdův, Vilsonův a tvary | Český výslovnostní přepis příjmení; bez poslechového ověření. |
-| Newcombův | Ňúkomův a tvary | Výslovnostní přepis příjmení; bez poslechového ověření, **nejistý**. |
-| Fisherův | Fišerův a tvary | Český výslovnostní přepis příjmení; bez poslechového ověření. |
-| McNemarův | Meknemarův a tvary | Výslovnostní přepis příjmení; bez poslechového ověření. |
-| Cramérovo V | Kramérovo vé | Přepis příjmení a názvu písmene; bez poslechového ověření. |
-| Howell, Field | Hauel, Fíld a tvary | Hauel podle předchozích scénářů; Fíld nově; bez poslechového ověření. |
-| Danielsová | Denjelsová a tvary | Výslovnostní přepis příjmení; bez poslechového ověření, **nejistý**. |
-| p-hodnota, z-test, t-test | pé-hodnota, zed-test, té-test | Mluvené názvy se spojovníky podle R53. |
-| p, π, π₀, z, n, N, f, e, q, V, φ, χ² | pé, pí, pí nula, zed, en, velké en, ef, é, kvé, vé, fí, chí-kvadrát | Názvy písmen a mluvené značky. |
+| standardizovaný | standardyzovaný a tvary | Tvrdé di. |
+| alternativní, konzervativní, relativně, retrospektivní | alternatyvní, konzervatyvní, relatyvně, retrospektyvní | Tvrdé ti v přejatých slovech. |
+| kritická, teoreticky | kritycká, teoretycky a tvary | Tvrdé ti. |
+| homogenita | homogenyta a tvary | Tvrdé ni. |
+| senioři | senyjoři, senyjory a tvary | Tvrdé ni a přechod mezi samohláskami. |
+| Wald, Wilson, Newcomb, Fisher, McNemar, Howell, Field, Pearson, Danielsová | původní pravopis s českými koncovkami | Upřesnění R53 z 2026-12-01; bez poslechového ověření. |
+| Cramérovo V | Kramérovo vé | Český přepis švédského příjmení; bez poslechového ověření. |
+| chí-kvadrát, p-hodnota, z-test, t-test | chí​kvadrát, pé​hodnota, zed​test, té​test | Spojovník nahrazen U+200B. |
+| p, π, π₀, z, N, f, e, q, V, φ | pé, pí, pí s indexem nula, zed, velké en, ef, é, kvé, vé, fí | Mluvené názvy písmen. |
 | indexy j+ a +l | „s indexem jé plus“, „s indexem plus el“ | Mluvené indexy. |
-| APA | á-pé-á | Návaznost na předchozí scénáře. |
+| APA | á​pé​á | Návaznost na předchozí scénáře. |
+| shrnout, shoda, neshodný, schopnost | s​hrnout, s​hoda, nes​hodný, s​chopnost | Pravidlo sh/sch. |
 
 Zbývající výskyty di/ti/ni a dí/tí/ní byly posouzeny v kontextu. Ponechány
-jsou české měkké skupiny, například ve slovech rozdíl, podíl, tisícin, lidi,
-děti, hladině, nikoli a jejich tvarech, a měkké koncovky slov kontrolní,
-pilotní, sociální, referenční, exaktní, absolutní a kategoriální. Nejde
-o plošnou náhradu skupin písmen. Výpis ponechaných slov je v manifestu.
+jsou české měkké skupiny a koncovky, například ve slovech rozdíl, podíl,
+deseti, lidi, děti, nic, mladí, kontrolní, pilotní, normální, exaktní,
+sociální a kategoriální. Výpis ponechaných slov je v manifestu.
 
 ## Kontroly textu
 
-Ověřeno všech 30 oznámení snímků právě jednou a ve správném pořadí.
-Text neobsahuje číslice, nezpracované matematické značky, URL, markdown,
-režijní značky ani původní rizikové podoby vyžadující přepis; konce řádků
-jsou LF (`.gitattributes`). Čísla, procenta, indexy a operace jsou zapsány
-mluveně. Manifest uchovává SHA-256 scénáře a podkladů, přiřazení úseků ke
-snímkům a slovník.
+Ověřeno všech 30 značek právě jednou, ve správném pořadí a se shodným
+titulkem jako v PPTX; za značkou nenásleduje prázdný řádek a mezi snímky
+je právě jeden. Vstup pro syntézu neobsahuje značky, číslice, matematické
+značky, řecká písmena, spojovníky mimo „-li“, URL, zkratky psané verzálkami,
+samostatná písmena, tvary desetin/setin/tisícin, běžné mezery uvnitř
+víceslovných čísel ani původní rizikové podoby (kvantil, statisti…, studie,
+senior…, dřívější přepisy jmen). Nulové mezery (492) byly ověřeny kódem
+znaku; všechny stojí mezi písmeny a text neobsahuje doslovný řetězec
+`\u200b`.
 
 ## Omezení
 
-Textová kontrola ověřila znění předané syntéze i text časovaných slov
-vrácený službou. Poslech a nezávislý přepis audia neproběhly.
-Výslovnost včetně přepisů příjmení Newcombe a Danielsová zůstává
-neověřená.
+Kontrola je pouze textová: syntéza ani poslech neproběhly. Výslovnost jmen
+v původním pravopisu a přepisu Kramérovo zůstává neověřená. Časy snímků
+vzniknou až z časování slov po syntéze.
