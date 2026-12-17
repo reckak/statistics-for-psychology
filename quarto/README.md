@@ -9,6 +9,81 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-05-2026-12-17"></a>
+
+## 2026-12-17 — Prezentace ke kapitole 5: grafy podle R98, dvě podoby poznámek, sešit a scénář
+
+Na pokyn autora sladěny studentské materiály k prezentaci kapitoly 5 s aktuálním zněním kapitoly
+a s pravidly [PREZENTACE.md](../docs/PREZENTACE.md), [TEXT2SPEECH.md](../docs/TEXT2SPEECH.md),
+[R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni) a
+[R98](../docs/rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu). Výjimečně, na pokyn autora
+z 2026-12-17, probíhala práce ve vlastní větvi `codex/presentations-05` místo `codex/presentations`,
+aby mohly souběžně vznikat prezentace dalších kapitol. Kapitola, slovník, osnova ani
+`data/kapitola_05.xlsx` se neměnily; syntéza řeči ani nasazení na web neproběhly. Přehled je
+v [kartě kapitoly](../docs/kapitoly/05-pravdepodobnost.md#prezentace-05).
+
+- **Prezentace (43 slidů, počet beze změny):** obsah a pořadí odpovídají kapitole včetně změn po
+  2026-11-17 (formulace podle R76, odkaz na pravidlo pěti u normální aproximace). Všech 13 grafů
+  překreslil nový skript `scripts/kapitola_05-prezentace-grafy.R` z `scripts/kapitola_05.R` ve fyzické
+  velikosti slidu s větším písmem a matematickým písmem
+  ([R89](../docs/rozhodnuti/spolecne-konvence.md#r89-matematicke-pismo-grafu)); na slidech jsou
+  zvětšené, poznámky pod grafy posunuty (6, 8, 14, 17, 21, 23), textová pole slidu 28 zúžena.
+  Úpravy grafů: zvýrazněná kartička a legenda (8), popisky větví stromu nad listy (21), jev
+  *A* = {*X* = 1} v diagramu (25), popisek „záporný počet není možný“ (34); alternativní texty
+  slidů 23, 25 a 34 doplněny. Kurziva symbolů doplněna v titulku slidu 15, v textech slidů 9, 12
+  a 29 a v tabulkách slidů 5, 15 a 29; 13 rovnic OMML se skutečnými indexy beze změny. Slide 18
+  podle R76 („V jiném výběru by podíly vyšly trochu jinak“), u úloh „4 minuty“ a „3 minuty“,
+  slide 43 „pravda–nepravda“ podle sešitu. Jazyk kontroly pravopisu byl již ve všech bězích, tabulkách,
+  poznámkách i předlohách čeština (ověřeno, změna nebyla potřeba). PDF vedle PPTX obnoveno.
+- **Počet obsahových slidů 27** (4–6, 8–12, 14–18, 20–23, 25–31, 33–35) přesahuje orientačních
+  15–20. Slidy nebyly přidány ani odebrány; kandidáti na zkrácení: sloučit 11 s 10 (společná
+  a marginální pravděpodobnost), přesunout 18 do poznámek k 17, 34 do 33 a 26 do 25, případně
+  přesunout konjunkční klam (12) do procvičování.
+- **Poznámky:** úplné poznámky v PPTX převedeny na žádost autora na dvě podoby podle
+  [R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky) a
+  [R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu): heslovité v PPTX
+  (výsledky a klíčový argument u úloh, výsledky listů sešitu u slidu 43) a podrobné v DOCX ve formátu
+  kapitol 1, 3 a 10 (nadpisy „Slide N: titulek“, odrážky, `Otázka k zamyšlení:` s otázkou kurzivou,
+  anglické ekvivalenty kurzivou, kurziva symbolů). V DOCX opraveny formulace podle R76 („četnosti
+  jednotlivých kombinací“, „vychází“), doplněna mírnější hranice pět s odkazem na testy s četnostmi,
+  odpověď u slidu 1 a u slidu 42 d) vysvětlení bez odkazu na příklad, který prezentace nemá.
+- **Sešit:** `kapitola_05_pravdepodobnost_cviceni.xlsx` sestavuje nový generátor
+  `scripts/kapitola_05-prezentace-cviceni.py` (Python s pywin32, vlastní skrytá instance Excelu,
+  rovnice OMML vkládané do balíčku) v rozvržení sešitů kapitol 2, 3, 9 a 10: `Prehled` a pět listů
+  se stejnými úlohami jako dříve (U1_tabulka, U2_screening, U3_tipovani, U4_test_20, U5_aproximace),
+  zadání s potřebnými vztahy (17 rovnic s alternativním textem), žlutá pracovní oblast se stejně
+  číslovanými řádky jako řešení po krocích, žluté pracovní tabulky binomického rozdělení, zelené
+  kontroly funkcemi Excelu a „Postup a interpretace“; U3 má graf rozdělení. Ponechané odchylky
+  dané obsahem: pomocné tabulky binomického rozdělení stojí vpravo od řešení (U3–U5), U2 má dva
+  sloupce vstupů a výsledků (původní a zlepšený test).
+- **Scénář:** převeden podle R97 do tvaru scénářů kapitol 1 a 3 (značka `[Snímek N: titulek]`
+  bez prázdného řádku, mezi snímky jeden prázdný řádek, jen výkladové snímky 1–35, 5 310 slov,
+  odhad 42–51 minut). Desetinná čísla po číslicích včetně koncových nul podle snímků, zlomky
+  (čtvrtiny, šestnáctiny) ponechány, slova jednoho čísla a přepisy spojené U+200B. Tvrdé di/ti/ni
+  sjednoceny se scénáři kapitol 1, 3 a 6 (dyskrétní, relatyvní, pozityvní, predyktyvní)
+  a „tip“ a „screening“ jako typ a skrínyng podle kapitoly 6, kvantyl. Obsah sladěn
+  s grafy a poznámkami (snímky 8, 25, 29, 33). Manifest má klíče scénáře kapitoly 3; údaje
+  `audio_generation` přesunuty beze ztráty pod `audio` spolu s ostatními klíči a SHA-256 předchozího
+  scénáře a poznámkou, že nahrávka k novému scénáři neodpovídá. Společný vzor scénářů
+  v `.gitattributes` už byl v `main`; `git ls-files --eol` ukazuje `i/lf` a `attr/text eol=lf`.
+- **Kontroly:** všech 43 slidů vykresleno PowerPointem do `tmp/`, změněné slidy porovnány
+  s původní prezentací. DOCX otevřen ve Wordu: 43 nadpisů shodných s titulky slidů (kontrolováno
+  i skriptem), 195 odrážek, žádný jiný odstavec, 18 stran, žádný osiřelý nadpis, celý text česky.
+  Sešit ověřen během `--check` v desktopovém Excelu (`CalculateFullRebuild`): 0 chyb vzorců, 22
+  kontrol „ano“, 17 rovnic, graf, 279 žlutých buněk prázdných, 367 hodnot shodných s nezávislým
+  výpočtem v Pythonu; listy prohlédnuty v PDF exportu. Čísla scénáře přepočtena v Pythonu bez
+  rozdílu; textová kontrola bez číslic, značek, zkratek, řeckých písmen, tvarů „desetin/setin/tisícin“
+  a vyslovených čísel snímků, nulové mezery ověřeny kódem znaku. Kontrola odkazů
+  `check-doc-maps.cjs` bez chyb.
+- **Nálezy k učebnici:** při porovnání prezentace s kapitolou se neobjevil věcný rozpor; kapitola
+  nebyla měněna.
+- **Omezení:** sešit sestavil pomocný agent, jehož běh skončil před závěrečnou zprávou; generátor
+  byl poté přečten a sešit znovu ověřen během `--check`, sestavení znovu spuštěno nebylo. Sešit nebyl
+  procházen interaktivně v okně Excelu. Scénář nebyl syntetizován ani poslechnut; přepisy skrínyng,
+  typ, senzityvita, predyktyvní, dyagram, kontyngenční, manypulujeme, studyju a
+  binom​tečka​dyst​tečka​rejndž jsou k posouzení. Pomocné sestavovací skripty prezentace, poznámek
+  a scénáře zůstaly v ignorovaném `tmp/chapter05-presentation/`.
+
 <a id="prezentace-02-2026-12-17"></a>
 
 ## 2026-12-17 — Prezentace ke kapitole 2: soulad s kapitolou, jeden sešit cvičení a scénář
