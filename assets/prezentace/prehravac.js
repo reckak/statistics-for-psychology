@@ -40,6 +40,8 @@
     next: ikona('M11 2.5h2v11h-2zM2 2.5v11L10 8z'),
     back: ikona('M8 3V1L4 4l4 3V5a4 4 0 1 1-4 4H2a6 6 0 1 0 6-6z'),
     fwd: ikona('M8 3V1l4 3-4 3V5a4 4 0 1 0 4 4h2a6 6 0 1 1-6-6z'),
+    vlevo: ikona('M10.5 1.5 12 3 7 8l5 5-1.5 1.5L4 8z'),
+    vpravo: ikona('M5.5 1.5 4 3l5 5-5 5 1.5 1.5L12 8z'),
   };
 
   function init(root) {
@@ -284,6 +286,19 @@
     bPlay.addEventListener('click', () => (audio.paused ? prehraj() : audio.pause()));
     bPrev.addEventListener('click', () => krok(-1));
     bNext.addEventListener('click', () => krok(1));
+    // Šipky přímo na snímku (hlavně pro procvičování a prohlížení bez zvuku). Stejně jako tlačítka
+    // nahoře posunou nahrávku na výklad cílového snímku a nemění, zda hraje; snímek procvičování
+    // nahrávku pozastaví, protože k němu výklad není.
+    for (const s of info) {
+      const obraz = s.el.querySelector('.prez-obraz');
+      if (!obraz) continue;
+      for (const [d, ikona, popis] of [[-1, IKONY.vlevo, 'Předchozí snímek'], [1, IKONY.vpravo, 'Další snímek']]) {
+        if (!info[s.i + d]) continue;
+        const b = tlacitko(ikona, popis, `prez-sipka prez-sipka-${d < 0 ? 'vlevo' : 'vpravo'}`);
+        b.addEventListener('click', () => krok(d));
+        obraz.append(b);
+      }
+    }
     bBack.addEventListener('click', () => posun(-10));
     bFwd.addEventListener('click', () => posun(10));
     osnova.addEventListener('change', () => jdiNa(info[Number(osnova.value)]));
