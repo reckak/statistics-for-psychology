@@ -7,10 +7,12 @@ const {root, name, source, web, posix, read, hash, files, run, quarto, pandoc,
   parseSource, nodes, attr, text, str, para, link, documents, skillName, claudeSkill, withoutImages, textSkill, geminiSkill,
   figureRegister, figuresLine, inlineMd, imageLine, pngName, geminiRenames, geminiNames, figureDataChapters, hasData, registerPath, registerRanges, registerDataStarts} = c;
 const {bookChapters, cardFor, createPlan} = require('./tutor/plans.cjs');
+const {zipDirectory} = require('./tutor/archive.cjs');
+const {buildSubmission} = require('./tutor/submission.cjs');
 const args = process.argv.slice(2);
 const option = flag => args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined;
 for (const arg of args.filter(x => x.startsWith('--'))) {
-  assert(['--quarto', '--rscript', '--skip-figures'].includes(arg), `Unknown option: ${arg}`);
+  assert(['--quarto', '--rscript', '--skip-figures', '--dry-run'].includes(arg), `Unknown option: ${arg}`);
 }
 const q = quarto(option('--quarto'));
 const book = bookChapters(q);
@@ -23,7 +25,8 @@ assert.match(version, /^\d+\.\d+\.\d+$/);
 assert(manifest.extensions['com.openai'].interface.shortDescription.length <= 30);
 const workRoot = path.join(root, 'tmp');
 fs.mkdirSync(workRoot, {recursive: true});
-const work = fs.mkdtempSync(path.join(workRoot, 'tutor-export-'));
+const dryRun = args.includes('--dry-run');
+const work = fs.mkdtempSync(path.join(workRoot, dryRun ? 'tutor-test-' : 'tutor-export-'));
 const stage = path.join(work, name);
 fs.cpSync(source, stage, {recursive: true});
 const refs = path.join(stage, 'skills/statistika-tutor/references');
@@ -56,7 +59,7 @@ const inputPaths = [...new Set([...documents.map(d => d.source), ...book.map(d =
   ...bundled.map(d => `scripts/${d.id}.R`),
   'references.bib', 'styles/apa.csl', 'LICENSE-TEXT.md',
   'LICENSE', 'scripts/export-tutor.cjs', 'scripts/check-tutor.cjs', 'scripts/tutor/common.cjs', 'scripts/tutor/prepare.lua', 'scripts/tutor/plans.cjs',
-  'scripts/tutor/svg-to-png.cjs', 'scripts/tutor/figure-data.R',
+  'scripts/tutor/archive.cjs', 'scripts/tutor/submission.cjs', 'scripts/tutor/svg-to-png.cjs', 'scripts/tutor/figure-data.R',
   ...files(source).map(f => posix(path.relative(root, f)))])];
 const inputs = Object.fromEntries(inputPaths.map(f => [f, hash(path.join(root, f))]));
 const sourceDirty = run('git', ['status', '--porcelain', '--', ...inputPaths]).trim() !== '';
@@ -445,23 +448,6 @@ const validation = JSON.parse(run(process.execPath, ['scripts/check-tutor.cjs', 
 console.log(JSON.stringify(validation));
 for (const [file, digest] of Object.entries(inputs)) assert.equal(hash(path.join(root, file)), digest, `Input changed during export: ${file}`);
 
-const psQuote = s => `'${s.replace(/'/g, "''")}'`;
-const inventoryOf = base => files(base).map(f => ({path: posix(path.relative(base, f)), bytes: fs.statSync(f).size, sha256: hash(f)}));
-function zipDirectory(base, zipPath) {
-  const inventory = inventoryOf(base);
-  // Windows PowerShell's older .NET writes backslashes with CreateFromDirectory.
-  // Explicit POSIX entry names make the same archive portable to cloud clients.
-  const createZip = `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem; $base=${psQuote(base)}; $zip=[IO.Compression.ZipFile]::Open(${psQuote(zipPath)}, [IO.Compression.ZipArchiveMode]::Create); try { foreach($file in Get-ChildItem -LiteralPath $base -File -Recurse -Force) { $relative=$file.FullName.Substring($base.Length+1).Replace([char]92,[char]47); [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $relative, [IO.Compression.CompressionLevel]::Optimal) | Out-Null } } finally { $zip.Dispose() }`;
-  run('powershell.exe', ['-NoProfile', '-Command', createZip]);
-  // Read every archive member independently with .NET, including hidden compatibility files.
-  const checkZip = `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip=[IO.Compression.ZipFile]::OpenRead(${psQuote(zipPath)}); try { $rows=@(foreach($entry in $zip.Entries) { $stream=$entry.Open(); try { $sha=[Security.Cryptography.SHA256]::Create(); $digest=([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant(); [pscustomobject]@{path=$entry.FullName; bytes=$entry.Length; sha256=$digest} } finally { $stream.Dispose() } }); ConvertTo-Json -InputObject $rows -Compress } finally { $zip.Dispose() }`;
-  const archiveMembers = JSON.parse(run('powershell.exe', ['-NoProfile', '-Command', checkZip]));
-  archiveMembers.sort((a, b) => a.path.localeCompare(b.path));
-  inventory.sort((a, b) => a.path.localeCompare(b.path));
-  assert.equal(archiveMembers.length, inventory.length, `Archive member count: ${zipPath}`);
-  for (let i = 0; i < inventory.length; i++) assert.deepEqual(archiveMembers[i], inventory[i], `Archive member ${inventory[i].path}`);
-  return inventory;
-}
 // Student-facing names follow the pattern statistika-tutor-<platform>-<version>.zip;
 // the plugin name inside the manifests stays unchanged.
 const chatgptArchiveName = `${skillName}-chatGPT-${version}.zip`;
@@ -485,9 +471,10 @@ const report = {version, source_revision: sourceRevision, source_dirty: sourceDi
   images: assetFiles.size, citations: citedKeys.length, validation, archive_sha256: hash(stageArchive), chatgpt_directory: chatgptDir,
   claude: {skill_directory: claudeDir, files: claudeInventory, archive_sha256: hash(claudeStageArchive)},
   gemini: {skill_directory: geminiDir, files: geminiInventory, figures: figures.length, archive_sha256: hash(geminiStageArchive)}};
+const output = path.join(dryRun ? work : root, 'ai-tutor');
+report.submission = buildSubmission(report, work, output);
 fs.writeFileSync(path.join(work, 'inventory.json'), JSON.stringify(report, null, 2) + '\n');
 // Finished packages live in ai-tutor/<platform>/; the shared report sits in ai-tutor/.
-const output = path.join(root, 'ai-tutor');
 const target = platform => {
   const dir = path.join(output, platform);
   fs.mkdirSync(dir, {recursive: true});
@@ -503,11 +490,11 @@ report.claude.archive = claudeArchive;
 report.gemini.archive = geminiArchive;
 fs.writeFileSync(path.join(output, 'overeni.json'), JSON.stringify({...report, archive}, null, 2) + '\n');
 // Only after success: earlier work folders are superseded; overeni.json points to this one.
-for (const entry of fs.readdirSync(workRoot, {withFileTypes: true})) {
+if (!dryRun) for (const entry of fs.readdirSync(workRoot, {withFileTypes: true})) {
   if (entry.isDirectory() && entry.name.startsWith('tutor-export-') && entry.name !== path.basename(work)) {
     fs.rmSync(path.join(workRoot, entry.name), {recursive: true, force: true});
   }
 }
-console.log(JSON.stringify({archive, claudeArchive, geminiArchive, geminiFiles: geminiInventory.length, figures: figures.length,
+console.log(JSON.stringify({archive, submission: report.submission.archive, claudeArchive, geminiArchive, geminiFiles: geminiInventory.length, figures: figures.length,
   package: stage, version, chapters: report.chapters,
   overviews: report.overview_entries, images: report.images, citations: report.citations}, null, 2));

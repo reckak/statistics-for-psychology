@@ -1,0 +1,18 @@
+body {
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 5vw, 3rem) 3rem;
+  max-width: 43rem;
+  color: #223744;
+  background: white;
+  font: 1.08rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: #116372; text-underline-offset: .15em; }
+nav, footer { font-size: .95rem; padding-block: .9rem; }
+nav { border-bottom: 1px solid #c8d8dc; }
+footer { border-top: 1px solid #c8d8dc; margin-top: 2rem; }
+h1, h2 { color: #1b4b57; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); margin: .25rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 1.75rem 0 .5rem; }
+p { margin: .5rem 0 1rem; }
+header p { color: #3f6269; margin: 1.75rem 0 .5rem; font-weight: 600; }
