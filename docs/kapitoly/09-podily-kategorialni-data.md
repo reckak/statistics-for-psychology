@@ -221,21 +221,25 @@ Cohenovo w a slovní pásma, testy trendu, pořadové testy (Wilcoxonův test).
 
 ### Prezentace a doprovodný scénář
 
-Prezentace ke kapitole (2026-11-24) je v [presentations/kapitola_09/](../../presentations/kapitola_09/):
+Prezentace ke kapitole (2026-11-24, aktualizace 2026-12-17) je v [presentations/kapitola_09/](../../presentations/kapitola_09/):
 jedna výuka, 23 obsahových slidů v pěti oddílech, šest úloh bez Excelu a doprovodný sešit s pěti listy.
-Vykládá povinnou část; Wilsonův a Newcombův interval bez vzorce a odvození, Fisherův test a simulovanou
-*p*-hodnotu jako princip, nepovinná rozšíření vynechává. Úlohy a data sešitu jsou nová modelová, nejsou
-součástí kapitoly ani `data/kapitola_09.xlsx`. Druhý sešit
+Vykládá povinnou část; Wilsonův a Newcombův interval bez vzorce a odvození (meze Wilsonova intervalu
+ověřuje dosazením), jeden podíl třemi způsoby (přesný binomický test, normální a chí-kvadrát aproximace),
+standardizované reziduum s dosazením, Fisherův test a simulovanou *p*-hodnotu jako princip; nepovinná
+rozšíření vynechává, retrospektivní studii zmiňují jen poznámky k poměru šancí. Úlohy a data sešitu
+jsou nová modelová, nejsou součástí kapitoly ani `data/kapitola_09.xlsx`. Druhý sešit
 [s daty a výpočty z výkladu](../../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_vyklad.xlsx)
 má list pro každou studii ze slidů 3–30. Jeho data se shodují s výkladem kapitoly a s `data/kapitola_09.xlsx`;
 obsahuje hotové výpočty po krocích se sloupcem „Na slidu“, bez pracovní oblasti
 ([historie](../../quarto/README.md#sesit-kapitoly-9-vyklad)). Na výslovnou žádost autora připraven také
 [scénář pro syntézu řeči](../../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar.txt)
-ke snímkům 1–30 s [průvodním dokumentem](../../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_podklady.md)
-a [manifestem](../../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_manifest.json); nahrávka nevznikla.
-Rozsah kapitoly se nemění; postup a kontroly jsou v [autorské historii](../../quarto/README.md#prezentace-kapitoly-9).
-Soulad tohoto doplnění s prezentací zkontrolován 2026-11-24; datum kontroly výkladu kapitoly výše se tím nemění.
-Pododdíl „Jeden podíl třemi způsoby“ z 2026-11-27 prezentace, její sešity ani scénář neobsahují.
+ke snímkům 1–30 ve formátu R97 s [průvodním dokumentem](../../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_podklady.md)
+a [manifestem](../../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_manifest.json);
+místní nahrávky patří k předchozí verzi scénáře.
+Rozsah kapitoly se nemění; postup a kontroly jsou v autorské historii
+([vytvoření](../../quarto/README.md#prezentace-kapitoly-9), [aktualizace](../../quarto/README.md#prezentace-kapitoly-09-2026-12-17)).
+Soulad prezentace, poznámek, sešitu výkladu a scénáře s kapitolou zkontrolován 2026-12-17; datum kontroly
+výkladu kapitoly výše se tím nemění.
 
 ## Vazby na podklady
 
