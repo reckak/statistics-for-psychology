@@ -593,7 +593,7 @@ Proč právě podíly ostatních řádků a sloupců? Součty řádků a sloupc�
 
 Ukažme výpočet na buňce senioři × řešení problému, kde je odchylka největší. Pozorovaná četnost je 10, očekávaná $55\times65/190=18{,}816$ a rozdíl $10-18{,}816=-8{,}816$. Mimo řádek seniorů je $1-55/190=135/190=0{,}711$ všech lidí (mladí a dospělí), mimo sloupec řešení problému $1-65/190=125/190=0{,}658$ (vyhýbání a sociální opora). Pearsonovo reziduum je $-8{,}816/\sqrt{18{,}816}=-8{,}816/4{,}338\approx-2{,}03$. Standardizované reziduum je
 
-$$\frac{-8{,}816}{\sqrt{18{,}816\times0{,}711\times0{,}658}}=\frac{-8{,}816}{2{,}967}\approx-2{,}97.$$
+$$\frac{-8{,}816}{\sqrt{18{,}816\times\dfrac{135}{190}\times\dfrac{125}{190}}}=\frac{-8{,}816}{2{,}966}\approx-2{,}97.$$
 
 Tabulka [-@tbl-k09-07] ukazuje všechny mezikroky pro každou buňku, podobně jako výstup statistických programů. Kromě četností, rozdílů a reziduí uvádí [řádkový podíl](#sec-radkove-podily) $f_{jl}/f_{j+}$ a **sloupcový podíl** (*column proportion*) $f_{jl}/f_{+l}$, tedy četnost buňky dělenou součtem jejího sloupce. Sloupcový podíl ukazuje, jak se lidé se stejnou strategií rozdělují mezi věkové skupiny.
 

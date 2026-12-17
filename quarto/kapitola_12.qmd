@@ -835,7 +835,7 @@ Hodnoty nejprve seřaďte. U kvartilu vyjde neceločíselná pozice, hodnotu pro
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
 Skupina s hudbou má po seřazení hodnoty 3, 5, 6, 8, 9, 13. Medián je $(6+8)/2=7$. 1. kvartil leží na pozici $1+5\times0{,}25=2{,}25$, tedy $5+0{,}25\times(6-5)=5{,}25$. 3. kvartil leží na pozici $4{,}75$, tedy $8+0{,}75\times(9-8)=8{,}75$. Mezikvartilové rozpětí je $8{,}75-5{,}25=3{,}5$ nápadu. Skupina bez hudby má seřazené hodnoty 7, 9, 10, 12, 13, 17: medián 11, kvartily 9,25 a 12,75 a mezikvartilové rozpětí opět 3,5 nápadu.
 
-Každá seřazená hodnota skupiny bez hudby je o 4 vyšší než odpovídající hodnota skupiny s hudbou. Skupina bez hudby proto vymyslela typicky o 4 nápady více, ale rozptýlenost prostředních hodnot je v obou skupinách stejná: posun všech hodnot mění polohu, ne variabilitu. Nevíme, jak byli studenti do skupin rozděleni, a proto rozdíl nemůžeme připsat hudbě.
+Každá seřazená hodnota skupiny bez hudby je o 4 vyšší než odpovídající hodnota skupiny s hudbou. Skupina bez hudby proto vymyslela typicky o 4 nápady více, ale variabilita prostředních hodnot je v obou skupinách stejná: posun všech hodnot mění polohu, ne variabilitu. Nevíme, jak byli studenti do skupin rozděleni, a proto rozdíl nemůžeme připsat hudbě.
 
 **Nesmí chybět:** mediány 7 a 11, kvartily 5,25 a 8,75 a 9,25 a 12,75, mezikvartilové rozpětí 3,5 v obou skupinách a závěr, že se skupiny liší polohou, ne variabilitou.
 

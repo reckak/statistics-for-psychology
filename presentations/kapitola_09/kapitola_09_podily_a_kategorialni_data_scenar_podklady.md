@@ -93,7 +93,7 @@ a Wilsonův interval a ověření jeho mezí, skórový test, pokrytí 64 %,
 přesný binomický test (0,0139; 0,0032; 0,017), normální a chí-kvadrát
 aproximace (1,94; 2,58; 6,667; 0,0098), Newcombova konstrukce, test se
 společným podílem, test dobré shody, tabulka stresu, rezidua tabulky
-zvládání včetně jmenovatele 2,967 ze zaokrouhlených činitelů, příklad
+zvládání včetně jmenovatele 2,966 (z přesných podílů), příklad
 letního času, Fisherův test, míry ve studii Danielsové, McNemarův
 a znaménkový test. Simulovaná *p*-hodnota 6,8 % a aspirinová procenta jsou
 převzaty z kapitoly a výkladového sešitu.

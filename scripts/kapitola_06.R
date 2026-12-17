@@ -8,7 +8,7 @@ ch6_num <- function(x,digits=3) formatC(x,format='f',digits=digits,decimal.mark=
 ch6_draw <- function(name,code,width=8,height=4.5) {
   svg(file.path(ch6_out,paste0(name,'.svg')),width=width,height=height,family='sans',bg='white')
   par(mar=c(4.5,4.5,2.6,.8),mgp=c(2.7,.7,0),las=1,col.axis=ch6_ink,col.lab=ch6_ink,fg=ch6_ink,cex=.9)
-  force(code); dev.off()
+  fl_minus_ticks(code); dev.off()
 }
 # Data and descriptions of the figures for the AI tutor (tmp/tutor-figures/kapitola_06/); see scripts/tutor/figure-data.R.
 source('scripts/tutor/figure-data.R',encoding='UTF-8')
@@ -221,7 +221,7 @@ ch6_draw('zvc-clv', {
   # Two heading strips keep the row titles clear of the panel titles.
   layout(matrix(c(1,1,1,1,2:5,6,6,6,6,7:10),4,byrow=TRUE),heights=c(.13,1,.13,1))
   ch6_strip <- function(label) { par(mar=c(0,0,0,0)); plot.new(); text(.5,.45,label,font=2,cex=1.25) }
-  ch6_strip('Průměry v sekundách: rozptýlenost klesá')
+  ch6_strip('Průměry v sekundách: variabilita klesá')
   par(mar=c(4.3,4.2,2.2,.5),mgp=c(2.5,.6,0),cex=.74)
   for(j in 1:4) ch6_hist(ch6_means[,j],1,c(0,90),paste0('*n* = ',ch6_sizes[j]),xlab='Průměr výběru (s)',ylim=c(0,.29))
   ch6_strip('Tytéž průměry po standardizaci: tvar se blíží normální křivce (přerušovaně)')
@@ -232,7 +232,7 @@ ch6_draw('zvc-clv', {
     curve(dnorm(x),from=-4,to=5,add=TRUE,lwd=1.8,lty=2,col=ch6_orange,n=300)
   }
 },width=10.4,height=6.6)
-ch6_fig('zvc-clv','simulace',note='Osm panelů ve dvou řadách po čtyřech (n = 2, 5, 30 a 100); v obrázku má každý panel titulek jen „n = …“. Nad horní řadou je nadpis „Průměry v sekundách: rozptýlenost klesá“, nad dolní „Tytéž průměry po standardizaci: tvar se blíží normální křivce (přerušovaně)“. Histogramy jsou modré; v dolní řadě je přes ně oranžová přerušovaná křivka normovaného normálního rozdělení.',panels=c(
+ch6_fig('zvc-clv','simulace',note='Osm panelů ve dvou řadách po čtyřech (n = 2, 5, 30 a 100); v obrázku má každý panel titulek jen „n = …“. Nad horní řadou je nadpis „Průměry v sekundách: variabilita klesá“, nad dolní „Tytéž průměry po standardizaci: tvar se blíží normální křivce (přerušovaně)“. Histogramy jsou modré; v dolní řadě je přes ně oranžová přerušovaná křivka normovaného normálního rozdělení.',panels=c(
   lapply(1:4,function(j) tf_panel(paste0('Průměry v sekundách: n = ',ch6_sizes[j]),'histogram','Průměr výběru (s)','Podíl výběrů',xlim=c(0,90),ylim=c(0,.29),
     series=list(tf_series('Průměry 10 000 výběrů',ch6_fig_bins(ch6_means[,j],1,c(0,90)),'histogram',digits=4)))),
   lapply(1:4,function(j) tf_panel(paste0('Po standardizaci: n = ',ch6_sizes[j]),'histogram','Standardizovaný průměr','Hustota',xlim=c(-4,5),ylim=c(0,.52),

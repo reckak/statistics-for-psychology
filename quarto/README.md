@@ -9,6 +9,49 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="opravy-nalezu-prezentaci-2026-12-17"></a>
+
+## 2026-12-17 — Opravy nálezů z aktualizace prezentací 1–9
+
+Na pokyn autora opraveny nálezy v učebnici, které relace prezentací kapitol 1–9 pojmenovaly bez úpravy
+kapitol (záznamy kapitol [4](#prezentace-04-2026-12-17), [6](#prezentace-kapitoly-06), [8](#prezentace-kapitoly-08) a [9](#prezentace-kapitoly-09-2026-12-17)
+níže). Práce proběhla ve větvi `codex/cross-chapter`.
+
+- **„Rozdělení“ a „variabilita“ ([R76](../docs/rozhodnuti/spolecne-konvence.md#r76-jazykove-konvence)):**
+  [kapitola 4](kapitola_04.qmd) v oddílu o normalizaci „zda je stejně rozložena i měřená psychologická
+  vlastnost“ → „zda má stejné rozdělení i …“; alternativní text obrázku na slidu 22 prezentace kapitoly 4
+  „souměrnějším rozložením“ → „rozdělením“ (PDF znovu exportováno). Nadpis obrázku `zvc-clv` kapitoly 6
+  „rozptýlenost klesá“ → „variabilita klesá“ (i v popisu pro AI tutora). Při kontrole téhož pravidla
+  nalezeno a opraveno také pět výskytů „rozptýlenost(i)“ ve smyslu variability v [kapitole 10](kapitola_10.qmd)
+  (bootstrapové intervaly a chyba měření; „přizpůsobí nesouměrné rozptýlenosti“ přeformulováno na
+  „přizpůsobí tomu, že se variabilita koeficientu mění s jeho hodnotou“), tři titulky grafů
+  heteroskedasticity v `scripts/kapitola_10.R` a jeden výskyt v [kapitole 12](kapitola_12.qmd).
+  Scénář kapitoly 10 („změna rozptýlenosti“) zůstal beze změny, protože odpovídá vydané nahrávce.
+- **Znaménko minus na osách grafů:** výchozí číselné popisky os základní grafiky R mají spojovník.
+  Nová funkce `fl_minus_ticks()` ve `scripts/figure-labels.R` po dobu kreslení nahradí v popiscích
+  vytvořených `axis()` (i nepřímo přes `plot()`) spojovník znakem U+2212; výslovně zadané popisky nemění.
+  Používají ji `ch6_draw()` a `ch8_draw()`. Porovnání vykreslení starými a novými skripty: změnilo se
+  právě šest SVG kapitoly 6 (`clv-qq`, `extremnejsi`, `p-hodnota`, `plocha-prumeru`, `sila`, `zvc-clv`)
+  a pět SVG kapitoly 8 (`ekvivalence-skupin`, `korelace-rozdily`, `parova-data`, `qq-rozdily`,
+  `zmeny-skupin`), tedy grafy se zápornými hodnotami na osách; ostatní zůstaly bajtově shodné.
+  Popis je doplněn v [provozním návodu](../docs/PROVOZ.md#symboly-v-grafech).
+- **Jmenovatel standardizovaného rezidua v [kapitole 9](kapitola_09.qmd):** 2,967 vycházelo ze
+  zaokrouhlených činitelů 0,711 a 0,658; výpočet nyní dosazuje přesné podíly 135/190 a 125/190 a jmenovatel
+  je 2,966 (výsledek −2,97 beze změny). Shodně upraveny `check-chapter-09.R` (ověřuje 2,966 z přesných
+  podílů i z nezaokrouhlené očekávané četnosti), slide 19 prezentace (podíly 0,7105 a 0,6579, protože
+  výpočet se zlomky se na řádek nevešel; PDF znovu exportováno a slide vizuálně zkontrolován), krátká
+  poznámka slidu 19, podrobné poznámky v DOCX, výkladový sešit (list `Zvladani`, kontrolní poznámka M18
+  a interpretace J29; vzorec K18 dává 2,966), scénář („dvě celé devět šest šest“; délka beze změny, takže
+  pozice snímků platí), jeho manifest (SHA-256 scénáře i vstupu syntézy, číselné ověření) a podklady.
+- **Grafy cvičení prezentace kapitoly 9:** `scripts/kapitola_09-prezentace-cviceni-grafy.R` nově sází
+  symboly podle [R89](../docs/rozhodnuti/spolecne-konvence.md#r89-matematicke-pismo-grafu) jako skript
+  kapitoly 10 (*H*₀ s dolním indexem, *z*, *p*, *v*, *V*, *f*, *e*) a svislá osa rozdílu podílů v U2 má
+  −0,1 se znaménkem minus. PDF znovu vykresleno a všech pět stran prohlédnuto.
+- **Ověření:** celá kniha vykreslena (`quarto render`, R 4.5.1); grafy cvičení kapitoly 9 vykresleny
+  v R 4.5.1 s dočasnou knihovnou `readxl` (balíček v uživatelské knihovně R 4.5 je sestaven pro R 4.6.2
+  a nenačte se). Úpravy PPTX a sešitu proběhly přes PowerPoint a Excel; DOCX byl upraven přímo v XML
+  (jediný textový úsek), protože Word v automatizaci nereagoval.
+
 <a id="prezentace-kapitoly-09-2026-12-17"></a>
 
 ## 2026-12-17 — Prezentace ke kapitole 9: soulad s kapitolou, grafy, poznámky, sešit výkladu a scénář

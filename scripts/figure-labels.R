@@ -285,3 +285,18 @@ fl_legend <- function(x, y = NULL, legend, cex = 1, text.col = par('col'), text.
   fl_text(r$text$x, r$text$y, legend, adj = c(0, .5), cex = cex, col = text.col, font = font, xpd = NA)
   invisible(r)
 }
+
+# Default numeric tick labels with the minus sign U+2212 instead of the hyphen-minus that axis()
+# writes, also for the axes plot() draws itself. axis() is traced only while `code` runs, so other
+# scripts sourced in the same session keep the base behaviour; explicit labels are left unchanged.
+# format() gives the same labels as axis(), including the OutDec setting of the chapter.
+fl_minus_ticks <- function(code) {
+  where <- asNamespace('graphics')
+  suppressMessages(trace('axis', where = where, print = FALSE, tracer = quote(
+    if (is.null(labels) || isTRUE(labels)) {
+      if (is.null(at)) at <- axTicks(side)
+      labels <- sub('^-', '\u2212', format(at, trim = TRUE))
+    })))
+  on.exit(suppressMessages(untrace('axis', where = where)), add = TRUE)
+  force(code)
+}

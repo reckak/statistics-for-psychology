@@ -449,20 +449,20 @@ ch10_bvn <- local({ set.seed(9010); x <- rnorm(400); y <- .6*x+.8*rnorm(400); x2
   list(x=x,y=y,x2=x2,y2=y2,x3=x3,y3=y3,x4=x4,y4=y4) })
 ch10_draw('dvourozmerne', {
   par(mfrow=c(2,2),mar=c(4.4,4.4,3.4,.8)); x <- ch10_bvn$x; y <- ch10_bvn$y
-  plot(x,y,pch=16,col=adjustcolor(ch10_blue,.45),cex=.7,xlab='',ylab='',main='Dvourozměrné normální rozdělení:\nstejná rozptýlenost v celém rozsahu X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
+  plot(x,y,pch=16,col=adjustcolor(ch10_blue,.45),cex=.7,xlab='',ylab='',main='Dvourozměrné normální rozdělení:\nstejná variabilita v celém rozsahu X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
   fl_title(xlab='X (*z*-skór)',ylab='Y (*z*-skór)')
   x2 <- ch10_bvn$x2; y2 <- ch10_bvn$y2
-  plot(x2,y2,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='Y',main='Heteroskedasticita:\nrozptýlenost Y roste s X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
+  plot(x2,y2,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='Y',main='Heteroskedasticita:\nvariabilita Y roste s X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
   fl_title(xlab='X (*z*-skór)')
-  plot(ch10_bvn$x3,ch10_bvn$y3,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='',main='Heteroskedasticita:\nrozptýlenost Y klesá s X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
+  plot(ch10_bvn$x3,ch10_bvn$y3,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='',main='Heteroskedasticita:\nvariabilita Y klesá s X',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
   fl_title(xlab='X (*z*-skór)',ylab='Y (*z*-skór)')
   plot(ch10_bvn$x4,ch10_bvn$y4,pch=16,col=adjustcolor(ch10_orange,.45),cex=.7,xlab='',ylab='',main='Heteroskedasticita:\nmrak širší uprostřed než na okrajích',bty='l',xlim=c(-3.2,3.2),ylim=c(-5,5),cex.main=.92,font.main=1)
   fl_title(xlab='X (*z*-skór)')
 },width=8.6,height=8.4)
 ch10_fig('dvourozmerne','simulace',note='Čtyři panely v mřížce 2 × 2 se stejnými osami, v každém 400 poloprůhledných bodů: vlevo nahoře homoskedasticita, vpravo nahoře rozšiřující se mrak, vlevo dole zužující se mrak, vpravo dole mrak širší uprostřed.',panels=list(
-  tf_panel('Dvourozměrné normální rozdělení: stejná rozptýlenost v celém rozsahu X','bodový graf','X (z-skór)','Y (z-skór)',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x,y=ch10_bvn$y)))),
-  tf_panel('Heteroskedasticita: rozptýlenost Y roste s X','bodový graf','X (z-skór)','Y',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x2,y=ch10_bvn$y2)))),
-  tf_panel('Heteroskedasticita: rozptýlenost Y klesá s X','bodový graf','X (z-skór)','Y (z-skór)',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x3,y=ch10_bvn$y3)))),
+  tf_panel('Dvourozměrné normální rozdělení: stejná variabilita v celém rozsahu X','bodový graf','X (z-skór)','Y (z-skór)',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x,y=ch10_bvn$y)))),
+  tf_panel('Heteroskedasticita: variabilita Y roste s X','bodový graf','X (z-skór)','Y',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x2,y=ch10_bvn$y2)))),
+  tf_panel('Heteroskedasticita: variabilita Y klesá s X','bodový graf','X (z-skór)','Y (z-skór)',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x3,y=ch10_bvn$y3)))),
   tf_panel('Heteroskedasticita: mrak širší uprostřed než na okrajích','bodový graf','X (z-skór)','Y',xlim=c(-3.2,3.2),ylim=c(-5,5),series=list(tf_series('Body',data.frame(x=ch10_bvn$x4,y=ch10_bvn$y4))))))
 ch10_draw('vyberove-r', {
   par(mfrow=c(1,2),mar=c(4.4,4.4,3.2,.8)); br <- seq(-1,1,.025)
