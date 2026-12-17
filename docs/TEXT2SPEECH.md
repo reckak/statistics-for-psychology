@@ -4,7 +4,8 @@ Tento dokument načti před tvorbou nebo úpravou scénáře pro syntézu řeči
 a před generováním doprovodného audia. Platí společně s
 [AGENTS.md](../AGENTS.md); podobu prezentací a poznámek určuje
 [PREZENTACE.md](PREZENTACE.md). Doklad schválení postupu je v
-[R53](rozhodnuti/postupy-a-dokumentace.md#r53-doprovodne-audio).
+[R53](rozhodnuti/postupy-a-dokumentace.md#r53-doprovodne-audio); značky snímků
+a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni).
 
 ## Kdy audio připravovat
 
@@ -33,9 +34,14 @@ a před generováním doprovodného audia. Platí společně s
   přednášky. Nepředčítej jen odrážky: vysvětli pojmy, souvislosti, důvody
   kroků výpočtu, předpoklady a interpretaci. Zachovej přiměřenou náročnost
   a hranice učiva; nepřidávej nesouvisející témata ani zbytečné opakování.
-- Na začátku krátce vysvětli způsob použití a možnost pozastavit přehrávání.
-  Každý úsek uveď číslem skutečného snímku, například „Snímek dvacet tři.“
-  Číslování musí odpovídat prezentaci i při vynechání některých snímků.
+<a id="znacky-snimku"></a>
+
+- Na začátku krátce zmiň možnost pozastavit přehrávání. Postup podle čísel
+  snímků nevysvětluj a čísla snímků nevyslovuj: na webu se snímky přepínají
+  samy a v MP3 je označují značky kapitol.
+- Každý snímek ve scénáři uvozuje samostatný řádek s nevyslovovanou
+  značkou, například `[Snímek 23: Titulek snímku]`. Číslo odpovídá
+  skutečnému snímku i při vynechání některých snímků.
 - U grafů a tabulek pojmenuj osy, důležitou oblast nebo řádek a vysvětli,
   co má student sledovat a jaký závěr z toho plyne. Nečti mechanicky
   všechny buňky či popisky. U vzorců vysvětli význam značek a pořadí operací.
@@ -47,14 +53,30 @@ a před generováním doprovodného audia. Platí společně s
 
 - Text odesílaný syntéze obsahuje přesně to, co má zaznít, bez markdownu,
   interních poznámek, nevyslovených režijních pokynů a nezpracovaných rovnic.
-  Čísla piš slovy, včetně čísel snímků, desetinných a záporných hodnot,
+  Vzniká ze scénáře odstraněním řádků se značkami snímků. Manifest uvádí
+  u každého snímku značku (`marker`) a pozice jeho textu v tomto vstupu
+  (`start_character`, `end_character`).
+- Čísla piš slovy, včetně desetinných a záporných hodnot,
   procent, pořadových čísel, intervalů, letopočtů a jednotek.
 - Přepisuj podle významu a gramatického kontextu, nikoli jen mechanickým
   nahrazením znaků. Například „šedesát bodů“, „mezi čtyřiceti a šedesáti
-  body“, „devadesátý devátý percentil“, „minus jedna celá pět desetin“.
-  Desetinné hodnoty musí zachovat všechny významné číslice a nuly:
-  `0,025` lze zapsat „nula celých dvacet pět tisícin“. Nepřidávej nuly
-  ani neměň přesnost proti podkladům; dlouhý zápis zkrať jen bez změny významu.
+  body“, „devadesátý devátý percentil“.
+
+<a id="desetinna-cisla"></a>
+
+- **Desetinná čísla** čti po číslicích: celou část číslovkou, potom
+  „celá“, „celé“ nebo „celých“ podle mluvnice a desetinnou část po
+  jednotlivých číslicích. Například `0,654` je „nula celá šest pět čtyři“,
+  `0,025` „nula celá nula dva pět“, `−1,5` „minus jedna celá pět“
+  a `2,05` „dvě celé nula pět“. Zachovej všechny číslice včetně nul;
+  nepřidávej nuly ani neměň přesnost proti podkladům. Tvary jako
+  „dvacet pět tisícin“ nebo „pět desetin“ nepoužívej.
+- **Slova jednoho čísla** spoj nulovou mezerou U+200B místo běžné mezery,
+  aby číslo zaznělo vcelku a bez pauz. Platí to pro desetinná čísla
+  (`nula​celá​šest​pět​čtyři`) i pro víceslovné celé
+  a řadové číslovky (`dvacet​tři`, `sto​dvacet`, `devadesátý​devátý`).
+  Mezi číslem a jednotkou či dalším slovem zůstává běžná mezera; „minus“
+  je samostatné slovo.
 - Znaménka, operátory, jednotky, indexy a zkratky převeď na skutečně
   vyslovované výrazy. U vzorců zachovej závorky a rozsah operací slovním
   vyjádřením, například „celý rozdíl vydělíme směrodatnou odchylkou“.
@@ -132,7 +154,10 @@ a před generováním doprovodného audia. Platí společně s
   konzistenci termínů a použití výslovnostních přepisů podle slovníku.
   Vyhledej zbylé číslice, matematické značky, zkratky, nerozepsaná písmena
   a původní rizikové podoby slov. Ve výslovnostních přepisech ověř, že
-  na místě spojovníků je znak U+200B. Nálezy posuď v kontextu. Kontrola
+  na místě spojovníků je znak U+200B. U čísel vyhledej tvary „desetin“,
+  „setin“ a „tisícin“ a běžné mezery mezi slovy jednoho čísla. Ověř, že
+  každý snímek uvozuje značka a že vstup pro syntézu žádnou značku ani
+  vyslovované číslo snímku neobsahuje. Nálezy posuď v kontextu. Kontrola
   čísel a značek sama nenahrazuje kontrolu výslovnostních přepisů.
 - Použij hlas a nastavení zadané uživatelem. Aktuálně dohodnutá volba
   pro pokračování dosavadních nahrávek je Creative Claw, hlas Adam,
@@ -159,10 +184,13 @@ a před generováním doprovodného audia. Platí společně s
 - Rozděl text jen podle skutečných limitů služby nebo pro cílené opravy.
   Upřednostni hranice snímků; dlouhý snímek děl na odstavcích, nikdy
   uprostřed věty nebo výpočtu. Zachovej všechna slova, pořadí a jednoznačné
-  mapování snímků na úseky. Krátké části lze seskupit při zachování
-  oznámení snímků. Předem stručně vysvětli nutnost dílčích převodů a jejich
-  následného spojení; nezahltívej uživatele dílčími přehrávači či odkazy,
-  pokud jejich zobrazení můžeš ovlivnit.
+  mapování snímků na úseky. Krátké snímky lze seskupit do jednoho úseku
+  jen tehdy, když služba vrací časování slov, z něhož se určí začátky
+  snímků; jinak syntetizuj každý snímek jako samostatný úsek a začátky
+  snímků urči z naměřených délek dekódovaných úseků. Předem stručně
+  vysvětli nutnost dílčích převodů a jejich následného spojení;
+  nezahltívej uživatele dílčími přehrávači či odkazy, pokud jejich
+  zobrazení můžeš ovlivnit.
 - Pro všechny úseky zachovej stejný model, hlas, jazyk a rychlost.
   Nezkracuj scénář ani nezrychluj řeč jen kvůli limitům požadavku.
 - Uchovej přesný text, identifikátory úloh, nastavení, dokončené výstupy
@@ -174,8 +202,11 @@ a před generováním doprovodného audia. Platí společně s
   pauzy na spojích. Pokud nástroj vyžaduje postupné spojování, dokonči
   všechny kroky; hotový první dílčí spoj není celá přednáška.
 - Pokud je to spolehlivě možné, vlož do jediného MP3 značky kapitol podle
-  skutečných časů začátků snímků. Neodvozuj časy jen z počtu slov;
-  ovládání kapitol závisí na přehrávači.
+  skutečných časů začátků snímků a pojmenuj je podle značek snímků,
+  například „Snímek 23: Titulek snímku“. Neodvozuj časy jen z počtu slov;
+  ovládání kapitol závisí na přehrávači. Posluchač s přehrávačem bez
+  kapitol přechod na další snímek neuslyší; hlavním místem poslechu je
+  [stránka s přehrávačem](PREZENTACE_S_VYKLADEM.md).
 - Při chybě urči dotčený úsek, oprav scénář nebo zápis výslovnosti
   a podle oprávnění v zadání přegeneruj pouze nezbytnou část. Samotná
   stížnost není automatickým souhlasem s další placenou syntézou.

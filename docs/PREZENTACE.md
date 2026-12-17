@@ -47,6 +47,15 @@ zdejší formát slidů a poznámek se nevztahuje na souvislý text učebnice.
   přímo na slidu, pokud by bez něj působil zavádějícím dojmem.
 - Tabulky, grafy a schémata používej tam, kde pomáhají porozumění.
   Nepřidávej ilustrace pouze jako dekoraci.
+
+<a id="velikost-grafu"></a>
+
+- Grafy, schémata a obrázky zvětši na slidu co nejvíc, v mezích estetiky
+  a jednotného vzhledu ([R98](rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu)).
+  Rozhoduje čitelnost i drobných popisků v nich (osy, hodnoty, legenda)
+  při promítání i na webu. Kvůli tomu lze posunout nebo upravit textová
+  pole s čísly stránek, poznámkami či zdroji. Zůstane-li popisek i tak
+  malý, vykresli graf znovu s větším písmem.
 - Udržuj jednotný, střídmý akademický vzhled. Při doplňování existující
   prezentace navazuj na její aktuální podobu.
 - Text, tabulky a další vhodné prvky zachovej editovatelné.
@@ -226,7 +235,8 @@ vyučujícího ani odkaz na příslušný oddíl kapitoly v nich neuváděj
   čitelnost listů a oddělení pracovní oblasti od řešení. Zkontroluj
   také odkaz z prezentace a shodu uvedených názvů listů.
 - Prezentaci vykresli a vizuálně zkontroluj čitelnost, diakritiku,
-  zalamování, tabulky, překryvy a obsah přesahující plochu slidu.
+  zalamování, tabulky, překryvy, obsah přesahující plochu slidu
+  a velikost grafů včetně čitelnosti jejich popisků.
   Při dílčí úpravě zvlášť porovnej změněné slidy s původní verzí.
 - U DOCX ověř úplnost textu, pořadí slidů, shodu nadpisů s čísly
   a titulky slidů, odrážky a výsledné stránkování. Ověř také, že heslovité

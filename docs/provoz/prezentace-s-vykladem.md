@@ -32,7 +32,11 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
    originálu podle manifestu, vystřihne oznámení snímků a uvedené věty z prvního snímku,
    zakóduje mono MP3 se zvoleným datovým tokem a přepočtenými značkami kapitol a zapíše
    `web_audio` do manifestu (adresa ve vydání, velikost, SHA-256, délka, časy snímků
-   a vystřižené úseky). Cesty k nástrojům předává proměnná `FFPROBE` (případně `FFMPEG`):
+   a vystřižené úseky). Skript zatím zpracuje jen starší nahrávky s oznámeními snímků;
+   nahrávky podle [R97](../rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
+   se jen převedou bez střihu a skript se pro ně upraví při první takové nahrávce
+   ([pravidlo](../PREZENTACE_S_VYKLADEM.md#nahrávka-na-webu)).
+   Cesty k nástrojům předává proměnná `FFPROBE` (případně `FFMPEG`):
 
    ```powershell
    $env:FFPROBE = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffprobe.exe"
