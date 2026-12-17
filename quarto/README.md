@@ -9,6 +9,87 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-kapitoly-09-2026-12-17"></a>
+
+## 2026-12-17 — Prezentace ke kapitole 9: soulad s kapitolou, grafy, poznámky, sešit výkladu a scénář
+
+Na pokyn autora aktualizovány materiály v `presentations/kapitola_09/` podle aktuální
+[kapitoly 9](kapitola_09.qmd) (změny od autorských úprav prezentace z 2026-11-27) a pravidel prezentací:
+[PPTX](../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data.pptx) a jeho PDF exportované
+z PowerPointu, krátké poznámky v PPTX, podrobné [poznámky v DOCX](../presentations/kapitola_09/kapitola_09_poznamky.docx),
+[sešit s daty a výpočty z výkladu](../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_vyklad.xlsx)
+a scénář výkladu (`_scenar.txt`, `_scenar_manifest.json`, `_scenar_podklady.md`). Grafy slidů vykresluje
+nový skript `scripts/kapitola_09-prezentace-grafy.R` z dat a výpočtů `scripts/kapitola_09.R`; pracovní
+generátory PPTX, DOCX a scénáře jsou v ignorované složce `tmp/k09/`, generátor sešitu výkladu
+v `tmp/chapter09-presentation/`. Autorské úpravy z 2026-11-27 (rozmístění slidů, zalomení titulků)
+zůstaly zachovány. Syntéza řeči ani stránka prezentace s výkladem nevznikly. Práce proběhla ve **vlastní
+větvi `codex/presentations-09`**, což je jednorázová odchylka od pravidla jediné větve
+`codex/presentations` z [AGENTS.md](../AGENTS.md) na pokyn autora z 2026-12-17. Kapitola, slovník,
+osnova, `data/kapitola_09.xlsx` ani sešit cvičení prezentace se neměnily.
+
+- **Grafy podle [R98](../docs/rozhodnuti/postupy-a-dokumentace.md#r98-velikost-grafu):** devět grafů na
+  slidech 7, 8, 10, 13, 15, 16, 18, 22 a 23 vykresleno ve velikosti místa na slidu (SVG s písmem 15 bodů,
+  vloženo v měřítku 1,25) s matematickým písmem podle
+  [R89](../docs/rozhodnuti/spolecne-konvence.md#r89-matematicke-pismo-grafu). Tři grafy kapitoly
+  (Waldův a Wilsonův interval, volba pozic, chí-kvadrát rozdělení) skript vykresluje kódem kapitoly,
+  šest upravuje pro slide: pokrytí intervalů (legenda v panelu *n* = 100), konstrukci Newcombova
+  intervalu (popisky s pravým minus, nulová čára mimo popisky), jeden podíl třemi rozděleními, řádkové
+  podíly zvládání (legenda ve dvou sloupcích), tabulky Fisherova testu (podtitul místo drobných popisků
+  „zlepšení | bez“) a studii Danielsové (titulky na dvou řádcích). Obrázky mají alternativní text.
+- **Soulad s kapitolou po slidech:** slide 8 ověřuje dolní mez Wilsonova intervalu dosazením
+  (0,201 / 0,1024 ≈ 1,96); slide 16 „Pravý chvost, a přesto nesměrový test“ nahrazen slidem „Jeden podíl
+  třemi způsoby: přesně a přibližně“ podle nového pododdílu kapitoly (přesná oboustranná *p*-hodnota
+  0,017, normální a chí-kvadrát aproximace 0,0098, překlopení chvostů, přednost přesného testu);
+  slide 19 doplňuje jmenovatel standardizovaného rezidua (podíl případů v ostatních řádcích a sloupcích)
+  s dosazením pro seniory × řešení problému (−2,97); slide 21 označuje pravidlo „alespoň 5“ jako
+  konzervativní vodítko; slide 11 má index H₀ bez mezery uvnitř indexu a zápatí slidů 32, 36 a 37
+  opravený tvar „4 minuty“. Poznámky slidu 24 zmiňují retrospektivní studii z nepovinného rozšíření.
+- **Rozsah:** obsahových slidů zůstává 23 (bez titulku, přehledu a pěti předělů), tedy nad orientačních
+  15–20 z [PREZENTACE.md](../docs/PREZENTACE.md); nová látka byla začleněna do stávajících slidů. Kandidáty
+  na sloučení jsou slidy 4 a 5, 8 a 9, 27 a 28 a 29 a 30.
+- **Poznámky:** krátké poznámky v PPTX doplněny u slidů 8, 16, 19, 21 a 24. Podrobné poznámky v DOCX
+  přepsány ve formátu a rozsahu kapitoly 10 (nadpisy „Slide N: titulek“ shodné s titulky, odrážky,
+  otázky k zamyšlení ve tvaru „**Otázka k zamyšlení:** *otázka?* odpověď“), zkráceny z 8 199 na 4 520 slov;
+  řešení úloh na slidech 31–38 zůstala beze změny. Bez času a odkazů na oddíly kapitoly
+  ([R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu)).
+- **Sešit výkladu:** list `Test_20` doplněn o ověření mezí Wilsonova intervalu, tabulku binomického
+  rozdělení při π₀ = 0,25, přesný oboustranný binomický test a normální aproximaci v počtech (slide 16);
+  list `Zvladani` o rezidua buňky senioři × řešení problému (slide 19). Přibyly dvě upravitelné rovnice
+  (celkem 53). Pořadí listů opět odpovídá listu `Prehled`; ostatní listy se obsahem nezměnily.
+- **Scénář** pro snímky 1–30 (5 172 slov, odhad 41–49 minut) převeden do formátu
+  [R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni): nevyslovované řádky
+  `[Snímek N: titulek]`, desetinná čísla po číslicích, slova jednoho čísla a mluvené celky se spojovníkem
+  spojené znakem U+200B, pravidlo sh/sch. Jména určená k anglické výslovnosti mají podle upřesnění R53
+  z 2026-12-01 původní pravopis jako ve scénářích kapitol 8 a 10; „Kramérovo“ zůstává přepsané. Obsah
+  sleduje změněné slidy 8, 10, 16, 19, 21 a 24. Místní nahrávky hlasy Adam a Judita patří k předchozímu
+  scénáři; manifest je uchovává beze ztráty s SHA-256 tehdejšího scénáře a poznámkou, že novému
+  neodpovídají. Místa ke kontrole uvádí
+  [průvodní dokument](../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_podklady.md).
+- **Nálezy ke kapitole (bez úpravy kapitoly):** jmenovatel 2,967 u rezidua seniorů vychází ze
+  zaokrouhlených činitelů 18,816 × 0,711 × 0,658, jak je zapsán; bez zaokrouhlení je 2,966. Výsledek
+  −2,97 se nemění. Jiný věcný rozpor mezi kapitolou a prezentací zjištěn nebyl. Pomocné grafy cvičení
+  (`_cviceni_grafy.pdf`) se neměnily; mají spojovník místo minus u popisku −0,1 a značku H0 bez indexu.
+
+**Kontroly:** všech 38 slidů vykresleno z PowerPointu do PNG a prohlédnuto; pixelové porovnání s původní
+verzí ukázalo změny jen na zamýšlených slidech 7, 8, 10, 11, 13, 15, 16, 18, 19, 21, 22, 23, 32, 36 a 37,
+které byly prohlédnuty jednotlivě (popisky čitelné, bez přetečení a překryvů). PDF má 38 stran. Všechny
+běhy textů, tabulek a poznámek mají jazyk čeština. Sešit výkladu sestaven a přepočten v desktopovém
+Excelu ve vlastní skryté instanci: 0 chyb vzorců, 21 kontrol „ano“ a jedna očekávaná odpověď „ne“
+(hodnota 0,25 leží mimo Wilsonův interval), 53 rovnic; nezávislý přepočet v R 4.5.1 souhlasí ve 32
+kontrolách a 235 čísel ve sloupci „Na slidu“ se shoduje s výpočtem; listy `Test_20` a `Zvladani`
+prohlédnuty v exportu do PDF a ostatní listy porovnány s předchozím sešitem. DOCX otevřen ve Wordu:
+12 stran, 38 nadpisů shodných s titulky slidů, 141 odrážek, žádný jiný odstavec ani jiný jazyk než
+čeština, stránkování prohlédnuto v exportu do PDF; čísla v DOCX porovnána se slidy a krátkými
+poznámkami. U scénáře skript ověřil pořadí a titulky značek, nepřítomnost číslic, značek, řeckých písmen,
+spojovníků, URL, zkratek, samostatných písmen, původních rizikových podob, tvarů „desetin/setin/tisícin“
+a běžných mezer uvnitř čísel, slova se sh/sch bez U+200B a 492 znaků U+200B podle kódu znaku; 70 hodnot
+přepočteno v Pythonu se SciPy bez rozdílu a zbylé skupiny di/ti/ni posouzeny slovně. Odkazy
+dokumentace ověřil `node scripts/check-doc-maps.cjs`.
+
+**Omezení:** poslech ani syntéza neproběhly; výslovnost jmen v původním pravopisu není ověřena.
+`scripts/prezentace-snimky.ps1` se podle pokynu nespouštěl a stránka s výkladem pro kapitolu 9 neexistuje.
+Prezentace nebyla vyzkoušena při projekci a sešity nebyly prověřeny studenty.
+
 <a id="prezentace-kapitoly-03"></a>
 
 ## 2026-12-17 — Prezentace ke kapitole 3: soulad s kapitolou, sešit cvičení, poznámky a scénář
