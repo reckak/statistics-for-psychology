@@ -52,6 +52,15 @@ ani datový sešit kapitoly se neměnily.
   na sedmi listech. Listy U1–U6 zachovávají data a úkoly; nový list `U7_tvar` počítá MedAD, šikmost
   a exces obou skupin a jejich změnu bez nejvzdálenější hodnoty. Závěrečný slide uvádí sešit a listy U1–U7.
   Sešit vytvářejí skripty z kapitoly 10 upravené pro kapitolu 3; Excel běžel ve vlastní skryté instanci.
+- **Sešit sjednocen se sešity cvičení kapitol 9 a 10** (doplněné zadání autora): záhlaví listů má výšku
+  řádku 32 jako vzor a všechny popisky se do ní vejdou na dva řádky; sloupec pořadí má šířku 12,62
+  a pracovní i pomocné tabulky 13,62 (jen U7 15,62 kvůli delšímu záhlaví, obdobně jako širší tabulky
+  v kapitole 9). Titulky listů jsou otázky, řádek 2 uvádí kontext a první blok zadání oblast dat.
+  Záhlaví vstupů nesou proměnnou a jednotku („Děti: počet výroků“). Úkoly U1–U6 jsou členěny na části
+  a), b), c), …, které nesou nadpisy skupin kroků i odstavce v bloku „Postup a interpretace“; U6 má
+  nový nadpis „c) Průměr po převodu“. U3 uvádí podíl v desetinném tvaru a procento v samostatném kroku
+  („Procento = 100 × podíl“) místo procentního formátu, v souladu se vztahem pod zadáním. Přehled
+  používá „vstupní údaje“ a „Zdroj a původ údajů“. Data, hodnoty a ostatní kroky se nezměnily.
 - **Poznámky:** dosud jen plné poznámky v PPTX jsou převedeny na heslovité v PPTX a podrobné v DOCX podle
   [R74](../docs/rozhodnuti/postupy-a-dokumentace.md#r74-heslovite-poznamky), bez času a odkazu na oddíl
   ([R82](../docs/rozhodnuti/postupy-a-dokumentace.md#r82-poznamky-bez-casu-a-odkazu)). U původních slidů
@@ -73,7 +82,11 @@ s vykreslením původní verze; popisky grafů jsou čitelné, bez přetečení 
 Kontrola PPTX: 45 slidů s poznámkami bez zbylých značek markdownu, 15 obrázků s alternativním textem,
 jazyk všech textů, tabulek a poznámek čeština. Sešit přepočten v desktopovém Excelu: 0 chyb vzorců,
 všech 20 kontrol „ano“, žluté pracovní buňky prázdné; hodnoty všech listů souhlasí s nezávislým
-přepočtem v Pythonu a listy U1, U4, U6 a U7 byly prohlédnuty v exportu do PDF. DOCX otevřen a uložen
+přepočtem v Pythonu a listy U1, U4, U6 a U7 byly prohlédnuty v exportu do PDF. Po sjednocení formátu
+znovu: 0 chyb vzorců, 20 kontrol „ano“, žluté buňky prázdné, 61 výsledků kroků souhlasí s přepočtem
+v Pythonu, potřebná výška každé buňky záhlaví změřena v Excelu (nejvýše dva řádky), šířky sloupců,
+písmo, barvy, ukotvení a rovnice porovnány se sešity kapitol 9 a 10 a listy U1, U3, U6 a U7 prohlédnuty
+v exportu do PDF. DOCX otevřen a uložen
 ve Wordu: 20 stran, 45 nadpisů shodných s titulky slidů, 255 odrážek, žádný jiný odstavec ani jiný jazyk
 než čeština; stránkování prohlédnuto v exportu do PDF a hlášení kontroly pravopisu se týkají jen
 anglických termínů, jmen, zkratek a odborných slov. Rozdělení DOCX na slidy a tvar otázek ověřeny
