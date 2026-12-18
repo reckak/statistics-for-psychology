@@ -1,0 +1,1437 @@
+---
+code-copy: false
+toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
+---
+
+<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 3; neupravujte ručně.
+     Zdroje: presentations/kapitola_03/kapitola_03_poloha_a_variabilita.pptx (sha256 8c3774513c151967f9c0d63c69b89a6d92cee0263bf596a17b63e96d6460b42f),
+     presentations/kapitola_03/kapitola_03_poznamky.docx (sha256 13a91503f8ef186bd7301526ad2534cd762b20e3ac8d549de007cbe73c105748),
+     presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar_manifest.json (sha256 c059e7e3d22703cd34ea4c04ad356368ffe2d47201b40cd9f6c18e5dd7546d68). -->
+
+# Kapitola 3: Ukazatele polohy, variability a tvaru {#sec-prezentace-03 .unnumbered}
+
+::: prez-uvod
+
+Tato stránka nabízí prezentaci ke [kapitole 3](kapitola_03.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
+
+Zvukový výklad provází snímky 1–36 a trvá 46 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 37–45) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+
+**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
+
+**Ke stažení:** [nahrávka výkladu (MP3, 33 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_03_poloha_a_variabilita_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_03/kapitola_03_poloha_a_variabilita_cviceni.xlsx).
+
+:::
+
+::: {#prehravac-03 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_03_poloha_a_variabilita_Adam_96k.mp3" data-delka="2732.84" data-klic="prezentace-03"}
+
+:::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Ukazatele polohy, variability a tvaru" data-start="0"}
+
+## Snímek 1: Ukazatele polohy, variability a tvaru {#nadpis-snimek-01 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-01.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 1: Ukazatele polohy, variability a tvaru. Kapitola 3"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:00]{.prez-cas-snimku}
+
+- V minulé kapitole jsme data třídili do tabulek četností a zobrazovali v grafech. Dnes se naučíme shrnout rozdělení několika čísly: **ukazateli polohy, variability a tvaru**.
+
+- Budeme se ptát na tři věci: kde data na škále leží, jak moc se od sebe jednotlivé hodnoty liší a jaký tvar má jejich rozdělení. Nakonec si ukážeme, jak výsledky srozumitelně sdělit.
+
+- Souhrnné číslo je užitečné jen tehdy, když víme, kterou vlastnost dat vystihuje a kterou ponechává stranou. Proto budeme u každého ukazatele sledovat, na jakou otázku odpovídá a co z něj nepoznáme.
+
+- Většinu výkladu provází jeden malý příklad: pět účastníků dokončilo úlohu za **4, 5, 5, 6 a 10 minut**. Na tak malých datech můžeme každý výpočet sledovat krok za krokem.
+
+- **Otázka k zamyšlení:** *Stačí k popisu výsledků skupiny jedno číslo, například průměr?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nestačí. Dvě skupiny se stejným průměrem se mohou výrazně lišit tím, jak daleko od sebe jejich výsledky leží.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="60.1"}
+
+## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-02.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 2: Obsah přednášky. 1. Souhrnné ukazatele a střed rozdělení 2. Kvantily a percentilové pořadí 3. Rozpětí, rozptyl a směrodatná odchylka 4. Odolná shrnutí, krabicový graf a entropie 5. Změna jednotek a sdělení výsledků 6. Tvar rozdělení a výpočty v Excelu 7. Procvičování"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:00]{.prez-cas-snimku}
+
+- Přednáška má šest výkladových částí a závěrečné procvičování.
+
+- V první části porovnáme tři způsoby, jak vyjádřit střed rozdělení: modus, medián a průměr. Ve druhé části se naučíme kvantily, které popisují libovolné místo rozdělení, a percentilové pořadí, které popisuje postavení konkrétního výsledku.
+
+- Třetí část zavádí ukazatele variability od variačního rozpětí po rozptyl a směrodatnou odchylku. Čtvrtá část ukazuje shrnutí odolná vůči krajním hodnotám, krabicový graf a variabilitu kategorií.
+
+- V páté části zjistíme, co se se statistikami stane po změně jednotek, a jak výsledky vybrat a zapsat. Šestá část se věnuje tvaru rozdělení a výpočtům v Excelu.
+
+- Na závěr procvičíme úvahy bez počítače a výpočty v doprovodném excelovém sešitu.
+
+:::::
+
+::::
+
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Souhrnné ukazatele a střed rozdělení" data-start="109.15"}
+
+## Snímek 3: Souhrnné ukazatele a střed rozdělení {#nadpis-snimek-03 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-03.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 3: Souhrnné ukazatele a střed rozdělení."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:49]{.prez-cas-snimku}
+
+- První část odpovídá na otázku, proč k popisu dat potřebujeme více čísel, a porovná tři způsoby vyjádření středu: modus, medián a průměr. Uvidíme také, jak jejich vzájemná poloha souvisí s tvarem rozdělení.
+
+:::::
+
+::::
+
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Stejný průměr, jiná variabilita" data-start="123.27"}
+
+## Snímek 4: Stejný průměr, jiná variabilita {#nadpis-snimek-04 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-04.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 4: Stejný průměr, jiná variabilita. Kde data leží a jak se navzájem liší Ukazatele polohy: kde se rozdělení na škále nachází Ukazatele variability: jak se hodnoty navzájem liší Statistika popisuje výběr, parametr populaci nebo model Dva modelové soubory dob dokončení úlohy v minutách"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 2:03]{.prez-cas-snimku}
+
+- Začneme příkladem, který ukazuje, proč jedno číslo nestačí. Graf zobrazuje dvě skupiny po pěti účastnících a jejich doby dokončení úlohy v minutách.
+
+- V první skupině jsou doby 5, 6, 6, 6 a 7 minut, ve druhé 2, 4, 6, 8 a 10 minut. Průměr je v obou skupinách 6 minut, ale v první se všichni vešli mezi pět a sedm minut, ve druhé mezi dvě a deset. Směrodatnou odchylku uvedenou v popiscích vysvětlíme později; zatím stačí, že je větší tam, kde se hodnoty liší víc.
+
+- **Ukazatele polohy** (*measures of location*) vyjadřují, kde se rozdělení na škále nachází; při popisu středu jim říkáme také ukazatele střední tendence. **Ukazatele variability** (*measures of variability*) zachycují, jak se hodnoty navzájem liší. K popisu dat potřebujeme obojí: stejná poloha neznamená stejné rozdělení.
+
+- Číslu vypočtenému z dat říkáme **statistika** (*statistic*). Číselné charakteristice celé populace nebo modelu říkáme **parametr** (*parameter*). Průměr našich pěti účastníků je statistika; průměr všech lidí, o které se zajímáme, je parametr, který z výběru jen odhadujeme.
+
+- Smysl výpočtu závisí na úrovni měření. Rozdíl dvou minut je srozumitelný, ale rozdíl kódů 1 = dopoledne a 2 = odpoledne žádnou vzdálenost neměří.
+
+- **Otázka k zamyšlení:** *Plánujete délku vyšetření pro další klienty. Pro kterou skupinu vám průměr 6 minut pomůže více?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Pro první, kde se doby od průměru téměř neliší. Ve druhé skupině by někteří potřebovali až deset minut.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Modus: nejčastější hodnota" data-start="216.93"}
+
+## Snímek 5: Modus: nejčastější hodnota {#nadpis-snimek-05 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-05.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 5: Modus: nejčastější hodnota. 4 6 10 minut Modus = 5 minut Hodnota nebo kategorie s nejvyšší četností; lze jej určit i u nominálních dat Nejčastější neznamená většinový: 5 minut mají 2 z 5 osob (40,0 %) Modů může být více; u jemně měřených veličin bývá málo informativní Průběžný příklad: doby dokončení úlohy pěti účastníků"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 3:37]{.prez-cas-snimku}
+
+- Střed rozdělení lze vyjádřit třemi způsoby. Ukážeme je na průběžném příkladu: pět účastníků dokončilo úlohu měřící pozornost za 4, 5, 5, 6 a 10 minut.
+
+- **Modus** (*mode*) je hodnota nebo kategorie s nejvyšší četností. Zde je modem 5 minut, protože pětka se vyskytuje dvakrát a ostatní hodnoty jednou. Modem je hodnota 5, nikoli její četnost 2. Stejný modus dostaneme z absolutních i relativních četností.
+
+- Modus můžeme určit i u nominální proměnné, například u nejčastějšího způsobu přípravy na zkoušku. Průměr ani medián tam smysl nemají.
+
+- Nejčastější neznamená většinový: pět minut mají jen dva z pěti účastníků, tedy 40,0 %. Modus také nemusí být jediný. Pro hodnoty 4, 4, 6, 6 a 9 jsou mody 4 a 6 a uvedeme oba; jejich průměr 5 modem není. Jsou-li všechny hodnoty stejně časté, napíšeme, že jednoznačný modus neexistuje.
+
+- V grafu četností leží modus pod nejvyšším vrcholem. Podle počtu výrazných vrcholů mluvíme o rozdělení **unimodálním**, **bimodálním** nebo **multimodálním**.
+
+- U jemně měřených veličin, například reakčních časů na tisíciny sekundy, se téměř žádná hodnota neopakuje. Náhodná shoda dvou časů pak nevystihuje, kde se data soustřeďují; užitečnější je histogram a jeho nejčetnější interval při stejné šířce intervalů.
+
+- **Otázka k zamyšlení:** *Strategii A uvádí 40 % studentů a každou ze tří dalších strategií 20 %. Volí strategii A většina studentů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Strategie A je modus, ale volí ji méně než polovina studentů.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Medián: prostřední poloha" data-start="287.87"}
+
+## Snímek 6: Medián: prostřední poloha {#nadpis-snimek-06 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-06.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 6: Medián: prostřední poloha. 4 5 5 10 minut Medián x̃ = 5 minut: prostřední hodnota seřazené řady Sudý počet hodnot: průměr dvou prostředních; 4, 5, 6, 10 → 5,5 minuty Alespoň polovina hodnot je nejvýše rovna mediánu a alespoň polovina nejméně rovna Ordinální kategorie: kódy neprůměrujeme, uvedeme obě prostřední kategorie"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 4:48]{.prez-cas-snimku}
+
+- Druhý způsob vyjádření středu se neptá na četnost, ale na pořadí. Hodnoty nejprve seřadíme od nejmenší po největší.
+
+- **Medián** (*median*), značka *x̃*, vyjadřuje prostřední polohu seřazeného souboru. Při lichém počtu hodnot je to prostřední hodnota: v řadě 4, 5, 5, 6, 10 je třetí hodnota 5 minut. Vlnovka nad *x* je součástí značky.
+
+- Při sudém počtu číselných hodnot používáme průměr dvou prostředních. Pro 4, 5, 6 a 10 je medián (5 + 6) / 2 = 5,5 minuty. Takovou dobu nikdo nenaměřil; je to hranice prostředku řady.
+
+- Přesná definice říká: **alespoň** polovina hodnot je menší nebo rovna mediánu a **alespoň** polovina větší nebo rovna. Slovo „alespoň“ je důležité kvůli shodným hodnotám. V našem příkladu je nejvýše 5 minut u 60,0 % hodnot a nejméně 5 minut u 80,0 % hodnot; obě podmínky jsou splněny.
+
+- U slovních ordinálních kategorií, například „vůbec, trochu, dost, zcela“, stačí k určení prostřední kategorie pořadí. Padnou-li dvě prostřední odpovědi do různých kategorií, například „trochu“ a „dost“, uvedeme obě; kód 2,5 by nebyl žádnou měřenou kategorií.
+
+- **Otázka k zamyšlení:** *Proč medián nedefinujeme jako hodnotu, pod níž leží přesně polovina dat?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Protože taková hodnota často neexistuje. V naší řadě leží pod pěti minutami jen jedna hodnota z pěti a nejvýše pět minut mají tři z pěti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Aritmetický průměr" data-start="381.52"}
+
+## Snímek 7: Aritmetický průměr {#nadpis-snimek-07 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-07.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 7: Aritmetický průměr. 4 5 5 6 10 minut 𝑚 = 1 𝑛 𝑖=1 𝑛 𝑥 𝑖 𝑚 = 4 + 5 + 5 + 6 + 10 5 = 30 5 = 6 minut Součet rozdělený rovnoměrně mezi všechny případy Využívá velikost každé hodnoty; nemusí být pozorovanou hodnotou n = počet pozorování, xi = hodnota i-tého pozorování, m = výběrový průměr"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 6:22]{.prez-cas-snimku}
+
+- Třetí způsob vyjádření středu využívá velikost všech hodnot. **Aritmetický průměr** (*arithmetic mean*) značíme v této učebnici malým kurzivním *m*.
+
+- Představme si, že celkový čas všech pěti účastníků, 30 minut, rozdělíme rovnoměrně: každý dostane stejný díl. Vzorec říká totéž. Znak Σ znamená součet hodnot *x~i~* od prvního do *n*-tého pozorování a zlomek 1/*n* před ním znamená, že součet vydělíme počtem pozorování *n*.
+
+- Dosadíme: (4 + 5 + 5 + 6 + 10) / 5 = 30 / 5 = 6 minut. Tentokrát průměr odpovídá času jednoho z účastníků. Na příštím snímku uvidíme, že tomu tak být nemusí.
+
+- Průměr souvisí přímo se součtem, a proto je vhodný, když nás zajímá celková velikost rozdělená mezi případy, například celkový čas vyšetření.
+
+- Význam průměru závisí na tom, co čísla představují. Průměrný čas shrnuje naměřené doby; průměr položek dotazníku shrnuje přidělené body a sám nedokládá, že stejné rozdíly bodů znamenají stejné rozdíly měřené vlastnosti. K výpočtu průměru není nutné, aby data měla normální rozdělení.
+
+- **Otázka k zamyšlení:** *Může být průměrný počet dětí v rodině 1,8, když žádná rodina nemá 1,8 dítěte?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Může. Průměr rozděluje celkový počet dětí rovnoměrně mezi rodiny a nemusí být pozorovanou hodnotou.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Jedno vzdálenější pozorování" data-start="470.4"}
+
+## Snímek 8: Jedno vzdálenější pozorování {#nadpis-snimek-08 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-08.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 8: Jedno vzdálenější pozorování. Dobu 10 minut nahradíme 30 minutami Průměr: 6 → 10 minut Medián a modus: stále 5 minut Žádný výsledek není chybný; každý odpovídá na jinou otázku"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 7:50]{.prez-cas-snimku}
+
+- Průměr 6 minut vyšel vyšší než medián i modus, protože do součtu vstupuje i nejdelší doba. Podívejme se, co se stane, když ji ještě prodloužíme: místo 10 minut potřeboval poslední účastník 30 minut.
+
+- Součet vzroste o 20 minut, takže průměr se zvýší o 20 / 5 = 4 minuty, z 6 na 10 minut. Medián i modus zůstávají 5 minut, protože prostřední ani nejčastější hodnota se nezměnila.
+
+- Graf ukazuje oba soubory ve stejném měřítku: plná čára průměru se posunula doprava, přerušovaná čára mediánu zůstala na místě.
+
+- Průměr je citlivý na vzdálené hodnoty, medián je vůči nim odolný. Ani jedno není samo o sobě výhoda nebo vada. Pokud nás zajímá celková časová zátěž, má průměr změnu zachytit. Pokud chceme popsat prostřední dobu, je užitečné, že se medián nezměnil.
+
+- U rozdělení s dlouhým pravým chvostem bývá průměr nad mediánem. Je to častá tendence, ne pravidlo; výjimky ukážeme za chvíli.
+
+- Odolnost mediánu neznamená, že dlouhou dobu smíme automaticky vyřadit. Může jít o chybu záznamu, přerušení úlohy, ale také o platný pomalý výkon; to je třeba ověřit v původním záznamu.
+
+- **Otázka k zamyšlení:** *Vedení kliniky chce vědět, kolik minut má na jednoho z padesáti klientů rezervovat, aby celkový čas vystačil. Použijete průměr, nebo medián?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Průměr, protože souvisí s celkovým součtem času a zahrnuje i dlouhé platné doby.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Tři středy, tři otázky" data-start="550.75"}
+
+## Snímek 9: Tři středy, tři otázky {#nadpis-snimek-09 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-09.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 9: Tři středy, tři otázky. Volíme podle otázky, úrovně měření a tvaru rozdělení Ukazatel | Na co odpovídá | Na co dát pozor Modus | Co se vyskytuje nejčastěji? | Nemusí být jediný ani většinový Medián | Kde leží prostředek seřazených hodnot? | Nezachytí změny mimo prostředek řady Průměr | Kolik připadá na jeden případ? | Reaguje i na jedinou vzdálenou hodnotu V příkladu 4, 5, 5, 6, 10 minut: modus 5, medián 5, průměr 6 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 9:11]{.prez-cas-snimku}
+
+- Shrňme si tři ukazatele středu vedle sebe. Žádný není nejlepší pro všechny situace; každý odpovídá na jinou otázku.
+
+- **Modus** odpovídá na otázku „Co se vyskytuje nejčastěji?“. Je použitelný i pro nominální kategorie, ale nemusí být jediný, nejčastější hodnota nemusí zastupovat většinu a nepopisuje vzdálenosti ostatních hodnot.
+
+- **Medián** odpovídá na otázku „Kde leží prostředek seřazených hodnot?“. Stačí mu pořadí a je odolný vůči tomu, jak daleko leží krajní hodnoty. Nezaznamená však změny mimo prostředek řady a nezjistíme z něj součet.
+
+- **Průměr** odpovídá na otázku „Kolik připadá na jeden případ, rozdělíme-li součet rovnoměrně?“. Umožní spojit průměry skupin, vyžaduje ale smysluplné sčítání a rozdíly a reaguje i na jedinou vzdálenou hodnotu.
+
+- Pro představu: modus leží pod nejvyšším místem křivky rozdělení, medián dělí plochu pod ní na dvě stejné poloviny a průměr je bod, v němž by se plocha vyvážila jako na páce.
+
+- Při volbě společně zvažujeme otázku, úroveň měření a tvar rozdělení. U výrazně nesouměrných nebo vícevrcholových dat je vhodné uvést průměr i medián, vysvětlit jejich rozdíl a doplnit graf.
+
+- **Otázka k zamyšlení:** *Který ukazatel středu použijete pro proměnnou hlavní způsob přípravy na zkoušku s kategoriemi bez pořadí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Pouze modus. Medián vyžaduje pořadí a průměr smysluplné sčítání.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Střed a tvar rozdělení" data-start="608.24"}
+
+## Snímek 10: Střed a tvar rozdělení {#nadpis-snimek-10 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-10.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 10: Střed a tvar rozdělení. Směr zešikmení určuje delší chvost Vzdálené hodnoty v chvostu táhnou průměr za sebou; medián se posune méně Pořadí průměru, mediánu a modu je vodítko, ne test šikmosti Vlastní modelová rozdělení testových skórů, nikoli naměřená data"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 10:08]{.prez-cas-snimku}
+
+- Vztah mezi třemi ukazateli středu závisí na tvaru rozdělení. Tři grafy ukazují modelová rozdělení testových skórů: souměrné, zešikmené doleva a zešikmené doprava.
+
+- Připomeňme, že směr zešikmení pojmenováváme podle **delšího chvostu**, tedy podle strany, kam rozdělení vybíhá ke vzdáleným hodnotám, nikoli podle strany, kde leží vrchol.
+
+- U přesně souměrného rozdělení s jedním vrcholem uprostřed leží průměr, medián i modus na stejném místě, zde na 50 bodech. V reálných, jen přibližně souměrných datech očekáváme jejich blízkost, ne přesnou shodu.
+
+- Při zešikmení doleva, například u lehkého testu s několika velmi nízkými skóry, je v modelu průměr 71,4, medián 73,6 a modus 80 bodů. Při zešikmení doprava je pořadí zrcadlové: modus 20, medián 26,4 a průměr 28,6 bodu. Vzdálené hodnoty v chvostu táhnou průměr za sebou nejvíce; více než polovina skórů pak leží pod průměrem.
+
+- Toto pořadí nepoužíváme jako test šikmosti. Počty pokusů u 100 lidí (jeden pokus 38 lidí, dva 49, tři 8, čtyři 3, pět 2) mají delší pravý chvost, a přesto je průměr 1,82 menší než medián 2. U počtů chyb dvaceti lidí může být průměr i medián roven 1, i když rozdělení souměrné není. Tvar posuzujeme z grafu celého rozdělení.
+
+- **Otázka k zamyšlení:** *Průměr a medián se v datech shodují. Je rozdělení souměrné?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nemusí být. Shoda průměru a mediánu souměrnost nedokazuje; rozhodne až pohled na graf.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Průměr více skupin" data-start="691.03"}
+
+## Snímek 11: Průměr více skupin {#nadpis-snimek-11 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-11.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 11: Průměr více skupin. Skupiny 10 a 30 osob, průměry 4 a 8 minut (10 × 4 + 30 × 8) / 40 = 7 minut Prostý průměr (4 + 8) / 2 = 6 odpovídá na jinou otázku Ze skupinových mediánů společný medián neurčíme"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 11:31]{.prez-cas-snimku}
+
+- Průměr souvisí se součtem, a proto umíme spojit průměry několika skupin, známe-li jejich velikosti. U mediánu to obecně nejde.
+
+- Deset účastníků dokončilo úlohu v průměru za 4 minuty a třicet účastníků za 8 minut. První skupina strávila úlohou celkem 10 × 4 = 40 minut, druhá 30 × 8 = 240 minut, dohromady 280 minut.
+
+- Součet vydělíme počtem všech lidí: 280 / 40 = 7 minut. Tomuto postupu říkáme **vážený průměr** (*weighted mean*): každý skupinový průměr dostává váhu podle velikosti své skupiny. Společný průměr leží blíže k 8 minutám, protože větší skupina přispívá více.
+
+- Prostý průměr dvou skupinových průměrů, (4 + 8) / 2 = 6, by dal oběma skupinám stejnou váhu, přestože jedna má třikrát více lidí. Odpovídá na jinou otázku: jaký je průměr dvou skupinových charakteristik.
+
+- Stejný princip platí pro tabulku četností: každou hodnotu započítáme tolikrát, kolikrát se vyskytla. Z úplné tabulky dostaneme průměr přesně, z tabulky intervalů jen přibližně. Ze skupinových mediánů a velikostí skupin společný medián obecně nezjistíme, protože neznáme uspořádání jednotlivých hodnot.
+
+- **Otázka k zamyšlení:** *Dva semináře mají průměrný počet bodů 60 a 80. Kdy je společný průměr přesně 70?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Jen když mají oba semináře stejný počet studentů.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Kvantily a percentilové pořadí" data-start="782.46"}
+
+## Snímek 12: Kvantily a percentilové pořadí {#nadpis-snimek-12 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-12.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 12: Kvantily a percentilové pořadí."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 13:02]{.prez-cas-snimku}
+
+- Druhá část se ptá, jak popsat jiné místo rozdělení než jeho prostředek, například dobu, do níž úlohu dokončí většina účastníků. Potom obrátíme otázku: jaké postavení má konkrétní výsledek mezi ostatními.
+
+:::::
+
+::::
+
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Kvantily, percentily a kvartily" data-start="799.72"}
+
+## Snímek 13: Kvantily, percentily a kvartily {#nadpis-snimek-13 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-13.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 13: Kvantily, percentily a kvartily. Kvantil qp: hodnota na škále pro zvolenou úroveň p Úroveň p | 0,25 | 0,50 | 0,75 Percentil | 25. percentil | 50. percentil | 75. percentil Kvartil | 1. kvartil | 2. kvartil = medián | 3. kvartil Příklad 4, 5, 5, 6, 10 | 5 minut | 5 minut | 6 minut Kvartil je hraniční hodnota na škále, ne čtvrtina lidí Číselná data: lineární interpolace, v Excelu PERCENTIL.INC"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 13:20]{.prez-cas-snimku}
+
+- Medián popisuje prostřední polohu. Často nás ale zajímá jiné místo rozdělení, například doba, do níž úlohu dokončí devět z deseti účastníků. K tomu slouží kvantily.
+
+- **Kvantil** (*quantile*) je hodnota na škále spojená se zvolenou úrovní kumulativního zastoupení. Úroveň značíme *p* a volíme ji jako podíl od 0 do 1; kvantil pak zapisujeme *q~p~*. Zde je *p* námi zvolená úroveň, ne relativní četnost kategorie z minulé kapitoly.
+
+- **Percentily** (*percentiles*) vyjadřují úrovně v setinách: 25. percentil je kvantil pro *p* = 0,25. **Kvartily** (*quartiles*) jsou kvantily pro čtvrtinu, polovinu a tři čtvrtiny; druhý kvartil je medián. V literatuře se pro kvartily používají také značky Q s indexem 1, 2 a 3.
+
+- Slovo kvartil zde označuje hraniční hodnotu na škále, nikoli jednu ze čtyř skupin lidí. V našem příkladu je 1. kvartil 5 minut, medián 5 minut a 3. kvartil 6 minut.
+
+- V konečném souboru nelze vždy oddělit přesně požadovaný podíl dat, proto existuje více konvencí výpočtu. Pro číselná data používáme postup s lineární interpolací, který odpovídá funkci PERCENTIL.INC; u ordinálních kategorií kumulativní odečet. Oba si ukážeme na dalších slidech.
+
+- **Otázka k zamyšlení:** *Co je nepřesného na větě Petr je v prvním kvartilu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kvartil je hranice na škále, ne skupina lidí. Přesněji: Petr má skór nejvýše rovný 1. kvartilu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Výpočet kvantilu s interpolací" data-start="892.76"}
+
+## Snímek 14: Výpočet kvantilu s interpolací {#nadpis-snimek-14 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-14.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 14: Výpočet kvantilu s interpolací. pozice = 1 + 𝑛 − 1 × 𝑝 Jedenáct časů, 17. percentil: pozice = 1 + 10 × 0,17 = 2,7 Mezi 2. hodnotou (5 minut) a 3. hodnotou (7 minut), v sedmi desetinách cesty 𝑞 0,17 = 5 + 0,7 × (7 − 5) = 6,4 Výsledek 6,4 minuty nemusí být pozorovanou hodnotou Seřazené časy: 4, 5, 7, 8, 9, 10, 12, 13, 15, 18, 22 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 14:53]{.prez-cas-snimku}
+
+- Jak kvantil číselných dat vypočítat? Ukážeme si to na jedenácti různých dobách dokončení úlohy, seřazených od 4 do 22 minut.
+
+- Mezi jedenácti pozicemi je deset mezer. Nejmenší hodnotě přiřadíme úroveň 0 %, největší 100 % a mezi sousedními pozicemi postupujeme vždy o stejný díl, zde o 10 procentních bodů. Horní graf tyto přiřazené úrovně ukazuje.
+
+- Pro zvolenou úroveň *p* určíme pozici v seřazené řadě: pozice = 1 + (*n* − 1) × *p*. Pro 17. percentil je to 1 + 10 × 0,17 = 2,7. Hledaná hodnota tedy leží mezi druhým časem (5 minut) a třetím časem (7 minut). Hodnotu na *i*-té pozici seřazené řady značíme *x*~(*i*)~.
+
+- Desetinná část pozice, 0,7, říká, jakou část cesty mezi oběma hodnotami urazíme. Tomu říkáme **lineární interpolace** (*linear interpolation*): 5 + 0,7 × (7 − 5) = 5 + 1,4 = 6,4 minuty. Dolní graf ukazuje tento úsek zvětšený. Obecně: nižší sousední hodnota plus příslušná část rozdílu k vyšší hodnotě.
+
+- Přiřazené úrovně nejsou podíly lidí. Každý účastník tvoří 1/11 ≈ 9,1 % souboru a nejvýše 5 minut potřebovali dva z jedenácti, tedy 18,2 %, ne 10 %. Podobně u našich pěti časů vychází 90. percentil 6 + 0,6 × (10 − 6) = 8,4 minuty, a přitom nejvýše 8,4 minuty potřebovali jen čtyři z pěti, tedy 80,0 %.
+
+- Je-li pozice celé číslo, vezmeme přímo příslušnou hodnotu. Pro pět časů 4, 5, 5, 6, 10 má 1. kvartil pozici 1 + 4 × 0,25 = 2, tedy hodnotu 5 minut.
+
+- **Otázka k zamyšlení:** *V testu paměti vyšel 1. kvartil 5,75 slova, i když si lze vybavit jen celá slova. Je výsledek chybný?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Není. Interpolovaný kvantil je vypočtená hranice na číselné škále, ne pozorovaná hodnota.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Kvantil jako pozorovaná hodnota nebo kategorie" data-start="1007.62"}
+
+## Snímek 15: Kvantil jako pozorovaná hodnota nebo kategorie {#nadpis-snimek-15 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-15.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 15: Kvantil jako pozorovaná hodnota nebo kategorie. Vybereme první hodnotu či kategorii, u níž kumulativní podíl dosáhne úrovně Doba (minuty) | 4 | 5 | 6 | 10 Kumulativní podíl | 20 % | 60 % | 80 % | 100 % 90. percentil: 10 minut; interpolací 8,4 minuty – jiné pravidlo, ne chyba Odpočatost: 75. percentil = „dost“ (kumulativně „trochu“ 50,0 %, „dost“ 83,3 %) Kódy kategorií neinterpolujeme: „odpočatost 3,5“ není kategorie"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:48]{.prez-cas-snimku}
+
+- Interpolace vytváří hodnoty mezi pozorováními. Někdy ale potřebujeme, aby kvantil byl hodnotou nebo kategorií, která v datech skutečně je. Pak použijeme kumulativní odečet.
+
+- Kvantil je **nejnižší pozorovaná hodnota nebo kategorie, u níž kumulativní podíl poprvé dosáhne zvolené úrovně**. U našich pěti časů jsou kumulativní podíly 20 % u 4 minut, 60 % u 5 minut, 80 % u 6 minut a 100 % u 10 minut.
+
+- Pro 90. percentil nestačí 6 minut (80 %), teprve u 10 minut dosáhne kumulativní podíl 100 %, a 90. percentil je proto 10 minut. Odpovídá na otázku, jaký nejnižší časový limit by v tomto souboru stačil alespoň 90 % účastníků. Interpolací vyšlo 8,4 minuty: jde o jiné pravidlo, ne o chybu. Kumulativní podíl může úroveň i přesáhnout; 10. i 20. percentil jsou 4 minuty.
+
+- U **ordinálních kategorií** v učebnici používáme vždy kumulativní odečet. Odpovědi na otázku o odpočatosti „vůbec, trochu, trochu, dost, dost, zcela“ mají kumulativní podíly 16,7 %, 50,0 %, 83,3 % a 100 %. Medián je „trochu“, 75. percentil „dost“ a 90. percentil „zcela“.
+
+- Kódy kategorií neinterpolujeme. Interpolace kódů 1 až 4 by dala pro 90. percentil 3,5, s kódy 1, 2, 10 a 100 by vyšlo 55; výsledek by tedy závisel na libovolném očíslování. Kumulativní odečet vybere v obou případech kategorii „zcela“.
+
+- Výpočet popisuje tento soubor. Kolika budoucím účastníkům limit vystačí, sám nezaručuje.
+
+- **Otázka k zamyšlení:** *Stačí limit 8,4 minuty alespoň 90 % účastníků tohoto souboru?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nestačí, vystačí jen čtyřem z pěti, tedy 80,0 %. Chceme-li limit, který splní požadavek v datech, použijeme kumulativní odečet.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Percentil a percentilové pořadí" data-start="1110.9"}
+
+## Snímek 16: Percentil a percentilové pořadí {#nadpis-snimek-16 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-16.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 16: Percentil a percentilové pořadí. Dvě opačné otázky Percentil: známe úroveň, hledáme hodnotu; 50. percentil = 5 minut Percentilové pořadí: známe hodnotu, počítáme podíl hodnot nejvýše rovných; 5 minut: 3 z 5, tedy 60 Se shodami: inkluzivně 60, exkluzivně 20, kompromisně 40"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 18:31]{.prez-cas-snimku}
+
+- S percentilem se snadno plete podobně znějící pojem, percentilové pořadí. Odpovídají ale na opačné otázky.
+
+- U percentilu známe úroveň a hledáme hodnotu: 50. percentil našich pěti časů je 5 minut. U **percentilového pořadí** (*percentile rank*) známe hodnotu a ptáme se, jaké má v souboru postavení.
+
+- V této učebnici používáme inkluzivní konvenci: percentilové pořadí je procento výsledků **menších nebo rovných** dané hodnotě. Nejvýše 5 minut potřebovali tři z pěti účastníků, tedy 60 %. Percentilové pořadí času 5 minut je 60.
+
+- Hodnota 5 minut je tedy 50. percentilem a současně má percentilové pořadí 60; kvůli shodným hodnotám nejde o vratné převody. Píšeme „60. percentil“ s tečkou, ale „percentilové pořadí 60“ bez tečky, protože jde o číslo na stupnici 0 až 100.
+
+- Konvence se liší zacházením se shodami. Exkluzivní konvence počítá jen menší hodnoty a dá 20, kompromisní přičte polovinu shodných a dá 40. Jmenovatelem je vždy počet všech hodnot.
+
+- Při čtení testových norem proto potřebujeme znát použitou konvenci a referenční skupinu. Vysoké percentilové pořadí také neznamená automaticky lepší výsledek: u doby řešení znamená delší dobu.
+
+- **Otázka k zamyšlení:** *Student má v testu pozornosti percentilové pořadí 90. Vyřešil správně 90 % úloh?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Jeho skór je vyšší nebo roven skórům 90 % referenční skupiny; o podílu správných odpovědí to nic neříká.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Rozpětí, rozptyl a směrodatná odchylka" data-start="1210.32"}
+
+## Snímek 17: Rozpětí, rozptyl a směrodatná odchylka {#nadpis-snimek-17 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-17.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 17: Rozpětí, rozptyl a směrodatná odchylka."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 20:10]{.prez-cas-snimku}
+
+- Třetí část přechází od polohy k variabilitě. Začneme ukazateli, které vycházejí ze dvou vybraných hodnot, a skončíme rozptylem a směrodatnou odchylkou, které využívají odchylky všech pozorování.
+
+:::::
+
+::::
+
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Rozpětí celku a prostřední části" data-start="1225.07"}
+
+## Snímek 18: Rozpětí celku a prostřední části {#nadpis-snimek-18 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-18.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 18: Rozpětí celku a prostřední části. 4 5 5 6 10 minut Variační rozpětí = maximum − minimum = 10 − 4 = 6 minut Využívá jen dvě krajní hodnoty; po změně 10 → 30 vzroste na 26 minut mezikvartilové rozpětí = 𝑞 0,75 − 𝑞 0,25 = 6 − 5 = 1 minuta Šířka prostřední části rozdělení; změna 10 → 30 ji zde nezmění IQR (interquartile range) je běžná zkratka mezikvartilového rozpětí"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 20:25]{.prez-cas-snimku}
+
+- Nejjednodušší ukazatele variability vycházejí z hodnot, které už známe: z minima, maxima a kvartilů.
+
+- **Variační rozpětí** (*range*) je rozdíl největší a nejmenší pozorované hodnoty. U našich dob je to 10 − 4 = 6 minut. **Minimum** a **maximum** zde znamenají pozorované hodnoty, ne nejnižší a nejvyšší možnou hodnotu nástroje. Zápis „od 4 do 10 minut“ popisuje obě krajní hodnoty, šířka 6 minut je jedno číslo.
+
+- Variační rozpětí využívá jen dvě krajní hodnoty, takže je velmi citlivé na jediné vzdálené pozorování: po nahrazení 10 minut 30 minutami vzroste na 26 minut. Přidáním pozorování se nikdy nezmenší: přidáme-li 7 minut, zůstane 6 minut, přidáme-li 12 minut, vzroste na 12 − 4 = 8 minut.
+
+- **Mezikvartilové rozpětí** (*interquartile range*, běžně IQR) je rozdíl 3. a 1. kvartilu: 6 − 5 = 1 minuta. Zachycuje šířku prostřední části rozdělení a krajní hodnoty ho neovlivní; po změně 10 → 30 se zde nezmění.
+
+- Označení „prostředních 50 % dat“ je užitečné zjednodušení: u malých souborů a při shodných hodnotách nemusí interval mezi kvartily obsahovat přesně polovinu pozorování. U ordinálních kategorií lze kvartily určit, ale jejich rozdíl vyžaduje smysluplné vzdálenosti mezi kategoriemi.
+
+- **Otázka k zamyšlení:** *Platí, že větší soubor má vždy větší variační rozpětí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Neplatí. U dvou samostatných výběrů jde o tendenci, ne o záruku; platí jen to, že přidáním dalšího pozorování se rozpětí téhož souboru nezmenší.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Odchylky od průměru" data-start="1305.97"}
+
+## Snímek 19: Odchylky od průměru {#nadpis-snimek-19 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-19.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 19: Odchylky od průměru. Doba (min) | Odchylka | Absolutní odchylka 4 | −2 | 2 5 | −1 | 1 5 | −1 | 1 6 | 0 | 0 10 | 4 | 4 Součet | 0 | 8 Součet odchylek od průměru je vždy 0 Průměrná absolutní odchylka: 8 / 5 = 1,6 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 21:46]{.prez-cas-snimku}
+
+- Rozpětí pracují jen s vybranými hodnotami. Další ukazatele variability využívají všechna pozorování: ptají se, jak daleko je každá hodnota od středu.
+
+- **Odchylka** (*deviation*) je rozdíl hodnoty od zvoleného referenčního bodu, zde od průměru 6 minut. Pro naše doby jsou odchylky −2, −1, −1, 0 a 4 minuty. Záporná odchylka znamená hodnotu pod průměrem, kladná nad průměrem.
+
+- Součet odchylek od průměru je vždy nula: záporné a kladné odchylky se přesně vyruší. Průměr je **těžištěm** hodnot. Proto nemůžeme variabilitu měřit prostým průměrem odchylek, vyšel by vždy nula.
+
+- Jedna možnost je vzít **absolutní hodnotu** (*absolute value*), tedy vzdálenost od nuly bez ohledu na směr: 2, 1, 1, 0 a 4 minuty. Na grafu jsou to délky úseček mezi body a čarou průměru; jejich součet je 8 minut.
+
+- **Průměrná absolutní odchylka od průměru**, kterou v učebnici zkracujeme MeanAD, je 8 / 5 = 1,6 minuty: doby jsou od svého průměru vzdálené průměrně o 1,6 minuty. Odolná vůči vzdáleným hodnotám není, protože vzdálená hodnota změní svou odchylku i průměr. V literatuře se pro různé ukazatele používá zkratka MAD, proto vždy ověřujeme definici.
+
+- **Otázka k zamyšlení:** *Znamená nulový součet odchylek, že data nemají žádnou variabilitu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Nulový součet odchylek od průměru platí pro každý soubor; o variabilitě vypovídají až velikosti odchylek.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Čtverce odchylek a rozptyl" data-start="1383.38"}
+
+## Snímek 20: Čtverce odchylek a rozptyl {#nadpis-snimek-20 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-20.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 20: Čtverce odchylek a rozptyl. Součet čtverců odchylek: 4 + 1 + 1 + 0 + 16 = 22 min² Průměr čtverců těchto pěti hodnot: 22 / 5 = 4,4 min² 𝑠 2 = 𝑖=1 𝑛 𝑥 𝑖 − 𝑚 2 𝑛 − 1 𝑠 2 = 22 4 = 5,5 min² Výběrový rozptyl odhaduje rozptyl populace"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 23:03]{.prez-cas-snimku}
+
+- Druhý způsob, jak zabránit vyrušení kladných a záporných odchylek, je umocnit je na druhou. Na tomto postupu stojí rozptyl a směrodatná odchylka.
+
+- **Druhá mocnina**, čili čtverec, znamená vynásobit číslo samo sebou: (−2)^2^ = 4 a 4^2^ = 16. Na grafu je každá odchylka stranou čtverce a čtverec odchylky je jeho plocha. Čtverce odchylek jsou 4, 1, 1, 0 a 16. Dvojnásobná vzdálenost znamená čtyřnásobnou plochu, čtyřnásobná šestnáctinásobnou.
+
+- **Součet čtverců odchylek od průměru** je 22 min². Pozor: nejde o součet druhých mocnin původních hodnot (ten je 202) ani o druhou mocninu součtu (900).
+
+- **Rozptyl** (*variance*) je založen na tomto součtu. Chceme-li popsat právě těchto pět hodnot, vydělíme 22 pěti a dostaneme 4,4 min². Když z výběru odhadujeme rozptyl populace, používáme **výběrový rozptyl** (*sample variance*) *s*^2^ s dělením *n* − 1: 22 / 4 = 5,5 min². Dále značkou *s*^2^ myslíme vždy výběrový rozptyl. Proč dělíme *n* − 1, vysvětlíme na dalším slidu.
+
+- Rozptyl je ve čtverečních jednotkách, zde v minutách na druhou, což se špatně interpretuje. K původním jednotkám se vrátíme směrodatnou odchylkou.
+
+- **Otázka k zamyšlení:** *Proč nelze spočítat výběrový rozptyl z jediného pozorování?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Protože bychom dělili nulou: jmenovatel je počet pozorování minus jedna. Z jediné hodnoty se o tom, jak se lidé liší, nic nedozvíme.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Proč při odhadu dělíme n − 1" data-start="1472.47"}
+
+## Snímek 21: Proč při odhadu dělíme n − 1 {#nadpis-snimek-21 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-21.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 21: Proč při odhadu dělíme n − 1. Průměr je přizpůsoben týmž datům Populace: μ a σ2; výběr: m a s2 Dělení n dává v průměru (n − 1)/n × σ2; dělení n − 1 je nestranné Stupně volnosti: odchylky se sčítají na nulu, volně lze určit jen n − 1 Simulace: 20 000 výběrů pro každé n z populace 2, 4, 6, 8 a 10 minut (σ2 = 8 min²)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 24:32]{.prez-cas-snimku}
+
+- Proč při odhadu populačního rozptylu dělíme *n* − 1 a ne *n*? Důvod souvisí s tím, že průměr počítáme ze stejných dat jako odchylky.
+
+- U populace mluvíme o **populačním průměru** μ (čteme „mí“) a **populačním rozptylu** σ^2^ („sigma na druhou“). Výběrový průměr *m* a výběrový rozptyl *s*^2^ počítáme z dat, μ a σ^2^ zpravidla neznáme a odhadujeme je.
+
+- Výběrový průměr je bod, od něhož je součet čtverců odchylek nejmenší možný. Kdybychom znali μ a počítali odchylky od něj, vyšel by součet stejný nebo větší. Variabilita měřená kolem průměru přizpůsobeného týmž datům proto vychází soustavně o něco menší: při dělení *n* je dlouhodobý průměr výsledků (*n* − 1)/*n* × σ^2^. Dělení *n* − 1 toto podhodnocení vyrovnává a dává **nestranný odhad** (*unbiased estimator*).
+
+- Graf ukazuje simulaci. Z modelové populace s hodnotami 2, 4, 6, 8 a 10 minut a rozptylem 8 min² jsme pro každou velikost výběru vytvořili 20 000 náhodných výběrů s vracením. Při dělení *n* vyšly průměrné rozptyly 6,41, 7,62 a 7,93 (očekáváme 6,4, 7,6 a 7,92); při dělení *n* − 1 vyšly 8,01, 8,02 a 8,01. Jednotlivé body přitom při *n* = 5 sahají od téměř nuly po více než dvojnásobek osmi: nestranný je postup, ne každý výsledek.
+
+- S tím souvisejí **stupně volnosti** (*degrees of freedom*). Odchylky od průměru se musí sečíst na nulu. Známe-li čtyři z pěti odchylek, například −2, −1, −1 a 0, pátá už musí být 4. Jedna podmínka ubírá jednu volnost, takže volně lze určit jen *n* − 1 odchylek. Žádného účastníka přitom nevyřazujeme.
+
+- Simulace vztah ilustruje, nenahrazuje matematické zdůvodnění. Korekce také nenapraví nereprezentativní výběr, chybné měření ani závislost pozorování.
+
+- **Otázka k zamyšlení:** *Je odhad s dělením počtem pozorování minus jedna v každém jednotlivém výběru blíže skutečnému rozptylu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Nestrannost je vlastnost dlouhodobého průměru při opakování výběru, ne záruka pro jeden výběr.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Směrodatná odchylka" data-start="1627.55"}
+
+## Snímek 22: Směrodatná odchylka {#nadpis-snimek-22 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-22.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 22: Směrodatná odchylka. 4 5 5 6 10 minut 𝑠 = 𝑠 2 = 5,5 ≈ 2,35 minuty Odmocnina vrací původní jednotky: minuty místo min² Není totožná s průměrnou absolutní odchylkou (1,6 minuty) Neříká, že se každý liší od průměru právě o 2,35 minuty Bez předpokladu o tvaru rozdělení neurčuje podíl hodnot mezi m − s a m + s"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 27:08]{.prez-cas-snimku}
+
+- Rozptyl 5,5 min² je ve čtverečních jednotkách. Abychom variabilitu vyjádřili v minutách, vezmeme jeho druhou odmocninu.
+
+- **Směrodatná odchylka** (*standard deviation*), značená *s*, je **druhá odmocnina** výběrového rozptylu: √5,5 ≈ 2,35 minuty. Značka ≈ znamená přibližnou rovnost po zaokrouhlení; mezivýpočty nezaokrouhlujeme. Populační směrodatnou odchylku značíme σ.
+
+- Směrodatná odchylka vyjadřuje typickou vzdálenost hodnot od průměru v původních jednotkách, ale vypočtenou přes druhé mocniny. Proto není totožná s průměrnou absolutní odchylkou 1,6 minuty a je citlivější ke vzdáleným hodnotám: po nahrazení 10 minut 30 minutami vzroste z 2,35 na 11,20 minuty.
+
+- Nestrannost výběrového rozptylu se na odmocninu nepřenáší. V simulaci s pěti hodnotami vyšel průměr výběrových směrodatných odchylek 2,73 minuty, zatímco σ = √8 ≈ 2,83 minuty.
+
+- Co směrodatná odchylka neříká: netvrdí, že se každý účastník liší od průměru právě o 2,35 minuty. A bez dalšího předpokladu o tvaru rozdělení neurčuje, jaký podíl hodnot leží mezi *m* − *s* a *m* + *s*; taková pravidla přinese až normální rozdělení. Nulová směrodatná odchylka při alespoň dvou hodnotách znamená, že jsou všechny hodnoty stejné; přesnost měření tím doložena není.
+
+- **Otázka k zamyšlení:** *Převedeme minuty na sekundy a směrodatná odchylka vzroste šedesátkrát. Liší se lidé víc?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Změnila se jen jednotka, ve které vzdálenosti vyjadřujeme.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Odolná shrnutí, krabicový graf a entropie" data-start="1707.63"}
+
+## Snímek 23: Odolná shrnutí, krabicový graf a entropie {#nadpis-snimek-23 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-23.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 23: Odolná shrnutí, krabicový graf a entropie."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 28:28]{.prez-cas-snimku}
+
+- Čtvrtá část se ptá, jak shrnout data tak, aby několik krajních hodnot výsledek výrazně nezměnilo, jak takové hodnoty ukázat v krabicovém grafu a jak popsat variabilitu kategorií, u nichž průměr ani směrodatná odchylka smysl nemají.
+
+:::::
+
+::::
+
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Medián absolutních odchylek od mediánu" data-start="1725.63"}
+
+## Snímek 24: Medián absolutních odchylek od mediánu {#nadpis-snimek-24 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-24.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 24: Medián absolutních odchylek od mediánu. 4 5 5 6 10 minut; medián 5 minut 1 0 0 1 5 vzdálenosti od mediánu 0 0 1 1 5 seřazeno: MedAD = 1 minuta Změna 10 → 30: MedAD stále 1 minuta, s vzroste z 2,35 na 11,20 minuty Odolný vůči několika krajním hodnotám; může ale přehlédnout variabilitu menší části souboru"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 28:46]{.prez-cas-snimku}
+
+- Průměr i směrodatná odchylka reagují na vzdálené hodnoty. Někdy chceme ukazatel variability, který několik krajních hodnot výrazně nezmění. Takovým ukazatelem je medián absolutních odchylek od mediánu.
+
+- **Medián absolutních odchylek od mediánu** (*median absolute deviation about the median*), zkráceně MedAD, vypočteme ve třech krocích. Určíme medián dat, zde 5 minut. Spočítáme vzdálenost každé hodnoty od něj: 1, 0, 0, 1 a 5 minut. Vzdálenosti seřadíme, 0, 0, 1, 1, 5, a vezmeme jejich medián: **1 minuta**.
+
+- Po nahrazení 10 minut 30 minutami se poslední vzdálenost změní na 25, ale medián vzdáleností zůstane 1 minuta. Výběrová směrodatná odchylka přitom vzroste z 2,35 na 11,20 minuty.
+
+- Slovem **robustní** zde míníme **odolnost vůči krajním hodnotám** (*resistance*). Robustnost je v statistice širší pojem, proto vždy upřesňujeme, vůči čemu je postup odolný.
+
+- Odolnost neznamená úplnou necitlivost. Pro hodnoty 5, 5, 5, 8 a 10 vyjde MedAD nula, i když hodnoty stejné nejsou: ukazatel přehlédne variabilitu menší části souboru.
+
+- Uvádíme MedAD bez přepočtu. Některé programy jej násobí přibližně 1,4826, aby při normálním rozdělení odhadoval σ; to už je jiná veličina, proto u výstupu z programu vždy ověříme definici.
+
+- **Otázka k zamyšlení:** *V souboru 2, 3, 4, 5 a 16 minut nahradíme hodnotu 16 hodnotou 100. Jak se změní MedAD a variační rozpětí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  MedAD zůstane 1 minuta, protože se změní jen největší vzdálenost. Variační rozpětí vzroste ze 14 na 98 minut.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Ořezaný a winsorizovaný průměr" data-start="1811.83"}
+
+## Snímek 25: Ořezaný a winsorizovaný průměr {#nadpis-snimek-25 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-25.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 25: Ořezaný a winsorizovaný průměr. Krajní hodnoty vynecháme, nebo nahradíme 10 % na každém konci: jedna nejnižší a jedna nejvyšší hodnota Ořezaný průměr: 47 / 8 = 5,875 ≈ 5,88 minuty Winsorizovaný průměr: 59 / 10 = 5,9 minuty Pravidlo volíme předem; původní data uchováme Deset časů: 2, 3, 4, 5, 5, 6, 7, 8, 9, 31 minut; průměr 8, medián 5,5 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 30:12]{.prez-cas-snimku}
+
+- Odolná shrnutí existují i pro polohu. Kromě mediánu se používají průměry, které omezí vliv krajních hodnot: ořezaný a winsorizovaný průměr.
+
+- Graf ukazuje deset časů 2, 3, 4, 5, 5, 6, 7, 8, 9 a 31 minut s průměrem 8 minut a mediánem 5,5 minuty. **Ořezání** (*trimming*) 10 % na každém konci vynechá jednu nejnižší a jednu nejvyšší hodnotu. **Ořezaný průměr** (*trimmed mean*) zbylých osmi hodnot je 47 / 8 = 5,875, po zaokrouhlení 5,88 minuty.
+
+- **Winsorizace** (*winsorization*) krajní hodnoty nevynechá, ale pro výpočet je nahradí nejbližšími ponechanými: 2 nahradíme 3 a 31 nahradíme 9. **Winsorizovaný průměr** (*winsorized mean*) všech deseti hodnot je 59 / 10 = 5,9 minuty.
+
+- Procento ořezání se v učebnici vztahuje ke každému konci zvlášť. Počet vynechaných hodnot na jednom konci je úroveň krát *n*, zaokrouhlená dolů: u 18 hodnot vyjde 1,8, vynecháme tedy jednu hodnotu na každém konci, celkem dvě z 18, tedy 11,1 %. Medián je krajním případem ořezaného průměru, kdy ořezáváme téměř 50 % z každé strany.
+
+- Odolnost není totéž co správnost. Tyto postupy odpovídají na jinou otázku než běžný průměr a nesmíme je volit dodatečně podle toho, jaký výsledek chceme. Pravidlo zvolíme předem, uvedeme je ve zprávě a původní data uchováme. Pokud nás zajímá celkový čas všech účastníků, dlouhé platné časy vynechat nelze.
+
+- **Otázka k zamyšlení:** *Kolik hodnot vynecháme při desetiprocentním ořezání pěti hodnot?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Žádnou. Deset procent z pěti je 0,5 a to se zaokrouhlí dolů na nulu; ořezaný průměr se pak rovná běžnému průměru.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Krabicový graf" data-start="1896.86"}
+
+## Snímek 26: Krabicový graf {#nadpis-snimek-26 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-26.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 26: Krabicový graf. Krabice: 1. kvartil 40, medián 50, 3. kvartil 60 IQR = 20 bodů; 1,5 × IQR = 30 bodů Pomocné meze: 40 − 30 = 10 a 60 + 30 = 90 Vousy končí na pozorováních uvnitř mezí: 15 a 85 Body za mezemi (2, 5, 95, 98): podezřelá odlehlá pozorování, ne důkaz chyby 41 modelových testových skórů v bodech"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 31:37]{.prez-cas-snimku}
+
+- Kvartily, medián a krajní hodnoty umíme zobrazit jedním úsporným grafem. **Krabicový graf** (*boxplot*) je užitečný hlavně při porovnávání několika skupin.
+
+- Použijeme modelový soubor testových skórů 41 účastníků. Kvartily určíme stejnou interpolací jako dosud; pozice 11, 21 a 31 dávají 40, 50 a 60 bodů. Krabice sahá od 1. kvartilu ke 3. kvartilu, tedy od 40 do 60 bodů, a čára uvnitř označuje medián 50 bodů. Výška krabice je mezikvartilové rozpětí, 20 bodů.
+
+- Dále spočítáme 1,5násobek mezikvartilového rozpětí, 30 bodů, a určíme pomocné meze: dolní 40 − 30 = 10 a horní 60 + 30 = 90 bodů. V běžném krabicovém grafu se meze nekreslí; zde jsou vyznačeny tečkovaně jen kvůli výkladu.
+
+- **Vousy** (*whiskers*) sahají k nejnižšímu a nejvyššímu skutečnému pozorování, které ještě leží uvnitř mezí: zde k 15 a 85 bodům. Meze určují nejzazší možný dosah vousů, ne jejich skutečné konce.
+
+- Pozorování za mezemi, zde 2, 5, 95 a 98 bodů, zobrazíme samostatnými body jako **podezřelá odlehlá pozorování**. Pravidlo 1,5násobku je pomůcka k označení neobvyklých hodnot, nikoli důkaz chyby nebo pokyn k vyřazení; u zešikmených dat mohou být body za mezí zcela přirozené.
+
+- Krabicový graf některé vlastnosti skrývá, například dva vrcholy rozdělení; proto k němu rádi přidáváme jednotlivá pozorování jako body. Různé programy také určují kvartily a vousy různě, například až k minimu a maximu nebo k vybraným percentilům, proto vždy zjistíme použitou definici.
+
+- **Otázka k zamyšlení:** *Dolní pomocná mez je 10 bodů. Proč dolní vous nekončí na 10?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Protože mezi 10 a 15 body žádné pozorování neleží. Vous končí vždy na skutečném pozorování.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Variabilita kategorií: entropie" data-start="1991.48"}
+
+## Snímek 27: Variabilita kategorií: entropie {#nadpis-snimek-27 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-27.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 27: Variabilita kategorií: entropie. Četnosti popíší rozdělení úplně; entropie je jedním souhrnným číslem Nulová při úplné koncentraci; pro daný počet kategorií nejvyšší při rovnoměrném zastoupení Nerozlišuje pořadí ani vzdálenosti kategorií; porovnáváme při stejném vymezení kategorií"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 33:11]{.prez-cas-snimku}
+
+- Dosud jsme měřili variabilitu číselných dat. U nominálních kategorií, například strategií učení, nemá rozptyl kódů ani směrodatná odchylka smysl. Přesto se skupiny mohou lišit tím, jak rozmanitě jsou kategorie zastoupeny.
+
+- Rozdělení kategorií popisují úplně četnosti a podíly. Chceme-li rozmanitost shrnout jedním číslem, můžeme použít **Shannonovu entropii** (*Shannon entropy*), zde značenou *h*. Vyjadřuje nejistotu ohledně toho, do které kategorie patří náhodně vybraný člověk.
+
+- Grafy ukazují čtyři strategie učení. Používají-li všichni stejnou strategii, je entropie **0 bitů**: o kategorii nevládne žádná nejistota. Při podílech 0,5, 0,25, 0,25 a 0 vychází **1,5 bitu**. Při rovnoměrném zastoupení všech čtyř strategií je entropie největší možná pro čtyři kategorie, **2 bity**. Jednotka **bit** (*bit*) odpovídá logaritmu o základu 2; samotný výpočet je nepovinný.
+
+- Entropie nerozlišuje pořadí ani vzdálenosti kategorií a závisí na tom, jak kategorie vymezíme: rozdělením jedné kategorie na dvě podkategorie se může zvýšit, aniž se změnilo chování lidí. Skupiny proto porovnáváme jen při stejném vymezení kategorií. Entropie také není ukazatelem kvality strategií ani dat.
+
+- **Otázka k zamyšlení:** *Ve skupině A používá všech 20 lidí stejnou ze čtyř strategií, ve skupině B každou strategii pět lidí. Kde je entropie vyšší a co z toho plyne o účinnosti strategií?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Vyšší je ve skupině B, kde je největší možná; ve skupině A je nulová. O účinnosti strategií entropie nic neříká.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Změna jednotek a sdělení výsledků" data-start="2082.2"}
+
+## Snímek 28: Změna jednotek a sdělení výsledků {#nadpis-snimek-28 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-28.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 28: Změna jednotek a sdělení výsledků."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 34:42]{.prez-cas-snimku}
+
+- Pátá část odpovídá na dvě praktické otázky: co se stane se statistikami, když změníme jednotky nebo hodnoty jinak převedeme, a jak z mnoha ukazatelů vybrat ty vhodné a výsledek zapsat.
+
+:::::
+
+::::
+
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Posun a změna jednotek" data-start="2096.55"}
+
+## Snímek 29: Posun a změna jednotek {#nadpis-snimek-29 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-29.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 29: Posun a změna jednotek. 𝑦 𝑖 = 𝑎 + 𝑏 𝑥 𝑖 Ukazatel | Původní data | Přičteme 2 minuty | Převod na sekundy (× 60) Průměr | 6 min | 8 min | 360 s Medián | 5 min | 7 min | 300 s Směrodatná odchylka | 2,35 min | 2,35 min | 140,71 s Rozptyl | 5,5 min² | 5,5 min² | 19 800 s² Posun mění polohu, ne variabilitu; s se násobí |b|, rozptyl b2 Nelineární převod (např. x2): statistiky počítáme znovu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 34:57]{.prez-cas-snimku}
+
+- Co se stane se statistikami, když změníme jednotky nebo ke všem hodnotám něco přičteme? Nemusíme vše počítat znovu, stačí znát několik pravidel.
+
+- **Transformace** (*transformation*) je pravidlo převodu hodnot. **Lineární transformace** (*linear transformation*) převádí každou původní hodnotu *x~i~* na novou hodnotu *y~i~* = *a* + *b* *x~i~*; matematicky přesnější název je afinní. Konstanta *a* je společný posun, který může být i záporný, a *b* společný násobitel. Při nenulovém *b* lze převod obrátit.
+
+- Přičteme-li ke každé době 2 minuty přípravy, všechny hodnoty se posunou stejně. Průměr, medián i kvantily se zvýší o 2 minuty: průměr na 8, medián na 7 minut. Rozdíly mezi hodnotami zůstanou stejné, takže rozpětí, odchylky, směrodatná odchylka i rozptyl se nezmění.
+
+- Převedeme-li minuty na sekundy, násobíme každou hodnotu 60. Průměr, medián, rozpětí i směrodatná odchylka se násobí 60: průměr je 360 sekund, směrodatná odchylka 140,71 sekundy. Rozptyl se násobí 60^2^ = 3 600, protože pracuje se čtverci odchylek: 19 800 s². Vyšší číslo neznamená, že se lidé začali více lišit.
+
+- Obecně: ukazatele polohy se převedou na *a* + *b* krát původní hodnota; směrodatná odchylka, rozpětí i mezikvartilové rozpětí se násobí absolutní hodnotou *b* a rozptyl *b*^2^. Při **obrácení skórování** (*reverse scoring*), například „10 minus původní skór“, je *b* = −1: obrátí se pořadí hodnot a 1. a 3. kvartil si vymění role, ale směrodatná odchylka i rozpětí zůstanou stejné.
+
+- **Nelineární transformace** (*nonlinear transformation*), například druhá mocnina, tato pravidla nesplňuje. Průměr čtverců hodnot 4, 5, 5, 6 a 10 je 40,4, ne 6^2^ = 36. Medián lichého počtu hodnot je přímo jednou z hodnot, a proto se převede prostě na 5^2^ = 25. Interpolovaný 90. percentil však vychází 74,4, ne 8,4^2^ = 70,56. Po nelineárním převodu statistiky počítáme znovu z převedených hodnot.
+
+- **Otázka k zamyšlení:** *Může násobení záporným číslem vytvořit zápornou směrodatnou odchylku?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nemůže. Vzdálenosti mezi hodnotami se násobí absolutní hodnotou násobitele a směrodatná odchylka zůstává nezáporná.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Jak vybrat a sdělit statistiky" data-start="2211.07"}
+
+## Snímek 30: Jak vybrat a sdělit statistiky {#nadpis-snimek-30 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-30.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 30: Jak vybrat a sdělit statistiky. Otázka → význam měření → graf → souhrn Otázka a data | Užitečný popis Které strategie učení lidé uvádějí? | Četnosti, podíly, modus; případně entropie Jak lidé hodnotí odpočatost slovními kategoriemi? | Četnosti, kumulativní podíly, prostřední kategorie Kolik času připadá v průměru na člověka? | Průměr, směrodatná odchylka a graf Jak vypadá prostřední část silně zešikmených dob? | Medián, 1. a 3. kvartil; ukázat i chvost Liší se rozdělení mezi dvěma skupinami? | Stejné ukazatele a měřítka; krabicové grafy s body Stejný průměr a směrodatná odchylka neurčují tvar rozdělení; souhrn doplňujeme grafem"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 36:51]{.prez-cas-snimku}
+
+- Probrali jsme řadu ukazatelů. Jak z nich vybrat? Postupujeme od otázky přes význam měření a graf k číselnému souhrnu.
+
+- U nominálních kategorií, například strategií učení, uvádíme četnosti, podíly a modus, případně entropii. U ordinálních kategorií, například slovně hodnocené odpočatosti, uvádíme četnosti, kumulativní podíly a prostřední kategorii; rozdíly kódů nezaměňujeme s měřenou vzdáleností. U kategorií vždy uvedeme jejich znění a vymezení.
+
+- Ptáme-li se, kolik času připadá v průměru na jednoho člověka, potřebujeme průměr; doplníme směrodatnou odchylku a graf. U přibližně souměrného jednovrcholového rozdělení průměr a směrodatná odchylka dobře poslouží i jako hlavní popis.
+
+- U silně zešikmených dob pomohou medián a kvartily popsat prostřední část, ale robustní statistiky mohou chvost opomenout; ten je třeba ukázat. Někdy potřebujeme oba pohledy. Při dvou vrcholech ukážeme celé rozdělení.
+
+- Porovnáváme-li skupiny, použijeme u všech stejné ukazatele, stejné jednotky a stejná měřítka grafů, například krabicové grafy s body, a uvedeme velikosti skupin. Samotný popis nedokládá příčinu rozdílu ani rozdíl na úrovni populace.
+
+- Ani průměr spolu se směrodatnou odchylkou neurčují tvar rozdělení, proto souhrn doplňujeme grafem. V grafech, které kódují velikost délkou sloupce, začíná osa na nule. Poměry hodnot má smysl vyjadřovat jen u škál s přirozenou nulou, například u doby, ne u IQ.
+
+- **Otázka k zamyšlení:** *Doby řešení úlohy mají dlouhý pravý chvost. Co uvedete?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Medián a kvartily pro prostřední část, průměr, pokud nás zajímá celková časová zátěž, a graf, na němž je chvost vidět.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Popis dat a zápis podle APA 7" data-start="2284.04"}
+
+## Snímek 31: Popis dat a zápis podle APA 7 {#nadpis-snimek-31 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-31.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 31: Popis dat a zápis podle APA 7. Dobu spánku uvedlo 33 z 36 účastníků Průměr 7,06 h, směrodatná odchylka 1,29 h, medián 7,10 h; kvartily 6,20 a 8,00 h; rozsah 4,50–⁠9,50 h APA 7: (n = 33; M = 7,06 hodiny; SD = 1,29; Mdn = 7,10) Celočíselná data na jedno desetinné místo: paměť M = 7,0 slova; SD = 2,6 „Průměr ± směrodatná odchylka“ není interval nejistoty průměru"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 38:04]{.prez-cas-snimku}
+
+- Vybrané ukazatele musíme také srozumitelně zapsat. Ukážeme si popis doby spánku: dotazník vyplnilo 36 účastníků a dobu spánku uvedlo 33 z nich.
+
+- Slovní popis začíná počtem platných údajů, potom uvádí průměr 7,06 hodiny a směrodatnou odchylku 1,29 hodiny, medián 7,10 hodiny, kvartily 6,20 a 8,00 hodiny (mezikvartilové rozpětí 1,80 hodiny) a rozsah od 4,50 do 9,50 hodiny. Rozdělení je přibližně souměrné. Dodáme, co popis neznamená: neříká, kolik spánku studenti potřebují, ani nepopisuje všechny studenty.
+
+- V odborném textu podle APA 7 se používají značky *M*, *Mdn*, *SD*, *N* pro celý soubor a *n* pro dílčí skupinu. Ve výpočtech učebnice zůstávají *m*, *x̃*, *s* a *n*. Latinkové značky píšeme kurzivou, kolem rovnítka dáváme mezery a v češtině oddělujeme údaje středníkem, protože čárka je desetinná: (*n* = 33; *M* = 7,06 hodiny; *SD* = 1,29; *Mdn* = 7,10).
+
+- U celočíselných dat uvádíme průměr a směrodatnou odchylku na jedno desetinné místo, u ostatních na dvě; procenta v učebnici na jedno desetinné místo, například 33 / 36 ≈ 91,7 %. V testu paměti (36 účastníků, průměr 7,03 slova, směrodatná odchylka 2,59) proto zapíšeme *M* = 7,0 slova; *SD* = 2,6; *Mdn* = 7. Mezivýpočty nezaokrouhlujeme.
+
+- Tvar posuzujeme z grafu, ne jen z podobnosti průměru a mediánu, a zmíníme více vrcholů nebo vzdálená pozorování. Zápis „průměr ± směrodatná odchylka“ popisuje variabilitu dat, není to interval nejistoty odhadu průměru.
+
+- **Otázka k zamyšlení:** *Proč u počtu vybavených slov zapisujeme průměr 7,0, ale u doby spánku 7,06?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Počet slov je celočíselný, a přesnost zápisu podle APA volíme podle přesnosti měření.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Tvar rozdělení a výpočty v Excelu" data-start="2376.43"}
+
+## Snímek 32: Tvar rozdělení a výpočty v Excelu {#nadpis-snimek-32 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-32.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 32: Tvar rozdělení a výpočty v Excelu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:36]{.prez-cas-snimku}
+
+- Šestá část ukáže, co o rozdělení neřeknou průměr a směrodatná odchylka, a zavede dva ukazatele tvaru, šikmost a exces. Na závěr shrneme výpočty v Excelu.
+
+:::::
+
+::::
+
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Stejný průměr i směrodatná odchylka, různé rozdělení" data-start="2389.59"}
+
+## Snímek 33: Stejný průměr i směrodatná odchylka, různé rozdělení {#nadpis-snimek-33 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-33.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 33: Stejný průměr i směrodatná odchylka, různé rozdělení. Všechny tři modely: průměr 0, směrodatná odchylka 1 Dvě čísla obecně neurčují celé rozdělení „Normální rozdělení s průměrem 0 a směrodatnou odchylkou 1“ už určuje jeden model"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:50]{.prez-cas-snimku}
+
+- Viděli jsme, že stejný průměr nestačí. Nestačí ani stejný průměr a stejná směrodatná odchylka. Grafy ukazují tři **modelová populační rozdělení**; shoda ukazatelů je zde přesnou vlastností modelů, ne výsledkem výběru.
+
+- Všechny tři modely mají průměr 0 a směrodatnou odchylku 1. Výška sloupce udává pravděpodobnost intervalu širokého 0,2; svislá měřítka se liší. První model obsahuje jen hodnoty −1 a 1, každou s pravděpodobností 0,5, takže v okolí průměru nic neleží. Jeho rozptyl je 0,5 × (−1)^2^ + 0,5 × 1^2^ = 1. Variabilita tedy není totéž co počet různých hodnot.
+
+- Druhý model je souměrný zvonovitý, třetí je zešikmený doprava. Dvě čísla obecně neurčují celé rozdělení.
+
+- **Parametrický popis** (*parametric description of a distribution*) zvolí rodinu modelů a uvede její parametry. Řekneme-li „normální rozdělení s průměrem 0 a směrodatnou odchylkou 1“, určíme jedinou křivku i všechny její percentily. **Neparametrický popis** (*nonparametric description*) nevolí rodinu modelů a popisuje rozdělení četnostmi a kvantily; neznamená to „bez čísel“ ani „bez předpokladů“.
+
+- Odlišujeme tedy to, co jsme z dat vypočítali, od toho, co o tvaru rozdělení předpokládáme v modelu. K normálnímu modelu se dostaneme v příští kapitole.
+
+- **Otázka k zamyšlení:** *Dvě skupiny mají stejný průměr i stejnou směrodatnou odchylku. Můžeme u obou automaticky použít normální model?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nemůžeme. Rovnost dvou čísel tvar rozdělení neurčuje; model musíme zdůvodnit pohledem na data.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Šikmost: směr a míra protažení" data-start="2458.62"}
+
+## Snímek 34: Šikmost: směr a míra protažení {#nadpis-snimek-34 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-34.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 34: Šikmost: směr a míra protažení. Znaménko napovídá, na které straně převažují velké odchylky Kladná šikmost často provází delší pravý chvost, záporná levý Souměrné rozdělení má šikmost 0; nulová šikmost ale souměrnost nedokazuje"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 40:59]{.prez-cas-snimku}
+
+- Tvar rozdělení můžeme kromě grafu shrnout ukazateli tvaru. **Ukazatele tvaru** (*measures of shape*) měří vzdálenosti v násobcích směrodatné odchylky, takže nemají jednotky; posun ani změna jednotek je nezmění. Obrácení škály změní znaménko šikmosti.
+
+- **Šikmost** (*skewness*) porovnává, jak daleko od průměru sahají hodnoty vlevo a vpravo; vzdálené hodnoty mají ve výpočtu velkou váhu. **Znaménko** naznačuje směr zešikmení. Kladná šikmost často provází delší pravý chvost, záporná delší levý. Tvar ověříme v grafu. **Absolutní hodnota** vyjadřuje míru zešikmení zachycenou tímto ukazatelem.
+
+- Grafy ukazují modely se šikmostí 0, 1 a 2 se stejným průměrem a směrodatnou odchylkou. S rostoucí šikmostí se hodnoty hromadí vlevo a pravý chvost se protahuje; přerušovaně je pro srovnání normální model.
+
+- U lehkého testu, kde většina studentů dosáhne vysokého skóre a jen několik velmi nízkého, vyjde šikmost záporná.
+
+- Souměrné rozdělení má šikmost 0, ale obráceně to neplatí: příspěvky obou stran se mohou vyvážit i u nesouměrného souboru. Šikmost blízká nule je se souměrností slučitelná, ale nedokazuje ji.
+
+- **Otázka k zamyšlení:** *Reakční časy mají šikmost 1,5. Kde byste čekali delší chvost?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Vpravo. Několik velmi dlouhých časů leží daleko nad průměrem.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Exces: jak často se objevují velmi vzdálené hodnoty" data-start="2540.96"}
+
+## Snímek 35: Exces: jak často se objevují velmi vzdálené hodnoty {#nadpis-snimek-35 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-35.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 35: Exces: jak často se objevují velmi vzdálené hodnoty. Zde s excesem přibývá hodnot dál než tři směrodatné odchylky od průměru Samotný exces neurčuje tento podíl ani výšku vrcholu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 42:21]{.prez-cas-snimku}
+
+- Druhý ukazatel tvaru se netýká směru, ale chvostů: přikládá zvlášť velkou váhu hodnotám velmi vzdáleným od průměru.
+
+- **Exces** (*excess kurtosis*) porovnává rozdělení s normálním modelem, který má stejný průměr a stejnou směrodatnou odchylku; normální model má exces 0. **Kladný exces** často provází **těžší chvosty**. Přesný podíl hodnot za konkrétní mezí ale z excesu nevyčteme. **Záporný exces** se může objevit například u hodnot omezených úzkým rozmezím. Nejmenší možný populační exces je −2. Má ho rozdělení se dvěma stejně pravděpodobnými hodnotami.
+
+- Horní grafy ukazují souměrné modely s excesem 0, 1 a 6. Za hranicemi ±3 směrodatné odchylky leží 0,27 %, 0,73 % a 1,17 % hodnot; u excesu 6 je to více než čtyřikrát víc než u normálního modelu. Dolní grafy ukazují zvětšené pravé chvosty, kde je rozdíl dobře vidět.
+
+- Vyšší a užší střed je jen průvodním jevem při zachování stejné směrodatné odchylky; vzdálené hodnoty mají ve výpočtu velkou váhu. Dva soubory se stejně vysokým vrcholem, v nichž 80 ze 100 hodnot leží ve středu, mohou mít exces 2 i 10,89; stačí přesunout dvě hodnoty na ±3.
+
+- **Špičatost** (*kurtosis*), někdy kurtóza, je exces plus 3. Programy většinou uvádějí exces, ale vždy to ověříme. Zešikmené modely z minulého slidu mají i kladný exces, 1,5 a 6.
+
+- **Častý omyl** je číst kladný exces jako ostrý vrchol. V zobrazených modelech si místo výšky vrcholu všimněte rozdílů v chvostech.
+
+- **Otázka k zamyšlení:** *Doby spánku mají exces −0,55. Znamená to plochý vrchol?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Výšku vrcholu ani podíl hodnot za určitou hranicí ze samotného excesu neurčíme.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Ukazatele v Excelu" data-start="2641.54"}
+
+## Snímek 36: Ukazatele v Excelu {#nadpis-snimek-36 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-36.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 36: Ukazatele v Excelu. Ukazatel | Český vzorec | Anglický název funkce | Výsledek Průměr | =PRŮMĚR(A2:A6) | AVERAGE | 6 Medián | =MEDIAN(A2:A6) | MEDIAN | 5 3. kvartil | =PERCENTIL.INC(A2:A6;0,75) | PERCENTILE.INC | 6 Výběrový rozptyl | =VAR.S(A2:A6) | VAR.S | 5,5 Směrodatná odchylka | =SMODCH.VÝBĚR.S(A2:A6) | STDEV.S | 2,35 Šikmost | =SKEW(A2:A6) | SKEW | 1,74 Exces | =KURT(A2:A6) | KURT | 3,32 PERCENTIL.INC: úroveň jako podíl 0,75, nikoli 75; KURT už vrací exces SKEW a KURT v malých souborech silně kolísají; čteme je spolu s grafem Sešit ke kapitole 3, list Priklad: časy 4, 5, 5, 6, 10 minut v buňkách A2:A6"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 44:02]{.prez-cas-snimku}
+
+- Ruční výpočet na malých datech pomáhá pochopit postup. U větších souborů použijeme Excel; funkce odpovídají tomu, co jsme počítali ručně.
+
+- V sešitu ke kapitole 3 jsou na listu Priklad naše časy 4, 5, 5, 6 a 10 minut v buňkách A2 až A6. Používáme české názvy funkcí, desetinnou čárku a středník mezi argumenty; vzorce fungují v Excelu 2016 a novějším.
+
+- PRŮMĚR (anglicky AVERAGE) vrací 6 minut a MEDIAN (MEDIAN) 5 minut. PERCENTIL.INC (PERCENTILE.INC) má dva argumenty: oblast dat a úroveň zadanou jako podíl. Pro 3. kvartil zadáme 0,75 a dostaneme 6 minut. VAR.S (VAR.S) vrací výběrový rozptyl 5,5 a SMODCH.VÝBĚR.S (STDEV.S) výběrovou směrodatnou odchylku 2,35; VAR.P vrací rozptyl s dělením *n*, 4,4.
+
+- POČET (COUNT) vrací počet čísel, MIN a MAX krajní hodnoty a MODE.SNGL jediný modus; při několika stejně častých hodnotách vrátí jen jednu, a proto je lepší prohlédnout četnosti. Percentilové pořadí 5 minut spočítáme vzorcem =COUNTIFS(A2:A6;"\<=5")/POČET(A2:A6), který vrátí 0,6. Funkci PERCENTRANK bez ověření její konvence nepoužíváme.
+
+- Výpočet po krocích: odchylky =A2-\$J\$3, kde J3 obsahuje průměr, jejich absolutní hodnoty funkcí ABS, druhé mocniny =B2\^2, součet funkcí SUMA (SUM), který dá 22, a dělení čtyřmi. Pro MedAD spočítáme =ABS(A2-\$J\$4) s mediánem v J4 a z výsledků MEDIAN, který vrátí 1.
+
+- SKEW (SKEW) vrací šikmost a KURT (KURT) exces; KURT už trojku odečítá. U pěti časů vychází 1,74 a 3,32 a po nahrazení 10 minut 30 minutami vzroste exces na 4,92. U 33 dob spánku je šikmost přibližně −0,13 a exces −0,55, což odpovídá histogramu bez výrazného chvostu.
+
+- Pro koeficienty tvaru platí tři meze: v malých souborech silně kolísají, univerzální hranice „malé“ a „velké“ hodnoty neexistují a jedno číslo neukáže, kde se tvar od normálního modelu liší. Čteme je proto vždy spolu s grafem.
+
+- **Otázka k zamyšlení:** *Co vrátí vzorec PERCENTIL.INC s úrovní 75 místo 0,75?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Chybu, protože úroveň musí být podíl od 0 do 1. Správně zadáme 0,75.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Procvičování" .prez-bez-zvuku}
+
+## Snímek 37: Procvičování {#nadpis-snimek-37 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-37.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 37: Procvičování."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- Následuje procvičování: sedm úloh bez Excelu, které ověřují porozumění a interpretaci, a potom doprovodný excelový sešit s výpočty po krocích. Řešení úloh jsou v těchto poznámkách.
+
+:::::
+
+::::
+
+:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Úloha 1: Průměr větší než medián" .prez-bez-zvuku}
+
+## Snímek 38: Úloha 1: Průměr větší než medián {#nadpis-snimek-38 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-38.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 38: Úloha 1: Průměr větší než medián. Sestavte malý soubor dat, například sedm dob řešení úlohy v minutách, v němž je průměr větší než medián. Jaký tvar má rozdělení vašich dat? Leží u dat zešikmených doprava průměr nad mediánem, nebo pod ním? Proč? Platí to vždy? Howell (2013), s. 60, úlohy 2.30–⁠2.31. Česká adaptace s doplňující otázkou. Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Začínáme procvičování. V první úloze si vyzkoušíte, jak tvar rozdělení ovlivňuje vztah průměru a mediánu.
+
+- Možné řešení: doby 3, 4, 4, 5, 6, 7 a 20 minut. Součet je 49, průměr 49 / 7 = 7 minut. Medián je čtvrtá hodnota seřazené řady, 5 minut. Průměr je tedy větší než medián.
+
+- Rozdělení tohoto souboru má delší pravý chvost: většina dob je krátká a jedna doba je výrazně delší. Vzdálená vysoká hodnota zvyšuje součet, a tím průměr, ale prostřední polohu nemění.
+
+- U dat zešikmených doprava leží průměr obvykle nad mediánem, ale ne vždy. Ve výkladu jsme viděli počty pokusů s delším pravým chvostem, u nichž je průměr 1,82 menší než medián 2. Opačný závěr, že průměr větší než medián dokazuje zešikmení doprava, bez grafu dělat nemůžeme.
+
+- Přijatelné jsou všechny soubory, v nichž je správně spočítaný průměr větší než medián a tvar je správně popsán. K odpovědi patří výpočet obou ukazatelů; data bez ověření nestačí.
+
+- Zdroj: Howell (2013), s. 60, úlohy 2.30–2.31, česká adaptace. Úloha 2.31 se v originále odvolává na data, která si studenti sami sestavili v úloze 2.6; otázka „Platí to vždy?“ je doplněna pro tuto výuku.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-39 .prez-snimek data-snimek="39" data-titulek="Úloha 2: Stejný průměr a medián, jiný modus" .prez-bez-zvuku}
+
+## Snímek 39: Úloha 2: Stejný průměr a medián, jiný modus {#nadpis-snimek-39 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-39.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 39: Úloha 2: Stejný průměr a medián, jiný modus. Sestavte soubor dat s jedním vrcholem, v němž se průměr rovná mediánu, ale modus má jinou hodnotu. Je vaše rozdělení souměrné? Co z toho plyne pro posuzování souměrnosti podle shody průměru a mediánu? Howell (2013), s. 60, úloha 2.32. Česká adaptace s doplňujícími otázkami. Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Druhá úloha navazuje na první, ale míří na častý omyl: že shoda průměru a mediánu znamená souměrné rozdělení.
+
+- Možné řešení: hodnoty 2, 2, 2, 3, 3, 4 a 5. Součet je 21, průměr 21 / 7 = 3. Medián je čtvrtá hodnota, tedy 3. Modus je 2, protože se vyskytuje třikrát. Rozdělení má jediný vrchol na hodnotě 2.
+
+- Toto rozdělení souměrné není: vrchol leží na levém okraji a hodnoty vybíhají doprava. Přesto se průměr a medián shodují.
+
+- Shoda průměru a mediánu sama souměrnost nedokazuje. U souměrného rozdělení s jedním vrcholem uprostřed se sice průměr, medián a modus shodují, ale obráceně to neplatí; souměrný soubor s jedním vrcholem proto zadání splnit nemůže. Tvar posuzujeme z grafu.
+
+- Přijatelné jsou všechny soubory, které mají jediný modus odlišný od společné hodnoty průměru a mediánu. Zkontrolujeme, že soubor nemá dva stejně časté mody.
+
+- Zdroj: Howell (2013), s. 60, úloha 2.32. Otázky na souměrnost jsou doplněny pro tuto výuku.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-40 .prez-snimek data-snimek="40" data-titulek="Úloha 3: Průměr a medián z četností" .prez-bez-zvuku}
+
+## Snímek 40: Úloha 3: Průměr a medián z četností {#nadpis-snimek-40 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-40.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 40: Úloha 3: Průměr a medián z četností. Patnáct potkanů se učilo probíhat přímou uličkou. Tabulka uvádí, kolik potkanů potřebovalo daný počet pokusů k dosažení předem stanoveného kritéria. Počet pokusů | 18 | 19 | 20 | 21 | 22 | 23 | 24 Četnost | 1 | 0 | 4 | 3 | 3 | 3 | 1 Určete průměr a medián počtu pokusů. Který ukazatel souvisí s celkovým počtem pokusů všech potkanů? Howell (2013), s. 60, úloha 2.33. Česká adaptace s doplňující otázkou. Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Třetí úloha procvičuje výpočet z tabulky četností: každou hodnotu musíme započítat tolikrát, kolikrát se vyskytla. Je to stejný princip jako u váženého průměru.
+
+- Průměr: součet je 18 × 1 + 19 × 0 + 20 × 4 + 21 × 3 + 22 × 3 + 23 × 3 + 24 × 1 = 18 + 0 + 80 + 63 + 66 + 69 + 24 = 320 pokusů. Průměr je 320 / 15 ≈ 21,33 pokusu.
+
+- Medián: při patnácti hodnotách je prostřední osmá hodnota seřazené řady. Kumulativní četnosti jsou 1, 1, 5, 8, 11, 14 a 15. Osmá hodnota tedy patří k 21 pokusům; medián je 21 pokusů.
+
+- Častá chyba je zprůměrovat jen sedm hodnot z prvního řádku, (18 + … + 24) / 7 = 21, a ignorovat četnosti. Zde vychází podobné číslo jen shodou okolností; postup je chybný.
+
+- S celkovým počtem pokusů souvisí průměr: 15 potkanů × 21,33 pokusu = 320 pokusů. Z mediánu součet nezjistíme. Pro úplnost: modus je 20 pokusů.
+
+- Zdroj: Howell (2013), s. 60, úloha 2.33; četnosti ověřeny v originálu (1, 0, 4, 3, 3, 3, 1). Doplňující otázka je přidána pro tuto výuku.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-41 .prez-snimek data-snimek="41" data-titulek="Úloha 4: Odečtení a násobení konstantou" .prez-bez-zvuku}
+
+## Snímek 41: Úloha 4: Odečtení a násobení konstantou {#nadpis-snimek-41 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-41.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 41: Úloha 4: Odečtení a násobení konstantou. Soubor A: 8, 7, 12, 14, 3, 7. Od každé hodnoty odečtěte 5 a ukažte, co se stane s průměrem, mediánem a modem. Soubor B: 8, 3, 5, 5, 6, 2. Každou hodnotu vynásobte 3 a ukažte totéž. Předpovězte bez výpočtu: jak se v obou případech změní směrodatná odchylka? Howell (2013), s. 61, úlohy 2.34–⁠2.35. Česká adaptace; otázka na směrodatnou odchylku doplněna. Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Čtvrtá úloha ověřuje pravidla pro posun a změnu jednotek na konkrétních číslech.
+
+- Soubor A: součet je 51, průměr 51 / 6 = 8,5. Seřazeno 3, 7, 7, 8, 12, 14; medián je (7 + 8) / 2 = 7,5 a modus 7. Po odečtení 5 dostaneme 3, 2, 7, 9, −2, 2: průměr 21 / 6 = 3,5, medián (2 + 3) / 2 = 2,5 a modus 2. Všechny tři ukazatele klesly právě o 5.
+
+- Soubor B: součet je 29, průměr 29 / 6 ≈ 4,83. Seřazeno 2, 3, 5, 5, 6, 8; medián 5, modus 5. Po vynásobení 3 dostaneme 24, 9, 15, 15, 18, 6: průměr 87 / 6 = 14,5, medián 15 a modus 15. Všechny tři ukazatele se vynásobily 3.
+
+- Směrodatná odchylka: odečtení konstanty ji nezmění, protože rozdíly mezi hodnotami zůstávají stejné (u souboru A je před i po převodu přibližně 3,94). Násobení trojkou ji ztrojnásobí (u souboru B z přibližně 2,14 na 6,41). Rozptyl by se vynásobil 3^2^ = 9.
+
+- Posun mění polohu, ne variabilitu; násobení mění obojí. Howell v úloze 2.35 konkrétní násobitel neuvádí; hodnota 3 je zvolena pro tuto výuku.
+
+- Zdroj: Howell (2013), s. 61, úlohy 2.34–2.35. Otázka na směrodatnou odchylku je doplněna.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-42 .prez-snimek data-snimek="42" data-titulek="Úloha 5: Průměr 8,6 a stupně volnosti" .prez-bez-zvuku}
+
+## Snímek 42: Úloha 5: Průměr 8,6 a stupně volnosti {#nadpis-snimek-42 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-42.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 42: Úloha 5: Průměr 8,6 a stupně volnosti. Sestavte soubor deseti čísel, jehož průměr je přesně 8,6. Kolik čísel jste mohli zvolit zcela libovolně? Jak to souvisí se stupni volnosti při výpočtu výběrového rozptylu? Howell (2013), s. 61, úloha 2.36. Česká adaptace. Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Pátá úloha je krátká, ale pomáhá pochopit, co znamenají stupně volnosti.
+
+- Má-li mít deset čísel průměr 8,6, musí být jejich součet 10 × 8,6 = 86. Devět čísel můžeme zvolit libovolně; desáté je pak určeno: musí doplnit součet do 86.
+
+- Možné řešení: zvolíme 5, 7, 8, 8, 9, 9, 10, 10 a 12. Jejich součet je 78, desáté číslo proto musí být 86 − 78 = 8. Soubor 5, 7, 8, 8, 8, 9, 9, 10, 10, 12 má průměr 8,6.
+
+- Jakmile je průměr dán, jedna hodnota ztrácí volnost. Stejně je tomu u odchylek od výběrového průměru: musí se sečíst na nulu, takže známe-li *n* − 1 odchylek, poslední je jimi určena. Proto má výběrový rozptyl *n* − 1 stupňů volnosti, zde 10 − 1 = 9, a proto součet čtverců odchylek dělíme *n* − 1.
+
+- Přijatelný je každý soubor deseti čísel se součtem 86, včetně desetinných nebo záporných čísel. Důležité je vysvětlení, proč desáté číslo už volit nelze.
+
+- Zdroj: Howell (2013), s. 61, úloha 2.36.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-43 .prez-snimek data-snimek="43" data-titulek="Úloha 6: Kdy transformace změní tvar rozdělení" .prez-bez-zvuku}
+
+## Snímek 43: Úloha 6: Kdy transformace změní tvar rozdělení {#nadpis-snimek-43 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-43.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 43: Úloha 6: Kdy transformace změní tvar rozdělení. Za jakých podmínek změní transformace dat tvar jejich rozdělení? Uveďte příklad převodu, který tvar zachová. Uveďte příklad převodu, který tvar změní, a popište, co se stane se stejně velkými rozdíly mezi hodnotami. Howell (2013), s. 62, úloha 2.54. Česká adaptace s doplňujícími pokyny. Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Šestá úloha shrnuje rozdíl mezi lineární a nelineární transformací.
+
+- Lineární transformace *y* = *a* + *b* *x* s nenulovým *b* tvar rozdělení nemění: všechny rozdíly mezi hodnotami se násobí stejným číslem. Příkladem je převod minut na sekundy nebo přičtení dvou minut ke každé době. Při záporném *b* se rozdělení zrcadlově převrátí: šikmost změní znaménko, exces zůstane stejný.
+
+- Nelineární transformace tvar změnit může, protože stejně velké rozdíly mění různě. Příkladem je druhá mocnina nezáporných skórů: skóry 2 a 3 se změní na 4 a 9 (rozdíl 5), zatímco skóry 8 a 9 na 64 a 81 (rozdíl 17). Vyšší hodnoty se od sebe vzdálí více a pravý chvost se prodlouží.
+
+- Tvar rozdělení se tedy mění tehdy, když převod nezachovává poměry vzdáleností mezi hodnotami, tedy když je nelineární. Po nelineárním převodu musíme průměr i směrodatnou odchylku spočítat znovu z převedených hodnot.
+
+- Přijatelné jsou i jiné nelineární převody, například odmocnina, se správným popisem toho, jak mění rozdíly mezi hodnotami.
+
+- Zdroj: Howell (2013), s. 62, úloha 2.54. Pokyny k příkladům jsou doplněny pro tuto výuku.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-44 .prez-snimek data-snimek="44" data-titulek="Úloha 7: Co říkají šikmost a exces" .prez-bez-zvuku}
+
+## Snímek 44: Úloha 7: Co říkají šikmost a exces {#nadpis-snimek-44 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-44.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 44: Úloha 7: Co říkají šikmost a exces. Program uvádí pro reakční časy 40 lidí šikmost 1,8 a exces 4,2. Posuďte tři výroky: a) „Exces 4,2 znamená, že rozdělení má vysoký a úzký vrchol.“ b) „Kladná šikmost říká, že delší je pravý chvost.“ c) „Kdyby oba koeficienty vyšly blízko nuly, měli bychom doloženo normální rozdělení.“ Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Sedmá úloha procvičuje čtení ukazatelů tvaru a míří na dva časté omyly.
+
+- a\) Výrok je chybný. Kladný exces neříká, že rozdělení má vysoký a úzký vrchol, ale že velmi vzdálené hodnoty jsou častější než u normálního modelu se stejnou směrodatnou odchylkou. O výšce vrcholu exces nerozhoduje.
+
+- b\) Výrok je správný. Kladná šikmost znamená delší pravý chvost: několik reakčních časů je výrazně delších než ostatní.
+
+- c\) Výrok je chybný. Šikmost a exces blízké nule jsou s normálním rozdělením slučitelné, ale nedokazují je; u 40 hodnot jsou navíc koeficienty dost nejisté. Tvar posoudíme z grafu.
+
+- Doplňující krok pro rozbor: v grafu ověříme, zda dlouhý chvost netvoří jediná vzdálená hodnota; jediný velmi dlouhý čas může oba koeficienty výrazně zvýšit.
+
+- Úloha je vlastní pro tuto výuku.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-45 .prez-snimek data-snimek="45" data-titulek="Práce v Excelu: doprovodný sešit" .prez-bez-zvuku}
+
+## Snímek 45: Práce v Excelu: doprovodný sešit {#nadpis-snimek-45 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_03/snimek-45.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 45: Práce v Excelu: doprovodný sešit. kapitola_03_poloha_a_variabilita_cviceni.xlsx U1_stred až U5_orezani: výrok „a potom…“ při vyprávění filmu u 50 dětí a 50 dospělých; jeden úkol na list, stejná data U6_transformace: osm hodnot a převod na směrodatnou odchylku 1 U7_tvar: medián absolutních odchylek, šikmost a exces; vliv jedné vzdálené hodnoty Na každém listu: zadání, žlutá pracovní oblast se stejnými kroky jako řešení, řešení po krocích; funkce Excelu až ke kontrole Howell (2013), s. 55–⁠56 a 62, úlohy 2.1, 2.4, 2.40–⁠2.46 a 2.51. Česká adaptace. Procvičení v Excelu · přibližně 15 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Závěrečná část procvičování probíhá v doprovodném excelovém sešitu kapitola_03_poloha_a_variabilita_cviceni.xlsx. Sešit je použitelný i samostatně: každý list obsahuje zadání, data, potřebné vztahy, žlutou pracovní oblast a řešení po krocích.
+
+- Listy U1_stred až U5_orezani a U7_tvar pracují se stejnými daty z Howellovy učebnice: počet výroků „a potom…“, které při vyprávění o filmu použilo 50 dětí a 50 dospělých. Hodnoty obou skupin jsou seřazeny vzestupně. Úkoly: ukazatele středu; variační rozpětí, rozptyl a směrodatná odchylka; podíl hodnot v intervalu *m* ± 2*s*; údaje pro krabicový graf; 10% ořezaný průměr; medián absolutních odchylek, šikmost a exces.
+
+- List U6_transformace obsahuje osm hodnot. Úkolem je převést je tak, aby nový soubor měl směrodatnou odchylku přesně 1.
+
+- Hlavní výsledky pro kontrolu: děti mají průměr 18,9, medián 18 a modus 18, dospělí průměr 10,2, medián 10 a modus 10. Směrodatná odchylka je 4,50 u dětí a 3,40 u dospělých, MedAD však v obou skupinách 2. Šikmost dětí 2,26 a exces 10,05 klesnou bez hodnoty 40 na 0,57 a 3,90.
+
+- Každý žlutý řádek pracovní oblasti odpovídá jednomu kroku řešení se stejným číslem a popiskem, takže chybu snadno najdeme. Funkce Excelu slouží až ke kontrole výsledku po krocích.
+
+- Data jsou převzata z učebnicových zadání; Howell u nich neuvádí konkrétní empirickou studii, proto je nepovažujeme za doložené výsledky výzkumu. Úkol 5 je inspirován úlohou 2.51, která v originále používá jiná data; úkol 7 je vlastní.
+:::
+
+:::::
+
+::::
+
+:::
+
+```{=html}
+<script src="../assets/prezentace/prehravac.js" defer></script>
+```

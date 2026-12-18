@@ -1,0 +1,494 @@
+{
+    "zdroj":  "presentations/kapitola_05/kapitola_05_pravdepodobnost.pptx",
+    "sha256":  "c72fdfa22c7144fe292ca8e3f666fb7c383a1428e8b67fcc1850da4513c57000",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Pravděpodobnost",
+                       "text":  [
+                                    "Kapitola 5"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Co pravděpodobnost vyjadřuje",
+                                    "2. Jevy a pravidla počítání",
+                                    "3. Podmíněná pravděpodobnost a nezávislost",
+                                    "4. Obrácení podmínky: Bayesova věta",
+                                    "5. Rozdělení pravděpodobnosti a binomický model",
+                                    "6. Normální aproximace a podíl",
+                                    "7. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Co pravděpodobnost vyjadřuje",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Od relativní četnosti k pravděpodobnosti",
+                       "text":  [
+                                    "Data: 14 z 36 účastníků se cítí „dost“ odpočatě",
+                                    "Relativní četnost 14/36 ≈ 0,389 popisuje soubor, který už máme",
+                                    "Jeden z 36 lístků se jmény vytáhneme naslepo: P(odpověď „dost“) = 14/36 ≈ 0,389",
+                                    "Pravděpodobnost: číslo od 0 do 1 (0 až 100 %), které vyjadřuje, nakolik lze očekávat, že něco nastane",
+                                    "Velké P = pravděpodobnost; malé p = relativní četnost nebo úroveň kvantilu"
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Tři pojetí: odkud číslo pochází",
+                       "text":  [
+                                    "Pojetí | Z čeho číslo vychází | Příklad",
+                                    "Klasické | podíl příznivých mezi stejně pravděpodobnými výsledky | 14 z 36 lístků",
+                                    "Četnostní | relativní četnost, k níž se blížíme ve velmi dlouhé řadě opakování | podíl odpovědí „dost“ v mnoha tazích s vracením",
+                                    "Subjektivní | míra přesvědčení podle dostupných informací | terapeutka: klient dokončí terapii s P = 0,7",
+                                    "Interpretace se liší, pravidla počítání jsou stejná"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Dlouhá řada kolísání zmenšuje, nic nevyrovnává",
+                       "text":  [
+                                    "Tip na otázku se čtyřmi možnostmi: P(správně) = 0,25; pět řad po 1 000 tipech",
+                                    "Po 10 tipech 0,20 až 0,60; po 50 tipech 0,20 až 0,34; po 1 000 tipech 0,244 až 0,267",
+                                    "Hráčský klam: po sérii neúspěchů není úspěch „na řadě“",
+                                    "Simulovaná data"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Jevy a pravidla počítání",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Jev je množina výsledků",
+                       "text":  [
+                                    "Náhodný pokus: vytažení jedné ze 100 kartiček",
+                                    "Výsledek: konkrétní kartička; výběrový prostor: všech 100 kartiček",
+                                    "Jev: množina výsledků se společnou vlastností, např. „podstatné jméno“ (40 kartiček)",
+                                    "P(podstatné jméno) = 40/100 = 0,40",
+                                    "Podíl jen pro stejně pravděpodobné výsledky: kartičky ano, slovní druhy ne",
+                                    "Modelový příklad: krabice se 100 kartičkami"
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Opačný jev: dopočet do jedné",
+                       "text":  [
+                                    "𝑃 𝐴′ = 1 − 𝑃 𝐴",
+                                    "Opačný jev A′ obsahuje právě ty výsledky, které do A nepatří",
+                                    "P(není podstatné jméno) = 1 − 0,40 = 0,60, totéž jako 60/100",
+                                    "Jistý jev: P = 1; nemožný jev: P = 0",
+                                    "Ve spojitém modelu má nulovou pravděpodobnost i hodnota, která nastat může"
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Průnik, sjednocení a součtové pravidlo",
+                       "text":  [
+                                    "𝑃 𝐴 ∪ 𝐵 = 𝑃 𝐴 + 𝑃 𝐵 − 𝑃 𝐴 ∩ 𝐵",
+                                    "200 studentů: žen 100, zvýšený stres 70, obojí 40",
+                                    "P(žena ∪ zvýšený stres) = 0,50 + 0,35 − 0,20 = 0,65; bez odečtení bychom 40 studentek započítali dvakrát"
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Společná a marginální pravděpodobnost",
+                       "text":  [
+                                    " | Zvýšený stres | Nízký stres | Celkem",
+                                    "Žena | 40 | 60 | 100",
+                                    "Muž | 30 | 70 | 100",
+                                    "Celkem | 70 | 130 | 200",
+                                    "Společná: z vnitřního pole, P(muž ∩ nízký stres) = 70/200 = 0,35",
+                                    "Marginální: z okraje, P(zvýšený stres) = 70/200 = 0,20 + 0,15 = 0,35",
+                                    "Modelový soubor 200 studentů"
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Konjunkční klam: věrohodnější není pravděpodobnější",
+                       "text":  [
+                                    "„Klára studuje psychologii, ráda čte detektivky a o víkendech hraje deskové hry.“",
+                                    "a) Klára pracuje při studiu jako knihovnice.",
+                                    "b) Klára pracuje při studiu jako knihovnice a je členkou čtenářského klubu.",
+                                    "Průnik nemůže být pravděpodobnější než kterýkoli z jevů: P(A ∩ B) ≤ P(A) a P(A ∩ B) ≤ P(B)",
+                                    "Konjunkční klam: otázku „jak pravděpodobné?“ nahradíme otázkou „jak dobře to sedí?“"
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Podmíněná pravděpodobnost a nezávislost",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Podmínka zužuje celek",
+                       "text":  [
+                                    "𝑃 𝐴 ∣ 𝐵 = 𝑃 𝐴 ∩ 𝐵 𝑃 𝐵 , pokud 𝑃 𝐵 \u003e 0",
+                                    "P(zvýšený stres | žena) = 40/100 = 0,20/0,50 = 0,40; marginálně 0,35",
+                                    "Modelový soubor 200 studentů"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Z koho počítám? P(A | B) ≠ P(B | A)",
+                       "text":  [
+                                    "Otázka | Zápis | Výpočet",
+                                    "Jaká část všech studentů jsou ženy se zvýšeným stresem? | P(žena ∩ zvýšený stres) | 40/200 = 0,20",
+                                    "Jaká část žen uvedla zvýšený stres? | P(zvýšený stres | žena) | 40/100 = 0,40",
+                                    "Jaká část studentů se zvýšeným stresem jsou ženy? | P(žena | zvýšený stres) | 40/70 = 0,57",
+                                    "Podmínka neoznačuje časové pořadí ani příčinu"
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Součinové pravidlo: průnik krok za krokem",
+                       "text":  [
+                                    "𝑃 𝐴 ∩ 𝐵 = 𝑃 𝐵 × 𝑃 𝐴 ∣ 𝐵",
+                                    "Polovina studentů jsou ženy, z nich 40 % uvádí zvýšený stres: 0,50 × 0,40 = 0,20",
+                                    "Dvě kartičky bez vracení, obě podstatná jména: 40/100 × 39/99 ≈ 0,158",
+                                    "S vracením: 0,40 × 0,40 = 0,16"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Nezávislé jevy: jeden nemění pravděpodobnost druhého",
+                       "text":  [
+                                    "𝑃 𝐴 ∩ 𝐵 = 𝑃 𝐴 × 𝑃 𝐵",
+                                    "Druhý soubor: zvýšený stres u 30 % žen i 30 % mužů; 0,15 = 0,50 × 0,30",
+                                    "Původní soubor: 0,20 ≠ 0,50 × 0,35 = 0,175, jevy jsou závislé",
+                                    "Vlevo druhý modelový soubor (nezávislost), vpravo původní soubor (závislost)"
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Co nezávislost neznamená",
+                       "text":  [
+                                    "Nezávislé ≠ vzájemně výlučné. Výlučné jevy s kladnou pravděpodobností jsou vždy závislé",
+                                    "Závislost ≠ příčina. Rozdíl podílů neříká, proč vznikl",
+                                    "Tabulka ≠ populace. V jiném výběru by podíly vyšly trochu jinak",
+                                    "Nezávislost je předpoklad, který je třeba zdůvodnit: sourozenci, spolužáci, opakovaná měření"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Obrácení podmínky: Bayesova věta",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Screening: co víme a na co se ptáme",
+                       "text":  [
+                                    "Skutečný stav | Pozitivní výsledek | Negativní výsledek",
+                                    "Porucha přítomna | správně pozitivní | falešně negativní",
+                                    "Porucha nepřítomna | falešně pozitivní | správně negativní",
+                                    "Senzitivita P(pozitivní | porucha) = 0,95; specificita P(negativní | bez poruchy) = 0,90",
+                                    "Psycholožka se ptá obráceně: P(porucha | pozitivní) = ?",
+                                    "Chybí ještě prevalence: v poradně má poruchu 10 % příchozích",
+                                    "Modelové hodnoty; nepopisují skutečný dotazník"
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Přirozené četnosti: tisíc studentů ve stromu",
+                       "text":  [
+                                    "1 000 studentů: 100 s poruchou, 900 bez",
+                                    "Pozitivní: 95 správně + 90 falešně = 185",
+                                    "Prediktivní hodnota pozitivního testu: 95/185 ≈ 0,514",
+                                    "Negativního testu: 810/815 ≈ 0,994",
+                                    "Senzitivita se čte po řádcích, otázka psycholožky po sloupcích",
+                                    "Modelové hodnoty"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Úplná pravděpodobnost a Bayesova věta",
+                       "text":  [
+                                    "𝑃 𝐵 = 𝑃 𝐴 × 𝑃 𝐵 ∣ 𝐴 + 𝑃 𝐴′ × 𝑃 𝐵 ∣ 𝐴′",
+                                    "P(pozitivní) = 0,10 × 0,95 + 0,90 × 0,10 = 0,095 + 0,090 = 0,185",
+                                    "𝑃 𝐴 ∣ 𝐵 = 𝑃 𝐴 × 𝑃 𝐵 ∣ 𝐴 𝑃 𝐴 × 𝑃 𝐵 ∣ 𝐴 + 𝑃 𝐴′ × 𝑃 𝐵 ∣ 𝐴′",
+                                    "P(porucha | pozitivní) = 0,095 / 0,185 ≈ 0,514",
+                                    "Čitatel: jedna cesta stromem; jmenovatel: všechny cesty k pozitivnímu výsledku"
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Stejný dotazník, jiná prevalence",
+                       "text":  [
+                                    "Prevalence 10 %: 950/(950 + 900) ≈ 0,514; prevalence 1 %: 95/(95 + 990) ≈ 0,088",
+                                    "Prediktivní hodnota pozitivního testu není vlastností samotného testu",
+                                    "Zanedbání základních četností; apriorní 0,10 → aposteriorní 0,514",
+                                    "Předpoklad: senzitivita 0,95 a specificita 0,90 v obou skupinách"
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Rozdělení pravděpodobnosti a binomický model",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Náhodná proměnná přiřazuje výsledkům čísla",
+                       "text":  [
+                                    "Náhodná proměnná X: pravidlo, které každému výsledku přiřadí číslo",
+                                    "X = počet správných tipů; k = konkrétní hodnota",
+                                    "Hodnota X = 1 je jev: výsledky NS a SN",
+                                    "Rozdělení pravděpodobnosti: P(X = k) pro všechny hodnoty, součet 1",
+                                    "Není to sloupec dat a nevyžaduje opakování"
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Rozdělení je model, data se od něj liší",
+                       "text":  [
+                                    "Test s pěti otázkami a tipováním: model a 40 simulovaných studentů",
+                                    "Střední hodnota μ = 1,25 (dlouhodobý průměr modelu); v datech m = 1,025",
+                                    "Diskrétní proměnná: pravděpodobnost hodnoty; spojitá: hustota, plocha intervalu"
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Kdy použít binomický model",
+                       "text":  [
+                                    "1. Počet pokusů n je předem daný",
+                                    "2. Každý pokus má dva výsledky: úspěch, nebo neúspěch",
+                                    "3. Pravděpodobnost úspěchu π je ve všech pokusech stejná",
+                                    "4. Pokusy jsou nezávislé",
+                                    "X = počet úspěchů v n pokusech; „úspěch“ je jen výsledek, který počítáme",
+                                    "Porušení: částečná znalost, učení či únava, navazující otázky, výběr bez vracení"
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Kombinační číslo: kolika způsoby lze vybrat",
+                       "text":  [
+                                    "𝑛 𝑘 = 𝑛! 𝑘! × (𝑛 − 𝑘)!",
+                                    "Dvě správné otázky z pěti: (5 × 4) / 2 = 10",
+                                    "Faktoriál n! = n × (n − 1) × … × 1; 5! = 120, 0! = 1",
+                                    "Excel: KOMBINACE(5;2) = 10; FAKTORIÁL(5) = 120"
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Binomický vzorec",
+                       "text":  [
+                                    "𝑃 𝑋 = 𝑘 = 𝑛 𝑘 × π 𝑘 × 1 − π 𝑛 − 𝑘",
+                                    "P(X = 2) = 10 × 0,252 × 0,753 = 10 × 0,0264 ≈ 0,264",
+                                    "k | 0 | 1 | 2 | 3 | 4 | 5",
+                                    "P(X = k) | 0,237 | 0,396 | 0,264 | 0,088 | 0,015 | 0,001",
+                                    "32 možných pětic, ale nejsou stejně pravděpodobné",
+                                    "Test s pěti otázkami a čtyřmi možnostmi, tipování: n = 5, π = 0,25"
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Tvar, střední hodnota a směrodatná odchylka",
+                       "text":  [
+                                    "μ = 𝑛 × π",
+                                    "σ = 𝑛 × π × 1 − π",
+                                    "n = 5, π = 0,25: μ = 1,25; σ ≈ 0,97",
+                                    "π = 0,5 souměrné; malé π doprava, velké doleva zešikmené",
+                                    "Víc pokusů: širší a souměrnější rozdělení"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Právě, nejvýše, alespoň",
+                       "text":  [
+                                    "20 otázek, tipování (n = 20, π = 0,25): P(X = 5) = 0,202; P(X ≤ 5) = 0,617",
+                                    "P(X ≥ 10) = 1 − P(X ≤ 9) = 0,014; opačným jevem k „alespoň 10“ je „nejvýše 9“",
+                                    "Excel: BINOM.DIST(k; n; π; NEPRAVDA) právě, PRAVDA nejvýše",
+                                    "Je to P(výsledek | tipování), nikoli P(tipování | výsledek)"
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Normální aproximace a podíl",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Normální aproximace: postup",
+                       "text":  [
+                                    "Podmínka: n × π ≥ 10 a zároveň n × (1 − π) ≥ 10",
+                                    "Normální model se stejnými μ = n × π a σ = √[n × π × (1 − π)]",
+                                    "𝑧 = hranice − μ σ",
+                                    "200 pokusů, π = 0,6: μ = 120, σ = √48 ≈ 6,928",
+                                    "z = (135 − 120) / 6,928 ≈ 2,165; =1-NORM.S.DIST(2,165;PRAVDA) ≈ 0,015",
+                                    "Modelový příklad: rozpoznávací úloha s 200 nezávislými pokusy"
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Jak přesná aproximace je",
+                       "text":  [
+                                    "Přesně: =1-BINOM.DIST(134;200;0,6;PRAVDA) = 0,0173; aproximace 0,0152, od 134,5 vychází 0,0182",
+                                    "Nesplněná podmínka (n = 20, π = 0,25): přesně 0,0139, aproximace 0,0049; vlevo krajní případ π = 0,05"
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Od počtu k podílu: víc pokusů, menší kolísání",
+                       "text":  [
+                                    "p = k / n: 135 / 200 = 0,675 (relativní četnost); π je pravděpodobnost v modelu",
+                                    "Střední hodnota podílu = π",
+                                    "směrodatná odchylka podílu = π × 1 − π 𝑛",
+                                    "π = 0,6, n = 200: 0,0346; z = (0,675 − 0,6) / 0,0346 ≈ 2,165",
+                                    "n = 50 → 0,069; 200 → 0,035; 800 → 0,017: čtyřnásobek pokusů půlí kolísání"
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Úloha 1: Co číslo znamená",
+                       "text":  [
+                                    "a) Uveďte vlastní příklad pravděpodobnosti v klasickém, četnostním a subjektivním pojetí.",
+                                    "b) Manželé mají osm dcer. Lékař jim řekl, že podle „zákona průměrů“ je nyní syn téměř jistý. Co je na úvaze chybného? Za jakého předpokladu by byla pravděpodobnost syna i nyní přibližně 0,5?",
+                                    "Howell (2013), s. 132, úloha 5.1, a s. 135, úloha 5.35. Česká adaptace.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Úloha 2: Losování odměn za účast ve výzkumu",
+                       "text":  [
+                                    "Účastníci výzkumu dostávají lístky do slosování o odměnu. Vy máte jeden lístek, váš kamarád dva.",
+                                    "a) Prodáno 1 000 lístků, jedna cena: jaká je pravděpodobnost, že vyhrajete vy, kamarád, vy nebo kamarád?",
+                                    "b) Lístků je jen 10, ceny dvě a vytažený lístek se nevrací: jaká je pravděpodobnost, že vyhrajete 2. cenu, víte-li, že jste nevyhráli 1. cenu? Že kamarád vyhraje 1. a vy 2. cenu? Že si vy dva rozdělíte obě ceny?",
+                                    "c) Které pravděpodobnosti v b) jsou společné a které podmíněné?",
+                                    "Howell (2013), s. 132–133, úlohy 5.2–5.5. Česká adaptace.",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Úloha 3: Matka a dítě se dívají na sebe",
+                       "text":  [
+                                    "Matka se během dne dívá na své dítě celkem 2 hodiny, dítě na matku celkem 3 hodiny. Předpokládejte, že se chovají nezávisle.",
+                                    "a) Jaká je pravděpodobnost, že se v náhodně zvolené chvíli dne podívají jeden na druhého současně?",
+                                    "b) Jak se výsledek změní, když oba spí od 20 do 7 hodin?",
+                                    "c) Je předpoklad nezávislosti rozumný? Co by znamenalo, kdyby se skutečně dívali na sebe častěji?",
+                                    "Howell (2013), s. 133, úlohy 5.8–5.9. Česká adaptace s doplněnou otázkou c).",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  40,
+                       "soubor":  "snimek-40.png",
+                       "titulek":  "Úloha 4: Kde je chyba?",
+                       "text":  [
+                                    "a) „Dotazník má senzitivitu 0,90, takže 90 % lidí s pozitivním výsledkem poruchu má.“",
+                                    "b) „V poradně měl dotazník prediktivní hodnotu pozitivního testu 0,51; při plošném screeningu bude stejná.“",
+                                    "c) „Mít právě 10 správných z 20 při tipování otázek ano–ne má pravděpodobnost 0,18, takže výsledek 10 je u tipujícího neobvyklý.“",
+                                    "d) „Je pravděpodobnější, že Petr je tichý knihovník, než že je knihovník.“",
+                                    "Vlastní úlohy pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  41,
+                       "soubor":  "snimek-41.png",
+                       "titulek":  "Úloha 5: Kolika způsoby?",
+                       "text":  [
+                                    "a) Účastník uvidí po jednom slově ze čtyř slovních druhů (podstatné jméno, sloveso, přídavné jméno, příslovce). Kolik je různých pořadí, má-li každé pořadí vidět jeden účastník?",
+                                    "b) Z časových důvodů uvidí každý účastník jen dva ze čtyř slovních druhů. Kolik je různých dvojic, nezáleží-li na pořadí?",
+                                    "c) Elektroencefalograf má čtyři funkční kanály a na hlavě je šest elektrod. Kolika způsoby lze vybrat čtyři elektrody k záznamu?",
+                                    "Howell (2013), s. 134, úlohy 5.26, 5.27 a 5.30. Česká adaptace; b) a c) změněny.",
+                                    "Procvičení · přibližně 3 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  42,
+                       "soubor":  "snimek-42.png",
+                       "titulek":  "Úloha 6: Hodí se binomický model?",
+                       "text":  [
+                                    "U každé situace rozhodněte, zda lze počet použít jako binomickou náhodnou proměnnou. Pokud ne, která podmínka je porušena?",
+                                    "a) Deset účastníků tipuje, který z pěti podnětů experimentátor předem určil jako správný; počítáme správné tipy v prvním pokusu.",
+                                    "b) Ze skupiny 12 studentů, z nichž 3 jsou leváci, vybereme bez vracení 5; počítáme leváky.",
+                                    "c) Počítáme, kolik pokusů potřebuje účastník do prvního správného rozpoznání podnětu.",
+                                    "d) Student odpovídá na 15 otázek, z nichž některé umí a jiné tipuje; počítáme správné odpovědi.",
+                                    "Situace a) podle Howella (2013), s. 133, úloha 5.21; ostatní vlastní",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  43,
+                       "soubor":  "snimek-43.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_05_pravdepodobnost_cviceni.xlsx",
+                                    "U1_tabulka: přípravný kurz a úspěch u zkoušky (160 studentů)",
+                                    "U2_screening: mamografie, přirozené četnosti a Bayesova věta",
+                                    "U3_tipovani: deset účastníků, pět možností, rozdělení a graf",
+                                    "U4_test_20: 11 správných z 20 otázek pravda–nepravda",
+                                    "U5_aproximace: zkouška v autoškole, 22 z 30, a podíl",
+                                    "Howell (2013), s. 133–135, úlohy 5.21–5.23, 5.31, 5.33 a 5.36–5.38. Česká adaptace; U1 vlastní.",
+                                    "Procvičení v Excelu · přibližně 20 minut"
+                                ]
+                   }
+               ]
+}

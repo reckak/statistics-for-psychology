@@ -1,0 +1,1175 @@
+---
+code-copy: false
+toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
+---
+
+<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 8; neupravujte ručně.
+     Zdroje: presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx (sha256 c949d1ec5e186eef32ab048966d9f50b3c746bc8ad7b0a59509d4f855d0d3172),
+     presentations/kapitola_08/kapitola_08_poznamky.docx (sha256 5f6b7b6474156cc723f33920ed1a3da42cbef5b0909a36b49f2633d7b62004f2),
+     presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json (sha256 d80376a899f90a7fb052d1bb56bb078d6e90d9a5b55a863bbb0c36d21a7cf7ae). -->
+
+# Kapitola 8: Porovnání dvou průměrů {#sec-prezentace-08 .unnumbered}
+
+::: prez-uvod
+
+Tato stránka nabízí prezentaci ke [kapitole 8](kapitola_08.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
+
+Zvukový výklad provází snímky 1–31 a trvá 42 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 32–39) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+
+**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
+
+**Ke stažení:** [nahrávka výkladu (MP3, 31 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_08_porovnani_dvou_prumeru_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_cviceni.xlsx), [grafy k řešení úloh ze sešitu (PDF)](../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_cviceni_grafy.pdf).
+
+:::
+
+::: {#prehravac-08 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_08_porovnani_dvou_prumeru_Adam_96k.mp3" data-delka="2542.41" data-klic="prezentace-08"}
+
+:::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Porovnání dvou průměrů: párová data a nezávislé skupiny" data-start="0"}
+
+## Snímek 1: Porovnání dvou průměrů: párová data a nezávislé skupiny {#nadpis-snimek-01 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-01.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 1: Porovnání dvou průměrů: párová data a nezávislé skupiny. Kapitola 8"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:00]{.prez-cas-snimku}
+
+- V minulé přednášce jsme porovnávali průměr jedné skupiny s pevnou hodnotou: skór 25 studentů po krátkém spánku s normou 50 bodů. Naučili jsme se sestrojit interval spolehlivosti, provést jednovýběrový *t*-test a test ekvivalence.
+
+- Mnoho psychologických otázek ale žádnou pevnou hodnotu nemá. Zajímá nás, zda se liší **dvě podmínky nebo dvě skupiny**: pozornost po krátkém a po běžném spánku, skupina s tréninkem a bez něj, dvě verze téhož testu. Dnes se naučíme takové rozdíly odhadnout s jejich nejistotou a otestovat.
+
+- *Hlavní myšlenka dnešní přednášky: výpočet závisí na tom, jak studie vznikla.* Jinak postupujeme, když jsme tytéž lidi měřili dvakrát, a jinak, když porovnáváme dvě různé skupiny lidí.
+
+- Navazujeme na *t*-rozdělení, interval spolehlivosti s *t*-kvantilem, jednovýběrový *t*-test a test ekvivalence ze sedmé kapitoly a na rozdíl dvou průměrů v parkovací studii ze šesté kapitoly. Přednáškou opět prochází test pozornosti. Příklady jsou modelové výukové údaje, pokud u nich není uveden zdroj.
+
+- **Otázka k zamyšlení:** *Proč je srovnání s kontrolní podmínkou přesvědčivější než srovnání s normou?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Norma vznikla na jiných lidech, v jiné době a možná za jiných podmínek testování. Kontrolní podmínka ve stejné studii se liší jen tím, co nás zajímá.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="72.2"}
+
+## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-02.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 2: Obsah přednášky. 1. Párová data, nebo nezávislé skupiny? 2. Párový t-test 3. Kdy párování zpřesňuje odhad 4. Dvě nezávislé skupiny 5. Jak velký je rozdíl 6. Rozdíl posuzujeme přímo 7. Volba postupu a sdělení výsledků 8. Procvičování"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:12]{.prez-cas-snimku}
+
+- Přednáška má osm částí. První tři se věnují párovým datům: naučíme se je rozpoznat, spočítat párový *t*-test a pochopit, za jakých okolností párování zpřesňuje odhad a co nevyřeší.
+
+- Čtvrtá část přechází ke dvěma nezávislým skupinám: ukáže, jak kolísá rozdíl dvou průměrů, klasický *t*-test se společným odhadem rozptylu a princip Welchova *t*-testu. Pátá část vyjadřuje velikost rozdílu v původních jednotkách a Cohenovým *d*.
+
+- Šestá část spojuje tři situace se stejným poučením: dva intervaly vedle sebe, změnu ve dvou skupinách a ekvivalenci dvou skupin. Ve všech rozhoduje interval a test samotného rozdílu. Sedmá část shrne volbu postupu a ukáže, jak výsledek sdělit.
+
+- Na závěr procvičíme úvahy bez počítače a výpočty v doprovodném excelovém sešitu.
+
+:::::
+
+::::
+
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Párová data, nebo nezávislé skupiny?" data-start="127.35"}
+
+## Snímek 3: Párová data, nebo nezávislé skupiny? {#nadpis-snimek-03 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-03.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 3: Párová data, nebo nezávislé skupiny?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 2:07]{.prez-cas-snimku}
+
+- První část odpovídá na otázku, jak zjistit, zda se dvě podmínky liší, když nemáme pevnou normu. Uvidíme, že tutéž otázku lze zkoumat různým uspořádáním studie a že uspořádání určuje, jak budeme data analyzovat.
+
+:::::
+
+::::
+
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Dvě podoby téže otázky" data-start="139.16"}
+
+## Snímek 4: Dvě podoby téže otázky {#nadpis-snimek-04 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-04.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 4: Dvě podoby téže otázky. Liší se pozornost po krátkém a po běžném spánku? Varianta A: tytéž studenty otestujeme dvakrát, pořadí podmínek určíme náhodně Varianta B: studenty náhodně rozdělíme do dvou skupin, každý je testován jednou Otázka je stejná. Liší se data i způsob, jak vyčíslíme nejistotu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 2:19]{.prez-cas-snimku}
+
+- Výzkumnice z minulé přednášky zjistila, že studenti po krátkém spánku mají v testu pozornosti v průměru nižší skór, než udává norma. Přesvědčivější srovnání nabízí kontrolní podmínka: studenti po běžném spánku, testovaní stejným postupem a ve stejném období. Výzkumnice zvažuje dvě podoby studie.
+
+- Ve **variantě A** otestuje tytéž studenty dvakrát: jednou po noci s běžným spánkem a jednou po noci s méně než pěti hodinami spánku. Přibližně polovina studentů začne krátkým spánkem, druhá polovina běžným; pořadí jim výzkumnice určí náhodně.
+
+- Ve **variantě B** studenty náhodně rozdělí do dvou skupin. Jedna skupina přijde na test po běžném spánku, druhá po krátkém. Každý student je testován jen jednou.
+
+- *Obě varianty se ptají na totéž: liší se populační průměr skóru po krátkém a po běžném spánku? Data z nich ale vypadají jinak a jinak v nich vyčíslíme nejistotu odhadu.* Tomuto rozdílu se věnuje celá dnešní přednáška.
+
+- **Otázka k zamyšlení:** *Která varianta bude k dostatečně přesnému odhadu potřebovat méně studentů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Zpravidla varianta A, protože každý student v ní slouží sám sobě jako srovnání. Proč tomu tak je a kdy to neplatí, ukáže třetí část.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Rozhoduje uspořádání studie, ne čísla" data-start="207.51"}
+
+## Snímek 5: Rozhoduje uspořádání studie, ne čísla {#nadpis-snimek-05 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-05.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 5: Rozhoduje uspořádání studie, ne čísla. Párová data: hodnoty tvoří dvojice – opakované měření, nebo dvojice různých osob Nezávislé skupiny: každý člověk je jen v jedné skupině, velikosti se mohou lišit Patří hodnota k určité hodnotě ve druhém sloupci?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 3:28]{.prez-cas-snimku}
+
+- Obě varianty teď pojmenujeme. Ve variantě A patří každé dvě hodnoty k sobě, protože pocházejí od téhož studenta. Takovým datům říkáme **párová data** a o studii mluvíme jako o párovém uspořádání. V literatuře se používá také název závislé výběry.
+
+- Párová data vznikají dvěma způsoby. Při **opakovaném měření** měříme tytéž lidi dvakrát, například ve dvou podmínkách nebo před intervencí a po ní. U **dvojic různých osob** pochází každá hodnota od jiného člověka, ale lidé jsou spojeni do dvojic: partneři, sourozenci nebo lidé záměrně spárovaní podle věku a výchozího výkonu. *Společné mají to, že jednotkou analýzy je dvojice, ne jednotlivá hodnota.*
+
+- Ve variantě B je každý student jen v jedné skupině a mezi hodnotami obou skupin žádné spojení není. Mluvíme o **nezávislých skupinách** neboli nezávislých výběrech. Skupiny mohou mít různou velikost; u párových dat je počet hodnot v obou podmínkách nutně stejný.
+
+- Schéma na slidu staví oba typy vedle sebe. Vlevo je šest studentů, z nichž každý má dvě hodnoty spojené čarou: jedna dvojice hodnot je jeden člověk a analýza pracuje s rozdílem v každé dvojici. Vpravo je šest studentů v jedné skupině a sedm jiných studentů ve druhé, bez spojnic: porovnáváme průměry skupin.
+
+- *O typu dat rozhoduje to, jak studie vznikla, ne čísla samotná.* Dva stejně dlouhé sloupce čísel mohou být párová data i dvě náhodou stejně velké nezávislé skupiny. Ptáme se: patří hodnota v prvním sloupci k určité hodnotě ve druhém sloupci, protože pochází od téhož člověka nebo od téže dvojice?
+
+- **Otázka k zamyšlení:** *Dvacet manželských párů vyplní dotazník spokojenosti a porovnáváme průměr mužů a žen. Jsou to párová data?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano, jde o dvojice různých osob: odpověď manžela patří k odpovědi jeho manželky a spokojenost obou spolu pravděpodobně souvisí.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Jak vypadají v datové matici" data-start="280.87"}
+
+## Snímek 6: Jak vypadají v datové matici {#nadpis-snimek-06 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-06.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 6: Jak vypadají v datové matici. Uspořádání | Řádek matice | Sloupce | Počet hodnot v podmínkách Párová data (A) | jeden student = jedna dvojice | ID, skór po běžném spánku, skór po krátkém spánku | vždy stejný Nezávislé skupiny (B) | jeden student | ID, skupina, skór | může se lišit Hodnoty jedné dvojice musejí zůstat ve stejném řádku Jednotkou analýzy párových dat je dvojice"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 4:41]{.prez-cas-snimku}
+
+- Rozdíl mezi oběma uspořádáními je vidět i v datové matici, kterou známe z první kapitoly. Tabulka na slidu porovnává, co je řádkem a jaké má matice sloupce.
+
+- U párových dat je řádkem jeden student, tedy jedna dvojice, a obě měření jsou ve dvou sloupcích téhož řádku: ID, skór po běžném spánku a skór po krátkém spánku. U nezávislých skupin je řádkem také jeden student, ale má jen jedno měření; do které skupiny patří, říká další proměnná. Sloupce jsou ID, skupina a skór.
+
+- Z toho plyne praktické pravidlo: **hodnoty jedné dvojice musejí zůstat ve stejném řádku.** *Jakmile sloupce párových dat oddělíme nebo je seřadíme každý zvlášť, ztratíme informaci o tom, které hodnoty k sobě patří, a rozdíly už nepůjde spočítat.*
+
+- **Otázka k zamyšlení:** *Co se stane, když sloupec „po krátkém spánku“ seřadíme podle velikosti nezávisle na ostatních sloupcích?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Vedle sebe se ocitnou hodnoty různých studentů; průměry sloupců zůstanou stejné, ale rozdíly v řádcích ztratí smysl a s nimi i párová analýza.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Párový t-test" data-start="339.99"}
+
+## Snímek 7: Párový t-test {#nadpis-snimek-07 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-07.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 7: Párový t-test."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 5:40]{.prez-cas-snimku}
+
+- Druhá část ukazuje, jak z párových dat zjistit, zda se podmínky liší. Dvojici hodnot nahradíme jedním rozdílem a dál postupujeme jako v minulé přednášce. Nejdřív ale musíme správně zacházet s neúplnými dvojicemi.
+
+:::::
+
+::::
+
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Úplné a neúplné dvojice" data-start="353.96"}
+
+## Snímek 8: Úplné a neúplné dvojice {#nadpis-snimek-08 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-08.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 8: Úplné a neúplné dvojice. 13 studentů; student 9 nepřišel na druhé měření Zachováme ID a řádky: prázdnou buňku nemažeme, sloupec neposouváme Úplné dvojice vybíráme společně: do analýzy vstoupí 12 studentů n je počet úplných dvojic: 12, ne 13 ani 25 Průměry sloupců zvlášť: 50,54 − 46,83 = 3,71 (dvě různé skupiny lidí); úplné dvojice: 3,50 Proč údaj chybí? Vyřazení může změnit složení souboru."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 5:54]{.prez-cas-snimku}
+
+- Výzkumnice provedla variantu A se třinácti studenty. Student číslo 9 přišel na měření po běžném spánku, ale na druhé měření se nedostavil. Jeho dvojice je **neúplná**. Co s ní?
+
+- Platí tři zásady. Za prvé **zachováme ID a řádky**: prázdnou buňku nesmíme odstranit samostatně a zbytek sloupce posunout nahoru. Hodnota studenta 10 by se pak ocitla vedle hodnoty studenta 9 a všechny další dvojice by byly špatně. Za druhé **vybíráme úplné dvojice společně**: do analýzy vstoupí jen studenti s oběma hodnotami, tedy dvanáct. Za třetí **správně určíme počet**: *n* je počet úplných dvojic, tedy 12, ne 13 studentů ani 25 hodnot.
+
+- Proč nestačí spočítat průměr každého sloupce zvlášť? Průměr sloupce „po běžném spánku“ by zahrnul třináct studentů a vyšel by 50,54 bodu, průměr sloupce „po krátkém spánku“ jen dvanáct, 46,83 bodu. *Jejich rozdíl 3,71 bodu by porovnával dvě různé skupiny lidí.* Průměrný rozdíl dvanácti úplných dvojic je **3,50 bodu**.
+
+- Vyřazení neúplné dvojice může změnit složení souboru. Pokud student 9 vynechal druhé měření proto, že se po krátkém spánku cítil velmi špatně, vypadl z dat právě člověk, u něhož mohl být pokles největší. Záleží tedy nejen na tom, kolik dvojic chybí, ale i proč. Analýza popisuje úplné dvojice; zda lze závěr vztáhnout i na ostatní, musíme posoudit podle příčin chybění.
+
+- **Otázka k zamyšlení:** *Lze závěr vztáhnout i na studenta 9?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Jen tehdy, když jeho chybění nesouvisí s tím, jak velký pokles by u něj nastal, například když onemocněl z nesouvisejícího důvodu. Z dat samotných to nepoznáme; potřebujeme vědět, proč nepřišel.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Rozdílové skóre a párový t-test" data-start="445.85"}
+
+## Snímek 9: Rozdílové skóre a párový t-test {#nadpis-snimek-09 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-09.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 9: Rozdílové skóre a párový t-test. Rozdílové skóre: rozdíl obou hodnot jednoho člověka (zde běžný − krátký spánek) Dvě řady hodnot → jedna řada rozdílů → postup jednovýběrového t-testu 𝑡= 𝑚 𝐷 − μ 0 𝑠 𝐷 𝑛 mD průměr rozdílů, sD jejich směrodatná odchylka, n počet úplných dvojic Stupně volnosti v = n − 1; nejčastěji μ0 = 0"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 7:26]{.prez-cas-snimku}
+
+- Máme dvanáct úplných dvojic. U každé spočítáme rozdíl obou hodnot. Takovému rozdílu jednoho člověka říkáme **rozdílové skóre**; u měření před intervencí a po ní se mu říká také skóre změny. Zde počítáme „po běžném spánku minus po krátkém spánku“, takže kladné číslo znamená nižší pozornost po krátkém spánku. Směr odečítání je věcí volby, musíme jej ale uvést a dodržet.
+
+- Tím se dvě řady hodnot změnily v jednu řadu dvanácti rozdílů. *Otázku „liší se populační průměry obou podmínek?“ teď můžeme položit takto: je populační průměr rozdílů nulový?* A na jednu řadu čísel už postup známe: jednovýběrový *t*-test z minulé přednášky.
+
+- Tomuto postupu se říká **párový *t*-test**, také *t*-test pro závislé výběry. Vzorec na slidu má v čitateli výběrový průměr rozdílů *m*~D~ minus testovanou hodnotu μ~0~. Ve jmenovateli je odhad směrodatné chyby průměrného rozdílu: směrodatná odchylka rozdílů *s*~D~ dělená odmocninou z počtu úplných dvojic *n*. Index D připomíná rozdíl, anglicky difference; malé *d* si necháváme pro Cohenovo *d*.
+
+- Statistika má za platnosti nulové hypotézy *n* − 1 stupňů volnosti, kde *n* je počet úplných dvojic. Nejčastěji nulová hypotéza tvrdí, že se podmínky v průměru neliší, tedy μ~0~ = 0, a čitatel je pak jen *m*~D~.
+
+- Testovaná hodnota ale nemusí být nula. Představme si jinou studii, ve které studenti píšou test před tréninkem pozornosti a po něm a rozdíl počítáme „po minus před“. Kdybychom z dřívějších studií věděli, že samotné opakování testu zvyšuje skór v průměru o 2 body, mohli bychom testovat, zda se průměrná změna liší od 2 bodů, a do čitatele dosadit *m*~D~ − 2. Kdyby se například 16 studentů zlepšilo v průměru o 4 body se směrodatnou odchylkou změn 6,82 bodu, vyšlo by *t* = (4 − 2) / (6,82 / √16) ≈ 1,17 s 15 stupni volnosti a oboustrannou *p*-hodnotou přibližně 0,26. Průměrné zlepšení o 4 body by se tedy statisticky významně nelišilo od 2 bodů očekávaných při pouhém opakování testu. Spolehlivější srovnání nabízí kontrolní skupina ve stejné studii, ke které se dostaneme v šesté části.
+
+- **Otázka k zamyšlení:** *Kolik stupňů volnosti má párový test s dvanácti úplnými dvojicemi?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Jedenáct. Ne 22 ani 23: počítáme s dvanácti rozdíly, ne se čtyřiadvaceti hodnotami, protože jednotkou analýzy je dvojice.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Varianta A: výpočet a interpretace" data-start="550.36"}
+
+## Snímek 10: Varianta A: výpočet a interpretace {#nadpis-snimek-10 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-10.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 10: Varianta A: výpočet a interpretace. Rozdíly: 5, 2, 6, 1, 7, 3, 4, −1, 5, 2, 6, 2 → mD = 3,50 bodu, sD = 2,39 bodu, n = 12 𝑠 𝑚 = 2,393 12 ≈ 0,691, 𝑡= 3,50 0,691 ≈5,07 v = 11, oboustranná p-hodnota ≈ 0,0004 → zamítáme H0: μD = 0 95% interval: 3,50 ± 2,201 × 0,691 = (1,98; 5,02) bodu Po krátkém spánku v průměru o 3,5 bodu nižší pozornost; s daty slučitelné průměrné poklesy asi od 2 do 5 bodů"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 9:10]{.prez-cas-snimku}
+
+- Teď postup použijeme na data varianty A. Výzkumnice před sběrem dat zvolila oboustranný test na hladině významnosti 0,05: nulová hypotéza říká, že populační průměr rozdílů je nulový, alternativní, že nulový není.
+
+- Dvanáct rozdílů je vypsáno na slidu. Jejich průměr je *m*~D~ = 3,50 bodu a směrodatná odchylka *s*~D~ ≈ 2,393 bodu. Odhad směrodatné chyby je 2,393 děleno odmocninou z 12, tedy přibližně 0,691 bodu. Testová statistika je 3,50 / 0,691 ≈ **5,07** s 11 stupni volnosti.
+
+- Oboustranná *p*-hodnota je přibližně 0,0004; v Excelu ji vrátí funkce T.DIST.2T. **Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že populační průměr rozdílů skóru po běžném a po krátkém spánku je nulový.
+
+- K věcné interpretaci potřebujeme interval spolehlivosti. S kvantilem *t*-rozdělení 2,201 pro 11 stupňů volnosti je 95% interval 3,50 ± 2,201 × 0,691, tedy 3,50 ± 1,52, což je **(1,98; 5,02) bodu**.
+
+- **Věcná interpretace:** *po krátkém spánku měli studenti v průměru o 3,5 bodu nižší pozornost než po běžném spánku; s daty jsou slučitelné průměrné poklesy přibližně od 2 do 5 bodů.* Průměrný pokles je ve srovnání s rozdíly mezi studenty malý: směrodatná odchylka jejich skórů je kolem 7 bodů. Výsledek platí pro studenty, kteří přišli na obě měření, a za předpokladů testu.
+
+- V Excelu lze *p*-hodnotu párového testu zkontrolovat funkcí T.TEST s typem 1. Ta ale neuvádí testovou statistiku ani interval, proto ji používáme jen ke kontrole. Úplný výpočet včetně výběru úplných dvojic je v sešitu ke kapitole na listu Parovy_test.
+
+- **Otázka k zamyšlení:** *Co by znamenal záporný průměr rozdílů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Při zvoleném směru odečítání „běžný minus krátký“ by znamenal, že studenti měli po krátkém spánku v průměru vyšší skór. Proto je nutné směr odečítání vždy uvést.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Kdy párování zpřesňuje odhad" data-start="665.66"}
+
+## Snímek 11: Kdy párování zpřesňuje odhad {#nadpis-snimek-11 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-11.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 11: Kdy párování zpřesňuje odhad."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 11:06]{.prez-cas-snimku}
+
+- Třetí část se ptá, proč nestačí porovnat průměry obou sloupců obvyklým způsobem. Na téže dvanáctce studentů ukážeme, co analýza rozdílů získává, za jakých okolností a co ani párové uspořádání nevyřeší.
+
+:::::
+
+::::
+
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Stejná data, chybná analýza" data-start="680.89"}
+
+## Snímek 12: Stejná data, chybná analýza {#nadpis-snimek-12 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-12.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 12: Stejná data, chybná analýza. Analýza | Odhad směrodatné chyby | t | v | p-hodnota | 95% interval (body) Párová (správně) | 0,69 | 5,07 | 11 | 0,0004 | (1,98; 5,02) Jako dvě nezávislé skupiny (chybně) | 2,82 | 1,24 | 22 | 0,227 | (−2,34; 9,34) Odhad rozdílu je stejný (3,5 bodu), nejistota úplně jiná Zde spolu oba skóry téhož studenta souvisejí. Analýza pro nezávislé skupiny tuto souvislost pomíjí."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 11:21]{.prez-cas-snimku}
+
+- Představme si, že by někdo týchž dvanáct úplných dvojic analyzoval jako dvě nezávislé skupiny po dvanácti studentech, postupem, který vyložíme ve čtvrté části. Tabulka na slidu porovnává oba výsledky.
+
+- Odhad rozdílu vyjde stejně, 3,5 bodu, protože u úplných dvojic je rozdíl průměrů roven průměru rozdílů. **Nejistota ale vyjde úplně jinak.** Párová analýza má odhad směrodatné chyby 0,69 bodu, *t* = 5,07 a interval (1,98; 5,02). Chybná nezávislá analýza má odhad směrodatné chyby 2,82 bodu, *t* = 1,24 s 22 stupni volnosti, *p*-hodnotu 0,227 a interval (−2,34; 9,34), tedy přibližně čtyřikrát širší. Test by nulovou hypotézu nezamítl.
+
+- *Nejde o dvě rovnocenné možnosti výpočtu, mezi kterými si můžeme vybrat.* Nezávislá analýza předpokládá, že hodnoty v obou sloupcích spolu nesouvisejí, a tento předpoklad je u těchto studentů porušen. Odhadujeme stále stejný rozdíl populačních průměrů, ale jeho nejistota není správně spočítána: nezávislá analýza do ní započítá i rozdíly mezi studenty, které se v párovém uspořádání při odečtení odstraní. Podrobněji to ukáže příští slide.
+
+- **Otázka k zamyšlení:** *Který z obou výsledků je správný a v čem přesně se chybná analýza mýlí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Správný je párový. Chybná analýza se nemýlí v odhadu rozdílu, ale v jeho nejistotě: počítá i s rozdíly mezi studenty, které k nejistotě průměrného rozdílu v párovém uspořádání nepřispívají.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Proč rozdíly kolísají méně" data-start="751.71"}
+
+## Snímek 13: Proč rozdíly kolísají méně {#nadpis-snimek-13 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-13.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 13: Proč rozdíly kolísají méně. Skóry studentů: s = 7,34 a 6,42 bodu; jejich rozdíly jen sD = 2,39 bodu Stabilní rozdíly mezi lidmi se při odečtení z velké části odstraní Ověřte pohledem na data: mění se lidé přibližně o stejný kus?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 12:32]{.prez-cas-snimku}
+
+- Proč je párová analýza o tolik přesnější? Odpověď je v grafu. Vlevo jsou skóry dvanácti studentů po běžném a po krátkém spánku; body téhož studenta spojuje čára. Studenti se mezi sebou liší hodně, skóry sahají od 38 do 62 bodů a směrodatná odchylka je 7,34 bodu po běžném a 6,42 bodu po krátkém spánku. Jedenáct z dvanácti spojnic přitom mírně klesá a běží téměř souběžně.
+
+- Kdo měl vysoký skór po běžném spánku, měl vysoký skór i po krátkém. Tyto **stabilní rozdíly mezi lidmi**, třeba v obecné schopnosti soustředit se nebo ve zkušenosti s podobnými testy, jsou v obou měřeních téměř stejné. *Když u každého studenta odečteme jeho dvě hodnoty, stabilní část se odečte také.* V rozdílu zůstane hlavně vliv spánku a náhodné kolísání výkonu téhož člověka.
+
+- Proto mají rozdíly, zobrazené v pravé části grafu, směrodatnou odchylku jen 2,39 bodu. Leží těsně u sebe mezi −1 a 7 body a 95% interval pro jejich průměr, od 1,98 do 5,02, je úzký.
+
+- Tento přínos ale není zaručený. *Záleží na tom, jak spolu obě měření souvisejí.* Samotné zachování pořadí osob nestačí: mají-li tři lidé hodnoty 2, 4 a 6 a podruhé přesně trojnásobné 6, 12 a 18, jsou rozdíly 4, 8 a 12 a kolísají víc než první měření. I zde je ale párový odhad přesnější: jeho směrodatná chyba je 2,31 proti 3,65 při analýze jako dvou nezávislých skupin. Přesnost tedy neposuzujeme podle toho, zda rozdíly kolísají méně než jedno z měření, ale podle směrodatné chyby, a tím podle šířky intervalu pro průměrný rozdíl.
+
+- Párová studie odhadne průměrný rozdíl velmi přesně, jestliže se hodnoty jednotlivých lidí mezi měřeními mění přibližně o stejný kus. U opakovaného měření téhož testu je to běžné, ale je dobré to ověřit pohledem na data, jako na tomto grafu.
+
+- **Otázka k zamyšlení:** *Jak by vypadal graf, ve kterém by párování nepomohlo?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Spojnice by se různě křížily: někdo by se výrazně zhoršil, jiný zlepšil. Rozdíly by pak kolísaly hodně a interval pro průměrný rozdíl by byl široký.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Co párování neřeší" data-start="845.41"}
+
+## Snímek 14: Co párování neřeší {#nadpis-snimek-14 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-14.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 14: Co párování neřeší. Efekt pořadí: učení, únava → vyvážení pořadí (polovina začíná krátkým spánkem) U měření před intervencí a po ní pořadí vyvážit nejde Rodinná terapie anorexie: 17 dívek, 37,75 → 41,05 kg mD = 3,30 kg; t ≈ 4,18; v = 16; p ≈ 0,0007; 95% interval (1,63; 4,96) kg Změnu bez kontrolní skupiny nelze připsat terapii Howell (2013), s. 198–201; data Everitta, převedeno z liber na kilogramy"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 14:05]{.prez-cas-snimku}
+
+- Párové uspořádání má i svá rizika. Druhé měření se může lišit jen proto, že je druhé: student si test pamatuje, je unavený nebo už ho test nebaví. Mluvíme o **efektu pořadí**. Kdyby všichni studenti absolvovali nejdřív běžný a potom krátký spánek, nedokázali bychom vliv spánku oddělit od vlivu pořadí.
+
+- Proto výzkumnice nechala přibližně polovinu studentů začít krátkým spánkem a druhou polovinu běžným. Takové **vyvážení pořadí** způsobí, že efekt pořadí působí v obou podmínkách přibližně stejně a průměrný rozdíl podmínek soustavně nezkresluje. Nezaručuje však odstranění všech vlivů předchozího měření, zvlášť když vliv první podmínky přetrvává.
+
+- Vyvážit pořadí nejde u měření **před intervencí a po ní**. Ukazuje to příklad se skutečnými daty, který uvádí Howell. Everitt sledoval sedmnáct dívek s mentální anorexií léčených rodinnou terapií a zvážil je před terapií a po ní. Údaje jsme převedli z liber na kilogramy. Průměr před terapií byl 37,75 kg, po ní 41,05 kg.
+
+- Průměrná změna je *m*~D~ = 3,30 kg se směrodatnou odchylkou změn 3,25 kg. Směrodatná chyba je 3,247 / √17 ≈ 0,787 kg, *t* ≈ 4,18 s 16 stupni volnosti, oboustranná *p*-hodnota přibližně 0,0007 a 95% interval (1,63; 4,96) kg. **Rozhodnutí testu:** zamítáme nulovou hypotézu, že populační průměrná změna hmotnosti je nulová. **Věcná interpretace:** dívky během terapie v průměru přibraly asi 3,3 kg; s daty jsou slučitelné průměrné přírůstky od 1,6 do 5 kg.
+
+- *Párový test ale posuzuje jen průměrnou změnu. Neporovnává ji se změnou v kontrolní skupině, a sám proto nedokládá, že za změnou stojí terapie.* Hmotnost se mohla změnit i s plynutím času nebo s jinou péčí. Howell doplňuje, že ve stejném výzkumu skupina dívek bez rodinné terapie za stejné období nepřibrala. To je informace o uspořádání výzkumu, kterou samotná párová analýza neobsahuje.
+
+- **Otázka k zamyšlení:** *Co by závěr o účinku terapie podpořilo?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kontrolní skupina ve stejné studii, nejlépe s náhodným přiřazením, a přímé porovnání změn obou skupin. Tomuto postupu se věnuje šestá část.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Dvě nezávislé skupiny" data-start="959.52"}
+
+## Snímek 15: Dvě nezávislé skupiny {#nadpis-snimek-15 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-15.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 15: Dvě nezávislé skupiny."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:00]{.prez-cas-snimku}
+
+- Čtvrtá část přechází od párových dat ke dvěma nezávislým skupinám, tedy k variantě B. Nejdřív se zeptáme, jak velkou nejistotu má rozdíl průměrů dvou různých skupin, a potom z ní sestavíme test a interval.
+
+:::::
+
+::::
+
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Směrodatná chyba rozdílu dvou průměrů" data-start="975.02"}
+
+## Snímek 16: Směrodatná chyba rozdílu dvou průměrů {#nadpis-snimek-16 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-16.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 16: Směrodatná chyba rozdílu dvou průměrů. 𝑠 𝑚 1 − 𝑚 2 = 𝑠 1 2 𝑛 1 + 𝑠 2 2 𝑛 2 Nezávislé výběry: sčítají se rozptyly obou průměrů, i když je odečítáme Parkovací studie: √(1,52 + 1,52) ≈ 2,12 s, ne 1,5 + 1,5 = 3 s 90 lidí, σ = 10: od 2,11 bodu (45 a 45) po 3,35 bodu (80 a 10) Malá a variabilní skupina přispívá k nejistotě nejvíc"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:15]{.prez-cas-snimku}
+
+- U nezávislých skupin rozdíly uvnitř dvojic počítat nemůžeme, žádné dvojice nejsou. Porovnáváme dva průměry a potřebujeme vědět, jak moc jejich rozdíl kolísá mezi výběry. V šesté kapitole jsme v parkovací studii viděli, že rozdíl dvou průměrů kolísá víc než jeden průměr, protože kolísají oba.
+
+- Vzorec na slidu to zapisuje obecně. **Odhad směrodatné chyby rozdílu průměrů** je odmocnina ze součtu dvou členů: výběrového rozptylu první skupiny děleného její velikostí a výběrového rozptylu druhé skupiny děleného její velikostí. Každý člen je rozptyl jednoho výběrového průměru, tedy druhá mocnina jeho směrodatné chyby.
+
+- *Když jsou výběry nezávislé, sčítají se rozptyly obou průměrů, i když průměry samotné odečítáme.* Odchylka každého průměru může rozdíl zvětšit i zmenšit, a jejich příspěvky ke kolísání rozdílu se proto sčítají. Směrodatné chyby samotné se nesčítají: v parkovací studii byla směrodatná chyba každého průměru 1,5 s a směrodatná chyba rozdílu je odmocnina z 1,5² + 1,5², přibližně 2,12 s, ne 3 s.
+
+- Graf pod vzorcem ukazuje studii s 90 lidmi rozdělenými do dvou skupin v poměru 1 : 1, 2 : 1, 4 : 1 a 8 : 1. V levém panelu mají obě populace stejnou směrodatnou odchylku 10 bodů. Směrodatná chyba rozdílu je nejmenší při stejně velkých skupinách, 2,11 bodu, a s nerovnováhou roste na 2,24, 2,64 a 3,35 bodu, protože průměr stále menší skupiny je odhadnut stále méně přesně.
+
+- Prostřední a pravý panel ukazují populace s různou variabilitou, 10 a 20 bodů. Je-li variabilnější menší skupina, jako v prostředním panelu, vzroste směrodatná chyba až na 6,42 bodu. Je-li variabilnější větší skupina, jako v pravém panelu, zůstává mezi 3,16 a 3,87 bodu. *Malá a variabilní skupina přispívá k nejistotě rozdílu nejvíc.* Šedé přerušované čáry patří společnému odhadu rozptylu; vrátíme se k nim u Welchova testu.
+
+- Vzorec platí jen pro nezávislé skupiny. U párových dat jsou oba průměry spočítány z týchž lidí a kolísají spolu, proto jsme je převedli na jednu řadu rozdílů.
+
+- **Otázka k zamyšlení:** *Pomůže přidat další lidi jen do jedné skupiny?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Jen omezeně. Zmenšuje se pouze člen této skupiny; směrodatná chyba rozdílu nikdy neklesne pod směrodatnou chybu průměru druhé skupiny.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Klasický t-test: společný odhad rozptylu" data-start="1100.29"}
+
+## Snímek 17: Klasický t-test: společný odhad rozptylu {#nadpis-snimek-17 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-17.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 17: Klasický t-test: společný odhad rozptylu. Předpoklad shody rozptylů: obě populace mají stejnou σ 𝑠 𝑝 2 = 𝑛 1 −1 𝑠 1 2 + 𝑛 2 −1 𝑠 2 2 𝑛 1 + 𝑛 2 −2 ; 𝑠 𝑝 = 𝑠 𝑝 2 𝑡= 𝑚 1 − 𝑚 2 𝑠 𝑚 1 − 𝑚 2 , 𝑠 𝑚 1 − 𝑚 2 = 𝑠 𝑝 2 𝑛 1 + 𝑠 𝑝 2 𝑛 2 = 𝒔 𝒑 1 𝒏 𝟏 + 1 𝒏 𝟐 Stupně volnosti v = n1 + n2 − 2; větší skupina má ve společném odhadu větší váhu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 18:20]{.prez-cas-snimku}
+
+- Z odhadu směrodatné chyby teď sestavíme test. Klasický postup vychází z předpokladu **shody rozptylů**: obě populace mají stejnou směrodatnou odchylku σ a liší se nanejvýš průměrem. Tak tomu může být například tehdy, když intervence všem lidem posune skór zhruba o stejný kus.
+
+- Platí-li předpoklad, odhadují směrodatné odchylky obou skupin totéž číslo, a je rozumné spojit je do jednoho přesnějšího odhadu. První vzorec na slidu je **společný odhad rozptylu** *s*~p~²: vážený průměr obou výběrových rozptylů. Vahami jsou stupně volnosti, *n*~1~ − 1 a *n*~2~ − 1, takže větší skupina, která rozptyl odhaduje přesněji, má větší vliv. Ve jmenovateli je součet vah, *n*~1~ + *n*~2~ − 2. Jsou-li skupiny stejně velké, jde o prostý průměr obou rozptylů. Index p pochází z anglického pooled.
+
+- Druhý řádek vzorců ukazuje test. Odhad směrodatné chyby rozdílu dostaneme, když společný odhad dosadíme za oba rozptyly: společná směrodatná odchylka *s*~p~ krát odmocnina z 1 / *n*~1~ + 1 / *n*~2~. Testová statistika *t* je rozdíl výběrových průměrů dělený touto směrodatnou chybou; testujeme-li jiný než nulový rozdíl populačních průměrů, odečteme jej v čitateli.
+
+- Za platnosti nulové hypotézy a za předpokladu nezávislých výběrů z normálních populací se shodnými rozptyly má statistika *t*-rozdělení s *n*~1~ + *n*~2~ − 2 stupni volnosti: z každé skupiny jsme jeden stupeň volnosti ztratili odhadem jejího průměru. Postupu říkáme ***t*-test pro dva nezávislé výběry**, v této podobě **klasický** neboli Studentův *t*-test se společným odhadem rozptylu. Interval spolehlivosti pro rozdíl je rozdíl průměrů plus minus kvantil *t*-rozdělení krát směrodatná chyba.
+
+- **Otázka k zamyšlení:** *Ve variantě B má jedna skupina 30 a druhá 12 studentů. Která určuje společný odhad rozptylu víc?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Větší skupina, s vahou 29 proti 11. Proč to může být problém, uvidíme za okamžik.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Parkovací studie bez známé σ" data-start="1220.52"}
+
+## Snímek 18: Parkovací studie bez známé σ {#nadpis-snimek-18 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-18.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 18: Parkovací studie bez známé σ. Čekající auto: m1 = 39,03 s; bez čekání: m2 = 32,15 s; s1 = s2 = 14,6 s; 100 a 100 řidičů 𝑠 𝑚 1 − 𝑚 2 =14,6 × 1 100 + 1 100 ≈ 2,065, 𝑡= 6,88 2,065 ≈3,33 v = 198, oboustranná p-hodnota ≈ 0,001 → zamítáme H0: μ1 = μ2 95% interval pro rozdíl průměrů: (2,81; 10,95) s Řidiči nebyli k podmínkám náhodně přiřazeni: test nerozhoduje o příčině Howell (2013), s. 86"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 20:21]{.prez-cas-snimku}
+
+- Klasický test vyzkoušíme na příkladu, který už známe. V šesté kapitole jsme parkovací studii testovali *z*-testem ve výukovém modelu se známou směrodatnou odchylkou 15 s. Nyní ji odhadneme z dat. Howell uvádí pro sto řidičů, na jejichž místo čekalo jiné auto, průměrnou dobu odjezdu 39,03 s a pro sto řidičů bez čekajícího auta 32,15 s, s výběrovou směrodatnou odchylkou 14,6 s v obou skupinách.
+
+- Hypotézy jsou oboustranné: nulová říká, že se populační průměry neliší. Skupiny jsou stejně velké a mají stejnou směrodatnou odchylku, takže společná směrodatná odchylka je také 14,6 s. Odhad směrodatné chyby rozdílu je 14,6 krát odmocnina z 1/100 + 1/100, přibližně 2,065 s. Testová statistika je 6,88 / 2,065 ≈ **3,33** se 198 stupni volnosti.
+
+- Oboustranná *p*-hodnota je přibližně 0,001. **Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že se populační průměry doby odjezdu obou skupin řidičů neliší. S kvantilem 1,972 je 95% interval pro rozdíl průměrů 6,88 ± 1,972 × 2,065, tedy **(2,81; 10,95) s**.
+
+- **Věcná interpretace:** řidiči, na které někdo čekal, odjížděli v průměru déle, asi o 7 s; s daty jsou slučitelné rozdíly od necelých 3 do 11 s. *Řidiči ale nebyli k podmínkám náhodně přiřazeni, skupiny vznikly pozorováním. Test proto nerozhoduje o příčině rozdílu.*
+
+- Ve srovnání s *z*-testem ze šesté kapitoly vyšla statistika o něco větší, 3,33 místo 3,24, a *p*-hodnota se téměř nezměnila: při 198 stupních volnosti je *t*-rozdělení normálnímu velmi blízko.
+
+- **Otázka k zamyšlení:** *Proč vyšla statistika t větší než tehdy z?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Protože výběrová směrodatná odchylka 14,6 s je o něco menší než modelových 15 s, a směrodatná chyba ve jmenovateli je proto menší.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Welchův t-test: když se rozptyly liší" data-start="1330.67"}
+
+## Snímek 19: Welchův t-test: když se rozptyly liší {#nadpis-snimek-19 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-19.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 19: Welchův t-test: když se rozptyly liší. Varianta B: 30 a 12 studentů, rozdíl průměrů 8 bodů | Klasický | Welchův Rozptyly skupin | společný odhad | každý zvlášť Odhad směrodatné chyby | 3,41 | 4,30 Stupně volnosti v | 40 | 13,95 (korigované) t | 2,34 | 1,86 p-hodnota | 0,024 | 0,084 95% interval | (1,10; 14,90) | (−1,22; 17,22) Liší se odhad směrodatné chyby a počet stupňů volnosti; obojí spočítá software"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 22:11]{.prez-cas-snimku}
+
+- Parkovací studie měla stejně velké skupiny se stejnou variabilitou. Co když tomu tak není? Výzkumnice provedla variantu B se 42 studenty. Předem stanovila nestejně velké skupiny a studenty do nich náhodně přiřadila: 30 k běžnému a 12 ke krátkému spánku. Skupina po běžném spánku měla průměr 50,00 bodu a směrodatnou odchylku 7,97 bodu, skupina po krátkém spánku průměr 42,00 bodu a směrodatnou odchylku 14,00 bodu.
+
+- Graf vpravo ukazuje hodnoty obou skupin. Skupina po krátkém spánku je nejen menší, ale i mnohem variabilnější: její skóry sahají od 23 do 59 bodů. To může mít věcný důvod, krátký spánek nemusí všechny studenty postihnout stejně.
+
+- Klasický test by z těchto dat spočítal společnou směrodatnou odchylku přibližně 10 bodů. *Protože větší váhu má velká a málo variabilní skupina, vyjde společný odhad malý, a podcení tak nejistotu průměru malé a variabilní skupiny, která k nejistotě rozdílu přispívá nejvíc.* To je situace z prostředního panelu předchozího grafu.
+
+- **Welchův *t*-test** se od klasického liší ve dvou věcech, které ukazuje tabulka. Za prvé rozptyly nespojuje: směrodatnou chybu rozdílu počítá z rozptylu každé skupiny zvlášť, vzorcem ze začátku této části. Vyjde √(2,12 + 16,33) ≈ 4,30 bodu místo 3,41; z obou sčítanců je vidět, že nejistotu určuje hlavně malá a variabilní skupina. Za druhé používá **korigovaný počet stupňů volnosti**, který zpravidla není celé číslo a leží mezi počtem stupňů volnosti menší skupiny a *n*~1~ + *n*~2~ − 2; zde je to 13,95 místo 40. Čím víc nejistotu určuje jediná skupina, tím blíž je korigovaný počet jejím stupňům volnosti, zde 11.
+
+- *Welchův test nebudeme počítat ručně ani v Excelu; směrodatnou chybu i stupně volnosti spočítá statistický software. Stačí rozumět tomu, co se počítá jinak a proč.* Úplný výpočet je pro zájemce v kapitole a v jejím sešitu na listu Welch.
+
+- Výsledky se liší podstatně. Klasický test: *t* = 2,34, *p*-hodnota 0,024, interval (1,10; 14,90), rozdíl by vyšel statisticky významný. Welchův test: *t* = 1,86, *p*-hodnota 0,084, interval (−1,22; 17,22). **Rozhodnutí Welchova testu:** nulovou hypotézu nezamítáme. **Věcná interpretace:** skupina po krátkém spánku měla v průměru o 8 bodů nižší skór, ale odhad je velmi nepřesný. Nezamítnutí neznamená, že se populační průměry neliší; studie jen rozdíl nedokázala odhadnout dost přesně.
+
+- **Otázka k zamyšlení:** *Proč klasický test vyšel významně a Welchův ne, když oba vycházejí ze stejného rozdílu 8 bodů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Liší se odhadem nejistoty. Klasický test směrodatnou chybu podhodnotil, protože menší skupina má větší rozptyl, a navíc počítal se 40 stupni volnosti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Kterou variantu zvolit" data-start="1470.3"}
+
+## Snímek 20: Kterou variantu zvolit {#nadpis-snimek-20 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-20.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 20: Kterou variantu zvolit. Stejně velké skupiny: t vyjde oběma postupy stejně; klasický test je dost robustní Menší skupina variabilnější: klasický test nejistotu podceňuje Welchův test je bezpečná výchozí volba Postup volíme předem, ne podle předběžného testu shody rozptylů Rozdílné rozptyly mohou být samy důležitým zjištěním"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 24:30]{.prez-cas-snimku}
+
+- Máme dva postupy pro tutéž situaci. Kterou variantu zvolit? Klasický test jsme vyložili první, protože z něj vyplývá společná směrodatná odchylka, kterou budeme potřebovat pro Cohenovo *d*. Pořadí výkladu ale neurčuje, který postup je v praxi lepší.
+
+- Při **stejně velkých skupinách** vyjde odhad směrodatné chyby i statistika *t* oběma postupy stejně; lišit se mohou jen stupně volnosti. Klasický test je pak vůči rozdílným rozptylům dost robustní. Při **rozdílně velkých skupinách a rozdílných rozptylech** se postupy mohou rozejít výrazně, jak ukázala varianta B. Má-li menší skupina větší rozptyl, klasický test nejistotu podceňuje a zamítá častěji, než odpovídá zvolené hladině; má-li rozptyl menší, je zbytečně opatrný.
+
+- Platí-li naopak shoda rozptylů, ztrácí Welchův test jen málo. *Proto je Welchův test bezpečná výchozí volba.* Klasický test můžeme použít u přibližně stejně velkých skupin nebo tehdy, když máme dobrý, předem známý důvod předpokládat shodné populační rozptyly.
+
+- Postup volíme **předem** a zdůvodníme ho. Nedoporučuje se rozhodovat podle předběžného testu shody rozptylů: u malých skupin takový test rozdíl rozptylů často neodhalí a u velkých odhalí i prakticky zanedbatelný.
+
+- Rozdílné rozptyly navíc nejsou jen technická překážka, mohou být samy důležitým zjištěním. Ve variantě B se skóry po krátkém spánku liší více. U každého studenta však známe výsledek jen v jedné podmínce, takže jeho individuální změnu neznáme.
+
+- **Otázka k zamyšlení:** *Smíme spočítat oba testy a uvést ten s menší p-hodnotou?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Výběrem podle výsledku bychom zvýšili pravděpodobnost chybného zamítnutí. Postup se volí podle uspořádání studie a předpokladů, a to předem.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Předpoklady a odolnost" data-start="1574.29"}
+
+## Snímek 21: Předpoklady a odolnost {#nadpis-snimek-21 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-21.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 21: Předpoklady a odolnost. Předpoklad | Párový | Klasický | Welchův Nezávislost | dvojice navzájem | uvnitř skupin i mezi nimi | jako klasický Tvar rozdělení | rozdíly přibližně normální | obě populace přibližně normální | jako klasický Rozptyly | — | shodné | mohou se lišit Nezávislost je nejdůležitější a výpočtem se neopraví Normalita: u větších skupin a souměrných rozdělení odolné; malé zešikmené skupiny a odlehlé hodnoty mohou výsledky zkreslit O příčině rozdílu rozhoduje náhodné přiřazení, ne volba testu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 26:14]{.prez-cas-snimku}
+
+- Za jakých podmínek se lze na *p*-hodnoty a intervaly z dnešní přednášky spolehnout? Všechny tři postupy vycházejí z *t*-rozdělení a jejich předpoklady shrnuje tabulka na slidu.
+
+- **Nezávislost** je nejdůležitější a statistickým výpočtem se neopraví. U párového testu znamená, že dvojice spolu nesouvisejí, například že studenti nevyplňovali test ve skupinkách, kde se navzájem ovlivňovali. U nezávislých skupin znamená navíc, že žádný člověk není v obou skupinách a že mezi skupinami nevznikly dvojice. Právě tento předpoklad porušuje analýza párových dat jako nezávislých.
+
+- **Tvar rozdělení:** u párového testu se normalita týká **rozdílů**, nikoli obou měření zvlášť. U nezávislých skupin se týká obou populací. Postupy jsou vůči odchylkám od normality poměrně odolné, zvlášť u větších skupin a souměrných rozdělení. U malých skupin s výraznou šikmostí nebo odlehlými hodnotami mohou být výsledky nespolehlivé, zvlášť když jsou rozdělení obou skupin zešikmená opačným směrem a skupiny současně mají rozdílné rozptyly. Ani Welchův test neřeší všechny důsledky výrazné nenormality. Pod tabulkou to shrnuje řádek o normalitě. Data proto před výpočtem prohlédneme: u párových dat krabicový nebo Q–Q graf rozdílů, u nezávislých skupin graf obou skupin vedle sebe.
+
+- **Shoda rozptylů** je předpokladem jen klasického testu; Welchův test ji nepotřebuje.
+
+- *Možnost zobecnit výsledek závisí také na tom, jak se lidé do studie dostali, a o příčině rozdílu mezi skupinami rozhoduje to, zda byli lidé do skupin náhodně přiřazeni, nikoli volba testu.* Ve variantě B výzkumnice studenty do skupin náhodně rozdělila; v parkovací studii skupiny vznikly pozorováním.
+
+- **Otázka k zamyšlení:** *Skóry v obou měřeních jsou výrazně zešikmené, ale rozdílová skóre jsou rozdělena přibližně souměrně. Vadí to párovému testu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nevadí. Předpoklad normality se u párového testu týká rozdílů, se kterými test počítá.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Jak velký je rozdíl" data-start="1706.9"}
+
+## Snímek 22: Jak velký je rozdíl {#nadpis-snimek-22 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-22.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 22: Jak velký je rozdíl."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 28:27]{.prez-cas-snimku}
+
+- Pátá část se ptá, jak sdělit, zda je rozdíl průměrů velký. Test říká, zda je rozdíl odlišitelný od nuly, ne jak je velký. Ukážeme vyjádření v původních jednotkách a standardizovaný rozdíl, Cohenovo *d*.
+
+:::::
+
+::::
+
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Původní jednotky a Cohenovo d" data-start="1725.44"}
+
+## Snímek 23: Původní jednotky a Cohenovo d {#nadpis-snimek-23 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-23.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 23: Původní jednotky a Cohenovo d. Nejdřív rozdíl v jednotkách měření: 3,3 kg, 7 s. U škál hůř čitelné: 3,5 bodu? 𝑑= 𝑚 1 − 𝑚 2 𝑠 𝑝 Parkovací studie: d = 6,88 / 14,6 ≈ 0,47 směrodatné odchylky Ve jmenovateli je směrodatná odchylka jednotlivých hodnot, ne směrodatná chyba Rozdílné rozptyly (varianta B): vztáhnout ke kontrolní skupině, d = 8,00 / 7,97 ≈ 1,00"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 28:45]{.prez-cas-snimku}
+
+- Nejpřímější vyjádření velikosti rozdílu je samotný rozdíl průměrů v jednotkách měření, s intervalem spolehlivosti. Dává smysl tam, kde jsou jednotky snadno interpretovatelné: průměrný přírůstek 3,3 kg nebo zpoždění odjezdu o 7 s si dokážeme představit.
+
+- U psychologických škál je to obtížnější. Co znamená průměrný pokles skóru pozornosti o 3,5 bodu? Bez znalosti škály to nevíme. Pomůže vztáhnout rozdíl k tomu, jak se lidé na škále obvykle liší, tedy ke směrodatné odchylce jednotlivých hodnot.
+
+- **Cohenovo *d* je standardizovaný rozdíl průměrů**: rozdíl průměrů vydělený směrodatnou odchylkou jednotlivých hodnot. Pro dvě nezávislé skupiny používáme společnou směrodatnou odchylku *s*~p~ z klasického postupu. Pro parkovací studii je *d* = 6,88 / 14,6 ≈ **0,47**: řidiči s čekajícím autem odjížděli v průměru o necelou polovinu směrodatné odchylky doby odjezdu déle.
+
+- *Ve jmenovateli je směrodatná odchylka jednotlivých hodnot, ne směrodatná chyba.* Proto *d* nezávisí na velikosti výběru tak jako testová statistika *t*. *d* popisuje velikost rozdílu vzhledem k tomu, jak se liší jednotliví lidé; o tom, jak přesně jsme rozdíl odhadli, neříká nic. I *d* je odhad, který mezi výběry kolísá, a ve zprávě se proto doplňuje intervalem spolehlivosti, který počítá statistický software.
+
+- Smysl společné směrodatné odchylky stojí na předpokladu shodných rozptylů. Liší-li se rozptyly výrazně, jako ve variantě B, je lepší *d* vztáhnout k jedné zvolené skupině, nejčastěji kontrolní, a výslovně to uvést. Ve variantě B je to skupina po běžném spánku: *d* = 8,00 / 7,97 ≈ 1,00. Průměr skupiny po krátkém spánku byl nižší přibližně o jednu směrodatnou odchylku skóru běžně spících studentů.
+
+- Na webu učebnice je interaktivní vizualizace, ve které lze *d* nastavit posuvníkem a vidět, jak se obě rozdělení překrývají.
+
+- **Otázka k zamyšlení:** *Co se stane s t a co s d, když studii zopakujeme s dvojnásobným počtem lidí a průměry i směrodatné odchylky vyjdou podobně?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Statistika *t* vzroste přibližně √2krát, protože se zmenší směrodatná chyba. *d* zůstane přibližně stejné, protože směrodatná odchylka jednotlivých hodnot se s velikostí výběru soustavně nemění.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Párová data: kterou směrodatnou odchylku?" data-start="1854.77"}
+
+## Snímek 24: Párová data: kterou směrodatnou odchylku? {#nadpis-snimek-24 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-24.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 24: Párová data: kterou směrodatnou odchylku? Anorexie: průměrná změna 3,30 kg Vůči směrodatné odchylce hmotnosti před terapií (2,28 kg): d ≈ 1,45 Vůči směrodatné odchylce změn (3,25 kg): 1,01 Obě čísla jsou spočítána správně, odpovídají ale na jiné otázky Vždy uveďte, kterou směrodatnou odchylku jste použili"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 30:55]{.prez-cas-snimku}
+
+- U nezávislých skupin je volba jmenovatele poměrně jasná. U párových dat se nabízejí dvě směrodatné odchylky a každá vede k *d* s jiným významem. Ukážeme to na dívkách s anorexií, které během terapie přibraly v průměru 3,30 kg.
+
+- Vydělíme-li průměrnou změnu **směrodatnou odchylkou hmotnosti před terapií**, 2,28 kg, dostaneme *d* ≈ **1,45**. To říká: průměrná změna odpovídá téměř jednomu a půl násobku toho, jak se dívky lišily hmotností na začátku. Takto standardizovaný rozdíl můžeme porovnat se studií, která měřila tutéž veličinu u dvou nezávislých skupin. Tuto volbu používá Howell.
+
+- Vydělíme-li průměrnou změnu **směrodatnou odchylkou změn**, 3,25 kg, dostaneme **1,01**. To říká, jak velká je průměrná změna vzhledem k tomu, jak se liší změny jednotlivých dívek. Toto číslo závisí na tom, jak spolu obě měření souvisejí, a při silné souvislosti může být mnohem větší než první varianta. Zde je naopak menší, protože změny dívek kolísaly víc (3,25 kg) než jejich výchozí hmotnost (2,28 kg).
+
+- *Obě čísla jsou spočítána správně, ale odpovídají na jiné otázky.* Literatura navíc používá i další varianty a ne vždy je jasně pojmenovává. Proto u párových dat **vždy uvádíme, kterou směrodatnou odchylku jsme ve jmenovateli použili**, a *d* z různých studií porovnáváme jen tehdy, když bylo spočítáno stejně.
+
+- **Otázka k zamyšlení:** *Která varianta se hodí pro srovnání s výsledkem studie dvou nezávislých skupin?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ta se směrodatnou odchylkou jednotlivých hodnot, zde hmotnosti před terapií. I u nezávislých skupin totiž *d* vztahuje rozdíl k tomu, jak se liší jednotliví lidé.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Rozdíl posuzujeme přímo" data-start="1949.17"}
+
+## Snímek 25: Rozdíl posuzujeme přímo {#nadpis-snimek-25 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-25.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 25: Rozdíl posuzujeme přímo."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 32:29]{.prez-cas-snimku}
+
+- Šestá část spojuje tři situace, ve kterých láká usuzovat na rozdíl nepřímo: z překryvu dvou intervalů, ze dvou samostatných testů nebo z nevýznamného testu rozdílu. Ve všech třech platí totéž: rozdíl posuzujeme jeho vlastním intervalem a testem.
+
+:::::
+
+::::
+
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Dva intervaly vedle sebe nejsou interval rozdílu" data-start="1966.61"}
+
+## Snímek 26: Dva intervaly vedle sebe nejsou interval rozdílu {#nadpis-snimek-26 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-26.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 26: Dva intervaly vedle sebe nejsou interval rozdílu. 2 × 25 studentů, průměry 46 a 52, s = 10: 95% intervaly průměrů se překrývají 95% interval rozdílu průměrů (0,31; 11,69) nulu nezahrnuje, p = 0,039 Sčítají se rozptyly, ne mezní chyby: 5,69 &lt; 4,13 + 4,13"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 32:47]{.prez-cas-snimku}
+
+- Ve výzkumných zprávách se intervaly spolehlivosti často zobrazují jako **chybové úsečky**: bod uprostřed ukazuje výběrový průměr skupiny a úsečka sahá od dolní k horní mezi intervalu. Typický graf ukazuje dva průměry, každý se svým 95% intervalem, jako první panel grafu na slidu.
+
+- Jde o dvě nezávislé skupiny po 25 studentech, jednu po krátkém a druhou po běžném spánku, s průměry 46 a 52 body a směrodatnou odchylkou 10 bodů v obou skupinách. Intervaly průměrů jsou (41,87; 50,13) a (47,87; 56,13) bodu a překrývají se. Kdo by usuzoval podle překryvu, mohl by soudit, že se průměry statisticky významně neliší.
+
+- Klasický *t*-test ale vychází opačně: *t* ≈ 2,12 se 48 stupni volnosti, *p*-hodnota 0,039 a 95% interval pro rozdíl průměrů **(0,31; 11,69) bodu**, který nulu nezahrnuje. Ukazuje to druhý panel grafu.
+
+- Proč? *U nezávislých skupin se sčítají rozptyly obou odhadů, ne jejich mezní chyby.* Směrodatná chyba každého průměru je 2 body, ale směrodatná chyba rozdílu není 2 + 2 = 4, nýbrž odmocnina z 2² + 2², přibližně 2,83 bodu. Mezní chyba každého intervalu je 2,064 × 2 ≈ 4,13 bodu (24 stupňů volnosti) a jejich součet 8,26 bodu; mezní chyba intervalu pro rozdíl je jen 2,011 × 2,83 ≈ 5,69 bodu (48 stupňů volnosti). Rozdíly průměrů mezi 5,69 a 8,26 bodu jsou proto statisticky významné, a přitom se oba intervaly překrývají. Náš rozdíl 6 bodů leží právě v tomto pásmu.
+
+- U párových dat je situace ještě jednoznačnější. Třetí a čtvrtý panel ukazují dvanáct studentů z varianty A: intervaly obou podmínek se překrývají téměř celé, a přesto interval průměrného párového rozdílu (1,98; 5,02) leží daleko od nuly. Ze dvou samostatných intervalů totiž nevyčteme, jak spolu hodnoty uvnitř dvojic souvisejí.
+
+- **Častý omyl:** „intervaly se překrývají, tedy se průměry neliší“. *Správně: o rozdílu rozhodujeme podle intervalu pro rozdíl nebo podle odpovídajícího testu.* Grafy průměrů s intervaly jsou užitečné, ukazují, kde průměry leží a jak přesně jsou odhadnuty; na otázku po rozdílu ale odpovídá jen interval rozdílu.
+
+- **Otázka k zamyšlení:** *Platí aspoň opačné pravidlo, že když se intervaly dvou nezávislých skupin vůbec nepřekrývají, je rozdíl statisticky významný?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Při stejně velkých skupinách s podobnou variabilitou ano: rozdíl průměrů je pak větší než součet mezních chyb, a tím spíš větší než mezní chyba rozdílu. Opačně to ale neplatí a obecné pravidlo pro libovolné skupiny z toho dělat nelze.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Změna ve dvou skupinách: intervence a kontrola" data-start="2088.05"}
+
+## Snímek 27: Změna ve dvou skupinách: intervence a kontrola {#nadpis-snimek-27 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-27.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 27: Změna ve dvou skupinách: intervence a kontrola. 1. změna u každého studenta (po − před) → 2. změny porovnat mezi skupinami Trénink: +4,0 bodu, p = 0,033; aktivní kontrola: +2,0 bodu, p = 0,183 Rozdíl změn: 2,0 bodu; p = 0,376; 95% interval (−2,55; 6,55)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 34:48]{.prez-cas-snimku}
+
+- U příkladu anorexie jsme viděli, že párový test měření před a po sám neodliší účinek intervence od jiných vlivů. Výzkumnice proto naplánovala studii tréninku pozornosti s kontrolní skupinou. 32 studentů náhodně rozdělila na dvě skupiny po 16. Všichni napsali test pozornosti; jedna skupina pak čtyři týdny trénovala soustředění, druhá tvořila **aktivní kontrolní skupinu**: stejně dlouho a stejně často se věnovala cvičením na počítači, která pozornost netrénovala. Potom všichni napsali test znovu.
+
+- Postup má dva kroky a spojuje oba typy uspořádání. V **párovém kroku** spočítáme u každého studenta změnu „po minus před“, takže každý student má jediné číslo. V **nezávislém kroku** porovnáme změny obou skupin *t*-testem pro dva nezávislé výběry. Kontrolní skupina zachytí vše, co se za čtyři týdny mohlo stát i bez tréninku, a protože je aktivní, vyrovnává i vliv pravidelného cvičení a očekávání zlepšení.
+
+- Graf ukazuje tři intervaly. V trénované skupině se pozornost zlepšila v průměru o 4,0 bodu a párový test tuto změnu označuje za statisticky významnou, *p* = 0,033; interval (0,37; 7,63) leží těsně nad nulou. V kontrolní skupině se zlepšila o 2,0 bodu, *p* = 0,183, a interval (−1,05; 5,05) nulu zahrnuje.
+
+- Láká závěr: „Trénink funguje, protože jen v trénované skupině došlo k významnému zlepšení.“ **Takový závěr není oprávněný.** Otázka, zda trénink pomohl, se týká rozdílu průměrných změn mezi skupinami. Ten je 2,0 bodu. Směrodatné odchylky změn jsou 6,82 a 5,73 bodu; klasický *t*-test z nich spočítá společnou směrodatnou odchylku přibližně 6,30 bodu a odhad směrodatné chyby 6,30 × √(2/16) ≈ 2,23 bodu. Vychází *t* ≈ 0,90 se 30 stupni volnosti a *p*-hodnota 0,376. 95% interval (−2,55; 6,55) bodu, třetí úsečka grafu, zahrnuje nulu.
+
+- *Statisticky významná změna v jedné skupině a nevýznamná ve druhé samy nedokládají, že se změny mezi skupinami liší. Jak zdůrazňují Gelman a Stern, rozdíl mezi „významným“ a „nevýznamným“ výsledkem sám nemusí být statisticky významný.* Průměrné změny o 4 a o 2 body vedou k *p*-hodnotám na opačných stranách hranice 0,05, samy se ale liší jen o 2 body.
+
+- **Rozhodnutí testu:** nezamítáme nulovou hypotézu, že se populační průměrné změny obou skupin neliší. **Věcná interpretace:** trénovaná skupina se zlepšila v průměru o 2 body víc, ale odhad je velmi nepřesný; s daty jsou slučitelné zanedbatelné i mírně opačné účinky stejně jako zlepšení o víc než 6 bodů. Studie se 16 studenty ve skupině účinek nedokázala odhadnout dost přesně.
+
+- **Otázka k zamyšlení:** *K čemu je dobré, že kontrolní skupina byla aktivní?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kdyby žila jen jako obvykle, mohl by rozdíl vzniknout i tím, že trénovaná skupina zlepšení víc očekávala nebo se testu víc věnovala. Aktivní kontrola vyrovnává čas strávený cvičením i očekávání účastníků.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Ekvivalence dvou skupin" data-start="2218.82"}
+
+## Snímek 28: Ekvivalence dvou skupin {#nadpis-snimek-28 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-28.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 28: Ekvivalence dvou skupin. Online a papírová verze testu: hranice ekvivalence ±3 body, stanovené předem 2 × 200: 90% interval rozdílu (−2,55; 0,75) leží uvnitř → ekvivalence doložena 2 × 30: 90% interval (−5,22; 3,42) přesahuje hranice → nerozhodný výsledek"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 36:59]{.prez-cas-snimku}
+
+- Třetí situace obrací otázku. Neptáme se, zda se dvě podmínky liší, ale zda se liší jen zanedbatelně. V minulé přednášce vydavatel porovnával online verzi testu s pevnou normou 50 bodů. Přímější je porovnat obě verze ve stejné studii: 400 studentů náhodně rozdělil na dvě skupiny po 200, jedna vyplňovala online verzi, druhá papírovou.
+
+- Před analýzou stanovil **hranice ekvivalence** pro rozdíl populačních průměrů na −3 a +3 body, se stejným věcným zdůvodněním jako minule: větší posun průměru by příliš změnil podíl lidí, kterým se doporučuje další diagnostika. Logika testu se nemění. *Ekvivalence je doložena, když 90% interval pro rozdíl průměrů leží celý mezi hranicemi; test rozdílu na hladině 0,05 posuzujeme 95% intervalem.*
+
+- V online verzi činil průměr 49,2 bodu, v papírové 50,1 bodu, směrodatná odchylka byla v obou skupinách 10 bodů. Rozdíl je −0,9 bodu, odhad směrodatné chyby rozdílu 10 × √(1/200 + 1/200) = 1,0 bodu a stupňů volnosti je 398. S kvantilem 1,966 je 95% interval (−2,87; 1,07); zahrnuje nulu, rozdíl není statisticky významný. S kvantilem 1,649 je 90% interval **(−2,55; 0,75)**; leží celý mezi −3 a 3: **ekvivalence je doložena.** V grafu je to horní dvojice úseček uvnitř modrého pásma.
+
+- Dolní dvojice úseček patří studii s pouhými 30 studenty ve skupině a stejnými průměry. Směrodatná chyba by byla 2,58 bodu a 90% interval (−5,22; 3,42) by přesahoval obě hranice. Ekvivalence by doložena nebyla a výsledek by byl **nerozhodný**: data by byla slučitelná s nulovým rozdílem i s rozdíly za hranicemi.
+
+- Oproti minulé přednášce se změnila jedna podstatná věc: obě strany srovnání jsou odhadnuté z dat, takže k nejistotě přispívají obě skupiny. Závěr o ekvivalenci se týká průměrů obou verzí; nedokládá, že verze dávají stejné výsledky jednotlivým lidem.
+
+- **Otázka k zamyšlení:** *Stačí k doložení ekvivalence, že test rozdílu vyšel nevýznamně?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nestačí. Nevýznamně vyšel i v malé studii, a ta je přitom nerozhodná. Nezamítnutí rozdílu znamená jen to, že data jsou slučitelná s nulovým rozdílem, ne že velké rozdíly vylučují.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Volba postupu a sdělení výsledků" data-start="2355.89"}
+
+## Snímek 29: Volba postupu a sdělení výsledků {#nadpis-snimek-29 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-29.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 29: Volba postupu a sdělení výsledků."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:16]{.prez-cas-snimku}
+
+- Poslední výkladová část shrnuje, jak z otázky a uspořádání studie poznat, který postup použít, a jak o porovnání dvou průměrů napsat zprávu.
+
+:::::
+
+::::
+
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Který postup?" data-start="2368.76"}
+
+## Snímek 30: Který postup? {#nadpis-snimek-30 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-30.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 30: Který postup? Situace | Co porovnáváme | Postup Jedna skupina a pevná hodnota | průměr s normou | jednovýběrový t-test Tíž lidé dvakrát nebo dvojice osob | průměr rozdílů s nulou | párový t-test Dvě různé skupiny | dva průměry | klasický nebo Welchův t-test Změna před a po ve dvou skupinách | průměrné změny skupin | změny jednotlivců, pak test dvou skupin Je rozdíl zanedbatelný? | rozdíl a předem zvolené hranice | test ekvivalence, 90% interval Volíme podle otázky a vzniku dat, ne podle „lepší“ p-hodnoty"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:29]{.prez-cas-snimku}
+
+- Probrali jsme několik postupů a tabulka na slidu je řadí podle situace. Postup volíme podle toho, **co s čím porovnáváme** a **jak data vznikla**.
+
+- Máme-li jednu skupinu a pevnou hodnotu, porovnáváme průměr s normou jednovýběrovým *t*-testem z minulé přednášky. Měříme-li tytéž lidi ve dvou podmínkách nebo máme dvojice osob, porovnáváme průměr rozdílů s nulou párovým *t*-testem. Máme-li dvě různé skupiny, porovnáváme dva průměry klasickým nebo Welchovým *t*-testem. U změny před a po ve dvou skupinách spočítáme změny jednotlivců a ty porovnáme testem pro dvě nezávislé skupiny. A ptáme-li se, zda je rozdíl zanedbatelný, použijeme test ekvivalence s 90% intervalem a předem zvolenými hranicemi.
+
+- *Postup nevolíme podle toho, který dá „lepší“ p-hodnotu.* Z tabulky plynou tři chybné postupy, se kterými jsme se dnes setkali: analyzovat párová data jako dvě nezávislé skupiny; usuzovat na rozdíl ze dvou samostatných testů nebo z překryvu dvou intervalů; a usuzovat na příčinu rozdílu mezi skupinami, které nevznikly náhodným přiřazením, nebo ze změny bez kontrolní skupiny.
+
+- **Otázka k zamyšlení:** *Porovnáváme čtenářskou gramotnost starších a mladších sourozenců ze čtyřiceti rodin. Který postup použijeme?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Párový *t*-test. Jde o dvojice různých osob: sourozenci sdílejí rodinné prostředí, jejich výsledky spolu souvisejí a jednotkou analýzy je sourozenecká dvojice.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Ukázka sdělení výsledků" data-start="2446.34"}
+
+## Snímek 31: Ukázka sdělení výsledků {#nadpis-snimek-31 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-31.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 31: Ukázka sdělení výsledků. „Studenti byli náhodně rozděleni do skupiny s běžnou dobou spánku (n = 30; M = 50,00; SD = 7,97) a s krátkou dobou spánku (n = 12; M = 42,00; SD = 14,00). Rozdíl průměrů 8,00 bodu (95% CI [−1,22; 17,22]) nebyl podle Welchova t-testu statisticky významný (t(13,95) = 1,86; p = 0,084). Rozdíl mezi průměry odpovídal jedné směrodatné odchylce skupiny s běžnou dobou spánku: d = 1,00 (95% CI [−0,13; 2,13]). Odhad rozdílu je nicméně velmi nepřesný. Skóry po krátkém spánku byly variabilnější. Nakolik se účinek lišil mezi studenty, z těchto údajů neurčíme.“ Zpráva obsahuje uspořádání a počty · rozdíl v původních jednotkách s intervalem · název testu, t, v, p · d a jeho jmenovatel Dva kroky: rozhodnutí testu a věcná interpretace"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 40:46]{.prez-cas-snimku}
+
+- Na závěr výkladu se podíváme, jak výsledek sdělit. Ve zprávě podle APA používáme stejně jako minule zkratky *M*, *SD*, *n* a CI; jde o výjimku pro reportování, výpočetní značení se nemění. Ve zprávě vždy uvedeme, o jaký test jde, a u Welchova testu stupně volnosti na dvě desetinná místa.
+
+- Na slidu je ukázka zprávy pro variantu B upravená podle kapitoly. Obsahuje uspořádání studie a popisné údaje obou skupin, rozdíl průměrů v původních jednotkách s 95% intervalem a výsledek Welchova testu se stupni volnosti a *p*-hodnotou. Připojuje také Cohenovo *d* = 1,00 s uvedením jmenovatele, tedy směrodatné odchylky skupiny s běžnou dobou spánku, a jeho 95% interval \[−0,13; 2,13\].
+
+- Jak se interval pro *d* počítá, v této přednášce neprobíráme; číst ho ale umíme stejně jako interval rozdílu průměrů. **Oba intervaly jsou velmi široké a zahrnují nulu**, a jsou tak v souladu s Welchovým testem, který nulovou hypotézu nezamítl. *S daty je slučitelné, že se populační průměry neliší, i to, že je standardizovaný rozdíl mimořádně velký.* Proto zpráva výslovně dodává, že odhad je velmi nepřesný. Větší variabilita skórů po krátkém spánku sama neukazuje, nakolik se účinek liší mezi studenty.
+
+- Zpráva o variantě A by uvedla, že analýza zahrnuje 12 úplných dvojic, průměry a směrodatné odchylky obou podmínek, jak úzce spolu obě měření souvisela (Pearsonův korelační koeficient *r* = 0,95), průměrný pokles 3,50 bodu s intervalem (1,98; 5,02) a výsledek párového *t*-testu: *t*(11) = 5,07, *p* \< 0,001. **U párových dat navíc uvádíme směrodatnou odchylku rozdílů**, zde 2,39 bodu, protože na ní závisí přesnost párového odhadu. Standardizovaný průměrný pokles, vztažený k odmocnině průměru rozptylů obou měření, by činil *d* = 0,51 s 95% intervalem \[0,22; 0,79\]; i zde zpráva jmenovatel výslovně uvádí.
+
+- *Dobrá zpráva tedy obsahuje uspořádání studie a počty, velikost rozdílu v původních jednotkách s jeho nejistotou, název testu s jeho výsledkem a standardizovaný rozdíl s intervalem a s uvedením, ke které směrodatné odchylce je vztažen.* Stejně jako v minulých přednáškách oddělujeme dva kroky: rozhodnutí testu a věcnou interpretaci.
+
+- **Otázka k zamyšlení:** *Co chybí ve zprávě, která uvádí jen „t = 1,86; p = 0,084“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Chybí rozdíl průměrů s intervalem, název testu, stupně volnosti a popisné údaje skupin. Čtenář se nedozví, jak velký rozdíl byl ani jak přesně byl odhadnut.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Procvičování" .prez-bez-zvuku}
+
+## Snímek 32: Procvičování {#nadpis-snimek-32 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-32.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 32: Procvičování."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- Následuje procvičování. Šest úloh řešíme bez počítače, jejich řešení je v poznámkách u každé úlohy. Poté pracujeme se čtyřmi listy doprovodného excelového sešitu.
+
+:::::
+
+::::
+
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Úloha 1: Párová data, nebo nezávislé skupiny?" .prez-bez-zvuku}
+
+## Snímek 33: Úloha 1: Párová data, nebo nezávislé skupiny? {#nadpis-snimek-33 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-33.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 33: Úloha 1: Párová data, nebo nezávislé skupiny? U každé studie určete uspořádání a zdůvodněte. U párových dat rozlište opakované měření a dvojice různých osob. a) Z každé z 20 dvojic jednovaječných dvojčat absolvuje jedno dvojče trénink paměti, druhé ne; porovná se skór paměti. b) 18 řidičů projede trasu na simulátoru bez telefonování a při telefonování; měří se reakční čas. c) Porovnává se úzkost pacientů dvou různých klinik. d) 60 dětí je náhodně rozděleno ke dvěma metodám výuky čtení; na konci roku píšou stejný test. Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- První úloha procvičuje rozpoznání uspořádání studie. Klíčová otázka je vždy stejná: patří hodnota z jedné podmínky k určité hodnotě z druhé podmínky?
+
+- **a) Párová data, dvojice různých osob.** Každá hodnota pochází od jiného člověka, ale dvojčata tvoří dvojici a jejich výsledky spolu souvisejí. Jednotkou analýzy je dvojice dvojčat; vhodný je párový *t*-test.
+
+- **b) Párová data, opakované měření.** Tíž řidiči jsou měřeni ve dvou podmínkách. Pořadí podmínek je vhodné vyvážit, aby se vliv telefonování nekryl s efektem pořadí, například s únavou nebo se zácvikem na simulátoru.
+
+- **c) Nezávislé skupiny.** Každý pacient je jen na jedné klinice a mezi pacienty obou klinik není žádné spojení. Pacienti navíc nebyli ke klinikám náhodně přiřazeni, takže rozdíl nelze připsat klinice.
+
+- **d) Nezávislé skupiny.** Každé dítě se učí jen jednou metodou. Díky náhodnému přiřazení lze rozdíl průměrů interpretovat jako odhad účinku metody.
+
+- *Přijatelné jsou odpovědi, které uspořádání zdůvodní vznikem dat, ne počtem hodnot ve sloupcích.*
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Úloha 2: Párový t-test ze souhrnů" .prez-bez-zvuku}
+
+## Snímek 34: Úloha 2: Párový t-test ze souhrnů {#nadpis-snimek-34 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-34.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 34: Úloha 2: Párový t-test ze souhrnů. 16 studentů se učilo jeden seznam slov opakovaným čtením a druhý zkoušením sebe sama, ve vyváženém pořadí. Rozdíl počtu vybavených slov (zkoušení − čtení): mD = 3,0 slova, sD = 4,8 slova. a) Vypočtěte odhad směrodatné chyby a statistiku t. Kolik má stupňů volnosti? b) Rozhodněte oboustranný test H0: μD = 0 na hladině 0,05 (t0,975 (15) = 2,131). c) Sestrojte 95% interval a výsledek věcně interpretujte. Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Druhá úloha procvičuje párový *t*-test a interval ze souhrnů s kalkulačkou.
+
+- **a)** Odhad směrodatné chyby průměrného rozdílu je 4,8 / √16 = 4,8 / 4 = **1,2 slova**. Testová statistika je *t* = 3,0 / 1,2 = **2,5**. Stupňů volnosti je 16 − 1 = **15**, protože počítáme se šestnácti rozdíly.
+
+- **b)** Kritická hodnota oboustranného testu je 2,131. Protože 2,5 \> 2,131, **zamítáme** nulovou hypotézu, že populační průměr rozdílů je nulový. Oboustranná *p*-hodnota je přibližně 0,025.
+
+- **c)** Mezní chyba je 2,131 × 1,2 ≈ 2,56, 95% interval tedy 3,0 ± 2,56, což je **(0,44; 5,56) slova**. *Věcně: po zkoušení sebe sama si studenti vybavili v průměru o 3 slova víc než po opakovaném čtení; s daty jsou slučitelné průměrné rozdíly od necelé poloviny slova do pěti a půl slova.* Směr rozdílu je tedy doložen, jeho velikost je odhadnuta nepřesně.
+
+- Díky vyváženému pořadí efekt pořadí rozdíl podmínek soustavně nezkresluje. Přijatelné jsou interpretace, které uvedou směr, velikost i nejistotu rozdílu.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Úloha 3: Co přináší párování?" .prez-bez-zvuku}
+
+## Snímek 35: Úloha 3: Co přináší párování? {#nadpis-snimek-35 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-35.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 35: Úloha 3: Co přináší párování? Rozhodněte, zda výrok platí, a chybný opravte. a) „U úplných dvojic se rozdíl průměrů obou podmínek rovná průměru rozdílů.“ b) „Analýza párových dat jako dvou nezávislých skupin vede k jinému odhadu rozdílu.“ c) „Párové uspořádání zaručuje přesnější odhad než dvě nezávislé skupiny.“ d) „Statisticky významná změna před intervencí a po ní dokládá, že intervence působí.“ Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Třetí úloha ověřuje porozumění tomu, co párová analýza přináší a co ne.
+
+- **a) Platí.** U úplných dvojic se rozdíl průměrů obou podmínek rovná průměru rozdílů. Proto párová i chybná nezávislá analýza vedou ke stejnému odhadu.
+
+- **b) Neplatí.** Odhad rozdílu je stejný; liší se odhad jeho **nejistoty**, tedy směrodatná chyba, interval a *p*-hodnota. *Nezávislá analýza párových dat porušuje předpoklad nezávislosti.*
+
+- **c) Neplatí.** Přínos párování je podmíněný. Odhad je výrazně přesnější, když se stabilní rozdíly mezi lidmi při odečtení z velké části odstraní, tedy když se lidé mezi měřeními mění přibližně o stejný kus. Párové uspořádání má navíc vlastní rizika, například efekt pořadí.
+
+- **d) Neplatí.** Statisticky významná změna říká jen to, že průměrná změna není nulová. *Bez kontrolní skupiny ji nelze připsat intervenci*: mohla vzniknout plynutím času, učením z prvního testu nebo jinou péčí.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Úloha 4: Cohenovo d" .prez-bez-zvuku}
+
+## Snímek 36: Úloha 4: Cohenovo d {#nadpis-snimek-36 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-36.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 36: Úloha 4: Cohenovo d. Dvě nezávislé skupiny po 20 lidech mají průměry 24 a 20 bodů a společnou směrodatnou odchylku sp = 8 bodů. a) Vypočtěte Cohenovo d a výsledek popište slovy. b) Jak by se změnilo d a jak statistika t, kdyby stejné souhrny pocházely ze skupin po 80 lidech? c) V párové studii je průměrná změna 4 body, směrodatná odchylka před intervencí 8 bodů a směrodatná odchylka změn 5 bodů. Jaké d uvedete? Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Čtvrtá úloha procvičuje Cohenovo *d*, jeho odlišení od testové statistiky a volbu jmenovatele u párových dat.
+
+- **a)** *d* = (24 − 20) / 8 = **0,5**. Průměry skupin se liší o polovinu směrodatné odchylky jednotlivých hodnot.
+
+- **b)** *d* by zůstalo **0,5**, protože průměry ani směrodatná odchylka se nezměnily. Statistika *t* by se zdvojnásobila: se skupinami po 20 je směrodatná chyba 8 × √(2/20) ≈ 2,53 a *t* ≈ **1,58** (*p* ≈ 0,12); se skupinami po 80 je směrodatná chyba 8 × √(2/80) ≈ 1,26 a *t* ≈ **3,16** (*p* ≈ 0,002). *Stejně velký rozdíl je tedy jednou statisticky nevýznamný a podruhé významný; velikost rozdílu se nezměnila, jen přesnost jeho odhadu.*
+
+- **c)** Vztaženo ke směrodatné odchylce před intervencí je *d* = 4 / 8 = **0,5**; vztaženo ke směrodatné odchylce změn 4 / 5 = **0,8**. Obě čísla jsou správně. První vyjadřuje změnu vůči rozdílům mezi lidmi a lze je srovnat se studiemi nezávislých skupin; druhé vyjadřuje změnu vůči rozdílům ve změnách. *Přijatelná je kterákoli varianta, pokud je uveden jmenovatel.*
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Úloha 5: Najděte chybu v závěru" .prez-bez-zvuku}
+
+## Snímek 37: Úloha 5: Najděte chybu v závěru {#nadpis-snimek-37 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-37.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 37: Úloha 5: Najděte chybu v závěru. Proč závěr z uvedeného výsledku neplyne? Co by bylo potřeba? a) „95% intervaly průměrů obou skupin se překrývají, průměry se tedy neliší.“ b) „V intervenční skupině vyšla změna významně (p = 0,03), v kontrolní ne (p = 0,20). Intervence tedy funguje.“ c) „Test rozdílu obou verzí dotazníku vyšel nevýznamně (p = 0,37). Verze jsou tedy rovnocenné.“ d) „Klasický test vyšel významně, Welchův ne. Uvedeme klasický.“ Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Pátá úloha procvičuje rozpoznání čtyř chybných závěrů, se kterými jsme se v přednášce setkali.
+
+- **a)** Překryv 95% intervalů dvou průměrů neznamená, že rozdíl není statisticky významný: u nezávislých skupin se sčítají rozptyly, ne mezní chyby, a u párových dat intervaly podmínek o rozdílu neříkají téměř nic. *Je potřeba interval nebo test samotného rozdílu.*
+
+- **b)** Významná změna v jedné skupině a nevýznamná ve druhé nedokládají, že se změny liší. *Je potřeba přímo porovnat změny obou skupin* testem pro dva nezávislé výběry a uvést interval rozdílu změn.
+
+- **c)** Nezamítnutí nulové hypotézy není doklad rovnocennosti; studie mohla být jen příliš malá. *Je potřeba předem stanovit hranice ekvivalence a ověřit, že 90% interval rozdílu leží uvnitř nich.*
+
+- **d)** Postup nelze volit podle toho, který výsledek se nám líbí víc. *Variantu testu volíme předem* podle velikostí skupin a toho, zda lze předpokládat shodné rozptyly. Rozcházejí-li se výsledky, jsou skupiny nejspíš různě velké a různě variabilní, a pak je na místě Welchův test.
+
+- Přijatelné jsou odpovědi, které pojmenují, proč závěr neplyne, a uvedou vhodnější postup.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Úloha 6: Volba postupu a zpráva" .prez-bez-zvuku}
+
+## Snímek 38: Úloha 6: Volba postupu a zpráva {#nadpis-snimek-38 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-38.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 38: Úloha 6: Volba postupu a zpráva. 40 studentů bylo náhodně rozděleno do dvou skupin po 20. Jedna čtyři týdny cvičila všímavost, druhá ve stejném rozsahu poslouchala podcasty. Na konci vyplnili škálu stresu. Všímavost: m = 18,2; s = 4,6. Podcasty: m = 21,6; s = 5,1. Klasický t-test (všímavost − podcasty): t = −2,21; v = 38; p = 0,033; 95% interval rozdílu (−6,51; −0,29). a) Proč je na místě test pro dva nezávislé výběry a proč lze použít klasický? b) Napište rozhodnutí testu a věcnou interpretaci. c) Vypočtěte Cohenovo d (sp = 4,86) a uveďte, co ve zprávě nesmí chybět. Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Šestá úloha spojuje volbu postupu, dvoukrokový závěr a obsah zprávy.
+
+- **a)** Každý student byl jen v jedné skupině a mezi skupinami nejsou dvojice, jde tedy o dvě nezávislé skupiny. Skupiny jsou stejně velké a jejich směrodatné odchylky podobné, 4,6 a 5,1 bodu, takže klasický test je vhodný; Welchův test by vedl téměř ke stejnému výsledku.
+
+- **b) Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že se populační průměry stresu obou skupin neliší. **Věcná interpretace:** *skupina, která cvičila všímavost, měla na konci v průměru o 3,4 bodu nižší stres než skupina s podcasty; s daty jsou slučitelné rozdíly přibližně od 0,3 do 6,5 bodu.* Odhad je tedy dost nepřesný: slučitelný je téměř zanedbatelný i poměrně velký rozdíl. Díky náhodnému přiřazení a aktivní kontrolní skupině lze rozdíl číst jako odhad účinku cvičení. Protože chybí měření před intervencí, nevíme nic o změně jednotlivých studentů.
+
+- **c)** Rozdíl průměrů (všímavost − podcasty) je −3,4 bodu; v absolutní hodnotě je *d* = 3,4 / 4,86 ≈ **0,70**, vztaženo ke společné směrodatné odchylce. Průměr skupiny všímavosti byl tedy o 0,7 směrodatné odchylky nižší. Ve zprávě nesmí chybět uspořádání studie a velikosti skupin, průměry a směrodatné odchylky, rozdíl průměrů s intervalem, název testu se stupni volnosti a *p*-hodnotou a Cohenovo *d* s uvedením jmenovatele.
+
+- Přijatelné jsou různé formulace, pokud oddělí rozhodnutí testu od věcné interpretace a uvedou velikost i nejistotu rozdílu.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-39 .prez-snimek data-snimek="39" data-titulek="Práce v Excelu: doprovodný sešit" .prez-bez-zvuku}
+
+## Snímek 39: Práce v Excelu: doprovodný sešit {#nadpis-snimek-39 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_08/snimek-39.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 39: Práce v Excelu: doprovodný sešit. kapitola_08_porovnani_dvou_prumeru_cviceni.xlsx U1_parova_data: slova vybavená v tichu a při hluku, neúplné dvojice, párový t-test a interval U2_dve_skupiny: zkoušení a opakované čtení, klasický t-test, interval a Cohenovo d U3_zmeny_skupin: změna duševní pohody v intervenční a kontrolní skupině, rozdíl změn U4_ekvivalence: prezenční a online administrace testu ze souhrnů, 95% a 90% interval Vlastní modelová data pro tuto výuku Procvičení v Excelu · přibližně 18 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Poslední část procvičování probíhá v Excelu. Doprovodný sešit má čtyři listy s úlohami a úvodní list Prehled. Na každém listu je zadání, vstupní data, žlutá pracovní oblast se stejně číslovanými kroky jako řešení a stranou řešení po krocích s interpretací. Kontroly funkcemi Excelu jsou až na konci řešení.
+
+- List **U1_parova_data** obsahuje počty slov, která si 14 studentů vybavilo v tichu a při hluku; dvěma studentům jedno měření chybí. Úkolem je vybrat úplné dvojice, spočítat rozdíly, párový *t*-test a interval. Vychází 12 úplných dvojic, průměrný rozdíl 3,17 slova, *t* ≈ 3,89, *p*-hodnota přibližně 0,003 a interval (1,37; 4,96) slova. List také ukazuje, že rozdíl průměrů sloupců spočítaných zvlášť by byl jiný.
+
+- List **U2_dve_skupiny** porovnává výsledky závěrečného testu 16 studentů, kteří se učili zkoušením sebe sama, a 15 studentů, kteří text opakovaně četli. Úkolem je společný odhad rozptylu, klasický *t*-test, interval a Cohenovo *d*. Rozdíl průměrů je 4,50 bodu, *t* ≈ 2,25 s 29 stupni volnosti, *p*-hodnota přibližně 0,032, interval (0,40; 8,59) bodu a *d* ≈ 0,81.
+
+- List **U3_zmeny_skupin** obsahuje skór duševní pohody 28 studentů před čtyřtýdenním programem a po něm, v intervenční a aktivní kontrolní skupině. Průměrná změna v intervenční skupině je statisticky významná (3,43 bodu, *p* ≈ 0,009), v kontrolní ne (2,07 bodu, *p* ≈ 0,166). Rozdíl průměrných změn je ale jen 1,36 bodu s *p*-hodnotou přibližně 0,457 a intervalem (−2,34; 5,05). *List tak na datech opakuje poučení o dvou samostatných testech.*
+
+- List **U4_ekvivalence** pracuje se souhrny prezenční a online administrace testu slovní zásoby a s hranicemi ekvivalence ±5 bodů. Pro skupiny se 120 a 110 lidmi leží 90% interval (−1,46; 3,86) uvnitř hranic a ekvivalence je doložena; pro skupiny s 24 a 22 lidmi je 90% interval (−4,84; 7,24) a výsledek je nerozhodný.
+
+- *Řešení je rozepsané po krocích základními operacemi; funkce PRŮMĚR, SMODCH.VÝBĚR.S a T.TEST slouží až ke kontrole.* Welchův test se v sešitu nepočítá. Na každém listu je blok „Potřebné vztahy“ s obecnými rovnicemi. Ke všem listům jsou k dispozici pomocné grafy v samostatném PDF. Data jsou vlastní modelové údaje pro tuto výuku.
+:::
+
+:::::
+
+::::
+
+:::
+
+```{=html}
+<script src="../assets/prezentace/prehravac.js" defer></script>
+```

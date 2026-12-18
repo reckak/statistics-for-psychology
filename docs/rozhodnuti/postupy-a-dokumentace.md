@@ -1116,6 +1116,24 @@ se nemění“ platila do 2026-12-17. Nové scénáře čísla snímků nevyslov
 podle [R97](#r97-scenare-bez-oznameni); originály stávajících nahrávek
 oznámení zachovávají.
 
+<a id="r96-upresneni-2026-12-18"></a>
+
+**Upřesnění 2026-12-18 (stránky kapitol 1–9):**
+
+- **Rozsah:** na pokyn autora vznikly stránky kapitol 1–9 podle nahrávek
+  schválených 2026-12-18. Autor nejprve schválil vzor kapitoly 1 a podle
+  něj vznikly stránky kapitol 2–9.
+- **Soubory ke stažení:** stránky nově nabízejí i grafy k řešení úloh ze
+  sešitu (PDF) a sešit výkladu, pokud je kapitola má. Dosud nabízely jen
+  doprovodný sešit, ačkoli poznámky kapitol 9 a 10 tyto soubory zmiňují.
+  Platí i pro kapitolu 10.
+- **Věty pro vyučujícího v řešeních úloh:** v podrobných poznámkách kapitol
+  1, 3 a 4 jsou přeformulované tak, aby oslovovaly studenta. Jde jen
+  o snímky procvičování, které nemají zvuk.
+
+**Doklad:** volby autora v dotazníku 2026-12-18: „Ano, vytvořit 2–9“,
+„Přeformulovat v DOCX“ a „Přidat, kde existují“.
+
 <a id="r97-scenare-bez-oznameni"></a>
 
 ## R97 — Scénáře bez oznámení snímků, desetinná čísla po číslicích

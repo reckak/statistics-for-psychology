@@ -1,0 +1,957 @@
+---
+code-copy: false
+toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
+---
+
+<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 2; neupravujte ručně.
+     Zdroje: presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni.pptx (sha256 ccd096b64fb964d68a558b8a9b83e18ebeeae74c58f54170aecef8e74199d04f),
+     presentations/kapitola_02/kapitola_02_poznamky.docx (sha256 fe5cdc2caf853a25cc7cd310ff36e969412262e50872450cf83330ddb0b529f3),
+     presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar_manifest.json (sha256 6ec2c479ae0f0d62f888409deec3be9a281ae00591bc1f7d4c126354db8abad8). -->
+
+# Kapitola 2: Četnosti, rozdělení dat a jejich zobrazení {#sec-prezentace-02 .unnumbered}
+
+::: prez-uvod
+
+Tato stránka nabízí prezentaci ke [kapitole 2](kapitola_02.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
+
+Zvukový výklad provází snímky 1–30 a trvá 34 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 31–33) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+
+**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
+
+**Ke stažení:** [nahrávka výkladu (MP3, 25 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_02_cetnosti_a_rozdeleni_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx).
+
+:::
+
+::: {#prehravac-02 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_02_cetnosti_a_rozdeleni_Adam_96k.mp3" data-delka="2050.36" data-klic="prezentace-02"}
+
+:::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Četnosti, rozdělení dat a jejich zobrazení" data-start="0"}
+
+## Snímek 1: Četnosti, rozdělení dat a jejich zobrazení {#nadpis-snimek-01 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-01.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 1: Četnosti, rozdělení dat a jejich zobrazení. Kapitola 2"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:00]{.prez-cas-snimku}
+
+- V první kapitole jsme uspořádali údaje do datové matice: jeden řádek představuje jednoho účastníka, sloupce jeho proměnné. Z matice snadno vyhledáme konkrétního člověka, ale nezjistíme z ní na první pohled, které odpovědi převažují nebo jak dlouho účastníci obvykle spali.
+
+- **Četnosti, tabulky a grafy** nám pomohou údaje uspořádat a shrnout. Cílem je sestavit a interpretovat četnostní tabulku, vždy určit základ procent a zvolit vhodné zobrazení. Naučíme se také třídit číselné hodnoty do intervalů a slovně popsat tvar rozdělení.
+
+- Příklady navazují na studii spánku a vybavování slov z první kapitoly. První tabulky používají šest účastníků, hlavní grafy větší soubor 36 účastníků.
+
+- **Otázka k zamyšlení:** *Co zjistíme z grafu snáze než z prohlížení jednotlivých řádků?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Například v jaké oblasti se soustřeďuje většina výsledků, zda se v datech objevují nezvyklé hodnoty a zda se liší dvě skupiny.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="46.65"}
+
+## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-02.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 2: Obsah přednášky. 1. Četnosti, podíly a jejich základ 2. Součty a kumulativní četnosti 3. Intervalové třídění a grafy četností 4. Tvar rozdělení a čtení grafů 5. Četnosti a grafy v Excelu 6. Procvičování"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:47]{.prez-cas-snimku}
+
+- Přednáška má šest částí. První ukazuje, jak z jednotlivých záznamů vznikne četnostní tabulka a jak četnosti převedeme na podíly a procenta. Zvláštní pozornost věnujeme tomu, z jakého celku procenta počítáme.
+
+- Druhá část zavádí znak sumace jako zkrácený zápis součtu a kumulativní četnosti. Třetí se věnuje intervalovému třídění číselných údajů a grafům četností.
+
+- Čtvrtá část učí popsat tvar rozdělení a kriticky číst grafy. Pátá ukazuje stejné postupy v Excelu a v poslední části si je procvičíme na samostatném souboru 72 účastníků.
+
+:::::
+
+::::
+
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Četnosti, podíly a jejich základ" data-start="89.13"}
+
+## Snímek 3: Četnosti, podíly a jejich základ {#nadpis-snimek-03 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-03.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 3: Četnosti, podíly a jejich základ."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:29]{.prez-cas-snimku}
+
+- První část odpovídá na otázku, kolik případů má určitou hodnotu a jakou část celku tvoří. Uvidíme také, že tentýž počet může vést k různým procentům podle toho, z jakého celku je počítáme.
+
+:::::
+
+::::
+
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Absolutní četnost" data-start="104.43"}
+
+## Snímek 4: Absolutní četnost {#nadpis-snimek-04 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-04.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 4: Absolutní četnost. Počet případů s danou hodnotou nebo v dané kategorii 𝑓 2 = 2, 𝑛 = 6 j = číslo kategorie, n = počet zahrnutých případů; zvýrazněna kategorie „trochu“ Účastník | Spánek (h) | Vybavená slova | Odpočatost P01 | 6 | 5 | trochu P02 | 8 | 9 | zcela P03 | 7 | 8 | dost P04 | 5 | 6 | trochu P05 | neuvedeno | 7 | dost P06 | 7 | 0 | vůbec Odpočatost | Absolutní četnost Vůbec | 1 Trochu | 2 Dost | 2 Zcela | 1 Celkem | 6"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:44]{.prez-cas-snimku}
+
+- Začneme šesti záznamy ze studie spánku a vybavování slov. Před paměťovou úlohou odpovídal každý účastník na otázku, jak odpočatě se cítí: vůbec, trochu, dost, nebo zcela. Odpověď „trochu“ se v tabulce vlevo objevuje dvakrát, stejně jako odpověď „dost“.
+
+- **Absolutní četnost** je počet případů s určitou hodnotou nebo v dané kategorii. **Četnostní tabulka** vpravo přiřazuje každé kategorii její četnost a součet odpovídá šesti účastníkům. Přehled zastoupení hodnot nazýváme rozdělení četností; tabulka a graf jsou jen způsoby jeho zobrazení, nikoli rozdělování lidí do skupin.
+
+- Četnost kategorie zapisujeme *f~j~*. Index *j* označuje kategorii, nikoli účastníka: druhou kategorií je „trochu“, a proto *f*~2~ = 2. Písmeno *n* označuje počet zahrnutých případů, zde *n* = 6. Jedním případem je účastník při jedné návštěvě; kdyby každý odpovídal opakovaně, museli bychom rozlišit počet lidí a počet odpovědí.
+
+- Hodnota nula neznamená chybějící údaj. V našem příkladu má hodnota nula slov četnost jedna. Účastník P06 si vybavil nula slov, což je skutečný výsledek, kdežto dobu spánku účastníka P05 neznáme. Z četnostní tabulky už nezjistíme, kdo odpověděl „dost“, proto původní datovou matici uchováváme.
+
+- **Otázka k zamyšlení:** *Může být nejčetnější kategorie současně menšinová?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano. V této tabulce mají dvě nejčetnější kategorie po dvou účastnících ze šesti, tedy každá jen třetinu souboru.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Relativní četnost a procenta" data-start="188.96"}
+
+## Snímek 5: Relativní četnost a procenta {#nadpis-snimek-05 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-05.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 5: Relativní četnost a procenta. 𝑝 𝑗 = 𝑓 𝑗 𝑛 Stejných šest odpovědí na odpočatost Odpočatost | Absolutní | Relativní | Procenta Vůbec | 1 | 0,167 | 16,7 % Trochu | 2 | 0,333 | 33,3 % Dost | 2 | 0,333 | 33,3 % Zcela | 1 | 0,167 | 16,7 % Celkem | 6 | 1,000 | 100,0 % 𝑝 2 = 2 6 ≈ 0,333 = 33,3 %"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 3:09]{.prez-cas-snimku}
+
+- Navážeme na stejných šest odpovědí. Absolutní četnosti říkají, kolik lidí zvolilo danou odpověď; nyní je vztáhneme k celému souboru. **Relativní četnost** je podíl případů dané kategorie ze všech zahrnutých případů: *p~j~* = *f~j~* / *n*.
+
+- Pro zvýrazněný řádek „trochu“ vydělíme četnost dvě počtem šesti účastníků: *p*~2~ = 2/6 = 0,333… Tři tečky znamenají, že trojka se opakuje bez konce. **Procento** je setina celku, proto podíl vynásobíme stem a dostaneme přibližně 33,3 %. Podíl a procenta vyjadřují tutéž část celku, jen v jiném zápisu. Relativní četnost leží mezi nulou a jedničkou včetně.
+
+- Podíly zobrazujeme na tři desetinná místa a procenta na jedno, ale mezivýpočty nezaokrouhlujeme. Tři kategorie po jedné třetině se zobrazí jako 33,3 %, dohromady však jako 99,9 %. Ve skutečnosti pokrývají celý soubor; chybějící desetina vzniká jen zaokrouhlením a nepřičítáme ji žádné kategorii.
+
+- **Otázka k zamyšlení:** *Kdyby ve dvojnásobně velkém souboru odpověděli „trochu“ čtyři lidé, změnil by se podíl?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne: 4/12 = 2/6. Změnila by se absolutní četnost, relativní zastoupení by zůstalo stejné.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Porovnání různě velkých skupin" data-start="267.28"}
+
+## Snímek 6: Porovnání různě velkých skupin {#nadpis-snimek-06 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-06.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 6: Porovnání různě velkých skupin. 8 z 20 = 0,400 = 40,0 % 15 z 50 = 0,300 = 30,0 % Podíl = četnost / počet zahrnutých případů"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 4:27]{.prez-cas-snimku}
+
+- Podíly umožňují porovnat různě velké soubory. Ve skupině dvaceti studentů uvedlo potíže se soustředěním osm lidí, ve skupině padesáti studentů patnáct lidí. Druhá skupina obsahuje více takových odpovědí, ale je také větší.
+
+- Každou četnost proto vydělíme počtem lidí v příslušné skupině: 8/20 = 0,400, tedy 40,0 %, a 15/50 = 0,300, tedy 30,0 %. **Vyšší absolutní četnost nemusí znamenat vyšší relativní četnost.**
+
+- Při porovnání vždy pojmenujeme, zda nás zajímá počet, nebo zastoupení. Kdybychom obě četnosti dělili součtem sedmdesáti studentů, odpovídali bychom na jinou otázku: jakou část všech studentů tvoří lidé s potížemi z dané skupiny.
+
+- **Otázka k zamyšlení:** *Ve které skupině je více studentů s potížemi a ve které jsou zastoupeni více?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Více jich je ve druhé skupině, větší podíl však tvoří v první. Výsledek proto popíšeme přesně.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Chybějící údaj mění základ procent" data-start="325.27"}
+
+## Snímek 7: Chybějící údaj mění základ procent {#nadpis-snimek-07 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-07.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 7: Chybějící údaj mění základ procent. 6 účastníků: 5 platných údajů o spánku, 1 chybějící Alespoň 7 hodin mají zaznamenáno 3 účastníci (P02, P03, P06) Ze všech účastníků: 3 / 6 = 0,500 = 50,0 % Z platných údajů: 3 / 5 = 0,600 = 60,0 %"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 5:25]{.prez-cas-snimku}
+
+- Dosud jsme znali odpovědi všech účastníků. U doby spánku však máme šest účastníků, ale jen pět **platných údajů**: platný údaj je takový, který nechybí. Účastník P05 dobu spánku neuvedl. Alespoň sedm hodin mají zaznamenáno tři účastníci: P02, P03 a P06.
+
+- **Jmenovatel určuje otázku, na kterou odpovídáme.** Ze všech šesti účastníků máme podmínku zaznamenánu u tří, tedy 3/6 = 0,500 neboli 50,0 %. Z pěti platných údajů ji splňují tři, tedy 3/5 = 0,600 neboli 60,0 %. Oba výpočty jsou správné, ale první výrok neznamená, že přesně polovina účastníků skutečně spala alespoň sedm hodin: o účastníkovi P05 to nevíme.
+
+- Chybějící údaj nenahrazujeme nulou a neodstraňujeme bez upozornění; u tabulky uvádíme počet platných i chybějících údajů. Na základ procent musíme myslet i u otázek, které dovolují více odpovědí. Když šest z deseti studentů označí učení z poznámek a pět procvičování otázek, dává součet 60 % a 50 % celkem 110 %, pokud jeden student označil obě možnosti a každý ze zbývajících devíti jednu. Procento odpovědí by vycházelo z jedenácti označení, například 6/11, přibližně 54,5 %.
+
+- **Otázka k zamyšlení:** *Získáme podíl lidí spících méně než sedm hodin jako 100 % minus 50 %?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Zbývajících 50 % zahrnuje i účastníka P05, jehož dobu spánku neznáme. Méně než sedm hodin mají zaznamenáno jen dva lidé ze šesti, tedy přibližně 33,3 %.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Součty a kumulativní četnosti" data-start="415.24"}
+
+## Snímek 8: Součty a kumulativní četnosti {#nadpis-snimek-08 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-08.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 8: Součty a kumulativní četnosti."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 6:55]{.prez-cas-snimku}
+
+- Druhá část ukazuje, jak součet četností zapsat znakem sumace a jak jím zkontrolovat úplnost tabulky. Potom budeme četnosti postupně sčítat od nejnižší kategorie a odpovídat na otázky typu „kolik lidí odpovědělo nejvýše trochu“.
+
+:::::
+
+::::
+
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Součet četností jako kontrola" data-start="433.19"}
+
+## Snímek 9: Součet četností jako kontrola {#nadpis-snimek-09 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-09.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 9: Součet četností jako kontrola. n = 6 případů, k = 4 kategorie 𝑗=1 𝑘 𝑓 𝑗 = 𝑛 𝑗=1 4 𝑓 𝑗 = 𝑓 1 + 𝑓 2 + 𝑓 3 + 𝑓 4 = 1 + 2 + 2 + 1 = 6 Sečteme četnosti od první kategorie po poslední. Každý případ musí patřit právě do jedné ze zahrnutých kategorií."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 7:13]{.prez-cas-snimku}
+
+- Když jsme vyjasnili základ výpočtu, můžeme zkontrolovat, zda součet četností odpovídá počtu případů. Sečteme četnosti všech kategorií: 1 + 2 + 2 + 1 = 6, což je počet účastníků.
+
+- **Sumace** je sčítání zapsané znakem ∑, velkým řeckým písmenem sigma. Znak je pokyn něco sečíst, sám žádnou veličinu neoznačuje. Zápis pod znakem, *j* = 1, říká, kde začneme, a číslo nad ním, kde skončíme. Postupně dosadíme *j* = 1, 2, 3 a 4 a sečteme *f*~1~ + *f*~2~ + *f*~3~ + *f*~4~.
+
+- Počet kategorií označujeme *k*. Rozlišujeme tedy počet případů *n* a počet kategorií *k*: v našem příkladu je *n* = 6 a *k* = 4. Součet četností přes všech *k* kategorií je *n* a součet nezaokrouhlených relativních četností je jedna. **Podmínkou je, že kategorie jsou vzájemně výlučné, pokrývají všechny možné odpovědi a podíly mají stejný jmenovatel.** U otázek s více možnými odpověďmi tento vztah platit nemusí.
+
+- **Otázka k zamyšlení:** *Zaručuje součet rovný n, že je tabulka správná?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Odhalí vynechanou kategorii nebo dvojí započtení, ale ne například účastníka zařazeného do nesprávné kategorie. Jde o potřebnou kontrolu, nikoli o úplný důkaz správnosti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Kumulativní četnosti" data-start="513.81"}
+
+## Snímek 10: Kumulativní četnosti {#nadpis-snimek-10 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-10.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 10: Kumulativní četnosti. 𝑓 kum,𝑗 = 𝑓 1 + ⋯ + 𝑓 𝑗 𝑝 kum,𝑗 = 𝑓 kum,𝑗 𝑛 Odpočatost | Absolutní četnost | Kumulativní četnost | Kumulativní podíl | Kumulativní procenta Vůbec | 1 | 1 | 0,167 | 16,7 % Trochu | 2 | 3 | 0,500 | 50,0 % Dost | 2 | 5 | 0,833 | 83,3 % Zcela | 1 | 6 | 1,000 | 100,0 % 𝑓 kum,2 = 1 + 2 = 3; 𝑝 kum,2 = 3 6 = 0,500 = 50,0 % Poslední hodnoty: n, 1 a 100 %. Kumulativní sloupec nesčítáme."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 8:34]{.prez-cas-snimku}
+
+- Otázka „Kolik lidí odpovědělo trochu?“ se týká jedné kategorie. Otázka „Kolik lidí odpovědělo **nejvýše** trochu?“ zahrnuje i nižší odpověď „vůbec“: 1 + 2 = 3 lidé, tedy polovina souboru.
+
+- **Kumulativní četnost** postupně sčítá četnosti od nejnižší kategorie až po zvolenou mez včetně. Zapisujeme ji *f*~kum,*j*~ = *f*~1~ + ⋯ + *f~j~*; část „kum“ v indexu jen připomíná kumulaci a tři tečky zastupují všechny mezilehlé kategorie. Vydělením počtem případů dostaneme kumulativní relativní četnost *p*~kum,*j*~. Pro druhý řádek je *f*~kum,2~ = 3 a *p*~kum,2~ = 3/6 = 0,500.
+
+- Kumulativní sloupec nemůže klesat, protože přičítáme nezáporné četnosti, a končí hodnotou *n*, tedy 100 %. Kumulativní sloupec už nesčítáme, protože tytéž případy obsahuje opakovaně. Věcný smysl má kumulování jen u hodnot s přirozeným pořadím. Kdybychom kumulovali hlavní způsob přípravy 36 studentů, vyšlo by u čtení dvanáct, nebo při jiném pořadí kategorií 14 + 12 = 26 studentů; výrok „nejvýše čtení“ nic neznamená.
+
+- **Otázka k zamyšlení:** *Je „méně než sedm slov“ totéž jako „nejvýše sedm slov“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Druhá formulace zahrnuje i lidi se sedmi slovy. Počet lidí s alespoň sedmi slovy získáme tak, že od všech odečteme ty, kteří mají méně než sedm.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Intervalové třídění a grafy četností" data-start="605.57"}
+
+## Snímek 11: Intervalové třídění a grafy četností {#nadpis-snimek-11 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-11.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 11: Intervalové třídění a grafy četností."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 10:06]{.prez-cas-snimku}
+
+- Třetí část nejprve ukazuje, jak číselné hodnoty roztřídit do intervalů tak, aby každá hodnota patřila právě do jednoho z nich. Potom projdeme grafy četností a u každého si řekneme, jaké údaje zobrazuje a co z něj vyčteme.
+
+:::::
+
+::::
+
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Intervalové třídění spánku" data-start="622.15"}
+
+## Snímek 12: Intervalové třídění spánku {#nadpis-snimek-12 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-12.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 12: Intervalové třídění spánku. Více než 6 až 7 hodin včetně 6,0 6,2 6,8 7,0 6,0 patří do předchozího intervalu 6,2; 6,8 a 7,0 patří sem Šířka = 7 − 6 = 1 hodina Krajní hodnoty nesmějí vypadnout. Cvičná data mají nejmenší údaj 4,0, proto jejich první interval je více než 3,5 až 4,5 h včetně."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 10:22]{.prez-cas-snimku}
+
+- U doby spánku máme mnoho různých desetinných hodnot. **Intervalové třídění** proto spojí sousední hodnoty do **třídních intervalů** vymezených dolní a horní mezí; šířka intervalu je rozdíl mezí. Získáme přehled, ale ztratíme část podrobností.
+
+- Meze volíme tak, aby každá hodnota patřila právě do jednoho intervalu. **V učebnici dolní mez do intervalu nepatří a horní ano**, jde tedy o interval zleva otevřený a zprava uzavřený. Interval více než šest až sedm hodin včetně obsahuje 6,2, 6,8 i 7,0. Hodnota 6,0 do něj nepatří: na ose ji označuje prázdné kolečko a patří do předchozího intervalu. Šířka je 7 − 6 = 1 hodina.
+
+- Přípustné je i opačné pravidlo, kdy dolní mez patří dovnitř a horní ne. Na stejných 33 údajích o spánku by však vyšly jiné četnosti, protože se změní zařazení hodnot ležících přesně na mezích. Pravidlo proto musíme uvést a důsledně dodržet a dbát, aby žádná krajní hodnota nevypadla. Pokud je minimum 4,0 a první interval začíná na 4,0, můžeme výslovně zahrnout i jeho dolní mez. Druhou možností je začít níže. Ve cvičných datech k procvičování je nejmenší údaj právě 4,0. Jejich intervaly proto začínají o půl hodiny níže: více než 3,5 až 4,5 hodiny včetně a tak dále až více než 8,5 až 9,5 hodiny včetně, se středy 4 až 9 hodin.
+
+- Seskupením ztrácíme přesnost. Víme-li, že do intervalu více než šest až sedm hodin včetně patří osm lidí, nevíme, kolik z nich spalo nejvýše 6,5 hodiny. K přesné odpovědi potřebujeme původní záznamy.
+
+- **Otázka k zamyšlení:** *Do kterého intervalu patří 7,0 hodiny?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Do intervalu více než šest až sedm hodin včetně, protože horní mez zahrnujeme. Následující interval začíná až hodnotami většími než sedm.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Sloupcový a výsečový graf" data-start="739.84"}
+
+## Snímek 13: Sloupcový a výsečový graf {#nadpis-snimek-13 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-13.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 13: Sloupcový a výsečový graf. Sloupce usnadňují porovnání kategorií. Výseče vyžadují části jednoho celku. Příklad z kapitoly: 36 studentů, jediný hlavní způsob přípravy"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 12:20]{.prez-cas-snimku}
+
+- Grafy usnadňují vnímání rozdílů, ale nejprve vždy zjistíme, co znamenají osy a co je jedním případem. **Sloupcový graf** přiřazuje každé kategorii samostatný sloupec, jehož výška od nulové základny vyjadřuje četnost. **Výsečový graf** rozděluje kruh na části odpovídající podílům.
+
+- Oba grafy ukazují tatáž čísla: 36 studentů zvolilo jako jediný hlavní způsob přípravy procvičování otázek (14, tedy 38,9 %), čtení (12, tedy 33,3 %), nebo vysvětlování látky vlastními slovy (10, tedy 27,8 %). Jde o popis jejich volby, nikoli o doklad účinnosti těchto způsobů. Polohy konců sloupců na společné stupnici porovnáváme snáze a přesněji než podobně velké výseče, proto pro přesné porovnání preferujeme sloupce.
+
+- Výsečový graf má smysl jen tehdy, když části tvoří jeden vymezený celek; u otázek s více možnými odpověďmi se nehodí. U uspořádaných odpovědí zachováme jejich pořadí, nominální kategorie můžeme seřadit podle četnosti. Porovnáváme-li různě velké skupiny, zobrazíme relativní četnosti a uvedeme počet případů v každé skupině.
+
+- **Otázka k zamyšlení:** *Proč by dvě stejně velké výseče ve dvou grafech nemusely představovat stejný počet lidí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Mohou vyjadřovat stejný podíl dvou různě velkých skupin. Bez počtu případů proto počty lidí neporovnáme.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Jednotlivé hodnoty: tečky, stonek a list" data-start="826.88"}
+
+## Snímek 14: Jednotlivé hodnoty: tečky, stonek a list {#nadpis-snimek-14 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-14.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 14: Jednotlivé hodnoty: tečky, stonek a list. Jedna tečka nebo jeden list = jeden údaj. Stonek a list potřebuje jednoznačný klíč. Příklad z kapitoly: 36 účastníků Tečkový graf Stonek a list Stonek Listy 0 1 0 2 3 4 4 5 5 5 5 6 6 6 6 6 7 7 7 7 7 7 8 8 8 8 8 8 9 9 9 9 0 0 0 1 1 2 Klíč: 1 | 2 = 12 slov Stonek = desítky, list = jednotky."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 13:47]{.prez-cas-snimku}
+
+- Vedle souhrnných četností můžeme zachovat i jednotlivá pozorování. **Tečkový graf jednotlivých pozorování** umístí každý výsledek jako jednu tečku nad jeho hodnotu a opakované hodnoty skládá nad sebe. Svislá poloha tečky jen uvolňuje místo, nepředstavuje druhou měřenou proměnnou.
+
+- V grafu je 36 výsledků úlohy s dvanácti slovy. Nejvíce teček je nad hodnotami sedm a osm, po šesti. Nad nulou je jedna tečka: jeden účastník si nevybavil žádné slovo. Nad jedničkou žádná tečka není, protože přesně jedno slovo si nevybavil nikdo. Nulový výsledek jednoho člověka a nulová četnost hodnoty jedna jsou dvě různé informace.
+
+- Vpravo jsou stejná data jako **graf stonek a list**. Stonek označuje desítky a list jednotky; klíč „1 \| 2 = 12 slov“ říká, jak obě části spojit. Řádek „1 \| 0 0 0 1 1 2“ tedy znamená 10, 10, 10, 11, 11 a 12 slov. Každý list je jeden účastník, takže listů je stejně jako teček: 36. Obě zobrazení zachovávají všechny hodnoty včetně opakování, nikoli však pořadí záznamů ani přiřazení lidem.
+
+- **Otázka k zamyšlení:** *Znamenají tři nuly za stonkem 1 tři nulové výsledky?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Jsou to tři účastníci, z nichž každý si vybavil deset slov. List vždy čteme společně se stonkem a podle klíče.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Příliš mnoho listů v řádku: dělení stonků" data-start="911.39"}
+
+## Snímek 15: Příliš mnoho listů v řádku: dělení stonků {#nadpis-snimek-15 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-15.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 15: Příliš mnoho listů v řádku: dělení stonků. Stonek zopakujeme a listy rozdělíme do menších skupin. Osm časů dokončení úlohy (s): 12, 14, 14, 18, 21, 23, 27, 31 Základní zápis Stonek | Listy 1 | 2 4 4 8 2 | 1 3 7 3 | 1 Po pěticích Stonek | Listy | Jednotky v řádku 1 | 2 4 4 | 0–4 1 | 8 | 5–9 2 | 1 3 | 0–4 2 | 7 | 5–9 3 | 1 | 0–4 3 | | 5–9 Po dvojicích Stonek | Listy | Jednotky v řádku 1 | | 0–1 1 | 2 | 2–3 1 | 4 4 | 4–5 1 | | 6–7 1 | 8 | 8–9 2 | 1 | 0–1 2 | 3 | 2–3 2 | | 4–5 2 | 7 | 6–7 2 | | 8–9 3 | 1 | 0–1 3 | | 2–3 3 | | 4–5 3 | | 6–7 3 | | 8–9 Klíč: 1 | 2 = 12 sekund Pravý sloupec jen vysvětluje řádky, není proměnná. Prázdné řádky ponecháváme kvůli pravidelnému členění."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 15:11]{.prez-cas-snimku}
+
+- Graf stonek a list přestává být přehledný, když se v jednom řádku nahromadí mnoho listů; v předchozím příkladu měl stonek nula třicet listů. Postup ukážeme na osmi časech dokončení úlohy: 12, 14, 14, 18, 21, 23, 27 a 31 sekund.
+
+- Při **dělení po pěticích** každý stonek zopakujeme: do prvního řádku zapisujeme listy 0 až 4, do druhého 5 až 9. Stonek stále označuje desítky. První řádek tedy zachycuje časy 12, 14 a 14 sekund, druhý čas 18 sekund. Prázdný řádek pro 35 až 39 sekund ponecháváme, aby bylo členění pravidelné; pravý sloupec jen vysvětluje rozdělení řádků, není další proměnnou.
+
+- Při **dělení po dvojicích** má každý stonek pět řádků pro listy 0–1, 2–3, 4–5, 6–7 a 8–9. „Po dvojicích“ znamená dvě možné číslice listu na řádek, nikoli nejvýše dvě pozorování; každý výskyt hodnoty stále zapisujeme zvlášť. Ve všech třech zápisech zůstává stejných osm časů.
+
+- Jemnější dělení volíme podle přehlednosti a rozdělení hodnot, ne automaticky podle velikosti souboru. Pro osm časů postačí základní zápis, dělení po dvojicích zde vytváří mnoho prázdných řádků. U početnějších dat může naopak odhalit podrobnosti skryté v dlouhém řádku listů.
+
+- **Otázka k zamyšlení:** *Může být v řádku s listy 4 až 5 více než dvě pozorování?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano. Omezena je jen dvojice možných číslic listu, nikoli počet výskytů: zápis „4 4“ znamená dva časy po čtrnácti sekundách a dalších čtrnáctek by mohlo být libovolně mnoho.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Histogram" data-start="1008.29"}
+
+## Snímek 16: Histogram {#nadpis-snimek-16 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-16.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 16: Histogram. Číselná osa a navazující intervaly Při stejné šířce může výška vyjadřovat četnost. Příklad z kapitoly: 33 platných údajů, 3 chybějící; horní mez intervalu patří dovnitř"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:48]{.prez-cas-snimku}
+
+- Pro mnoho různých číselných údajů použijeme **histogram**. Vodorovná osa je číselná stupnice a každý obdélník se rozkládá přes skutečnou šířku příslušného intervalu. Při stejně širokých intervalech vyjadřuje jeho výška počet případů.
+
+- Histogram zahrnuje 33 platných údajů o době spánku, tři údaje chybějí. Jednohodinové intervaly od čtyř do deseti hodin mají četnosti 3, 5, 8, 10, 5 a 2; horní mez do intervalu patří. Nejčetnější je interval více než sedm až osm hodin včetně s deseti z 33 údajů, tedy 30,3 %. Neznamená to, že všech deset lidí spalo přesně 7,5 hodiny.
+
+- Intervaly na sebe navazují bez mezer. Kdyby některý interval neobsahoval žádný případ, zůstalo by na ose prázdné místo odpovídající jeho šířce. Rozdíl proti sloupcovému grafu tedy není jen v mezerách: rozhoduje, zda osa představuje samostatné kategorie, nebo číselné intervaly. Histogram můžeme vytvořit i pro seskupené diskrétní hodnoty; pro několik málo celých hodnot je však často přehlednější tečkový graf.
+
+- **Otázka k zamyšlení:** *Mohou se v histogramu objevit mezery mezi sloupci?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano, pokud některý interval obsahuje nula případů. Jeho šířku na ose zachováme, aby se nezkreslily vzdálenosti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Šířka intervalů a obraz dat" data-start="1086.27"}
+
+## Snímek 17: Šířka intervalů a obraz dat {#nadpis-snimek-17 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-17.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 17: Šířka intervalů a obraz dat. Stejné údaje, jiné seskupení Úzké intervaly ukazují detail, široké jej slučují. Stejných 33 platných údajů o spánku; horní mez patří dovnitř"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 18:06]{.prez-cas-snimku}
+
+- Histogram je výsledkem volby intervalů. Vidíme stejných 33 dob spánku ve dvou členěních: vlevo mají intervaly šířku půl hodiny, vpravo dvě hodiny. Vyšší sloupce vpravo neznamenají více účastníků; každý sloupec jen zahrnuje širší rozsah časů.
+
+- Úzké intervaly zachovají více podrobností, ale v malém souboru obsahují málo případů, takže obraz snadno ovlivní několik pozorování. Široké intervaly obraz zjednoduší, mohou však skrýt důležité rozdíly. Jednohodinové členění ukazuje nejčetnější interval více než sedm až osm hodin včetně; ve dvouhodinovém se tato informace ztrácí v intervalu více než šest až osm hodin včetně.
+
+- Jediná vždy správná šířka neexistuje. Vycházíme z otázky, z jednotek a přesnosti zaznamenaných údajů, z rozsahu hodnot a z počtu pozorování. Pro dobu spánku jsou srozumitelné celé hodiny.
+
+- **Otázka k zamyšlení:** *Je vyšší sloupec v pravém grafu důkazem většího soustředění hodnot?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Bez zohlednění šířky intervalu nikoli: jeden široký sloupec slučuje několik úzkých.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Poloha mezí a obraz dat" data-start="1151.42"}
+
+## Snímek 18: Poloha mezí a obraz dat {#nadpis-snimek-18 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-18.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 18: Poloha mezí a obraz dat. Stejná šířka 1 h, jen posunuté meze: jiné seskupení týchž údajů Přesvědčivý rys zůstává patrný při více přiměřených nastaveních. Stejných 33 platných údajů o spánku; horní mez patří dovnitř"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 19:11]{.prez-cas-snimku}
+
+- Na obrazu histogramu nezáleží jen na šířce intervalů, ale i na poloze jejich mezí. Oba grafy mají šířku jedné hodiny. Vlevo leží meze na celých hodinách, vpravo jsou posunuté o půl hodiny.
+
+- Nové meze jinak seskupí sousední časy, a proto se změní i výšky sloupců, přestože se nezměnil žádný údaj: vlevo vychází 3, 5, 8, 10, 5 a 2, vpravo 1, 4, 7, 10, 7 a 4. V obou grafech zůstává horní mez zahrnutá a součet četností je 33. Posun mezí je tedy jiná změna než obrácení pravidla, který krajní bod do intervalu patří.
+
+- Zvolené členění proto porovnáme s několika blízkými šířkami i posuny mezí. Za přesvědčivější rys dat považujeme takový, který zůstává patrný při více přiměřených nastaveních. Automatická pravidla programů mohou nabídnout výchozí nastavení, ale nenahrazují posouzení účelu grafu a konkrétních dat.
+
+- **Otázka k zamyšlení:** *Drobný vrchol histogramu po posunu mezí o půl hodiny zmizí. Co z toho plyne?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Samotný histogram nám nedává dostatečnou oporu pro tvrzení, že data tvoří zvláštní skupinu. Vrchol mohl vzniknout jen zvoleným seskupením.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Kumulativní graf jednotlivých hodnot" data-start="1216.38"}
+
+## Snímek 19: Kumulativní graf jednotlivých hodnot {#nadpis-snimek-19 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-19.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 19: Kumulativní graf jednotlivých hodnot. „Nejvýše daný počet slov“ Graf neklesá. Velikost skoku odpovídá četnosti hodnoty. Příklad z kapitoly: 36 výsledků paměťové úlohy"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 20:16]{.prez-cas-snimku}
+
+- Kumulativní četnosti můžeme zobrazit i graficky. **Graf kumulativních četností** ukazuje, jaký podíl případů zahrneme, když postupujeme od nejnižších hodnot až po zvolenou mez včetně. Na vodorovné ose je mez, tedy počet vybavených slov, na svislé kumulativní podíl účastníků.
+
+- Ptáme se na **nejvýše** daný počet slov. U meze šest slov je zahrnuto 1 + 0 + 1 + 1 + 2 + 4 + 5 = 14 lidí z 36, tedy 38,9 %. U meze osm slov je jich 26, tedy 72,2 %, a u dvanácti slov všichni.
+
+- Graf má podobu schodů: mezi pozorovanými hodnotami se podíl nemění a u každé další hodnoty vzroste o její relativní četnost. Plný bod ukazuje hodnotu včetně dané meze, prázdný bod úroveň těsně před skokem. U hodnoty jedna skok nevzniká, protože právě jedno slovo si nevybavil nikdo; úroveň tam však není nulová, protože už zahrnuje účastníka s nulou slov.
+
+- **Otázka k zamyšlení:** *Co znamená vodorovný úsek grafu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  V daném rozsahu nebyla zaznamenána žádná další hodnota, která by kumulativní podíl zvýšila.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Kumulativní graf intervalů" data-start="1283.24"}
+
+## Snímek 20: Kumulativní graf intervalů {#nadpis-snimek-20 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-20.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 20: Kumulativní graf intervalů. Body leží na horních mezích intervalů. Zahrnují i mez: „nejvýše tolik hodin“. Příklad z kapitoly: 33 platných údajů o spánku"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 21:23]{.prez-cas-snimku}
+
+- Pokud máme jen intervalovou tabulku, zakreslíme kumulativní četnosti na **horních mezích intervalů**. Protože horní mez do intervalu patří, vyjadřuje každý bod podíl údajů nejvýše rovných této mezi; význam je stejný jako u grafu jednotlivých hodnot.
+
+- U meze sedm hodin sečteme četnosti prvních tří intervalů: 3 + 5 + 8 = 16. Nejvýše sedm hodin tedy uvedlo 16 z 33 účastníků s platným údajem, přibližně 0,485 neboli 48,5 %. U meze osm hodin přidáme dalších deset případů: 26/33, přibližně 78,8 %. Graf začíná u čtyř hodin nulou, protože žádný platný údaj není nejvýše čtyři hodiny; u deseti hodin dosáhne 100 %.
+
+- Plné body vyjadřují hodnoty známé z tabulky; přerušované úsečky je pouze propojují. Uvnitř intervalu neznáme rozmístění hodnot, takže výška spojnice například u 6,5 hodiny není přesně zjištěným podílem. Kdyby horní mez do intervalu nepatřila, znamenal by součet na mezi „méně než“, nikoli „nejvýše“.
+
+- **Otázka k zamyšlení:** *Zahrnuje bod u sedmi hodin i lidi, kteří uvedli přesně 7,0 hodiny?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano. Horní mez intervalu zahrnujeme, takže kumulativní součet zde znamená nejvýše sedm hodin.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Polygon četností" data-start="1365.59"}
+
+## Snímek 21: Polygon četností {#nadpis-snimek-21 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-21.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 21: Polygon četností. Body leží nad středy intervalů. Stejné intervaly a měřítko umožňují porovnání. Příklad z kapitoly: stejné četnosti jako v histogramu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 22:46]{.prez-cas-snimku}
+
+- Stejné intervalové četnosti jako v histogramu můžeme zobrazit **polygonem četností**. Ten umístí bod nad střed každého intervalu a sousední body spojí. Na rozdíl od kumulativního grafu vyjadřuje každý bod jen svůj interval.
+
+- **Střed intervalu** leží stejně daleko od obou mezí. Pro interval od šesti do sedmi hodin nejprve spočítáme šířku 7 − 6 = 1 hodina, její polovinu 0,5 hodiny přičteme k dolní mezi a dostaneme 6,5 hodiny. Pravidlo zahrnutí mezí polohu středu nemění a střed nemusí být hodnotou žádného pozorování.
+
+- Body leží nad středy 4,5 až 9,5 hodiny ve výškách 3, 5, 8, 10, 5 a 2. Bod nad 7,5 hodiny zastupuje všech deset údajů v intervalu, nikoli deset lidí spících přesně 7,5 hodiny, a spojnice nepopisuje průběh spánku v čase. Polygony usnadňují porovnání rozdělení více skupin, pokud používají stejné intervaly a relativní četnosti.
+
+- **Otázka k zamyšlení:** *Jak rozeznáte polygon četností od kumulativního grafu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Polygon popisuje jednotlivé intervaly a může klesat. Kumulativní graf zahrnuje všechny předchozí intervaly, a proto nikdy neklesá.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Tvar rozdělení a čtení grafů" data-start="1429.4"}
+
+## Snímek 22: Tvar rozdělení a čtení grafů {#nadpis-snimek-22 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-22.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 22: Tvar rozdělení a čtení grafů."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 23:49]{.prez-cas-snimku}
+
+- Čtvrtá část učí rozdělení číselných dat slovně popsat: kde se hodnoty soustřeďují, jak široce jsou rozloženy a jaký má jejich rozdělení tvar. Uvidíme také, proč samotný tvar nevysvětluje, jak data vznikla, a jak graf může vyvolat zavádějící dojem.
+
+:::::
+
+::::
+
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Tvar rozdělení" data-start="1449.19"}
+
+## Snímek 23: Tvar rozdělení {#nadpis-snimek-23 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-23.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 23: Tvar rozdělení. Soustředění, šíře, souměrnost, chvosty a vrcholy Směr zešikmení určuje delší chvost. Záměrně sestavené schematické příklady z kapitoly"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 24:09]{.prez-cas-snimku}
+
+- Graf neslouží jen k odečítání četností, ale i k popisu rozdělení jako celku. Sledujeme, kde se hodnoty soustřeďují, jak široce jsou rozloženy a jaký má rozdělení tvar. Šest panelů ukazuje záměrně sestavené příklady.
+
+- **Souměrné rozdělení** má přibližně zrcadlovou podobu kolem svého středu. **Chvost** je okrajová oblast, kde se pozorování vyskytují řidčeji. Rozdělení **zešikmené doprava**, neboli kladně zešikmené, má delší pravý chvost: mnoho nižších či středních a několik výrazně vyšších hodnot, typicky u doby dokončení úlohy. Rozdělení zešikmené doleva má delší chvost směrem k nízkým hodnotám. Směr zešikmení pojmenováváme podle delšího chvostu, nikoli podle místa nejvyššího vrcholu.
+
+- **Jednovrcholové** rozdělení má jeden výrazný vrchol, **dvouvrcholové**, neboli bimodální, dva a **vícevrcholové**, neboli multimodální, více; v širším významu se označení multimodální používá už pro dva vrcholy. **Rovnoměrné rozdělení** nemá výrazný vrchol a o rovnoměrnosti mluvíme jen ve vymezeném rozsahu hodnot. Tvar je popisem dat, nikoli vysvětlením jejich vzniku: dva vrcholy mohou upozornit na smíšení dvou skupin, ale samy je neprokazují a jejich počet ovlivňuje i volba intervalů.
+
+- **Otázka k zamyšlení:** *Většina lidí dokončí úlohu za 20 až 35 sekund, několik potřebuje 60 až 90 sekund. Kam je rozdělení zešikmené?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Doprava, protože delší chvost směřuje k vysokým časům, přestože většina hodnot leží vlevo.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Odlehlá pozorování" data-start="1537.21"}
+
+## Snímek 24: Odlehlá pozorování {#nadpis-snimek-24 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-24.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 24: Odlehlá pozorování. Neobvyklý údaj vyžaduje kontrolu kontextu. Prověříme původní záznam a podmínky měření. Prokazatelnou chybu opravíme, pokud je to možné. Samotná vzdálenost od ostatních nestačí k vyřazení."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 25:37]{.prez-cas-snimku}
+
+- Při popisu tvaru můžeme narazit na jednotlivý neobvyklý výsledek. **Odlehlé pozorování** je pozorování nápadně vzdálené od ostatních v daném kontextu. Odlehlost sama o sobě neznamená, že je údaj chybný. Může jít o překlep nebo o neobvyklé podmínky měření, ale i o správně zaznamenaný vzácný výsledek, například nulu vybavených slov.
+
+- Neobvyklý údaj proto nejprve prozkoumáme: zkontrolujeme původní záznam, okolnosti měření a pravidla pro zahrnutí údajů do analýzy. Prokazatelnou chybu opravíme, je-li to možné. Případné vyřazení konkrétně zdůvodníme a zaznamenáme; údaj neodstraníme jen proto, aby graf vypadal pravidelněji.
+
+- Označení **extrémní hodnota** je širší: nejvyšší hodnota existuje v každém souboru, ale nemusí být odlehlá.
+
+- **Otázka k zamyšlení:** *Stačí velmi dlouhý čas reakce k tomu, abychom údaj smazali?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Nejprve ověříme záznam a okolnosti, protože může jít o chybu i o platnou pomalou reakci.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Efekt podlahy a stropu" data-start="1592.71"}
+
+## Snímek 25: Efekt podlahy a stropu {#nadpis-snimek-25 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-25.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 25: Efekt podlahy a stropu. Nástroj může nedostatečně rozlišovat na krajích stupnice. Samotné hromadění u minima či maxima nestačí: lišili by se tito lidé v citlivějším testu?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 26:33]{.prez-cas-snimku}
+
+- Vedle jednotlivých neobvyklých pozorování můžeme narazit na omezení samotného měřicího nástroje. **Efekt podlahy** vzniká, když nástroj nedokáže dostatečně rozlišit nízké úrovně a výsledky se hromadí u jeho dolní hranice: v příliš obtížném testu mnoho lidí nezíská žádný bod, přestože se jejich znalosti liší. **Efekt stropu** je obdobná situace u horní hranice v příliš snadném testu.
+
+- Oba grafy ukazují 36 výsledků testu s nula až dvanácti správnými odpověďmi. Vlevo se patnáct výsledků hromadí u nuly a směrem k vyšším hodnotám četnosti klesají, vpravo se patnáct výsledků hromadí u maxima.
+
+- Samotný výskyt minimální či maximální hodnoty ještě efekt nedokazuje. Rozhoduje, zda se lidé se stejným krajním výsledkem mohou v měřené vlastnosti skutečně lišit, jen to nástroj už nedokáže zachytit. U příliš snadného testu bychom přidáním obtížnějších úloh lidi s maximem nejspíš rozestoupili. K takové úvaze potřebujeme znát nástroj i to, koho jsme měřili: tentýž test může u začátečníků rozlišovat dobře a u pokročilých narazit na strop.
+
+- **Otázka k zamyšlení:** *Dva lidé získali všech dvanáct bodů. Prokázali stejnou schopnost?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne nutně. Test jim už neumožnil vyšší výsledek, který by případný rozdíl ukázal.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Zešikmení bez efektu podlahy či stropu" data-start="1670.9"}
+
+## Snímek 26: Zešikmení bez efektu podlahy či stropu {#nadpis-snimek-26 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-26.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 26: Zešikmení bez efektu podlahy či stropu. Nesouměrné může být samo měřené chování. Hranici určuje povaha proměnné Záchvaty paniky za poslední měsíc Většina lidí 0, několik lidí více Nula nic nezakrývá: méně mít nelze Bez hromadění na krajní hodnotě Doba dokončení úlohy Delší pravý chvost: někteří se zaseknou Stopky rozliší i nejrychlejší řešitele Vodítko: hromadí se mnoho lidí přímo na hranici nástroje a odlišil by je citlivější nástroj? Nulový skór: žádné uvedené příznaky. Při měření míry klidu může jít o efekt podlahy."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 27:51]{.prez-cas-snimku}
+
+- Zešikmené rozdělení nemusí vzniknout omezením nástroje. Může vzniknout i tehdy, když nástroj rozlišuje dobře a nesouměrné je už samo rozdělení měřené vlastnosti či chování v souboru. Typické jsou dvě situace.
+
+- **Hranici určuje povaha proměnné, nikoli nástroj.** Zjišťujeme-li, kolik záchvatů paniky studenti zažili za poslední měsíc, většina uvede nulu a jen několik lidí vyšší počty. Nula zde nic nezakrývá: kdo žádný záchvat neměl, nemůže mít ještě méně. Rozdělení je zešikmené doprava, protože záchvaty jsou v souboru vzácné.
+
+- **Hodnoty se nehromadí na jediné krajní hodnotě.** Doba dokončení úlohy má delší pravý chvost, ale stopky zaznamenají přesně i nejkratší časy a rychlí řešitelé se od sebe stále liší. Nesouměrnost vzniká tím, jak lidé úlohu řeší, například proto, že se někteří zaseknou.
+
+- Vodítkem je otázka, zda se mnoho pozorování hromadí přímo na hranici dané nástrojem a zda by citlivější nástroj tyto lidi dále odlišil. Posouzení závisí i na tom, na co se ptáme: nulové skóre v dotazníku příznaků úzkosti znamená, že student neuvedl žádný z dotazovaných příznaků. Chceme-li mezi nimi rozlišit různou míru klidu a pohody, může jít o efekt podlahy. Tvar je podnětem k úvahám, které ověřujeme dalšími informacemi o nástroji, lidech a okolnostech měření.
+
+- **Otázka k zamyšlení:** *Většina studentů uvede, že za poslední rok nenavštívila psychologickou poradnu. Jde o efekt podlahy?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Spíše ne. Nula je přesný údaj o počtu návštěv a rozdělení je zešikmené doprava, protože návštěvy jsou vzácné. Hranici zde určuje povaha proměnné, ne citlivost nástroje.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Zavádějící grafické porovnání" data-start="1773.45"}
+
+## Snímek 27: Zavádějící grafické porovnání {#nadpis-snimek-27 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-27.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 27: Zavádějící grafické porovnání. Stejné hodnoty 30 a 32, jiný dojem Rozdíl je vždy 2 odpovědi. Vpravo jsou viditelné délky sloupců 3 a 5."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 29:33]{.prez-cas-snimku}
+
+- Správná čísla mohou být zobrazena zavádějícím způsobem. Oba grafy obsahují četnosti 30 a 32. Vlevo začíná svislá osa nulou, vpravo na 27, takže z obou sloupců jsou vidět jen úseky délky 3 a 5. Druhý sloupec tak působí o dvě třetiny delší, ačkoli rozdíl je stále jen dva případy.
+
+- U sloupců čteme velikost z jejich délky od základny, **proto osu četností začínáme nulou.** Při srovnávání několika histogramů zachováváme stejné intervaly a měřítka a nevynecháváme prázdné intervaly. Zavádějící jsou i zvětšované obrázky: silueta zvětšená dvakrát do výšky i do šířky má čtyřnásobnou plochu. Přehlednější je použít sloupce nebo opakovat stejně velké siluety.
+
+- Před interpretací zkontrolujeme, čemu odpovídá jeden případ, popisky a měřítka os, velikost výběru, zacházení s chybějícími údaji a způsob seskupení. Ani správně nakreslený graf získaného souboru automaticky nepopisuje celou populaci a sám nedokládá příčinu rozdílů.
+
+- **Otázka k zamyšlení:** *Co potřebujeme kromě četností 30 a 32, abychom porovnali zastoupení odpovědí ano?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Velikost obou skupin. Kdyby například šlo o 30 ze 40 a o 32 z 80 lidí, bylo by zastoupení vyšší v první skupině: 75,0 % proti 40,0 %.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Četnosti a grafy v Excelu" data-start="1846.78"}
+
+## Snímek 28: Četnosti a grafy v Excelu {#nadpis-snimek-28 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-28.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 28: Četnosti a grafy v Excelu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 30:47]{.prez-cas-snimku}
+
+- Pátá část ukazuje, jak stejné tabulky a grafy vytvořit v Excelu. Postup odpovídá listům Cetnosti a Histogram v excelovém sešitu ke kapitole a připraví nás na samostatné procvičování.
+
+:::::
+
+::::
+
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Četnosti v Excelu" data-start="1860.18"}
+
+## Snímek 29: Četnosti v Excelu {#nadpis-snimek-29 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-29.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 29: Četnosti v Excelu. POČET: počet číselných údajů =POČET(Data!E2:E37) → 36 COUNTIFS: počet případů splňujících podmínky =COUNTIFS(Data!$E$2:$E$37;A5) → 4, 10, 14, 8 SUMA: součet četností jako kontrola =SUMA(C5:C8) → 36, stejně jako POČET Podíl a kumulace; procentní formát podíl nenásobí =C5/$C$2 → 0,111 (11,1 %) =SUMA($C$5:C5) → 4, 14, 28, 36"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 31:00]{.prez-cas-snimku}
+
+- Postup v Excelu odpovídá sešitu ke kapitole. Na listu Data jsou v řádcích 2 až 37 záznamy 36 účastníků; ve sloupci E jsou kódy odpočatosti 1 až 4, ve sloupci B doba spánku se třemi prázdnými buňkami.
+
+- **POČET**, anglicky *COUNT*, spočítá buňky s čísly: vzorec =POČET(Data!E2:E37) vrátí 36. Ignoruje prázdné a textové buňky, ale skutečnou nulu započte; přípustnost kódu sám nekontroluje. **COUNTIFS** spočítá případy splňující podmínky: =COUNTIFS(Data!\$E\$2:\$E\$37;A5) vrátí pro kód 1 četnost 4 a po zkopírování dolů 10, 14 a 8. Dolary drží oblast pevnou, zatímco odkaz A5 se posouvá. **SUMA**, anglicky *SUM*, sečte četnosti; výsledek 36 porovnáme s počtem odpovědí.
+
+- Podíl vypočítáme vzorcem =C5/\$C\$2 a zobrazíme na tři desetinná místa: 0,111. Při procentním formátu už podíl nenásobíme stem; převod obstará formát při zobrazení. Kumulativní četnost vytvoří =SUMA(\$C\$5:C5): začátek oblasti zůstává pevný a konec se při kopírování posouvá, takže postupně dostaneme 4, 14, 28 a 36.
+
+- **Otázka k zamyšlení:** *Proč funkce POČET u počtu slov započte nulu, ale ne prázdnou buňku?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nula je zaznamenané číslo, kdežto prázdná buňka žádné číslo neobsahuje. Chybějící údaj se tak nezapočítá jako nula.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Intervaly a histogram v Excelu" data-start="1956.82"}
+
+## Snímek 30: Intervaly a histogram v Excelu {#nadpis-snimek-30 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-30.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 30: Intervaly a histogram v Excelu. List Histogram: dolní meze A5:A10, horní meze B5:B10 =POČET(Data!B2:B37) → 33 platných údajů COUNTIFS se dvěma podmínkami: více než dolní, nejvýše horní mez =COUNTIFS(Data!$B$2:$B$37;&quot;&gt;&quot;&amp;A5;Data!$B$2:$B$37;&quot;&lt;=&quot;&amp;B5) Po zkopírování do D10: 3, 5, 8, 10, 5, 2 =D5/$C$2 → 0,091 Histogram: skupinový sloupcový graf z C4:D10 Formát datové řady → šířka mezery 0 %"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 32:37]{.prez-cas-snimku}
+
+- Na listu Histogram jsou v buňkách A5 až A10 dolní meze 4 až 9 a v B5 až B10 horní meze 5 až 10. Počet platných údajů o spánku vrátí =POČET(Data!B2:B37), tedy 33.
+
+- Četnost intervalu spočítá **COUNTIFS** se dvěma dvojicemi oblast–podmínka: =COUNTIFS(Data!\$B\$2:\$B\$37;"\>"&A5;Data!\$B\$2:\$B\$37;"\<="&B5). Znak & spojí text podmínky s mezí, takže v prvním řádku dostaneme „více než 4“ a „nejvýše 5“. U každého záznamu musí platit obě podmínky současně. Po zkopírování dolů vyjdou četnosti 3, 5, 8, 10, 5 a 2; podíl =D5/\$C\$2 je v prvním řádku 0,091.
+
+- Histogram vytvoříme z hotové tabulky: označíme C4:D10 se slovními popisky intervalů a četnostmi, vložíme skupinový sloupcový graf a ve Formátu datové řady nastavíme šířku mezery na 0 %. Tento postup se hodí, protože intervaly mají stejnou šířku. Samostatný typ grafu Histogram vytváří intervaly automaticky z původních dat; jeho meze a zařazení hodnot na mezích proto musíme ověřit.
+
+- **Otázka k zamyšlení:** *Proč nestačí jen podmínka „nejvýše horní mez“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Započetla by i všechny nižší intervaly, takže bychom dostali kumulativní četnost, nikoli četnost jednoho intervalu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Procvičování" .prez-bez-zvuku}
+
+## Snímek 31: Procvičování {#nadpis-snimek-31 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-31.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 31: Procvičování."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- V závěrečné části si postupy procvičíte samostatně v doprovodném excelovém sešitu. Pracujete s novým souborem 72 účastníků, který se liší od příkladů z výkladu.
+
+:::::
+
+::::
+
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Cvičná studie: 72 účastníků" .prez-bez-zvuku}
+
+## Snímek 32: Cvičná studie: 72 účastníků {#nadpis-snimek-32 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-32.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 32: Cvičná studie: 72 účastníků. Samostatný soubor, odlišný od příkladů z výkladu Údaje před podmínkou popisují složení skupin, ne účinek hluku Před úlohou: spánek, odpočatost a genderová identita Při učení: ticho, nebo hluk Výsledek: počet správně vybavených slov z 12 Jeden řádek = jeden účastník. Prázdná buňka = chybějící údaj; 0 slov je platný výsledek."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- Pro procvičování použijeme samostatný soubor 72 fiktivních účastníků, který se liší od šesti a 36 účastníků z výkladu. Ve fiktivní studii účastník nejprve uvede odhad délky spánku předchozí noci, aktuální odpočatost a genderovou identitu. Potom se jednu minutu učí seznam dvanácti slov v tichu, nebo při hluku, a následuje minuta vybavování v tichu.
+
+- **Experimentální podmínka** je nominální nezávislá proměnná a počet správně vybavených slov diskrétní výsledková proměnná. Doba spánku je spojitá veličina zaznamenaná na desetiny hodiny, odpočatost má uspořádané kategorie a genderová identita je nominální. Chybějící údaj je prázdná buňka; nula vybavených slov je platný výsledek.
+
+- Spánek, odpočatost a genderová identita byly zaznamenány před zvukovou podmínkou. Jejich rozdělení mezi skupinami proto můžeme porovnat jako popis výchozího složení skupin; rozdíly nemohou být následkem pozdějšího hluku. Data byla sestavena pro výuku a nedokládají skutečnou randomizaci ani skutečný účinek.
+
+- **Otázka k zamyšlení:** *Proč lze porovnat délku předchozího spánku mezi podmínkami, a přesto případný rozdíl nevysvětlovat působením hluku?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Spánek předcházel experimentu. Porovnání popisuje složení skupin, nikoli účinek podmínky.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Práce v Excelu: doprovodný sešit" .prez-bez-zvuku}
+
+## Snímek 33: Práce v Excelu: doprovodný sešit {#nadpis-snimek-33 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_02/snimek-33.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 33: Práce v Excelu: doprovodný sešit. kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx List | Úloha U1_podminka | Četnosti, podíly a procenta podmínek; kontrola součtem U2_gender | Genderová identita: chybějící údaje a dva základy procent U3_spanek | Intervalové třídění spánku podle podmínky a histogram U4_slova | Počet slov podle podmínky: relativní četnosti a polygony U5_odpocatost | Odpočatost podle podmínky a kumulativní četnosti Žluté buňky: vlastní výpočet krok za krokem; list Prehled popisuje data. Řešení je vpravo na stejném listu ve stejných krocích; kontroly až na konci."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Procvičování probíhá v doprovodném sešitu kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx. List Prehled popisuje proměnné, kódování a chybějící údaje. Pět listů úloh obsahuje vždy stejná data 72 účastníků, takže každou úlohu lze řešit samostatně.
+
+- Na každém listu je vlevo zadání s potřebnými vztahy a vedle něj data, dále vpravo žluté buňky pro vlastní výpočet. Řešení následuje na stejném listu ve stejných krocích a řádcích jako žluté buňky. Kontrolní funkce Excelu, například POČET2 nebo SUMA podílů, jsou v zelených řádcích na konci řešení a pod nimi následuje postup a interpretace po bodech zadání; nejprve zkuste výpočet sami.
+
+- Úlohy procvičují celou kapitolu: četnosti a podíly podmínek, chybějící údaje a dva základy procent u genderové identity, intervalové třídění spánku a histogram, srovnání různě velkých skupin u počtu slov a kumulativní četnosti odpočatosti.
+
+- Například genderovou identitu tři účastníci neuvedli. Ženy tvoří 35 ze 72 všech účastníků, tedy 48,6 %, ale 35 z 69 platných údajů, tedy 50,7 %. Oba výsledky jsou správné, pokud uvedeme jejich základ.
+
+- **Otázka k zamyšlení:** *Proč u počtu vybavených slov porovnáváme relativní, a ne absolutní četnosti?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  V tichu je 42 platných výsledků, při hluku jen 25. Absolutní četnosti by odrážely hlavně velikost skupin, nikoli rozdělení výsledků.
+
+  </details>
+:::
+
+:::::
+
+::::
+
+:::
+
+```{=html}
+<script src="../assets/prezentace/prehravac.js" defer></script>
+```

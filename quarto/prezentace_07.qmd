@@ -1,0 +1,1203 @@
+---
+code-copy: false
+toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
+---
+
+<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 7; neupravujte ručně.
+     Zdroje: presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence.pptx (sha256 baddb28bddfb1be175bae9345536cb7009f426b9b1a27062fb9521db7878f8f7),
+     presentations/kapitola_07/kapitola_07_poznamky.docx (sha256 963056f149ca3a1bb6af9893e657d9bf82e495e99704eee9d83c8c6bfcaaafd4),
+     presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar_manifest.json (sha256 5423c5f6597c349d24db608c5f3aa478adf144541d421d777f2e564334aca9bb). -->
+
+# Kapitola 7: Interval spolehlivosti pro populační průměr, jednovýběrový *t*-test a test ekvivalence {#sec-prezentace-07 .unnumbered}
+
+::: prez-uvod
+
+Tato stránka nabízí prezentaci ke [kapitole 7](kapitola_07.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
+
+Zvukový výklad provází snímky 1–32 a trvá 41 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 33–40) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+
+**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
+
+**Ke stažení:** [nahrávka výkladu (MP3, 30 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_07_interval_t_test_a_ekvivalence_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_cviceni.xlsx), [grafy k řešení úloh ze sešitu (PDF)](../presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_cviceni_grafy.pdf).
+
+:::
+
+::: {#prehravac-07 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_07_interval_t_test_a_ekvivalence_Adam_96k.mp3" data-delka="2485.45" data-klic="prezentace-07"}
+
+:::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Interval spolehlivosti, jednovýběrový t-test a test ekvivalence" data-start="0"}
+
+## Snímek 1: Interval spolehlivosti, jednovýběrový t-test a test ekvivalence {#nadpis-snimek-01 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-01.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 1: Interval spolehlivosti, jednovýběrový t-test a test ekvivalence. Kapitola 7"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:00]{.prez-cas-snimku}
+
+- V předchozí kapitole jsme testovali, **zda mají studenti po krátkém spánku nižší průměrnou pozornost než normová populace**.
+
+- Test pomohl rozhodnout o hypotéze. Výzkumnici ale zajímá také **velikost rozdílu** a **nejistota jeho odhadu**. Průměr o půl bodu pod normou a průměr o osm bodů pod normou mohou mít pro použití testu velmi odlišný význam.
+
+- Dnes proto k testování připojíme **odhad populačního průměru pomocí intervalu spolehlivosti**.
+
+- Potom *opustíme předpoklad známé populační směrodatné odchylky* a zavedeme **jednovýběrový *t*-test**.
+
+- Nakonec ukážeme, jak doložit, že rozdíl je vzhledem k předem zdůvodněným hranicím věcně zanedbatelný.
+
+- **Otázka k zamyšlení:** *Dvě studie dospěly ke stejnému průměru 46 bodů, jedna s 25 a druhá se 400 studenty. Řeknou nám o populačním průměru totéž?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Neřeknou. Větší studie odhadne populační průměr mnohem přesněji; rozdíl ukáže šířka intervalu spolehlivosti, kterou se dnes naučíme spočítat.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="31.75"}
+
+## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-02.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 2: Obsah přednášky. 1. Od rozhodnutí testu k odhadu 2. Šířka intervalu a t-rozdělení 3. Jednovýběrový t-test 4. Interval a p-hodnota 5. Test ekvivalence 6. Čtyři kombinace a sdělení výsledků 7. Procvičování"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:32]{.prez-cas-snimku}
+
+- Nejprve si vysvětlíme, jak vzniká **interval spolehlivosti** a co znamená jeho **hladina spolehlivosti**.
+
+- Poté prozkoumáme **šířku intervalu** a důsledky toho, že populační směrodatnou odchylku odhadujeme z dat.
+
+- Třetí část představí **jednovýběrový *t*-test**.
+
+- Čtvrtá ukáže, proč **interval a odpovídající test vedou ke stejnému rozhodnutí** a který interval potřebujeme pro jednostrannou otázku.
+
+- V páté části zavedeme **test ekvivalence**.
+
+- V šesté **propojíme jeho výsledek s testem rozdílu** a ukážeme, jak závěry sdělit. Na závěr procvičíme úlohy bez počítače a výpočty v doprovodném excelovém sešitu.
+
+:::::
+
+::::
+
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Od rozhodnutí testu k odhadu" data-start="80.09"}
+
+## Snímek 3: Od rozhodnutí testu k odhadu {#nadpis-snimek-03 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-03.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 3: Od rozhodnutí testu k odhadu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:20]{.prez-cas-snimku}
+
+- Začneme přechodem od rozhodnutí testu k odhadu.
+
+- **Z jednoho výběru chceme získat rozmezí, které vyjádří nejistotu našeho odhadu populačního průměru.**
+
+:::::
+
+::::
+
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Co víme po z-testu a co ne" data-start="91.28"}
+
+## Snímek 4: Co víme po z-testu a co ne {#nadpis-snimek-04 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-04.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 4: Co víme po z-testu a co ne. 25 studentů po krátkém spánku: m = 46 bodů, norma 50 z-test (σ = 10): z = −2, p-hodnota 0,023 → zamítáme μ ≥ 50 Test odpověděl: „je populační průměr nižší než 50?“ Neodpověděl: o kolik je průměr nižší? 49, nebo 40 bodů? Modelový předpoklad σ = 10 (z norem) × údaj z dat s = 11 (z výběru)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:31]{.prez-cas-snimku}
+
+- Výzkumnice otestovala **25 studentů po noci s méně než pěti hodinami spánku**.
+
+- Výběrový průměr byl *m* = 46 bodů. Norma má μ = 50 bodů a σ = 10 bodů.
+
+- Pro původní *z*-test jsme předpokládali, že i v populaci studentů po krátkém spánku je σ = 10.
+
+- Směrodatná chyba průměru pak byla 10/√25 = 2 body.
+
+- Rozdíl 46 − 50 jsme vydělili 2 a získali testovou statistiku *z* = −2.
+
+- Jednostranná *p*-hodnota byla přibližně 0,023. Na hladině α = 0,05 jsme nulovou hypotézu zamítli.
+
+- Rozhodnutí podporuje závěr o nižším populačním průměru, ale **neříká, o kolik je nižší**. Odpověď „pravděpodobně méně než 50“ zahrnuje průměr 49 bodů, který by byl pod normou jen zanedbatelně, i průměr 40 bodů, který by byl pod normou výrazně. Velikost rozdílu teprve potřebujeme odhadnout.
+
+- Na snímku rozlišujte řecké σ a písmeno *s*. σ = 10 je **modelový předpoklad** o populaci. Výběrová směrodatná odchylka *s* = 11 je **údaj vypočtený z těchto studentů**.
+
+- Krátký spánek by mohl ovlivnit také rozdíly mezi lidmi, takže populační odchylku deset nelze automaticky převzít z norem. Pro vysvětlení principu s ní nejprve pracujeme; později ji nahradíme odhadem z dat.
+
+- **Otázka k zamyšlení:** *Proč by krátký spánek mohl změnit nejen průměr, ale i rozdíly mezi studenty?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Například proto, že některé studenty unaví víc než jiné: lidé se liší citlivostí vůči spánkové deprivaci i potřebou spánku.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Bodový a intervalový odhad: obrácení úvahy" data-start="187.24"}
+
+## Snímek 5: Bodový a intervalový odhad: obrácení úvahy {#nadpis-snimek-05 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-05.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 5: Bodový a intervalový odhad: obrácení úvahy. Bodový odhad: m = 46, jedno číslo, nejlepší tip pro μ Intervalový odhad: rozmezí hodnot μ slučitelných s daty Minule: známe μ → kde leží průměry výběrů? 95 % průměrů leží nejvýše 1,96 × σm = 1,96 × 2 = 3,92 bodu od μ Dnes: známe m → kde asi leží μ? Vzdálenost je souměrná: je-li m nejvýše 3,92 od μ, je i μ nejvýše 3,92 od m"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 3:07]{.prez-cas-snimku}
+
+- Výběrový průměr 46 bodů je **bodový odhad** populačního průměru μ: jedno číslo, které z výběru vypočteme jako náš nejlepší tip. Víme ale, že výběrový průměr se od populačního zpravidla liší o výběrovou chybu. V jiném výběru 25 studentů by vyšel průměr třeba 44 nebo 48 bodů. Samotné číslo 46 neřekne, jak daleko od něj může μ ležet.
+
+- Proto k bodovému odhadu připojíme rozmezí. **Intervalový odhad** je rozmezí hodnot parametru vypočtené z výběru; obsahuje hodnoty, které jsou s daty slučitelné. Jeho šířka vyjadřuje, jak přesně jsme parametr odhadli.
+
+- Jak takové rozmezí získat? V minulé kapitole jsme znali populační průměr a ptali se, kde budou ležet průměry výběrů. Při směrodatné chybě 2 body leží prostředních 95 % výběrových průměrů nejvýše 1,96 × 2 = 3,92 bodu od μ. Teď je situace opačná: μ neznáme a máme jeden výběrový průměr.
+
+- *Klíčem je souměrnost vzdálenosti.* Je-li výběrový průměr nejvýše 3,92 bodu od μ, je také μ nejvýše 3,92 bodu od výběrového průměru. U 95 % výběrů proto rozmezí „výběrový průměr ± 3,92 bodu“ zachytí populační průměr. Tak vzniká **interval spolehlivosti**.
+
+- Předpokládáme přitom nezávislý náhodný výběr z normální populace se známou směrodatnou odchylkou σ = 10.
+
+- **Otázka k zamyšlení:** *Jak daleko od μ může ležet výběrový průměr u zbylých 5 % výběrů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Dál než 3,92 bodu. Právě z těchto výběrů vznikne interval, který μ mine.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Výpočet 95% intervalu při známé σ" data-start="286.74"}
+
+## Snímek 6: Výpočet 95% intervalu při známé σ {#nadpis-snimek-06 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-06.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 6: Výpočet 95% intervalu při známé σ. 𝑚 ± 𝑧 0,975 × σ 𝑚 , σ 𝑚 = σ 𝑛 σm = 10 / √25 = 2; mezní chyba odhadu 1,96 × 2 = 3,92 Meze: 46 − 3,92 = 42,08 a 46 + 3,92 = 49,92 → (42,08; 49,92) bodu Hladina spolehlivosti 1 − α (zde 95 %); oboustranný interval: kvantil z1−α/2 Věcně: s daty jsou slučitelné průměry přibližně od 42 do 50 bodů"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 4:47]{.prez-cas-snimku}
+
+- **Interval spolehlivosti pro populační průměr** při známé směrodatné odchylce σ počítáme jako *m* ± *z*~0,975~ × σ*~m~*, kde σ*~m~* = σ/√*n* je směrodatná chyba průměru. Výběrový průměr *m* je středem intervalu. Kvantil normovaného normálního rozdělení *z*~0,975~ ≈ 1,960 je hodnota, pod kterou leží 97,5 % plochy; mezi −1,96 a 1,96 tak leží prostředních 95 %.
+
+- Součin kvantilu a směrodatné chyby je **mezní chyba odhadu**: polovina šířky intervalu, tedy jak daleko sahá interval od středu na každou stranu. Krajní body jsou **dolní a horní mez**. Pro naše studenty je směrodatná chyba 2, mezní chyba 3,92 a meze 42,08 a 49,92. **95% interval spolehlivosti pro populační průměr je (42,08; 49,92) bodu.**
+
+- Hodnota 95 % je **hladina spolehlivosti**. Obecně ji zapisujeme 1 − α, kde α je podíl případů, v nichž postup parametr mine. Interval s mezemi na obou stranách nechává α/2 v každém chvostu, proto používá kvantil *z*~1−α/2~. Volba 95 % je zvyklost, ne pravidlo; počítat lze i 90% nebo 99% interval. Hladinu spolehlivosti nezaměňujte s hladinou významnosti, i když spolu souvisejí; vztah ukážeme ve čtvrté části.
+
+- *Jak výsledek číst:* na základě tohoto výběru a za předpokladů výpočtu jsou s daty v souladu populační průměry přibližně od 42 do 50 bodů. Populační průměr pozornosti tak může být pod normou jen nepatrně, asi o 0,1 bodu, ale také o téměř osm bodů.
+
+- **Otázka k zamyšlení:** *Proč interval neobsahuje normu 50, když jednostranný test zamítl hypotézu, že populační průměr je alespoň 50? A je to tak vždy?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Oba výsledky vycházejí ze stejné vzdálenosti průměru od normy, proto se zde shodují. Vždy to ale neplatí: jednostrannému testu odpovídá jiný interval než 95% oboustranný, jak ukážeme ve čtvrté části.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Co znamená „95 %“" data-start="390.75"}
+
+## Snímek 7: Co znamená „95 %“ {#nadpis-snimek-07 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-07.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 7: Co znamená „95 %“. Výukový model μ = 47, σ = 10; 100 výběrů po 25 Stejná šířka 7,84, mění se poloha; μ zachytilo 94 ze 100 95 % = dlouhodobé pokrytí postupu při opakování Jeden interval μ buď obsahuje, nebo ne Ne: „μ leží v (42,08; 49,92) s pravděpodobností 95 %“"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 6:31]{.prez-cas-snimku}
+
+- Výrok „95% interval“ se týká **postupu**, kterým interval vytváříme, ne jednoho konkrétního intervalu. Nejlépe to uvidíme, když postup zopakujeme na mnoha výběrech z populace, jejíž průměr známe. Zvolili jsme výukový model: populační průměr 47 bodů, směrodatná odchylka 10. Počítač vylosoval 100 výběrů po 25 studentech a z každého spočítal 95% interval se známou σ.
+
+- Graf ukazuje tři věci. Za prvé, **všechny intervaly mají stejnou šířku, 7,84 bodu**: šířka závisí jen na σ, velikosti výběru a hladině spolehlivosti. Mění se poloha, protože se mění výběrový průměr. Za druhé, **většina intervalů μ zachytila, ale ne všechny**: v tomto běhu 94 ze 100, oranžové úsečky čáru u 47 míjejí. Při jiném běhu by to mohlo být 93 nebo 97; *95 % je dlouhodobé pokrytí, ke kterému se podíl blíží při stále větším počtu opakování.*
+
+- Za třetí, **každý jednotlivý interval μ buď obsahuje, nebo neobsahuje**. Pro jeden už vypočtený interval tedy nejde o pravděpodobnost 0,95, ale o jednu ze dvou možností, kterou nevidíme. **Pokrytí je vlastnost postupu při mnohokrát opakovaném použití.**
+
+- **Častý omyl:** „S pravděpodobností 0,95 leží μ mezi 42,08 a 49,92.“ Tento výrok přisuzuje pravděpodobnost pevnému, i když neznámému číslu μ; mezi výběry se ale mění interval, ne μ. *Správně: „Interval (42,08; 49,92) vznikl postupem, který při opakovaných výběrech zachytí populační průměr v 95 % případů.“* Ve zprávě stačí napsat „95% interval spolehlivosti pro populační průměr je (42,08; 49,92)“ a vysvětlit, co znamená pro výzkumnou otázku.
+
+- **Otázka k zamyšlení:** *Kolik ze sta 99% intervalů bychom čekali, že populační průměr mine, a byly by kratší, nebo delší než 95% intervaly?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Asi jeden. Byly by delší, protože vyšší spolehlivost vyžaduje kvantil dál od nuly, 2,576 místo 1,96.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Šířka intervalu a t-rozdělení" data-start="478.97"}
+
+## Snímek 8: Šířka intervalu a t-rozdělení {#nadpis-snimek-08 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-08.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 8: Šířka intervalu a t-rozdělení."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 7:59]{.prez-cas-snimku}
+
+- Druhá část odpovídá na dvě otázky. Na čem závisí šířka intervalu, tedy přesnost odhadu? A co se změní, když populační směrodatnou odchylku neznáme a dosadíme výběrovou?
+
+:::::
+
+::::
+
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Šířka intervalu: spolehlivost, variabilita, velikost výběru" data-start="489.73"}
+
+## Snímek 9: Šířka intervalu: spolehlivost, variabilita, velikost výběru {#nadpis-snimek-09 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-09.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 9: Šířka intervalu: spolehlivost, variabilita, velikost výběru. Šířka 90 %, 95 %, 99 % intervalu: 6,58; 7,84; 10,30 Dvojnásobná σ → dvojnásobná šířka Čtyřnásobné n → poloviční šířka: pro 100 lidí 3,92 Šířka = přesnost, ne správnost"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 8:10]{.prez-cas-snimku}
+
+- Mezní chyba je součin kvantilu a směrodatné chyby, *z* × σ/√*n*. Šířku intervalu proto ovlivňují tři věci. **Hladina spolehlivosti:** chceme-li, aby postup zachytil μ častěji, musí být interval širší. Kvantily jsou 1,645 pro 90 %, 1,960 pro 95 % a 2,576 pro 99 %; při směrodatné chybě 2 body jsou šířky 6,58, 7,84 a 10,30 bodu.
+
+- **Variabilita v populaci:** kdyby se studenti lišili dvakrát víc, σ = 20, byla by dvakrát větší směrodatná chyba i šířka, 15,68 bodu. **Velikost výběru:** podle odmocninového vztahu zmenší čtyřnásobný výběr šířku na polovinu; pro sto studentů má 95% interval šířku 3,92 bodu. Graf ukazuje cenu přesnosti: z 25 na 100 studentů se šířka zmenší na polovinu, *další zúžení na polovinu by ale vyžadovalo 400 studentů.*
+
+- Šířka vyjadřuje **přesnost odhadu**: čím užší interval, tím méně se liší hodnoty μ, které jsou s daty slučitelné. Ovlivňujeme ji hlavně velikostí výběru, ale také měřením s vyšší reliabilitou, protože menší chyba měření zmenšuje variabilitu naměřených skórů.
+
+- *Přesnost a správnost jsou různé vlastnosti.* Interval zachycuje jen výběrovou variabilitu. Nezachycuje systematické zkreslení: u velkého výběru dobrovolníků z jedné online výzvy může vyjít velmi úzký interval kolem nesprávné hodnoty. Nezachycuje ani systematickou chybu měření, třeba hlučnou místnost. Pokrytí 95 % navíc platí jen za předpokladů výpočtu: nezávislý náhodný výběr, normální populace (nebo dost velký výběr podle centrální limitní věty) a správná σ.
+
+- **Otázka k zamyšlení:** *Výzkumnice chce místo 7,84 bodu šířku 2 body. Kolik studentů potřebuje?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Šířka se musí zmenšit 3,92krát, tedy výběr asi 15,4krát: přibližně 385 studentů.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Když dosadíme s: t-rozdělení" data-start="589.04"}
+
+## Snímek 10: Když dosadíme s: t-rozdělení {#nadpis-snimek-10 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-10.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 10: Když dosadíme s: t-rozdělení. 𝑡 = 𝑚 − μ 𝑠 𝑚 = 𝑚 − μ 𝑠 𝑛 Mimo ±1,96 při σ: 4,8 %; při s (výběry po 5): 12,4 % · stupně volnosti v = n − 1; těžší chvosty"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 9:49]{.prez-cas-snimku}
+
+- Ve většině výzkumů směrodatnou odchylku populace neznáme. Výzkumnice má výběrovou *s* = 11 a z ní **odhad směrodatné chyby** *s~m~* = *s*/√*n* = 11/5 = 2,2 bodu. Nabízí se jednoduše dosadit odhad místo skutečné směrodatné chyby a pokračovat jako dosud. *Výsledek by ale nebyl správný:* ve statistice (*m* − μ)/(*s*/√*n*) kolísá mezi výběry čitatel i jmenovatel. Když *s* vyjde menší než σ, statistika vyjde v absolutní hodnotě větší, než by byl *z*-skór.
+
+- Ukazuje to simulace vlevo: 10 000 výběrů po pěti lidech z normální populace. Při dělení rozdílu průměrů známou směrodatnou chybou σ/√n leží mimo ±1,96 asi 5 % statistik (v simulaci 4,8 %), při dělení jejím odhadem *s*/√n je to 12,4 %. Interval s násobkem 1,96 by u tak malých výběrů zachytil μ jen asi v 88 % případů.
+
+- Rozdělení této statistiky popsal roku 1908 William Gosset pod pseudonymem Student. ***t*-rozdělení** (Studentovo rozdělení) je rozdělení statistiky *t* při nezávislém výběru z normální populace. *Týká se statistiky t, ne samotného průměru:* ten má při normální populaci normální rozdělení, ať σ známe, nebo ne.
+
+- *t*-rozdělení má jediný parametr, **stupně volnosti** *v*; pro jeden výběr je jich *n* − 1, stejně jako u dělení výběrového rozptylu ve třetí kapitole. Pro 25 studentů je to 24. Je souměrné kolem nuly, ale má **těžší chvosty**: hodnoty daleko od nuly jsou pravděpodobnější. Vpravo vidíme, že s rostoucím počtem stupňů volnosti se blíží normované normální křivce. *Neexistuje hranice, od které by byl rozdíl nulový; pravidlo „od 30 je to normální“ je jen hrubé přiblížení.*
+
+- **Otázka k zamyšlení:** *Proč s rostoucím počtem pozorování mizí rozdíl mezi t-rozdělením a normovaným normálním rozdělením?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Protože *s* odhaduje σ stále přesněji a jmenovatel statistiky kolísá méně.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Kvantily t-rozdělení" data-start="703.11"}
+
+## Snímek 11: Kvantily t-rozdělení {#nadpis-snimek-11 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-11.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 11: Kvantily t-rozdělení. t0,975 (v = 24): kvantil, pod nímž leží 97,5 % t-rozdělení s 24 stupni volnosti Stupně volnosti v | 4 | 9 | 24 | 99 | normální (z) t0,975 (v) | 2,776 | 2,262 | 2,064 | 1,984 | 1,960 Excel: T.INV(0,975; 24) → 2,064 Menší výběr → kvantil dál od nuly → širší interval Souměrnost: t0,025 (v = 24) = −2,064"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 11:43]{.prez-cas-snimku}
+
+- Pro interval potřebujeme místo *z*~0,975~ odpovídající kvantil *t*-rozdělení. Zapisujeme jej obdobně jako normovaný kvantil: v dolním indexu je úroveň kvantilu, tedy podíl vlevo, a v závorce počet stupňů volnosti *v*. Kvantil *t*~0,975\ (*v*\ =\ 24)~ je hodnota, pod kterou leží 97,5 % *t*-rozdělení s 24 stupni volnosti.
+
+- V Excelu kvantil vrací funkce **T.INV** (anglicky také T.INV) s argumenty podíl vlevo a počet stupňů volnosti; T.INV(0,975; 24) vrátí přibližně 2,064.
+
+- Tabulka ukazuje kvantily s úrovní 0,975 pro různé stupně volnosti. *Úroveň je ve všech případech stejná, mění se jen to, jak daleko od nuly kvantil leží.* Čím menší výběr, tím větší násobek směrodatné chyby potřebujeme: pro 4 stupně volnosti 2,776, pro 99 už jen 1,984, a normovaný kvantil 1,960 je nejblíže nule.
+
+- Protože je *t*-rozdělení souměrné, je dolní kvantil opačné číslo: *t*~0,025\ (*v*\ =\ 24)~ ≈ −2,064.
+
+- **Otázka k zamyšlení:** *Co vrátí T.INV(0,05; 24) a k čemu bychom takový kvantil potřebovali?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Vrátí asi −1,711; je to kritická hodnota jednostranného testu „menší“ na hladině 0,05.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Interval s t-kvantilem v pěti krocích" data-start="787.77"}
+
+## Snímek 12: Interval s t-kvantilem v pěti krocích {#nadpis-snimek-12 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-12.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 12: Interval s t-kvantilem v pěti krocích. 𝑚 ± 𝑡 0,975 (𝑣) × 𝑠 𝑚 , 𝑠 𝑚 = 𝑠 𝑛 1. sm = 11 / √25 = 2,2 2. v = 25 − 1 = 24 3. t0,975 (v = 24) ≈ 2,064 4. Mezní chyba 2,064 × 2,2 ≈ 4,54 5. Meze 46 ± 4,54 → (41,46; 50,54) O 1,24 bodu širší než (42,08; 49,92): kvantil +0,42, vyšší s +0,83 Excel: list Interval_t; ve vzorci =T.INV(1 − (1 − 0,95)/2; v)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 13:08]{.prez-cas-snimku}
+
+- Při neznámé σ nahradíme ve vzorci směrodatnou chybu jejím odhadem a normovaný kvantil kvantilem *t*-rozdělení s *n* − 1 stupni volnosti: *m* ± *t*~0,975\ (*v*)~ × *s~m~*. Pro 25 studentů s průměrem 46 a výběrovou směrodatnou odchylkou 11 bodů postupujeme v pěti krocích.
+
+- Odhad směrodatné chyby je 11/√25 = 2,2 bodu; stupňů volnosti je 24; kvantil *t*~0,975\ (*v*\ =\ 24)~ ≈ 2,064; mezní chyba 2,064 × 2,2 ≈ 4,54 bodu; meze 46 − 4,54 = 41,46 a 46 + 4,54 = 50,54. **95% interval spolehlivosti pro populační průměr je (41,46; 50,54) bodu.**
+
+- Interval je o 1,24 bodu širší než interval se známou σ. Rozdíl má dva důvody. Prvním je kvantil 2,064 místo 1,960: kdyby *s* vyšla přesně 10, byl by interval (41,87; 50,13), širší jen o 0,42 bodu. Druhým je samotná hodnota *s* = 11, větší než modelových 10, která přidává zbylých 0,83 bodu. *Tato druhá část je náhodná: v jiném výběru by s mohla vyjít i menší než 10.* Kvantil vzdálenější od nuly je cena za neznalost σ a správně zvětšuje interval v každém výběru.
+
+- Věcně: s daty jsou slučitelné populační průměry od 41,46 do 50,54 bodu. Interval tentokrát zahrnuje i normu 50; co to znamená pro test, rozebereme ve čtvrté části. V Excelu je výpočet na listu Interval_t sešitu kapitoly; kvantil vrací T.INV(1 − (1 − 0,95)/2; 24), takže změnou hladiny spolehlivosti na 0,99 dostaneme 99% interval.
+
+- **Otázka k zamyšlení:** *Jak by se interval změnil pro 100 studentů se stejným průměrem a stejnou výběrovou směrodatnou odchylkou 11 bodů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Odhad směrodatné chyby klesne na 1,1, kvantil na 1,984 a interval se zúží na (43,82; 48,18).
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Opakované intervaly s výběrovou s" data-start="880.52"}
+
+## Snímek 13: Opakované intervaly s výběrovou s {#nadpis-snimek-13 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-13.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 13: Opakované intervaly s výběrovou s. Tytéž výběry, interval s t-kvantilem a s Kolísá i šířka: 5,6 až 12,0 bodu; μ zachytilo 96 ze 100 Pokrytí postupu opět 95 % S násobkem 1,96 místo t: pokrytí 93,8 % (n = 25), 91,8 % (10), 87,8 % (5)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 14:41]{.prez-cas-snimku}
+
+- Vraťme se k simulaci sta výběrů. Tento graf ukazuje intervaly s *t*-kvantilem vypočtené z týchž výběrů jako dříve. Tentokrát se mění nejen poloha, ale i **šířka**: v tomto běhu od 5,6 do 12,0 bodu, protože v každém výběru vyjde jiná *s*, a tedy jiný odhad směrodatné chyby. Populační průměr zachytilo 96 intervalů ze sta; dlouhodobé pokrytí postupu je opět 95 %.
+
+- *Široký interval tu neznamená horší výběr, jen výběr, ve kterém se studenti náhodou lišili víc.* Úzký interval zase nezaručuje, že parametr zachytil: některé úzké intervaly vznikly z výběrů s malou *s* a minuly μ právě proto, že podcenily nejistotu.
+
+- Co kdybychom při neznámé σ ponechali násobek 1,96? Za normálního modelu lze pokrytí takového chybného postupu spočítat přesně: pro 25 lidí 93,8 %, pro 10 lidí 91,8 % a pro 5 lidí 87,8 %. *Čím menší výběr, tím víc chybný postup slibuje, než splní.* Jde o teoretické dlouhodobé pokrytí; simulace se sto opakováními se k takovým hodnotám jen přibližuje, stejně jako 94 a 96 k 95 %.
+
+- **Otázka k zamyšlení:** *Proč se při známé σ šířka intervalu mezi výběry neměnila, ale při výběrové směrodatné odchylce ano?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Se známou σ je směrodatná chyba ve všech výběrech stejná, mění se jen průměr. Výběrová *s* se mezi výběry mění, a s ní odhad směrodatné chyby i šířka intervalu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Normalita, odolnost a nezávislost" data-start="970.56"}
+
+## Snímek 14: Normalita, odolnost a nezávislost {#nadpis-snimek-14 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-14.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 14: Normalita, odolnost a nezávislost. Přesné t-rozdělení: nezávislý náhodný výběr z normální populace Vůči odchylkám od normality poměrně odolné, hlavně u větších výběrů a souměrných populací Šikmost: pokrytí nižší, jednostranný test v jednom směru zamítá příliš často Souměrné s občasnými odlehlými hodnotami: intervaly zbytečně široké, menší síla Data prohlédněte: histogram, krabicový graf, Q–Q graf Nezávislost je důležitější a výpočtem se neopraví"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:11]{.prez-cas-snimku}
+
+- Přesné *t*-rozdělení statistiky *t* a přesné pokrytí 95 % vycházejí ze dvou předpokladů: **nezávislý náhodný výběr** a **normální populace**. Druhý v praxi nikdy neplatí úplně přesně. Jak moc na tom záleží?
+
+- Interval i test s *t*-rozdělením jsou vůči odchylkám od normality **poměrně odolné**, zvlášť u větších výběrů a u souměrných populací; důvodem je centrální limitní věta. *Záleží ale na druhu odchylky.* U zešikmené populace může být pokrytí znatelně nižší než slibovaných 95 %. Jednostranný test v jednom směru pak zamítá pravdivou nulovou hypotézu častěji, než udává hladina významnosti, a to ve směru opačném, než kam je populace zešikmená: při šikmosti doprava test „menší“.
+
+- U souměrné populace s občasnými odlehlými hodnotami, tedy s těžkými chvosty, je naopak pokrytí spíš vyšší, intervaly jsou zbytečně široké a test má menší sílu. *Pevná hranice velikosti výběru, od které je vše v pořádku, neexistuje.*
+
+- Prakticky proto data před výpočtem prohlédneme histogramem, krabicovým grafem nebo Q–Q grafem ze čtvrté kapitoly. Howell takto u příkladu, ke kterému se dostaneme za chvíli, zkontroloval 56 hodnot: rozdělení nebylo přesně normální, ale bez výrazné šikmosti a závažných odlehlých hodnot, a normální model průměru proto považoval za přiměřený.
+
+- **Nezávislost je důležitější a statistickým výpočtem se neopraví.** Pokud výzkumnice testovala studenty ve skupinkách, kde se navzájem rušili, nejsou jejich skóry nezávislé a interval bude zpravidla příliš úzký.
+
+- **Otázka k zamyšlení:** *Doba řešení úlohy bývá zešikmená doprava. Které předpoklady byste u takových dat zvlášť kontrolovali a proč?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Tvar rozdělení a odlehlé hodnoty, zvlášť u malého výběru: šikmost snižuje pokrytí intervalu. U jednostranného testu je opatrnost na místě, protože v jednom směru může zamítat příliš často.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Jednovýběrový t-test" data-start="1067.27"}
+
+## Snímek 15: Jednovýběrový t-test {#nadpis-snimek-15 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-15.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 15: Jednovýběrový t-test."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 17:47]{.prez-cas-snimku}
+
+- Třetí část odpovídá na otázku, jak otestovat hypotézu o průměru, když σ neznáme. Uvidíme, že postup z minulé kapitoly zůstává stejný a mění se jen rozdělení testové statistiky.
+
+:::::
+
+::::
+
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Jednovýběrový t-test na datech pozornosti" data-start="1081.68"}
+
+## Snímek 16: Jednovýběrový t-test na datech pozornosti {#nadpis-snimek-16 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-16.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 16: Jednovýběrový t-test na datech pozornosti. 1. Hypotézy (směr stanoven předem): H1: μ &lt; 50, H0: μ ≥ 50; μ0 = 50 2. Hladina významnosti α = 0,05 3. Testová statistika, 24 stupňů volnosti: 𝑡 = 𝑚 − μ 0 𝑠 𝑚 = 46 − 50 2,2 ≈ −1,818 4. p-hodnota = plocha vlevo od −1,818: =T.DIST(−1,818; 24; PRAVDA) ≈ 0,041 5. Rozhodnutí testu: zamítáme H0 (kritická hodnota −1,711)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 18:02]{.prez-cas-snimku}
+
+- Výzkumnice tentokrát nevychází z předpokladu σ = 10 a použije výběrovou *s*. Test, ve kterém porovnáváme jeden výběrový průměr s danou hodnotou při neznámé σ, se nazývá **jednovýběrový *t*-test**. Postup má stejné kroky jako *z*-test.
+
+- **Hypotézy** a směr jsou stejné jako minule: směrová hypotéza byla stanovena předem, před sběrem dat. *H*~1~: μ \< 50, *H*~0~: μ ≥ 50, hraniční hodnota μ~0~ = 50. **Hladina významnosti** 0,05.
+
+- **Testová statistika** *t* = (*m* − μ~0~)/*s~m~* = (46 − 50)/2,2 ≈ −1,818 s 24 stupni volnosti. Nulová hypotéza zahrnuje mnoho hodnot; počítáme s její hranicí μ = 50, hodnotou nejbližší alternativě. *Platí-li μ = 50 a jde-li o nezávislý výběr z normální populace, má statistika t t-rozdělení s 24 stupni volnosti.*
+
+- ***p*-hodnota:** extrémnější jsou nižší průměry, tedy nižší hodnoty *t*; *p*-hodnota je plocha *t*-rozdělení nalevo od −1,818. Excel ji vrací funkcí **T.DIST** (anglicky také T.DIST) s posledním argumentem PRAVDA: přibližně 0,041. Kritická hodnota pro alternativu „menší“ je *t*~0,05\ (*v*\ =\ 24)~ ≈ −1,711.
+
+- **Rozhodnutí testu:** na hladině významnosti 0,05 zamítáme nulovou hypotézu, že populační průměr studentů po krátkém spánku je alespoň 50 bodů; *p*-hodnota je 0,041.
+
+- **Otázka k zamyšlení:** *Při této výběrové směrodatné odchylce odpovídá kritické hodnotě průměr 50 − 1,711 × 2,2 ≈ 46,24 bodu. Proč přesto rozhodujeme podle statistiky t, ne podle pevné meze průměru?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Protože v jiném výběru by vyšla jiná *s*, a tedy jiná mez průměru; kritická hodnota *t* zůstává stejná.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Věcná interpretace a srovnání se z-testem" data-start="1182.98"}
+
+## Snímek 17: Věcná interpretace a srovnání se z-testem {#nadpis-snimek-17 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-17.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 17: Věcná interpretace a srovnání se z-testem. 6. Věcná interpretace Směr podle hypotézy; průměr o 4 body pod normou 90% interval (42,24; 49,76): pod normou o čtvrt bodu až téměř 8 bodů Příčinný závěr o spánku závisí na tom, jak se studenti do skupiny dostali p-hodnota: z-test 0,023 → t, s = 10: 0,028 → t, s = 11: 0,041 Oboustranně by p-hodnota byla 0,082"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 19:43]{.prez-cas-snimku}
+
+- Po rozhodnutí testu následuje **věcná interpretace**. Směr odpovídá výzkumné hypotéze. Velikost: odhadovaný průměr je **o 4 body pod normou**. Nejistota: odhad směrodatné chyby je 2,2 bodu. S jednostranným testem na hladině 0,05 je v souladu **90% interval (42,24; 49,76)**; proč právě 90%, vysvětlíme ve čtvrté části. *Interval zahrnuje populační průměry, které leží pod normou o téměř 8 bodů i jen o čtvrt bodu.*
+
+- Uspořádání studie: platí totéž co minule. Příčinný závěr o vlivu spánku závisí na tom, jak se studenti do skupiny dostali; bez náhodného přiřazení k podmínkám nelze vyloučit jiné rozdíly mezi studenty, kteří málo spí, a ostatními. *Dohromady: data podporují hypotézu o nižší pozornosti, ale velikost rozdílu od normy je odhadnuta nepřesně.*
+
+- Ve srovnání se *z*-testem vyšla *p*-hodnota větší, 0,041 místo 0,023. Část rozdílu má stejný důvod jako u intervalu: *t*-rozdělení má těžší chvosty, a stejně velká statistika je v něm méně neobvyklá. Kdyby *s* vyšla 10 bodů, byla by statistika stejná jako u *z*-testu, *t* = −2, a *p*-hodnota by vzrostla jen na 0,028. Zbytek rozdílu způsobila větší výběrová *s*, která zmenšila statistiku na −1,818.
+
+- Oboustranná *p*-hodnota by byla dvojnásobná, 0,082; *stejně jako u z-testu ale použijeme jen p-hodnotu pro směr zvolený předem.*
+
+- **Otázka k zamyšlení:** *Výzkumnice po výpočtu zjistí, že oboustranně by nezamítla. Smí ve zprávě uvést jen jednostranný test?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano, pokud byl směr skutečně stanoven předem a zpráva to uvádí; kdyby jej volila až podle dat, ne.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Skutečná data: psychomotorický vývoj dětí" data-start="1287.39"}
+
+## Snímek 18: Skutečná data: psychomotorický vývoj dětí {#nadpis-snimek-18 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-18.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 18: Skutečná data: psychomotorický vývoj dětí. 56 dětí s nízkou porodní hmotností, index PDI v 6 měsících; norma μ = 100 Oboustranný test: H0: μ = 100, H1: μ ≠ 100 (opačný směr nelze předem vyloučit) m = 104,125; s = 12,584; sm ≈ 1,682; t ≈ 2,45; 55 st. v.; p-hodnota ≈ 0,017 95% interval (100,75; 107,50) Nečekaný směr: v průměru o 4 body nad normou Howell (2013), s. 186–189; data ze studie Nurcomba et al. (1984)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 21:27]{.prez-cas-snimku}
+
+- Howell uvádí data ze studie, kterou publikovali Nurcombe a kolegové, o dětech s nízkou porodní hmotností. U 56 takových dětí byl ve věku šesti měsíců změřen index psychomotorického vývoje (PDI) Bayleyové škál vývoje kojenců. Normy indexu mají populační průměr 100. Liší se tyto děti od normy?
+
+- Howell testuje **oboustranně**, *H*~0~: μ = 100, *H*~1~: μ ≠ 100. U dětí s nízkou porodní hmotností by se sice čekalo spíše nižší skóre, ale opačný směr nelze předem vyloučit: matky poloviny dětí se účastnily programu, který je učil lépe vnímat signály a potřeby dítěte, a normy vznikly na jiné skupině dětí. Oboustranný test umožní zachytit rozdíl v kterémkoli směru.
+
+- Ze souhrnů *m* = 104,125, *s* = 12,584, *n* = 56 vychází odhad směrodatné chyby 12,584/√56 ≈ 1,682 a *t* = (104,125 − 100)/1,682 ≈ 2,45 s 55 stupni volnosti. Oboustranná *p*-hodnota je T.DIST.2T(2,453; 55) ≈ 0,017. S kvantilem *t*~0,975\ (*v*\ =\ 55)~ ≈ 2,004 vychází 95% interval (100,75; 107,50). **Rozhodnutí testu:** na hladině 0,05 zamítáme nulovou hypotézu, že populační průměr PDI těchto dětí je 100.
+
+- **Věcná interpretace:** rozdíl má nečekaný směr; děti dosahovaly v průměru *vyššího* skóre než normy, asi o 4 body, a s daty jsou slučitelné rozdíly od necelého bodu po 7,5 bodu. *Právě zde se vyplatil oboustranný test: jednostranný s alternativou „nižší“ by takový výsledek nezachytil.* Howell doporučuje ověřit, zda skóry nebyly systematicky nadhodnoceny. Samotný test o příčině rozdílu nevypovídá, a protože data pocházejí ze studie jedné intervence, nikoli z náhodného výběru všech takových dětí, je omezeno i zobecnění.
+
+- **Otázka k zamyšlení:** *Co by se stalo, kdyby výzkumníci předem zvolili jednostranný test „nižší“, a smějí jej po pohledu na data změnit?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Statistika *t* je kladná, takže test „nižší“ by nulovou hypotézu nezamítl a vyšší průměr by zůstal bez povšimnutí. Směr testu po pohledu na data měnit nelze; skutečná pravděpodobnost chyby I. druhu by pak byla vyšší, než udává hladina významnosti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Interval a t-test v Excelu" data-start="1389.46"}
+
+## Snímek 19: Interval a t-test v Excelu {#nadpis-snimek-19 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-19.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 19: Interval a t-test v Excelu. Funkce | Co vrací | Pozornost (24 st. v.) =T.INV(0,975; v) | kvantil s podílem 0,975 vlevo | 2,064 =T.DIST(t; v; PRAVDA) | plocha vlevo od t („menší“) | 0,041 =1 − T.DIST(t; v; PRAVDA) | plocha vpravo od t („větší“) | 0,959 =T.DIST.2T(ABS(t); v) | oboustranná p-hodnota | 0,082 =T.INV.2T(α; v) | kladná kritická hodnota oboustranně | 2,064 Sešit kapitoly: listy Interval_t a T_test"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 23:09]{.prez-cas-snimku}
+
+- Tabulka shrnuje funkce Excelu, které budeme potřebovat při procvičování; všechny mají český i anglický název stejný. **T.INV** vrací kvantil *t*-rozdělení se zadaným podílem vlevo; pro interval použijeme úroveň 0,975, tedy 1 − α/2.
+
+- **T.DIST** s posledním argumentem PRAVDA vrací podíl *t*-rozdělení vlevo od zadané hodnoty: to je *p*-hodnota pro alternativu „menší“. Pro alternativu „větší“ ji odečteme od jedné. **T.DIST.2T** vrací oboustrannou *p*-hodnotu; jejím prvním argumentem musí být nezáporné číslo, proto při záporném *t* používáme absolutní hodnotu ABS. **T.INV.2T** vrací kladnou kritickou hodnotu oboustranného testu pro zadanou hladinu.
+
+- *Funkce jen počítají plochu a kvantil; rozhodnutí o směru testu a interpretace jsou na nás.* Stejně jako u *z*-testu použijeme jen *p*-hodnotu pro směr zvolený předem. Celý výpočet najdete v sešitu kapitoly na listech Interval_t a T_test.
+
+- **Otázka k zamyšlení:** *Proč T.INV.2T(0,05; 24) a T.INV(0,975; 24) vracejí stejné číslo?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Oboustranný test na hladině 0,05 nechává v horním chvostu 2,5 % plochy. Kladná kritická hodnota je proto kvantil, pod kterým leží 97,5 % rozdělení.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Interval a p-hodnota" data-start="1484.34"}
+
+## Snímek 20: Interval a p-hodnota {#nadpis-snimek-20 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-20.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 20: Interval a p-hodnota."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 24:44]{.prez-cas-snimku}
+
+- Čtvrtá část odpovídá na otázku, co nám řekne interval o výsledku testu a co řekne navíc. Uvidíme, že 95% interval a oboustranný test na hladině 0,05 jsou dvě strany téhož výpočtu, a odvodíme, jaký interval patří k jednostrannému testu.
+
+:::::
+
+::::
+
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Vnitřek intervalu: hodnoty, které test nezamítá" data-start="1494.89"}
+
+## Snímek 21: Vnitřek intervalu: hodnoty, které test nezamítá {#nadpis-snimek-21 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-21.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 21: Vnitřek intervalu: hodnoty, které test nezamítá. Oboustranný test pro různá μ0; vrchol křivky u m = 46 Nezamítá hodnoty striktně uvnitř 95% intervalu Mimo interval a přesně na mezi zamítá (tam p = 0,05) Interval navíc: velikost, přesnost (šířka 9,08) a slučitelné hodnoty"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 24:55]{.prez-cas-snimku}
+
+- Představme si, že *t*-test na datech pozornosti zopakujeme oboustranně pro mnoho testovaných hodnot μ~0~: 50, 49, 48, 45 bodů a tak dále. Pro každou dostaneme jinou *p*-hodnotu a graf je zobrazuje všechny. Křivka má vrchol u výběrového průměru 46: testovaná hodnota, která přesně odpovídá datům, má *p*-hodnotu 1. Čím dál od 46, tím menší *p*-hodnota.
+
+- *Hodnoty μ~0~, pro které je p-hodnota větší než 0,05, jsou přesně hodnoty striktně uvnitř 95% intervalu (41,46; 50,54).* Platí tedy: **oboustranný test na hladině 0,05 nezamítá hodnoty striktně uvnitř odpovídajícího 95% intervalu spolehlivosti**; hodnoty mimo něj a podle našeho pravidla *p* ≤ α také přesně na jeho mezích zamítá. Pravidlo platí pro odpovídající test a interval: oba musí vycházet ze stejné statistiky, rozdělení a předpokladů. Norma 50 leží uvnitř, oboustranná *p*-hodnota je 0,082.
+
+- Jemnost na hranici: přesně na mezi je *p*-hodnota přesně 0,05 a zamítáme. Rozhodnutí ale neděláme podle zaokrouhlených čísel: přesná horní mez je 50,541, takže zaokrouhlené 50,54 už přesnou mezí není.
+
+- Z 95% intervalu zjistíme výsledek oboustranného testu pro jakoukoli testovanou hodnotu, ale vidíme navíc **velikost rozdílu** (střed 46 je 4 body pod normou), **přesnost** (šířka 9,08 bodu ukazuje, že velikost rozdílu od normy známe jen hrubě) a **slučitelné hodnoty** (od hodnot výrazně pod normou po hodnoty nad normou). *Hodnoty těsně uvnitř a těsně vně mezí jsou s daty téměř stejně slučitelné.* Proto se ve zprávách interval uvádí spolu s *p*-hodnotou.
+
+- **Otázka k zamyšlení:** *Zamítl by oboustranný test na hladině 0,05 testovanou hodnotu 42, nebo 48?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nezamítl ani jednu: obě leží uvnitř 95% intervalu (41,46; 50,54), takže jejich *p*-hodnoty jsou větší než 0,05.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Tři cesty k témuž rozhodnutí" data-start="1593.46"}
+
+## Snímek 22: Tři cesty k témuž rozhodnutí {#nadpis-snimek-22 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-22.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 22: Tři cesty k témuž rozhodnutí. Test: oblast nezamítnutí kolem μ0 = 50: 45,46 až 54,54; leží v ní m = 46? Interval kolem m = 46: 41,46 až 50,54; leží v něm μ0 = 50? Obojí porovnává |m − μ0| = 4 s mezní chybou 4,54; třetí cesta: p-hodnota &gt; 0,05"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 26:33]{.prez-cas-snimku}
+
+- Proč interval a test vedou ke stejnému rozhodnutí? *Obě cesty porovnávají tutéž vzdálenost: o kolik se výběrový průměr liší od testované hodnoty, a kolik je mezní chyba, tedy kvantil krát odhad směrodatné chyby.*
+
+- **Test se dívá z testované hodnoty.** Kolem μ~0~ = 50 vymezí oblast nezamítnutí, tedy rozmezí výběrových průměrů, které by při platnosti nulové hypotézy nebyly neobvyklé: 50 ± 2,064 × 2,2, od 45,46 do 54,54 bodu. Padne-li průměr mimo ni, zamítáme. Je to jen jiný zápis kritického oboru z minulé kapitoly.
+
+- **Interval se dívá z výběrového průměru.** Kolem *m* = 46 vymezí stejně širokou oblast, od 41,46 do 50,54. Leží-li testovaná hodnota mimo ni, zamítáme. Obrázek ukazuje zrcadlový obraz: průměr je od testované hodnoty vzdálen 4 body, méně než mezní chyba 4,54 bodu. *Proto průměr leží v oblasti nezamítnutí kolem 50 a zároveň 50 leží v intervalu kolem průměru.*
+
+- Třetí cestou je *p*-hodnota: ta je větší než 0,05 právě tehdy, když statistika neleží v kritickém oboru. Všechny tři cesty vedou ke stejnému rozhodnutí, pokud test a interval vycházejí ze stejné statistiky, rozdělení a předpokladů. Pro jednostranné testy platí totéž, jen se mění kvantil a interval; to je téma dalšího slidu.
+
+- **Otázka k zamyšlení:** *Jak by se obě oblasti změnily, kdyby výběrová směrodatná odchylka vyšla 8 místo 11?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Obě by se zúžily stejně, na 46 ± 3,30 a 50 ± 3,30. Průměr by ležel mimo oblast nezamítnutí a 50 mimo interval, takže bychom zamítli.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Jednostranný test a 90% interval" data-start="1676.38"}
+
+## Snímek 23: Jednostranný test a 90% interval {#nadpis-snimek-23 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-23.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 23: Jednostranný test a 90% interval. Test „menší“ zamítl (p = 0,041), ale 95% interval obsahuje 50: není to rozpor 95% jednostranný interval s horní mezí: 46 + t0,95 (v = 24) × 2,2 ≈ 49,76 = horní mez 90% intervalu Jednostranný test na hladině α ↔ mez oboustranného intervalu 1 − 2α (ve správném směru)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 27:56]{.prez-cas-snimku}
+
+- V řešeném *t*-testu výzkumnice testovala jednostranně a nulovou hypotézu zamítla s *p*-hodnotou 0,041, i když 95% interval (41,46; 50,54) normu 50 obsahuje. *Není to rozpor:* 95% interval má konečnou dolní i horní mez, je to oboustranný interval spolehlivosti, a odpovídá oboustrannému testu, ne jednostrannému. Oboustranný test rozděluje α = 0,05 do dvou chvostů, jednostranný ji celou umístí do jednoho. Protože oboustranný interval nechává v každém chvostu α/2, říká se mu v literatuře také centrální interval.
+
+- Jednostrannému testu s alternativou „menší“ odpovídá **95% jednostranný interval spolehlivosti s horní mezí**. Má jedinou konečnou mez, horní: 46 + *t*~0,95\ (*v*\ =\ 24)~ × 2,2 = 46 + 1,711 × 2,2 ≈ 49,76; zapisujeme jej (−∞; 49,76\]. Kvantil má úroveň 0,95, protože celé α leží v jednom chvostu. S daty jsou slučitelné průměry nejvýše 49,76 bodu; norma 50 leží nad touto mezí, tedy mimo interval, a test ji proto zamítá. Alternativě „větší“ by obdobně odpovídal jednostranný interval spolehlivosti s dolní mezí.
+
+- Tatáž hodnota 49,76 je horní mezí **90% oboustranného intervalu (42,24; 49,76)**: ten nechává 5 % v každém chvostu, takže jeho horní mez je přesně horní mezí 95% jednostranného intervalu. *Obecně jednostrannému testu na hladině α odpovídá jednostranný interval se spolehlivostí 1 − α a stejnou mez má oboustranný interval se spolehlivostí 1 − 2α.* Pozor na směr: pro alternativu „větší“ rozhoduje dolní mez.
+
+- Proč ve zprávách uvádíme spíše 90% oboustranný interval než jednostranný? Jednostranný interval (−∞; 49,76\] říká jen, že průměr je nejvýše 49,76; neříká, jak daleko pod normou může průměr ještě ležet. 90% interval odpovídá na obě otázky: horní mez rozhoduje test a dolní mez 42,24 ukazuje, že s daty je slučitelný i průměr téměř o 8 bodů pod normou. Tento vztah využijeme u testu ekvivalence.
+
+- **Otázka k zamyšlení:** *Která mez kterého intervalu by rozhodovala jednostranný test „větší“ na hladině 0,01?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Dolní mez 98% oboustranného intervalu, protože 1 − 2 × 0,01 = 0,98; test zamítá, leží-li testovaná hodnota pod touto mezí.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Test ekvivalence" data-start="1784.95"}
+
+## Snímek 24: Test ekvivalence {#nadpis-snimek-24 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-24.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 24: Test ekvivalence."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 29:45]{.prez-cas-snimku}
+
+- Pátá část odpovídá na novou otázku: jak doložit, že se průměr od normy liší jen zanedbatelně? Uvidíme, že k tomu nejdřív musíme předem určit, jaký rozdíl je pro danou otázku zanedbatelný, a pak obrátit role hypotéz.
+
+:::::
+
+::::
+
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Online verze testu: kde začíná důležitý rozdíl" data-start="1798.25"}
+
+## Snímek 25: Online verze testu: kde začíná důležitý rozdíl {#nadpis-snimek-25 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-25.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 25: Online verze testu: kde začíná důležitý rozdíl. Platí normy (průměr 50) i pro online verzi? Nezamítnutí ≠ shoda, zamítnutí ≠ důležitý rozdíl Nejmenší věcně důležitý rozdíl Δ → hranice ekvivalence μ0 ± Δ Pod 40 bodů: 15,9 % → posun o 3 body: 24,2 % / 9,7 % Δ = 3, pásmo 47–53, zvoleno před analýzou"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 29:58]{.prez-cas-snimku}
+
+- Vydavatel testu pozornosti chystá online verzi. Chce dál používat normy papírové verze s průměrem 50 bodů a potřebuje vědět, zda studenti v online verzi dosahují v průměru **přibližně stejného skóre**. Malý posun ho netrápí, velký by normy znehodnotil.
+
+- Obvyklý test tu nestačí. *Nezamítnutí nulové hypotézy μ = 50 neznamená, že průměr je 50:* může jít jen o malý výběr se širokým intervalem. A zamítnutí neznamená, že rozdíl je důležitý: ve velkém výběru se jako statisticky významný ukáže i rozdíl několika desetin bodu. Otázka „je rozdíl dost malý?“ potřebuje vlastní postup.
+
+- Nejdřív musíme říct, co znamená „dost malý“. **Nejmenší věcně důležitý rozdíl** je velikost rozdílu, od které je výsledek pro danou otázku důležitý. Kolem referenční hodnoty μ~0~ tak vzniknou **hranice ekvivalence** μ~0~ − Δ a μ~0~ + Δ, kde Δ je předem zvolená kladná hranice v bodech škály; hodnoty mezi nimi tvoří **pásmo ekvivalence**.
+
+- *Δ není parametr populace, ale rozhodnutí o tom, na čem v dané otázce záleží;* musí vycházet z toho, k čemu se výsledek použije. Lakens a kolegové uvádějí jako zdůvodnění například nejmenší postřehnutelný rozdíl, důsledky a náklady nebo dřívější studie; obecné konvence typu „malý účinek“ považují za nejslabší.
+
+- Vydavatel vychází ze zamýšleného použití: kdo dosáhne méně než 40 bodů, tomu se doporučí další diagnostika. Za normálního modelu se směrodatnou odchylkou 10 je pod 40 při průměru 50 bodů 15,9 % lidí. Posun průměru o 3 body dolů by podíl zvýšil na 24,2 %, posun nahoru snížil na 9,7 %. Vydavatel předem rozhodl, že takovou změnu ještě unese, a stanovil **Δ = 3 body, pásmo 47 až 53 bodů**. *Podstatné je, že volbu zdůvodní a učiní před analýzou, nezávisle na výsledku.* Hranice nemusejí být souměrné.
+
+- **Otázka k zamyšlení:** *Kdyby vydavateli vadil hlavně posun dolů, protože zvyšuje počet doporučení, jak by mohl hranice upravit?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Mohl by zvolit nesouměrné hranice: dolní hranici blíž k 50 než horní, například pásmo 48,5 až 53, a tuto volbu předem zdůvodnit.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Obrácené hypotézy testu ekvivalence" data-start="1903.46"}
+
+## Snímek 26: Obrácené hypotézy testu ekvivalence {#nadpis-snimek-26 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-26.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 26: Obrácené hypotézy testu ekvivalence. H0: μ ≤ μ0 − Δ nebo μ ≥ μ0 + Δ · H1: μ0 − Δ &lt; μ &lt; μ0 + Δ Online verze: H0: μ ≤ 47 nebo μ ≥ 53; H1: 47 &lt; μ &lt; 53 Zamítnutí → průměr v pásmu; nezamítnutí → ekvivalence nedoložena (ne „rozdíl je důležitý“)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 31:43]{.prez-cas-snimku}
+
+- V obvyklém testu nulová hypotéza nejčastěji tvrdí, že rozdíl je nulový, a doufáme, že ji data zpochybní. *V testu ekvivalence je to naopak: nulová hypotéza tvrdí, že rozdíl je alespoň tak velký jako hranice ekvivalence, alternativní hypotéza, že leží uvnitř pásma.*
+
+- Obecně *H*~0~: μ ≤ μ~0~ − Δ nebo μ ≥ μ~0~ + Δ; *H*~1~: μ~0~ − Δ \< μ \< μ~0~ + Δ. Pro online verzi: *H*~0~: μ ≤ 47 nebo μ ≥ 53; *H*~1~: 47 \< μ \< 53. Obrázek ukazuje, že nulová hypotéza má dvě části, pod dolní a nad horní hranicí, a alternativa je pásmo mezi nimi.
+
+- Zamítnutí této nulové hypotézy podporuje závěr, že populační průměr leží v pásmu ekvivalence: rozdíl od normy je menší než nejmenší věcně důležitý rozdíl. **Nezamítnutí neznamená, že rozdíl je důležitý;** jen že ekvivalenci data nedoložila.
+
+- **Otázka k zamyšlení:** *Proč u testu ekvivalence nemůže nulová hypotéza znít „rozdíl je přesně nulový“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Chceme podpořit tvrzení, že rozdíl je malý, a tvrzení, které chceme doložit, musí stát v alternativní hypotéze. Nulovou hypotézu test jen zamítá, nebo nezamítá; přesně nulový rozdíl by nikdy nepotvrdil.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Dva jednostranné testy a 90% interval" data-start="1980.36"}
+
+## Snímek 27: Dva jednostranné testy a 90% interval {#nadpis-snimek-27 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-27.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 27: Dva jednostranné testy a 90% interval. TOST: test vůči 47 (H1: μ &gt; 47) a test vůči 53 (H1: μ &lt; 53), každý na hladině 0,05 Ekvivalence doložena, jen když zamítnou oba Celý test na hladině 0,05: μ nemůže být zároveň pod 47 i nad 53 Dolní mez 90% intervalu ≥ 47 a horní mez ≤ 53 ⇔ oba testy zamítají Celý 90% interval uvnitř pásma (dotyk stačí) → ekvivalence doložena Dva intervaly, dvě funkce: 95 % test rozdílu od 50, 90 % test ekvivalence"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 33:00]{.prez-cas-snimku}
+
+- Nulová hypotéza má dvě části a zamítnout musíme obě. Nejjednodušší postup tvoří **dva jednostranné testy** (anglicky *two one-sided tests*, zkratka **TOST**): test vůči dolní hranici, *H*~0~: μ ≤ 47 proti *H*~1~: μ \> 47, a test vůči horní hranici, *H*~0~: μ ≥ 53 proti *H*~1~: μ \< 53. Každý je obyčejný jednostranný *t*-test na hladině 0,05. **O ekvivalenci rozhodneme, jen pokud zamítnou oba.**
+
+- Proč celý test zůstává na hladině 0,05, i když provádíme dva testy? Populační průměr nemůže ležet současně pod 47 i nad 53. Platí-li nulová hypotéza, platí nejvýše jedna z jejích částí a chybně ji může zamítnout jen jeden test. Pravděpodobnost, že chybně dojdeme k ekvivalenci, proto nepřesáhne 0,05.
+
+- Výsledek obou testů přečteme z jediného intervalu. Ve čtvrté části jsme viděli, že jednostrannému testu na hladině 0,05 odpovídá mez 90% oboustranného intervalu ve správném směru. Test vůči dolní hranici zamítá, když dolní mez 90% intervalu leží nad 47 nebo přesně na 47; test vůči horní hranici, když horní mez leží pod 53 nebo přesně na 53. *Oba testy tedy zamítají právě tehdy, když celý 90% interval leží mezi hranicemi ekvivalence, případně se některé přesně dotýká.* Rovnost posuzujeme z nezaokrouhlených hodnot.
+
+- Spolehlivost 90 % má interval proto, že se v něm skrývají dva jednostranné testy, každý na hladině 0,05; celý test ekvivalence je přitom na hladině 0,05, ne 0,10. Pro tutéž studii proto kreslíme **dva intervaly s odlišnou funkcí**: 95% interval pro test rozdílu od normy a 90% interval pro test ekvivalence.
+
+- **Otázka k zamyšlení:** *Studie má 90% interval (47,2; 52,1) a 95% interval (46,7; 52,6). Je ekvivalence doložena?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ano: rozhoduje 90% interval, který leží celý v pásmu 47 až 53. To, že 95% interval sahá pod 47, na tom nic nemění.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Čtyři kombinace a sdělení výsledků" data-start="2094.23"}
+
+## Snímek 28: Čtyři kombinace a sdělení výsledků {#nadpis-snimek-28 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-28.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 28: Čtyři kombinace a sdělení výsledků."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 34:54]{.prez-cas-snimku}
+
+- Šestá část odpovídá na otázku, co můžeme říct, když provedeme oba testy, a jak výsledky sdělit. Na devíti studiích online verze uvidíme, že se výsledky kombinují čtyřmi způsoby.
+
+:::::
+
+::::
+
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Devět studií vůči pásmu ekvivalence" data-start="2110.53"}
+
+## Snímek 29: Devět studií vůči pásmu ekvivalence {#nadpis-snimek-29 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-29.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 29: Devět studií vůči pásmu ekvivalence. Norma 50, pásmo 47–53, s = 10 Tenká: 95% interval, test rozdílu Tlustá: 90% interval, test ekvivalence B, C, G v pásmu; D, H mimo; A, E, F, I přes hranici"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 35:11]{.prez-cas-snimku}
+
+- Devět smyšlených studií online verze porovnává průměr studentů s normou 50 bodů. Všechny mají výběrovou směrodatnou odchylku 10 bodů a liší se průměrem a velikostí výběru. Vydavatel stanovil pásmo ekvivalence 47 až 53 bodů předem. Studie G, H a I jsou zrcadlovým obrazem studií B, D a E: mají průměr stejně daleko od normy, ale nad ní.
+
+- U každé studie čteme dva intervaly. *Tenká úsečka je 95% interval a slouží k testu rozdílu:* leží-li 50 striktně uvnitř, rozdíl statisticky významný není. *Tlustá úsečka je 90% interval a slouží k testu ekvivalence:* nepřesahuje-li žádnou z hranic, je ekvivalence doložena.
+
+- Všimněte si velikostí výběru: studie se 400 studenty (B, C, G) mají velmi úzké intervaly, studie s 16 a 25 studenty (F a A) velmi široké. Studie F má průměr přesně 50, a přesto její interval přesahuje pásmo na obou stranách.
+
+- **Otázka k zamyšlení:** *Které studie zamítají rozdíl od normy?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ty, jejichž tenká úsečka neprotíná tečkovanou čáru u 50: B, D, E, G, H a I. Studie A, C a F rozdíl od normy nezamítají.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Čtyři kombinace a jejich závěry" data-start="2204.21"}
+
+## Snímek 30: Čtyři kombinace a jejich závěry {#nadpis-snimek-30 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-30.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 30: Čtyři kombinace a jejich závěry. Test rozdílu | Ekvivalence | Studie | Závěr zamítá | doložena | B, G | statisticky, ale ne věcně významný rozdíl nezamítá | doložena | C | rozdíl menší než hranice zamítá | nedoložena | D, H; E, I | D, H: rozdíl větší než hranice; E, I: nerozhodnuto nezamítá | nedoložena | A, F | neprůkazné, studie příliš malá Omyl: „nezamítli jsme, tedy je to stejné“ (A: p = 0,057) Neprokázaná ekvivalence ≠ důležitý rozdíl (doložen jen u D a H)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 36:44]{.prez-cas-snimku}
+
+- **Rozdíl statisticky významný, ekvivalence doložena (B a G).** Studie se 400 studenty odhadla průměr velmi přesně. Ve studii B je průměr 48,5 o něco nižší než 50 a test rozdílu zamítá (*p*-hodnota 0,003), celý 90% interval (47,68; 49,32) však leží v pásmu: rozdíl je pro zamýšlené použití zanedbatelný. *To je situace, kdy je výsledek statisticky, ale ne věcně významný;* bez pásma ekvivalence bychom mohli z *p*-hodnoty mylně vyvodit, že online verze normy narušuje. Studie G vede ke stejnému závěru pro průměr mírně nad normou.
+
+- **Rozdíl statisticky nevýznamný, ekvivalence doložena (C).** Test rozdílu nezamítá a 90% interval (49,58; 51,22) leží v pásmu: průměr online verze je blízko normy, v pásmu, které vydavatel předem označil za přijatelné.
+
+- **Rozdíl statisticky významný, ekvivalence nedoložena (D, E, H, I).** U studie D leží celý interval pod dolní hranicí: průměr je statisticky významně nižší než norma a rozdíl je zároveň větší než přijatelná hranice; studie H ukazuje totéž pro průměr nad normou. Také ve studii E je průměr statisticky významně nižší než norma, ale její interval zasahuje do pásma i pod něj. Zahrnuje zanedbatelné rozdíly kolem 1 až 2 bodů pod normou i věcně důležité rozdíly kolem 5 bodů; o tom, zda nižší průměr vadí, data nerozhodla. U studie I platí totéž pro průměr nad normou.
+
+- **Rozdíl statisticky nevýznamný, ekvivalence nedoložena (A, F).** Malá studie A s 25 studenty je slučitelná s nulovým rozdílem i s průměrem o 7 bodů pod normou; výsledek je **neprůkazný**. Studie F má průměr přesně 50 a *p*-hodnotu 1, a přesto ekvivalenci nedokládá.
+
+- **Častý omyl:** „nezamítli jsme, tedy je to stejné.“ *Správně u A: rozdíl od normy nebyl statisticky významný (p-hodnota 0,057), ekvivalence ale také doložena nebyla, protože 90% interval (42,58; 49,42) zasahuje pod 47 bodů;* studie nerozhodla, zda se průměr od normy liší věcně důležitě.
+
+- Naopak neprokázaná ekvivalence sama neprokazuje důležitý rozdíl: A, E, F a I ekvivalenci nedoložily, ale žádný z jejich intervalů neleží celý mimo pásmo. Rozdíl větší než hranice ekvivalence podporují jen studie D a H.
+
+- **Otázka k zamyšlení:** *Jak by se mohl změnit závěr studie A, kdyby měla 400 studentů se stejným průměrem 46?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Odhad směrodatné chyby by klesl na 0,5 a 90% interval na přibližně (45,2; 46,8). Ležel by celý pod 47, takže by studie podpořila rozdíl větší než hranice ekvivalence.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Co ekvivalence vůči normě dokládá a co ne" data-start="2293.09"}
+
+## Snímek 31: Co ekvivalence vůči normě dokládá a co ne {#nadpis-snimek-31 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-31.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 31: Co ekvivalence vůči normě dokládá a co ne. Studie C: populační průměr online verze leží v pásmu 47–53 kolem normy 50 Nedokládá: • zaměnitelnost verzí (variabilita, tvar, vztah k jiným ukazatelům) • shodu individuálních výsledků (titíž lidé oběma verzemi) • stejnou reliabilitu Norma jako pevné číslo; závěr platí jen pro zvolené hranice"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 38:13]{.prez-cas-snimku}
+
+- Studie C nasvědčuje tomu, že **populační průměr online verze leží v pásmu 47 až 53 kolem normy 50**. To je užitečný, ale úzký závěr.
+
+- *Nedokládá zaměnitelnost obou verzí:* shoda průměru s normou neznamená, že online verze měří totéž; mohla by mít jinou variabilitu, jiný tvar rozdělení nebo jiný vztah k dalším ukazatelům. *Nedokládá shodu individuálních výsledků:* i při shodném průměru může jednotlivec dosáhnout v online verzi o mnoho bodů víc nebo méně než v papírové; k tomu by bylo třeba otestovat tytéž lidi oběma verzemi. *Nedokládá stejnou reliabilitu:* přesnost měření je samostatná vlastnost výsledků testu.
+
+- Referenční hodnotu 50 jsme brali jako **pevné číslo**. Pokud zastupuje odhad z normativního výběru, nese vlastní nejistotu. Jednovýběrový postup je přiměřený, jen když je tato nejistota zanedbatelná ve srovnání s nejistotou našeho odhadu; jinak porovnáváme dva odhady, jak ukáže kapitola 8.
+
+- Závěr o ekvivalenci je vždy vázán na **zvolené hranice**: se stejnými daty by studie C při hranicích ±1 bod ekvivalenci nedoložila. Tvrzení „verze jsou ekvivalentní“ bez uvedení hranic proto nemá jasný obsah. *Hranice zvolené až podle výsledku, tak aby ekvivalence vyšla, zbavují test smyslu.*
+
+- **Otázka k zamyšlení:** *Jakou studii byste navrhli, kdyby vydavatel chtěl vědět, zda stejný člověk dosáhne v online a v papírové verzi podobného skóre?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Tytéž lidi bychom otestovali oběma verzemi ve vyváženém pořadí a porovnali individuální rozdíly mezi verzemi, nejen průměr online verze s normou.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Jak výsledky sdělit" data-start="2378.45"}
+
+## Snímek 32: Jak výsledky sdělit {#nadpis-snimek-32 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-32.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 32: Jak výsledky sdělit. Studie B, ukázka podle APA 7 (M, SD, CI): „Průměrný skór v online verzi (n = 400; M = 48,5; SD = 10,0) byl statisticky významně nižší než norma 50 (t(399) = −3,00; p = 0,003; 95% CI [47,52; 49,48]). Hranice ekvivalence ±3 body byly stanoveny před analýzou podle vlivu posunu na podíl osob pod 40 body. Test ekvivalence (dva jednostranné testy) doložil, že rozdíl leží uvnitř těchto hranic (90% CI [47,68; 49,32]; t(399) = 3,00; p = 0,001 pro větší z obou p-hodnot). Rozdíl asi 1,5 bodu je pro použití norem zanedbatelný.“ Odhad a přesnost · test rozdílu · zdůvodněné hranice · test ekvivalence · věcný závěr"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:38]{.prez-cas-snimku}
+
+- Na závěr výkladu ukázka, jak výsledky sdělit. V odborné zprávě podle APA 7 se používají zkratky *M* a *SD* a interval spolehlivosti se značí CI; jde o výjimku pro reportování, výpočetní značení učebnice se nemění. *p*-hodnota se ve zprávě zapisuje zkráceně jako *p*. V české ukázce píšeme nulu před desetinnou čárkou, anglický text podle APA nulu vynechává. Protože používáme desetinnou čárku, oddělujeme statistiky i meze intervalu středníky; to je místní přizpůsobení, ne požadavek APA.
+
+- Zpráva obsahuje všechny části, které čtenář potřebuje: *odhad a jeho přesnost (95% interval), výsledek testu rozdílu, hranice ekvivalence s jejich zdůvodněním, 90% interval a výsledek testu ekvivalence a věcnou interpretaci.* Hodnota 0,001 u testu ekvivalence je větší z *p*-hodnot obou jednostranných testů; o ekvivalenci jsme rozhodli pomocí 90% intervalu.
+
+- Všimněte si, že zpráva neuvádí jen „rozdíl byl významný“: bez hranic ekvivalence by čtenář nevěděl, že významný rozdíl je pro použití norem zanedbatelný.
+
+- **Otázka k zamyšlení:** *Co by měla obsahovat zpráva o studii A, aby čtenář nevyvodil, že se výsledky online verze od norem neliší?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kromě *p*-hodnoty 0,057 a 95% intervalu také hranice ekvivalence a 90% interval (42,58; 49,42), který zasahuje pod 47. Závěr: ekvivalence nebyla doložena a výsledek je neprůkazný, protože studie je příliš malá.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Procvičování" .prez-bez-zvuku}
+
+## Snímek 33: Procvičování {#nadpis-snimek-33 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-33.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 33: Procvičování."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- Závěrečná část slouží k procvičení. Nejprve úlohy, které řešíme úvahou nebo s kalkulačkou; řešení jsou v poznámkách k jednotlivým slidům. Poté následuje práce v doprovodném excelovém sešitu.
+
+:::::
+
+::::
+
+:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Úloha 1: Interval s kalkulačkou" .prez-bez-zvuku}
+
+## Snímek 34: Úloha 1: Interval s kalkulačkou {#nadpis-snimek-34 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-34.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 34: Úloha 1: Interval s kalkulačkou. 36 dětí z programu pro nadané má v testu pracovní paměti průměr m = 106. Normy: μ = 100, σ = 15; předpokládejte, že σ = 15 platí i pro tyto děti. a) Spočítejte 95% interval spolehlivosti (z0,975 = 1,96). b) Spočítejte 99% interval (z0,995 = 2,576). c) Co z obou intervalů plyne pro oboustranný test μ = 100 na hladinách 0,05 a 0,01? d) Kolik dětí by bylo potřeba pro poloviční šířku 95% intervalu? e) Dokládá výsledek, že program paměť zlepšuje? Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- První úloha procvičuje výpočet intervalu při známé σ, vliv hladiny spolehlivosti a velikosti výběru a vztah intervalu k testu.
+
+- **a)** Směrodatná chyba je 15/√36 = 15/6 = 2,5. Mezní chyba 1,96 × 2,5 = 4,90. **95% interval (101,10; 110,90).** Věcně: s daty jsou slučitelné populační průměry asi od 101 do 111 bodů.
+
+- **b)** Mezní chyba 2,576 × 2,5 = 6,44, **99% interval (99,56; 112,44)**. *Vyšší spolehlivost stojí širší interval.*
+
+- **c)** Hodnota 100 leží mimo 95% interval, odpovídající oboustranný *z*-test na hladině 0,05 ji proto zamítá. Uvnitř 99% intervalu leží, test na hladině 0,01 ji tedy nezamítá. Pro kontrolu: *z* = 6/2,5 = 2,4, oboustranná *p*-hodnota ≈ 0,016, tedy mezi 0,01 a 0,05.
+
+- **d)** Šířka je nepřímo úměrná odmocnině z *n*; poloviční šířka vyžaduje čtyřnásobný výběr, **144 dětí**.
+
+- **e)** Ne. *Interval popisuje, kde asi leží průměr populace podobných dětí, ne proč je vyšší.* Děti byly do programu vybrány pro nadání, takže by měly vyšší skóre i bez programu; k závěru o účinku by byla potřeba srovnatelná kontrolní skupina. Výsledek navíc stojí na předpokladu σ = 15; u vybrané skupiny může být variabilita menší. Přijatelné jsou odpovědi, které jasně odliší popis skupiny od příčinného závěru.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Úloha 2: Co o intervalu platí?" .prez-bez-zvuku}
+
+## Snímek 35: Úloha 2: Co o intervalu platí? {#nadpis-snimek-35 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-35.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 35: Úloha 2: Co o intervalu platí? Studie 40 seniorů: 95% interval pro průměrnou dobu reakce je (412; 448) ms. Rozhodněte, zda výrok platí, a chybný opravte. a) „S pravděpodobností 95 % leží populační průměr mezi 412 a 448 ms.“ b) „95 % seniorů reaguje za 412 až 448 ms.“ c) „Při mnoha opakováních studie by asi 95 % takových intervalů zachytilo populační průměr.“ d) „Senioři se přihlásili v klubu aktivních seniorů; interval je úzký, takže platí pro všechny seniory.“ e) „Oboustranný test na hladině 0,05 by zamítl μ = 450 ms.“ Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Druhá úloha procvičuje význam pokrytí, rozlišení průměru a jednotlivců a rozlišení přesnosti a správnosti.
+
+- **a)** Neplatí. Výrok přisuzuje pravděpodobnost pevnému číslu μ. *Správně: interval vznikl postupem, který při opakovaných výběrech zachytí populační průměr v 95 % případů.*
+
+- **b)** Neplatí. Interval je odhadem **průměru**, ne rozmezím hodnot jednotlivců. Doby reakce jednotlivých seniorů se liší mnohem víc; rozmezí pro jednotlivce by bylo mnohem širší.
+
+- **c)** Platí, za předpokladů výpočtu (nezávislý náhodný výběr, přiměřený model). Je to správný popis dlouhodobého pokrytí postupu.
+
+- **d)** Neplatí. Úzký interval vyjadřuje malou výběrovou nejistotu, ne nepřítomnost zkreslení. *Aktivní senioři z klubu se mohou od ostatních systematicky lišit, například reagovat rychleji, a interval pak leží kolem nesprávné hodnoty pro všechny seniory.*
+
+- **e)** Platí pro odpovídající *t*-test: hodnota 450 leží mimo 95% interval, a oboustranný test na hladině 0,05 ji proto zamítá.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Úloha 3: Kdo se přeceňuje?" .prez-bez-zvuku}
+
+## Snímek 36: Úloha 3: Kdo se přeceňuje? {#nadpis-snimek-36 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-36.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 36: Úloha 3: Kdo se přeceňuje? Jedenáct studentů, jejichž výkon v testu logického uvažování patřil do nejnižší čtvrtiny, odhadlo své umístění v průměru na 68. percentilu. a) Zapište hypotézy pro otázku, zda se odhadují nad průměrem (50. percentil). Proč je tu jednostranný test obhajitelný a kdy musí být zvolen? b) Námitka: „Kdo je u dna, nemůže se moc podcenit, jen přecenit; proto průměrný odhad vychází vysoko.“ Proč nevysvětluje velikost přecenění? c) Výpočet provedete v sešitu na listu U1_Kruger_Dunning. Howell (2013), s. 222, úlohy 7.6, 7.7 a 7.9; studie Krugera a Dunninga (1999). Česká adaptace. Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Třetí úloha procvičuje volbu směru testu a kritické posouzení alternativního vysvětlení.
+
+- **a)** μ je populační průměr odhadovaného percentilu u studentů s nejslabším výkonem. *H*~1~: μ \> 50, *H*~0~: μ ≤ 50. Jednostranný test je obhajitelný, protože výzkumná otázka je směrová: zajímá nás, zda se nejslabší přeceňují, a průměrný odhad pod 50 by tuto hypotézu nepodpořil v žádném zajímavém smyslu. *Směr musí být zvolen před pohledem na data; volba podle toho, kam průměr padl, by zdvojnásobila skutečnou pravděpodobnost chyby I. druhu.* Přijatelná je i volba oboustranného testu, pokud student uvede, že je opatrnější a že výsledek se tu nezmění.
+
+- **b)** Studenti skutečně patří pod 25. percentil. Omezený prostor dolů jen brání velkým chybám směrem dolů; kdyby se odhadovali bez systematické chyby, jen s náhodnými nepřesnostmi, průměrný odhad by byl o něco vyšší než jejich skutečné umístění, ale zůstal by v dolní části škály. *Průměr 68 leží nad průměrem všech studentů, tedy přes 40 percentilových bodů nad jejich skutečným umístěním, což omezený prostor dolů vysvětlit nemůže.* Data tedy ukazují systematické přecenění. Přijatelné jsou odpovědi, které rozliší omezení chyb dolů od posunu celého rozdělení odhadů nahoru.
+
+- **c)** Na listu U1_Kruger_Dunning vyjde *t* ≈ 4,64 s 10 stupni volnosti, *p*-hodnota \< 0,001 a 95% interval (59,31; 76,50).
+
+- Zdroj: Howell (2013), s. 222, úlohy 7.6, 7.7 a 7.9. Howell uvádí hodnoty s „téměř stejným“ průměrem a směrodatnou odchylkou jako ve studii Krugera a Dunninga (1999); úloha je převzata s úpravou formulací.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Úloha 4: Rozhodnutí z intervalů bez výpočtu" .prez-bez-zvuku}
+
+## Snímek 37: Úloha 4: Rozhodnutí z intervalů bez výpočtu {#nadpis-snimek-37 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-37.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 37: Úloha 4: Rozhodnutí z intervalů bez výpočtu. Tři studie škály spokojenosti (norma 50; každá n = 25, s = 10): Studie | m | 95% interval | 90% interval P | 53,0 | (48,87; 57,13) | (49,58; 56,42) Q | 54,0 | (49,87; 58,13) | (50,58; 57,42) R | 55,5 | (51,37; 59,63) | (52,08; 58,92) a) Oboustranný test vůči 50 (α = 0,05) pro P, Q, R. b) Studie P: zamítne oboustranný test μ0 = 48, 50, 57? c) Předem zvolený test „větší“ (H1: μ &gt; 50) pro P, Q, R. d) Přesná dolní mez 95% intervalu vyjde přesně 50,000: výsledek oboustranného testu? Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Čtvrtá úloha procvičuje čtení výsledku testu z intervalu, včetně jednostranného testu a hraničního případu.
+
+- **a)** Rozhoduje 95% interval: P obsahuje 50 → nezamítá (*p*-hodnota 0,147); Q obsahuje 50 → nezamítá (0,057); R neobsahuje 50 → zamítá (0,011).
+
+- **b)** 48 leží pod dolní mezí 48,87 → zamítá; 50 uvnitř → nezamítá; 57 uvnitř (57 \< 57,13) → nezamítá. *Vnitřek intervalu je množina hodnot, které oboustranný test nezamítá.*
+
+- **c)** Pro jednostranný test „větší“ na hladině 0,05 rozhoduje **dolní mez 90% intervalu**: P má 49,58 \< 50 → nezamítá (*p*-hodnota 0,073); Q má 50,58 \> 50 → zamítá (0,028); R 52,08 → zamítá (0,006). *Studie Q ukazuje, že jednostranný test může zamítnout, i když 95% interval normu obsahuje; není to rozpor.*
+
+- **d)** Na mezi je *p*-hodnota přesně 0,05 a podle pravidla *p* ≤ α zamítáme. V praxi rozhodujeme z nezaokrouhlených hodnot; mez vytištěná jako 50,00 může skrývat hodnotu na kterékoli straně hranice.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Úloha 5: Hranice ekvivalence pro tabletovou verzi" .prez-bez-zvuku}
+
+## Snímek 38: Úloha 5: Hranice ekvivalence pro tabletovou verzi {#nadpis-snimek-38 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-38.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 38: Úloha 5: Hranice ekvivalence pro tabletovou verzi. Poradna chce u tabletové verze testu čtenářského porozumění používat normy papírové verze (průměr 100, SD 15). Dítěti pod 85 body se doporučí další vyšetření. a) Posun průměru o 5 bodů dolů zvýší podíl dětí pod 85 z 15,9 % na 25,2 %, posun nahoru jej sníží na 9,1 %. Jak by z toho poradna mohla odvodit Δ? b) Posuďte zdůvodnění: (1) „Δ = 3 body, protože 0,2 SD je podle konvence malý účinek.“ (2) „Δ zvolíme po pilotáži tak, aby ekvivalence vyšla.“ (3) „Δ = 5, protože větší změnu podílu doporučení neuneseme.“ c) Proč musí být hranice stanoveny před analýzou? Vlastní úloha pro tuto výuku; navazuje na list U4_tablet_ekvivalence Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Pátá úloha procvičuje zdůvodnění hranic ekvivalence zamýšleným použitím.
+
+- **a)** Poradna posoudí, jakou změnu podílu doporučených dětí ještě unese: doporučení k dalšímu vyšetření není konečná diagnóza, ale zbytečná vyšetření stojí čas a zatěžují rodiny, a naopak méně doporučení znamená přehlédnuté děti. *Největší přijatelný posun průměru je Δ.* Za normálního modelu se *SD* 15 jde o podíly 15,9 % při průměru 100, 25,2 % při 95 a 9,1 % při 105 (plochy pod 85 bodů).
+
+- **b)** **(1)** je nejslabší zdůvodnění: obecná konvence velikosti účinku nevychází z použití testu; samo o sobě nestačí. **(2)** je nepřípustné: hranice zvolené podle dat zbavují test smyslu a chybovost 0,05 pak neplatí. **(3)** je přiměřené, protože vychází z důsledků pro zamýšlené použití; jiná poradna by mohla rozumně zvolit i jinou hodnotu, pokud ji takto zdůvodní.
+
+- **c)** Hranice jsou součástí hypotézy. Kdybychom je volili po výpočtu, mohli bychom je vždy nastavit tak, aby ekvivalence vyšla (nebo nevyšla). *Předem stanovená hranice zaručuje, že závěr vychází z dat, ne z volby přizpůsobené výsledku.* Přijatelné jsou i odpovědi o tom, že hranice mají vyjadřovat věcný požadavek, ne vlastnost konkrétních dat.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-39 .prez-snimek data-snimek="39" data-titulek="Úloha 6: Čtyři kombinace" .prez-bez-zvuku}
+
+## Snímek 39: Úloha 6: Čtyři kombinace {#nadpis-snimek-39 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-39.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 39: Úloha 6: Čtyři kombinace. Čtyři studie tabletové verze (norma 100, pásmo 95–105, ve všech s = 15): Studie | n | m | 95% interval | 90% interval W | 400 | 101 | (99,53; 102,47) | (99,76; 102,24) X | 400 | 103 | (101,53; 104,47) | (101,76; 104,24) Y | 20 | 98 | (90,98; 105,02) | (92,20; 103,80) Z | 100 | 92 | (89,02; 94,98) | (89,51; 94,49) a) Výsledek testu rozdílu od 100 a testu ekvivalence u každé studie (α = 0,05). b) Zařaďte do čtyř kombinací a zformulujte závěr. c) Opravte: „Studie Y: p = 0,558, tablet tedy dává stejné výsledky jako papír.“ Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Šestá úloha procvičuje odlišení testu rozdílu od testu ekvivalence a formulaci závěru.
+
+- **W:** 95% interval obsahuje 100 → rozdíl nezamítá (*p*-hodnota 0,183); 90% interval leží v pásmu 95–105 → ekvivalence doložena. *Rozdíl je menší než hranice ekvivalence.*
+
+- **X:** 95% interval neobsahuje 100 → zamítá (*p*-hodnota \< 0,001); 90% interval (101,76; 104,24) leží v pásmu → ekvivalence doložena. *Rozdíl je statisticky, ale ne věcně významný:* průměr v tabletové verzi je asi o 3 body vyšší, ale to je méně než přijatelných 5 bodů.
+
+- **Y:** 95% interval obsahuje 100 → nezamítá (*p*-hodnota 0,558); 90% interval přesahuje dolní hranici 95 → ekvivalence nedoložena. *Výsledek je neprůkazný:* studie s 20 dětmi je slučitelná se zanedbatelným rozdílem i s průměrem o více než 5 bodů pod normou.
+
+- **Z:** 95% interval neobsahuje 100 → zamítá; celý 90% interval leží pod 95 → ekvivalence nedoložena a data podporují rozdíl od normy větší než hranice. *Tabletová verze by normy narušila.*
+
+- **c)** Opravený výrok: „Studie Y nezjistila statisticky významný rozdíl od normy (*p* = 0,558), ekvivalence ale doložena nebyla: 90% interval (92,20; 103,80) zasahuje pod dolní hranici 95 bodů. Studie je příliš malá, aby rozhodla, zda se tabletová verze od normy liší věcně důležitě.“ I při doložené ekvivalenci by navíc šlo jen o průměr vůči normě, ne o shodu výsledků jednotlivých dětí v obou verzích.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-40 .prez-snimek data-snimek="40" data-titulek="Práce v Excelu: doprovodný sešit" .prez-bez-zvuku}
+
+## Snímek 40: Práce v Excelu: doprovodný sešit {#nadpis-snimek-40 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_07/snimek-40.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 40: Práce v Excelu: doprovodný sešit. kapitola_07_interval_t_test_a_ekvivalence_cviceni.xlsx U1_Kruger_Dunning: odhady 11 nejslabších studentů, jednostranný t-test, 95% a 90% interval U2_SAT_bez_textu: odpovídání bez přečtení textu ze souhrnů U3_lez_skala: škála lži u dětí ve stresu, soulad intervalů s testem U4_tablet_ekvivalence: test rozdílu a test ekvivalence pro 60 a 15 dětí Howell (2013), s. 222–223, úlohy 7.6–7.7 a 7.13–7.15. Česká adaptace; U4 vlastní modelová data. Procvičení v Excelu · přibližně 18 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Početní úlohy jsou v doprovodném sešitu **kapitola_07_interval_t_test_a_ekvivalence_cviceni.xlsx**. Sešit obsahuje úplná zadání, vstupní údaje, potřebné vztahy i řešení, takže jej lze použít i samostatně.
+
+- List **U1_Kruger_Dunning** z jedenácti odhadů vlastního percentilu spočítá průměr a výběrovou směrodatnou odchylku, provede jednostranný *t*-test vůči 50 a sestrojí 95% i 90% interval. List **U2_SAT_bez_textu** ze souhrnů otestuje, zda studenti, kteří nečetli texty, odpovídali lépe než při tipování, a ptá se, co výsledek říká o testu.
+
+- List **U3_lez_skala** provede jednostranný test ze souhrnů a porovná rozhodnutí s 95% a 90% intervalem; výsledek je neprůkazný. List **U4_tablet_ekvivalence** na modelových datech 60 dětí provede test rozdílu od normy s 95% intervalem a test ekvivalence pomocí 90% intervalu a totéž zopakuje pro prvních 15 dětí; výsledky se liší, ačkoli průměry jsou podobné.
+
+- *Každý list má žlutou pracovní oblast se stejnými kroky jako řešení; řešení je rozepsané po krocích základními operacemi: součty, průměry, odchylky a jejich čtverce, dělení a odmocniny.* Funkce T.INV a T.DIST slouží tam, kde kvantil nebo plochu *t*-rozdělení nelze spočítat ručně; funkce PRŮMĚR, SMODCH.VÝBĚR.S, T.DIST.RT, T.DIST.2T a CONFIDENCE.T slouží ke kontrole. Pod zadáním je blok „Potřebné vztahy“ s obecnými rovnicemi. Ke všem listům jsou k dispozici i pomocné grafy v samostatném PDF.
+:::
+
+:::::
+
+::::
+
+:::
+
+```{=html}
+<script src="../assets/prezentace/prehravac.js" defer></script>
+```

@@ -359,6 +359,13 @@ z 2026-11-02 patří k předchozí verzi scénáře a nová syntéza neproběhla
 a kontroly jsou v [autorské historii](../../quarto/README.md#prezentace-kapitoly-06). Soulad tohoto doplnění
 s prezentací zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
 
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 6: Výběrové rozdělení a testování hypotéz](../../quarto/prezentace_06.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+38 snímků, z toho 1–31 se zvukovým výkladem a 32–38 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí.
+
 ### Doprovodný formát pro AI tutora
 
 Od 2026-11-02 je tato kapitola zahrnuta do [exportu podkladů AI tutora](../PROVOZ.md#export-ai-tutora).

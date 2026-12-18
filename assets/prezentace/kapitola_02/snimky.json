@@ -1,0 +1,401 @@
+{
+    "zdroj":  "presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni.pptx",
+    "sha256":  "ccd096b64fb964d68a558b8a9b83e18ebeeae74c58f54170aecef8e74199d04f",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Četnosti, rozdělení dat a jejich zobrazení",
+                       "text":  [
+                                    "Kapitola 2"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Četnosti, podíly a jejich základ",
+                                    "2. Součty a kumulativní četnosti",
+                                    "3. Intervalové třídění a grafy četností",
+                                    "4. Tvar rozdělení a čtení grafů",
+                                    "5. Četnosti a grafy v Excelu",
+                                    "6. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Četnosti, podíly a jejich základ",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Absolutní četnost",
+                       "text":  [
+                                    "Počet případů s danou hodnotou nebo v dané kategorii",
+                                    "𝑓 2 = 2, 𝑛 = 6",
+                                    "j = číslo kategorie, n = počet zahrnutých případů; zvýrazněna kategorie „trochu“",
+                                    "Účastník | Spánek (h) | Vybavená slova | Odpočatost",
+                                    "P01 | 6 | 5 | trochu",
+                                    "P02 | 8 | 9 | zcela",
+                                    "P03 | 7 | 8 | dost",
+                                    "P04 | 5 | 6 | trochu",
+                                    "P05 | neuvedeno | 7 | dost",
+                                    "P06 | 7 | 0 | vůbec",
+                                    "Odpočatost | Absolutní četnost",
+                                    "Vůbec | 1",
+                                    "Trochu | 2",
+                                    "Dost | 2",
+                                    "Zcela | 1",
+                                    "Celkem | 6"
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Relativní četnost a procenta",
+                       "text":  [
+                                    "𝑝 𝑗 = 𝑓 𝑗 𝑛",
+                                    "Stejných šest odpovědí na odpočatost",
+                                    "Odpočatost | Absolutní | Relativní | Procenta",
+                                    "Vůbec | 1 | 0,167 | 16,7 %",
+                                    "Trochu | 2 | 0,333 | 33,3 %",
+                                    "Dost | 2 | 0,333 | 33,3 %",
+                                    "Zcela | 1 | 0,167 | 16,7 %",
+                                    "Celkem | 6 | 1,000 | 100,0 %",
+                                    "𝑝 2 = 2 6 ≈ 0,333 = 33,3 %"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Porovnání různě velkých skupin",
+                       "text":  [
+                                    "8 z 20 = 0,400 = 40,0 %",
+                                    "15 z 50 = 0,300 = 30,0 %",
+                                    "Podíl = četnost / počet zahrnutých případů"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Chybějící údaj mění základ procent",
+                       "text":  [
+                                    "6 účastníků: 5 platných údajů o spánku, 1 chybějící",
+                                    "Alespoň 7 hodin mají zaznamenáno 3 účastníci (P02, P03, P06)",
+                                    "Ze všech účastníků: 3 / 6 = 0,500 = 50,0 %",
+                                    "Z platných údajů: 3 / 5 = 0,600 = 60,0 %"
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Součty a kumulativní četnosti",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Součet četností jako kontrola",
+                       "text":  [
+                                    "n = 6 případů, k = 4 kategorie",
+                                    "𝑗=1 𝑘 𝑓 𝑗 = 𝑛",
+                                    "𝑗=1 4 𝑓 𝑗 = 𝑓 1 + 𝑓 2 + 𝑓 3 + 𝑓 4 = 1 + 2 + 2 + 1 = 6",
+                                    "Sečteme četnosti od první kategorie po poslední.",
+                                    "Každý případ musí patřit právě do jedné ze zahrnutých kategorií."
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Kumulativní četnosti",
+                       "text":  [
+                                    "𝑓 kum,𝑗 = 𝑓 1 + ⋯ + 𝑓 𝑗",
+                                    "𝑝 kum,𝑗 = 𝑓 kum,𝑗 𝑛",
+                                    "Odpočatost | Absolutní \u000bčetnost | Kumulativní\rčetnost | Kumulativní\rpodíl | Kumulativní\rprocenta",
+                                    "Vůbec | 1 | 1 | 0,167 | 16,7 %",
+                                    "Trochu | 2 | 3 | 0,500 | 50,0 %",
+                                    "Dost | 2 | 5 | 0,833 | 83,3 %",
+                                    "Zcela | 1 | 6 | 1,000 | 100,0 %",
+                                    "𝑓 kum,2 = 1 + 2 = 3; 𝑝 kum,2 = 3 6 = 0,500 = 50,0 %",
+                                    "Poslední hodnoty: n, 1 a 100 %. Kumulativní sloupec nesčítáme."
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Intervalové třídění a grafy četností",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Intervalové třídění spánku",
+                       "text":  [
+                                    "Více než 6 až 7 hodin včetně",
+                                    "6,0",
+                                    "6,2",
+                                    "6,8",
+                                    "7,0",
+                                    "6,0 patří do předchozího intervalu",
+                                    "6,2; 6,8 a 7,0 patří sem",
+                                    "Šířka = 7 − 6 = 1 hodina",
+                                    "Krajní hodnoty nesmějí vypadnout. Cvičná data mají nejmenší údaj 4,0, proto jejich první interval je více než 3,5 až 4,5 h včetně."
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Sloupcový a výsečový graf",
+                       "text":  [
+                                    "Sloupce usnadňují porovnání kategorií. Výseče vyžadují části jednoho celku.",
+                                    "Příklad z kapitoly: 36 studentů, jediný hlavní způsob přípravy"
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Jednotlivé hodnoty: tečky, stonek a list",
+                       "text":  [
+                                    "Jedna tečka nebo jeden list = jeden údaj. Stonek a list potřebuje jednoznačný klíč.",
+                                    "Příklad z kapitoly: 36 účastníků",
+                                    "Tečkový graf",
+                                    "Stonek a list",
+                                    "Stonek",
+                                    "Listy",
+                                    "0",
+                                    "1",
+                                    "0 2 3 4 4 5 5 5 5 6 6 6 6 6 7 7 7 7 7 7 8 8 8 8 8 8 9 9 9 9",
+                                    "0 0 0 1 1 2",
+                                    "Klíč: 1 | 2 = 12 slov",
+                                    "Stonek = desítky, list = jednotky."
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Příliš mnoho listů v řádku: dělení stonků",
+                       "text":  [
+                                    "Stonek zopakujeme a listy rozdělíme do menších skupin. Osm časů dokončení úlohy (s): 12, 14, 14, 18, 21, 23, 27, 31",
+                                    "Základní zápis",
+                                    "Stonek | Listy",
+                                    "1 | 2 4 4 8",
+                                    "2 | 1 3 7",
+                                    "3 | 1",
+                                    "Po pěticích",
+                                    "Stonek | Listy | Jednotky v řádku",
+                                    "1 | 2 4 4 | 0–4",
+                                    "1 | 8 | 5–9",
+                                    "2 | 1 3 | 0–4",
+                                    "2 | 7 | 5–9",
+                                    "3 | 1 | 0–4",
+                                    "3 |  | 5–9",
+                                    "Po dvojicích",
+                                    "Stonek | Listy | Jednotky v řádku",
+                                    "1 |  | 0–1",
+                                    "1 | 2 | 2–3",
+                                    "1 | 4 4 | 4–5",
+                                    "1 |  | 6–7",
+                                    "1 | 8 | 8–9",
+                                    "2 | 1 | 0–1",
+                                    "2 | 3 | 2–3",
+                                    "2 |  | 4–5",
+                                    "2 | 7 | 6–7",
+                                    "2 |  | 8–9",
+                                    "3 | 1 | 0–1",
+                                    "3 |  | 2–3",
+                                    "3 |  | 4–5",
+                                    "3 |  | 6–7",
+                                    "3 |  | 8–9",
+                                    "Klíč: 1 | 2 = 12 sekund",
+                                    "Pravý sloupec jen vysvětluje řádky, není proměnná. Prázdné řádky ponecháváme kvůli pravidelnému členění."
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Histogram",
+                       "text":  [
+                                    "Číselná osa a navazující intervaly Při stejné šířce může výška vyjadřovat četnost.",
+                                    "Příklad z kapitoly: 33 platných údajů, 3 chybějící; horní mez intervalu patří dovnitř"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Šířka intervalů a obraz dat",
+                       "text":  [
+                                    "Stejné údaje, jiné seskupení Úzké intervaly ukazují detail, široké jej slučují.",
+                                    "Stejných 33 platných údajů o spánku; horní mez patří dovnitř"
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Poloha mezí a obraz dat",
+                       "text":  [
+                                    "Stejná šířka 1 h, jen posunuté meze: jiné seskupení týchž údajů Přesvědčivý rys zůstává patrný při více přiměřených nastaveních.",
+                                    "Stejných 33 platných údajů o spánku; horní mez patří dovnitř"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Kumulativní graf jednotlivých hodnot",
+                       "text":  [
+                                    "„Nejvýše daný počet slov“ Graf neklesá. Velikost skoku odpovídá četnosti hodnoty.",
+                                    "Příklad z kapitoly: 36 výsledků paměťové úlohy"
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Kumulativní graf intervalů",
+                       "text":  [
+                                    "Body leží na horních mezích intervalů. Zahrnují i mez: „nejvýše tolik hodin“.",
+                                    "Příklad z kapitoly: 33 platných údajů o spánku"
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Polygon četností",
+                       "text":  [
+                                    "Body leží nad středy intervalů. Stejné intervaly a měřítko umožňují porovnání.",
+                                    "Příklad z kapitoly: stejné četnosti jako v histogramu"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Tvar rozdělení a čtení grafů",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Tvar rozdělení",
+                       "text":  [
+                                    "Soustředění, šíře, souměrnost, chvosty a vrcholy Směr zešikmení určuje delší chvost.",
+                                    "Záměrně sestavené schematické příklady z kapitoly"
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Odlehlá pozorování",
+                       "text":  [
+                                    "Neobvyklý údaj vyžaduje kontrolu kontextu.",
+                                    "Prověříme původní záznam a podmínky měření.",
+                                    "Prokazatelnou chybu opravíme, pokud je to možné.",
+                                    "Samotná vzdálenost od ostatních nestačí k vyřazení."
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Efekt podlahy a stropu",
+                       "text":  [
+                                    "Nástroj může nedostatečně rozlišovat na krajích stupnice.",
+                                    "Samotné hromadění u minima či maxima nestačí: lišili by se tito lidé v citlivějším testu?"
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Zešikmení bez efektu podlahy či stropu",
+                       "text":  [
+                                    "Nesouměrné může být samo měřené chování.",
+                                    "Hranici určuje povaha proměnné Záchvaty paniky za poslední měsíc Většina lidí 0, několik lidí více Nula nic nezakrývá: méně mít nelze",
+                                    "Bez hromadění na krajní hodnotě Doba dokončení úlohy Delší pravý chvost: někteří se zaseknou Stopky rozliší i nejrychlejší řešitele",
+                                    "Vodítko: hromadí se mnoho lidí přímo na hranici nástroje a odlišil by je citlivější nástroj?",
+                                    "Nulový skór: žádné uvedené příznaky. Při měření míry klidu může jít o efekt podlahy."
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Zavádějící grafické porovnání",
+                       "text":  [
+                                    "Stejné hodnoty 30 a 32, jiný dojem",
+                                    "Rozdíl je vždy 2 odpovědi. Vpravo jsou viditelné délky sloupců 3 a 5."
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Četnosti a grafy v Excelu",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Četnosti v Excelu",
+                       "text":  [
+                                    "POČET: počet číselných údajů =POČET(Data!E2:E37) → 36",
+                                    "COUNTIFS: počet případů splňujících podmínky =COUNTIFS(Data!$E$2:$E$37;A5) → 4, 10, 14, 8",
+                                    "SUMA: součet četností jako kontrola =SUMA(C5:C8) → 36, stejně jako POČET",
+                                    "Podíl a kumulace; procentní formát podíl nenásobí =C5/$C$2 → 0,111 (11,1 %) =SUMA($C$5:C5) → 4, 14, 28, 36"
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Intervaly a histogram v Excelu",
+                       "text":  [
+                                    "List Histogram: dolní meze A5:A10, horní meze B5:B10 =POČET(Data!B2:B37) → 33 platných údajů",
+                                    "COUNTIFS se dvěma podmínkami: více než dolní, nejvýše horní mez =COUNTIFS(Data!$B$2:$B$37;\"\u003e\"\u0026A5;Data!$B$2:$B$37;\"\u003c=\"\u0026B5)",
+                                    "Po zkopírování do D10: 3, 5, 8, 10, 5, 2 =D5/$C$2 → 0,091",
+                                    "Histogram: skupinový sloupcový graf z C4:D10 Formát datové řady → šířka mezery 0 %"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Cvičná studie: 72 účastníků",
+                       "text":  [
+                                    "Samostatný soubor, odlišný od příkladů z výkladu",
+                                    "Údaje před podmínkou popisují složení skupin, ne účinek hluku",
+                                    "Před úlohou: spánek, odpočatost a genderová identita Při učení: ticho, nebo hluk Výsledek: počet správně vybavených slov z 12",
+                                    "Jeden řádek = jeden účastník. Prázdná buňka = chybějící údaj; 0 slov je platný výsledek."
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_02_cetnosti_a_rozdeleni_cviceni.xlsx",
+                                    "List | Úloha",
+                                    "U1_podminka | Četnosti, podíly a procenta podmínek; kontrola součtem",
+                                    "U2_gender | Genderová identita: chybějící údaje a dva základy procent",
+                                    "U3_spanek | Intervalové třídění spánku podle podmínky a histogram",
+                                    "U4_slova | Počet slov podle podmínky: relativní četnosti a polygony",
+                                    "U5_odpocatost | Odpočatost podle podmínky a kumulativní četnosti",
+                                    "Žluté buňky: vlastní výpočet krok za krokem; list Prehled popisuje data. Řešení je vpravo na stejném listu ve stejných krocích; kontroly až na konci."
+                                ]
+                   }
+               ]
+}

@@ -160,3 +160,10 @@ a [manifestem](../../presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_
 Rozsah kapitoly se nemění; postup a kontroly jsou v
 [autorské historii](../../quarto/README.md#prezentace-02-2026-12-17). Soulad tohoto doplnění s prezentací
 zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
+
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 2: Četnosti, rozdělení dat a jejich zobrazení](../../quarto/prezentace_02.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+33 snímků, z toho 1–30 se zvukovým výkladem a 31–33 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí.

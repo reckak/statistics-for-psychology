@@ -1,0 +1,466 @@
+{
+    "zdroj":  "presentations/kapitola_04/kapitola_04_normalni_rozdeleni.pptx",
+    "sha256":  "19aa0e9fbc6fec251baff144faee8d093cf04ce6bb42e8afc466daeb2920d875",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Normální rozdělení a standardní skóry",
+                       "text":  [
+                                    "Kapitola 4"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Kde leží výsledek: z-skór",
+                                    "2. Normální rozdělení jako model",
+                                    "3. Od hodnoty k podílu a zpět",
+                                    "4. Standardní skóry v psychologii",
+                                    "5. Je normální model přiměřený?",
+                                    "6. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Kde leží výsledek: z-skór",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Výsledek posuzujeme vůči skupině",
+                       "text":  [
+                                    "60 bodů: vysoký, nebo nízký výsledek?",
+                                    "Hrubý skór: výsledek před převodem, například počet správných odpovědí",
+                                    "Referenční skupina: skupina, vůči níž výsledek posuzujeme; u testů normativní soubor",
+                                    "Ve skupině s průměrem 50 je 60 bodů nad průměrem, ve skupině s průměrem 70 pod ním",
+                                    "Stejná odchylka znamená něco jiného při malé a velké variabilitě"
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "z-skór: vzdálenost v jednotkách směrodatné odchylky",
+                       "text":  [
+                                    "𝑧 𝑖 = 𝑥 𝑖 − 𝑚 𝑠",
+                                    "Test A: (60 − 50) / 10 = 1",
+                                    "Test B: (42 − 30) / 6 = 2",
+                                    "Znaménko udává směr, velikost vzdálenost; z nemá jednotku",
+                                    "Zpět: xi = m + s × zi",
+                                    "Ilustrační testy A a B"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Standardizace nemění tvar rozdělení",
+                       "text":  [
+                                    "Standardizace: lineární převod na zvolený průměr a směrodatnou odchylku",
+                                    "z-skóry souboru mají průměr 0 a směrodatnou odchylku 1",
+                                    "Zachová pořadí, poměry rozdílů i tvar",
+                                    "Šikmé rozdělení zůstane šikmé",
+                                    "z-skór sám neurčuje percentilové pořadí",
+                                    "Doby 4, 5, 5, 6 a 10 minut z kapitoly 3"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Normální rozdělení jako model",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Normální rozdělení je model, ne data",
+                       "text":  [
+                                    "Matematický model spojité veličiny: jeden vrchol, souměrnost",
+                                    "Průměr, medián a modus se shodují",
+                                    "Čím dál od průměru, tím vzácnější hodnoty; chvosty pokračují neomezeně",
+                                    "Skór 0–100 nemůže být přesně normální, střed může model dobře přibližovat",
+                                    "„Normální“ = název tvaru, ne zdraví ani žádoucnost"
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Dva parametry: N(μ, σ)",
+                       "text":  [
+                                    "μ: modelový průměr, poloha středu",
+                                    "σ: modelová směrodatná odchylka, šířka",
+                                    "m a s počítáme z dat; mohou μ a σ odhadovat",
+                                    "N(50, 10)",
+                                    "Druhý údaj je zde směrodatná odchylka; jinde často rozptyl: N(50, 100)"
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Podíl výsledků je plocha, ne výška křivky",
+                       "text":  [
+                                    "Histogram s plochou: výška = podíl / šířka",
+                                    "30 % v intervalu 10 bodů: výška 0,03 na bod",
+                                    "Výška křivky = hustota, není to podíl",
+                                    "Podíl = plocha pod křivkou nad intervalem; celková plocha 1",
+                                    "Normované normální rozdělení N(0, 1): z = (x − μ) / σ"
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Jedna přesná hodnota a zaokrouhlený výsledek",
+                       "text":  [
+                                    "Bod má nulovou šířku, ve spojitém modelu tedy nulovou plochu",
+                                    "Zaznamenaných 50 bodů ≈ interval 49,5 až 50,5: v N(50, 10) asi 4,0 %",
+                                    "V modelu je „méně než 60“ totéž co „nejvýše 60“",
+                                    "V datech se mohou lišit o počet výsledků přesně 60",
+                                    "Počet správných odpovědí je diskrétní; model ho jen přibližuje"
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Orientační pravidlo 68–95–99,7",
+                       "text":  [
+                                    "Interval z-skórů | V modelu N(50, 10) | Podíl uvnitř | V každém chvostu",
+                                    "−1 až 1 | 40 až 60 bodů | 68,3 % | 15,9 %",
+                                    "−2 až 2 | 30 až 70 bodů | 95,4 % | 2,3 %",
+                                    "−3 až 3 | 20 až 80 bodů | 99,7 % | 0,1 %",
+                                    "Přesnějších prostředních 95 % leží mezi z = −1,96 a 1,96",
+                                    "Platí jen pro normální model, ne pro libovolná data se známým m a s"
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Od hodnoty k podílu a zpět",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Distribuční funkce kumuluje plochu zleva",
+                       "text":  [
+                                    "Distribuční funkce: podíl hodnot nejvýše po zvolenou hranici",
+                                    "Modelový protějšek kumulativní relativní četnosti",
+                                    "Nahoře plocha, dole výška: obojí 0,841 pro 60 bodů",
+                                    "Excel: =NORM.S.DIST(1;PRAVDA) → 0,841",
+                                    "PRAVDA = plocha; NEPRAVDA = výška křivky (hustota)"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Pod hranicí, nad ní a mezi dvěma mezemi",
+                       "text":  [
+                                    "Nejvýše 60: 0,841",
+                                    "Nad 60: 1 − 0,841 = 0,159",
+                                    "Mezi 60 a 70: 0,977 − 0,841 = 0,136",
+                                    "Nejprve načrtněte hledanou oblast",
+                                    "Kontrola souměrností: nad z = 1 je totéž co pod z = −1"
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Od podílu zpět k hranici: modelový percentil",
+                       "text":  [
+                                    "Který skór odděluje dolních 90 %?",
+                                    "=NORM.S.INV(0,9) → z ≈ 1,282",
+                                    "𝑥 = μ + σ𝑧",
+                                    "x = 50 + 10 × 1,282 ≈ 62,82 bodu",
+                                    "Přímo: =NORM.INV(0,9;50;10); podíl zadáváme 0,9, ne 90",
+                                    "Zápis zp: podíl p vlevo, např. z0,9 ≈ 1,282"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Prostředních 95 % a horních 5 % jsou různé úlohy",
+                       "text":  [
+                                    "Prostředních 95 %: do chvostů 2,5 % + 2,5 %",
+                                    "Meze pro p = 0,025 a 0,975: 30,40 a 69,60 bodu",
+                                    "Horních 5 %: jediná hranice, p = 0,95",
+                                    "Hranice 66,45 bodu",
+                                    "Interval jednotlivých výsledků, ne diagnostický práh"
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Hodnoty z, které je užitečné znát zpaměti",
+                       "text":  [
+                                    "z | Zápis kvantilu | Podíl pod −z\u000b(= nad +z) | Podíl mezi\u000b−z a +z | Typické použití",
+                                    "0,674 | z0,75 | 25 % | 50 % | Horní čtvrtina (3. kvartil); meze prostředních 50 %",
+                                    "1 | z0,841 ≈ 1 | 15,9 % | 68,3 % | Jedna směrodatná odchylka od průměru",
+                                    "1,645 | z0,95 | 5 % | 90 % | Horních 5 % (95. percentil); meze prostředních 90 %",
+                                    "1,960 | z0,975 | 2,5 % | 95 % | Meze prostředních 95 %",
+                                    "2 | z0,977 ≈ 2 | 2,3 % | 95,4 % | Dvě směrodatné odchylky od průměru",
+                                    "2,326 | z0,99 | 1 % | 98 % | Horní 1 % (99. percentil); meze prostředních 98 %",
+                                    "2,576 | z0,995 | 0,5 % | 99 % | Meze prostředních 99 %",
+                                    "3 | z0,9987 ≈ 3 | 0,13 % | 99,73 % | Tři směrodatné odchylky od průměru",
+                                    "3,291 | z0,9995 | 0,05 % | 99,9 % | Meze prostředních 99,9 %",
+                                    "Stejné z platí pro jeden chvost i pro oba · dolní meze se záporným znaménkem"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Standardní skóry v psychologii",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Stejná poloha, různá čísla: standardní skóry",
+                       "text":  [
+                                    "Nový skór = nový průměr + nová SD × z",
+                                    "Škála | Průměr | SD | z = 1,5",
+                                    "z-skór | 0 | 1 | 1,5",
+                                    "T-skór | 50 | 10 | 65",
+                                    "IQ-skór | 100 | 15 | 122,5",
+                                    "subtest 10/3 | 10 | 3 | 14,5",
+                                    "Normalitu předpokládá jen odhad pořadí z normální křivky"
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Steny a staniny: pásma místo jemné škály",
+                       "text":  [
+                                    "Sten 1–10, stanin 1–9",
+                                    "Pomocná hodnota 5,5 + 2z (sten), 5 + 2z (stanin)",
+                                    "z = 1,2: 7,9 → sten 8; 7,4 → stanin 7",
+                                    "Krajní pásma slučují vše za mezemi",
+                                    "Pásma nejsou stejně početná; přesný skór z pásma nezjistíme"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Standardizace není normalizace",
+                       "text":  [
+                                    "Normalizace: pořadí → normální kvantil (NORM.S.INV)",
+                                    "Zachová pořadí, změní rozestupy i tvar",
+                                    "Standardizace tvar zachová",
+                                    "Normálně vypadající normalizované skóry nedokazují normalitu hrubých skórů",
+                                    "Patnáct dob řešení úlohy v sekundách"
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Je normální model přiměřený?",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Začínáme významem měření a histogramem",
+                       "text":  [
+                                    "Která proměnná, skupina a otázka?",
+                                    "Meze škály, strop, chyby, směs skupin?",
+                                    "Histogram s několika šířkami intervalů",
+                                    "Křivku porovnáváme s histogramem hustoty",
+                                    "Pro odhad vysokých skórů potřebujeme věrný pravý chvost"
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Normální Q–Q graf: data proti kvantilům modelu",
+                       "text":  [
+                                    "Vodorovně: teoretický kvantil N(0, 1)",
+                                    "Svisle: seřazená pozorovaná hodnota",
+                                    "Přímka m + s × z: modelová srovnávací hodnota",
+                                    "Přibližně přímka = data slučitelná s modelem",
+                                    "Není to důkaz normality; malý soubor říká málo o chvostech",
+                                    "Dvanáct skórů pozornosti (body)"
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Jak vzniká bod Q–Q grafu",
+                       "text":  [
+                                    "Seřadit hodnoty, pořadí i = 1 až n",
+                                    "𝑝 = 𝑖 − 0,5 𝑛",
+                                    "z = NORM.S.INV(p); přímka m + s z",
+                                    "První bod: (−1,73; 35)",
+                                    "Bodový graf XY: řada bodů a řada přímky"
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Normální model: body kolísají kolem přímky",
+                       "text":  [
+                                    "Jen tento soubor je z normálního modelu · Drobné odchylky na krajích jsou běžné",
+                                    "Simulovaná data, 200 hodnot; křivka a přímka podle průměru a směrodatné odchylky souboru · šikmost 0,16, exces −0,41"
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Zešikmení doprava: oblouk a vysoký pravý konec",
+                       "text":  [
+                                    "Body nad přímkou: model hodnotu podhodnocuje · 99. percentil: model 78,5, data 92,5",
+                                    "Simulovaná data, 200 hodnot; křivka a přímka podle průměru a směrodatné odchylky souboru · šikmost 2,01, exces 7,10"
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Zešikmení doleva: opačný oblouk pod stropem",
+                       "text":  [
+                                    "Strop 70 bodů, dlouhý levý chvost · 99. percentil modelu 84,7: nad stropem, nedosažitelný",
+                                    "Simulovaná data, 200 hodnot; křivka a přímka podle průměru a směrodatné odchylky souboru · šikmost −2,05, exces 4,67"
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Těžší chvosty: leptokurtické rozdělení",
+                       "text":  [
+                                    "Souměrné, ale vzdálené hodnoty jsou častější · Levý konec pod přímkou, pravý nad ní",
+                                    "Simulovaná data, 200 hodnot; křivka a přímka podle průměru a směrodatné odchylky souboru · šikmost 0,01, exces 3,23"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Lehčí chvosty: platykurtické rozdělení",
+                       "text":  [
+                                    "Rovnoměrně 30 až 70, vzdálené hodnoty chybějí · Levý konec nad přímkou, exces záporný",
+                                    "Simulovaná data, 200 hodnot; křivka a přímka podle průměru a směrodatné odchylky souboru · šikmost 0,03, exces −1,06"
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Směs dvou skupin: dva vrcholy a zlom uprostřed",
+                       "text":  [
+                                    "Jeden model čeká hodnoty uprostřed, kde nejsou · Věcně odlišné skupiny popíšeme zvlášť",
+                                    "Simulovaná data, 200 hodnot; křivka a přímka podle průměru a směrodatné odchylky souboru · šikmost −0,04, exces −1,55"
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Přiměřenost modelu je závěr s omezeními",
+                       "text":  [
+                                    "Spojíme význam měření, histogram a Q–Q graf",
+                                    "Uvedeme účel, pro který model přijímáme, a omezení",
+                                    "Větší soubor ukáže tvar přesněji, ale nenormalizuje data",
+                                    "Grafy neověřují reprezentativnost, měření ani nezávislost",
+                                    "Nevyhovuje-li model: empirické kvantily, případně skupiny zvlášť"
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Úloha 1: Je 950 zákazníků rozumný výsledek?",
+                       "text":  [
+                                    "Mnoho posuzovatelů počítalo zákazníky, kteří ráno vešli do obchodního domu. Počty mají přibližně normální rozdělení s průměrem 975 a směrodatnou odchylkou 15.",
+                                    "Vedoucí projektu napočítal jen 950 zákazníků. Je to rozumný výsledek, pokud počítal svědomitě? Zdůvodněte bez Excelu.",
+                                    "Howell (2013), s. 79, úlohy 3.3 a 3.5. Česká adaptace.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Úloha 2: Kdy se dva podíly rovnají?",
+                       "text":  [
+                                    "Čtenářské skóry žáků 4. třídy mají rozdělení N(25, 5), žáků 9. třídy N(30, 10).",
+                                    "Podíl A: kolik procent čtvrťáků má lepší výsledek než průměrný deváťák? Podíl B: kolik procent deváťáků má horší výsledek než průměrný čtvrťák?",
+                                    "Za jakých podmínek by se podíly A a B rovnaly?",
+                                    "Howell (2013), s. 79–80, úlohy 3.6 a 3.7. Česká adaptace.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Úloha 3: Vymyslel si student výsledek?",
+                       "text":  [
+                                    "Studenti pozorovali vždy 100 aut a zaznamenali, kolik lidí bylo připoutaných. Průměr třídy je 44, směrodatná odchylka 7; předpokládejte normální rozdělení.",
+                                    "Student, který celý rok téměř nepracoval, odevzdal 62. Máme důvod podezírat, že si číslo vymyslel? Co z výpočtu plyne a co ne?",
+                                    "Howell (2013), s. 80, úloha 3.10. Česká adaptace s doplňující otázkou.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Úloha 4: Převod škály a zešikmený test",
+                       "text":  [
+                                    "Test jazykových obtíží počítá správně utvořené jazykové konstrukce. Má průměr 48 a směrodatnou odchylku 7. Autorka chce skóry převést na škálu s průměrem 80 a směrodatnou odchylkou 10.",
+                                    "a) Jak převod provést? Jaký nový skór dostane dítě se 34 body?",
+                                    "b) Skutečné rozdělení je silně zešikmené, protože většina dětí obtíže nemá. Jak najít hranici dolních 10 %?",
+                                    "Howell (2013), s. 80, úlohy 3.11 a 3.12. Česká adaptace s doplněným příkladem.",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Úloha 5: Proč T-skóry ve vzorku nemají přesně 50 a 10?",
+                       "text":  [
+                                    "Dotazník problémového chování vykazuje T-skóry, které mají mít průměr 50 a směrodatnou odchylku 10.",
+                                    "Ve vzorku dětí, které jsme vyšetřili, vyšel průměr T-skórů 53,4 a směrodatná odchylka 11,2. Čím to může být? Je to chyba výpočtu?",
+                                    "Howell (2013), s. 80, úloha 3.19. Česká adaptace, čísla vzorku doplněna.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  40,
+                       "soubor":  "snimek-40.png",
+                       "titulek":  "Úloha 6: Zešikmené platy a normální model",
+                       "text":  [
+                                    "Roční platy profesorů psychologie se 7–11 lety praxe mají rozdělení výrazně zešikmené doprava: většina platů je blízko sebe, několik je mnohem vyšších.",
+                                    "Co by se stalo, kdybychom s nimi zacházeli, jako by měly normální rozdělení? Jak by vypadal jejich Q–Q graf? Čím mohou být vysoké hodnoty způsobeny?",
+                                    "Howell (2013), s. 81, úloha 3.24. Česká adaptace bez logaritmické transformace.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  41,
+                       "soubor":  "snimek-41.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_04_normalni_rozdeleni_cviceni.xlsx",
+                                    "U1_z_skor: šestnáct hodnot, z-skóry po krocích; U8_QQ: Q–Q graf týchž dat",
+                                    "U2_podily, U3_hranice: počty zákazníků N(975, 15)",
+                                    "U4_dve_skupiny, U5_diagnostika, U6_referencni: další modely",
+                                    "U7_T_skory: T-skóry, IQ, subtestová škála, steny a staniny",
+                                    "Howell (2013), s. 79–81, úlohy 3.1–3.4, 3.6–3.8, 3.13–3.16, 3.18 a 3.20–3.21. Česká adaptace.",
+                                    "Procvičení v Excelu · přibližně 20 minut"
+                                ]
+                   }
+               ]
+}

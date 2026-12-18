@@ -9,6 +9,48 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-s-vykladem-1-9-2026-12-18"></a>
+
+## 2026-12-18 – Prezentace s výkladem: stránky kapitol 1–9
+
+Část „Prezentace s výkladem“ má nově stránky kapitol 1–9 (`quarto/prezentace_01.qmd`–`09.qmd`)
+podle nahrávek schválených téhož dne. Autor nejprve schválil vzor kapitoly 1; jeho volby dokládá
+[upřesnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-upresneni-2026-12-18).
+
+| Kapitola | Snímků | Se zvukem | Procvičování | Vynechané pokyny pro výuku |
+|---|---|---|---|---|
+| 1 | 45 | 1–33 | 34–45 | 11 |
+| 2 | 33 | 1–30 | 31–33 | 0 |
+| 3 | 45 | 1–36 | 37–45 | 9 |
+| 4 | 41 | 1–33 | 34–41 | 1 |
+| 5 | 43 | 1–35 | 36–43 | 1 |
+| 6 | 38 | 1–31 | 32–38 | 2 |
+| 7 | 40 | 1–32 | 33–40 | 1 |
+| 8 | 39 | 1–31 | 32–39 | 1 |
+| 9 | 38 | 1–30 | 31–38 | 7 |
+
+- **Generátor:** pozná i pokyny pro výuku bez kurzivy a odrážky „Doporučený postup:“. Sbalené
+  řešení dostávají jen snímky „Úloha N“ a „Práce v Excelu“; popis cvičné studie (2/32) zůstává
+  vidět. Stránky včetně kapitoly 10 nabízejí ke stažení i grafy k řešení a sešit výkladu.
+- **Podrobné poznámky:** v DOCX kapitol 1, 3 a 4 je přeformulováno devět vět určených vyučujícímu
+  (snímky 1/35, 1/37, 3/38 a 4/35–4/38). Snímky nemají zvuk, scénářů se úprava netýká. Otisk DOCX
+  v manifestech těchto kapitol proto popisuje verzi před úpravou.
+- **Nahrávky:** devět MP3 (269,7 MB) je se souhlasem autora ve vydání `prezentace-audio`. Velikost
+  a SHA-256 všech deseti souborů ve vydání souhlasí s manifesty; soubor kapitoly 10 se nezměnil.
+- **Kontrolní skripty:** `check-prehravac.cjs` bez `--kapitola` kontroluje všechny stránky této
+  části (tak běží i v CI) a ověřuje soubory ke stažení.
+
+**Kontroly:** celá kniha se vykreslila bez varování; `check-html.cjs` (47 stránek, 350 řešení),
+`check-table-layout.cjs` a `check-doc-maps.cjs` bez chyb. `check-prehravac.cjs` prošel u kapitol
+1–10 v Chromiu i WebKitu s místními nahrávkami i s nahrávkami z vydání: přehrávání, přepínání
+snímků, skoky, klávesnice, celá obrazovka, řešení a šířka 375 px. Všech 362 snímků bylo
+prohlédnuto v přehledových listech. V prohlížeči bylo ručně ověřeno přehrávání kapitoly 1
+a snímky 2/32, 2/33 a 9/38.
+
+**Omezení:** neověřeno v Safari ani na iPhonu (WebKit pro Windows je nenahrazuje). Upravené DOCX
+nebyly otevřeny ve Wordu, ověřena je platnost XML a převod přes Pandoc. Řešení kapitol 5, 6, 7 a 9
+(5/40, 5/42, 6/35, 6/37, 7/36 a 9/38) dál místy píší o „studentech“ ve třetí osobě.
+
 <a id="oprava-jmen-2026-12-18"></a>
 
 ## 2026-12-18 – Oprava jmen a slova „trénink“ po poslechu kapitol 7–9

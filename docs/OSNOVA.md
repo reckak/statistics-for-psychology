@@ -130,8 +130,9 @@ se schvalují samostatně ([plán](kapitoly/plan-pokracovani.md#plan-aplikace)).
 jedna stránka na kapitolu se snímky prezentace, podrobnými poznámkami a zvukovým výkladem
 synchronizovaným se snímky; závěrečné procvičování prezentace je bez zvuku a s řešeními
 ve sbalených blocích. Stránky nezavádějí nové pojmy a nejsou samostatným procvičením ve smyslu
-této mapy. Pilotem je [kapitola 10](../quarto/prezentace_10.qmd)
-([karta](kapitoly/10-korelace.md#prezentace-10)); další kapitoly vznikají jen na vyžádání.
+této mapy. Pilotem byla [kapitola 10](../quarto/prezentace_10.qmd)
+([karta](kapitoly/10-korelace.md#prezentace-10)), od 2026-12-18 mají stránku i kapitoly 1–9 (odkazy
+v jejich kartách); další kapitoly vznikají jen na vyžádání.
 Čísla v této mapě
 jsou autorské orientační údaje; studentské křížové odkazy nadále používají
 stabilní identifikátory Quarta.
