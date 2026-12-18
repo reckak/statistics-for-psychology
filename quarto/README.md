@@ -21,6 +21,31 @@ s vypnutými animacemi; po vypršení prvek posune do zobrazení bez plynulého 
 snímky vykreslení a snímek jednou zopakuje s limitem 60 s (s varováním ve výpisu). Výsledky ostatních
 tvrzení kontroly se nemění. Práce proběhla ve větvi `codex/infrastructure`.
 
+<a id="zkouska-vyslovnosti-2026-12-18"></a>
+
+## 2026-12-18 – Jeden seznam pro poslechovou zkoušku výslovnosti
+
+Podle [upřesnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18)
+nahrazují soubory `01`–`04` v `presentations/kontrolni_scenare/` (1 606 řádků)
+jeden soubor `vyslovnost.txt` s 211 položkami a 2 691 znaky. Rejstřík je nově
+poslechová stránka s přehráváním položek, hodnocením a výpisem chyb. Přibyl
+skript pro časy položek; příkazy uvádí
+[provozní návod](../docs/PROVOZ.md#zkouska-vyslovnosti).
+
+**Kontroly:** všech 211 položek je ve scénářích právě v zapsané podobě, bez
+opakování a ve stejném pořadí v TXT i na stránce. Překlep i vynechaná položka
+s nulovou mezerou se ohlásí. Skript pro časy ověřen na umělé nahrávce se známými
+hranicemi: časování slov souhlasí přesně, podle pauz do 0,06 s kromě ticha před
+první položkou; chybějící či přebývající slovo a jiný počet úseků skončí chybou.
+Stránka otevřená ze souboru v Chromiu: přehrání, klávesy, filtry, uložení po
+obnovení, výpis chyb, šířka 375 px a stav bez nahrávky.
+
+**Omezení:** syntéza ani poslech neproběhly, skutečné časování ze služby nebylo
+vyzkoušeno. Nové přepisy dy, ty, ny bez nulové mezery skript sám nepozná.
+Scénáře kolísají ve tvaru „celé/celých“ po číslech končících na 2–4, například
+2/7 „padesát čtyři celé pět“ a 7/22 „padesát čtyři celých pět čtyři“; zatím
+neměněno, sjednocení čeká na rozhodnutí autora.
+
 <a id="revize-scenaru-01-09-2026-12-18"></a>
 
 ## 2026-12-18 – Revize výkladu k prezentacím 1–9

@@ -160,9 +160,10 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
   vyslovované číslo snímku neobsahuje. Nálezy posuď v kontextu. Kontrola
   čísel a značek sama nenahrazuje kontrolu výslovnostních přepisů.
 - Použij hlas a nastavení zadané uživatelem. Aktuálně dohodnutá volba
-  pro pokračování dosavadních nahrávek je Creative Claw, hlas Adam,
-  model `speech/heygen-voice-1`, veřejné `voice_id`
-  `32bb79c6f93241b7b956c219aa9bcf75`, čeština a rychlost jedna.
+  ([upřesnění R53](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18))
+  je Creative Claw, model `speech/elevenlabs-v4`, hlas Adam – Velvety and
+  Conversational, veřejné `voice_id` `uYFJyGaibp4N2VwYQshk`, `language_code` `cs`,
+  časování slov (`timestamps`) a `apply_saved_pronunciations: false`.
   Jiný výslovný požadavek má přednost. Dostupnost, limity a podporované
   parametry vždy ověř v aktuálním rozhraní; neposílej nastavení jiného modelu.
 - Využij dříve určené přepisy a autorovy připomínky k danému hlasu.
@@ -171,6 +172,11 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
   přepisů ani dokončení zadaného převodu. Krátké zvukové ukázky
   a placené porovnávání hlasů či modelů vytvářej jen na výslovnou žádost;
   nevyžaduj je automaticky jako podmínku další práce.
+- Pro poslechovou zkoušku výslovnosti používej jeden krátký seznam výrazů
+  ze scénářů, ve kterém každá položka zkouší jiný jev: od slova zpravidla
+  jeden tvar, další jen při odlišné výslovnosti, a u čísel několik příkladů
+  na typ. Výraz, který zní samostatně chybně, ověř před změnou scénářů ve větě.
+  Seznam a příkazy popisuje [provozní návod](PROVOZ.md#zkouska-vyslovnosti).
 - Zkontroluj dostupnost služby a případné omezení kredity, pokud je lze
   zjistit. Cenu ani zůstatek neodhaduj ze staré nahrávky. Respektuj zadaný
   rozpočet a pravidla nástroje; při blokaci ji vysvětli a neopakuj stejné

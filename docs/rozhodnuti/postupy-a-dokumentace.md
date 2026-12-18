@@ -644,6 +644,27 @@ původní pravidlo R53 o spojovnících. Aktuální zápis a příklady udržuje
 *Doplnění evidence 2026-12-17:* oznámení snímků a zápis desetinných čísel
 částečně nahrazuje [R97](#r97-scenare-bez-oznameni).
 
+<a id="r53-upresneni-2026-12-18"></a>
+
+### Upřesnění 2026-12-18 — Hlas a krátký seznam pro poslechovou zkoušku
+
+Pro poslechovou zkoušku autor zvolil ElevenLabs v4 Adam, hlas nahrávek
+kapitol 8–10, a schválil jeho zápis jako dohodnuté volby místo hlasu
+`speech/heygen-voice-1` Adam. Stávající nahrávky se nemění.
+
+Čtyři kontrolní soubory s 1 606 řádky nahrazuje jeden seznam s 211 položkami
+bez opakování, z toho 35 číselných. Chyby autor označuje na poslechové stránce.
+Schválena je jedna placená syntéza tohoto seznamu; další jen po dotazu.
+
+**Důvod:** výsledek zkoušky platí jen pro daný model a hlas; opakované tvary
+a úplný výčet čísel prodlužují poslech bez nové informace.
+
+**Doklad:** autor vybral hlas a poslechovou stránku z nabízených možností,
+k rozsahu uvedl: „není potřeba testovat úplně všechny číselné výrazy, pouze
+několik příkladů na určitý typ čísel“, a schválil plán s úplným seznamem.
+Aktuální pravidlo udržuje
+[TEXT2SPEECH.md](../TEXT2SPEECH.md#příprava-před-placenou-syntézou).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace

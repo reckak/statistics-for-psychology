@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poslechový test výslovnosti</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#172840;background:#fff;max-width:1180px;margin:1.5em auto;padding:0 16px}
+h1{font-size:1.5em;margin:0 0 .3em}
+p{margin:.3em 0;max-width:75ch}
+header{position:sticky;top:0;background:#fff;padding:.7em 0;border-bottom:2px solid #066;z-index:1}
+.ovladani{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
+button,select,input{font:inherit;color:inherit;padding:.35em .6em;border:1px solid #8a9aa8;border-radius:5px;background:#fff}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1a73c7;outline-offset:1px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.45em .5em;border-bottom:1px solid #ccd5dd;vertical-align:top}
+td.c{text-align:right;color:#516473}
+td.z{font-weight:600;min-width:11em;overflow-wrap:anywhere}
+tr.ted{background:#fff1c9}
+.ano[aria-pressed=true]{background:#d5efdc;border-color:#1c7a3c}
+.ne[aria-pressed=true]{background:#fbd9d5;border-color:#b3261e}
+.hodnoceni{white-space:nowrap}
+td input{width:100%;min-width:9em;box-sizing:border-box}
+summary{cursor:pointer}
+small,#stav{color:#516473}
+textarea{width:100%;height:8em;font:inherit;box-sizing:border-box}
+@media(max-width:700px){header{position:static}thead{display:none}tr{display:flex;flex-wrap:wrap;gap:.2em .5em;padding:.5em 0;border-bottom:1px solid #ccd5dd}td{border:0;padding:.1em}td.p,td.m{flex-basis:100%}}
+</style>
+</head>
+<body>
+<h1>Poslechový test výslovnosti · kapitoly 1–9</h1>
+<p>Prostřední tečka zviditelňuje nulovou mezeru. Místa výskytu mají tvar kapitola/snímek. Do syntézy patří soubor <code>vyslovnost.txt</code>.</p>
+<p><small>Klávesy: <b>R</b> přehrát položku, <b>šipky</b> předchozí a další, <b>1</b> dobře, <b>2</b> špatně (a pokračovat další), <b>mezerník</b> souvislé přehrávání a pauza. Hodnocení se ukládá v tomto prohlížeči.</small></p>
+<header>
+<div class="ovladani">
+<button id="hrat">Přehrát vše od vybrané</button>
+<select id="skupina" aria-label="Skupina"><option value="-1">Všechny skupiny</option></select>
+<select id="filtr" aria-label="Hodnocení"><option value="vse">Všechna hodnocení</option><option value="0">Neposouzené</option><option value="2">Chybné</option><option value="1">Správné</option></select>
+<input id="hledat" type="search" placeholder="Hledat výraz nebo 9/19" aria-label="Hledat výraz nebo snímek">
+<button id="kopirovat">Kopírovat chybné</button>
+</div>
+<div id="stav" role="status"></div>
+</header>
+<textarea id="vypis" hidden readonly aria-label="Seznam chybných výrazů"></textarea>
+<table>
+<thead><tr><th>Řádek</th><th>Poslech</th><th>Zápis</th><th>Hodnocení</th><th>Poznámka</th><th>Snímky a věta</th></tr></thead>
+<tbody id="radky"></tbody>
+</table>
+<audio id="zvuk" preload="auto"></audio>
+<script>
+const DATA = /*DATA*/null;
+const el = id => document.getElementById(id);
+const ZWSP = String.fromCharCode(0x200b), KLIC = 'vyslovnost-hodnoceni';
+const ukaz = s => s.replaceAll(ZWSP, '·');
+const cisty = s => s.toLowerCase().replaceAll(ZWSP, '').replace(/[\s·]/g, '');
+const audio = el('zvuk');
+let hodnoceni = {}, vybrana = 0, konec = null, souvisle = false, zvukJe = false, zprava = '';
+try { hodnoceni = JSON.parse(localStorage.getItem(KLIC)) || {}; } catch { }
+// Hodnocení patří k výrazu, ne k číslu řádku, aby přežilo úpravu seznamu.
+const zaznam = i => hodnoceni[DATA.radky[i][0]] || { s: 0, p: '' };
+function uloz(i, zmena) {
+  hodnoceni[DATA.radky[i][0]] = { ...zaznam(i), ...zmena };
+  try { localStorage.setItem(KLIC, JSON.stringify(hodnoceni)); zprava = ''; }
+  catch { zprava = 'Prohlížeč hodnocení neuložil; před zavřením zkopírujte chybné.'; }
+}
+
+const prvek = (tag, text, trida) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (trida) e.className = trida; return e; };
+const radky = DATA.radky.map(([vyraz, skupina, pocet, mista, veta], i) => {
+  const tr = prvek('tr'), bunka = (obsah, trida) => { const td = prvek('td', null, trida); td.append(...[].concat(obsah)); tr.append(td); };
+  const hraj = prvek('button', '▶'); hraj.setAttribute('aria-label', 'Přehrát ' + ukaz(vyraz)); hraj.onclick = () => prehraj(i);
+  const ano = prvek('button', 'dobře', 'ano'), ne = prvek('button', 'špatně', 'ne');
+  ano.onclick = () => oznac(i, 1, false); ne.onclick = () => oznac(i, 2, false);
+  const pozn = prvek('input'); pozn.value = zaznam(i).p; pozn.setAttribute('aria-label', 'Poznámka k ' + ukaz(vyraz));
+  pozn.oninput = () => { uloz(i, { p: pozn.value }); stav(); };
+  const det = prvek('details'), sum = prvek('summary', mista.split(' · ')[0] + ' ');
+  sum.append(prvek('small', '(výskytů ' + pocet + ') ' + DATA.skupiny[skupina]));
+  det.append(sum, prvek('p', ukaz(veta)), prvek('small', mista));
+  bunka(String(i + 1), 'c'); bunka(hraj); bunka(ukaz(vyraz), 'z'); bunka([ano, ' ', ne], 'hodnoceni'); bunka(pozn, 'p'); bunka(det, 'm');
+  tr.onclick = () => vyber(i);
+  el('radky').append(tr);
+  return { tr, hraj, ano, ne };
+});
+DATA.skupiny.forEach((s, i) => el('skupina').add(new Option(s, i)));
+
+const videt = i => !radky[i].tr.hidden;
+function vyber(i, posun) {
+  radky[vybrana].tr.classList.remove('ted'); vybrana = i;
+  radky[i].tr.classList.add('ted');
+  if (posun) radky[i].tr.scrollIntoView({ block: 'center' });
+}
+function soused(i, smer) { for (i += smer; i >= 0 && i < radky.length; i += smer) if (videt(i)) return i; return -1; }
+function prekresli(i) { const s = zaznam(i).s; radky[i].ano.setAttribute('aria-pressed', s === 1); radky[i].ne.setAttribute('aria-pressed', s === 2); }
+function stav() {
+  const s = radky.map((_, i) => zaznam(i).s), n = k => s.filter(x => x === k).length;
+  el('stav').textContent = `Zobrazeno ${radky.filter((_, i) => videt(i)).length} z ${radky.length} · dobře ${n(1)} · špatně ${n(2)} · zbývá ${n(0)}`
+    + (zvukJe ? '' : DATA.casy.length ? ' · nahrávka vyslovnost.mp3 není ve složce' : ' · zatím bez nahrávky') + (zprava ? ' · ' + zprava : '');
+}
+function filtruj() {
+  const g = +el('skupina').value, f = el('filtr').value, v = cisty(el('hledat').value);
+  DATA.radky.forEach(([w, j, , mista], i) => {
+    radky[i].tr.hidden = !((g < 0 || g === j) && (f === 'vse' || zaznam(i).s === +f) && (!v || cisty(w).includes(v) || mista.split(' · ').includes(v)));
+  });
+  stav();
+}
+function zastav() { audio.pause(); souvisle = false; konec = null; el('hrat').textContent = 'Přehrát vše od vybrané'; }
+function prehraj(i, dal = false) {
+  vyber(i, true);
+  if (!zvukJe) return;
+  const [a, b] = DATA.casy[i], dalsi = DATA.casy[i + 1];
+  souvisle = dal; konec = Math.min(b + 0.15, dalsi ? dalsi[0] : audio.duration);
+  el('hrat').textContent = dal ? 'Pozastavit' : 'Přehrát vše od vybrané';
+  audio.currentTime = Math.max(0, a - 0.05);
+  audio.play().catch(e => { if (e.name !== 'AbortError') { zprava = 'Přehrání se nezdařilo.'; zastav(); stav(); } });
+}
+setInterval(() => {
+  if (konec === null || audio.seeking || (!audio.ended && audio.currentTime < konec)) return;
+  const d = souvisle ? soused(vybrana, 1) : -1;
+  if (d < 0) zastav(); else prehraj(d, true);
+}, 20);
+function oznac(i, s, dal) {
+  uloz(i, { s: zaznam(i).s === s && !dal ? 0 : s }); prekresli(i);
+  const d = dal ? soused(i, 1) : -1;
+  filtruj();
+  if (d >= 0) prehraj(d);
+}
+el('hrat').onclick = () => { if (souvisle) zastav(); else { const i = videt(vybrana) ? vybrana : soused(-1, 1); if (i >= 0) prehraj(i, true); } };
+el('skupina').onchange = el('filtr').onchange = el('hledat').oninput = filtruj;
+el('kopirovat').onclick = async () => {
+  const chybne = DATA.radky.map((r, i) => [r, zaznam(i), i]).filter(x => x[1].s === 2);
+  const text = chybne.map(([r, z, i]) => `${i + 1}. ${ukaz(r[0])}${z.p ? ' – ' + z.p : ''} [${r[3]}] „${ukaz(r[4])}“`).join('\n');
+  el('vypis').value = text; el('vypis').hidden = !text;
+  if (!text) zprava = 'žádný výraz není označen jako chybný';
+  else try { await navigator.clipboard.writeText(text); zprava = 'zkopírováno: ' + chybne.length; }
+  catch { el('vypis').select(); zprava = 'seznam je v poli níže, zkopírujte ho ručně'; }
+  stav();
+};
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,select,textarea')) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' && e.target.closest('button,summary')) return;
+  if (k === ' ') el('hrat').click();
+  else if (k === 'r') prehraj(vybrana);
+  else if (k === 'arrowdown' || k === 'arrowright' || k === 'arrowup' || k === 'arrowleft') {
+    const i = soused(vybrana, k === 'arrowdown' || k === 'arrowright' ? 1 : -1); if (i >= 0) prehraj(i);
+  }
+  else if (k === '1' || k === '2') { if (videt(vybrana)) oznac(vybrana, +k, true); }
+  else return;
+  e.preventDefault();
+});
+function zvukStav(je) { zvukJe = je; el('hrat').disabled = !je; radky.forEach(r => r.hraj.disabled = !je); stav(); }
+audio.onloadedmetadata = () => zvukStav(true);
+audio.onerror = () => zvukStav(false);
+radky.forEach((_, i) => prekresli(i));
+vyber(0); filtruj(); zvukStav(false);
+if (DATA.casy.length) audio.src = DATA.zvuk;
+</script>
+</body>
+</html>
