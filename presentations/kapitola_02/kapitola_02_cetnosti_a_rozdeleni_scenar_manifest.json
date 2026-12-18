@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar.txt",
-  "script_sha256": "f8d5685dd3942f83067e0ad997c2ad736257ae675628b6b9a0628faa7b4d2bb7",
-  "synthesis_input_sha256": "b4761695d42cc64fdb6ada1fda64f9319ea51fe632c560a2b0d1e2d562b224dd",
+  "script_sha256": "3b51f6600d01b3c287c403a92488f94c23bd790fac46ba7a5c70a6bbc578d739",
+  "synthesis_input_sha256": "ed3ae555238eeb9503f29b838f45052dd85f027bfb80b75a0f406ebb8bbb3ddf",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 3879,
-  "character_count": 26437,
+  "character_count": 26447,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -86,31 +86,31 @@
       "title": "Relativní četnost a procenta",
       "marker": "[Snímek 5: Relativní četnost a procenta]",
       "start_character": 2419,
-      "end_character": 3440,
+      "end_character": 3444,
       "word_count": 141
     },
     {
       "number": 6,
       "title": "Porovnání různě velkých skupin",
       "marker": "[Snímek 6: Porovnání různě velkých skupin]",
-      "start_character": 3440,
-      "end_character": 4189,
+      "start_character": 3444,
+      "end_character": 4193,
       "word_count": 99
     },
     {
       "number": 7,
       "title": "Chybějící údaj mění základ procent",
       "marker": "[Snímek 7: Chybějící údaj mění základ procent]",
-      "start_character": 4189,
-      "end_character": 5331,
+      "start_character": 4193,
+      "end_character": 5337,
       "word_count": 157
     },
     {
       "number": 8,
       "title": "Součty a kumulativní četnosti",
       "marker": "[Snímek 8: Součty a kumulativní četnosti]",
-      "start_character": 5331,
-      "end_character": 5559,
+      "start_character": 5337,
+      "end_character": 5565,
       "word_count": 33,
       "kind": "section"
     },
@@ -118,24 +118,24 @@
       "number": 9,
       "title": "Součet četností jako kontrola",
       "marker": "[Snímek 9: Součet četností jako kontrola]",
-      "start_character": 5559,
-      "end_character": 6548,
+      "start_character": 5565,
+      "end_character": 6554,
       "word_count": 164
     },
     {
       "number": 10,
       "title": "Kumulativní četnosti",
       "marker": "[Snímek 10: Kumulativní četnosti]",
-      "start_character": 6548,
-      "end_character": 7715,
+      "start_character": 6554,
+      "end_character": 7721,
       "word_count": 178
     },
     {
       "number": 11,
       "title": "Intervalové třídění a grafy četností",
       "marker": "[Snímek 11: Intervalové třídění a grafy četností]",
-      "start_character": 7715,
-      "end_character": 7938,
+      "start_character": 7721,
+      "end_character": 7944,
       "word_count": 37,
       "kind": "section"
     },
@@ -143,16 +143,16 @@
       "number": 12,
       "title": "Intervalové třídění spánku",
       "marker": "[Snímek 12: Intervalové třídění spánku]",
-      "start_character": 7938,
-      "end_character": 9452,
+      "start_character": 7944,
+      "end_character": 9458,
       "word_count": 221
     },
     {
       "number": 13,
       "title": "Sloupcový a výsečový graf",
       "marker": "[Snímek 13: Sloupcový a výsečový graf]",
-      "start_character": 9452,
-      "end_character": 10550,
+      "start_character": 9458,
+      "end_character": 10558,
       "word_count": 147,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: vysecovy"
@@ -162,8 +162,8 @@
       "number": 14,
       "title": "Jednotlivé hodnoty: tečky, stonek a list",
       "marker": "[Snímek 14: Jednotlivé hodnoty: tečky, stonek a list]",
-      "start_character": 10550,
-      "end_character": 11594,
+      "start_character": 10558,
+      "end_character": 11602,
       "word_count": 160,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: tecky"
@@ -173,16 +173,16 @@
       "number": 15,
       "title": "Příliš mnoho listů v řádku: dělení stonků",
       "marker": "[Snímek 15: Příliš mnoho listů v řádku: dělení stonků]",
-      "start_character": 11594,
-      "end_character": 12838,
+      "start_character": 11602,
+      "end_character": 12846,
       "word_count": 191
     },
     {
       "number": 16,
       "title": "Histogram",
       "marker": "[Snímek 16: Histogram]",
-      "start_character": 12838,
-      "end_character": 13878,
+      "start_character": 12846,
+      "end_character": 13886,
       "word_count": 149,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: histogram"
@@ -192,8 +192,8 @@
       "number": 17,
       "title": "Šířka intervalů a obraz dat",
       "marker": "[Snímek 17: Šířka intervalů a obraz dat]",
-      "start_character": 13878,
-      "end_character": 14731,
+      "start_character": 13886,
+      "end_character": 14739,
       "word_count": 123,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: sirka"
@@ -203,8 +203,8 @@
       "number": 18,
       "title": "Poloha mezí a obraz dat",
       "marker": "[Snímek 18: Poloha mezí a obraz dat]",
-      "start_character": 14731,
-      "end_character": 15593,
+      "start_character": 14739,
+      "end_character": 15601,
       "word_count": 132,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: poloha"
@@ -214,8 +214,8 @@
       "number": 19,
       "title": "Kumulativní graf jednotlivých hodnot",
       "marker": "[Snímek 19: Kumulativní graf jednotlivých hodnot]",
-      "start_character": 15593,
-      "end_character": 16467,
+      "start_character": 15601,
+      "end_character": 16477,
       "word_count": 131,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: kumulativni"
@@ -225,8 +225,8 @@
       "number": 20,
       "title": "Kumulativní graf intervalů",
       "marker": "[Snímek 20: Kumulativní graf intervalů]",
-      "start_character": 16467,
-      "end_character": 17561,
+      "start_character": 16477,
+      "end_character": 17571,
       "word_count": 154,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: kumulativni-seskupene"
@@ -236,8 +236,8 @@
       "number": 21,
       "title": "Polygon četností",
       "marker": "[Snímek 21: Polygon četností]",
-      "start_character": 17561,
-      "end_character": 18402,
+      "start_character": 17571,
+      "end_character": 18412,
       "word_count": 120,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: polygon"
@@ -247,8 +247,8 @@
       "number": 22,
       "title": "Tvar rozdělení a čtení grafů",
       "marker": "[Snímek 22: Tvar rozdělení a čtení grafů]",
-      "start_character": 18402,
-      "end_character": 18651,
+      "start_character": 18412,
+      "end_character": 18661,
       "word_count": 38,
       "kind": "section"
     },
@@ -256,8 +256,8 @@
       "number": 23,
       "title": "Tvar rozdělení",
       "marker": "[Snímek 23: Tvar rozdělení]",
-      "start_character": 18651,
-      "end_character": 19798,
+      "start_character": 18661,
+      "end_character": 19808,
       "word_count": 157,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: tvary"
@@ -267,40 +267,40 @@
       "number": 24,
       "title": "Odlehlá pozorování",
       "marker": "[Snímek 24: Odlehlá pozorování]",
-      "start_character": 19798,
-      "end_character": 20524,
+      "start_character": 19808,
+      "end_character": 20534,
       "word_count": 101
     },
     {
       "number": 25,
       "title": "Efekt podlahy a stropu",
       "marker": "[Snímek 25: Efekt podlahy a stropu]",
-      "start_character": 20524,
-      "end_character": 21553,
+      "start_character": 20534,
+      "end_character": 21563,
       "word_count": 154
     },
     {
       "number": 26,
       "title": "Zešikmení bez efektu podlahy či stropu",
       "marker": "[Snímek 26: Zešikmení bez efektu podlahy či stropu]",
-      "start_character": 21553,
-      "end_character": 22902,
+      "start_character": 21563,
+      "end_character": 22912,
       "word_count": 207
     },
     {
       "number": 27,
       "title": "Zavádějící grafické porovnání",
       "marker": "[Snímek 27: Zavádějící grafické porovnání]",
-      "start_character": 22902,
-      "end_character": 23866,
+      "start_character": 22912,
+      "end_character": 23876,
       "word_count": 141
     },
     {
       "number": 28,
       "title": "Četnosti a grafy v Excelu",
       "marker": "[Snímek 28: Četnosti a grafy v Excelu]",
-      "start_character": 23866,
-      "end_character": 24040,
+      "start_character": 23876,
+      "end_character": 24050,
       "word_count": 27,
       "kind": "section"
     },
@@ -308,16 +308,16 @@
       "number": 29,
       "title": "Četnosti v Excelu",
       "marker": "[Snímek 29: Četnosti v Excelu]",
-      "start_character": 24040,
-      "end_character": 25251,
+      "start_character": 24050,
+      "end_character": 25261,
       "word_count": 176
     },
     {
       "number": 30,
       "title": "Intervaly a histogram v Excelu",
       "marker": "[Snímek 30: Intervaly a histogram v Excelu]",
-      "start_character": 25251,
-      "end_character": 26437,
+      "start_character": 25261,
+      "end_character": 26447,
       "word_count": 180
     }
   ],
@@ -709,11 +709,11 @@
       "nula+U+200B+celá+U+200B+čtyři+U+200B+osm+U+200B+pět": 1,
       "nula+U+200B+celá+U+200B+šest+U+200B+nula+U+200B+nula": 1,
       "padesát+U+200B+celých+U+200B+nula": 1,
-      "padesát+U+200B+čtyři+U+200B+celé+U+200B+pět": 1,
+      "padesát+U+200B+čtyři+U+200B+celých+U+200B+pět": 1,
       "s+U+200B+chodů": 1,
       "sedm+U+200B+celých+U+200B+nula": 1,
       "sedm+U+200B+celých+U+200B+pět": 2,
-      "sedmdesát+U+200B+dvě+U+200B+celé+U+200B+dva": 1,
+      "sedmdesát+U+200B+dva+U+200B+celých+U+200B+dva": 1,
       "sedmdesát+U+200B+osm+U+200B+celých+U+200B+osm": 1,
       "sedmdesáti+U+200B+dvou": 1,
       "sto+U+200B+deset": 1,
@@ -725,7 +725,7 @@
       "třicet+U+200B+osm+U+200B+celých+U+200B+devět": 2,
       "třicet+U+200B+pět": 1,
       "třicet+U+200B+tři": 5,
-      "třicet+U+200B+tři+U+200B+celé+U+200B+tři": 3,
+      "třicet+U+200B+tři+U+200B+celých+U+200B+tři": 3,
       "třicet+U+200B+šest": 6,
       "třiceti+U+200B+tří": 3,
       "třiceti+U+200B+šesti": 4,
@@ -773,6 +773,16 @@
       26,
       30
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "decimal_form_unified": {
+      "date": "2026-12-18",
+      "form": "celých po složených číslovkách končících na 1–4 (R97)",
+      "slides": [
+        5,
+        7,
+        13,
+        19
+      ]
+    }
   }
 }

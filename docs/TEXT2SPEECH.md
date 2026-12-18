@@ -65,8 +65,11 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
 <a id="desetinna-cisla"></a>
 
 - **Desetinná čísla** čti po číslicích: celou část číslovkou, potom
-  „celá“, „celé“ nebo „celých“ podle mluvnice a desetinnou část po
-  jednotlivých číslicích. Například `0,654` je „nula celá šest pět čtyři“,
+  „celá“ (po nula a jedna), „celé“ (po dvě, tři a čtyři) nebo „celých“
+  (po všech ostatních) a desetinnou část po jednotlivých číslicích.
+  „Celých“ patří i po složených číslovkách končících na jedna až čtyři,
+  s tvary „jedna“ a „dva“: `21,8` je „dvacet jedna celých osm“
+  a `32,15` „třicet dva celých jedna pět“. Například `0,654` je „nula celá šest pět čtyři“,
   `0,025` „nula celá nula dva pět“, `−1,5` „minus jedna celá pět“
   a `2,05` „dvě celé nula pět“. Zachovej všechny číslice včetně nul;
   nepřidávej nuly ani neměň přesnost proti podkladům. Tvary jako

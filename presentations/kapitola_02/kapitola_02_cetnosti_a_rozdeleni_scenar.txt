@@ -25,9 +25,9 @@ Absolutní četnost je počet případů s určitou hodnotou nebo v dané katego
 [Snímek 5: Relativní četnost a procenta]
 Absolutní četnosti říkají, kolik lidí zvolilo danou odpověď. Nyní je vztáhneme k celému souboru. Relatyvní četnost je podíl případů dané kategorie ze všech zahrnutých případů. Podle vzorce nahoře vydělíme četnost kategorie, ef s indexem jé, počtem případů en a dostaneme pé s indexem jé.
 
-Pro zvýrazněný řádek trochu vydělíme dvě šesti. Vyjde nula​celá​tři​tři​tři a trojka se dál opakuje bez konce. Procento je setina celku, proto podíl vynásobíme stem a dostaneme přibližně třicet​tři​celé​tři procenta. Podíl i procenta vyjadřují tutéž část celku, jen v jiném zápisu. Relatyvní četnost leží mezi nulou a jedničkou včetně.
+Pro zvýrazněný řádek trochu vydělíme dvě šesti. Vyjde nula​celá​tři​tři​tři a trojka se dál opakuje bez konce. Procento je setina celku, proto podíl vynásobíme stem a dostaneme přibližně třicet​tři​celých​tři procenta. Podíl i procenta vyjadřují tutéž část celku, jen v jiném zápisu. Relatyvní četnost leží mezi nulou a jedničkou včetně.
 
-Podíly zobrazujeme na tři desetinná místa a procenta na jedno, ale mezivýpočty nezaokrouhlujeme. Představme si teď jinou tabulku se třemi stejně četnými kategoriemi. U každé uvidíme třicet​tři​celé​tři procenta. Součet zobrazených hodnot je devadesát​devět​celých​devět procenta. Ve skutečnosti pokrývají celý soubor. Chybějící rozdíl vzniká jen zaokrouhlením a nepřičítáme ho žádné kategorii.
+Podíly zobrazujeme na tři desetinná místa a procenta na jedno, ale mezivýpočty nezaokrouhlujeme. Představme si teď jinou tabulku se třemi stejně četnými kategoriemi. U každé uvidíme třicet​tři​celých​tři procenta. Součet zobrazených hodnot je devadesát​devět​celých​devět procenta. Ve skutečnosti pokrývají celý soubor. Chybějící rozdíl vzniká jen zaokrouhlením a nepřičítáme ho žádné kategorii.
 
 [Snímek 6: Porovnání různě velkých skupin]
 Podíly umožňují porovnat různě velké soubory. Ve skupině dvaceti studentů uvedlo potíže se soustředěním osm lidí, ve skupině padesáti studentů patnáct lidí. Druhá skupina obsahuje více takových odpovědí, ale je také větší.
@@ -41,7 +41,7 @@ Odpočatost uvedlo všech šest účastníků. U doby spánku máme jen pět pla
 
 Jmenovatel určuje otázku, na kterou odpovídáme. Ze všech šesti účastníků jsou to tři, tedy nula​celá​pět​nula​nula neboli padesát​celých​nula procenta. Z pěti platných údajů jsou to také tři, tedy nula​celá​šest​nula​nula neboli šedesát​celých​nula procenta. Oba výpočty jsou správné. První výrok však neznamená, že přesně polovina účastníků skutečně spala alespoň sedm hodin: o pátém účastníkovi to nevíme.
 
-Chybějící údaj nenahrazujeme nulou a neodstraňujeme bez upozornění. U tabulky uvádíme počet platných i chybějících údajů. Na základ procent myslíme i u otázek, které dovolují více odpovědí. Představme si deset studentů. Šest označilo učení z poznámek a pět procvičování otázek. Jeden student zaškrtl obě možnosti a každý z ostatních jednu. Součet šedesáti a padesáti procent je proto sto​deset procent. Procento odpovědí by vycházelo z jedenácti označení, například šest z jedenácti, tedy přibližně padesát​čtyři​celé​pět procenta.
+Chybějící údaj nenahrazujeme nulou a neodstraňujeme bez upozornění. U tabulky uvádíme počet platných i chybějících údajů. Na základ procent myslíme i u otázek, které dovolují více odpovědí. Představme si deset studentů. Šest označilo učení z poznámek a pět procvičování otázek. Jeden student zaškrtl obě možnosti a každý z ostatních jednu. Součet šedesáti a padesáti procent je proto sto​deset procent. Procento odpovědí by vycházelo z jedenácti označení, například šest z jedenácti, tedy přibližně padesát​čtyři​celých​pět procenta.
 
 [Snímek 8: Součty a kumulativní četnosti]
 Druhá část ukazuje, jak součet četností zapsat znakem sumace a jak jím zkontrolovat úplnost tabulky. Potom budeme četnosti postupně sčítat od nejnižší kategorie a odpovídat na otázky typu: kolik lidí odpovědělo nejvýše trochu.
@@ -75,7 +75,7 @@ Seskupením ztrácíme přesnost. Víme-li, že do intervalu více než šest a�
 [Snímek 13: Sloupcový a výsečový graf]
 Než graf čteme, zjistíme, co znamenají osy a co je jedním případem. Sloupcový graf přiřazuje každé kategorii samostatný sloupec, jehož výška od nulové základny vyjadřuje četnost. Výsečový graf rozděluje kruh na části odpovídající podílům.
 
-Oba grafy ukazují tatáž čísla. Třicet​šest studentů uvedlo jediný hlavní způsob přípravy. Procvičování otázek zvolilo čtrnáct studentů, tedy třicet​osm​celých​devět procenta. Čtení zvolilo dvanáct studentů, tedy třicet​tři​celé​tři procenta, a vysvětlování látky vlastními slovy deset studentů, tedy dvacet​sedm​celých​osm procenta. Jde o popis jejich volby, nikoli o doklad účinnosti těchto způsobů. Konce sloupců na společné stupnici porovnáme snáze a přesněji než podobně velké výseče, proto pro přesné porovnání volíme sloupce.
+Oba grafy ukazují tatáž čísla. Třicet​šest studentů uvedlo jediný hlavní způsob přípravy. Procvičování otázek zvolilo čtrnáct studentů, tedy třicet​osm​celých​devět procenta. Čtení zvolilo dvanáct studentů, tedy třicet​tři​celých​tři procenta, a vysvětlování látky vlastními slovy deset studentů, tedy dvacet​sedm​celých​osm procenta. Jde o popis jejich volby, nikoli o doklad účinnosti těchto způsobů. Konce sloupců na společné stupnici porovnáme snáze a přesněji než podobně velké výseče, proto pro přesné porovnání volíme sloupce.
 
 Výsečový graf má smysl jen tehdy, když části tvoří jeden vymezený celek; u otázek s více možnými odpověďmi se nehodí. U uspořádaných odpovědí zachováme jejich pořadí, nominální kategorie můžeme seřadit podle četnosti. Porovnáváme-li různě velké skupiny, zobrazíme relatyvní četnosti a uvedeme počet případů v každé skupině.
 
@@ -119,7 +119,7 @@ Zvolené členění proto porovnáme s několika blízkými šířkami i posuny 
 [Snímek 19: Kumulativní graf jednotlivých hodnot]
 Kumulatyvní četnosti můžeme zobrazit i graficky. Graf kumulatyvních četností ukazuje, jaký podíl případů zahrneme, když postupujeme od nejnižších hodnot až po zvolenou mez včetně. Na vodorovné ose je mez, tedy počet vybavených slov, na svislé kumulatyvní podíl účastníků.
 
-Ptáme se na nejvýše daný počet slov. U meze šest slov už jsme zahrnuli čtrnáct lidí z třiceti​šesti, tedy třicet​osm​celých​devět procenta. U meze osm slov je jich dvacet​šest, tedy sedmdesát​dvě​celé​dva procenta, a u dvanácti slov všichni.
+Ptáme se na nejvýše daný počet slov. U meze šest slov už jsme zahrnuli čtrnáct lidí z třiceti​šesti, tedy třicet​osm​celých​devět procenta. U meze osm slov je jich dvacet​šest, tedy sedmdesát​dva​celých​dva procenta, a u dvanácti slov všichni.
 
 Graf má podobu s​chodů. Mezi pozorovanými hodnotami se podíl nemění a u každé další hodnoty vzroste o její relatyvní četnost. Plný bod ukazuje hodnotu včetně dané meze, prázdný bod úroveň těsně před skokem. U hodnoty jedna skok nevzniká, protože právě jedno slovo si nevybavil nikdo. Úroveň tam však není nulová, protože už zahrnuje účastníka s nulou slov.
 

@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar.txt",
-  "script_sha256": "7616bbd7304d02a02695b65b01a4ccd146d3941433b1c9177175f96ae4b9d3e7",
-  "synthesis_input_sha256": "204c9744513c99061c7b97c21b1d0b9cb4ca19ef12f38e6d472100c2eef94f9a",
+  "script_sha256": "41450eba21da1126d7c5c236268972d4d2329c28db5e333e552e4d8d2a6cc562",
+  "synthesis_input_sha256": "dbbb23c9a733d349e3e584f053b1f827e965b4fc4da4edd0dec67211239086ee",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5090,
-  "character_count": 34916,
+  "character_count": 34922,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -132,7 +132,7 @@
       "title": "Střed a tvar rozdělení",
       "marker": "[Snímek 10: Střed a tvar rozdělení]",
       "start_character": 7676,
-      "end_character": 8716,
+      "end_character": 8720,
       "word_count": 150,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: stred-a-tvar"
@@ -142,8 +142,8 @@
       "number": 11,
       "title": "Průměr více skupin",
       "marker": "[Snímek 11: Průměr více skupin]",
-      "start_character": 8716,
-      "end_character": 9881,
+      "start_character": 8720,
+      "end_character": 9885,
       "word_count": 172,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: vazeny-prumer"
@@ -153,8 +153,8 @@
       "number": 12,
       "title": "Kvantily a percentilové pořadí",
       "marker": "[Snímek 12: Kvantily a percentilové pořadí]",
-      "start_character": 9881,
-      "end_character": 10097,
+      "start_character": 9885,
+      "end_character": 10101,
       "word_count": 32,
       "kind": "section"
     },
@@ -162,16 +162,16 @@
       "number": 13,
       "title": "Kvantily, percentily a kvartily",
       "marker": "[Snímek 13: Kvantily, percentily a kvartily]",
-      "start_character": 10097,
-      "end_character": 11278,
+      "start_character": 10101,
+      "end_character": 11282,
       "word_count": 177
     },
     {
       "number": 14,
       "title": "Výpočet kvantilu s interpolací",
       "marker": "[Snímek 14: Výpočet kvantilu s interpolací]",
-      "start_character": 11278,
-      "end_character": 12773,
+      "start_character": 11282,
+      "end_character": 12777,
       "word_count": 212,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: kvantil-interpolace"
@@ -181,16 +181,16 @@
       "number": 15,
       "title": "Kvantil jako pozorovaná hodnota nebo kategorie",
       "marker": "[Snímek 15: Kvantil jako pozorovaná hodnota nebo kategorie]",
-      "start_character": 12773,
-      "end_character": 14090,
+      "start_character": 12777,
+      "end_character": 14096,
       "word_count": 182
     },
     {
       "number": 16,
       "title": "Percentil a percentilové pořadí",
       "marker": "[Snímek 16: Percentil a percentilové pořadí]",
-      "start_character": 14090,
-      "end_character": 15369,
+      "start_character": 14096,
+      "end_character": 15375,
       "word_count": 189,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: percentil-a-poradi"
@@ -200,8 +200,8 @@
       "number": 17,
       "title": "Rozpětí, rozptyl a směrodatná odchylka",
       "marker": "[Snímek 17: Rozpětí, rozptyl a směrodatná odchylka]",
-      "start_character": 15369,
-      "end_character": 15565,
+      "start_character": 15375,
+      "end_character": 15571,
       "word_count": 26,
       "kind": "section"
     },
@@ -209,16 +209,16 @@
       "number": 18,
       "title": "Rozpětí celku a prostřední části",
       "marker": "[Snímek 18: Rozpětí celku a prostřední části]",
-      "start_character": 15565,
-      "end_character": 16595,
+      "start_character": 15571,
+      "end_character": 16601,
       "word_count": 150
     },
     {
       "number": 19,
       "title": "Odchylky od průměru",
       "marker": "[Snímek 19: Odchylky od průměru]",
-      "start_character": 16595,
-      "end_character": 17584,
+      "start_character": 16601,
+      "end_character": 17590,
       "word_count": 151,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: odchylky"
@@ -228,8 +228,8 @@
       "number": 20,
       "title": "Čtverce odchylek a rozptyl",
       "marker": "[Snímek 20: Čtverce odchylek a rozptyl]",
-      "start_character": 17584,
-      "end_character": 18748,
+      "start_character": 17590,
+      "end_character": 18754,
       "word_count": 164,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: ctverce"
@@ -239,8 +239,8 @@
       "number": 21,
       "title": "Proč při odhadu dělíme n − 1",
       "marker": "[Snímek 21: Proč při odhadu dělíme n − 1]",
-      "start_character": 18748,
-      "end_character": 20677,
+      "start_character": 18754,
+      "end_character": 20683,
       "word_count": 296,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: korekce-rozptylu"
@@ -250,16 +250,16 @@
       "number": 22,
       "title": "Směrodatná odchylka",
       "marker": "[Snímek 22: Směrodatná odchylka]",
-      "start_character": 20677,
-      "end_character": 21755,
+      "start_character": 20683,
+      "end_character": 21761,
       "word_count": 138
     },
     {
       "number": 23,
       "title": "Odolná shrnutí, krabicový graf a entropie",
       "marker": "[Snímek 23: Odolná shrnutí, krabicový graf a entropie]",
-      "start_character": 21755,
-      "end_character": 21989,
+      "start_character": 21761,
+      "end_character": 21995,
       "word_count": 35,
       "kind": "section"
     },
@@ -267,16 +267,16 @@
       "number": 24,
       "title": "Medián absolutních odchylek od mediánu",
       "marker": "[Snímek 24: Medián absolutních odchylek od mediánu]",
-      "start_character": 21989,
-      "end_character": 23128,
+      "start_character": 21995,
+      "end_character": 23134,
       "word_count": 165
     },
     {
       "number": 25,
       "title": "Ořezaný a winsorizovaný průměr",
       "marker": "[Snímek 25: Ořezaný a winsorizovaný průměr]",
-      "start_character": 23128,
-      "end_character": 24241,
+      "start_character": 23134,
+      "end_character": 24247,
       "word_count": 157,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: orezani-winsorizace"
@@ -286,8 +286,8 @@
       "number": 26,
       "title": "Krabicový graf",
       "marker": "[Snímek 26: Krabicový graf]",
-      "start_character": 24241,
-      "end_character": 25442,
+      "start_character": 24247,
+      "end_character": 25448,
       "word_count": 166,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: boxplot"
@@ -297,8 +297,8 @@
       "number": 27,
       "title": "Variabilita kategorií: entropie",
       "marker": "[Snímek 27: Variabilita kategorií: entropie]",
-      "start_character": 25442,
-      "end_character": 26632,
+      "start_character": 25448,
+      "end_character": 26638,
       "word_count": 156,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: entropie"
@@ -308,8 +308,8 @@
       "number": 28,
       "title": "Změna jednotek a sdělení výsledků",
       "marker": "[Snímek 28: Změna jednotek a sdělení výsledků]",
-      "start_character": 26632,
-      "end_character": 26818,
+      "start_character": 26638,
+      "end_character": 26824,
       "word_count": 30,
       "kind": "section"
     },
@@ -317,32 +317,32 @@
       "number": 29,
       "title": "Posun a změna jednotek",
       "marker": "[Snímek 29: Posun a změna jednotek]",
-      "start_character": 26818,
-      "end_character": 28241,
+      "start_character": 26824,
+      "end_character": 28247,
       "word_count": 196
     },
     {
       "number": 30,
       "title": "Jak vybrat a sdělit statistiky",
       "marker": "[Snímek 30: Jak vybrat a sdělit statistiky]",
-      "start_character": 28241,
-      "end_character": 29190,
+      "start_character": 28247,
+      "end_character": 29196,
       "word_count": 130
     },
     {
       "number": 31,
       "title": "Popis dat a zápis podle APA 7",
       "marker": "[Snímek 31: Popis dat a zápis podle APA 7]",
-      "start_character": 29190,
-      "end_character": 30345,
+      "start_character": 29196,
+      "end_character": 30351,
       "word_count": 162
     },
     {
       "number": 32,
       "title": "Tvar rozdělení a výpočty v Excelu",
       "marker": "[Snímek 32: Tvar rozdělení a výpočty v Excelu]",
-      "start_character": 30345,
-      "end_character": 30501,
+      "start_character": 30351,
+      "end_character": 30507,
       "word_count": 25,
       "kind": "section"
     },
@@ -350,8 +350,8 @@
       "number": 33,
       "title": "Stejný průměr i směrodatná odchylka, různé rozdělení",
       "marker": "[Snímek 33: Stejný průměr i směrodatná odchylka, různé rozdělení]",
-      "start_character": 30501,
-      "end_character": 31418,
+      "start_character": 30507,
+      "end_character": 31424,
       "word_count": 134,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: stejne-dve-statistiky"
@@ -361,8 +361,8 @@
       "number": 34,
       "title": "Šikmost: směr a míra protažení",
       "marker": "[Snímek 34: Šikmost: směr a míra protažení]",
-      "start_character": 31418,
-      "end_character": 32465,
+      "start_character": 31424,
+      "end_character": 32471,
       "word_count": 157,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: sikmost"
@@ -372,8 +372,8 @@
       "number": 35,
       "title": "Exces: jak často se objevují velmi vzdálené hodnoty",
       "marker": "[Snímek 35: Exces: jak často se objevují velmi vzdálené hodnoty]",
-      "start_character": 32465,
-      "end_character": 33775,
+      "start_character": 32471,
+      "end_character": 33781,
       "word_count": 196,
       "graph": [
         "scripts/kapitola_03-prezentace-grafy.R: exces"
@@ -383,8 +383,8 @@
       "number": 36,
       "title": "Ukazatele v Excelu",
       "marker": "[Snímek 36: Ukazatele v Excelu]",
-      "start_character": 33775,
-      "end_character": 34916,
+      "start_character": 33781,
+      "end_character": 34922,
       "word_count": 166
     }
   ],
@@ -854,7 +854,7 @@
       "nula+U+200B+celá+U+200B+sedm+U+200B+tři": 1,
       "osm+U+200B+celých+U+200B+nula+U+200B+jedna": 1,
       "osm+U+200B+celých+U+200B+čtyři": 2,
-      "osmdesát+U+200B+tři+U+200B+celé+U+200B+tři": 1,
+      "osmdesát+U+200B+tři+U+200B+celých+U+200B+tři": 1,
       "osmdesáti+U+200B+pěti": 1,
       "osmnáct+U+200B+celých+U+200B+dva": 1,
       "padesát+U+200B+celých+U+200B+nula": 1,
@@ -875,9 +875,9 @@
       "sedm+U+200B+celých+U+200B+jedna+U+200B+nula": 1,
       "sedm+U+200B+celých+U+200B+nula": 1,
       "sedm+U+200B+celých+U+200B+nula+U+200B+šest": 1,
-      "sedmdesát+U+200B+jedna+U+200B+celá+U+200B+čtyři": 1,
+      "sedmdesát+U+200B+jedna+U+200B+celých+U+200B+čtyři": 1,
       "sedmdesát+U+200B+pět": 1,
-      "sedmdesát+U+200B+tři+U+200B+celé+U+200B+šest": 1,
+      "sedmdesát+U+200B+tři+U+200B+celých+U+200B+šest": 1,
       "smodch+U+200B+tečka+U+200B+výběr+U+200B+tečka+U+200B+es": 1,
       "sto+U+200B+čtyřicet+U+200B+celých+U+200B+sedm+U+200B+jedna": 1,
       "tři+U+200B+celé+U+200B+jedna+U+200B+šest": 1,
@@ -940,6 +940,14 @@
       35,
       36
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "decimal_form_unified": {
+      "date": "2026-12-18",
+      "form": "celých po složených číslovkách končících na 1–4 (R97)",
+      "slides": [
+        10,
+        15
+      ]
+    }
   }
 }

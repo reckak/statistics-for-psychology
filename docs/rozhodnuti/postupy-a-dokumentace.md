@@ -1064,6 +1064,21 @@ oznámení upraví až u první z nich.
   na víceslovné celé číslovky bylo v plánu výslovně uvedeno a autor plán
   schválil.
 
+<a id="r97-upresneni-2026-12-18"></a>
+
+### Upřesnění 2026-12-18 — „Celých“ po složených číslovkách
+
+Scénáře kolísaly mezi „padesát čtyři celé pět“ a „padesát čtyři celých pět
+čtyři“. Po složených číslovkách se píše jednotně „celých“, stejně jako po
+číslech od pěti výš. **Rozsah:** scénáře kapitol 1–9 a další nové nebo
+upravované scénáře; kapitola 10 takové číslo neobsahuje.
+
+**Doklad:** na otázku, zda ve scénářích kapitol 1–9 sjednotit tvar na
+„celých“, autor odpověděl: „Sjednotit na ‚celých‘“. Otázka uváděla příklady
+čísel končících na 2–4. Stejné použití po číslech končících na 1 („sedmdesát
+jedna celých čtyři“) a tvar „dva“ místo „dvě“ jsou redakčním provedením téže volby.
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#desetinna-cisla).
+
 <a id="r98-velikost-grafu"></a>
 
 ## R98 — Grafy ve slidech co největší, s čitelnými popisky

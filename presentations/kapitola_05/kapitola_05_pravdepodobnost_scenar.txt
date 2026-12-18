@@ -212,7 +212,7 @@ Náhodná proměnná není sloupec už zaznamenaných dat. Vymezuje pravidlo př
 [Snímek 26: Rozdělení je model, data se od něj liší]
 Na tomto snímku už má test pět otázek. Levý graf ukazuje modelové rozdělení počtu správných typů. Pravý graf ukazuje data čtyřiceti simulovaných studentů, kteří odpovídali právě podle tohoto modelu. Na vodorovných osách je počet správných typů. Vlevo svislá osa udává pravděpodobnost, vpravo relatyvní četnost.
 
-Model například přisuzuje nule správných přibližně dvacet​tři​celé​sedm procenta. V simulovaných datech ale neuhodlo žádnou otázku třináct ze čtyřiceti studentů, tedy třicet​dva​celé​pět procenta. Čtyři ani pět otázek neuhodl nikdo, přestože jim model přisuzuje kladné pravděpodobnosti. Takové rozdíly mohou vzniknout náhodným kolísáním. Zde to víme, protože data byla podle modelu simulována.
+Model například přisuzuje nule správných přibližně dvacet​tři​celých​sedm procenta. V simulovaných datech ale neuhodlo žádnou otázku třináct ze čtyřiceti studentů, tedy třicet​dva​celých​pět procenta. Čtyři ani pět otázek neuhodl nikdo, přestože jim model přisuzuje kladné pravděpodobnosti. Takové rozdíly mohou vzniknout náhodným kolísáním. Zde to víme, protože data byla podle modelu simulována.
 
 Střední hodnota rozdělení je dlouhodobý průměr při velmi mnoha opakováních. Značíme ji řeckým písmenem mí. V našem modelu je jedna​celá​dva​pět. Žádný student nemůže uhodnout jednu a čtvrt otázky. Střední hodnota ale nemusí být možným jednotlivým výsledkem.
 
@@ -292,7 +292,7 @@ Funkce norm​tečka​es​tečka​dyst s touto hodnotou a argumentem pravda v
 [Snímek 34: Jak přesná aproximace je]
 Přesný binomický výpočet pro sto​třicet​pět a více správných vychází přibližně nula​celá​nula​jedna​sedm​tři. Normální aproximace bez úpravy hranice vychází přibližně nula​celá​nula​jedna​pět​dva. Rozdíl je malý na celé škále od nuly do jedné, ale odpovídá asi dvanácti procentům přesné hodnoty této nízké pravděpodobnosti.
 
-Část rozdílu souvisí s převodem celého počtu na spojitou osu. Hodnotu sto​třicet​pět si při tomto přiblížení představujeme jako interval od sto​třicet​čtyři​celé​pět do sto​třicet​pět​celých​pět. Když začneme plochu počítat až od sta​třiceti​pěti, polovinu tohoto intervalu vynecháme. Posuneme-li hranici na sto​třicet​čtyři​celé​pět, vychází přibližně nula​celá​nula​jedna​osm​dva, což je přesné hodnotě blíže.
+Část rozdílu souvisí s převodem celého počtu na spojitou osu. Hodnotu sto​třicet​pět si při tomto přiblížení představujeme jako interval od sto​třicet​čtyři​celých​pět do sto​třicet​pět​celých​pět. Když začneme plochu počítat až od sta​třiceti​pěti, polovinu tohoto intervalu vynecháme. Posuneme-li hranici na sto​třicet​čtyři​celých​pět, vychází přibližně nula​celá​nula​jedna​osm​dva, což je přesné hodnotě blíže.
 
 Nesplněná podmínka může vést k podstatně větší chybě. U dvaceti otázek s pravděpodobností úspěchu jedné čtvrtiny očekáváme jen pět úspěchů. Přesná pravděpodobnost alespoň deseti je přibližně nula​celá​nula​jedna​tři​devět. Normální aproximace bez úpravy hranice vychází jen nula​celá​nula​nula​čtyři​devět.
 

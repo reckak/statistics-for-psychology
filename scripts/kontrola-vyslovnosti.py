@@ -58,7 +58,7 @@ SEZNAM = {
         nula·celá·nula·nula·jedna, nula·celá·nula·nula·nula·čtyři,
         nula·celá·šest·pět·sedm·devět, jedna·celá·devět·šest, jedna·celá·nula·nula,
         dvě·celé·pět·osm, tři·celé·nula·nula, pět·celých·osm·sedm·pět,
-        deset·celých·jedna·nula, čtyřicet·jedna·celá·nula·pět, třicet·dvě·celé·jedna·pět,
+        deset·celých·jedna·nula, čtyřicet·jedna·celých·nula·pět, třicet·dva·celých·jedna·pět,
         devadesát·pět·celých·čtyři, sto·čtyři·celých·jedna·dva·pět, minus třicet,
         minus nula·celá·osm·čtyři·jedna, minus jedna·celá·devět·šest""",
     "Násobky a složeniny": "dvakrát, desettisíckrát, dvojnásobek, devadesátipětiprocentní",

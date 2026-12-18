@@ -21,6 +21,24 @@ s vypnutými animacemi; po vypršení prvek posune do zobrazení bez plynulého 
 snímky vykreslení a snímek jednou zopakuje s limitem 60 s (s varováním ve výpisu). Výsledky ostatních
 tvrzení kontroly se nemění. Práce proběhla ve větvi `codex/infrastructure`.
 
+<a id="sjednoceni-celych-2026-12-18"></a>
+
+## 2026-12-18 – Sjednocení tvaru „celých“ ve scénářích
+
+Podle [upřesnění R97](../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)
+opraveno 17 čísel na snímcích 2/5, 2/7, 2/13, 2/19, 3/10, 3/15, 5/26, 5/34, 8/14,
+8/18, 8/19 a 9/23. Ve dvou případech jde o čísla končící na 1; ve čtyřech je zároveň
+„dva“ místo „dvě“. Hodnoty čísel se nezměnily. Upraveny jsou také dvě položky
+[seznamu výslovnosti](../scripts/kontrola-vyslovnosti.py), manifesty a průvodní
+dokumenty pěti kapitol.
+
+**Kontroly:** před úpravou i po ní souhlasí u všech devíti scénářů otisky, počty
+znaků a slov, pozice snímků a počet nulových mezer s manifestem. Žádný jiný text
+scénářů se nezměnil a po složených číslovkách už nezůstalo „celá“ ani „celé“.
+
+**Omezení:** místní nahrávky kapitol 5, 8 a 9 vznikly z dřívějších scénářů
+a nezměnily se. Nová syntéza ani poslech neproběhly.
+
 <a id="zkouska-vyslovnosti-2026-12-18"></a>
 
 ## 2026-12-18 – Jeden seznam pro poslechovou zkoušku výslovnosti
@@ -43,8 +61,8 @@ obnovení, výpis chyb, šířka 375 px a stav bez nahrávky.
 **Omezení:** syntéza ani poslech neproběhly, skutečné časování ze služby nebylo
 vyzkoušeno. Nové přepisy dy, ty, ny bez nulové mezery skript sám nepozná.
 Scénáře kolísají ve tvaru „celé/celých“ po číslech končících na 2–4, například
-2/7 „padesát čtyři celé pět“ a 7/22 „padesát čtyři celých pět čtyři“; zatím
-neměněno, sjednocení čeká na rozhodnutí autora.
+2/7 „padesát čtyři celé pět“ a 7/22 „padesát čtyři celých pět čtyři“; opraveno
+v [navazující úpravě](#sjednoceni-celych-2026-12-18).
 
 <a id="revize-scenaru-01-09-2026-12-18"></a>
 

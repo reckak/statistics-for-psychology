@@ -8,6 +8,8 @@ Párová data, trénink, rozdílné rozptyly, individuální účinky a zpráva 
 
 [Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 353 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
 
+Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 14, 18, 19. Starší příklady níže mají původní tvar.
+
 ## Podklady k verzi ze 17. 12. 2026
 
 Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
