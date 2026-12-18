@@ -21,6 +21,7 @@ souborech složky `docs/provoz/`.
 - [Interaktivní vizualizace](#interaktivni-vizualizace)
 - [Statistické aplikace](#statisticke-aplikace)
 - [Prezentace s výkladem](#prezentace-s-vykladem)
+- [Poslechová zkouška výslovnosti](#zkouska-vyslovnosti)
 - [Datasety JASP](#datasety-jasp) a [snímky JASP pro kapitolu 11](#snimky-jasp)
 - [Kontroly dokumentace, HTML a výpočtů](#kontroly-a-github)
 - [Obnova sešitů v Excelu](#obnova-sešitů-a-podkladů-kapitol-17)
@@ -131,6 +132,37 @@ v DOCX (pandoc) a manifestu nahrávky; přehrávač je `assets/prezentace/prehra
 a kontroluje ho `node scripts/check-prehravac.cjs`. Převod webové verze MP3 (ffmpeg),
 nahrání do vydání `prezentace-audio` a pořadí kroků popisuje [návod k prezentacím
 s výkladem](provoz/prezentace-s-vykladem.md).
+
+<a id="zkouska-vyslovnosti"></a>
+
+## Poslechová zkouška výslovnosti
+
+Společný seznam výrazů ze scénářů kapitol 1–9 je v souboru
+`scripts/kontrola-vyslovnosti.py`. Skript ověří, že každá položka ve scénářích
+stále je, a do `presentations/kontrolni_scenare/` zapíše vstup pro syntézu
+`vyslovnost.txt` a poslechovou stránku `rejstrik.html` (šablona
+`scripts/kontrola-vyslovnosti.html`). Upozorní také na spojení s nulovou mezerou,
+která seznam nezastupuje; nové přepisy dy, ty, ny doplňte do seznamu ručně.
+Vyžaduje jen Python 3.10+ a nic neodesílá.
+
+```powershell
+py scripts/kontrola-vyslovnosti.py
+```
+
+Syntézu spouštějte jen na výslovný pokyn podle [TEXT2SPEECH.md](TEXT2SPEECH.md).
+Nahrávku uložte jako `presentations/kontrolni_scenare/vyslovnost.mp3` (do Gitu
+nepatří), z časování slov služby určete začátky položek a stránku sestavte znovu:
+
+```powershell
+py scripts/kontrola-vyslovnosti-casy.py --slova tmp/casovani.json
+py scripts/kontrola-vyslovnosti.py
+```
+
+Bez `--slova` se použijí pauzy ve zvuku (ffmpeg v `PATH` nebo v proměnné `FFMPEG`);
+při jiném počtu úseků než položek skript skončí chybou a vypíše počty pro jiné
+délky pauzy `--ticho`. Přiřazení podle pauz namátkou ověřte poslechem. Stránku
+otevřete přímo ze souboru; hodnocení zůstává v použitém prohlížeči a chybné
+výrazy předá tlačítko „Kopírovat chybné“.
 
 <a id="procvicovani-12"></a>
 

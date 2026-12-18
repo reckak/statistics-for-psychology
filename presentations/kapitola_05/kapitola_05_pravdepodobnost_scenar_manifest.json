@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar.txt",
-  "script_sha256": "865c57529ccb7ad0136b03a3533d05192bf6f1b2c10d27529665b7e4cdbf9ce6",
-  "synthesis_input_sha256": "f0d1c9ae352ec71988aca883b424d71de0721ae921616e1a538a1a8578e06c4f",
+  "script_sha256": "4726cb7cbc6d5d7d97f39f9c9b4294b833070948700746f79a4c00a5d821b11c",
+  "synthesis_input_sha256": "eff7acca6bea05db9a555ee42dfc789476887992497e8fb88dcb705514753c53",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5142,
-  "character_count": 38383,
+  "character_count": 38391,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -258,55 +258,55 @@
       "title": "Rozdělení je model, data se od něj liší",
       "marker": "[Snímek 26: Rozdělení je model, data se od něj liší]",
       "start_character": 24550,
-      "end_character": 25988,
+      "end_character": 25992,
       "word_count": 191
     },
     {
       "number": 27,
       "title": "Kdy použít binomický model",
       "marker": "[Snímek 27: Kdy použít binomický model]",
-      "start_character": 25988,
-      "end_character": 27174,
+      "start_character": 25992,
+      "end_character": 27178,
       "word_count": 177
     },
     {
       "number": 28,
       "title": "Kombinační číslo: kolika způsoby lze vybrat",
       "marker": "[Snímek 28: Kombinační číslo: kolika způsoby lze vybrat]",
-      "start_character": 27174,
-      "end_character": 28464,
+      "start_character": 27178,
+      "end_character": 28468,
       "word_count": 196
     },
     {
       "number": 29,
       "title": "Binomický vzorec",
       "marker": "[Snímek 29: Binomický vzorec]",
-      "start_character": 28464,
-      "end_character": 30006,
+      "start_character": 28468,
+      "end_character": 30010,
       "word_count": 207
     },
     {
       "number": 30,
       "title": "Tvar, střední hodnota a směrodatná odchylka",
       "marker": "[Snímek 30: Tvar, střední hodnota a směrodatná odchylka]",
-      "start_character": 30006,
-      "end_character": 31291,
+      "start_character": 30010,
+      "end_character": 31295,
       "word_count": 174
     },
     {
       "number": 31,
       "title": "Právě, nejvýše, alespoň",
       "marker": "[Snímek 31: Právě, nejvýše, alespoň]",
-      "start_character": 31291,
-      "end_character": 33007,
+      "start_character": 31295,
+      "end_character": 33011,
       "word_count": 234
     },
     {
       "number": 32,
       "title": "Normální aproximace a podíl",
       "marker": "[Snímek 32: Normální aproximace a podíl]",
-      "start_character": 33007,
-      "end_character": 33248,
+      "start_character": 33011,
+      "end_character": 33252,
       "word_count": 33,
       "kind": "section"
     },
@@ -314,24 +314,24 @@
       "number": 33,
       "title": "Normální aproximace: postup",
       "marker": "[Snímek 33: Normální aproximace: postup]",
-      "start_character": 33248,
-      "end_character": 34775,
+      "start_character": 33252,
+      "end_character": 34779,
       "word_count": 192
     },
     {
       "number": 34,
       "title": "Jak přesná aproximace je",
       "marker": "[Snímek 34: Jak přesná aproximace je]",
-      "start_character": 34775,
-      "end_character": 36573,
+      "start_character": 34779,
+      "end_character": 36581,
       "word_count": 219
     },
     {
       "number": 35,
       "title": "Od počtu k podílu: víc pokusů, menší kolísání",
       "marker": "[Snímek 35: Od počtu k podílu: víc pokusů, menší kolísání]",
-      "start_character": 36573,
-      "end_character": 38383,
+      "start_character": 36581,
+      "end_character": 38391,
       "word_count": 232
     }
   ],
@@ -486,7 +486,7 @@
     },
     {
       "term": "víceslovná a desetinná čísla",
-      "spoken": "například třiceti+U+200B+šesti, sto+U+200B+osmdesát+U+200B+pět, devět+U+200B+tisíc+U+200B+devět+U+200B+set, nula+U+200B+celá+U+200B+tři+U+200B+osm+U+200B+devět, dvě+U+200B+celé+U+200B+jedna+U+200B+šest+U+200B+pět, sto+U+200B+třicet+U+200B+čtyři+U+200B+celé+U+200B+pět",
+      "spoken": "například třiceti+U+200B+šesti, sto+U+200B+osmdesát+U+200B+pět, devět+U+200B+tisíc+U+200B+devět+U+200B+set, nula+U+200B+celá+U+200B+tři+U+200B+osm+U+200B+devět, dvě+U+200B+celé+U+200B+jedna+U+200B+šest+U+200B+pět, sto+U+200B+třicet+U+200B+čtyři+U+200B+celých+U+200B+pět",
       "origin": "R97 (dohoda autora 2026-12-17): desetinná místa po číslicích včetně nul, slova jednoho čísla spojená U+200B. Zlomky jedna čtvrtina, tři čtvrtiny, šestnáctiny, osminy, třetina a polovina se čtou jako zlomky.",
       "text_check": "applied"
     }
@@ -865,7 +865,7 @@
       "devět+U+200B+set+U+200B+devadesát": 1,
       "devět+U+200B+tisíc+U+200B+devět+U+200B+set": 1,
       "dvacet+U+200B+pět": 1,
-      "dvacet+U+200B+tři+U+200B+celé+U+200B+sedm": 1,
+      "dvacet+U+200B+tři+U+200B+celých+U+200B+sedm": 1,
       "dvacet+U+200B+šest+U+200B+celých+U+200B+čtyři": 1,
       "dvou+U+200B+set": 8,
       "dvou+U+200B+stech": 1,
@@ -939,11 +939,11 @@
       "sto+U+200B+třicet": 1,
       "sto+U+200B+třicet+U+200B+pět": 3,
       "sto+U+200B+třicet+U+200B+pět+U+200B+celých+U+200B+pět": 1,
-      "sto+U+200B+třicet+U+200B+čtyři+U+200B+celé+U+200B+pět": 2,
+      "sto+U+200B+třicet+U+200B+čtyři+U+200B+celých+U+200B+pět": 2,
       "tisíc+U+200B+osmdesát+U+200B+pět": 1,
       "třicet+U+200B+devět": 1,
       "třicet+U+200B+dva": 1,
-      "třicet+U+200B+dva+U+200B+celé+U+200B+pět": 1,
+      "třicet+U+200B+dva+U+200B+celých+U+200B+pět": 1,
       "třicet+U+200B+osm+U+200B+celých+U+200B+devět": 1,
       "třicet+U+200B+pět": 1,
       "třiceti+U+200B+devíti": 1,
@@ -1677,6 +1677,14 @@
       34,
       35
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "decimal_form_unified": {
+      "date": "2026-12-18",
+      "form": "celých po složených číslovkách končících na 1–4 (R97)",
+      "slides": [
+        26,
+        34
+      ]
+    }
   }
 }

@@ -644,6 +644,27 @@ původní pravidlo R53 o spojovnících. Aktuální zápis a příklady udržuje
 *Doplnění evidence 2026-12-17:* oznámení snímků a zápis desetinných čísel
 částečně nahrazuje [R97](#r97-scenare-bez-oznameni).
 
+<a id="r53-upresneni-2026-12-18"></a>
+
+### Upřesnění 2026-12-18 — Hlas a krátký seznam pro poslechovou zkoušku
+
+Pro poslechovou zkoušku autor zvolil ElevenLabs v4 Adam, hlas nahrávek
+kapitol 8–10, a schválil jeho zápis jako dohodnuté volby místo hlasu
+`speech/heygen-voice-1` Adam. Stávající nahrávky se nemění.
+
+Čtyři kontrolní soubory s 1 606 řádky nahrazuje jeden seznam s 211 položkami
+bez opakování, z toho 35 číselných. Chyby autor označuje na poslechové stránce.
+Schválena je jedna placená syntéza tohoto seznamu; další jen po dotazu.
+
+**Důvod:** výsledek zkoušky platí jen pro daný model a hlas; opakované tvary
+a úplný výčet čísel prodlužují poslech bez nové informace.
+
+**Doklad:** autor vybral hlas a poslechovou stránku z nabízených možností,
+k rozsahu uvedl: „není potřeba testovat úplně všechny číselné výrazy, pouze
+několik příkladů na určitý typ čísel“, a schválil plán s úplným seznamem.
+Aktuální pravidlo udržuje
+[TEXT2SPEECH.md](../TEXT2SPEECH.md#příprava-před-placenou-syntézou).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace
@@ -1042,6 +1063,21 @@ oznámení upraví až u první z nich.
   se četla dohromady a ne se zbytečnými pauzami“. Rozšíření nulové mezery
   na víceslovné celé číslovky bylo v plánu výslovně uvedeno a autor plán
   schválil.
+
+<a id="r97-upresneni-2026-12-18"></a>
+
+### Upřesnění 2026-12-18 — „Celých“ po složených číslovkách
+
+Scénáře kolísaly mezi „padesát čtyři celé pět“ a „padesát čtyři celých pět
+čtyři“. Po složených číslovkách se píše jednotně „celých“, stejně jako po
+číslech od pěti výš. **Rozsah:** scénáře kapitol 1–9 a další nové nebo
+upravované scénáře; kapitola 10 takové číslo neobsahuje.
+
+**Doklad:** na otázku, zda ve scénářích kapitol 1–9 sjednotit tvar na
+„celých“, autor odpověděl: „Sjednotit na ‚celých‘“. Otázka uváděla příklady
+čísel končících na 2–4. Stejné použití po číslech končících na 1 („sedmdesát
+jedna celých čtyři“) a tvar „dva“ místo „dvě“ jsou redakčním provedením téže volby.
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#desetinna-cisla).
 
 <a id="r98-velikost-grafu"></a>
 

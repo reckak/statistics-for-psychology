@@ -8,6 +8,8 @@ Alespoň deset odpovědí, srovnání skupin u screeningu a zkrácení binomick�
 
 [Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 473 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
 
+Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 26, 34. Starší příklady níže mají původní tvar.
+
 ## Podklady k verzi ze 17. 12. 2026
 
 Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.

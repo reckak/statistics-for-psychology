@@ -221,7 +221,7 @@ Danielsová zkoumala, jak obrázky sportovkyň působí na mladé ženy. Jedna s
 
 V první skupině se toto téma objevilo u padesáti​šesti ze sto​čtyřiceti žen. To je čtyřicet​celých​nula procenta. Ve druhé skupině psalo o vlastním vzhledu dvacet ze sto​sedmnácti žen, tedy sedmnáct​celých​jedna procenta. Test chí​kvadrát vede k pé​hodnotě menší než nula​celá​nula​nula​jedna.
 
-Nejsrozumitelnější mírou je rozdíl podílů v procentních bodech. Činí dvacet​dvě​celé​devět procentního bodu. Devadesátipětiprocentní interval sahá od jedenáct​celých​devět do třicet​tři​celé​nula bodu.
+Nejsrozumitelnější mírou je rozdíl podílů v procentních bodech. Činí dvacet​dva​celých​devět procentního bodu. Devadesátipětiprocentní interval sahá od jedenáct​celých​devět do třicet​tři​celých​nula bodu.
 
 Graf vpravo má dvě části. Vlevo jsou oba podíly s Wilsonovými intervaly. Vpravo je jejich rozdíl s Newcombovým intervalem. Přerušovaná čára označuje nulu a celý interval leží nad ní.
 

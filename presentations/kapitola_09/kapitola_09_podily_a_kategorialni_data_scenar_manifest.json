@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar.txt",
-  "script_sha256": "31abb48407dba88e56a9575871f0ae674ca8e51c9f43db98d10432d32957da56",
-  "synthesis_input_sha256": "b021f2cdab008cb5114e3a5baa3214b33bf33e18b8c935acc65d878628314eab",
+  "script_sha256": "00dfd6e0cacbd5726d0fbbec80ab85421f8bf265ec8ffb26de2ae06d69a58c97",
+  "synthesis_input_sha256": "fdd943296018cd472b8ab5f0fa182da6b8d503956906368984c4e86e8d00606f",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5016,
-  "character_count": 35652,
+  "character_count": 35656,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -237,31 +237,31 @@
       "title": "Jak velká je souvislost? Rozdíl podílů",
       "marker": "[Snímek 23: Jak velká je souvislost? Rozdíl podílů]",
       "start_character": 26436,
-      "end_character": 27924,
+      "end_character": 27928,
       "word_count": 202
     },
     {
       "number": 24,
       "title": "Poměr rizik a poměr šancí",
       "marker": "[Snímek 24: Poměr rizik a poměr šancí]",
-      "start_character": 27924,
-      "end_character": 29382,
+      "start_character": 27928,
+      "end_character": 29386,
       "word_count": 213
     },
     {
       "number": 25,
       "title": "Koeficient φ a Cramérovo V",
       "marker": "[Snímek 25: Koeficient φ a Cramérovo V]",
-      "start_character": 29382,
-      "end_character": 30456,
+      "start_character": 29386,
+      "end_character": 30460,
       "word_count": 157
     },
     {
       "number": 26,
       "title": "Párová data, volba postupu a sdělení výsledků",
       "marker": "[Snímek 26: Párová data, volba postupu a sdělení výsledků]",
-      "start_character": 30456,
-      "end_character": 30594,
+      "start_character": 30460,
+      "end_character": 30598,
       "word_count": 23,
       "kind": "section"
     },
@@ -269,32 +269,32 @@
       "number": 27,
       "title": "Tíž lidé dvakrát: McNemarův test",
       "marker": "[Snímek 27: Tíž lidé dvakrát: McNemarův test]",
-      "start_character": 30594,
-      "end_character": 32322,
+      "start_character": 30598,
+      "end_character": 32326,
       "word_count": 252
     },
     {
       "number": 28,
       "title": "Znaménkový test: stejná úvaha pro párové rozdíly",
       "marker": "[Snímek 28: Znaménkový test: stejná úvaha pro párové rozdíly]",
-      "start_character": 32322,
-      "end_character": 33573,
+      "start_character": 32326,
+      "end_character": 33577,
       "word_count": 183
     },
     {
       "number": 29,
       "title": "Který postup?",
       "marker": "[Snímek 29: Který postup?]",
-      "start_character": 33573,
-      "end_character": 34612,
+      "start_character": 33577,
+      "end_character": 34616,
       "word_count": 151
     },
     {
       "number": 30,
       "title": "Ukázka sdělení výsledků",
       "marker": "[Snímek 30: Ukázka sdělení výsledků]",
-      "start_character": 34612,
-      "end_character": 35652,
+      "start_character": 34616,
+      "end_character": 35656,
       "word_count": 160
     }
   ],
@@ -389,7 +389,7 @@
     },
     {
       "term": "víceslovná a desetinná čísla",
-      "spoken": "například dvou+U+200B+set, sto+U+200B+devadesáti, sto+U+200B+třicet+U+200B+čtyři, nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+devět+U+200B+osm, dvacet+U+200B+dvě+U+200B+celé+U+200B+devět, minus dvě+U+200B+celé+U+200B+devět+U+200B+sedm",
+      "spoken": "například dvou+U+200B+set, sto+U+200B+devadesáti, sto+U+200B+třicet+U+200B+čtyři, nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+devět+U+200B+osm, dvacet+U+200B+dva+U+200B+celých+U+200B+devět, minus dvě+U+200B+celé+U+200B+devět+U+200B+sedm",
       "origin": "R97 (dohoda autora 2026-12-17): desetinná místa po číslicích, slova jednoho čísla spojená U+200B, minus samostatně.",
       "text_check": "applied"
     }
@@ -728,7 +728,7 @@
       "devadesáti+U+200B+sedmi": 1,
       "dva+U+200B+tisíce": 1,
       "dvacet+U+200B+dva": 1,
-      "dvacet+U+200B+dvě+U+200B+celé+U+200B+devět": 1,
+      "dvacet+U+200B+dva+U+200B+celých+U+200B+devět": 1,
       "dvacet+U+200B+jedna": 1,
       "dvacet+U+200B+tři": 2,
       "dvou+U+200B+set": 1,
@@ -828,7 +828,7 @@
       "tři+U+200B+celé+U+200B+dva+U+200B+tři": 1,
       "třicet+U+200B+jedna": 1,
       "třicet+U+200B+pět": 2,
-      "třicet+U+200B+tři+U+200B+celé+U+200B+nula": 1,
+      "třicet+U+200B+tři+U+200B+celých+U+200B+nula": 1,
       "třiceti+U+200B+devíti": 1,
       "zed+U+200B+test": 1,
       "á+U+200B+pé+U+200B+á": 1,
@@ -1414,6 +1414,13 @@
       29,
       30
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "decimal_form_unified": {
+      "date": "2026-12-18",
+      "form": "celých po složených číslovkách končících na 1–4 (R97)",
+      "slides": [
+        23
+      ]
+    }
   }
 }
