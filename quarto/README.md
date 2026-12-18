@@ -9,6 +9,34 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="revize-scenaru-01-09-2026-12-18"></a>
+
+## 2026-12-18 – Revize výkladu k prezentacím 1–9
+
+Podle [R53 a R97](../docs/TEXT2SPEECH.md) upraveno 142 ze 291 komentářů.
+Při dělení běžnými mezerami má výklad 40 754 slov místo 42 197.
+Značky i pořadí všech snímků zůstaly zachovány. Podklady u každého scénáře
+uvádějí změněná místa. Manifesty mají aktualizované pozice, slovníky
+a kontrolní součty. Číselné kontroly starších verzí nejsou novým přepočtem.
+
+V kapitolách 2–4 a 6–9 opraveny i snímky, stručné a podrobné poznámky
+a PDF prezentací. Mimo jiné nulová hodnota a četnost, průměr šesti minut,
+interpretace chvostů, předpoklady výpočtu p-hodnoty, odhad individuálních
+účinků a jmenovatel standardizovaného rezidua. Graf na 9/10 obnoven
+[z R](../scripts/kapitola_09-prezentace-grafy.R). Na 9/18 zůstaly názvy
+skupin z grafu bez hranic, protože kapitola i zdrojová tabulka zařazují
+věk 60 let do dvou kategorií. Hranice nebyla nově stanovena. Učebnice
+se neměnila.
+
+PowerPoint vykreslil sedm prezentací. Vizuálně porovnány změněné snímky,
+u ostatních porovnán text PDF. Ve Wordu vykresleno sedm dokumentů
+s poznámkami, zkontrolovány náhledy stran a pořadí nadpisů. U všech devíti
+scénářů ověřeny značky, délky, pozice, SHA-256 a nulové mezery.
+[Generátor poslechové zkoušky](../scripts/kontrola-vyslovnosti.py)
+spuštěný z kořene projektu zapisuje do `presentations/kontrolni_scenare/` čtyři
+soubory TXT a místní rejstřík. Ověřena shoda řádků s rejstříkem.
+Syntéza, poslech ani ověření na studentech neproběhly.
+
 <a id="opravy-nalezu-prezentaci-2026-12-17"></a>
 
 ## 2026-12-17 — Opravy nálezů z aktualizace prezentací 1–9

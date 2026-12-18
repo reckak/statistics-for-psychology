@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 1
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_01_od_otazky_k_datum_scenar.txt) pokrývá snímky 1–33. Má 3 837 slov bez značek při dělení běžnými mezerami (dříve 3 954). Orientačně jde o 31–37 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Přechod od pozorování k experimentu, vymezení měřené vlastnosti, reliabilita a datová matice. Změněné komentáře mají čísla 2, 4, 9, 12, 13, 19, 22, 23, 24, 30, 32, 33.
+
+[Manifest](kapitola_01_od_otazky_k_datum_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 54 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-12-17. Mluvený text je v souboru
 [kapitola_01_od_otazky_k_datum_scenar.txt](kapitola_01_od_otazky_k_datum_scenar.txt)
 (UTF-8, konce řádků LF, bez BOM). Tento dokument ani

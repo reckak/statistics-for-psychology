@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 8
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_08_porovnani_dvou_prumeru_scenar.txt) pokrývá snímky 1–31. Má 4 650 slov bez značek při dělení běžnými mezerami (dříve 5 204). Orientačně jde o 37–44 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Párová data, trénink, rozdílné rozptyly, individuální účinky a zpráva o variantě B. Změněné komentáře mají čísla 1, 3, 8, 9, 10, 12, 13, 14, 16, 19, 20, 23, 24, 26, 27, 28, 31.
+
+[Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 353 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-12-17; nahrazuje scénář z 2026-11-17 s úpravami
 z 2026-12-07. Mluvený text je v souboru
 [kapitola_08_porovnani_dvou_prumeru_scenar.txt](kapitola_08_porovnani_dvou_prumeru_scenar.txt)

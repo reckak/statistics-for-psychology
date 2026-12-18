@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 2
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_02_cetnosti_a_rozdeleni_scenar.txt) pokrývá snímky 1–30. Má 3 879 slov bez značek při dělení běžnými mezerami (dříve 3 913). Orientačně jde o 31–37 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Nulová hodnota a její četnost, více odpovědí, hranice intervalů, grafy a efekt podlahy. Změněné komentáře mají čísla 1, 4, 5, 7, 9, 10, 12, 14, 15, 17, 18, 19, 20, 21, 23, 25, 26, 30.
+
+[Manifest](kapitola_02_cetnosti_a_rozdeleni_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 141 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-12-17 na výslovnou žádost autora, bez syntézy řeči. Pro syntézu
 je určen [mluvený text v UTF-8](kapitola_02_cetnosti_a_rozdeleni_scenar.txt) bez
 řádků se značkami snímků. Tento dokument ani

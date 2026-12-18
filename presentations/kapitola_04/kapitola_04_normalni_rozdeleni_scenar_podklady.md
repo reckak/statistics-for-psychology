@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 4
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_04_normalni_rozdeleni_scenar.txt) pokrývá snímky 1–33. Má 3 687 slov bez značek při dělení běžnými mezerami (dříve 3 715). Orientačně jde o 29–35 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Standardizace, modelové percentilové pořadí, odečítání z grafů a pravý chvost. Změněné komentáře mají čísla 6, 14, 17, 18, 19, 20, 21, 23, 27, 28, 30, 32.
+
+[Manifest](kapitola_04_normalni_rozdeleni_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 367 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-12-17. Mluvený text je v souboru
 [kapitola_04_normalni_rozdeleni_scenar.txt](kapitola_04_normalni_rozdeleni_scenar.txt)
 (UTF-8, konce řádků LF, bez BOM). Tento dokument ani

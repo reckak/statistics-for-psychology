@@ -4,7 +4,7 @@ Vítejte u výkladu k první kapitole. Nahrávku si pouštějte spolu se snímky
 Dnes se budeme zabývat tím, co si potřebujeme ujasnit dřív, než začneme cokoli počítat. Psychologické otázky bývají obecné, například zda spánek souvisí s pamětí. Abychom na ně mohli odpovědět pomocí dat, musíme určit, koho budeme sledovat, co přesně zaznamenáme a které závěry budou získaná data podporovat. Jako průběžný příklad nám poslouží modelová studyje spánku a vybavování slov. Její čísla jen ilustrují postupy. Nedokládají skutečný vztah mezi spánkem a pamětí.
 
 [Snímek 2: Obsah přednášky]
-Výklad má sedm částí. Nejprve převedeme obecnou otázku na proměnné a hodnoty. Potom vymezíme, o kom chceme něco tvrdit, a rozlišíme popis dat, zobecnění a závěr o příčině. Třetí část ukáže, co k příčinnému závěru přidává experiment. Čtvrtá a pátá část se věnují měření: co ukazatel zachycuje a které vztahy mezi hodnotami smíme vykládat. V šesté části rozlišíme druhy chyb a zdroje nejistoty a vysvětlíme reliabilitu a validytu měření. Sedmá část ukáže, jak údaje uspořádat do datové matice. Samostatné procvičování najdete na konci prezentace.
+Čeká nás sedm výkladových částí a na konci samostatné procvičování. Od výzkumné otázky se dostaneme k tomu, koho budeme sledovat a jaké závěry budeme moci vyvodit. Potom si ukážeme, jak měřit psychologické vlastnosti, jak posoudit kvalitu měření a jak údaje uspořádat do datové matice.
 
 [Snímek 3: Od otázky k proměnným]
 Začneme tím, jak z běžné zkušenosti vznikne otázka, kterou lze zkoumat pomocí dat, a jak vypadá záznam o jednom účastníkovi.
@@ -14,7 +14,7 @@ Na snímku je výrok, který zná mnoho studentů: po krátkém spánku si nic n
 
 Výrok proto potřebujeme zpřesnit. Kolik hodin je krátký spánek? Kterou stránku paměti máme na mysli a jak ji posoudíme? V naší modelové studyji se ptáme, zda studentem uvedená doba spánku předchozí noci souvisí s počtem slov, která si vybaví ze seznamu dvanácti slov. Takové zpřesnění nemusí zachytit všechno důležité a případný vztah nemusí být příčinný.
 
-Statystyka zahrnuje postupy, které pomáhají plánovat sběr dat, data popisovat a vyvozovat z nich závěry s přihlédnutím k nejistotě. Statystické uvažování tedy potřebujeme už při rozhodování, jaká data mohou na otázku odpovědět. Kdyby část lidí uvedla dobu spánku a část dobu strávenou v posteli, ani správný výpočet by nezachránil údaje, které neznamenají totéž. A nejistotu zcela neodstraní ani dobře provedená studyje.
+Statystyka zahrnuje postupy, které pomáhají plánovat sběr dat, data popisovat a vyvozovat z nich závěry s přihlédnutím k nejistotě. Statystycké uvažování tedy potřebujeme už při rozhodování, jaká data mohou na otázku odpovědět. Kdyby část lidí uvedla dobu spánku a část dobu strávenou v posteli, ani správný výpočet by nezachránil údaje, které neznamenají totéž. A nejistotu zcela neodstraní ani dobře provedená studyje.
 
 [Snímek 5: Případ, proměnná a hodnota]
 Podívejme se na záznam o jednom účastníkovi. Student s označením pé​nula​jedna uvedl šest hodin spánku, správně vybavil pět slov a přišel dopoledne.
@@ -47,7 +47,7 @@ Způsob získání účastníků rozhoduje o tom, na koho lze závěr vztáhnout
 
 Příležitostný výběr získává lidi podle dostupnosti, například ve vlastním semináři. Když se přihlásí jen dobrovolníci, složení dále ovlivní ochota zúčastnit se. Takové výběry jsou v psychologii běžné. Přenos závěrů na další lidi však musíme zdůvodnit zvlášť. Mnoho psychologických studyí zkoumá hlavně lidi ze západních, vzdělaných a bohatých společností a jejich výsledky nemusí platit jinde.
 
-Pravděpodobnostní výběr není totéž co reprezentatyvnost, tedy to, nakolik výběr vystihuje populaci v ohledech důležitých pro závěr. Větší počet účastníků nevhodný nábor neopraví. A losování neodstraní problém, že různí lidé jsou různě ochotní odpovědět.
+Pravděpodobnostní výběr není totéž co reprezentatyvnost, tedy to, nakolik výběr vystihuje populaci v ohledech důležitých pro závěr. Větší počet účastníků nevhodný nábor neopraví.
 
 [Snímek 10: Souvislost, příčina a experiment]
 Třetí část odpovídá na otázku, kdy smíme souvislost dvou proměnných vykládat jako příčinný vztah a co k tomu přidává experiment s náhodným přiřazením.
@@ -62,10 +62,10 @@ Tento snímek patří k nepovinnému rozšíření. Body jsou simulovaní studen
 
 V levém grafu je na vodorovné ose studyjní motyvace a na svislé školní úspěšnost. Barvy a tvary bodů rozlišují nízkou, střední a vysokou podporu vyučujícího. V celém souboru jde vyšší motyvace ruku v ruce s vyšší úspěšností, uvnitř skupin se stejnou podporou je ale souvislost slabá. Data jsme vytvořili tak, aby podpora zvyšovala obě hodnoty. Podpora je tu společnou příčinou.
 
-V pravém grafu sledujeme inteligenci a motyvaci. V modelu obě přispívají ke školní úspěšnosti, která je jejich společným následkem, a v celém souboru spolu téměř nesouvisejí. Mezi jedničkáři, vyznačenými oranžovými trojúhelníky, se však objevuje záporná souvislost. Výborného výsledku totiž dosáhne i ten, komu nižší hodnotu jedné vlastnosti vyrovná vyšší hodnota druhé. Omezíme-li zkoumání na lidi, kteří splňují určitou podmínku výsledku, můžeme souvislost vytvořit nebo změnit. Tomu se říká zkreslení při výběru podle společného následku.
+V pravém grafu čteme na vodorovné ose inteligenci a na svislé studyjní motyvaci. V modelu obě přispívají ke školní úspěšnosti, která je jejich společným následkem, a v celém souboru spolu téměř nesouvisejí. Mezi jedničkáři, vyznačenými oranžovými trojúhelníky, se však objevuje záporná souvislost. Výborného výsledku totiž dosáhne i ten, komu nižší hodnotu jedné vlastnosti vyrovná vyšší hodnota druhé. Omezíme-li zkoumání na lidi, kteří splňují určitou podmínku výsledku, můžeme souvislost vytvořit nebo změnit. Tomu se říká zkreslení při výběru podle společného následku.
 
 [Snímek 13: Experiment: ticho a rušivé zvuky]
-Experiment vytváří jinou situaci. Výzkumník v něm záměrně mění určitou podmínku a sleduje její důsledky. Jedna skupina se učí seznam slov v tichu, druhá za přítomnosti zvukové nahrávky. Ostatní okolnosti se snažíme zachovat stejné: stejný seznam, stejné instrukce a stejný čas na učení i odpověď. Kdyby skupina se zvuky dostala i těžší seznam, nemohli bychom rozlišit, zda její horší výkon způsobily zvuky, nebo obtížnost.
+Vraťme se k vybavování slov. Tentokrát budeme sami měnit prostředí, ve kterém se lidé učí. V experimentu výzkumník záměrně mění určitou podmínku a sleduje její důsledky. Jedna skupina se učí seznam slov v tichu, druhá za přítomnosti zvukové nahrávky. Ostatní okolnosti se snažíme zachovat stejné: stejný seznam, stejné instrukce a stejný čas na učení i odpověď. Kdyby skupina se zvuky dostala i těžší seznam, nemohli bychom rozlišit, zda její horší výkon způsobily zvuky, nebo obtížnost.
 
 O tom, kdo bude v které podmínce, rozhoduje náhodné přiřazení, například předem připravené losování. Nerozhoduje tedy paměť ani přání účastníka. Kdyby si lidé vybírali sami, mohli by ticho častěji volit ti, které zvuky snadno rozptylují. Rozdíl výsledků by pak odrážel i odlišné složení skupin.
 
@@ -105,7 +105,7 @@ Tento počet je ukazatelem výkonu v dané úloze. O paměti přináší informa
 [Snímek 19: Co ukazatel zachytí a co ne]
 Víme už, že konstrukt není totožný se svým ukazatelem. S​chéma ukazuje, kolik z konstruktu zaznamenaná proměnná zachytí a co se do ní dostane navíc. Velikost ploch neodpovídá žádným změřeným podílům.
 
-Velká plocha je konstrukt paměti. Uvnitř leží naše operacionalizace, bezprostřední vybavení slov, a v ní ještě užší zaznamenaná proměnná: počet slov z jednoho konkrétního seznamu. Mimo záznam zůstává například rozpoznávání viděného, vzpomínky na osobní události nebo zapamatování nového učiva.
+Velká plocha je konstrukt paměti. Menší plocha ukazuje, kterou část paměti zkoušíme bezprostředním vybavováním slov. Všimněte si oválu, který představuje počet vybavených slov z jednoho konkrétního seznamu. Mimo záznam zůstává například rozpoznávání viděného, vzpomínky na osobní události nebo zapamatování nového učiva.
 
 Oranžová část zaznamenané proměnné přečnívá mimo konstrukt. Představuje vlivy, které k paměti nepatří, například znalost češtiny, únavu v den měření nebo snahu účastníka. Do čísla se dostanou spolu s pamětí a z jeho hodnoty je neoddělíme.
 
@@ -126,8 +126,6 @@ Intervalová úroveň navíc dovoluje vykládat rovnost rozdílů. U teploty ve 
 
 Poměrová úroveň přidává věcně určený nulový bod, takže mají smysl i poměry. Osm hodin spánku je dvojnásobek čtyř hodin a nula hodin znamená žádný spánek. Podobně deset vybavených slov je dvakrát více než pět. Dvojnásobnou paměťovou s​chopnost tím ale nedokládáme, protože poměrový výklad počtu se nepřenáší na konstrukt.
 
-U psychologického dotazníku nesmíme intervalový výklad odvodit jen z toho, že body mají stejné rozestupy. Rozdíl mezi deseti a patnácti body v dotazníku únavy by musel znamenat stejně velký rozdíl v únavě jako rozdíl mezi dvaceti a dvaceti​pěti body.
-
 [Snímek 23: Co se zachová při změně zápisu]
 Čtyři úrovně můžeme s​hrnout jedinou otázkou, kterou vidíte nahoře: jak lze změnit čísla, aniž by se změnila zachycená informace? V každém řádku s​chématu je vlevo úroveň, uprostřed příklad změny zápisu a vpravo to, co se zachová.
 
@@ -135,10 +133,8 @@ U nominálních kategorií smíme kódy libovolně vyměnit. Ticho a zvuky můž
 
 U intervalového měření smíme změnit jednotku i nulový bod, jako při převodu stupňů Celsia na stupně Fahrenheita. Oba rozdíly pěti stupňů Celsia odpovídají devíti stupňům Fahrenheita, stejné rozdíly tedy zůstanou stejné. Poměr ale ne. Dvacet ku deseti dává dva, šedesát​osm ku padesáti jen jedna​celá​tři​šest. U poměrového měření smíme změnit jen jednotku, například hodiny na minuty. Poměr osmi a čtyř hodin je stejný jako poměr čtyř​set​osmdesáti a dvou​set​čtyřiceti minut.
 
-Tatáž vlastnost může být zaznamenána na různé úrovni podle toho, jak se ptáme. Přesný věk je poměrový údaj, věková pásma jsou ordynální a odpověď ano nebo ne na otázku, zda je člověku dvacet až třicet let, je nominální.
-
 [Snímek 24: Psychologické skóry a význam rozdílů]
-Testový skór je číselný výsledek získaný podle pravidel testu, například součtem bodů. Pravidla bodování ale samy nedokládají, že body zachycují stejně velké kroky v psychologické vlastnosti. Rozdíl mezi í​kvé sto a sto​pět je číselně stejný jako mezi sto​pět a sto​deset. Z toho samotného neplyne, že jde o stejné rozdíly v inteligenci. Potřebujeme oporu pro konkrétní test a účel použití.
+Testový skór je číselný výsledek získaný podle pravidel testu, například součtem bodů. Pravidla bodování ale sama nedokládají, že body zachycují stejně velké kroky v psychologické vlastnosti. Rozdíl mezi í​kvé sto a sto​pět je číselně stejný jako mezi sto​pět a sto​deset. Z toho samotného neplyne, že jde o stejné rozdíly v inteligenci. Potřebujeme oporu pro konkrétní test a účel použití.
 
 O kvaziintervalovém měření mluvíme tehdy, když pro určitý účel zacházíme s rozdíly ve skórech jako s přibližně srovnatelnými. Jde o zdůvodňované přiblížení s omezeními, ne o pátou úroveň měření.
 
@@ -180,9 +176,9 @@ Vlevo nahoře jsou výsledky stálé a blízko středu. Vlevo dole jsou stálé,
 [Snímek 30: Jak spolu souvisí reliabilita a validita]
 Reliabilita a validyta spolu souvisejí ve dvou směrech. Zaprvé, reliabilita je podmínkou validyty. Pokud výsledky téhož člověka při opakování hodně kolísají, jednotlivý výsledek nemůže dobře vypovídat o měřené vlastnosti, ať míříme kamkoli. Vysoká reliabilita ale validytu nezaručuje, jak ukazoval levý dolní terč.
 
-Zadruhé, validyta je podmínkou toho, aby odhad reliability dával smysl. Reliabilita je přesnost měření něčeho. Když víme, jak stálé jsou výsledky, ještě nevíme, čeho stálost to je. Představte si záměrně nesmyslný test. Body za nesouvisející otázky vynásobíme počtem písmen ve jménu účastníka. Výsledek bude při opakování velmi stálý, a přesto neměří nic smysluplného. A když počet vybavených slov silně ovlivňuje znalost češtiny, popisuje vysoká stálost stálost směsi paměti a jazyka, ne přesnost měření paměti. Nejdřív se tedy ptáme, co měříme, a teprve potom, jak přesně.
+Zadruhé, validyta je podmínkou toho, aby odhad reliability dával smysl. Reliabilita je přesnost měření něčeho. Když víme, jak stálé jsou výsledky, ještě nevíme, čeho stálost to je. Představte si záměrně nesmyslný test. Body za nesouvisející otázky sečteme a součet vynásobíme počtem písmen ve jménu účastníka. Takový výsledek může být při opakování velmi stálý, přestože test neměří žádnou smysluplnou vlastnost.
 
-Častým omylem je úvaha, že test, který dává stálé výsledky, měří dobře. Správně zní: výsledky jsou stálé, reliabilita je tedy dobrá. Zda zachycují paměť, musíme doložit zvlášť.
+Vraťme se k vybavování slov. Stálý může být i výsledek, v němž se mísí paměť se znalostí češtiny. Abychom jeho stálost mohli vykládat jako přesnost měření paměti, musíme doložit, že test paměť skutečně měří.
 
 [Snímek 31: Datová matice]
 Sedmá část odpovídá na otázku, jak získané údaje uspořádat a popsat, abychom poznali, ke komu který údaj patří a co znamená.
@@ -190,7 +186,7 @@ Sedmá část odpovídá na otázku, jak získané údaje uspořádat a popsat, 
 [Snímek 32: Datová matice: modelová data]
 Datová matice má v jednom řádku jeden případ, v jednom sloupci jednu proměnnou a v buňce její hodnotu. Záhlaví obsahuje názvy proměnných a není dalším případem.
 
-První řádek říká, že student pé​nula​jedna uvedl šest hodin spánku, vybavil pět slov, přišel dopoledne a odpočatost ohodnotil dvojkou. U studenta pé​nula​pět chybí odhad doby spánku. U studenta pé​nula​šest je naopak znám skutečný nulový výsledek. Úlohu dokončil, ale nevybavil žádné slovo. Chybějící údaj a nula nejsou zaměnitelné. Z šesti modelových řádků přitom žádný vztah mezi spánkem a výkonem nevyvozujeme.
+První řádek říká, že student pé​nula​jedna uvedl šest hodin spánku, vybavil pět slov, přišel dopoledne a odpočatost ohodnotil dvojkou. U studenta pé​nula​pět chybí odhad doby spánku. U studenta pé​nula​šest je naopak znám skutečný nulový výsledek. Z šesti modelových řádků přitom žádný vztah mezi spánkem a výkonem nevyvozujeme.
 
 Identyfikátor je stálé označení účastníka, ne pořadí řádku. Když tabulku seřadíme jinak, student pé​nula​jedna zůstane pé​nula​jedna. Názvy sloupců volíme krátké, bez mezer a bez háčků a čárek. Kódování přiřazuje odpovědím hodnoty podle stanovených pravidel. Číselný kód kategorie ale nevyjadřuje množství.
 
@@ -199,8 +195,10 @@ Samotná matice nestačí. Přehled proměnných a jejich kódování vysvětluj
 [Snímek 33: Chybějící údaj, nula a číselný kód]
 Chybějící údaj znamená, že hodnotu nemáme. Otázka byla přeskočena, měření neproběhlo nebo se záznam ztratil. Nula naproti tomu může být platný výsledek. Pokud člověk dokončil úlohu a nevybavil žádné slovo, zapíšeme nulu. Pokud úloha neproběhla kvůli poruše počítače, výsledek chybí. Kdybychom zapsali nulu, vytvořili bychom výkon, který jsme nezměřili.
 
+Dvojkou ve třetím řádku tabulky označujeme odpoledne. Číslo tu říká, do které kategorie údaj patří.
+
 Pro výpočty přímo v Excelu ponecháváme chybějící údaje v prázdných buňkách a důvod chybění uchováme v samostatném sloupci. Ani to nezaručí správný výsledek každého výpočtu. Součet zcela prázdných buněk může vrátit nulu.
 
-Pro statystický program lze chybění označit zvláštním kódem, například minus devadesát​devět. Kód musí ležet mimo přípustné hodnoty proměnné a jeho význam musí být popsán. Před analýzou musíme zajistit, aby jej program rozpoznal jako chybění. Jinak se započítá jako obyčejné číslo. Neobvyklou hodnotu, třeba padesát hodin spánku u studenta pé​nula​čtyři, opravíme jen tehdy, když formulář jednoznačně uvádí pět, a opravu zaznamenáme. Původní data přitom zachováme.
+Pro statystycký program lze chybění označit zvláštním kódem, například minus devadesát​devět. Kód musí ležet mimo přípustné hodnoty proměnné a jeho význam musí být popsán. Před analýzou musíme zajistit, aby jej program rozpoznal jako chybění. Jinak se započítá jako obyčejné číslo. Představte si, že bychom u studenta pé​nula​čtyři omylem zapsali padesát hodin spánku. Na pět hodin údaj opravíme jen tehdy, když tuto hodnotu jednoznačně potvrzuje původní formulář. Opravu zaznamenáme. Původní data přitom zachováme.
 
 Tím končí výkladová část prezentace. Následuje procvičování a možná řešení úloh najdete v podrobných poznámkách.

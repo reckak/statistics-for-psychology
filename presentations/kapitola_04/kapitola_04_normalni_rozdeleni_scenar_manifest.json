@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "script": "presentations/kapitola_04/kapitola_04_normalni_rozdeleni_scenar.txt",
-  "script_sha256": "e13b6a7c9f4b4c49cfcbd9d2b2f2e4032ad28063f823cdf437bb8a32917f600b",
-  "synthesis_input_sha256": "250f03b17a6004e4c607742b1b196f9671a18191c161b44ce8d80cc24ea1151a",
+  "script_sha256": "789682505278cb6ec01a1aa035c48521fe14bc7f21023b521b4a28627b27675a",
+  "synthesis_input_sha256": "ec2a57a16ccc90c43d11c2362bfdb0f67a40b2df4c1e2eeee873783cab4df27d",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
-  "word_count": 3715,
-  "character_count": 26528,
+  "word_count": 3687,
+  "character_count": 26004,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -21,21 +21,21 @@
     "exclusions": "Procvičování (předěl, úlohy 1–6 a práce v Excelu) a jeho řešení, otázky k zamyšlení, organizační pokyny a bibliografické zápisy."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    30,
+    29,
     35
   ],
   "sources": [
     {
       "path": "presentations/kapitola_04/kapitola_04_normalni_rozdeleni.pptx",
-      "sha256": "0d3bb113dec997e3930270179931ef1b2b2ce8d88f2bb6d869888fb6544d8f72"
+      "sha256": "19aa0e9fbc6fec251baff144faee8d093cf04ce6bb42e8afc466daeb2920d875"
     },
     {
       "path": "presentations/kapitola_04/kapitola_04_poznamky.docx",
-      "sha256": "0ce406ba9cd4cfef0866687c0dc712f56ddd2629cf15387c19b33b1aaf374e94"
+      "sha256": "7877c9f09e4a34f6229d97c81c13256e0f7766d7c6d6eba27e411a53d2f4bc74"
     },
     {
       "path": "quarto/kapitola_04.qmd",
-      "sha256": "9981e077a5d4898c007046c75dc3d6ff0c7b1aba424832b178151c0ce29d3327"
+      "sha256": "8e2801842b5562486f872395052c3dd4a1c86d0368c7f9e676603422c8d5ead5"
     },
     {
       "path": "scripts/kapitola_04.R",
@@ -43,7 +43,7 @@
     },
     {
       "path": "scripts/kapitola_04-prezentace-grafy.R",
-      "sha256": "cfc7024e30592b7a13d64fc894ddca79ab5a6e56c706a8f0c30d6edf23aacb3c"
+      "sha256": "10dd4d56c098de266e60140767d86043926e6f40d468b520ff1f6121712c4398"
     }
   ],
   "slides": [
@@ -94,15 +94,15 @@
       "title": "Standardizace nemění tvar rozdělení",
       "marker": "[Snímek 6: Standardizace nemění tvar rozdělení]",
       "start_character": 3389,
-      "end_character": 4198,
-      "word_count": 119
+      "end_character": 4218,
+      "word_count": 120
     },
     {
       "number": 7,
       "title": "Normální rozdělení jako model",
       "marker": "[Snímek 7: Normální rozdělení jako model]",
-      "start_character": 4198,
-      "end_character": 4358,
+      "start_character": 4218,
+      "end_character": 4378,
       "word_count": 23,
       "kind": "section"
     },
@@ -110,48 +110,48 @@
       "number": 8,
       "title": "Normální rozdělení je model, ne data",
       "marker": "[Snímek 8: Normální rozdělení je model, ne data]",
-      "start_character": 4358,
-      "end_character": 5270,
+      "start_character": 4378,
+      "end_character": 5290,
       "word_count": 136
     },
     {
       "number": 9,
       "title": "Dva parametry: N(μ, σ)",
       "marker": "[Snímek 9: Dva parametry: N(μ, σ)]",
-      "start_character": 5270,
-      "end_character": 6211,
+      "start_character": 5290,
+      "end_character": 6231,
       "word_count": 147
     },
     {
       "number": 10,
       "title": "Podíl výsledků je plocha, ne výška křivky",
       "marker": "[Snímek 10: Podíl výsledků je plocha, ne výška křivky]",
-      "start_character": 6211,
-      "end_character": 7380,
+      "start_character": 6231,
+      "end_character": 7400,
       "word_count": 165
     },
     {
       "number": 11,
       "title": "Jedna přesná hodnota a zaokrouhlený výsledek",
       "marker": "[Snímek 11: Jedna přesná hodnota a zaokrouhlený výsledek]",
-      "start_character": 7380,
-      "end_character": 8210,
+      "start_character": 7400,
+      "end_character": 8230,
       "word_count": 124
     },
     {
       "number": 12,
       "title": "Orientační pravidlo 68–95–99,7",
       "marker": "[Snímek 12: Orientační pravidlo 68–95–99,7]",
-      "start_character": 8210,
-      "end_character": 9142,
+      "start_character": 8230,
+      "end_character": 9162,
       "word_count": 118
     },
     {
       "number": 13,
       "title": "Od hodnoty k podílu a zpět",
       "marker": "[Snímek 13: Od hodnoty k podílu a zpět]",
-      "start_character": 9142,
-      "end_character": 9287,
+      "start_character": 9162,
+      "end_character": 9307,
       "word_count": 22,
       "kind": "section"
     },
@@ -159,162 +159,162 @@
       "number": 14,
       "title": "Distribuční funkce kumuluje plochu zleva",
       "marker": "[Snímek 14: Distribuční funkce kumuluje plochu zleva]",
-      "start_character": 9287,
-      "end_character": 10406,
-      "word_count": 153
+      "start_character": 9307,
+      "end_character": 10519,
+      "word_count": 166
     },
     {
       "number": 15,
       "title": "Pod hranicí, nad ní a mezi dvěma mezemi",
       "marker": "[Snímek 15: Pod hranicí, nad ní a mezi dvěma mezemi]",
-      "start_character": 10406,
-      "end_character": 11406,
+      "start_character": 10519,
+      "end_character": 11519,
       "word_count": 132
     },
     {
       "number": 16,
       "title": "Od podílu zpět k hranici: modelový percentil",
       "marker": "[Snímek 16: Od podílu zpět k hranici: modelový percentil]",
-      "start_character": 11406,
-      "end_character": 12519,
+      "start_character": 11519,
+      "end_character": 12632,
       "word_count": 153
     },
     {
       "number": 17,
       "title": "Prostředních 95 % a horních 5 % jsou různé úlohy",
       "marker": "[Snímek 17: Prostředních 95 % a horních 5 % jsou různé úlohy]",
-      "start_character": 12519,
-      "end_character": 13643,
-      "word_count": 139
+      "start_character": 12632,
+      "end_character": 13765,
+      "word_count": 140
     },
     {
       "number": 18,
       "title": "Hodnoty z, které je užitečné znát zpaměti",
       "marker": "[Snímek 18: Hodnoty z, které je užitečné znát zpaměti]",
-      "start_character": 13643,
-      "end_character": 15037,
-      "word_count": 175
+      "start_character": 13765,
+      "end_character": 14410,
+      "word_count": 91
     },
     {
       "number": 19,
       "title": "Standardní skóry v psychologii",
       "marker": "[Snímek 19: Standardní skóry v psychologii]",
-      "start_character": 15037,
-      "end_character": 15183,
-      "word_count": 19,
+      "start_character": 14410,
+      "end_character": 14575,
+      "word_count": 24,
       "kind": "section"
     },
     {
       "number": 20,
       "title": "Stejná poloha, různá čísla: standardní skóry",
       "marker": "[Snímek 20: Stejná poloha, různá čísla: standardní skóry]",
-      "start_character": 15183,
-      "end_character": 16339,
-      "word_count": 156
+      "start_character": 14575,
+      "end_character": 15906,
+      "word_count": 189
     },
     {
       "number": 21,
       "title": "Steny a staniny: pásma místo jemné škály",
       "marker": "[Snímek 21: Steny a staniny: pásma místo jemné škály]",
-      "start_character": 16339,
-      "end_character": 17644,
-      "word_count": 190
+      "start_character": 15906,
+      "end_character": 17204,
+      "word_count": 199
     },
     {
       "number": 22,
       "title": "Standardizace není normalizace",
       "marker": "[Snímek 22: Standardizace není normalizace]",
-      "start_character": 17644,
-      "end_character": 18637,
+      "start_character": 17204,
+      "end_character": 18197,
       "word_count": 132
     },
     {
       "number": 23,
       "title": "Je normální model přiměřený?",
       "marker": "[Snímek 23: Je normální model přiměřený?]",
-      "start_character": 18637,
-      "end_character": 18776,
-      "word_count": 21,
+      "start_character": 18197,
+      "end_character": 18320,
+      "word_count": 18,
       "kind": "section"
     },
     {
       "number": 24,
       "title": "Začínáme významem měření a histogramem",
       "marker": "[Snímek 24: Začínáme významem měření a histogramem]",
-      "start_character": 18776,
-      "end_character": 19779,
+      "start_character": 18320,
+      "end_character": 19323,
       "word_count": 142
     },
     {
       "number": 25,
       "title": "Normální Q–Q graf: data proti kvantilům modelu",
       "marker": "[Snímek 25: Normální Q–Q graf: data proti kvantilům modelu]",
-      "start_character": 19779,
-      "end_character": 20664,
+      "start_character": 19323,
+      "end_character": 20208,
       "word_count": 126
     },
     {
       "number": 26,
       "title": "Jak vzniká bod Q–Q grafu",
       "marker": "[Snímek 26: Jak vzniká bod Q–Q grafu]",
-      "start_character": 20664,
-      "end_character": 21761,
+      "start_character": 20208,
+      "end_character": 21305,
       "word_count": 157
     },
     {
       "number": 27,
       "title": "Normální model: body kolísají kolem přímky",
       "marker": "[Snímek 27: Normální model: body kolísají kolem přímky]",
-      "start_character": 21761,
-      "end_character": 22599,
-      "word_count": 115
+      "start_character": 21305,
+      "end_character": 22098,
+      "word_count": 109
     },
     {
       "number": 28,
       "title": "Zešikmení doprava: oblouk a vysoký pravý konec",
       "marker": "[Snímek 28: Zešikmení doprava: oblouk a vysoký pravý konec]",
-      "start_character": 22599,
-      "end_character": 23197,
-      "word_count": 83
+      "start_character": 22098,
+      "end_character": 22712,
+      "word_count": 85
     },
     {
       "number": 29,
       "title": "Zešikmení doleva: opačný oblouk pod stropem",
       "marker": "[Snímek 29: Zešikmení doleva: opačný oblouk pod stropem]",
-      "start_character": 23197,
-      "end_character": 23793,
+      "start_character": 22712,
+      "end_character": 23308,
       "word_count": 81
     },
     {
       "number": 30,
       "title": "Těžší chvosty: leptokurtické rozdělení",
       "marker": "[Snímek 30: Těžší chvosty: leptokurtické rozdělení]",
-      "start_character": 23793,
-      "end_character": 24455,
-      "word_count": 82
+      "start_character": 23308,
+      "end_character": 23894,
+      "word_count": 77
     },
     {
       "number": 31,
       "title": "Lehčí chvosty: platykurtické rozdělení",
       "marker": "[Snímek 31: Lehčí chvosty: platykurtické rozdělení]",
-      "start_character": 24455,
-      "end_character": 25050,
+      "start_character": 23894,
+      "end_character": 24489,
       "word_count": 81
     },
     {
       "number": 32,
       "title": "Směs dvou skupin: dva vrcholy a zlom uprostřed",
       "marker": "[Snímek 32: Směs dvou skupin: dva vrcholy a zlom uprostřed]",
-      "start_character": 25050,
-      "end_character": 25692,
-      "word_count": 93
+      "start_character": 24489,
+      "end_character": 25168,
+      "word_count": 99
     },
     {
       "number": 33,
       "title": "Přiměřenost modelu je závěr s omezeními",
       "marker": "[Snímek 33: Přiměřenost modelu je závěr s omezeními]",
-      "start_character": 25692,
-      "end_character": 26528,
+      "start_character": 25168,
+      "end_character": 26004,
       "word_count": 113
     }
   ],
@@ -428,29 +428,6 @@
   ],
   "avoided_terms": "Ve výkladu nezazní slova typický, indicie, linie, adolescent, statistika ani jména Howell a Wechsler; výklad je obchází jiným vyjádřením (k čemu se hodnota obvykle používá, vodítko, body pod sebou, dospívající). Zápis N(μ, σ) se nečte, model je popsán slovy. Funkce PERCENTIL.INC zůstává jen v poznámkách.",
   "remaining_di_ti_ni_words_reviewed": [
-    "Ani",
-    "Dolní",
-    "Dystribuční",
-    "Extrémní",
-    "Hlavním",
-    "Horní",
-    "Hranice",
-    "Hromadí",
-    "Jediná",
-    "Jediný",
-    "Nejnižší",
-    "Není",
-    "Normální",
-    "Nyní",
-    "Podíl",
-    "Poslední",
-    "Pořadí",
-    "První",
-    "Rozdělení",
-    "Spojnice",
-    "Standardní",
-    "Třetí",
-    "Vnitřní",
     "ani",
     "deseti",
     "desetinné",
@@ -459,23 +436,26 @@
     "dokončení",
     "dolní",
     "dolních",
-    "dosavadní",
     "dvanácti",
     "dyskrétní",
     "dystribuční",
     "díky",
     "dílku",
     "dělení",
+    "hlavním",
     "horní",
     "horních",
     "horním",
     "hranice",
     "hranici",
     "hranicí",
+    "hromadí",
     "ilustrační",
     "jedenácti",
     "jediná",
+    "jediný",
     "jediným",
+    "jedničkou",
     "jedním",
     "konkrétní",
     "konkrétních",
@@ -508,8 +488,10 @@
     "normálního",
     "normálním",
     "normálnímu",
+    "nyní",
     "ní",
     "ním",
+    "nízko",
     "níž",
     "obrátit",
     "odečítáním",
@@ -517,18 +499,18 @@
     "odpovědí",
     "odůvodnit",
     "omezení",
-    "orientačního",
+    "ostatní",
     "padesáti",
-    "padesátidvou",
-    "padesátidvěma",
+    "padesáti​dvou",
+    "padesáti​dvěma",
     "platí",
-    "podcenil",
     "podíl",
     "podílem",
     "podílu",
     "podíly",
     "podílů",
     "podílům",
+    "podívejte",
     "poslední",
     "posoudit",
     "posouzení",
@@ -541,12 +523,12 @@
     "procvičování",
     "prostředních",
     "provádí",
-    "provádíme",
     "první",
     "prvním",
     "prvnímu",
     "pěti",
     "převádí",
+    "převádíme",
     "přiblížením",
     "přiřadí",
     "přiřadíme",
@@ -571,8 +553,9 @@
     "tíha",
     "tím",
     "tímto",
+    "třetí",
     "třiceti",
-    "třicetidevíti",
+    "třiceti​devíti",
     "ujasníme",
     "umožní",
     "umístil",
@@ -587,6 +570,7 @@
     "vlastností",
     "vlastní",
     "vlastním",
+    "vnitřní",
     "vodítko",
     "vrátila",
     "vrátí",
@@ -597,15 +581,17 @@
     "vznikly",
     "vzniku",
     "vzniká",
+    "zaokrouhlení",
     "zaokrouhlování",
     "zatím",
     "zatímco",
     "zavádí",
+    "zjistit",
     "změnilo",
     "znalosti",
+    "zpaměti",
     "zvláštní",
     "četnosti",
-    "čtvrtinu",
     "čtyřiceti",
     "části",
     "částí",
@@ -614,7 +600,7 @@
     "šedesáti",
     "šesti"
   ],
-  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například deseti, nikoli, nikde, naproti, totiž, tíha, rodinu, vodítko, souřadnice, spojnice, normální, standardní, lineární, ilustrační, konkrétní a extrémní). Slova desetinné a desetinným (desetinné číslo) nejsou čtením desetinného čísla. Poslechové ověření neproběhlo.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
   "numeric_verification": {
     "method": "Python 3 (statistics.NormalDist), nezávislý přepočet hodnot ve výkladu v ignorované složce tmp/; hodnoty simulovaných souborů na snímcích 27–32 a kroky normalizace převzaty z kapitoly 4 (tabulky tbl-qq-kvantily-04, tbl-qq-koeficienty-04 a tabulka normalizace) a z výstupu scripts/kapitola_04.R.",
     "values": [
@@ -628,7 +614,8 @@
       "Q–Q: p = 0,5/12 ≈ 0,042, kvantil −1,73",
       "z kapitoly: normalizace kroky 0,72 (11 → 12 s) a 0,55 (39 → 52 s); simulace 78,5/92,5, 84,7/35,9/21,8, 22,0/15,1/79,9/87,8, 24,8/77,0; šikmost 2,01, −2,05, −0,04; exces 3,23, −1,06, −1,55"
     ],
-    "result": "Bez rozdílu."
+    "result": "Bez rozdílu.",
+    "scope": "Přepočet z 2026-12-17 pro tehdejší rozsah výkladu. Revize 2026-12-18 kontrolovala změněná místa, celý přepočet neopakovala."
   },
   "checks": {
     "markers_once_in_order": true,
@@ -643,34 +630,26 @@
     "risky_original_forms_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 408,
+    "zwsp_count": 367,
     "zwsp_tokens": {
       "S+U+200B+chéma": 1,
       "Té+U+200B+skór": 1,
       "Zed+U+200B+skór": 5,
-      "devadesát+U+200B+devět": 2,
-      "devadesát+U+200B+devět+U+200B+celých+U+200B+devět": 1,
       "devadesát+U+200B+devět+U+200B+celých+U+200B+sedm": 2,
       "devadesát+U+200B+dva+U+200B+celých+U+200B+pět": 1,
       "devadesát+U+200B+pět": 5,
       "devadesát+U+200B+pět+U+200B+celých+U+200B+čtyři": 1,
       "devadesátý+U+200B+devátý": 6,
       "devadesátý+U+200B+pátý": 1,
-      "devatenáct+U+200B+celých+U+200B+jedna": 1,
-      "devatenáct+U+200B+celých+U+200B+sedm": 1,
       "devatenáct+U+200B+celých+U+200B+šest+U+200B+nula": 1,
-      "dvacet+U+200B+dva+U+200B+celých+U+200B+nula": 1,
       "dvacet+U+200B+jedna+U+200B+celých+U+200B+osm": 1,
-      "dvacet+U+200B+čtyři+U+200B+celých+U+200B+dva+U+200B+čtyři": 1,
       "dvacet+U+200B+čtyři+U+200B+celých+U+200B+osm": 1,
       "dvacátý+U+200B+pátý": 1,
       "dvou+U+200B+set": 1,
       "dvě+U+200B+celé+U+200B+nula+U+200B+jedna": 1,
       "dvě+U+200B+celé+U+200B+nula+U+200B+pět": 1,
-      "dvě+U+200B+celé+U+200B+pět": 2,
-      "dvě+U+200B+celé+U+200B+pět+U+200B+sedm+U+200B+šest": 2,
-      "dvě+U+200B+celé+U+200B+tři": 2,
-      "dvě+U+200B+celé+U+200B+tři+U+200B+dva+U+200B+šest": 1,
+      "dvě+U+200B+celé+U+200B+pět": 3,
+      "dvě+U+200B+celé+U+200B+tři": 1,
       "dvě+U+200B+celé+U+200B+tři+U+200B+pět": 1,
       "jedna+U+200B+celá+U+200B+devět+U+200B+šest": 2,
       "jedna+U+200B+celá+U+200B+devět+U+200B+šest+U+200B+nula": 2,
@@ -704,7 +683,6 @@
       "nula+U+200B+celá+U+200B+sedm+U+200B+dva": 1,
       "nula+U+200B+celá+U+200B+tři+U+200B+nula": 1,
       "nula+U+200B+celá+U+200B+tři+U+200B+čtyři+U+200B+jedna": 1,
-      "nula+U+200B+celá+U+200B+šest+U+200B+sedm+U+200B+čtyři": 1,
       "osmdesát+U+200B+sedm+U+200B+celých+U+200B+osm": 1,
       "osmdesát+U+200B+čtyři+U+200B+celých+U+200B+jedna": 1,
       "osmdesát+U+200B+čtyři+U+200B+celých+U+200B+sedm": 1,
@@ -712,7 +690,6 @@
       "padesáti+U+200B+dvou": 1,
       "padesáti+U+200B+dvěma": 1,
       "patnáct+U+200B+celých+U+200B+devět": 1,
-      "patnáct+U+200B+celých+U+200B+jedna": 1,
       "pět+U+200B+celých+U+200B+pět": 1,
       "s+U+200B+chopnost": 1,
       "s+U+200B+hluky": 1,
@@ -726,12 +703,11 @@
       "sedm+U+200B+celých+U+200B+čtyři": 1,
       "sedmdesát+U+200B+devět+U+200B+celých+U+200B+devět": 1,
       "sedmdesát+U+200B+osm+U+200B+celých+U+200B+pět": 1,
-      "sedmdesát+U+200B+pět+U+200B+celých+U+200B+sedm+U+200B+šest": 1,
       "sedmdesát+U+200B+sedm+U+200B+celých+U+200B+nula": 1,
       "sedmdesátý+U+200B+pátý": 1,
       "sto+U+200B+dvacet+U+200B+dva+U+200B+celých+U+200B+pět": 1,
       "té+U+200B+skór": 1,
-      "tři+U+200B+celé+U+200B+dva+U+200B+devět+U+200B+jedna": 1,
+      "té+U+200B+skórů": 1,
       "tři+U+200B+celé+U+200B+dva+U+200B+tři": 1,
       "třicet+U+200B+celých+U+200B+čtyři+U+200B+nula": 1,
       "třicet+U+200B+pět": 4,
@@ -742,7 +718,8 @@
       "zed+U+200B+skór": 10,
       "zed+U+200B+skórem": 2,
       "zed+U+200B+skóru": 4,
-      "zed+U+200B+skóry": 4,
+      "zed+U+200B+skóry": 3,
+      "zed+U+200B+skórů": 1,
       "í+U+200B+kvé+U+200B+skór": 2,
       "í+U+200B+kvé+U+200B+skórů": 1,
       "čtrnáct+U+200B+celých+U+200B+pět": 1,
@@ -775,5 +752,23 @@
     "Starší nahrávka kapitola_04_normalni_rozdeleni_Adam.mp3 v hlavní pracovní složce (mimo Git) vznikla z dřívější podoby prezentace a tomuto scénáři neodpovídá.",
     "Časy snímků vzniknou až z časování slov po syntéze."
   ],
-  "audio": null
+  "audio": null,
+  "revision": {
+    "date": "2026-12-18",
+    "slides_changed": [
+      6,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      27,
+      28,
+      30,
+      32
+    ],
+    "audio_generated": false
+  }
 }

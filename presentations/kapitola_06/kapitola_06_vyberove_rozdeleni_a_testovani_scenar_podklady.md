@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 6
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt) pokrývá snímky 1–31. Má 5 101 slov bez značek při dělení běžnými mezerami (dříve 5 331). Orientačně jde o 41–49 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Předpoklady modelu, oba směry rozdílu, porovnání testů po řádcích a více testů. Změněné komentáře mají čísla 1, 4, 5, 6, 10, 14, 16, 17, 21, 23, 25, 26, 29, 30, 31.
+
+[Manifest](kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 377 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-11-02, převedeno podle R97 2026-12-17. Mluvený text je v souboru
 [kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt](kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt)
 (UTF-8, konce řádků LF, bez BOM). Tento dokument ani
