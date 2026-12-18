@@ -9,7 +9,7 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 9; neupravujte ručně.
      Zdroje: presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data.pptx (sha256 a0d4df6bc01c5bb38709dffa56968228ac7f14c729df52846c4510f3a4c923fd),
-     presentations/kapitola_09/kapitola_09_poznamky.docx (sha256 920951fad0bb655b8d6379a587549e37716e13c8094c7b89446cd8424cef73eb),
+     presentations/kapitola_09/kapitola_09_poznamky.docx (sha256 946fd1aee69ed7ddcd95fdfe0650d9c0a2d6b91d6bc81b35e408a1fb1cc30e6c),
      presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_manifest.json (sha256 d71a860ee3434138d0d343baf1a228fd2a9c8aed2e231221ed11d58826acbb54). -->
 
 # Kapitola 9: Podíly a kategoriální data {#sec-prezentace-09 .unnumbered}
@@ -1041,17 +1041,17 @@ Zvukový výklad provází snímky 1–30 a trvá 46 minut. Namluvil jej synteti
 [Bez zvukového výkladu]{.prez-cas-snimku}
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
-- Početní úlohy vyžadující Excel jsou v doprovodném sešitu **kapitola_09_podily_a_kategorialni_data_cviceni.xlsx**. Každý list obsahuje zadání, vstupní údaje, blok potřebných vztahů, žlutou pracovní oblast a řešení po krocích s interpretací. Pracovní oblast je rozdělena na malé kroky: každý žlutý řádek je jeden mezivýsledek a odpovídá stejnému řádku řešení, takže student snadno najde, kde se ve výpočtu odchýlil.
+- Početní úlohy vyžadující Excel jsou v doprovodném sešitu **kapitola_09_podily_a_kategorialni_data_cviceni.xlsx**. Každý list obsahuje zadání, vstupní údaje, blok potřebných vztahů, žlutou pracovní oblast a řešení po krocích s interpretací. Pracovní oblast je rozdělena na malé kroky: každý žlutý řádek je jeden mezivýsledek a odpovídá stejnému řádku řešení, takže snadno najdete, kde jste se ve výpočtu odchýlili.
 
-- List **U1_podil** porovnává malý a velký pokus se stejným podílem správných odpovědí, 16 z 36 a 64 ze 144. Studenti počítají 95% Waldovy intervaly (0,282; 0,607) a (0,363; 0,526); výpočetně náročnější Wilsonovy intervaly (0,295; 0,604) a (0,366; 0,526) jsou na listu uvedeny jen pro srovnání a liší se jen o setiny. Ve zprávě uvádíme Wilsonův interval, protože Waldův u malých výběrů a podílů blízko 0 či 1 selhává. Skórový test proti hádání s pravděpodobností 1/3 dává *z* ≈ 1,41 a *p* ≈ 0,157 v malém pokusu a *z* ≈ 2,83 a *p* ≈ 0,005 ve velkém. *List ukazuje, že stejný podíl vede při větším výběru k užšímu intervalu a k jinému rozhodnutí.*
+- List **U1_podil** porovnává malý a velký pokus se stejným podílem správných odpovědí, 16 z 36 a 64 ze 144. Spočítáte 95% Waldovy intervaly (0,282; 0,607) a (0,363; 0,526); výpočetně náročnější Wilsonovy intervaly (0,295; 0,604) a (0,366; 0,526) jsou na listu uvedeny jen pro srovnání a liší se jen o setiny. Ve zprávě uvádíme Wilsonův interval, protože Waldův u malých výběrů a podílů blízko 0 či 1 selhává. Skórový test proti hádání s pravděpodobností 1/3 dává *z* ≈ 1,41 a *p* ≈ 0,157 v malém pokusu a *z* ≈ 2,83 a *p* ≈ 0,005 ve velkém. *List ukazuje, že stejný podíl vede při větším výběru k užšímu intervalu a k jinému rozhodnutí.*
 
-- List **U2_dva_podily** porovnává účast na druhém sezení s připomínkou a bez ní: 45 z 60 proti 33 z 60. Rozdíl je 0,200; studenti nejprve spočítají směrodatné chyby obou podílů (0,0559 a 0,0642), potom směrodatnou chybu rozdílu 0,0851 a 95% Waldův interval (0,033; 0,367). Newcombův interval (0,029; 0,355) je uveden pro srovnání. Test se společným podílem dává *z* ≈ 2,30, *p* ≈ 0,022 a chí-kvadrát ≈ 5,27. Poměr rizik je 1,36 a poměr šancí 2,45.
+- List **U2_dva_podily** porovnává účast na druhém sezení s připomínkou a bez ní: 45 z 60 proti 33 z 60. Rozdíl je 0,200; nejprve spočítáte směrodatné chyby obou podílů (0,0559 a 0,0642), potom směrodatnou chybu rozdílu 0,0851 a 95% Waldův interval (0,033; 0,367). Newcombův interval (0,029; 0,355) je uveden pro srovnání. Test se společným podílem dává *z* ≈ 2,30, *p* ≈ 0,022 a chí-kvadrát ≈ 5,27. Poměr rizik je 1,36 a poměr šancí 2,45.
 
 - List **U3_dobra_shoda** porovnává ročníky 150 respondentů se známým složením fakulty. Očekávané četnosti jsou 52,5; 45; 30 a 22,5, chí-kvadrát ≈ 6,48 se třemi stupni volnosti a *p* ≈ 0,091. Nulovou hypotézu nezamítáme, což ovšem neznamená, že je výběr reprezentativní.
 
 - List **U4_tabulka** zkoumá souvislost ročníku a hlavního zdroje stresu u 200 studentů. Chí-kvadrát ≈ 16,21 se čtyřmi stupni volnosti, *p* ≈ 0,003 a Cramérovo *V* ≈ 0,20. Finance uvádí 17 % studentů prvního, 31 % třetího a 50 % pátého ročníku; největší standardizovaná rezidua jsou 3,57 a −3,31.
 
-- List **U5_parova_data** obsahuje tabulku párových dat 80 studentů s pořadím kategorií ne, ano. Studenti nejprve vypíšou četnosti čtyř typů dvojic: 37 ne → ne, 15 ne → ano, 4 ano → ne a 24 ano → ano. Podíl s potížemi se spánkem vzrostl z 0,350 na 0,488; neshodných dvojic je 19. Přesný McNemarův test dává *p* ≈ 0,019, přibližná verze chí-kvadrát ≈ 6,37 a *p* ≈ 0,012.
+- List **U5_parova_data** obsahuje tabulku párových dat 80 studentů s pořadím kategorií ne, ano. Nejprve vypíšete četnosti čtyř typů dvojic: 37 ne → ne, 15 ne → ano, 4 ano → ne a 24 ano → ano. Podíl s potížemi se spánkem vzrostl z 0,350 na 0,488; neshodných dvojic je 19. Přesný McNemarův test dává *p* ≈ 0,019, přibližná verze chí-kvadrát ≈ 6,37 a *p* ≈ 0,012.
 
 - *Řešení je rozepsané po krocích základními operacemi; funkce CHISQ.TEST, CHISQ.DIST.RT a BINOM.DIST slouží až ke kontrole.* Ke všem listům jsou k dispozici pomocné grafy v samostatném PDF; u U1 a U2 porovnávají Waldův interval s uvedeným Wilsonovým, resp. Newcombovým. Data jsou vlastní modelové údaje pro tuto výuku.
 

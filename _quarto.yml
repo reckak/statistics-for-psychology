@@ -20,10 +20,11 @@ project:
     - /data/kapitola_11/spss/*.sav
     - /data/kapitola_11/csv/*.csv
     # Soubory ke stažení, na které odkazují stránky „Prezentace s výkladem“ (R96): doprovodné sešity
-    # k procvičování, grafy k jejich řešení a sešity výkladu.
+    # k procvičování, grafy k jejich řešení, sešity výkladu a grafy k řešení úloh prezentace.
     - /presentations/kapitola_*/*_cviceni.xlsx
     - /presentations/kapitola_*/*_cviceni_grafy.pdf
     - /presentations/kapitola_*/*_vyklad.xlsx
+    - /presentations/kapitola_*/*_uloha_*_grafy.pdf
     - "!data/*.csv"
     - "!sources/**"
     - "!quarto/README.md"

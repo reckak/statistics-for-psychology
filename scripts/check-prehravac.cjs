@@ -152,7 +152,7 @@ async function zkontroluj(nazev) {
   });
   assert(loaded.every(w => w === snimkyJson.sirka), 'Všechny obrázky snímků se načtou');
   // Soubory ke stažení: stránka nabízí právě ty, které kapitola má (kapitola 1 doprovodný sešit nemá).
-  const keStazeni = fs.readdirSync(presDir).filter(f => /(_cviceni\.xlsx|_cviceni_grafy\.pdf|_vyklad\.xlsx)$/.test(f) && !f.startsWith('~$')).sort();
+  const keStazeni = fs.readdirSync(presDir).filter(f => /(_cviceni\.xlsx|_cviceni_grafy\.pdf|_vyklad\.xlsx|_uloha_\d+_.*_grafy\.pdf)$/.test(f) && !f.startsWith('~$')).sort();
   const odkazy = await page.evaluate(() => [...document.querySelectorAll('.prez-uvod a[href*="/presentations/"]')].map(a => a.href));
   assert.deepEqual(odkazy.map(h => path.posix.basename(new URL(h).pathname)).sort(), keStazeni, 'Odkazy na soubory ke stažení');
   for (const h of odkazy) assert.equal((await page.request.get(h)).status(), 200, `Soubor ke stažení je ve webu: ${h}`);

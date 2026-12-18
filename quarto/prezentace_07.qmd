@@ -9,7 +9,7 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 7; neupravujte ručně.
      Zdroje: presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence.pptx (sha256 baddb28bddfb1be175bae9345536cb7009f426b9b1a27062fb9521db7878f8f7),
-     presentations/kapitola_07/kapitola_07_poznamky.docx (sha256 963056f149ca3a1bb6af9893e657d9bf82e495e99704eee9d83c8c6bfcaaafd4),
+     presentations/kapitola_07/kapitola_07_poznamky.docx (sha256 c44206028157a25587a72110445401fef31267f28171a3d7ca808b4074b04786),
      presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar_manifest.json (sha256 5423c5f6597c349d24db608c5f3aa478adf144541d421d777f2e564334aca9bb). -->
 
 # Kapitola 7: Interval spolehlivosti pro populační průměr, jednovýběrový *t*-test a test ekvivalence {#sec-prezentace-07 .unnumbered}
@@ -1073,7 +1073,7 @@ Zvukový výklad provází snímky 1–32 a trvá 41 minut. Namluvil jej synteti
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
 - Třetí úloha procvičuje volbu směru testu a kritické posouzení alternativního vysvětlení.
 
-- **a)** μ je populační průměr odhadovaného percentilu u studentů s nejslabším výkonem. *H*~1~: μ \> 50, *H*~0~: μ ≤ 50. Jednostranný test je obhajitelný, protože výzkumná otázka je směrová: zajímá nás, zda se nejslabší přeceňují, a průměrný odhad pod 50 by tuto hypotézu nepodpořil v žádném zajímavém smyslu. *Směr musí být zvolen před pohledem na data; volba podle toho, kam průměr padl, by zdvojnásobila skutečnou pravděpodobnost chyby I. druhu.* Přijatelná je i volba oboustranného testu, pokud student uvede, že je opatrnější a že výsledek se tu nezmění.
+- **a)** μ je populační průměr odhadovaného percentilu u studentů s nejslabším výkonem. *H*~1~: μ \> 50, *H*~0~: μ ≤ 50. Jednostranný test je obhajitelný, protože výzkumná otázka je směrová: zajímá nás, zda se nejslabší přeceňují, a průměrný odhad pod 50 by tuto hypotézu nepodpořil v žádném zajímavém smyslu. *Směr musí být zvolen před pohledem na data; volba podle toho, kam průměr padl, by zdvojnásobila skutečnou pravděpodobnost chyby I. druhu.* Přijatelná je i volba oboustranného testu, pokud uvedete, že je opatrnější a že výsledek se tu nezmění.
 
 - **b)** Studenti skutečně patří pod 25. percentil. Omezený prostor dolů jen brání velkým chybám směrem dolů; kdyby se odhadovali bez systematické chyby, jen s náhodnými nepřesnostmi, průměrný odhad by byl o něco vyšší než jejich skutečné umístění, ale zůstal by v dolní části škály. *Průměr 68 leží nad průměrem všech studentů, tedy přes 40 percentilových bodů nad jejich skutečným umístěním, což omezený prostor dolů vysvětlit nemůže.* Data tedy ukazují systematické přecenění. Přijatelné jsou odpovědi, které rozliší omezení chyb dolů od posunu celého rozdělení odhadů nahoru.
 

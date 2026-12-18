@@ -9,6 +9,35 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="prezentace-s-vykladem-opravy-2026-12-18"></a>
+
+## 2026-12-18 – Prezentace s výkladem: oslovení v řešeních a grafy k úloze 4
+
+Na pokyn autora byla odstraněna dvě omezení z [předchozího záznamu](#prezentace-s-vykladem-1-9-2026-12-18)
+([doplnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-doplneni-2026-12-18)):
+
+- **Podrobné poznámky:** v DOCX kapitol 5, 6, 7 a 9 osm vět nově oslovuje studenta místo psaní
+  o „studentech“ ve třetí osobě (snímky 5/40, 6/35, 6/37, 7/36 a čtyři věty na 9/38). Snímek 5/42
+  byl mezi omezeními uveden omylem: „student“ je tam člověk z příkladu, který vyplňuje test.
+  Snímky nemají zvuk; otisk DOCX v manifestech těchto kapitol popisuje verzi před úpravou.
+- **Grafy:** stránka kapitoly 6 nabízí ke stažení grafy k řešení úlohy 4 na snímku 36. Generátor,
+  kontrola i `_quarto.yml` takové soubory poznají podle názvu `*_uloha_N_*_grafy.pdf`. Hodnoty síly
+  v grafech souhlasí s řešením na snímku.
+
+**Kontroly:** převod DOCX přes Pandoc před úpravou a po ní se liší jen v uvedených větách. Celá
+kniha se vykreslila bez varování; `check-html.cjs`, `check-table-layout.cjs` a `check-doc-maps.cjs`
+bez chyb. `check-prehravac.cjs` (kapitoly 1–10, Chromium a WebKit, místní nahrávky) prošel,
+u nezměněné kapitoly 2 ale až při opakování.
+
+**Nález v přehrávači (neopraveno):** kontrola kapitoly 2 dvakrát selhala, pokaždé jinde.
+V Chromiu nahrávka po pozastavení a šipce zpět hrála; ve WebKitu po obnově vypršené adresy hrála
+od začátku místo od cílového snímku. Při opakování se chyby neukázaly (Chromium 510 pokusů s daným
+krokem, WebKit 12 celých kontrol). Cílený pokus v obou prohlížečích potvrdil souběh ve funkci
+`obnov()` v `prehravac.js`: obnova zdroje mezi voláním `pause()` a událostí `pause` pozastavenou
+nahrávku znovu spustí. Zda právě on způsobil první selhání, doloženo není.
+
+**Omezení:** upravené DOCX nebyly otevřeny ve Wordu.
+
 <a id="prezentace-s-vykladem-1-9-2026-12-18"></a>
 
 ## 2026-12-18 – Prezentace s výkladem: stránky kapitol 1–9

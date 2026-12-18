@@ -49,8 +49,9 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   nemají a zůstávají vidět.
 - **Soubory ke stažení:** vedle nahrávky stránka nabízí doprovodný sešit
   k procvičování (`*_cviceni.xlsx`), grafy k jeho řešení
-  (`*_cviceni_grafy.pdf`) a sešit výkladu (`*_vyklad.xlsx`), pokud je
-  kapitola má. Na web je kopírují vzory v `resources` souboru `_quarto.yml`.
+  (`*_cviceni_grafy.pdf`), sešit výkladu (`*_vyklad.xlsx`) a grafy k řešení
+  jednotlivé úlohy prezentace (`*_uloha_N_*_grafy.pdf`), pokud je kapitola
+  má. Na web je kopírují vzory v `resources` souboru `_quarto.yml`.
 - **Úvod stránky** odkazuje na kapitolu a uvádí:
   - ovládání a rozsah zvukového výkladu;
   - že jde o syntetický hlas;

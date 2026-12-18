@@ -10,7 +10,8 @@
      (web_audio, který vytváří scripts/prezentace-web-audio.cjs; titulky snímků při syntéze
      z audio.chapter_starts),
    - soubory ke stažení, pokud existují: doprovodný sešit *_cviceni.xlsx, grafy k jeho řešení
-     *_cviceni_grafy.pdf a sešit výkladu *_vyklad.xlsx,
+     *_cviceni_grafy.pdf, sešit výkladu *_vyklad.xlsx a grafy k řešení jednotlivé úlohy
+     prezentace *_uloha_N_*_grafy.pdf,
    - název kapitoly z quarto/kapitola_NN.qmd.
    Výstup: quarto/prezentace_NN.qmd. Stránku negeneruje CI (PowerPoint ani DOCX tam nejsou);
    výsledek se commituje. S --kontrola jen porovná vygenerovaný obsah s uloženým souborem
@@ -122,6 +123,14 @@ for (const s of seznam) {
   } else if (s.start !== undefined) fail(`snímek ${s.cislo} za koncem rozsahu nahrávky má čas začátku`);
 }
 const procvicovani = seznam.filter(s => s.cislo > posledniSeZvukem);
+// Grafy k řešení jednotlivé úlohy prezentace; popis uvádí snímek, protože úlohy v sešitu mají vlastní čísla.
+for (const f of fs.readdirSync(presDir).sort()) {
+  const uloha = (f.match(/_uloha_(\d+)_.*_grafy\.pdf$/) || [])[1];
+  if (!uloha) continue;
+  const snimek = procvicovani.find(s => s.titulek.startsWith(`Úloha ${uloha}:`));
+  if (!snimek) fail(`k souboru ${f} chybí snímek „Úloha ${uloha}: …“`);
+  keStazeni.push({ soubor: rel(path.join(presDir, f)), popis: `grafy k řešení úlohy ${uloha} na snímku ${snimek.cislo} (PDF)` });
+}
 
 // Organizační pokyny pro výuku (odrážky „Organizace: …“ a „Doporučený postup: …“) na webu pro
 // samostudium vynecháváme.

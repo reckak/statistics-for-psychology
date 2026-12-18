@@ -1134,6 +1134,14 @@ oznámení zachovávají.
 **Doklad:** volby autora v dotazníku 2026-12-18: „Ano, vytvořit 2–9“,
 „Přeformulovat v DOCX“ a „Přidat, kde existují“.
 
+<a id="r96-doplneni-2026-12-18"></a>
+
+**Doplnění 2026-12-18 (kapitoly 5–7 a 9):** oslovení studenta v řešeních úloh
+platí i pro podrobné poznámky kapitol 5, 6, 7 a 9. Mezi soubory ke stažení
+patří také grafy k řešení jednotlivé úlohy prezentace; zatím je má jen úloha 4
+kapitoly 6. **Doklad:** pokyn autora „Můžeš tedy tyto nedostatky opravit?“
+k oběma bodům závěrečné zprávy.
+
 <a id="r97-scenare-bez-oznameni"></a>
 
 ## R97 — Scénáře bez oznámení snímků, desetinná čísla po číslicích
