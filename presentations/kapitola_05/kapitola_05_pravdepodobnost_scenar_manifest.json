@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "script": "presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar.txt",
-  "script_sha256": "3fc274131eab893d500201acc4259c4c4832bfb62a72d2e9838b3056b13465ed",
-  "synthesis_input_sha256": "6e80737ac45a0b3e4b04d99f2f1e25f2e8e16a8ac56d7494bedeb1dc60d6b1f0",
+  "script_sha256": "865c57529ccb7ad0136b03a3533d05192bf6f1b2c10d27529665b7e4cdbf9ce6",
+  "synthesis_input_sha256": "f0d1c9ae352ec71988aca883b424d71de0721ae921616e1a538a1a8578e06c4f",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
-  "word_count": 5310,
-  "character_count": 39783,
+  "word_count": 5142,
+  "character_count": 38383,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -21,8 +21,8 @@
     "exclusions": "Předěl k procvičování, úlohy 1–6 a práce v Excelu a jejich řešení, otázky k zamyšlení a organizační pokyny."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    42,
-    51
+    41,
+    49
   ],
   "sources": [
     {
@@ -43,7 +43,7 @@
     },
     {
       "path": "scripts/kapitola_05-prezentace-grafy.R",
-      "sha256": "8ef3bbd0fee2b42061f1be4fea7af7e0c487c15ab9570eb243d98de1868fa2ed"
+      "sha256": "d837bebbf37f3170ccb0181dfa8617988e6ae7ddfb13118944ed1850fb07deac"
     }
   ],
   "slides": [
@@ -52,15 +52,15 @@
       "title": "Pravděpodobnost",
       "marker": "[Snímek 1: Pravděpodobnost]",
       "start_character": 0,
-      "end_character": 825,
-      "word_count": 117
+      "end_character": 839,
+      "word_count": 119
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
       "marker": "[Snímek 2: Obsah přednášky]",
-      "start_character": 825,
-      "end_character": 1416,
+      "start_character": 839,
+      "end_character": 1431,
       "word_count": 80,
       "kind": "overview"
     },
@@ -68,8 +68,8 @@
       "number": 3,
       "title": "Co pravděpodobnost vyjadřuje",
       "marker": "[Snímek 3: Co pravděpodobnost vyjadřuje]",
-      "start_character": 1416,
-      "end_character": 1608,
+      "start_character": 1431,
+      "end_character": 1623,
       "word_count": 25,
       "kind": "section"
     },
@@ -77,32 +77,32 @@
       "number": 4,
       "title": "Od relativní četnosti k pravděpodobnosti",
       "marker": "[Snímek 4: Od relativní četnosti k pravděpodobnosti]",
-      "start_character": 1608,
-      "end_character": 2653,
+      "start_character": 1623,
+      "end_character": 2668,
       "word_count": 143
     },
     {
       "number": 5,
       "title": "Tři pojetí: odkud číslo pochází",
       "marker": "[Snímek 5: Tři pojetí: odkud číslo pochází]",
-      "start_character": 2653,
-      "end_character": 3919,
+      "start_character": 2668,
+      "end_character": 3934,
       "word_count": 171
     },
     {
       "number": 6,
       "title": "Dlouhá řada kolísání zmenšuje, nic nevyrovnává",
       "marker": "[Snímek 6: Dlouhá řada kolísání zmenšuje, nic nevyrovnává]",
-      "start_character": 3919,
-      "end_character": 5430,
-      "word_count": 205
+      "start_character": 3934,
+      "end_character": 5370,
+      "word_count": 196
     },
     {
       "number": 7,
       "title": "Jevy a pravidla počítání",
       "marker": "[Snímek 7: Jevy a pravidla počítání]",
-      "start_character": 5430,
-      "end_character": 5647,
+      "start_character": 5370,
+      "end_character": 5587,
       "word_count": 29,
       "kind": "section"
     },
@@ -110,97 +110,97 @@
       "number": 8,
       "title": "Jev je množina výsledků",
       "marker": "[Snímek 8: Jev je množina výsledků]",
-      "start_character": 5647,
-      "end_character": 6842,
+      "start_character": 5587,
+      "end_character": 6782,
       "word_count": 161
     },
     {
       "number": 9,
       "title": "Opačný jev: dopočet do jedné",
       "marker": "[Snímek 9: Opačný jev: dopočet do jedné]",
-      "start_character": 6842,
-      "end_character": 7894,
+      "start_character": 6782,
+      "end_character": 7834,
       "word_count": 141
     },
     {
       "number": 10,
       "title": "Průnik, sjednocení a součtové pravidlo",
       "marker": "[Snímek 10: Průnik, sjednocení a součtové pravidlo]",
-      "start_character": 7894,
-      "end_character": 9283,
+      "start_character": 7834,
+      "end_character": 9223,
       "word_count": 187
     },
     {
       "number": 11,
       "title": "Společná a marginální pravděpodobnost",
       "marker": "[Snímek 11: Společná a marginální pravděpodobnost]",
-      "start_character": 9283,
-      "end_character": 10326,
+      "start_character": 9223,
+      "end_character": 10266,
       "word_count": 132
     },
     {
       "number": 12,
       "title": "Konjunkční klam: věrohodnější není pravděpodobnější",
       "marker": "[Snímek 12: Konjunkční klam: věrohodnější není pravděpodobnější]",
-      "start_character": 10326,
-      "end_character": 11262,
+      "start_character": 10266,
+      "end_character": 11202,
       "word_count": 132
     },
     {
       "number": 13,
       "title": "Podmíněná pravděpodobnost a nezávislost",
       "marker": "[Snímek 13: Podmíněná pravděpodobnost a nezávislost]",
-      "start_character": 11262,
-      "end_character": 11461,
-      "word_count": 30,
+      "start_character": 11202,
+      "end_character": 11362,
+      "word_count": 25,
       "kind": "section"
     },
     {
       "number": 14,
       "title": "Podmínka zužuje celek",
       "marker": "[Snímek 14: Podmínka zužuje celek]",
-      "start_character": 11461,
-      "end_character": 12519,
+      "start_character": 11362,
+      "end_character": 12420,
       "word_count": 141
     },
     {
       "number": 15,
       "title": "Z koho počítám? P(A | B) ≠ P(B | A)",
       "marker": "[Snímek 15: Z koho počítám? P(A | B) ≠ P(B | A)]",
-      "start_character": 12519,
-      "end_character": 13482,
+      "start_character": 12420,
+      "end_character": 13383,
       "word_count": 133
     },
     {
       "number": 16,
       "title": "Součinové pravidlo: průnik krok za krokem",
       "marker": "[Snímek 16: Součinové pravidlo: průnik krok za krokem]",
-      "start_character": 13482,
-      "end_character": 14638,
+      "start_character": 13383,
+      "end_character": 14539,
       "word_count": 144
     },
     {
       "number": 17,
       "title": "Nezávislé jevy: jeden nemění pravděpodobnost druhého",
       "marker": "[Snímek 17: Nezávislé jevy: jeden nemění pravděpodobnost druhého]",
-      "start_character": 14638,
-      "end_character": 15981,
-      "word_count": 177
+      "start_character": 14539,
+      "end_character": 15496,
+      "word_count": 126
     },
     {
       "number": 18,
       "title": "Co nezávislost neznamená",
       "marker": "[Snímek 18: Co nezávislost neznamená]",
-      "start_character": 15981,
-      "end_character": 17065,
+      "start_character": 15496,
+      "end_character": 16580,
       "word_count": 149
     },
     {
       "number": 19,
       "title": "Obrácení podmínky: Bayesova věta",
       "marker": "[Snímek 19: Obrácení podmínky: Bayesova věta]",
-      "start_character": 17065,
-      "end_character": 17310,
+      "start_character": 16580,
+      "end_character": 16825,
       "word_count": 35,
       "kind": "section"
     },
@@ -208,40 +208,40 @@
       "number": 20,
       "title": "Screening: co víme a na co se ptáme",
       "marker": "[Snímek 20: Screening: co víme a na co se ptáme]",
-      "start_character": 17310,
-      "end_character": 18595,
+      "start_character": 16825,
+      "end_character": 18111,
       "word_count": 175
     },
     {
       "number": 21,
       "title": "Přirozené četnosti: tisíc studentů ve stromu",
       "marker": "[Snímek 21: Přirozené četnosti: tisíc studentů ve stromu]",
-      "start_character": 18595,
-      "end_character": 20070,
-      "word_count": 191
+      "start_character": 18111,
+      "end_character": 19646,
+      "word_count": 201
     },
     {
       "number": 22,
       "title": "Úplná pravděpodobnost a Bayesova věta",
       "marker": "[Snímek 22: Úplná pravděpodobnost a Bayesova věta]",
-      "start_character": 20070,
-      "end_character": 21448,
+      "start_character": 19646,
+      "end_character": 21024,
       "word_count": 171
     },
     {
       "number": 23,
       "title": "Stejný dotazník, jiná prevalence",
       "marker": "[Snímek 23: Stejný dotazník, jiná prevalence]",
-      "start_character": 21448,
-      "end_character": 23338,
-      "word_count": 239
+      "start_character": 21024,
+      "end_character": 22687,
+      "word_count": 215
     },
     {
       "number": 24,
       "title": "Rozdělení pravděpodobnosti a binomický model",
       "marker": "[Snímek 24: Rozdělení pravděpodobnosti a binomický model]",
-      "start_character": 23338,
-      "end_character": 23576,
+      "start_character": 22687,
+      "end_character": 22925,
       "word_count": 33,
       "kind": "section"
     },
@@ -249,64 +249,64 @@
       "number": 25,
       "title": "Náhodná proměnná přiřazuje výsledkům čísla",
       "marker": "[Snímek 25: Náhodná proměnná přiřazuje výsledkům čísla]",
-      "start_character": 23576,
-      "end_character": 25330,
-      "word_count": 239
+      "start_character": 22925,
+      "end_character": 24550,
+      "word_count": 223
     },
     {
       "number": 26,
       "title": "Rozdělení je model, data se od něj liší",
       "marker": "[Snímek 26: Rozdělení je model, data se od něj liší]",
-      "start_character": 25330,
-      "end_character": 26874,
-      "word_count": 203
+      "start_character": 24550,
+      "end_character": 25988,
+      "word_count": 191
     },
     {
       "number": 27,
       "title": "Kdy použít binomický model",
       "marker": "[Snímek 27: Kdy použít binomický model]",
-      "start_character": 26874,
-      "end_character": 28060,
+      "start_character": 25988,
+      "end_character": 27174,
       "word_count": 177
     },
     {
       "number": 28,
       "title": "Kombinační číslo: kolika způsoby lze vybrat",
       "marker": "[Snímek 28: Kombinační číslo: kolika způsoby lze vybrat]",
-      "start_character": 28060,
-      "end_character": 29521,
-      "word_count": 222
+      "start_character": 27174,
+      "end_character": 28464,
+      "word_count": 196
     },
     {
       "number": 29,
       "title": "Binomický vzorec",
       "marker": "[Snímek 29: Binomický vzorec]",
-      "start_character": 29521,
-      "end_character": 31302,
-      "word_count": 237
+      "start_character": 28464,
+      "end_character": 30006,
+      "word_count": 207
     },
     {
       "number": 30,
       "title": "Tvar, střední hodnota a směrodatná odchylka",
       "marker": "[Snímek 30: Tvar, střední hodnota a směrodatná odchylka]",
-      "start_character": 31302,
-      "end_character": 32587,
+      "start_character": 30006,
+      "end_character": 31291,
       "word_count": 174
     },
     {
       "number": 31,
       "title": "Právě, nejvýše, alespoň",
       "marker": "[Snímek 31: Právě, nejvýše, alespoň]",
-      "start_character": 32587,
-      "end_character": 34403,
-      "word_count": 245
+      "start_character": 31291,
+      "end_character": 33007,
+      "word_count": 234
     },
     {
       "number": 32,
       "title": "Normální aproximace a podíl",
       "marker": "[Snímek 32: Normální aproximace a podíl]",
-      "start_character": 34403,
-      "end_character": 34644,
+      "start_character": 33007,
+      "end_character": 33248,
       "word_count": 33,
       "kind": "section"
     },
@@ -314,25 +314,25 @@
       "number": 33,
       "title": "Normální aproximace: postup",
       "marker": "[Snímek 33: Normální aproximace: postup]",
-      "start_character": 34644,
-      "end_character": 36263,
-      "word_count": 207
+      "start_character": 33248,
+      "end_character": 34775,
+      "word_count": 192
     },
     {
       "number": 34,
       "title": "Jak přesná aproximace je",
       "marker": "[Snímek 34: Jak přesná aproximace je]",
-      "start_character": 36263,
-      "end_character": 38002,
-      "word_count": 208
+      "start_character": 34775,
+      "end_character": 36573,
+      "word_count": 219
     },
     {
       "number": 35,
       "title": "Od počtu k podílu: víc pokusů, menší kolísání",
       "marker": "[Snímek 35: Od počtu k podílu: víc pokusů, menší kolísání]",
-      "start_character": 38002,
-      "end_character": 39783,
-      "word_count": 224
+      "start_character": 36573,
+      "end_character": 38383,
+      "word_count": 232
     }
   ],
   "intended_synthesis": {
@@ -426,8 +426,8 @@
     },
     {
       "term": "screening, screeningový",
-      "spoken": "skrínyng, skrínyngový a tvary",
-      "origin": "Fonetický přepis; návaznost na scénář kapitoly 6 (skrínyngu).",
+      "spoken": "screening, screeningu, screeningový, screeningovým",
+      "origin": "Původní pravopis pro anglickou výslovnost podle R53. Bez poslechové kontroly.",
       "text_check": "applied"
     },
     {
@@ -446,12 +446,6 @@
       "term": "BINOM.DIST",
       "spoken": "binom+U+200B+tečka+U+200B+dyst",
       "origin": "Souvislé části jako slova, tečka vyslovena; návaznost na scénáře kapitol 6–9.",
-      "text_check": "applied"
-    },
-    {
-      "term": "BINOM.DIST.RANGE",
-      "spoken": "binom+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+rejndž",
-      "origin": "Anglická výslovnost RANGE fonetickým přepisem; bez poslechového ověření.",
       "text_check": "applied"
     },
     {
@@ -505,8 +499,14 @@
     "deseti",
     "desetinně",
     "desetiprocentní",
-    "devadesáti",
+    "deseti​tisíc",
+    "deseti​tisíci",
+    "devadesáti​devíti",
+    "devadesáti​pěti",
     "devíti",
+    "devíti​set",
+    "devíti​stech​devadesáti",
+    "devět​tisíc​devět​set",
     "dolní",
     "dolního",
     "dosadíme",
@@ -522,6 +522,7 @@
     "dyskrétním",
     "dělení",
     "horní",
+    "hornímu",
     "hranice",
     "hranici",
     "jedinou",
@@ -549,7 +550,6 @@
     "lidí",
     "losování",
     "marginální",
-    "mocnin",
     "mocnina",
     "mocninu",
     "možnosti",
@@ -575,7 +575,6 @@
     "nevrátíme",
     "nezměnila",
     "nezměnili",
-    "nezávislosti",
     "ni",
     "nic",
     "nich",
@@ -606,11 +605,9 @@
     "opakování",
     "opakováních",
     "orientační",
-    "osmdesáti",
+    "osmi​sty​patnácti",
     "ostatních",
     "očekávání",
-    "padesáti",
-    "patnácti",
     "platnosti",
     "platí",
     "podíl",
@@ -674,6 +671,10 @@
     "rozhodování",
     "rozlišení",
     "rozmístit",
+    "screening",
+    "screeningový",
+    "screeningovým",
+    "screeningu",
     "sedmdesáti",
     "sečtením",
     "sjednocení",
@@ -683,32 +684,33 @@
     "snímky",
     "soustředí",
     "souvislosti",
-    "součástí",
     "spojování",
     "spočítání",
-    "srovnání",
+    "sta​třiceti​pěti",
+    "stem​osmdesáti​pěti",
     "střední",
     "subjektyvní",
     "sčítání",
     "testování",
     "tisíc",
-    "tisícem",
     "tisíci",
+    "tisíc​osmdesát​pět",
     "tvrzení",
     "typování",
-    "typováním",
     "tím",
     "tímto",
     "třetiny",
     "třetí",
     "třiceti",
+    "třiceti​devíti",
+    "třiceti​dvěma",
+    "třiceti​šesti",
     "třídící",
     "třídíme",
     "upozornil",
     "uvidíme",
     "uvnitř",
     "uvádí",
-    "učebnice",
     "učení",
     "vlastnosti",
     "vlastností",
@@ -755,6 +757,8 @@
     "činí",
     "čtvrtin",
     "čtvrtina",
+    "čtvrtinami",
+    "čtvrtinou",
     "čtvrtinu",
     "čtvrtiny",
     "čtvrtině",
@@ -765,7 +769,7 @@
     "šestnáctina",
     "šestnáctiny"
   ],
-  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například není, nikoli, deseti, tisíc, čtvrtiny, rozdíl, ani, podmínky, marginální, kombinační, konkrétní a orientační). Poslechové ověření neproběhlo.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
   "numeric_verification": {
     "method": "Python 3, nezávislý přepočet hodnot ve výkladu přímo v build_scenar.py (ignorovaná složka tmp/): binomické pravděpodobnosti součtem členů s kombinačním číslem, normální chvost komplementární chybovou funkcí; výsledky simulace (rozmezí relativních četností, 26,4 %, data 40 studentů) převzaty z výstupu scripts/kapitola_05.R a kapitoly 5.",
     "values": {
@@ -808,7 +812,8 @@
         0.0009765625
       ]
     },
-    "result": "Bez rozdílu."
+    "result": "Bez rozdílu.",
+    "scope": "Přepočet z 2026-12-17 pro tehdejší rozsah výkladu. Revize 2026-12-18 kontrolovala změněná místa, celý přepočet neopakovala."
   },
   "checks": {
     "markers_once_in_order": true,
@@ -840,21 +845,24 @@
     ],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 518,
+    "zwsp_count": 473,
     "zwsp_tokens": {
+      "Devadesát+U+200B+pět": 1,
+      "Nula+U+200B+celá+U+200B+pět+U+200B+nula": 1,
+      "S+U+200B+hoda": 1,
+      "Sto+U+200B+dvacet": 1,
+      "Sto+U+200B+třicet+U+200B+pět": 2,
+      "Zed+U+200B+skór": 1,
       "binom+U+200B+tečka+U+200B+dyst": 1,
-      "binom+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+rejndž": 1,
-      "deseti+U+200B+tisíc": 2,
+      "deseti+U+200B+tisíc": 1,
       "deseti+U+200B+tisíci": 1,
       "devadesát+U+200B+pět": 5,
-      "Devadesát+U+200B+pět": 1,
       "devadesáti+U+200B+devíti": 1,
       "devadesáti+U+200B+pěti": 1,
       "devíti+U+200B+set": 1,
       "devíti+U+200B+stech+U+200B+devadesáti": 1,
-      "devět+U+200B+set": 2,
+      "devět+U+200B+set": 1,
       "devět+U+200B+set+U+200B+devadesát": 1,
-      "devět+U+200B+set+U+200B+padesát": 1,
       "devět+U+200B+tisíc+U+200B+devět+U+200B+set": 1,
       "dvacet+U+200B+pět": 1,
       "dvacet+U+200B+tři+U+200B+celé+U+200B+sedm": 1,
@@ -863,7 +871,8 @@
       "dvou+U+200B+stech": 1,
       "dvě+U+200B+celé+U+200B+jedna+U+200B+šest+U+200B+pět": 2,
       "dvě+U+200B+stě": 4,
-      "dvěma+U+200B+sty": 6,
+      "dvěma+U+200B+sty": 7,
+      "dvěma+U+200B+stům": 1,
       "jedna+U+200B+celá+U+200B+dva+U+200B+pět": 2,
       "jedna+U+200B+celá+U+200B+nula+U+200B+dva+U+200B+pět": 1,
       "jedna+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+jedna": 1,
@@ -872,16 +881,15 @@
       "nula+U+200B+celá+U+200B+devět+U+200B+devět+U+200B+čtyři": 1,
       "nula+U+200B+celá+U+200B+devět+U+200B+nula": 3,
       "nula+U+200B+celá+U+200B+devět+U+200B+pět": 2,
-      "nula+U+200B+celá+U+200B+devět+U+200B+sedm": 2,
+      "nula+U+200B+celá+U+200B+devět+U+200B+sedm": 1,
       "nula+U+200B+celá+U+200B+devět+U+200B+tři+U+200B+sedm+U+200B+pět": 1,
-      "nula+U+200B+celá+U+200B+dva+U+200B+nula": 9,
+      "nula+U+200B+celá+U+200B+dva+U+200B+nula": 8,
       "nula+U+200B+celá+U+200B+dva+U+200B+nula+U+200B+dva": 1,
-      "nula+U+200B+celá+U+200B+dva+U+200B+pět": 3,
+      "nula+U+200B+celá+U+200B+dva+U+200B+pět": 2,
       "nula+U+200B+celá+U+200B+dva+U+200B+čtyři+U+200B+čtyři": 1,
       "nula+U+200B+celá+U+200B+dva+U+200B+šest+U+200B+sedm": 1,
       "nula+U+200B+celá+U+200B+dva+U+200B+šest+U+200B+čtyři": 1,
       "nula+U+200B+celá+U+200B+jedna+U+200B+nula": 3,
-      "nula+U+200B+celá+U+200B+jedna+U+200B+nula+U+200B+čtyři": 1,
       "nula+U+200B+celá+U+200B+jedna+U+200B+osm+U+200B+pět": 2,
       "nula+U+200B+celá+U+200B+jedna+U+200B+pět": 2,
       "nula+U+200B+celá+U+200B+jedna+U+200B+pět+U+200B+osm": 1,
@@ -891,21 +899,18 @@
       "nula+U+200B+celá+U+200B+nula+U+200B+devět+U+200B+pět": 2,
       "nula+U+200B+celá+U+200B+nula+U+200B+dva+U+200B+šest+U+200B+čtyři": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+osm+U+200B+dva": 1,
-      "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+pět": 2,
+      "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+pět": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+pět+U+200B+dva": 1,
-      "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+sedm": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+sedm+U+200B+tři": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+tři+U+200B+devět": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+jedna+U+200B+čtyři": 1,
-      "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+jedna": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+čtyři+U+200B+devět": 1,
-      "nula+U+200B+celá+U+200B+nula+U+200B+osm+U+200B+osm": 2,
+      "nula+U+200B+celá+U+200B+nula+U+200B+osm+U+200B+osm": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+pět": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+tři+U+200B+pět": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+tři+U+200B+čtyři+U+200B+šest": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+šest+U+200B+devět": 1,
       "nula+U+200B+celá+U+200B+pět+U+200B+jedna+U+200B+čtyři": 4,
-      "Nula+U+200B+celá+U+200B+pět+U+200B+nula": 1,
       "nula+U+200B+celá+U+200B+pět+U+200B+nula": 4,
       "nula+U+200B+celá+U+200B+pět+U+200B+sedm": 1,
       "nula+U+200B+celá+U+200B+sedm": 1,
@@ -914,31 +919,25 @@
       "nula+U+200B+celá+U+200B+tři+U+200B+osm+U+200B+devět": 1,
       "nula+U+200B+celá+U+200B+tři+U+200B+pět": 6,
       "nula+U+200B+celá+U+200B+tři+U+200B+sedm+U+200B+pět": 1,
-      "nula+U+200B+celá+U+200B+tři+U+200B+čtyři": 1,
       "nula+U+200B+celá+U+200B+čtyři": 2,
       "nula+U+200B+celá+U+200B+čtyři+U+200B+nula": 10,
-      "nula+U+200B+celá+U+200B+čtyři+U+200B+tři+U+200B+sedm+U+200B+pět": 1,
       "nula+U+200B+celá+U+200B+šest": 6,
       "nula+U+200B+celá+U+200B+šest+U+200B+jedna+U+200B+sedm": 1,
       "nula+U+200B+celá+U+200B+šest+U+200B+nula": 3,
       "nula+U+200B+celá+U+200B+šest+U+200B+pět": 2,
       "nula+U+200B+celá+U+200B+šest+U+200B+sedm+U+200B+pět": 2,
-      "osm+U+200B+set": 1,
       "osm+U+200B+set+U+200B+deset": 3,
       "osmi+U+200B+sty+U+200B+patnácti": 1,
       "s+U+200B+hoda": 2,
-      "S+U+200B+hoda": 1,
       "s+U+200B+hora": 2,
       "s+U+200B+hrnout": 1,
       "s+U+200B+hrnuje": 1,
       "sta+U+200B+třiceti+U+200B+pěti": 2,
       "stem+U+200B+osmdesáti+U+200B+pěti": 1,
-      "sto+U+200B+dvacet": 5,
-      "Sto+U+200B+dvacet": 1,
+      "sto+U+200B+dvacet": 4,
       "sto+U+200B+osmdesát+U+200B+pět": 1,
       "sto+U+200B+třicet": 1,
       "sto+U+200B+třicet+U+200B+pět": 3,
-      "Sto+U+200B+třicet+U+200B+pět": 2,
       "sto+U+200B+třicet+U+200B+pět+U+200B+celých+U+200B+pět": 1,
       "sto+U+200B+třicet+U+200B+čtyři+U+200B+celé+U+200B+pět": 2,
       "tisíc+U+200B+osmdesát+U+200B+pět": 1,
@@ -951,7 +950,6 @@
       "třiceti+U+200B+dvěma": 1,
       "třiceti+U+200B+šesti": 3,
       "zed+U+200B+skór": 1,
-      "Zed+U+200B+skór": 1,
       "čtyřicet+U+200B+jedna": 1,
       "čtyřicet+U+200B+osm": 1,
       "šest+U+200B+celých+U+200B+devět+U+200B+dva+U+200B+osm": 1
@@ -963,7 +961,7 @@
   },
   "limitations": [
     "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
-    "Výslovnost přepisů (zejména skrínyng, typ, senzityvita, predyktyvní, dyagram, binom+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+rejndž a Bayesova) nebyla ověřena poslechem.",
+    "Výslovnost přepisů (zejména screening, typ, senzityvita, predyktyvní, dyagram, binom+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+rejndž a Bayesova) nebyla ověřena poslechem.",
     "Časy snímků vzniknou až z časování slov po syntéze; časy v klíči audio patří předchozí verzi."
   ],
   "audio": {
@@ -1658,5 +1656,27 @@
     },
     "matches_current_script": false,
     "status_note": "Nahrávka z 2026-10-27 patří k předchozí verzi scénáře (script_sha256 výše) se slovně ohlašovanými snímky a starším čtením čísel; k současnému scénáři neodpovídá a před případným použitím by bylo nutné provést novou syntézu. Údaje převzaty beze změny z klíče audio_generation předchozího manifestu; pod previous_manifest jsou uchovány ostatní klíče předchozího manifestu."
+  },
+  "revision": {
+    "date": "2026-12-18",
+    "slides_changed": [
+      1,
+      2,
+      6,
+      13,
+      17,
+      20,
+      21,
+      23,
+      25,
+      26,
+      28,
+      29,
+      31,
+      33,
+      34,
+      35
+    ],
+    "audio_generated": false
   }
 }

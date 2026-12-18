@@ -1,11 +1,7 @@
 [Snímek 1: Interval spolehlivosti, jednovýběrový t-test a test ekvivalence]
-Tato nahrávka doprovází výkladovou část prezentace k sedmé kapitole. Při poslechu sledujte odpovídající snímek. Přehrávání si můžete kdykoli pozastavit, zejména u grafů a výpočtů. Výklad končí před samostatným procvičováním.
+Při poslechu výkladu k sedmé kapitole sledujte snímky prezentace. Přehrávání můžete kdykoli pozastavit, zejména u grafů a výpočtů.
 
-V předchozí kapitole jsme testovali, zda mají studenti po krátkém spánku nižší průměrnou pozornost než normová populace. Test pomohl rozhodnout o hypotéze. Výzkumnici ale zajímá také velikost rozdílu a nejistota jeho odhadu. Průměr jen nepatrně pod normou a průměr o osm bodů pod normou mohou mít pro použití testu velmi odlišný význam.
-
-Dnes proto k testování připojíme odhad populačního průměru pomocí intervalu spolehlivosti. Potom opustíme předpoklad známé populační směrodatné odchylky a zavedeme jednovýběrový té​test. Nakonec ukážeme, jak doložit, že rozdíl je vzhledem k předem zdůvodněným hranicím věcně zanedbatelný.
-
-Navazujeme na směrodatnou chybu, výběrové rozdělení průměru, kvantyly normálního rozdělení a pé​hodnotu. U příkladu psychomotorického vývoje dětí použijeme skutečná data převzatá z Hauelovy učebnice. Simulace budeme odlišovat od výsledků konkrétního výzkumu.
+V předchozí kapitole jsme zjišťovali, zda mají studenti po krátkém spánku nižší průměrnou pozornost než normová populace. Co když je ale průměr pod normou jen nepatrně? A co když je o celých osm bodů nižší? Dnes si ukážeme, jak velikost rozdílu odhadnout a jak vyjádřit nejistotu tohoto odhadu.
 
 [Snímek 2: Obsah přednášky]
 Prezentace postupuje od odhadu k testování a potom k věcné interpretaci. Nejprve si vysvětlíme, jak vzniká interval spolehlivosti a co znamená jeho hladina spolehlivosti. Poté prozkoumáme šířku intervalu a důsledky toho, že populační směrodatnou odchylku odhadujeme z dat.
@@ -22,7 +18,7 @@ Výzkumnice otestovala dvacet​pět studentů po noci s méně než pěti hodin
 
 Pro původní zed​test jsme předpokládali, že i v populaci studentů po krátkém spánku je směrodatná odchylka deset bodů. Směrodatná chyba průměru pak byla deset děleno odmocninou z dvaceti​pěti, tedy dva body. Rozdíl čtyřicet​šest minus padesát jsme vydělili dvěma a získali testovou statystyku minus dva. Jednostranná pé​hodnota byla přibližně nula​celá​nula​dva​tři. Na hladině nula​celá​nula​pět jsme nulovou hypotézu zamítli.
 
-Test tedy odpověděl na otázku, zda je populační průměr nižší než padesát. Neodpověděl ale, o kolik je nižší. Závěru, že průměr je pravděpodobně menší než padesát, odpovídá průměr čtyřicet​devět bodů, který by byl pod normou jen zanedbatelně, i průměr čtyřicet bodů, který by byl pod normou výrazně. Velikost rozdílu teprve potřebujeme odhadnout.
+Výsledek testu podporuje závěr, že populační průměr je pod normou. Jak daleko pod ní ale leží? Je to třeba čtyřicet​devět bodů, nebo jen čtyřicet? Obě hodnoty jsou pod normou, ale pro použití testu mají velmi odlišný význam.
 
 Na snímku rozlišujte řecké sigma a písmeno es. Sigma deset je modelový předpoklad o populaci. Výběrová směrodatná odchylka es jedenáct je údaj vypočtený z těchto studentů. Krátký spánek by mohl ovlivnit také rozdíly mezi lidmi, takže populační odchylku deset nelze automatycky převzít z norem. Pro vysvětlení principu s ní nejprve pracujeme; později ji nahradíme odhadem z dat.
 
@@ -36,7 +32,7 @@ Připomeňme si předchozí úvahu. Kdybychom znali populační průměr a směr
 Teď úvahu obrátíme. Pokud je výběrový průměr nejvýše o tuto vzdálenost od populačního, je také populační průměr nejvýše o tutéž vzdálenost od výběrového. Kolem každého výběrového průměru proto vytvoříme rozmezí se stejným dosahem na obě strany. Při opakování zachytí populační průměr v devadesáti​pěti procentech případů. Tak vzniká interval spolehlivosti. Zatím předpokládáme nezávislý náhodný výběr z normální populace se známou směrodatnou odchylkou deset bodů.
 
 [Snímek 6: Výpočet 95% intervalu při známé σ]
-Vzorec čtěme podle významu. Středem intervalu je výběrový průměr em. Na každou stranu od něj přidáme součin kvantylu a směrodatné chyby. Směrodatnou chybu získáme vydělením populační směrodatné odchylky odmocninou z velikosti výběru.
+Vzorec čtěme podle významu. Středem intervalu je výběrový průměr em. Součin kvantylu a směrodatné chyby od průměru odečteme pro dolní mez a přičteme pro horní mez. Směrodatnou chybu získáme vydělením populační směrodatné odchylky odmocninou z velikosti výběru.
 
 Pro devadesátipětiprocentní interval potřebujeme kvantyl normovaného normálního rozdělení s úrovní nula​celá​devět​sedm​pět. Pod tímto kvantylem leží devadesát​sedm​celých​pět procenta plochy. Mezi jeho zápornou a kladnou hodnotou pak leží prostředních devadesát​pět procent.
 
@@ -46,7 +42,7 @@ Od čtyřiceti​šesti odečteme mezní chybu a dostaneme dolní mez čtyřicet
 
 Devadesát​pět procent je hladina spolehlivosti. Obecně se zapisuje jedna minus alfa. Zbývající část alfa se u tohoto intervalu rozdělí napůl do obou chvostů, proto má horní kvantyl úroveň jedna minus alfa děleno dvěma. Dvěma dělíme pouze alfu.
 
-Věcně jsou s daty za předpokladů výpočtu slučitelné průměry přibližně od čtyřiceti​dvou do padesáti bodů. Populační průměr pozornosti tak může být pod normou jen nepatrně, ale také o téměř osm bodů.
+Horní mez leží těsně pod normou padesát bodů. S daty je tedy za předpokladů výpočtu slučitelný populační průměr pozornosti jen nepatrně pod normou i průměr téměř o osm bodů nižší.
 
 [Snímek 7: Co znamená „95 %“]
 Graf pomáhá pochopit, čeho se týká údaj devadesát​pět procent. Pro tuto simulaci známe populační průměr čtyřicet​sedm bodů a směrodatnou odchylku deset. Počítač vylosoval sto výběrů po dvaceti​pěti studentech a pro každý vypočetl interval.
@@ -74,11 +70,11 @@ Ve většině výzkumů populační směrodatnou odchylku sigma neznáme. Použi
 
 Dosazení odhadu přináší další nejistotu. Mezi výběry kolísá průměr v čitateli i odchylka ve jmenovateli. Když výběrová odchylka vyjde malá, vydělíme rozdíl menším číslem a statystyka může být daleko od nuly.
 
-V levém grafu je histogram deseti​tisíc simulovaných statystyk z výběrů po pěti lidech. Vodorovná osa udává hodnotu standardyzované statystyky, svislá hustotu. Histogram lépe sleduje křivku té​rozdělení než normovanou normální křivku. Při dělení známou sigma vyšlo za mezemi minus a plus jedna​celá​devět​šest jen čtyři​celé​osm procenta výsledků, tedy přibližně očekávaných pět procent. Při dělení výběrovou es to bylo dvanáct​celých​čtyři procenta.
+V levém grafu je histogram deseti​tisíc simulovaných statystyk z výběrů po pěti lidech. Vodorovná osa udává hodnotu standardyzované statystyky, svislá hustotu. Histogram lépe sleduje křivku té​rozdělení než normovanou normální křivku. Při dělení směrodatnou chybou vypočtenou ze známé populační směrodatné odchylky vyšlo za mezemi minus a plus jedna​celá​devět​šest jen čtyři​celé​osm procenta výsledků, tedy přibližně očekávaných pět procent. Při dělení odhadem směrodatné chyby z výběru to bylo dvanáct​celých​čtyři procenta.
 
 Té​rozdělení popisuje právě statystyku, v níž celý rozdíl výběrového a populačního průměru dělíme odhadem směrodatné chyby. Přesně platí pro nezávislý výběr z normální populace. Samotný výběrový průměr má při normální populaci nadále normální rozdělení.
 
-Počet stupňů volnosti je velikost výběru minus jedna, u našich studentů dvacet​čtyři. Pravý graf ukazuje těžší chvosty při malém počtu stupňů volnosti a postupné přibližování normální křivce. Žádná ostrá hranice velikosti výběru, od které rozdíl zmizí, neexistuje.
+Počet stupňů volnosti je velikost výběru minus jedna, v simulaci vlevo tedy čtyři. U našich dvaceti​pěti studentů máme dvacet​čtyři stupňů volnosti. Pravý graf ukazuje těžší chvosty při malém počtu stupňů volnosti a postupné přibližování normální křivce. Žádná ostrá hranice velikosti výběru, od které rozdíl zmizí, neexistuje.
 
 [Snímek 11: Kvantily t-rozdělení]
 Pro konstrukci intervalu potřebujeme kvantyl té​rozdělení. Jeho zápis na snímku obsahuje úroveň kvantylu a počet stupňů volnosti. Úroveň nula​celá​devět​sedm​pět znamená, že pod hledanou hodnotou leží devadesát​sedm​celých​pět procenta rozdělení.
@@ -96,7 +92,7 @@ Projděme pět kroků na snímku. Nejprve vydělíme jedenáct odmocninou z dvac
 
 Devadesátipětiprocentní interval má dolní mez čtyřicet​jedna​celých​čtyři​šest a horní mez padesát​celých​pět​čtyři bodu. Tentokrát zahrnuje i normu padesát.
 
-Proti původnímu intervalu je širší asi o jedna​celá​dva​čtyři bodu. Má to dva důvody. Kvantyl té​rozdělení je vzdálenější od nuly a výběrová odchylka jedenáct je vyšší než původně předpokládaných deset. Na vzdálenější kvantyl připadá asi nula​celá​čtyři​dva bodu rozšíření, na vyšší odchylku asi nula​celá​osm​tři bodu. Druhý rozdíl závisí na konkrétním výběru. V jiném výběru může es vyjít i menší. Při stejné číselné hodnotě odchylek však větší kvantyl interval vždy rozšíří.
+Proti původnímu intervalu je širší asi o jedna​celá​dva​čtyři bodu. Má to dva důvody. Kvantyl té​rozdělení je vzdálenější od nuly a výběrová odchylka jedenáct je vyšší než původně předpokládaných deset. V jiném výběru může es vyjít i menší. Při stejné číselné hodnotě odchylek však větší kvantyl interval vždy rozšíří.
 
 Výpočet v sešitu kapitoly najdete na listu označeném na snímku. Vzorec nejprve převede hladinu spolehlivosti na podíl vlevo a teprve pak vyhledá kvantyl.
 
@@ -114,7 +110,7 @@ Přesné té​rozdělení a přesné pokrytí vyžadují nezávislý náhodný 
 
 Vůči odchylkám od normality jsou postupy založené na té​rozdělení poměrně odolné, zejména u větších výběrů a souměrných populací. Druh odchylky je však podstatný. Při výrazné šikmosti může pokrytí klesnout a jednostranný test může v jednom směru zamítat pravdivou nulovou hypotézu příliš často. U některých souměrných populací s občasnými odlehlými hodnotami naopak bývá pokrytí vyšší, intervaly zbytečně široké a síla testu menší. Z toho nelze odvodit jednu všeobecně platnou bezpečnou velikost výběru.
 
-Před výpočtem proto prohlédneme histogram, krabicový graf nebo kvé​kvé​graf. Sledujeme především výraznou šikmost, odlehlé hodnoty a další rysy důležité pro použitý model. V příkladu psychomotorického vývoje Hauel takto posuzoval padesát​šest hodnot a považoval postup za přiměřený. Samotný pohled na graf ovšem nezaručuje splnění všech předpokladů.
+Před výpočtem proto prohlédneme histogram, krabicový graf nebo kvé​kvé​graf. Sledujeme především výraznou šikmost, odlehlé hodnoty a další rysy důležité pro použitý model. Samotný pohled na graf ovšem nezaručuje splnění všech předpokladů.
 
 Nezávislost je ještě důležitější a výpočtem se neopraví. Vychází hlavně z uspořádání výzkumu. Pokud se studenti ve skupinkách navzájem ovlivňovali, jejich skóry mohou být závislé. Při kladné souvislosti výsledků uvnitř skupinek pak běžný výpočet zpravidla podhodnotí nejistotu. Větší počet vzájemně závislých pozorování tuto potíž sám neodstraní.
 
@@ -133,7 +129,7 @@ Pro otázku menší jsou extrémnější hodnoty vlevo. Pé​hodnota je proto p
 Ke stejnému rozhodnutí vede porovnání s krityckou hodnotou přibližně minus jedna​celá​sedm​jedna​jedna. Naše statystyka leží ještě více vlevo. Závěr testu tak podporuje nižší populační průměr, za předpokladů použitého postupu.
 
 [Snímek 17: Věcná interpretace a srovnání se z-testem]
-Po rozhodnutí následuje věcná interpretace. Odhadovaný průměr je o čtyři body pod normou. Devadesátiprocentní interval pro populační průměr má dolní mez přibližně čtyřicet​dva​celých​dva​čtyři a horní mez čtyřicet​devět​celých​sedm​šest bodu. S daty je tedy slučitelný průměr téměř o osm bodů pod normou i průměr jen asi o nula​celá​dva​čtyři bodu pod normou. Velikost rozdílu známe poměrně nepřesně.
+Po rozhodnutí následuje věcná interpretace. Odhadovaný průměr je o čtyři body pod normou. Použijeme devadesátiprocentní interval. Proč právě jeho horní mez odpovídá našemu jednostrannému testu, uvidíme při srovnání intervalů. Tento interval pro populační průměr má dolní mez přibližně čtyřicet​dva​celých​dva​čtyři a horní mez čtyřicet​devět​celých​sedm​šest bodu. S daty je tedy slučitelný průměr téměř o osm bodů pod normou i průměr jen asi o nula​celá​dva​čtyři bodu pod normou. Velikost rozdílu známe poměrně nepřesně.
 
 Zda rozdíl způsobil krátký spánek, závisí na tom, jak se studenti do skupiny dostali, tedy na uspořádání výzkumu. Bez odpovídající kontroly a náhodného přiřazení mohou studenti s krátkým spánkem vykazovat také jiné podstatné odlišnosti. Výsledek testu tyto možnosti sám nerozliší.
 
@@ -142,7 +138,7 @@ Sledujte také srovnání pé​hodnot na snímku. U zed​testu vyšla přibli�
 Oboustranná pé​hodnota by byla dvojnásobná, přibližně nula​celá​nula​osm​dva. Použijeme směr stanovený předem. Volba jednostranného testu až podle příznivějšího výsledku by změnila chybovost postupu.
 
 [Snímek 18: Skutečná data: psychomotorický vývoj dětí]
-Nyní příklad se skutečnými daty, který přebíráme z Hauelovy učebnice. Jde o padesát​šest dětí s nízkou porodní hmotností. Ve věku šesti měsíců jim byl změřen index psychomotorického vývoje, na snímku označený pé​dé​í. Referenční průměr je sto.
+Nyní příklad se skutečnými daty, který přebíráme z Howellovy učebnice. Jde o padesát​šest dětí s nízkou porodní hmotností. Ve věku šesti měsíců jim byl změřen index psychomotorického vývoje, na snímku označený pé​dé​í. Referenční průměr je sto.
 
 Test je oboustranný. Přestože bychom mohli očekávat nižší skór, opačný směr nelze předem vyloučit. Matky poloviny dětí se účastnily podpůrného programu a normy pocházely z jiné skupiny dětí. Nulová hypotéza tvrdí průměr sto, alternatyvní připouští odchylku v kterémkoli směru.
 
@@ -185,9 +181,9 @@ Kolem průměru čtyřicet​šest sestrojíme stejně široký interval s mezem
 Třetím vyjádřením je pé​hodnota větší než nula​celá​nula​pět. Testová statystyka, pé​hodnota i interval proto vedou ke stejnému rozhodnutí. Musí však jít o odpovídající výpočty se stejnými předpoklady a rozdělením. Oblast kolem normy navíc závisí na pozorované výběrové odchylce. U té​testu nejde o jednu pevnou hranici výběrového průměru použitelnou pro všechny budoucí výběry.
 
 [Snímek 23: Jednostranný test a 90% interval]
-Jednostranný té​test pozornosti zamítl nulovou hypotézu, přestože devadesátipětiprocentní interval obsahuje padesát. Nejde o rozpor: tyto dva výsledky odpovídají odlišným otázkám. Devadesátipětiprocentní interval má konečnou dolní i horní mez. Je to oboustranný interval spolehlivosti a souvisí s oboustranným testem. Ten rozděluje celkových pět procent do dvou chvostů, a v literatuře se proto takovému intervalu říká také centrální. Jednostranný test soustředí všech pět procent do jednoho chvostu.
+Jednostranný té​test pozornosti zamítl nulovou hypotézu, přestože devadesátipětiprocentní oboustranný interval v horním řádku obsahuje padesát. Jak je to možné? Oboustranný test rozděluje pět procent mezi oba chvosty rovnoměrně. Jednostranný test soustředí všech pět procent do jednoho chvostu.
 
-Pro alternatyvu menší potřebujeme jednostranný interval spolehlivosti s horní mezí, se spolehlivostí devadesát​pět procent. Má jedinou konečnou mez, horní. K průměru čtyřicet​šest přičteme kvantyl s úrovní nula​celá​devět​pět krát odhad směrodatné chyby. Vychází přibližně čtyřicet​devět​celých​sedm​šest bodu. Norma padesát je nad touto mezí, leží tedy mimo interval, takže test zamítá. Pro alternatyvu větší by obdobně odpovídal jednostranný interval s dolní mezí.
+Pro alternatyvu menší potřebujeme jednostranný interval spolehlivosti s horní mezí, se spolehlivostí devadesát​pět procent. K průměru čtyřicet​šest přičteme kvantyl s úrovní nula​celá​devět​pět krát odhad směrodatné chyby. Vychází přibližně čtyřicet​devět​celých​sedm​šest bodu. Norma padesát je nad touto mezí, leží tedy mimo interval, takže test zamítá. Pro alternatyvu větší by obdobně odpovídal jednostranný interval s dolní mezí.
 
 V grafu porovnejte prostřední a dolní řádek. Horní mez devadesátiprocentního oboustranného intervalu je přesně stejná jako mez devadesátipětiprocentního jednostranného intervalu. Oboustranný interval totiž nechává pět procent v každém chvostu. Jednostranný interval dole sahá doleva bez omezení; oboustranný interval má navíc dolní mez čtyřicet​dva​celých​dva​čtyři bodu.
 
@@ -233,18 +229,16 @@ Každý řádek obsahuje dvě úsečky. Tenká je devadesátipětiprocentní int
 
 Nejprve si všimněte přesnosti. Studyje Bé, Cé a Gé mají čtyři​sta studentů a krátké intervaly. Studyje Á s dvaceti​pěti a Ef se šestnácti studenty mají intervaly mnohem delší. Ve studyji Ef je průměr přesně padesát, přesto její tlustá úsečka přesahuje pásmo na obou stranách. Samotná s​hoda výběrového průměru s normou tedy nestačí k doložení ekvivalence.
 
-Studyje Gé, Há a Í jsou zrcadlové obrazy studyjí Bé, Dé a É. Posun je stejně velký, ale směrem nahoru. Pro ekvivalenci se souměrnými hranicemi na znaménku posunu nezáleží. Na dalším snímku výsledky postupně zařadíme.
+Studyje Gé, Há a Í jsou zrcadlové obrazy studyjí Bé, Dé a É. Posun je stejně velký, ale směrem nahoru. Pro ekvivalenci se souměrnými hranicemi na znaménku posunu nezáleží. Při zařazování výsledků si položte dvě otázky. Zasahuje tenká úsečka k normě? Vejde se tlustá úsečka do pásma?
 
 [Snímek 30: Čtyři kombinace a jejich závěry]
-První kombinace: rozdíl je statystycky významný a ekvivalence je doložena. Patří sem studyje Bé a Gé. U studyje Bé je průměr čtyřicet​osm​celých​pět bodu. Devadesátipětiprocentní interval normu padesát nezahrnuje, ale celý devadesátiprocentní interval leží v pásmu ekvivalence. Rozdíl je odhadnut dost přesně, aby byl odlišitelný od nuly, a současně je dost malý pro stanovený účel. Je tedy statystycky, ale ne věcně významný.
+V prvním řádku najdete studyje Bé a Gé. U Bé je průměr čtyřicet​osm​celých​pět bodu. Devadesátipětiprocentní interval normu padesát nezahrnuje, ale celý devadesátiprocentní interval leží v pásmu ekvivalence. Rozdíl je tedy statystycky významný a zároveň dost malý pro stanovený účel.
 
-Druhá kombinace: rozdíl není statystycky významný a ekvivalence je doložena. To je studyje Cé. Její devadesátipětiprocentní interval zahrnuje normu a devadesátiprocentní interval zůstává celý v pásmu. Data podporují dostatečně malý rozdíl vzhledem k hranici tří bodů.
+Ve druhém řádku je studyje Cé. Také tady je ekvivalence doložena. Tentokrát ale devadesátipětiprocentní interval normu zahrnuje, takže rozdíl od normy není statystycky významný.
 
 Třetí kombinace: rozdíl je statystycky významný a ekvivalence není doložena. Sem patří studyje Dé, É, Há a Í. U Dé leží celý devadesátiprocentní interval pod dolní hranicí, u Há nad horní. Data tedy podporují rozdíl větší než stanovená hranice. U É a Í však interval protíná hranici pásma. Rozdíl od nuly je doložen, ale zůstává nerozhodnuto, zda je menší, nebo větší než věcně důležitá hranice.
 
-Čtvrtá kombinace: rozdíl není statystycky významný a ekvivalence také není doložena. Patří sem Á a Ef. Intervaly jsou široké a připouštějí malé i věcně důležité rozdíly. Výsledek je neprůkazný, studyje jsou příliš malé. U Á je pé​hodnota asi nula​celá​nula​pět​sedm, u Ef dokonce jedna. Ani vysoká pé​hodnota sama nedokládá ekvivalenci. Častým omylem je usoudit z nezamítnutí, že se online verze od norem neliší.
-
-Při čtení tabulky proto vždy oddělujte dvě otázky: zda máme důkaz rozdílu od nuly a zda máme důkaz dostatečně malého rozdílu. Neprokázaná ekvivalence sama neprokazuje důležitý rozdíl; ten je doložen jen u studyjí Dé a Há.
+V posledním řádku u studyjí Á a Ef není doložen ani rozdíl od normy, ani ekvivalence. Intervaly jsou široké a připouštějí malé i věcně důležité rozdíly. U Á je pé​hodnota přibližně nula​celá​nula​pět​sedm. Z nezamítnutí rovnosti tedy nemůžeme usoudit, že jsou průměry dostatečně blízké.
 
 [Snímek 31: Co ekvivalence vůči normě dokládá a co ne]
 Ve studyji Cé data podporují závěr, že populační průměr online verze leží v pásmu od čtyřiceti​sedmi do padesáti​tří bodů kolem normy padesát. Tento závěr je užitečný, ale vztahuje se právě k průměru a ke zvoleným hranicím.
@@ -256,10 +250,10 @@ Referenční hodnotu padesát jsme zatím brali jako pevné číslo. Pokud jde v
 Závěr také závisí na hranicích. Při hranici jeden bod by stejná studyje nemusela ekvivalenci doložit. Ve zprávě proto vždy uvedeme jejich velikost a zdůvodnění. Závěr o ekvivalenci průměru nelze bez dalších důkazů rozšířit na celkovou zaměnitelnost testů.
 
 [Snímek 32: Jak výsledky sdělit]
-Poslední výkladový snímek ukazuje sdělení výsledků studyje Bé. Zpráva podle pravidel á​pé​á používá velké em pro průměr, es​dé pro směrodatnou odchylku a sí​aj pro interval spolehlivosti. Jde o zápis reportování; význam vypočtených veličin se nemění.
+Podívejme se, jak popsat studyji Bé, kde se průměr od normy průkazně liší, ale rozdíl je pro použití norem zanedbatelný. Zpráva podle pravidel á​pé​á používá velké em pro průměr, es​dé pro směrodatnou odchylku a sí​aj pro interval spolehlivosti. Jde o zápis reportování; význam vypočtených veličin se nemění.
 
-Studyje měla čtyři​sta studentů, průměr čtyřicet​osm​celých​pět bodu a směrodatnou odchylku deset​celých​nula bodu. Odhadovaný průměr je tedy o jedna​celá​pět bodu nižší než norma. V oboustranném té​testu s třemi​sty​devadesáti​devíti stupni volnosti vychází statystyka minus tři a pé​hodnota přibližně nula​celá​nula​nula​tři. Devadesátipětiprocentní interval pro populační průměr má dolní mez čtyřicet​sedm​celých​pět​dva a horní mez čtyřicet​devět​celých​čtyři​osm bodu.
+Studyje měla čtyři​sta studentů, průměr čtyřicet​osm​celých​pět bodu a směrodatnou odchylku deset​celých​nula bodu. Odhadovaný průměr je tedy o jedna​celá​pět bodu nižší než norma. V oboustranném té​testu s třemi​sty​devadesáti​devíti stupni volnosti vychází statystyka minus tři​celé​nula​nula a pé​hodnota přibližně nula​celá​nula​nula​tři. Devadesátipětiprocentní interval pro populační průměr leží celý pod normou.
 
-Následuje druhá část závěru. Hranice ekvivalence tři body na obě strany byly stanoveny před analýzou podle zamýšleného použití norem. Devadesátiprocentní interval s mezemi čtyřicet​sedm​celých​šest​osm a čtyřicet​devět​celých​tři​dva leží celý uvnitř pásma. Dva jednostranné testy proto doložily ekvivalenci. Uvedená pé​hodnota přibližně nula​celá​nula​nula​jedna je větší z obou dílčích pé​hodnot; na snímku je zaokrouhlená.
+Následuje druhá část závěru. Hranice ekvivalence tři body na obě strany byly stanoveny před analýzou podle zamýšleného použití norem. Devadesátiprocentní interval leží celý uvnitř pásma. Dva jednostranné testy proto doložily ekvivalenci. Uvedená pé​hodnota přibližně nula​celá​nula​nula​jedna je větší z obou dílčích pé​hodnot; na snímku je zaokrouhlená.
 
 Čtenář tak dostává odhad velikosti rozdílu, jeho nejistotu, výsledek testu rozdílu i závěr vzhledem ke zdůvodněným hranicím. Průměr je statystycky významně nižší než norma, ale rozdíl asi jedna​celá​pět bodu je pro vymezený účel zanedbatelný. Tím výkladová část prezentace končí.

@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 5
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_05_pravdepodobnost_scenar.txt) pokrývá snímky 1–35. Má 5 142 slov bez značek při dělení běžnými mezerami (dříve 5 310). Orientačně jde o 41–49 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Alespoň deset odpovědí, srovnání skupin u screeningu a zkrácení binomických výpočtů. Změněné komentáře mají čísla 1, 2, 6, 13, 17, 20, 21, 23, 25, 26, 28, 29, 31, 33, 34, 35.
+
+[Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 473 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-12-17 převodem scénáře z 2026-10-27. Mluvený text je
 v souboru [kapitola_05_pravdepodobnost_scenar.txt](kapitola_05_pravdepodobnost_scenar.txt)
 (UTF-8, konce řádků LF, bez BOM). Tento dokument ani

@@ -1,5 +1,17 @@
 # Scénář k prezentaci kapitoly 3
 
+## Aktuální revize 2026-12-18
+
+[Scénář](kapitola_03_poloha_a_variabilita_scenar.txt) pokrývá snímky 1–36. Má 5 090 slov bez značek při dělení běžnými mezerami (dříve 5 045). Orientačně jde o 41–48 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+
+Průměr pěti časů, losování s vracením, odchylky, interpretace šikmosti a excesu. Změněné komentáře mají čísla 4, 5, 7, 8, 9, 10, 11, 14, 15, 16, 18, 19, 20, 21, 22, 24, 29, 31, 34, 35, 36.
+
+[Manifest](kapitola_03_poloha_a_variabilita_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 206 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+## Podklady k verzi ze 17. 12. 2026
+
+Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.
+
 Připraveno 2026-12-17. Mluvený text je v souboru
 [kapitola_03_poloha_a_variabilita_scenar.txt](kapitola_03_poloha_a_variabilita_scenar.txt)
 (UTF-8, konce řádků LF, bez BOM). Tento dokument ani

@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "script": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar.txt",
-  "script_sha256": "99b39a4a348dba82cf0a93a5cbc852e8ae344034b1ff5868e407bba024f62805",
-  "synthesis_input_sha256": "bce7cfa79f99cb1daec0e2e604d1fb3a84dfe3205828446cb4f99d181740744c",
+  "script_sha256": "f183f1c89d2f7f67d561e01c9f17791485325de16323ae4cdc34a86bad7b1228",
+  "synthesis_input_sha256": "a1cdf0706711d3342017ca925bd0bc4b2e50d7de3add1d624c26e010687a2a4d",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
-  "word_count": 4553,
-  "character_count": 34152,
+  "word_count": 4352,
+  "character_count": 32524,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -21,17 +21,17 @@
     "exclusions": "Závěrečné procvičování (předěl na snímku 33, úlohy 1–6 na snímcích 34–39 a práce v Excelu na snímku 40) a jeho řešení, otázky k zamyšlení a organizační pokyny."
   },
   "estimated_duration_minutes_at_105_to_125_wpm": [
-    36,
-    44
+    35,
+    41
   ],
   "sources": [
     {
       "path": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence.pptx",
-      "sha256": "41473bd4308ef399ddf755b33138b7d008922b507a455bfbe4a4b11f4e0c44c0"
+      "sha256": "baddb28bddfb1be175bae9345536cb7009f426b9b1a27062fb9521db7878f8f7"
     },
     {
       "path": "presentations/kapitola_07/kapitola_07_poznamky.docx",
-      "sha256": "d15e4d7d354a747f4bb8afa7bb38f278b435cf590251d52d4549875663fee1bc"
+      "sha256": "963056f149ca3a1bb6af9893e657d9bf82e495e99704eee9d83c8c6bfcaaafd4"
     },
     {
       "path": "quarto/kapitola_07.qmd",
@@ -43,7 +43,7 @@
     },
     {
       "path": "scripts/kapitola_07-prezentace-grafy.R",
-      "sha256": "83dae696ce6bc81cb19112e88a5d777372b222f354874081646c7fea8cecfc15"
+      "sha256": "7add7da01bf62387daaebe864b8d700f2eedb2a508082e5f2055030b5a490acb"
     }
   ],
   "slides": [
@@ -52,15 +52,15 @@
       "title": "Interval spolehlivosti, jednovýběrový t-test a test ekvivalence",
       "marker": "[Snímek 1: Interval spolehlivosti, jednovýběrový t-test a test ekvivalence]",
       "start_character": 0,
-      "end_character": 1114,
-      "word_count": 148
+      "end_character": 428,
+      "word_count": 66
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
       "marker": "[Snímek 2: Obsah přednášky]",
-      "start_character": 1114,
-      "end_character": 1763,
+      "start_character": 428,
+      "end_character": 1077,
       "word_count": 90,
       "kind": "overview"
     },
@@ -68,8 +68,8 @@
       "number": 3,
       "title": "Od rozhodnutí testu k odhadu",
       "marker": "[Snímek 3: Od rozhodnutí testu k odhadu]",
-      "start_character": 1763,
-      "end_character": 1911,
+      "start_character": 1077,
+      "end_character": 1225,
       "word_count": 20,
       "kind": "section"
     },
@@ -77,32 +77,32 @@
       "number": 4,
       "title": "Co víme po z-testu a co ne",
       "marker": "[Snímek 4: Co víme po z-testu a co ne]",
-      "start_character": 1911,
-      "end_character": 3277,
-      "word_count": 195
+      "start_character": 1225,
+      "end_character": 2470,
+      "word_count": 180
     },
     {
       "number": 5,
       "title": "Bodový a intervalový odhad: obrácení úvahy",
       "marker": "[Snímek 5: Bodový a intervalový odhad: obrácení úvahy]",
-      "start_character": 3277,
-      "end_character": 4591,
+      "start_character": 2470,
+      "end_character": 3784,
       "word_count": 177
     },
     {
       "number": 6,
       "title": "Výpočet 95% intervalu při známé σ",
       "marker": "[Snímek 6: Výpočet 95% intervalu při známé σ]",
-      "start_character": 4591,
-      "end_character": 5932,
-      "word_count": 175
+      "start_character": 3784,
+      "end_character": 5133,
+      "word_count": 179
     },
     {
       "number": 7,
       "title": "Co znamená „95 %“",
       "marker": "[Snímek 7: Co znamená „95 %“]",
-      "start_character": 5932,
-      "end_character": 7119,
+      "start_character": 5133,
+      "end_character": 6320,
       "word_count": 161,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: intervaly-znama-sigma"
@@ -112,8 +112,8 @@
       "number": 8,
       "title": "Šířka intervalu a t-rozdělení",
       "marker": "[Snímek 8: Šířka intervalu a t-rozdělení]",
-      "start_character": 7119,
-      "end_character": 7257,
+      "start_character": 6320,
+      "end_character": 6458,
       "word_count": 22,
       "kind": "section"
     },
@@ -121,8 +121,8 @@
       "number": 9,
       "title": "Šířka intervalu: spolehlivost, variabilita, velikost výběru",
       "marker": "[Snímek 9: Šířka intervalu: spolehlivost, variabilita, velikost výběru]",
-      "start_character": 7257,
-      "end_character": 8548,
+      "start_character": 6458,
+      "end_character": 7749,
       "word_count": 161,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: sirka-intervalu"
@@ -132,9 +132,9 @@
       "number": 10,
       "title": "Když dosadíme s: t-rozdělení",
       "marker": "[Snímek 10: Když dosadíme s: t-rozdělení]",
-      "start_character": 8548,
-      "end_character": 9963,
-      "word_count": 191,
+      "start_character": 7749,
+      "end_character": 9304,
+      "word_count": 209,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: t-rozdeleni"
       ]
@@ -143,24 +143,24 @@
       "number": 11,
       "title": "Kvantily t-rozdělení",
       "marker": "[Snímek 11: Kvantily t-rozdělení]",
-      "start_character": 9963,
-      "end_character": 11048,
+      "start_character": 9304,
+      "end_character": 10389,
       "word_count": 132
     },
     {
       "number": 12,
       "title": "Interval s t-kvantilem v pěti krocích",
       "marker": "[Snímek 12: Interval s t-kvantilem v pěti krocích]",
-      "start_character": 11048,
-      "end_character": 12401,
-      "word_count": 179
+      "start_character": 10389,
+      "end_character": 11583,
+      "word_count": 159
     },
     {
       "number": 13,
       "title": "Opakované intervaly s výběrovou s",
       "marker": "[Snímek 13: Opakované intervaly s výběrovou s]",
-      "start_character": 12401,
-      "end_character": 13615,
+      "start_character": 11583,
+      "end_character": 12797,
       "word_count": 158,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: intervaly-vyberova-s"
@@ -170,16 +170,16 @@
       "number": 14,
       "title": "Normalita, odolnost a nezávislost",
       "marker": "[Snímek 14: Normalita, odolnost a nezávislost]",
-      "start_character": 13615,
-      "end_character": 14998,
-      "word_count": 186
+      "start_character": 12797,
+      "end_character": 14069,
+      "word_count": 172
     },
     {
       "number": 15,
       "title": "Jednovýběrový t-test",
       "marker": "[Snímek 15: Jednovýběrový t-test]",
-      "start_character": 14998,
-      "end_character": 15192,
+      "start_character": 14069,
+      "end_character": 14263,
       "word_count": 25,
       "kind": "section"
     },
@@ -187,40 +187,40 @@
       "number": 16,
       "title": "Jednovýběrový t-test na datech pozornosti",
       "marker": "[Snímek 16: Jednovýběrový t-test na datech pozornosti]",
-      "start_character": 15192,
-      "end_character": 16486,
+      "start_character": 14263,
+      "end_character": 15557,
       "word_count": 166
     },
     {
       "number": 17,
       "title": "Věcná interpretace a srovnání se z-testem",
       "marker": "[Snímek 17: Věcná interpretace a srovnání se z-testem]",
-      "start_character": 16486,
-      "end_character": 17785,
-      "word_count": 164
+      "start_character": 15557,
+      "end_character": 16978,
+      "word_count": 180
     },
     {
       "number": 18,
       "title": "Skutečná data: psychomotorický vývoj dětí",
       "marker": "[Snímek 18: Skutečná data: psychomotorický vývoj dětí]",
-      "start_character": 17785,
-      "end_character": 19105,
+      "start_character": 16978,
+      "end_character": 18299,
       "word_count": 168
     },
     {
       "number": 19,
       "title": "Interval a t-test v Excelu",
       "marker": "[Snímek 19: Interval a t-test v Excelu]",
-      "start_character": 19105,
-      "end_character": 20304,
+      "start_character": 18299,
+      "end_character": 19498,
       "word_count": 142
     },
     {
       "number": 20,
       "title": "Interval a p-hodnota",
       "marker": "[Snímek 20: Interval a p-hodnota]",
-      "start_character": 20304,
-      "end_character": 20442,
+      "start_character": 19498,
+      "end_character": 19636,
       "word_count": 17,
       "kind": "section"
     },
@@ -228,8 +228,8 @@
       "number": 21,
       "title": "Vnitřek intervalu: hodnoty, které test nezamítá",
       "marker": "[Snímek 21: Vnitřek intervalu: hodnoty, které test nezamítá]",
-      "start_character": 20442,
-      "end_character": 21698,
+      "start_character": 19636,
+      "end_character": 20892,
       "word_count": 167,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: p-funkce"
@@ -239,8 +239,8 @@
       "number": 22,
       "title": "Tři cesty k témuž rozhodnutí",
       "marker": "[Snímek 22: Tři cesty k témuž rozhodnutí]",
-      "start_character": 21698,
-      "end_character": 22824,
+      "start_character": 20892,
+      "end_character": 22018,
       "word_count": 140,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: zrcadlo-intervalu"
@@ -250,9 +250,9 @@
       "number": 23,
       "title": "Jednostranný test a 90% interval",
       "marker": "[Snímek 23: Jednostranný test a 90% interval]",
-      "start_character": 22824,
-      "end_character": 24537,
-      "word_count": 218,
+      "start_character": 22018,
+      "end_character": 23493,
+      "word_count": 185,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: jednostranne-intervaly"
       ]
@@ -261,8 +261,8 @@
       "number": 24,
       "title": "Test ekvivalence",
       "marker": "[Snímek 24: Test ekvivalence]",
-      "start_character": 24537,
-      "end_character": 24705,
+      "start_character": 23493,
+      "end_character": 23661,
       "word_count": 24,
       "kind": "section"
     },
@@ -270,8 +270,8 @@
       "number": 25,
       "title": "Online verze testu: kde začíná důležitý rozdíl",
       "marker": "[Snímek 25: Online verze testu: kde začíná důležitý rozdíl]",
-      "start_character": 24705,
-      "end_character": 26046,
+      "start_character": 23661,
+      "end_character": 25002,
       "word_count": 192,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: pasmo-pouziti"
@@ -281,8 +281,8 @@
       "number": 26,
       "title": "Obrácené hypotézy testu ekvivalence",
       "marker": "[Snímek 26: Obrácené hypotézy testu ekvivalence]",
-      "start_character": 26046,
-      "end_character": 27004,
+      "start_character": 25002,
+      "end_character": 25960,
       "word_count": 135,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: hypotezy-ekvivalence"
@@ -292,16 +292,16 @@
       "number": 27,
       "title": "Dva jednostranné testy a 90% interval",
       "marker": "[Snímek 27: Dva jednostranné testy a 90% interval]",
-      "start_character": 27004,
-      "end_character": 28522,
+      "start_character": 25960,
+      "end_character": 27478,
       "word_count": 199
     },
     {
       "number": 28,
       "title": "Čtyři kombinace a sdělení výsledků",
       "marker": "[Snímek 28: Čtyři kombinace a sdělení výsledků]",
-      "start_character": 28522,
-      "end_character": 28726,
+      "start_character": 27478,
+      "end_character": 27682,
       "word_count": 30,
       "kind": "section"
     },
@@ -309,9 +309,9 @@
       "number": 29,
       "title": "Devět studií vůči pásmu ekvivalence",
       "marker": "[Snímek 29: Devět studií vůči pásmu ekvivalence]",
-      "start_character": 28726,
-      "end_character": 29791,
-      "word_count": 160,
+      "start_character": 27682,
+      "end_character": 28813,
+      "word_count": 172,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: ctyri-kombinace"
       ]
@@ -320,25 +320,25 @@
       "number": 30,
       "title": "Čtyři kombinace a jejich závěry",
       "marker": "[Snímek 30: Čtyři kombinace a jejich závěry]",
-      "start_character": 29791,
-      "end_character": 31522,
-      "word_count": 260
+      "start_character": 28813,
+      "end_character": 29962,
+      "word_count": 171
     },
     {
       "number": 31,
       "title": "Co ekvivalence vůči normě dokládá a co ne",
       "marker": "[Snímek 31: Co ekvivalence vůči normě dokládá a co ne]",
-      "start_character": 31522,
-      "end_character": 32718,
+      "start_character": 29962,
+      "end_character": 31158,
       "word_count": 176
     },
     {
       "number": 32,
       "title": "Jak výsledky sdělit",
       "marker": "[Snímek 32: Jak výsledky sdělit]",
-      "start_character": 32718,
-      "end_character": 34152,
-      "word_count": 175
+      "start_character": 31158,
+      "end_character": 32524,
+      "word_count": 177
     }
   ],
   "intended_synthesis": {
@@ -402,8 +402,8 @@
     },
     {
       "term": "Howell, Howellovy",
-      "spoken": "Hauel, Hauelovy",
-      "origin": "Český výslovnostní zápis příjmení; návaznost na scénář kapitoly 6.",
+      "spoken": "Howellovy",
+      "origin": "Původní pravopis pro anglickou výslovnost podle R53. Bez poslechové kontroly.",
       "text_check": "applied"
     },
     {
@@ -460,22 +460,21 @@
     "absolutní",
     "alternatyvní",
     "ani",
-    "centrální",
-    "desetitisíc",
-    "devadesátidevíti",
+    "deseti​tisíc",
     "devadesátidevítiprocentní",
     "devadesátiprocentní",
     "devadesátiprocentního",
-    "devadesátipěti",
     "devadesátipětiprocentní",
     "devadesátipětiprocentního",
+    "devadesáti​devíti",
+    "devadesáti​pěti",
     "dobrovolníků",
     "dolní",
     "doložení",
     "doporučení",
     "dosadili",
     "dosazení",
-    "dvacetipěti",
+    "dvaceti​pěti",
     "dílčí",
     "dílčích",
     "dělení",
@@ -487,6 +486,7 @@
     "hmotností",
     "hodinami",
     "horní",
+    "horním",
     "hranice",
     "hranicemi",
     "hranici",
@@ -496,10 +496,8 @@
     "hraniční",
     "indyviduální",
     "inverzní",
-    "jedinou",
     "jediné",
     "konkrétní",
-    "konkrétního",
     "konkrétním",
     "krajní",
     "lidí",
@@ -535,19 +533,19 @@
     "omezení",
     "opakování",
     "oproti",
-    "opustíme",
     "ovlivnit",
     "padesáti",
-    "padesátipěti",
-    "padesátitřemi",
-    "padesátitří",
-    "padesátišesti",
+    "padesáti​pěti",
+    "padesáti​třemi",
+    "padesáti​tří",
+    "padesáti​šesti",
     "platnosti",
     "platí",
     "podhodnotila",
     "podhodnotí",
     "podíl",
     "podílem",
+    "podívejme",
     "podíváme",
     "pojetí",
     "pokrytí",
@@ -556,7 +554,6 @@
     "populačního",
     "porodní",
     "porovnání",
-    "poslední",
     "posledním",
     "posoudit",
     "posouzení",
@@ -570,12 +567,12 @@
     "pravděpodobnostní",
     "pravděpodobností",
     "procvičování",
-    "procvičováním",
     "prostřední",
     "prostředních",
     "proti",
     "protíná",
     "první",
+    "prvním",
     "pěti",
     "předtím",
     "přehrávání",
@@ -599,11 +596,9 @@
     "rozdělením",
     "rozhodnutí",
     "rozhodnutím",
-    "rozšíření",
-    "sdělení",
     "skutečnosti",
-    "snímek",
     "snímku",
+    "snímky",
     "sníží",
     "soustředí",
     "souvislosti",
@@ -617,14 +612,15 @@
     "testování",
     "totiž",
     "tvrdí",
-    "térozdělení",
+    "té​rozdělení",
     "tím",
     "tímto",
-    "třemistydevadesátidevíti",
+    "třemi​sty​devadesáti​devíti",
     "třetí",
     "třetím",
     "usoudit",
     "uspořádání",
+    "uvidíme",
     "uvnitř",
     "učebnice",
     "velikosti",
@@ -639,7 +635,6 @@
     "vyšetření",
     "vzniká",
     "výzkumnice",
-    "výzkumnici",
     "významnosti",
     "zachytil",
     "zachytilo",
@@ -647,7 +642,7 @@
     "zamítnutí",
     "zaměnitelnost",
     "zatím",
-    "zařadíme",
+    "zařazování",
     "zdůvodnit",
     "zdůvodnění",
     "změnila",
@@ -659,17 +654,15 @@
     "zúžení",
     "úrovní",
     "účastnily",
-    "čtení",
     "čtyřiceti",
-    "čtyřicetidvou",
-    "čtyřicetisedmi",
-    "čtyřicetišesti",
+    "čtyřiceti​sedmi",
+    "čtyřiceti​šesti",
     "části",
     "šesti",
     "šestnácti",
     "šikmosti"
   ],
-  "pronunciation_review": "Zbývající di/ti/ni a dí/tí/ní posouzeny slovně; ponechány české měkké skupiny a koncovky (například rozdíl, hladina, podíl, studenti, deseti, nikdy, odvodit, proti, totiž) a měkké koncovky ní v přejatých slovech (absolutní, centrální, inverzní, konkrétní, referenční, alternatyvní, normatyvní, indyviduální). Poslechové ověření neproběhlo.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
   "numeric_verification": {
     "method": "Python 3 se SciPy, nezávislý přepočet hodnot ve výkladu (tmp/k07/build_scenar.py, ignorovaná složka tmp/); výsledky simulací převzaty ze scripts/kapitola_07.R (R 4.5.1, nastavené seedy) a porovnány s grafy prezentace.",
     "values": [
@@ -692,7 +685,8 @@
       "zařazení studií A–I: rozdíl A ne, B ano, C ne, D ano, E ano, F ne, G ano, H ano, I ano; ekvivalence A ne, B ano, C ano, D ne, E ne, F ne, G ano, H ne, I ne",
       "simulace (scripts/kapitola_07.R): pokrytí 94 a 96 intervalů ze 100; šířky intervalů s výběrovou s 5,60 až 12,01; mimo ±1,96 při σ 4,79 %, při s 12,43 %"
     ],
-    "result": "Bez rozdílu."
+    "result": "Bez rozdílu.",
+    "scope": "Přepočet z 2026-12-17 pro tehdejší rozsah výkladu. Revize 2026-12-18 kontrolovala změněná místa, celý přepočet neopakovala."
   },
   "checks": {
     "markers_once_in_order": true,
@@ -713,7 +707,7 @@
     "fraction_words_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 502,
+    "zwsp_count": 479,
     "zwsp_tokens": {
       "Devadesát+U+200B+pět": 2,
       "Pé+U+200B+hodnota": 1,
@@ -734,7 +728,7 @@
       "dvacet+U+200B+pět": 1,
       "dvacet+U+200B+čtyři": 7,
       "dvacet+U+200B+čtyři+U+200B+celých+U+200B+dva": 1,
-      "dvaceti+U+200B+pěti": 7,
+      "dvaceti+U+200B+pěti": 8,
       "dvanáct+U+200B+celých+U+200B+nula": 1,
       "dvanáct+U+200B+celých+U+200B+pět+U+200B+osm+U+200B+čtyři": 1,
       "dvanáct+U+200B+celých+U+200B+čtyři": 1,
@@ -767,13 +761,11 @@
       "nula+U+200B+celá+U+200B+nula+U+200B+pět": 12,
       "nula+U+200B+celá+U+200B+nula+U+200B+pět+U+200B+sedm": 1,
       "nula+U+200B+celá+U+200B+nula+U+200B+čtyři+U+200B+jedna": 3,
-      "nula+U+200B+celá+U+200B+osm+U+200B+tři": 1,
-      "nula+U+200B+celá+U+200B+čtyři+U+200B+dva": 1,
       "osmdesát+U+200B+sedm+U+200B+celých+U+200B+osm": 1,
       "padesát+U+200B+celých+U+200B+pět+U+200B+čtyři": 3,
       "padesát+U+200B+tři": 4,
       "padesát+U+200B+čtyři+U+200B+celých+U+200B+pět+U+200B+čtyři": 1,
-      "padesát+U+200B+šest": 2,
+      "padesát+U+200B+šest": 1,
       "padesáti+U+200B+pěti": 1,
       "padesáti+U+200B+třemi": 1,
       "padesáti+U+200B+tří": 3,
@@ -781,9 +773,9 @@
       "patnáct+U+200B+celých+U+200B+devět": 1,
       "pé+U+200B+dé+U+200B+í": 1,
       "pé+U+200B+hodnot": 2,
-      "pé+U+200B+hodnota": 16,
+      "pé+U+200B+hodnota": 15,
       "pé+U+200B+hodnotou": 1,
-      "pé+U+200B+hodnotu": 3,
+      "pé+U+200B+hodnotu": 2,
       "pé+U+200B+hodnoty": 1,
       "pé+U+200B+hodnotě": 2,
       "pět+U+200B+celých+U+200B+šest": 1,
@@ -796,7 +788,7 @@
       "sto+U+200B+čtyři+U+200B+celých+U+200B+jedna+U+200B+dva+U+200B+pět": 1,
       "sí+U+200B+aj": 1,
       "té+U+200B+rozdělení": 8,
-      "té+U+200B+test": 4,
+      "té+U+200B+test": 3,
       "té+U+200B+testu": 2,
       "té+U+200B+tečka+U+200B+dyst": 2,
       "té+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+dva+U+200B+té": 1,
@@ -804,6 +796,7 @@
       "té+U+200B+tečka+U+200B+inv+U+200B+tečka+U+200B+dva+U+200B+té": 1,
       "třemi+U+200B+sty+U+200B+devadesáti+U+200B+devíti": 1,
       "tři+U+200B+celé+U+200B+devět+U+200B+dva": 3,
+      "tři+U+200B+celé+U+200B+nula+U+200B+nula": 1,
       "zed+U+200B+test": 1,
       "zed+U+200B+testu": 2,
       "á+U+200B+pé+U+200B+á": 1,
@@ -813,8 +806,6 @@
       "čtyřicet+U+200B+devět": 1,
       "čtyřicet+U+200B+devět+U+200B+celých+U+200B+devět+U+200B+dva": 1,
       "čtyřicet+U+200B+devět+U+200B+celých+U+200B+sedm+U+200B+šest": 2,
-      "čtyřicet+U+200B+devět+U+200B+celých+U+200B+tři+U+200B+dva": 1,
-      "čtyřicet+U+200B+devět+U+200B+celých+U+200B+čtyři+U+200B+osm": 1,
       "čtyřicet+U+200B+dva+U+200B+celých+U+200B+dva+U+200B+čtyři": 2,
       "čtyřicet+U+200B+dva+U+200B+celých+U+200B+nula+U+200B+osm": 1,
       "čtyřicet+U+200B+jedna+U+200B+celých+U+200B+čtyři+U+200B+šest": 2,
@@ -822,11 +813,8 @@
       "čtyřicet+U+200B+osm+U+200B+celých+U+200B+pět": 2,
       "čtyřicet+U+200B+pět+U+200B+celých+U+200B+čtyři+U+200B+šest": 1,
       "čtyřicet+U+200B+sedm": 7,
-      "čtyřicet+U+200B+sedm+U+200B+celých+U+200B+pět+U+200B+dva": 1,
-      "čtyřicet+U+200B+sedm+U+200B+celých+U+200B+šest+U+200B+osm": 1,
       "čtyřicet+U+200B+čtyři": 1,
       "čtyřicet+U+200B+šest": 8,
-      "čtyřiceti+U+200B+dvou": 1,
       "čtyřiceti+U+200B+sedmi": 4,
       "čtyřiceti+U+200B+šesti": 3,
       "šest+U+200B+celých+U+200B+pět+U+200B+osm": 1
@@ -839,7 +827,7 @@
   },
   "limitations": [
     "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
-    "Výslovnost přepisů (zejména Hauelovy, studyje, té+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+dva+U+200B+té, sí+U+200B+aj a tost) nebyla ověřena poslechem.",
+    "Výslovnost přepisů (zejména Howellovy, studyje, té+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+dva+U+200B+té, sí+U+200B+aj a tost) nebyla ověřena poslechem.",
     "Časy snímků pro novou nahrávku vzniknou až z časování slov po syntéze; časy v klíči audio patří ke staré nahrávce."
   ],
   "audio": {
@@ -1488,5 +1476,23 @@
       ],
       "note": "Údaje předchozího manifestu z 2026-11-09 o scénáři, z něhož nahrávka vznikla; rozsahy znaků se týkají tehdejšího scénáře včetně slovního ohlašování."
     }
+  },
+  "revision": {
+    "date": "2026-12-18",
+    "slides_changed": [
+      1,
+      4,
+      6,
+      10,
+      12,
+      14,
+      17,
+      18,
+      23,
+      29,
+      30,
+      32
+    ],
+    "audio_generated": false
   }
 }

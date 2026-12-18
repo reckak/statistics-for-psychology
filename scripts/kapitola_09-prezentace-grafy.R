@@ -66,7 +66,7 @@ slide_svg('newcombe-konstrukce', {
   dl <- c(p1 - w[['zeny', 'dolni']], w[['muzi', 'horni']] - p2); du <- c(w[['zeny', 'horni']] - p1, p2 - w[['muzi', 'dolni']])
   layout(matrix(c(1, 1, 2, 3, 4, 4), 3, byrow = TRUE), heights = c(1.2, 1.5, 1.05))
   par(mar = c(3.6, 5.6, 2.4, .6), cex = .9)
-  plot(NA, xlim = c(.18, .53), ylim = c(.5, 2.75), yaxt = 'n', xlab = '', ylab = '', bty = 'l', main = '1. Wilsonovy intervaly: z každého jedna polovina', cex.main = .95)
+  plot(NA, xlim = c(.18, .53), ylim = c(.5, 2.75), yaxt = 'n', xlab = '', ylab = '', bty = 'l', main = '1. Wilsonovy intervaly: od podílu k příslušné mezi', cex.main = .95)
   mtext('Podíl se zvýšeným stresem', side = 1, line = 2.3, cex = .85)
   fl_axis(2, at = 2:1, labels = c('ženy', 'muži'), tick = FALSE)
   segments(w[['zeny', 'dolni']], 2, p1, 2, lwd = 9, col = ch9_orange, lend = 1); segments(p1, 2, w[['zeny', 'horni']], 2, lwd = 9, col = ch9_blue, lend = 1)
