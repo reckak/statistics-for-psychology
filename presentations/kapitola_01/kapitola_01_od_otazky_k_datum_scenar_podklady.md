@@ -8,6 +8,8 @@ Přechod od pozorování k experimentu, vymezení měřené vlastnosti, reliabil
 
 [Manifest](kapitola_01_od_otazky_k_datum_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 54 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
 
+Po poslechu seznamu výslovnosti autorem má scénář na snímcích 9, 11 a 12 zápis „mechanyzmus“ místo „mechanysmus“ ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)). Starší záznamy níže mají původní zápis.
+
 ## Podklady k verzi ze 17. 12. 2026
 
 Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.

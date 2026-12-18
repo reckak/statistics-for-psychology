@@ -9,6 +9,30 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="poslech-vyslovnosti-2026-12-18"></a>
+
+## 2026-12-18 – Poslech seznamu výslovnosti a opravy zápisů
+
+Vznikla nahrávka [seznamu výslovnosti](#zkouska-vyslovnosti-2026-12-18) (211 položek,
+ElevenLabs v4 Adam) a autor ji poslechl. Šest zápisů, které označil, je opraveno podle
+[upřesnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)
+na 22 místech scénářů: snímky 1/9, 1/11, 1/12, 3/24, 3/25, 7/32, 8/2, 8/19, 8/20, 8/21, 8/30,
+8/31 a 9/24. Upraveny jsou i manifesty, průvodní dokumenty a seznam, který má nově
+210 položek: pro jméno Welch stačí jeden tvar přepisu.
+
+Časování slov ze služby bylo oproti zvuku opožděné až o 0,3 s.
+[Skript pro časy](../scripts/kontrola-vyslovnosti-casy.py) proto hranice položek zpřesňuje
+podle pauz v nahrávce. Místní nahrávka seznamu odpovídá novému znění: opravené položky
+v ní nahradily úseky ze dvou zkušebních nahrávek, ostatní zůstaly z první syntézy.
+
+**Kontroly:** u scénářů 1–9 souhlasí otisky, počty slov a znaků, pozice snímků a nulové
+mezery s manifestem; kromě šesti zápisů se mluvený text nezměnil a původní podoby v něm
+nezůstaly. Stránka v Chromiu přehrála deset vybraných položek ve správných úsecích
+a souvisle všech 210 po řadě, bez chyb JavaScriptu.
+
+**Omezení:** autor poslouchal výrazy samostatně, jen „placebem“ i ve větě. Scénáře
+jako celek poslechem ověřeny nejsou a stávající nahrávky přednášek mají dřívější znění.
+
 <a id="snimky-kontroly-html-2026-12-18"></a>
 
 ## 2026-12-18 — Kontrola HTML: odolnější snímky prvků

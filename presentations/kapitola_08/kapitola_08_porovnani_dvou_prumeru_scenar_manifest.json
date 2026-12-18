@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt",
-  "script_sha256": "1b7fcb237d4a22396a134ea14d1dc0f5d9dfb4226c5fdd66afab615657ac0290",
-  "synthesis_input_sha256": "58ae0914f51ad7ffd697d93565cbfca5b7de401ce0bcc5d4180b862b988698c2",
+  "script_sha256": "b02c4fb6f9f2d1e23fe1a26896f106ea6d6d31cf95f0057d5833140454e965ec",
+  "synthesis_input_sha256": "a7fb96c31e7fb7772c990b450a1609c5edd91f5724fc1ca1e38188e41c282ffc",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 4650,
-  "character_count": 33553,
+  "character_count": 33539,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -60,7 +60,7 @@
       "title": "Obsah přednášky",
       "marker": "[Snímek 2: Obsah přednášky]",
       "start_character": 974,
-      "end_character": 1694,
+      "end_character": 1693,
       "word_count": 104,
       "kind": "overview"
     },
@@ -68,8 +68,8 @@
       "number": 3,
       "title": "Párová data, nebo nezávislé skupiny?",
       "marker": "[Snímek 3: Párová data, nebo nezávislé skupiny?]",
-      "start_character": 1694,
-      "end_character": 1846,
+      "start_character": 1693,
+      "end_character": 1845,
       "word_count": 22,
       "kind": "section"
     },
@@ -77,32 +77,32 @@
       "number": 4,
       "title": "Dvě podoby téže otázky",
       "marker": "[Snímek 4: Dvě podoby téže otázky]",
-      "start_character": 1846,
-      "end_character": 2746,
+      "start_character": 1845,
+      "end_character": 2745,
       "word_count": 138
     },
     {
       "number": 5,
       "title": "Rozhoduje uspořádání studie, ne čísla",
       "marker": "[Snímek 5: Rozhoduje uspořádání studie, ne čísla]",
-      "start_character": 2746,
-      "end_character": 3729,
+      "start_character": 2745,
+      "end_character": 3728,
       "word_count": 150
     },
     {
       "number": 6,
       "title": "Jak vypadají v datové matici",
       "marker": "[Snímek 6: Jak vypadají v datové matici]",
-      "start_character": 3729,
-      "end_character": 4495,
+      "start_character": 3728,
+      "end_character": 4494,
       "word_count": 114
     },
     {
       "number": 7,
       "title": "Párový t-test",
       "marker": "[Snímek 7: Párový t-test]",
-      "start_character": 4495,
-      "end_character": 4672,
+      "start_character": 4494,
+      "end_character": 4671,
       "word_count": 26,
       "kind": "section"
     },
@@ -110,32 +110,32 @@
       "number": 8,
       "title": "Úplné a neúplné dvojice",
       "marker": "[Snímek 8: Úplné a neúplné dvojice]",
-      "start_character": 4672,
-      "end_character": 5868,
+      "start_character": 4671,
+      "end_character": 5867,
       "word_count": 162
     },
     {
       "number": 9,
       "title": "Rozdílové skóre a párový t-test",
       "marker": "[Snímek 9: Rozdílové skóre a párový t-test]",
-      "start_character": 5868,
-      "end_character": 7197,
+      "start_character": 5867,
+      "end_character": 7196,
       "word_count": 207
     },
     {
       "number": 10,
       "title": "Varianta A: výpočet a interpretace",
       "marker": "[Snímek 10: Varianta A: výpočet a interpretace]",
-      "start_character": 7197,
-      "end_character": 8742,
+      "start_character": 7196,
+      "end_character": 8741,
       "word_count": 194
     },
     {
       "number": 11,
       "title": "Kdy párování zpřesňuje odhad",
       "marker": "[Snímek 11: Kdy párování zpřesňuje odhad]",
-      "start_character": 8742,
-      "end_character": 8949,
+      "start_character": 8741,
+      "end_character": 8948,
       "word_count": 28,
       "kind": "section"
     },
@@ -143,32 +143,32 @@
       "number": 12,
       "title": "Stejná data, chybná analýza",
       "marker": "[Snímek 12: Stejná data, chybná analýza]",
-      "start_character": 8949,
-      "end_character": 9896,
+      "start_character": 8948,
+      "end_character": 9895,
       "word_count": 129
     },
     {
       "number": 13,
       "title": "Proč rozdíly kolísají méně",
       "marker": "[Snímek 13: Proč rozdíly kolísají méně]",
-      "start_character": 9896,
-      "end_character": 11132,
+      "start_character": 9895,
+      "end_character": 11131,
       "word_count": 180
     },
     {
       "number": 14,
       "title": "Co párování neřeší",
       "marker": "[Snímek 14: Co párování neřeší]",
-      "start_character": 11132,
-      "end_character": 12673,
+      "start_character": 11131,
+      "end_character": 12672,
       "word_count": 215
     },
     {
       "number": 15,
       "title": "Dvě nezávislé skupiny",
       "marker": "[Snímek 15: Dvě nezávislé skupiny]",
-      "start_character": 12673,
-      "end_character": 12875,
+      "start_character": 12672,
+      "end_character": 12874,
       "word_count": 26,
       "kind": "section"
     },
@@ -176,56 +176,56 @@
       "number": 16,
       "title": "Směrodatná chyba rozdílu dvou průměrů",
       "marker": "[Snímek 16: Směrodatná chyba rozdílu dvou průměrů]",
-      "start_character": 12875,
-      "end_character": 14519,
+      "start_character": 12874,
+      "end_character": 14518,
       "word_count": 229
     },
     {
       "number": 17,
       "title": "Klasický t-test: společný odhad rozptylu",
       "marker": "[Snímek 17: Klasický t-test: společný odhad rozptylu]",
-      "start_character": 14519,
-      "end_character": 16077,
+      "start_character": 14518,
+      "end_character": 16076,
       "word_count": 210
     },
     {
       "number": 18,
       "title": "Parkovací studie bez známé σ",
       "marker": "[Snímek 18: Parkovací studie bez známé σ]",
-      "start_character": 16077,
-      "end_character": 17503,
+      "start_character": 16076,
+      "end_character": 17502,
       "word_count": 183
     },
     {
       "number": 19,
       "title": "Welchův t-test: když se rozptyly liší",
       "marker": "[Snímek 19: Welchův t-test: když se rozptyly liší]",
-      "start_character": 17503,
-      "end_character": 19388,
+      "start_character": 17502,
+      "end_character": 19383,
       "word_count": 245
     },
     {
       "number": 20,
       "title": "Kterou variantu zvolit",
       "marker": "[Snímek 20: Kterou variantu zvolit]",
-      "start_character": 19388,
-      "end_character": 20797,
+      "start_character": 19383,
+      "end_character": 20790,
       "word_count": 198
     },
     {
       "number": 21,
       "title": "Předpoklady a odolnost",
       "marker": "[Snímek 21: Předpoklady a odolnost]",
-      "start_character": 20797,
-      "end_character": 22522,
+      "start_character": 20790,
+      "end_character": 22512,
       "word_count": 237
     },
     {
       "number": 22,
       "title": "Jak velký je rozdíl",
       "marker": "[Snímek 22: Jak velký je rozdíl]",
-      "start_character": 22522,
-      "end_character": 22772,
+      "start_character": 22512,
+      "end_character": 22762,
       "word_count": 40,
       "kind": "section"
     },
@@ -233,24 +233,24 @@
       "number": 23,
       "title": "Původní jednotky a Cohenovo d",
       "marker": "[Snímek 23: Původní jednotky a Cohenovo d]",
-      "start_character": 22772,
-      "end_character": 24484,
+      "start_character": 22762,
+      "end_character": 24474,
       "word_count": 230
     },
     {
       "number": 24,
       "title": "Párová data: kterou směrodatnou odchylku?",
       "marker": "[Snímek 24: Párová data: kterou směrodatnou odchylku?]",
-      "start_character": 24484,
-      "end_character": 25780,
+      "start_character": 24474,
+      "end_character": 25770,
       "word_count": 171
     },
     {
       "number": 25,
       "title": "Rozdíl posuzujeme přímo",
       "marker": "[Snímek 25: Rozdíl posuzujeme přímo]",
-      "start_character": 25780,
-      "end_character": 26004,
+      "start_character": 25770,
+      "end_character": 25994,
       "word_count": 30,
       "kind": "section"
     },
@@ -258,32 +258,32 @@
       "number": 26,
       "title": "Dva intervaly vedle sebe nejsou interval rozdílu",
       "marker": "[Snímek 26: Dva intervaly vedle sebe nejsou interval rozdílu]",
-      "start_character": 26004,
-      "end_character": 27589,
+      "start_character": 25994,
+      "end_character": 27579,
       "word_count": 212
     },
     {
       "number": 27,
       "title": "Změna ve dvou skupinách: intervence a kontrola",
       "marker": "[Snímek 27: Změna ve dvou skupinách: intervence a kontrola]",
-      "start_character": 27589,
-      "end_character": 29296,
+      "start_character": 27579,
+      "end_character": 29286,
       "word_count": 236
     },
     {
       "number": 28,
       "title": "Ekvivalence dvou skupin",
       "marker": "[Snímek 28: Ekvivalence dvou skupin]",
-      "start_character": 29296,
-      "end_character": 31078,
+      "start_character": 29286,
+      "end_character": 31068,
       "word_count": 247
     },
     {
       "number": 29,
       "title": "Volba postupu a sdělení výsledků",
       "marker": "[Snímek 29: Volba postupu a sdělení výsledků]",
-      "start_character": 31078,
-      "end_character": 31237,
+      "start_character": 31068,
+      "end_character": 31227,
       "word_count": 23,
       "kind": "section"
     },
@@ -291,16 +291,16 @@
       "number": 30,
       "title": "Který postup?",
       "marker": "[Snímek 30: Který postup?]",
-      "start_character": 31237,
-      "end_character": 32306,
+      "start_character": 31227,
+      "end_character": 32294,
       "word_count": 143
     },
     {
       "number": 31,
       "title": "Ukázka sdělení výsledků",
       "marker": "[Snímek 31: Ukázka sdělení výsledků]",
-      "start_character": 32306,
-      "end_character": 33553,
+      "start_character": 32294,
+      "end_character": 33539,
       "word_count": 175
     }
   ],
@@ -358,9 +358,15 @@
       "text_check": "applied"
     },
     {
-      "term": "Welch, Cohen, Howell, Everitt, Gelman, Stern",
-      "spoken": "Welchův, Welchova, Cohenovo, Howellovy, Howell, Howella, Everitta, Gelman a Stern",
-      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle doplnění R53 z 2026-12-01 (jako Pearson a Cohen ve scénáři kapitoly 10); nahrazuje dřívější přepisy Velčův, Kouenovo a Hauel.",
+      "term": "Welch",
+      "spoken": "Velčův, Velčova, Velčovým",
+      "origin": "Výjimka z původního pravopisu anglických jmen podle upřesnění R53 z 2026-12-18: tvar Welchova četl hlas s „ch“; přepis určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam).",
+      "text_check": "applied"
+    },
+    {
+      "term": "Cohen, Howell, Everitt, Gelman, Stern",
+      "spoken": "Cohenovo, Howellovy, Howell, Howella, Everitta, Gelman a Stern",
+      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle doplnění R53 z 2026-12-01 (jako Pearson a Cohen ve scénáři kapitoly 10); nahrazuje dřívější přepisy Kouenovo a Hauel.",
       "text_check": "applied"
     },
     {
@@ -407,8 +413,8 @@
     },
     {
       "term": "M, SD, CI, APA",
-      "spoken": "velké em, es+U+200B+dé, sí+U+200B+aj, á+U+200B+pé+U+200B+á",
-      "origin": "Názvy písmen; velké em podle scénáře kapitoly 3.",
+      "spoken": "velké em, es+U+200B+dé, cé+U+200B+í, á+U+200B+pé+U+200B+á",
+      "origin": "Názvy písmen; velké em podle scénáře kapitoly 3. České hláskování zkratky CI určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam); nahrazuje anglické sí+U+200B+aj.",
       "text_check": "applied"
     },
     {
@@ -645,7 +651,7 @@
     "šestnácti",
     "šikmostí"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté opraveny zápisy, které autor při poslechu seznamu výslovnosti označil za chybné (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3 a SciPy, nezávislý přepočet ze souhrnů ve skriptu tmp/chapter08-presentation/build_scenar.py (ignorovaná složka tmp/); rozdíly varianty A ze snímku 10. Průměry sloupců 50,54 a 46,83, směrodatné odchylky 7,34 a 6,42, hmotnosti 37,75 a 41,05 kg, rozpětí skórů 23–59 a interval pro d [−0,13; 2,13] převzaty z kapitoly.",
     "values": [
@@ -725,6 +731,7 @@
       "Pé+U+200B+hodnota": 1,
       "Té+U+200B+postupy": 1,
       "Třicet+U+200B+dva": 1,
+      "cé+U+200B+í": 1,
       "deset+U+200B+celých+U+200B+devět+U+200B+pět": 1,
       "devět+U+200B+celých+U+200B+tři+U+200B+čtyři": 1,
       "dvacet+U+200B+pět": 1,
@@ -795,7 +802,6 @@
       "sedm+U+200B+celých+U+200B+tři+U+200B+čtyři": 1,
       "sedmnáct+U+200B+celých+U+200B+dva+U+200B+dva": 2,
       "sto+U+200B+devadesáti+U+200B+osmi": 1,
-      "sí+U+200B+aj": 1,
       "té+U+200B+postupu": 1,
       "té+U+200B+rozdělení": 2,
       "té+U+200B+test": 11,
@@ -839,8 +845,8 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
-    "Výslovnost jmen v původním pravopisu (Welch, Cohen, Howell, Everitt, Gelman) a slova online nebyla ověřena poslechem.",
+    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
+    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
     "Časy snímků vzniknou až z časování slov po syntéze."
   ],
   "audio": {
@@ -1303,6 +1309,50 @@
         14,
         18,
         19
+      ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "Welchův",
+          "to": "Velčův",
+          "count": 7,
+          "slides": [
+            19,
+            20,
+            21,
+            30
+          ]
+        },
+        {
+          "from": "Welchova",
+          "to": "Velčova",
+          "count": 5,
+          "slides": [
+            2,
+            19,
+            21,
+            31
+          ]
+        },
+        {
+          "from": "Welchovým",
+          "to": "Velčovým",
+          "count": 1,
+          "slides": [
+            19
+          ]
+        },
+        {
+          "from": "sí+U+200B+aj",
+          "to": "cé+U+200B+í",
+          "count": 1,
+          "slides": [
+            31
+          ]
+        }
       ]
     }
   }

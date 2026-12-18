@@ -1,8 +1,8 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar.txt",
-  "script_sha256": "a23f81f8ec44fe5ac2cba17f70fde1be40305f30611948a3dbc72e73c9efcb77",
-  "synthesis_input_sha256": "73e19e2509cd15269741818038329e3724517df2be8861b171513e2a4158ebea",
+  "script_sha256": "74310897c4a7929a8839564db7134461be20434469ff60068bdbd2cc2fde35ef",
+  "synthesis_input_sha256": "5ade0862cb7e51e510a1633a68e9c2d8736424d53626a2fbdd0eeee9f7beac36",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
@@ -396,8 +396,8 @@
     },
     {
       "term": "mechanismus",
-      "spoken": "mechanysmus a tvary",
-      "origin": "Tvrdé ni v přejatém slově; jazykové posouzení.",
+      "spoken": "mechanyzmus, mechanyzmy a tvary",
+      "origin": "Tvrdé ni a „z“ podle současné výslovnosti; přepis určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam). Nahrazuje zápis mechanysmus.",
       "text_check": "applied"
     },
     {
@@ -710,7 +710,7 @@
     "šesti",
     "školní"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté opraveny zápisy, které autor při poslechu seznamu výslovnosti označil za chybné (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3.15, přepočet hodnot ve výkladu proti kapitole a prezentaci (build_scenar.py v ignorované složce tmp/).",
     "values": [
@@ -771,8 +771,8 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
-    "Výslovnost přepisů (zejména nových: dyskrétní, definyce, motyvace, mechanysmus, predyktor) nebyla ověřena poslechem.",
+    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
+    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
     "Časy snímků vzniknou až z časování slov po syntéze."
   ],
   "audio": null,
@@ -792,6 +792,22 @@
       32,
       33
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "mechanysm",
+          "to": "mechanyzm",
+          "count": 3,
+          "slides": [
+            9,
+            11,
+            12
+          ]
+        }
+      ]
+    }
   }
 }

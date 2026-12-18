@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar.txt",
-  "script_sha256": "00dfd6e0cacbd5726d0fbbec80ab85421f8bf265ec8ffb26de2ae06d69a58c97",
-  "synthesis_input_sha256": "fdd943296018cd472b8ab5f0fa182da6b8d503956906368984c4e86e8d00606f",
+  "script_sha256": "0aab5addab576dc80ff5cf0af1a3ee119801c55f7818b1231d7ff2be03823f03",
+  "synthesis_input_sha256": "98c8a9bfd84283c7e81582130b44b76ac84eb864379c9b0457a843b84348b989",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5016,
-  "character_count": 35656,
+  "character_count": 35657,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -245,23 +245,23 @@
       "title": "Poměr rizik a poměr šancí",
       "marker": "[Snímek 24: Poměr rizik a poměr šancí]",
       "start_character": 27928,
-      "end_character": 29386,
+      "end_character": 29387,
       "word_count": 213
     },
     {
       "number": 25,
       "title": "Koeficient φ a Cramérovo V",
       "marker": "[Snímek 25: Koeficient φ a Cramérovo V]",
-      "start_character": 29386,
-      "end_character": 30460,
+      "start_character": 29387,
+      "end_character": 30461,
       "word_count": 157
     },
     {
       "number": 26,
       "title": "Párová data, volba postupu a sdělení výsledků",
       "marker": "[Snímek 26: Párová data, volba postupu a sdělení výsledků]",
-      "start_character": 30460,
-      "end_character": 30598,
+      "start_character": 30461,
+      "end_character": 30599,
       "word_count": 23,
       "kind": "section"
     },
@@ -269,32 +269,32 @@
       "number": 27,
       "title": "Tíž lidé dvakrát: McNemarův test",
       "marker": "[Snímek 27: Tíž lidé dvakrát: McNemarův test]",
-      "start_character": 30598,
-      "end_character": 32326,
+      "start_character": 30599,
+      "end_character": 32327,
       "word_count": 252
     },
     {
       "number": 28,
       "title": "Znaménkový test: stejná úvaha pro párové rozdíly",
       "marker": "[Snímek 28: Znaménkový test: stejná úvaha pro párové rozdíly]",
-      "start_character": 32326,
-      "end_character": 33577,
+      "start_character": 32327,
+      "end_character": 33578,
       "word_count": 183
     },
     {
       "number": 29,
       "title": "Který postup?",
       "marker": "[Snímek 29: Který postup?]",
-      "start_character": 33577,
-      "end_character": 34616,
+      "start_character": 33578,
+      "end_character": 34617,
       "word_count": 151
     },
     {
       "number": 30,
       "title": "Ukázka sdělení výsledků",
       "marker": "[Snímek 30: Ukázka sdělení výsledků]",
-      "start_character": 34616,
-      "end_character": 35656,
+      "start_character": 34617,
+      "end_character": 35657,
       "word_count": 160
     }
   ],
@@ -354,7 +354,7 @@
     {
       "term": "Wald, Wilson, Newcomb, Fisher, McNemar, Howell, Field, Pearson, Danielsová",
       "spoken": "Waldův, Wilsonův, Newcombův, Fisherův, McNemarův, Howellovy, Fielda, Pearsonovo, Danielsová a tvary",
-      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle upřesnění R53 z 2026-12-01 (jako Welch, Cohen a Howell ve scénáři kapitoly 8 a Pearson a Fisher ve scénáři kapitoly 10); nahrazuje dřívější přepisy Valdův, Vilsonův, Ňúkomův, Fišerův, Meknemarův, Hauel, Fíld a Denjelsová.",
+      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle upřesnění R53 z 2026-12-01 (jako Cohen a Howell ve scénáři kapitoly 8 a Pearson a Fisher ve scénáři kapitoly 10); nahrazuje dřívější přepisy Valdův, Vilsonův, Ňúkomův, Fišerův, Meknemarův, Hauel, Fíld a Denjelsová.",
       "text_check": "applied"
     },
     {
@@ -391,6 +391,12 @@
       "term": "víceslovná a desetinná čísla",
       "spoken": "například dvou+U+200B+set, sto+U+200B+devadesáti, sto+U+200B+třicet+U+200B+čtyři, nula+U+200B+celá+U+200B+nula+U+200B+nula+U+200B+nula+U+200B+devět+U+200B+osm, dvacet+U+200B+dva+U+200B+celých+U+200B+devět, minus dvě+U+200B+celé+U+200B+devět+U+200B+sedm",
       "origin": "R97 (dohoda autora 2026-12-17): desetinná místa po číslicích, slova jednoho čísla spojená U+200B, minus samostatně.",
+      "text_check": "applied"
+    },
+    {
+      "term": "placebem",
+      "spoken": "pla+U+200B+cebem",
+      "origin": "Krátké „e“; umístění nulové mezery určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam), slovo zkoušeno i ve větě snímku 24.",
       "text_check": "applied"
     }
   ],
@@ -625,7 +631,7 @@
     "řešení",
     "šestnácti"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté opraveny zápisy, které autor při poslechu seznamu výslovnosti označil za chybné (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3 a SciPy, nezávislý přepočet z četností přímo ve skriptu tmp/k09/build_scenar.py (ignorovaná složka tmp/). Simulovaná p-hodnota 6,8 %, pokrytí na grafech a aspirinová procenta převzaty z kapitoly a výkladového sešitu.",
     "values": [
@@ -716,7 +722,7 @@
     "fraction_words_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 424,
+    "zwsp_count": 425,
     "zwsp_tokens": {
       "Chí+U+200B+kvadrát": 1,
       "Pé+U+200B+hodnota": 3,
@@ -801,6 +807,7 @@
       "padesát+U+200B+šest": 1,
       "padesáti+U+200B+pěti": 1,
       "padesáti+U+200B+šesti": 1,
+      "pla+U+200B+cebem": 1,
       "pé+U+200B+hodnota": 12,
       "pé+U+200B+hodnotou": 1,
       "pé+U+200B+hodnotu": 4,
@@ -847,8 +854,8 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
-    "Výslovnost jmen v původním pravopisu (Wald, Wilson, Newcomb, McNemar, Howell, Field, Danielsová) a přepisu Kramérovo nebyla ověřena poslechem.",
+    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
+    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně (pla+U+200B+cebem i ve větě); výslovnost v souvislém textu scénáře ověřena nebyla.",
     "Časy snímků vzniknou až z časování slov po syntéze."
   ],
   "previous_script": {
@@ -1420,6 +1427,20 @@
       "form": "celých po složených číslovkách končících na 1–4 (R97)",
       "slides": [
         23
+      ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "placebem",
+          "to": "pla+U+200B+cebem",
+          "count": 1,
+          "slides": [
+            24
+          ]
+        }
       ]
     }
   }

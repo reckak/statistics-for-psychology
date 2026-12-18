@@ -2,13 +2,15 @@
 
 ## Aktuální revize 2026-12-18
 
-[Scénář](kapitola_03_poloha_a_variabilita_scenar.txt) pokrývá snímky 1–36. Má 5 090 slov bez značek při dělení běžnými mezerami (dříve 5 045). Orientačně jde o 41–48 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
+[Scénář](kapitola_03_poloha_a_variabilita_scenar.txt) pokrývá snímky 1–36. Má 5 091 slov bez značek při dělení běžnými mezerami (dříve 5 045). Orientačně jde o 41–48 minut při tempu 105–125 slov za minutu, bez dalších pauz. Čísla spojená nulovými mezerami mohou odhad prodloužit.
 
 Průměr pěti časů, losování s vracením, odchylky, interpretace šikmosti a excesu. Změněné komentáře mají čísla 4, 5, 7, 8, 9, 10, 11, 14, 15, 16, 18, 19, 20, 21, 22, 24, 29, 31, 34, 35, 36.
 
-[Manifest](kapitola_03_poloha_a_variabilita_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 206 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_03_poloha_a_variabilita_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 205 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 10, 15. Starší příklady níže mají původní tvar.
+
+Po poslechu seznamu výslovnosti autorem má scénář na snímku 24 zápis „med á​dé“ s běžnou mezerou za „med“ a na snímku 25 „vinsorizace“ a „vinsorizovaný“ místo „vinzorizace“ a „vinzorizovaný“ ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)). Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 

@@ -124,7 +124,13 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
 - U výrazů určených k anglické výslovnosti ponech původní zápis, například
   `Pearson`, `jitter` a `bootstrap`. V české větě zachovej běžné skloňování
   a odvozování, například „Pearsonův korelační koeficient“. Pro tyto
-  výrazy nepoužívej český fonetický přepis.
+  výrazy nepoužívej český fonetický přepis. Výjimkou je jméno Welch:
+  zapisuj `Velčův`, `Velčova`, protože původní tvar četl hlas s „ch“.
+- Autorem schválené zápisy po poslechu
+  ([upřesnění R53](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)):
+  `mechanyzmus` (vyslovované „z“), `vinsorizace`, `vinsorizovaný`,
+  `pla​cebem`, MedAD `med á​dé` s běžnou mezerou za „med“ a CI česky `cé​í`.
+  Použij je ve všech tvarech.
 - Pro projekt nahrávky udržuj jeden slovník: odborný výraz, zápis pro
   syntézu, poskytovatel/model/hlas, původ přepisu (požadavek autora nebo
   jazykové posouzení), stav textové kontroly a případná nejistota.

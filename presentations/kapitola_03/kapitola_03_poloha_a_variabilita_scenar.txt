@@ -138,7 +138,7 @@ Směrodatná odchylka vyjadřuje typickou vzdálenost hodnot od průměru v pův
 Čtvrtá část se ptá, jak s​hrnout data tak, aby několik krajních hodnot výsledek výrazně nezměnilo, jak takové hodnoty ukázat v krabicovém grafu a jak popsat variabilitu kategorií, u nichž průměr ani směrodatná odchylka nemají smysl.
 
 [Snímek 24: Medián absolutních odchylek od mediánu]
-Průměr i směrodatná odchylka reagují na vzdálené hodnoty. Někdy chceme ukazatel variability, který několik krajních hodnot výrazně nezmění. Takovým ukazatelem je medyán absolutních odchylek od medyánu. Na snímku ho najdete pod zkratkou med​á​dé.
+Průměr i směrodatná odchylka reagují na vzdálené hodnoty. Někdy chceme ukazatel variability, který několik krajních hodnot výrazně nezmění. Takovým ukazatelem je medyán absolutních odchylek od medyánu. Na snímku ho najdete pod zkratkou med á​dé.
 
 Vypočteme ho ve třech krocích, které ukazují tři řady políček. V první řadě jsou naše doby a jejich medyán je pět minut. Ve druhé řadě je vzdálenost každé doby od medyánu: jedna, nula, nula, jedna a pět minut. Ve třetí řadě jsou tyto vzdálenosti seřazené a jejich medyán je jedna minuta.
 
@@ -149,7 +149,7 @@ Odolná s​hrnutí existují i pro polohu. Kromě medyánu se používají prů
 
 Při ořezání vynecháme určitý podíl hodnot na každém konci. Deset procent z deseti hodnot je jedna hodnota. Ve druhé řadě políček proto škrtneme nejnižší čas dvě minuty a nejvyšší čas třicet​jedna minut. Ořezaný průměr zbylých osmi hodnot je čtyřicet​sedm děleno osmi, tedy pět​celých​osm​sedm​pět minuty.
 
-Vinzorizace krajní hodnoty nevynechá, ale nahradí je nejbližšími ponechanými. Ve třetí řadě nahradíme dvojku trojkou a hodnotu třicet​jedna devítkou. Vinzorizovaný průměr všech deseti hodnot je padesát​devět děleno deseti, tedy pět​celých​devět minuty.
+Vinsorizace krajní hodnoty nevynechá, ale nahradí je nejbližšími ponechanými. Ve třetí řadě nahradíme dvojku trojkou a hodnotu třicet​jedna devítkou. Vinsorizovaný průměr všech deseti hodnot je padesát​devět děleno deseti, tedy pět​celých​devět minuty.
 
 Tyto postupy odpovídají na jinou otázku než běžný průměr. Nesmíme je volit dodatečně podle toho, jaký výsledek chceme. Pravidlo zvolíme předem, uvedeme ho ve zprávě a původní data uchováme. Zajímá-li nás celkový čas všech účastníků, dlouhé platné časy vynechat nelze.
 

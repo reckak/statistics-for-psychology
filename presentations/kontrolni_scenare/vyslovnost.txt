@@ -15,8 +15,7 @@ Newcombův.
 Pythagorovy.
 Stern.
 Waldův.
-Welchův.
-Welchova.
+Velčova.
 Wilsonův.
 Wilsonovými.
 ampersand.
@@ -57,12 +56,12 @@ chí​kvadrát.
 em​dé​en.
 es​dé.
 kvé​kvé​graf.
-med​á​dé.
+med á​dé.
 pé​dé​í.
 pé​hodnota.
 pé​hodnotě.
 pé​nula​pět.
-sí​aj.
+cé​í.
 tost.
 té​test.
 té​rozdělení.
@@ -103,7 +102,7 @@ kvartyl.
 leptokurtycké.
 manypulujeme.
 matematycký.
-mechanysmus.
+mechanyzmus.
 medyán.
 mezikvartylové.
 minymální.
@@ -136,7 +135,7 @@ teoretycky.
 trénynku.
 typů.
 validyta.
-vinzorizace.
+vinsorizace.
 analýza.
 anorexií.
 aposteriorní.
@@ -161,7 +160,7 @@ konjunkční.
 kvaziintervalovém.
 nominální.
 operacionalizace.
-placebem.
+pla​cebem.
 prevalence.
 reliability.
 reziduum.

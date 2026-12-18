@@ -10,6 +10,8 @@ Párová data, trénink, rozdílné rozptyly, individuální účinky a zpráva 
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 14, 18, 19. Starší příklady níže mají původní tvar.
 
+Po poslechu seznamu výslovnosti autorem má scénář na snímcích 2, 19, 20, 21, 30 a 31 přepis „Velčův“, „Velčova“ a „Velčovým“ místo původního pravopisu jména Welch a na snímku 31 čte zkratku CI česky, „cé​í“ místo „sí​aj“ ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)). Starší záznamy níže mají původní zápis.
+
 ## Podklady k verzi ze 17. 12. 2026
 
 Následující záznam popisuje dřívější rozsah, přepisy a výsledky kontrol. Pro syntézu platí aktuální scénář a slovník v manifestu.

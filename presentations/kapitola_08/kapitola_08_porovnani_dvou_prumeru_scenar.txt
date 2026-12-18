@@ -10,7 +10,7 @@ Hlavní myšlenka je jednoduchá: výpočet závisí na tom, jak data vznikla. J
 [Snímek 2: Obsah přednášky]
 První část vysvětlí rozdíl mezi párovými daty a nezávislými skupinami. Ve druhé převedeme párová data na rozdíly a použijeme známý jednovýběrový postup. Třetí ukáže, kdy párování odhad zpřesní a co samo neřeší.
 
-Čtvrtá část patří dvěma nezávislým skupinám. Nejdřív vysvětlíme směrodatnou chybu rozdílu průměrů, potom klasický té​test a princip Welchova té​testu. V páté části vyjádříme velikost rozdílu v původních jednotkách a pomocí Cohenova dé.
+Čtvrtá část patří dvěma nezávislým skupinám. Nejdřív vysvětlíme směrodatnou chybu rozdílu průměrů, potom klasický té​test a princip Velčova té​testu. V páté části vyjádříme velikost rozdílu v původních jednotkách a pomocí Cohenova dé.
 
 Šestá část spojuje tři situace: překryv intervalů, změnu ve dvou skupinách a ekvivalenci dvou skupin. Ve všech posuzujeme přímo rozdíl, který nás zajímá. Sedmá část s​hrne volbu postupu a ukáže, jak výsledek sdělit. Závěrečné procvičování v této nahrávce zahrnuto není.
 
@@ -147,11 +147,11 @@ Co když skupiny nejsou stejně velké a mají rozdílnou variabilitu? Ve varian
 
 Graf vpravo ukazuje obě skupiny krabicovými grafy s jednotlivými studenty. Na svislé ose je skór pozornosti, na vodorovné skupina. Menší skupina po krátkém spánku je mnohem variabilnější: její skóry sahají od dvaceti​tří do padesáti​devíti bodů. Klasický společný odhad přitom více ovlivňuje větší, méně variabilní skupina. Vyjde proto malý a podcení nejistotu průměru malé a variabilní skupiny. To je situace z prostředního panelu grafu s devadesáti lidmi. Šedá přerušovaná čára tam ležela pod oranžovou křivkou.
 
-Welchův té​test rozptyly nespojuje. Směrodatnou chybu spočítá z rozptylu každé skupiny zvlášť, vzorcem ze začátku této části. Zároveň použije korigovaný počet stupňů volnosti. Ten zpravidla není celé číslo a leží mezi počtem stupňů volnosti menší skupiny a součtem velikostí skupin minus dva. Zde je přibližně třináct​celých​devět​pět.
+Velčův té​test rozptyly nespojuje. Směrodatnou chybu spočítá z rozptylu každé skupiny zvlášť, vzorcem ze začátku této části. Zároveň použije korigovaný počet stupňů volnosti. Ten zpravidla není celé číslo a leží mezi počtem stupňů volnosti menší skupiny a součtem velikostí skupin minus dva. Zde je přibližně třináct​celých​devět​pět.
 
-V tabulce porovnejte odhady směrodatné chyby. Klasickým postupem vychází tři​celé​čtyři​jedna bodu, Welchovým čtyři​celé​tři​nula bodu. Při stejném rozdílu osmi bodů tak podle klasického testu nulovou hypotézu na pětiprocentní hladině zamítáme, kdežto podle Welchova testu s pé​hodnotou nula​celá​nula​osm​čtyři ji nezamítáme.
+V tabulce porovnejte odhady směrodatné chyby. Klasickým postupem vychází tři​celé​čtyři​jedna bodu, Velčovým čtyři​celé​tři​nula bodu. Při stejném rozdílu osmi bodů tak podle klasického testu nulovou hypotézu na pětiprocentní hladině zamítáme, kdežto podle Velčova testu s pé​hodnotou nula​celá​nula​osm​čtyři ji nezamítáme.
 
-Interval Welchova testu sahá od minus jedna​celá​dva​dva do sedmnáct​celých​dva​dva bodu. Odhad je velmi nepřesný. Data jsou slučitelná s nulovým rozdílem, s mírným rozdílem opačným směrem i s podstatně vyšším průměrem po běžném spánku.
+Interval Velčova testu sahá od minus jedna​celá​dva​dva do sedmnáct​celých​dva​dva bodu. Odhad je velmi nepřesný. Data jsou slučitelná s nulovým rozdílem, s mírným rozdílem opačným směrem i s podstatně vyšším průměrem po běžném spánku.
 
 Nezamítnutí nulové hypotézy proto nedokládá s​hodu průměrů. Výpočet korigovaných stupňů volnosti přenecháme softwaru.
 
@@ -160,18 +160,18 @@ Kterou variantu tedy zvolit? Při stejně velkých skupinách vychází oběma p
 
 Při rozdílných velikostech i rozptylech se postupy mohou rozejít výrazně. Má-li menší skupina větší variabilitu, klasický test nejistotu podceňuje a zamítá častěji, než odpovídá zvolené hladině. Je-li naopak variabilnější větší skupina, může být zbytečně opatrný. To vysvětluje prostřední a pravý panel grafu směrodatné chyby.
 
-Platí-li naopak s​hoda rozptylů, ztrácí Welchův test jen málo. Proto je Welchův test bezpečná výchozí volba. Klasický test můžeme použít u přibližně stejně velkých skupin nebo tehdy, máme-li předem dobrý věcný důvod předpokládat s​hodné populační rozptyly. Volbu zdůvodníme předem. Nerozhodujeme podle toho, který test přinesl menší pé​hodnotu.
+Platí-li naopak s​hoda rozptylů, ztrácí Velčův test jen málo. Proto je Velčův test bezpečná výchozí volba. Klasický test můžeme použít u přibližně stejně velkých skupin nebo tehdy, máme-li předem dobrý věcný důvod předpokládat s​hodné populační rozptyly. Volbu zdůvodníme předem. Nerozhodujeme podle toho, který test přinesl menší pé​hodnotu.
 
 Při volbě postupu se neřídíme ani předběžným testem s​hody rozptylů. U malých skupin nemusí podstatnou nerovnost odhalit a u velkých odhalí i praktycky zanedbatelnou. Rozdílnou variabilitu navíc popíšeme jako samostatnou vlastnost dat. Ve variantě Bé se skóry po krátkém spánku lišily víc. U každého studenta ale známe skór jen z jedné podmínky. Nakolik se u jednotlivých studentů lišil účinek krátkého spánku, z tohoto porovnání přímo nezjistíme.
 
 [Snímek 21: Předpoklady a odolnost]
 Tabulka s​hrnuje předpoklady tří postupů. Nejdřív sledujme řádek nezávislosti. U párového testu požadujeme nezávislost dvojic navzájem. Dvě hodnoty uvnitř dvojice naopak souviset mohou a tuto souvislost využíváme. U nezávislých skupin potřebujeme nezávislost uvnitř skupin i mezi nimi. Samotné rozdělení do dvou sloupců ji nezajistí. Nezávislost je nejdůležitější předpoklad a její porušení žádný výpočet neopraví.
 
-V řádku tvaru rozdělení je důležitý rozdíl. U párového testu se normální model týká rozdílových skórů. Nevyžaduje, aby každé původní měření zvlášť mělo normální rozdělení. U klasického a Welchova testu se model týká obou populací.
+V řádku tvaru rozdělení je důležitý rozdíl. U párového testu se normální model týká rozdílových skórů. Nevyžaduje, aby každé původní měření zvlášť mělo normální rozdělení. U klasického a Velčova testu se model týká obou populací.
 
-Té​postupy jsou vůči odchylkám od normality poměrně odolné, zvlášť u větších skupin a souměrných rozdělení. To s​hrnuje řádek pod tabulkou. U malých skupin s výraznou šikmostí nebo odlehlými hodnotami mohou být výsledky nespolehlivé. Zvlášť rizikové je, když jsou rozdělení obou skupin zešikmená opačným směrem a skupiny současně mají rozdílné rozptyly. Ani Welchův test neřeší všechny důsledky výrazné nenormality. Proto data před výpočtem prohlédneme. U párové analýzy zejména graf rozdílů, například krabicový nebo kvé​kvé​graf. U nezávislých skupin graf obou skupin vedle sebe.
+Té​postupy jsou vůči odchylkám od normality poměrně odolné, zvlášť u větších skupin a souměrných rozdělení. To s​hrnuje řádek pod tabulkou. U malých skupin s výraznou šikmostí nebo odlehlými hodnotami mohou být výsledky nespolehlivé. Zvlášť rizikové je, když jsou rozdělení obou skupin zešikmená opačným směrem a skupiny současně mají rozdílné rozptyly. Ani Velčův test neřeší všechny důsledky výrazné nenormality. Proto data před výpočtem prohlédneme. U párové analýzy zejména graf rozdílů, například krabicový nebo kvé​kvé​graf. U nezávislých skupin graf obou skupin vedle sebe.
 
-Poslední řádek tabulky připomíná, že s​hodné rozptyly vyžaduje jen klasický test. Welchův test jejich s​hodu nepotřebuje, ale stále potřebuje ostatní předpoklady.
+Poslední řádek tabulky připomíná, že s​hodné rozptyly vyžaduje jen klasický test. Velčův test jejich s​hodu nepotřebuje, ale stále potřebuje ostatní předpoklady.
 
 Nakonec oddělme dvě další otázky. Zobecnění na populaci závisí na tom, jak byli lidé vybráni. O příčině rozdílu mezi skupinami rozhoduje uspořádání studyje, zejména náhodné přiřazení k podmínkám, nikoli volba testu. Ve variantě Bé výzkumnice studenty do skupin náhodně rozdělila, v parkovací studyji skupiny vznikly pozorováním.
 
@@ -248,7 +248,7 @@ Tabulku čtěte jako několik rozhodnutí. Porovnáváme jednu skupinu s pevnou 
 
 Máme tytéž lidi dvakrát nebo dvojice různých osob? Pak spočítáme rozdíly uvnitř dvojic a použijeme párový té​test s intervalem průměrného rozdílu.
 
-Porovnáváme dvě nezávislé skupiny? Pak potřebujeme klasický nebo Welchův té​test a interval rozdílu populačních průměrů. Welchův postup je bezpečná výchozí volba, zejména pokud velikosti a rozptyly skupin nejsou podobné.
+Porovnáváme dvě nezávislé skupiny? Pak potřebujeme klasický nebo Velčův té​test a interval rozdílu populačních průměrů. Velčův postup je bezpečná výchozí volba, zejména pokud velikosti a rozptyly skupin nejsou podobné.
 
 Máme měření před programem a po něm ve dvou skupinách? Nejprve vytvoříme změny jednotlivců. Potom porovnáme jejich průměry mezi skupinami. Dva samostatné párové testy tuto otázku nezodpovědí.
 
@@ -257,11 +257,11 @@ A chceme doložit zanedbatelný rozdíl? Pak použijeme test ekvivalence s před
 Postup tedy nevolíme podle menší pé​hodnoty. Volíme ho podle cíle a uspořádání. Také průběžně oddělujeme popis rozdílu, statystyckou inferenci a závěr o jeho příčině.
 
 [Snímek 31: Ukázka sdělení výsledků]
-Na závěr se podívejme, jak sdělit výsledky varianty Bé. Ve zprávě podle á​pé​á znamená velké em průměr, es​dé směrodatnou odchylku a sí​aj interval spolehlivosti.
+Na závěr se podívejme, jak sdělit výsledky varianty Bé. Ve zprávě podle á​pé​á znamená velké em průměr, es​dé směrodatnou odchylku a cé​í interval spolehlivosti.
 
 První věta popisuje náhodné přiřazení studentů k podmínkám. V závorkách najdete u každé skupiny počet studentů, průměr a směrodatnou odchylku. Všimněte si větší variability skórů po krátkém spánku. U každého studenta známe jen jeden skór, takže jeho vlastní změnu posoudit nemůžeme.
 
-Druhá věta uvádí rozdíl průměrů osm​celých​nula​nula bodu a výsledek Welchova té​testu. Pé​hodnota je nula​celá​nula​osm​čtyři. Na pětiprocentní hladině tedy nulovou hypotézu nezamítáme. Devadesátipětiprocentní interval rozdílu sahá od minus jedna​celá​dva​dva do sedmnáct​celých​dva​dva bodu.
+Druhá věta uvádí rozdíl průměrů osm​celých​nula​nula bodu a výsledek Velčova té​testu. Pé​hodnota je nula​celá​nula​osm​čtyři. Na pětiprocentní hladině tedy nulovou hypotézu nezamítáme. Devadesátipětiprocentní interval rozdílu sahá od minus jedna​celá​dva​dva do sedmnáct​celých​dva​dva bodu.
 
 Ve třetí větě se dozvíme, že rozdíl odpovídá přibližně jedné směrodatné odchylce skupiny po běžném spánku. Zpráva tím upřesňuje, kterou odchylkou jsme při výpočtu Cohenova dé dělili. Také interval pro dé je široký a zahrnuje nulu. U párové studyje bychom navíc uvedli počet úplných dvojic a směrodatnou odchylku rozdílů.
 

@@ -158,11 +158,12 @@ py scripts/kontrola-vyslovnosti-casy.py --slova tmp/casovani.json
 py scripts/kontrola-vyslovnosti.py
 ```
 
-Bez `--slova` se použijí pauzy ve zvuku (ffmpeg v `PATH` nebo v proměnné `FFMPEG`);
-při jiném počtu úseků než položek skript skončí chybou a vypíše počty pro jiné
-délky pauzy `--ticho`. Přiřazení podle pauz namátkou ověřte poslechem. Stránku
-otevřete přímo ze souboru; hodnocení zůstává v použitém prohlížeči a chybné
-výrazy předá tlačítko „Kopírovat chybné“.
+Časování služby je oproti zvuku opožděné až o 0,3 s, skript proto hranice položek
+zpřesní podle pauz v nahrávce (ffmpeg v `PATH` nebo v proměnné `FFMPEG`). Bez
+`--slova` se použijí jen pauzy; při jiném počtu úseků než položek skript skončí
+chybou a vypíše počty pro jiné délky pauzy `--ticho`. Přiřazení podle pauz
+namátkou ověřte poslechem. Stránku otevřete přímo ze souboru; hodnocení zůstává
+v použitém prohlížeči a chybné výrazy předá tlačítko „Kopírovat chybné“.
 
 <a id="procvicovani-12"></a>
 
