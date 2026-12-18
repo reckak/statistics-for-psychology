@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar.txt",
-  "script_sha256": "f183f1c89d2f7f67d561e01c9f17791485325de16323ae4cdc34a86bad7b1228",
-  "synthesis_input_sha256": "a1cdf0706711d3342017ca925bd0bc4b2e50d7de3add1d624c26e010687a2a4d",
+  "script_sha256": "26b5fbb420dc4caa74cf0301ea98cc09cc7f9ae6848d8cc15ebe32d94496d789",
+  "synthesis_input_sha256": "f67567eb76764321bbc2f2132c80b98cdbd76050327f2b603a785d1b9683f01a",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 4352,
-  "character_count": 32524,
+  "character_count": 32523,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -337,7 +337,7 @@
       "title": "Jak výsledky sdělit",
       "marker": "[Snímek 32: Jak výsledky sdělit]",
       "start_character": 31158,
-      "end_character": 32524,
+      "end_character": 32523,
       "word_count": 177
     }
   ],
@@ -420,8 +420,8 @@
     },
     {
       "term": "PDI, TOST, APA, SD, CI, M",
-      "spoken": "pé+U+200B+dé+U+200B+í, tost, á+U+200B+pé+U+200B+á, es+U+200B+dé, sí+U+200B+aj, velké em",
-      "origin": "Mluvené zkratky; TOST jako slovo, CI v ukázce reportování anglicky; bez poslechového ověření.",
+      "spoken": "pé+U+200B+dé+U+200B+í, tost, á+U+200B+pé+U+200B+á, es+U+200B+dé, cé+U+200B+í, velké em",
+      "origin": "Mluvené zkratky; TOST jako slovo. České hláskování zkratky CI určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam); nahrazuje anglické sí+U+200B+aj.",
       "text_check": "applied"
     },
     {
@@ -662,7 +662,7 @@
     "šestnácti",
     "šikmosti"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté opraveny zápisy, které autor při poslechu seznamu výslovnosti označil za chybné (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3 se SciPy, nezávislý přepočet hodnot ve výkladu (tmp/k07/build_scenar.py, ignorovaná složka tmp/); výsledky simulací převzaty ze scripts/kapitola_07.R (R 4.5.1, nastavené seedy) a porovnány s grafy prezentace.",
     "values": [
@@ -712,6 +712,7 @@
       "Devadesát+U+200B+pět": 2,
       "Pé+U+200B+hodnota": 1,
       "Té+U+200B+rozdělení": 2,
+      "cé+U+200B+í": 1,
       "deset+U+200B+celých+U+200B+nula": 1,
       "deset+U+200B+celých+U+200B+tři+U+200B+nula": 1,
       "deseti+U+200B+tisíc": 1,
@@ -786,7 +787,6 @@
       "sto+U+200B+celých+U+200B+sedm+U+200B+pět": 1,
       "sto+U+200B+sedm+U+200B+celých+U+200B+pět+U+200B+nula": 1,
       "sto+U+200B+čtyři+U+200B+celých+U+200B+jedna+U+200B+dva+U+200B+pět": 1,
-      "sí+U+200B+aj": 1,
       "té+U+200B+rozdělení": 8,
       "té+U+200B+test": 3,
       "té+U+200B+testu": 2,
@@ -826,8 +826,8 @@
     "standalone_letters_note": "Á, É a Í jsou názvy studií A, E a I (samostatná písmena záměrně)."
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
-    "Výslovnost přepisů (zejména Howellovy, studyje, té+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+dva+U+200B+té, sí+U+200B+aj a tost) nebyla ověřena poslechem.",
+    "Kontrola scénáře je pouze textová: jeho nová syntéza ani poslech neproběhly.",
+    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
     "Časy snímků pro novou nahrávku vzniknou až z časování slov po syntéze; časy v klíči audio patří ke staré nahrávce."
   ],
   "audio": {
@@ -1493,6 +1493,20 @@
       30,
       32
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "sí+U+200B+aj",
+          "to": "cé+U+200B+í",
+          "count": 1,
+          "slides": [
+            32
+          ]
+        }
+      ]
+    }
   }
 }

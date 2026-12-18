@@ -1,12 +1,12 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar.txt",
-  "script_sha256": "41450eba21da1126d7c5c236268972d4d2329c28db5e333e552e4d8d2a6cc562",
-  "synthesis_input_sha256": "dbbb23c9a733d349e3e584f053b1f827e965b4fc4da4edd0dec67211239086ee",
+  "script_sha256": "44ce0e67c556a1d9282b4155992c5f02d816ab4d6e6b1862f13ff9f0a6ccff77",
+  "synthesis_input_sha256": "73ba6dc6f5ca7caab75de1df0fc1a2c47143c4ef37724827586d57b1734a9559",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
-  "word_count": 5090,
+  "word_count": 5091,
   "character_count": 34922,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
@@ -269,7 +269,7 @@
       "marker": "[Snímek 24: Medián absolutních odchylek od mediánu]",
       "start_character": 21995,
       "end_character": 23134,
-      "word_count": 165
+      "word_count": 166
     },
     {
       "number": 25,
@@ -467,14 +467,14 @@
     },
     {
       "term": "winsorizace, winsorizovaný",
-      "spoken": "vinzorizace, vinzorizovaný",
-      "origin": "Fonetický přepis odvozeniny ze jména Winsor; jazykové posouzení, bez poslechového ověření.",
+      "spoken": "vinsorizace, vinsorizovaný",
+      "origin": "Fonetický přepis odvozeniny ze jména Winsor; první souhlásku „s“ určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam). Nahrazuje zápis vinzorizace.",
       "text_check": "applied"
     },
     {
       "term": "MedAD",
-      "spoken": "med+U+200B+á+U+200B+dé",
-      "origin": "Čtení souvislé části a názvů písmen podle TEXT2SPEECH.md; zkratka zazní jednou.",
+      "spoken": "med á+U+200B+dé (za „med“ běžná mezera)",
+      "origin": "Souvislá část a názvy písmen podle TEXT2SPEECH.md; mezeru za „med“ určil autor po poslechu zkušebních slov 2026-12-18 (ElevenLabs v4 Adam), protože zápis bez ní zněl příliš naráz. Zkratka zazní jednou.",
       "text_check": "applied"
     },
     {
@@ -781,7 +781,7 @@
     "šikmostí",
     "špičatostí"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté opraveny zápisy, které autor při poslechu seznamu výslovnosti označil za chybné (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3, nezávislý přepočet hodnot ve výkladu přímo v build_scenar.py (ignorovaná složka tmp/); hodnoty modelových rozdělení, simulace a koeficientů tvaru převzaty z výstupu scripts/kapitola_03-prezentace-grafy.R a kapitoly 3.",
     "values": [
@@ -814,7 +814,7 @@
     "fraction_words_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 206,
+    "zwsp_count": 205,
     "zwsp_tokens": {
       "Dvacet+U+200B+dva": 1,
       "Dvacátý+U+200B+pátý": 1,
@@ -842,7 +842,6 @@
       "jedna+U+200B+celá+U+200B+pět": 2,
       "jedna+U+200B+celá+U+200B+čtyři": 1,
       "jedna+U+200B+celá+U+200B+šest": 2,
-      "med+U+200B+á+U+200B+dé": 1,
       "nes+U+200B+hoduje": 1,
       "nula+U+200B+celá+U+200B+dva+U+200B+pět": 4,
       "nula+U+200B+celá+U+200B+dva+U+200B+sedm": 1,
@@ -891,6 +890,7 @@
       "třiceti+U+200B+třem": 1,
       "var+U+200B+tečka+U+200B+es": 1,
       "á+U+200B+dva": 1,
+      "á+U+200B+dé": 1,
       "á+U+200B+pé+U+200B+á": 1,
       "á+U+200B+šest": 1,
       "čtyři+U+200B+celé+U+200B+devět+U+200B+dva": 1,
@@ -910,8 +910,8 @@
     ]
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
-    "Výslovnost přepisů (zejména arytmetycký, vinzorizace, smodch+U+200B+tečka+U+200B+výběr+U+200B+tečka+U+200B+es, SKEW a med+U+200B+á+U+200B+dé) nebyla ověřena poslechem.",
+    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
+    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
     "Časy snímků vzniknou až z časování slov po syntéze."
   ],
   "audio": null,
@@ -947,6 +947,28 @@
       "slides": [
         10,
         15
+      ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "med+U+200B+á+U+200B+dé",
+          "to": "med á+U+200B+dé",
+          "count": 1,
+          "slides": [
+            24
+          ]
+        },
+        {
+          "from": "Vinzoriz",
+          "to": "Vinsoriz",
+          "count": 2,
+          "slides": [
+            25
+          ]
+        }
       ]
     }
   }

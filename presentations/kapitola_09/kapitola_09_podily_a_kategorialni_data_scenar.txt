@@ -238,7 +238,7 @@ Druhý řádek pracuje se šancemi. Šance je počet lidí, u nichž jev nastal,
 
 Poměr šancí a poměr rizik ukazují stejný směr souvislosti. Všimněte si ale, jak se tu jejich hodnoty liší. Bylo by chybou z více než trojnásobné šance usuzovat na více než trojnásobné riziko.
 
-Poslední řádek snímku uvádí známou studyji o aspirinu. Infarkt prodělalo jedna​celá​sedm​jedna procenta mužů s placebem a nula​celá​devět​čtyři procenta mužů s aspirinem. Poměr rizik je jedna​celá​osm​dva. Rozdíl je ale méně než jeden procentní bod: sedmnáct proti devíti mužům z tisíce. Poměr i rozdíl popisují tentýž výsledek. Pro rozhodování potřebujeme obojí.
+Poslední řádek snímku uvádí známou studyji o aspirinu. Infarkt prodělalo jedna​celá​sedm​jedna procenta mužů s pla​cebem a nula​celá​devět​čtyři procenta mužů s aspirinem. Poměr rizik je jedna​celá​osm​dva. Rozdíl je ale méně než jeden procentní bod: sedmnáct proti devíti mužům z tisíce. Poměr i rozdíl popisují tentýž výsledek. Pro rozhodování potřebujeme obojí.
 
 [Snímek 25: Koeficient φ a Cramérovo V]
 Poslední dvě míry vyjadřují těsnost vztahu pro celou tabulku jedním číslem. Obě vycházejí ze statystyky chí​kvadrát.

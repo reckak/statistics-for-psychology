@@ -665,6 +665,32 @@ několik příkladů na určitý typ čísel“, a schválil plán s úplným se
 Aktuální pravidlo udržuje
 [TEXT2SPEECH.md](../TEXT2SPEECH.md#příprava-před-placenou-syntézou).
 
+<a id="r53-upresneni-2026-12-18-zapisy"></a>
+
+### Upřesnění 2026-12-18 — Opravené zápisy po poslechu seznamu
+
+Autor poslechl seznam výslovnosti (ElevenLabs v4 Adam) a označil šest chybně
+nebo nevhodně čtených položek. Schválené zápisy:
+
+| Dříve | Nyní | Důvod |
+|---|---|---|
+| Welchův, Welchova | Velčův, Velčova | Tvar „Welchova“ četl hlas s „ch“. |
+| med​á​dé | med á​dé | Zkratka zněla příliš naráz. |
+| sí​aj | cé​í | Anglické hláskování zkratky CI není nutné. |
+| mechanysmus | mechanyzmus | V dnešní češtině se vyslovuje spíše „z“. |
+| vinzorizace | vinsorizace | První souhláska má znít jako „s“. |
+| placebem | pla​cebem | Hlas četl dlouhé „é“; zápis `place​bem` nepomohl. |
+
+Přepis jména Welch je výjimkou z [doplnění z 2026-12-01](#r53-doplneni-2026-12-01)
+o původním pravopisu anglických jmen; pro ostatní jména platí dál.
+**Rozsah:** scénáře kapitol 1, 3, 7, 8 a 9, seznam výslovnosti a další nové nebo
+upravované scénáře. Stávající nahrávky přednášek se nemění.
+
+**Doklad:** autor chyby vypsal a sám navrhl opravy kromě přepisu „Velčův“, který
+mu byl navržen k poslechu. Po dvou krátkých zkušebních nahrávkách uvedl: „Ano,
+teď je vše správně“. Schválení se týká samostatně čtených slov, „pla​cebem“ i jedné věty.
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace

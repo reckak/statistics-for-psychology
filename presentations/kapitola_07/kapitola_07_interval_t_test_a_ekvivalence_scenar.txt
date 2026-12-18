@@ -250,7 +250,7 @@ Referenční hodnotu padesát jsme zatím brali jako pevné číslo. Pokud jde v
 Závěr také závisí na hranicích. Při hranici jeden bod by stejná studyje nemusela ekvivalenci doložit. Ve zprávě proto vždy uvedeme jejich velikost a zdůvodnění. Závěr o ekvivalenci průměru nelze bez dalších důkazů rozšířit na celkovou zaměnitelnost testů.
 
 [Snímek 32: Jak výsledky sdělit]
-Podívejme se, jak popsat studyji Bé, kde se průměr od normy průkazně liší, ale rozdíl je pro použití norem zanedbatelný. Zpráva podle pravidel á​pé​á používá velké em pro průměr, es​dé pro směrodatnou odchylku a sí​aj pro interval spolehlivosti. Jde o zápis reportování; význam vypočtených veličin se nemění.
+Podívejme se, jak popsat studyji Bé, kde se průměr od normy průkazně liší, ale rozdíl je pro použití norem zanedbatelný. Zpráva podle pravidel á​pé​á používá velké em pro průměr, es​dé pro směrodatnou odchylku a cé​í pro interval spolehlivosti. Jde o zápis reportování; význam vypočtených veličin se nemění.
 
 Studyje měla čtyři​sta studentů, průměr čtyřicet​osm​celých​pět bodu a směrodatnou odchylku deset​celých​nula bodu. Odhadovaný průměr je tedy o jedna​celá​pět bodu nižší než norma. V oboustranném té​testu s třemi​sty​devadesáti​devíti stupni volnosti vychází statystyka minus tři​celé​nula​nula a pé​hodnota přibližně nula​celá​nula​nula​tři. Devadesátipětiprocentní interval pro populační průměr leží celý pod normou.
 
