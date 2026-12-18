@@ -12,7 +12,6 @@ import json
 import re
 from pathlib import Path
 
-out = Path("tmp/tts-review")
 S = {}
 W = collections.defaultdict(list)
 Z = "\u200b"
@@ -28,7 +27,7 @@ for k, f in enumerate(files, 1):
         S[i] = (h, b)
         for w in re.findall(r"[\w\u200b-]+", b):
             W[w].append(i)
-dest = out / "kontrola"
+dest = Path("presentations/kontrolni_scenare")
 dest.mkdir(exist_ok=True, parents=True)
 # První shoda určí skupinu. Vzory hledají začátek slova včetně skloňovaných tvarů.
 groups = [

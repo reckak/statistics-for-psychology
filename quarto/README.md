@@ -33,7 +33,7 @@ u ostatních porovnán text PDF. Ve Wordu vykresleno sedm dokumentů
 s poznámkami, zkontrolovány náhledy stran a pořadí nadpisů. U všech devíti
 scénářů ověřeny značky, délky, pozice, SHA-256 a nulové mezery.
 [Generátor poslechové zkoušky](../scripts/kontrola-vyslovnosti.py)
-spuštěný z kořene projektu zapisuje do `tmp/tts-review/kontrola/` čtyři
+spuštěný z kořene projektu zapisuje do `presentations/kontrolni_scenare/` čtyři
 soubory TXT a místní rejstřík. Ověřena shoda řádků s rejstříkem.
 Syntéza, poslech ani ověření na studentech neproběhly.
 
