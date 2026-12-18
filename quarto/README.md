@@ -9,6 +9,18 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="snimky-kontroly-html-2026-12-18"></a>
+
+## 2026-12-18 — Kontrola HTML: odolnější snímky prvků
+
+Sestavení na GitHubu po sloučení PR #291 a #292 do `main` selhalo dvakrát po sobě v kroku
+`check-html.cjs`. Snímek otázky `#otazka-12-057` v šířce 375 px vypršel po 30 s při čekání, až bude
+prvek stabilní. Běhy PR se stejným obsahem prošly a lokálně kontrola prochází, jde tedy o nestabilitu
+snímku, ne o chybu stránky. Snímky prvků slouží jen k vizuální kontrole. Kontrola je proto nyní pořizuje
+s vypnutými animacemi; po vypršení prvek posune do zobrazení bez plynulého posunu, nechá proběhnout dva
+snímky vykreslení a snímek jednou zopakuje s limitem 60 s (s varováním ve výpisu). Výsledky ostatních
+tvrzení kontroly se nemění. Práce proběhla ve větvi `codex/infrastructure`.
+
 <a id="revize-scenaru-01-09-2026-12-18"></a>
 
 ## 2026-12-18 – Revize výkladu k prezentacím 1–9

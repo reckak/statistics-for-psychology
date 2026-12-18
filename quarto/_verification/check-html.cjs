@@ -39,6 +39,25 @@ const server = http.createServer((req, res) => {
       return text;
     }, null, options);
   };
+  // Element screenshots are saved only for visual review. Before capturing, Playwright waits until
+  // the element's box is stable; on GitHub's runner that wait timed out twice right after a viewport
+  // change (2026-12-17, #otazka-12-057 at 375 px). Animations are disabled, and after a timeout the
+  // element is scrolled into view without smooth scrolling, two frames pass and the capture is retried once.
+  const elementScreenshot = locatorProto.screenshot;
+  locatorProto.screenshot = async function (options = {}) {
+    const opts = { animations: 'disabled', ...options };
+    try {
+      return await elementScreenshot.call(this, opts);
+    } catch (e) {
+      if (e.name !== 'TimeoutError') throw e;
+      console.warn(`Screenshot retried after a timeout: ${opts.path || 'no path'}`);
+      await this.evaluate(el => new Promise(resolve => {
+        el.scrollIntoView({ block: 'start', behavior: 'instant' });
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      }));
+      return elementScreenshot.call(this, { ...opts, timeout: 60000 });
+    }
+  };
   const errors = [];
   page.on('pageerror', e => errors.push(`${page.url()}: ${e.stack || e.message}`));
   page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
