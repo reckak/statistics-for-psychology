@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar.txt",
-  "script_sha256": "4726cb7cbc6d5d7d97f39f9c9b4294b833070948700746f79a4c00a5d821b11c",
-  "synthesis_input_sha256": "eff7acca6bea05db9a555ee42dfc789476887992497e8fb88dcb705514753c53",
+  "script_sha256": "c2ef549ece81abd068d59e69e0b9d470c4d363360b3e344a5f501b403d99ccbc",
+  "synthesis_input_sha256": "15e40add16615ae126eacae36f96ddbb86a39d425ed8a57887304f4036e588b0",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5142,
-  "character_count": 38391,
+  "character_count": 38392,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -143,15 +143,15 @@
       "title": "Konjunkční klam: věrohodnější není pravděpodobnější",
       "marker": "[Snímek 12: Konjunkční klam: věrohodnější není pravděpodobnější]",
       "start_character": 10266,
-      "end_character": 11202,
+      "end_character": 11203,
       "word_count": 132
     },
     {
       "number": 13,
       "title": "Podmíněná pravděpodobnost a nezávislost",
       "marker": "[Snímek 13: Podmíněná pravděpodobnost a nezávislost]",
-      "start_character": 11202,
-      "end_character": 11362,
+      "start_character": 11203,
+      "end_character": 11363,
       "word_count": 25,
       "kind": "section"
     },
@@ -159,48 +159,48 @@
       "number": 14,
       "title": "Podmínka zužuje celek",
       "marker": "[Snímek 14: Podmínka zužuje celek]",
-      "start_character": 11362,
-      "end_character": 12420,
+      "start_character": 11363,
+      "end_character": 12421,
       "word_count": 141
     },
     {
       "number": 15,
       "title": "Z koho počítám? P(A | B) ≠ P(B | A)",
       "marker": "[Snímek 15: Z koho počítám? P(A | B) ≠ P(B | A)]",
-      "start_character": 12420,
-      "end_character": 13383,
+      "start_character": 12421,
+      "end_character": 13384,
       "word_count": 133
     },
     {
       "number": 16,
       "title": "Součinové pravidlo: průnik krok za krokem",
       "marker": "[Snímek 16: Součinové pravidlo: průnik krok za krokem]",
-      "start_character": 13383,
-      "end_character": 14539,
+      "start_character": 13384,
+      "end_character": 14540,
       "word_count": 144
     },
     {
       "number": 17,
       "title": "Nezávislé jevy: jeden nemění pravděpodobnost druhého",
       "marker": "[Snímek 17: Nezávislé jevy: jeden nemění pravděpodobnost druhého]",
-      "start_character": 14539,
-      "end_character": 15496,
+      "start_character": 14540,
+      "end_character": 15497,
       "word_count": 126
     },
     {
       "number": 18,
       "title": "Co nezávislost neznamená",
       "marker": "[Snímek 18: Co nezávislost neznamená]",
-      "start_character": 15496,
-      "end_character": 16580,
+      "start_character": 15497,
+      "end_character": 16581,
       "word_count": 149
     },
     {
       "number": 19,
       "title": "Obrácení podmínky: Bayesova věta",
       "marker": "[Snímek 19: Obrácení podmínky: Bayesova věta]",
-      "start_character": 16580,
-      "end_character": 16825,
+      "start_character": 16581,
+      "end_character": 16826,
       "word_count": 35,
       "kind": "section"
     },
@@ -208,40 +208,40 @@
       "number": 20,
       "title": "Screening: co víme a na co se ptáme",
       "marker": "[Snímek 20: Screening: co víme a na co se ptáme]",
-      "start_character": 16825,
-      "end_character": 18111,
+      "start_character": 16826,
+      "end_character": 18112,
       "word_count": 175
     },
     {
       "number": 21,
       "title": "Přirozené četnosti: tisíc studentů ve stromu",
       "marker": "[Snímek 21: Přirozené četnosti: tisíc studentů ve stromu]",
-      "start_character": 18111,
-      "end_character": 19646,
+      "start_character": 18112,
+      "end_character": 19647,
       "word_count": 201
     },
     {
       "number": 22,
       "title": "Úplná pravděpodobnost a Bayesova věta",
       "marker": "[Snímek 22: Úplná pravděpodobnost a Bayesova věta]",
-      "start_character": 19646,
-      "end_character": 21024,
+      "start_character": 19647,
+      "end_character": 21025,
       "word_count": 171
     },
     {
       "number": 23,
       "title": "Stejný dotazník, jiná prevalence",
       "marker": "[Snímek 23: Stejný dotazník, jiná prevalence]",
-      "start_character": 21024,
-      "end_character": 22687,
+      "start_character": 21025,
+      "end_character": 22688,
       "word_count": 215
     },
     {
       "number": 24,
       "title": "Rozdělení pravděpodobnosti a binomický model",
       "marker": "[Snímek 24: Rozdělení pravděpodobnosti a binomický model]",
-      "start_character": 22687,
-      "end_character": 22925,
+      "start_character": 22688,
+      "end_character": 22926,
       "word_count": 33,
       "kind": "section"
     },
@@ -249,64 +249,64 @@
       "number": 25,
       "title": "Náhodná proměnná přiřazuje výsledkům čísla",
       "marker": "[Snímek 25: Náhodná proměnná přiřazuje výsledkům čísla]",
-      "start_character": 22925,
-      "end_character": 24550,
+      "start_character": 22926,
+      "end_character": 24551,
       "word_count": 223
     },
     {
       "number": 26,
       "title": "Rozdělení je model, data se od něj liší",
       "marker": "[Snímek 26: Rozdělení je model, data se od něj liší]",
-      "start_character": 24550,
-      "end_character": 25992,
+      "start_character": 24551,
+      "end_character": 25993,
       "word_count": 191
     },
     {
       "number": 27,
       "title": "Kdy použít binomický model",
       "marker": "[Snímek 27: Kdy použít binomický model]",
-      "start_character": 25992,
-      "end_character": 27178,
+      "start_character": 25993,
+      "end_character": 27179,
       "word_count": 177
     },
     {
       "number": 28,
       "title": "Kombinační číslo: kolika způsoby lze vybrat",
       "marker": "[Snímek 28: Kombinační číslo: kolika způsoby lze vybrat]",
-      "start_character": 27178,
-      "end_character": 28468,
+      "start_character": 27179,
+      "end_character": 28469,
       "word_count": 196
     },
     {
       "number": 29,
       "title": "Binomický vzorec",
       "marker": "[Snímek 29: Binomický vzorec]",
-      "start_character": 28468,
-      "end_character": 30010,
+      "start_character": 28469,
+      "end_character": 30011,
       "word_count": 207
     },
     {
       "number": 30,
       "title": "Tvar, střední hodnota a směrodatná odchylka",
       "marker": "[Snímek 30: Tvar, střední hodnota a směrodatná odchylka]",
-      "start_character": 30010,
-      "end_character": 31295,
+      "start_character": 30011,
+      "end_character": 31296,
       "word_count": 174
     },
     {
       "number": 31,
       "title": "Právě, nejvýše, alespoň",
       "marker": "[Snímek 31: Právě, nejvýše, alespoň]",
-      "start_character": 31295,
-      "end_character": 33011,
+      "start_character": 31296,
+      "end_character": 33012,
       "word_count": 234
     },
     {
       "number": 32,
       "title": "Normální aproximace a podíl",
       "marker": "[Snímek 32: Normální aproximace a podíl]",
-      "start_character": 33011,
-      "end_character": 33252,
+      "start_character": 33012,
+      "end_character": 33253,
       "word_count": 33,
       "kind": "section"
     },
@@ -314,30 +314,30 @@
       "number": 33,
       "title": "Normální aproximace: postup",
       "marker": "[Snímek 33: Normální aproximace: postup]",
-      "start_character": 33252,
-      "end_character": 34779,
+      "start_character": 33253,
+      "end_character": 34780,
       "word_count": 192
     },
     {
       "number": 34,
       "title": "Jak přesná aproximace je",
       "marker": "[Snímek 34: Jak přesná aproximace je]",
-      "start_character": 34779,
-      "end_character": 36581,
+      "start_character": 34780,
+      "end_character": 36582,
       "word_count": 219
     },
     {
       "number": 35,
       "title": "Od počtu k podílu: víc pokusů, menší kolísání",
       "marker": "[Snímek 35: Od počtu k podílu: víc pokusů, menší kolísání]",
-      "start_character": 36581,
-      "end_character": 38391,
+      "start_character": 36582,
+      "end_character": 38392,
       "word_count": 232
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -408,8 +408,8 @@
     },
     {
       "term": "studium",
-      "spoken": "studyju",
-      "origin": "Tvrdé di; obdoba studyje ve scénáři kapitoly 1.",
+      "spoken": "s+U+200B+tudyju",
+      "origin": "Tvrdé di; obdoba s+U+200B+tudyje ve scénáři kapitoly 1. Nulovou mezeru za „s“ navrhl autor po poslechu kapitol 1–3: zápis studyje četl hlas ve větě anglicky (stadyje).",
       "text_check": "applied"
     },
     {
@@ -769,7 +769,7 @@
     "šestnáctina",
     "šestnáctiny"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté upraven zápis slova studie podle poslechu autora (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3, nezávislý přepočet hodnot ve výkladu přímo v build_scenar.py (ignorovaná složka tmp/): binomické pravděpodobnosti součtem členů s kombinačním číslem, normální chvost komplementární chybovou funkcí; výsledky simulace (rozmezí relativních četností, 26,4 %, data 40 studentů) převzaty z výstupu scripts/kapitola_05.R a kapitoly 5.",
     "values": {
@@ -845,7 +845,7 @@
     ],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 473,
+    "zwsp_count": 474,
     "zwsp_tokens": {
       "Devadesát+U+200B+pět": 1,
       "Nula+U+200B+celá+U+200B+pět+U+200B+nula": 1,
@@ -932,6 +932,7 @@
       "s+U+200B+hora": 2,
       "s+U+200B+hrnout": 1,
       "s+U+200B+hrnuje": 1,
+      "s+U+200B+tudyju": 1,
       "sta+U+200B+třiceti+U+200B+pěti": 2,
       "stem+U+200B+osmdesáti+U+200B+pěti": 1,
       "sto+U+200B+dvacet": 4,
@@ -960,11 +961,502 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
-    "Výslovnost přepisů (zejména screening, typ, senzityvita, predyktyvní, dyagram, binom+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+rejndž a Bayesova) nebyla ověřena poslechem.",
-    "Časy snímků vzniknou až z časování slov po syntéze; časy v klíči audio patří předchozí verzi."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
   "audio": {
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "c2ef549ece81abd068d59e69e0b9d470c4d363360b3e344a5f501b403d99ccbc",
+    "synthesis_input_sha256": "15e40add16615ae126eacae36f96ddbb86a39d425ed8a57887304f4036e588b0",
+    "raw_slides": "audio/kapitola_05/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 781,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 62.72,
+        "gain_db": 2.2,
+        "credits": 17,
+        "sha256": "71a5a7300e4925b3f4f1a9c8f3ef4557c0f67f4b9e8a38d54e7721c9a37c7ae4"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 44.88,
+        "gain_db": 2.3,
+        "credits": 12,
+        "sha256": "88b54f0a80b380afa6eb933c45ad4ecd9fa46ef1554a5f8203d8be509f3a4582"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 14.88,
+        "gain_db": 1,
+        "credits": 4,
+        "sha256": "899e431b22760e5eee3f481ca1145a84237b3095ffb6b41dff380d3c8ee8b8af"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 78.72,
+        "gain_db": 2.4,
+        "credits": 21,
+        "sha256": "7ba997042370e18d45e47bf90faffb85ea27c6d45f8d596f56f370ad25048727"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 96.56,
+        "gain_db": 2.9,
+        "credits": 26,
+        "sha256": "b6a36a9ba307205aacb45bd1f96ba6ce2702d30ba1367b3c6eccf9e3f7fa3aeb"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 109.44,
+        "gain_db": 2.7,
+        "credits": 29,
+        "sha256": "7db38a16127ccc9408e44bfafbfcaf527ad72e84eb608b4bcca6d5fa80ae682e"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 16,
+        "gain_db": 1.5,
+        "credits": 5,
+        "sha256": "9500a87947e7702cbcd0021f004757aa4f75fb789dc0efccb91be2247b1c016f"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 89.36,
+        "gain_db": 2.2,
+        "credits": 24,
+        "sha256": "8d5c1020a1631f47a463ea4b9a253ac97b5d00518ef0dad1aa7b933b7c9dbcf1"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 81.2,
+        "gain_db": 2.6,
+        "credits": 21,
+        "sha256": "0884e491ef382bd0bede67ec137dfe0ee3a34969ab87641b309552af8c5c245f"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 106.56,
+        "gain_db": 2,
+        "credits": 28,
+        "sha256": "d14138bd01eb7eacad30b4ffb544758ad6c8c97f134502539cc183ce20e685f2"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 78.64,
+        "gain_db": 2.9,
+        "credits": 21,
+        "sha256": "3c21f6f2cdd2cb121fea59d552ae5f452303a34313a2c541080ac3bcf6db7492"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 70.64,
+        "gain_db": 2.1,
+        "credits": 19,
+        "sha256": "fa6323aa09b757f78e01b56fe9541ececd6bc9be18b1d0355e48c35295c8b479"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 11.6,
+        "gain_db": 1.8,
+        "credits": 4,
+        "sha256": "904f3e0b972fa6ba6819f464a6007b8aeab49613c15e58df8f28e983a9133c6e"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 82.56,
+        "gain_db": 2.8,
+        "credits": 22,
+        "sha256": "2911f418a3f9c9cef7fb8172a5673dd35fb3ae356e5abecc51dfa8be7463c825"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 76.24,
+        "gain_db": 2,
+        "credits": 20,
+        "sha256": "333f192bab584ed2b1863cd664bb3f18032901253959f7a17157405d5e418c28"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 84.96,
+        "gain_db": 2.9,
+        "credits": 24,
+        "sha256": "1911dc726752b02659d24bad1960a3206553a240650aac054d3d65f9e03d73f5"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 73.12,
+        "gain_db": 2.3,
+        "credits": 20,
+        "sha256": "471ed8302af4ca1149690edfac9d3b84b2d68ac84c76f682110efad2deb1cfe8"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 83.52,
+        "gain_db": 3.1,
+        "credits": 22,
+        "sha256": "fc8639ec519b98d44f7801d763cad2b637d26d19dc56ed78faddbd7eacf9703e"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 17.52,
+        "gain_db": 2.2,
+        "credits": 5,
+        "sha256": "d41214e891546a5c5d5a2383e3b2b4de29e799a4b89ae97fe872d3ff5b70ecde"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 96.8,
+        "gain_db": 2.7,
+        "credits": 26,
+        "sha256": "c34240c91b315ab739d27e4c641a5089f04529be302afebc2f0264db6c3019ea"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 114.24,
+        "gain_db": 3.18,
+        "credits": 31,
+        "sha256": "ebf3ac75a9502d3820ac82bd71228bfdf117b83260c1349c35aa058a5732371b"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 104.72,
+        "gain_db": 2.5,
+        "credits": 28,
+        "sha256": "b33aa5b63f48bfe1a2d5a3a3393673fdbba9bf3b104a6eef86360c1809af34db"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 125.28,
+        "gain_db": 2.5,
+        "credits": 34,
+        "sha256": "808fd5b218553f0b36b46737a277a28bbfcf31a868af0b9acc14e4dda1c0a9af"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 17.68,
+        "gain_db": 2.3,
+        "credits": 5,
+        "sha256": "ffd5852496ebc074f548004aed32b7f4f12a4fe0c003c7719efba4dc0c59658b"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 130.08,
+        "gain_db": 2.7,
+        "credits": 33,
+        "sha256": "19602d0ed3939d0c19245731ac284d27d61806a8e2263277d491cee04cb5f5df"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 106,
+        "gain_db": 2.5,
+        "credits": 29,
+        "sha256": "1c6ab43aaa713aa7c2e9e6d54307c8f2ebb084579a921b9b0faffd08a9a502d1"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 96.08,
+        "gain_db": 2.5,
+        "credits": 24,
+        "sha256": "92ad0bda0e8f32bf324805f736b5370319966afeccdf71652673c85aa84d216a"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 106.08,
+        "gain_db": 2.7,
+        "credits": 26,
+        "sha256": "4944bba5a56b7675be2aca7aec208dfd2ca647017b2cd61b9aa76a9e5c8eb9d9"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 118.88,
+        "gain_db": 2.5,
+        "credits": 31,
+        "sha256": "59f6fbcdd289cc437c99e91a2694a5ca1fbbe709059f5984e4454419e36484ae"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 102,
+        "gain_db": 3.2,
+        "credits": 26,
+        "sha256": "d5066b939d996c676a5d8b246f1c556f364610b77780354ab0c1ded5b3f1f965"
+      },
+      {
+        "slide": 31,
+        "duration_seconds": 133.92,
+        "gain_db": 2.6,
+        "credits": 35,
+        "sha256": "db893e93ee041432e7f0e53518dc63bf92595d8bffd486b8e2d561eb06e6d1b6"
+      },
+      {
+        "slide": 32,
+        "duration_seconds": 17.52,
+        "gain_db": 1.8,
+        "credits": 5,
+        "sha256": "5c8ccb30f7486cbb4e9d1a39ba6e84ab791b35ba1788c5e28111b342a672c2c6"
+      },
+      {
+        "slide": 33,
+        "duration_seconds": 121.36,
+        "gain_db": 3.4,
+        "credits": 31,
+        "sha256": "ef7ee89c23568d58c7733cd6cd8be436574d66645b943cb17a745c9aada0b857"
+      },
+      {
+        "slide": 34,
+        "duration_seconds": 138.64,
+        "gain_db": 2.5,
+        "credits": 36,
+        "sha256": "becaa1d909747be1744339d99c080eb51514c49626ba0e5e704e36de67a272d5"
+      },
+      {
+        "slide": 35,
+        "duration_seconds": 142.8,
+        "gain_db": 2.39,
+        "credits": 37,
+        "sha256": "32a0b1c1a3cc60172bb91fd3feb2e31ecd57c4f58e1fe4c7d70b28f8258e2d8d"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávka schválena po poslechu („Ano, v pořádku“); rozsah poslechu autor neuvedl."
+    },
+    "path": "presentations/kapitola_05/kapitola_05_pravdepodobnost_Adam_96k.mp3",
+    "sha256": "d61732ee2b442296468a38173ab80226e6530b6d687c732e7083758df1eabdfa",
+    "duration_seconds": 2971.54,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Pravděpodobnost",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 63.32
+      },
+      {
+        "slide": 3,
+        "title": "Co pravděpodobnost vyjadřuje",
+        "start_seconds": 108.8
+      },
+      {
+        "slide": 4,
+        "title": "Od relativní četnosti k pravděpodobnosti",
+        "start_seconds": 124.26
+      },
+      {
+        "slide": 5,
+        "title": "Tři pojetí: odkud číslo pochází",
+        "start_seconds": 203.53
+      },
+      {
+        "slide": 6,
+        "title": "Dlouhá řada kolísání zmenšuje, nic nevyrovnává",
+        "start_seconds": 300.64
+      },
+      {
+        "slide": 7,
+        "title": "Jevy a pravidla počítání",
+        "start_seconds": 410.68
+      },
+      {
+        "slide": 8,
+        "title": "Jev je množina výsledků",
+        "start_seconds": 427.26
+      },
+      {
+        "slide": 9,
+        "title": "Opačný jev: dopočet do jedné",
+        "start_seconds": 517.21
+      },
+      {
+        "slide": 10,
+        "title": "Průnik, sjednocení a součtové pravidlo",
+        "start_seconds": 598.94
+      },
+      {
+        "slide": 11,
+        "title": "Společná a marginální pravděpodobnost",
+        "start_seconds": 706.09
+      },
+      {
+        "slide": 12,
+        "title": "Konjunkční klam: věrohodnější není pravděpodobnější",
+        "start_seconds": 785.27
+      },
+      {
+        "slide": 13,
+        "title": "Podmíněná pravděpodobnost a nezávislost",
+        "start_seconds": 856.56
+      },
+      {
+        "slide": 14,
+        "title": "Podmínka zužuje celek",
+        "start_seconds": 868.76
+      },
+      {
+        "slide": 15,
+        "title": "Z koho počítám? P(A | B) ≠ P(B | A)",
+        "start_seconds": 951.93
+      },
+      {
+        "slide": 16,
+        "title": "Součinové pravidlo: průnik krok za krokem",
+        "start_seconds": 1028.72
+      },
+      {
+        "slide": 17,
+        "title": "Nezávislé jevy: jeden nemění pravděpodobnost druhého",
+        "start_seconds": 1114.24
+      },
+      {
+        "slide": 18,
+        "title": "Co nezávislost neznamená",
+        "start_seconds": 1187.92
+      },
+      {
+        "slide": 19,
+        "title": "Obrácení podmínky: Bayesova věta",
+        "start_seconds": 1272.05
+      },
+      {
+        "slide": 20,
+        "title": "Screening: co víme a na co se ptáme",
+        "start_seconds": 1290.13
+      },
+      {
+        "slide": 21,
+        "title": "Přirozené četnosti: tisíc studentů ve stromu",
+        "start_seconds": 1387.54
+      },
+      {
+        "slide": 22,
+        "title": "Úplná pravděpodobnost a Bayesova věta",
+        "start_seconds": 1502.36
+      },
+      {
+        "slide": 23,
+        "title": "Stejný dotazník, jiná prevalence",
+        "start_seconds": 1607.71
+      },
+      {
+        "slide": 24,
+        "title": "Rozdělení pravděpodobnosti a binomický model",
+        "start_seconds": 1733.56
+      },
+      {
+        "slide": 25,
+        "title": "Náhodná proměnná přiřazuje výsledkům čísla",
+        "start_seconds": 1751.84
+      },
+      {
+        "slide": 26,
+        "title": "Rozdělení je model, data se od něj liší",
+        "start_seconds": 1882.55
+      },
+      {
+        "slide": 27,
+        "title": "Kdy použít binomický model",
+        "start_seconds": 1989.16
+      },
+      {
+        "slide": 28,
+        "title": "Kombinační číslo: kolika způsoby lze vybrat",
+        "start_seconds": 2085.84
+      },
+      {
+        "slide": 29,
+        "title": "Binomický vzorec",
+        "start_seconds": 2192.47
+      },
+      {
+        "slide": 30,
+        "title": "Tvar, střední hodnota a směrodatná odchylka",
+        "start_seconds": 2311.96
+      },
+      {
+        "slide": 31,
+        "title": "Právě, nejvýše, alespoň",
+        "start_seconds": 2414.54
+      },
+      {
+        "slide": 32,
+        "title": "Normální aproximace a podíl",
+        "start_seconds": 2549.02
+      },
+      {
+        "slide": 33,
+        "title": "Normální aproximace: postup",
+        "start_seconds": 2567.04
+      },
+      {
+        "slide": 34,
+        "title": "Jak přesná aproximace je",
+        "start_seconds": 2688.98
+      },
+      {
+        "slide": 35,
+        "title": "Od počtu k podílu: víc pokusů, menší kolísání",
+        "start_seconds": 2828.18
+      }
+    ]
+  },
+  "revision": {
+    "date": "2026-12-18",
+    "slides_changed": [
+      1,
+      2,
+      6,
+      13,
+      17,
+      20,
+      21,
+      23,
+      25,
+      26,
+      28,
+      29,
+      31,
+      33,
+      34,
+      35
+    ],
+    "audio_generated": false,
+    "decimal_form_unified": {
+      "date": "2026-12-18",
+      "form": "celých po složených číslovkách končících na 1–4 (R97)",
+      "slides": [
+        26,
+        34
+      ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech zkušebních vět autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 1,
+          "slides": [
+            12
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        }
+      ]
+    }
+  },
+  "previous_audio": {
     "date": "2026-10-27",
     "provider": "Creative Claw / HeyGen",
     "model": "speech/heygen-voice-1",
@@ -982,7 +1474,7 @@
       "sample_rate": 44100,
       "channels": 1,
       "mean_volume_db": -17.7,
-      "max_volume_db": 0.0
+      "max_volume_db": 0
     },
     "segments": [
       {
@@ -1657,34 +2149,158 @@
     "matches_current_script": false,
     "status_note": "Nahrávka z 2026-10-27 patří k předchozí verzi scénáře (script_sha256 výše) se slovně ohlašovanými snímky a starším čtením čísel; k současnému scénáři neodpovídá a před případným použitím by bylo nutné provést novou syntézu. Údaje převzaty beze změny z klíče audio_generation předchozího manifestu; pod previous_manifest jsou uchovány ostatní klíče předchozího manifestu."
   },
-  "revision": {
-    "date": "2026-12-18",
-    "slides_changed": [
-      1,
-      2,
-      6,
-      13,
-      17,
-      20,
-      21,
-      23,
-      25,
-      26,
-      28,
-      29,
-      31,
-      33,
-      34,
-      35
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_05_pravdepodobnost_Adam_96k.mp3",
+    "path": "presentations/kapitola_05/kapitola_05_pravdepodobnost_Adam_96k.mp3",
+    "sha256": "d61732ee2b442296468a38173ab80226e6530b6d687c732e7083758df1eabdfa",
+    "bytes": 35664482,
+    "bitrate": 96016,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2971.54,
+    "embedded_chapters": 35,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 63.32
+      },
+      {
+        "slide": 3,
+        "start_seconds": 108.8
+      },
+      {
+        "slide": 4,
+        "start_seconds": 124.26
+      },
+      {
+        "slide": 5,
+        "start_seconds": 203.53
+      },
+      {
+        "slide": 6,
+        "start_seconds": 300.64
+      },
+      {
+        "slide": 7,
+        "start_seconds": 410.68
+      },
+      {
+        "slide": 8,
+        "start_seconds": 427.26
+      },
+      {
+        "slide": 9,
+        "start_seconds": 517.21
+      },
+      {
+        "slide": 10,
+        "start_seconds": 598.94
+      },
+      {
+        "slide": 11,
+        "start_seconds": 706.09
+      },
+      {
+        "slide": 12,
+        "start_seconds": 785.27
+      },
+      {
+        "slide": 13,
+        "start_seconds": 856.56
+      },
+      {
+        "slide": 14,
+        "start_seconds": 868.76
+      },
+      {
+        "slide": 15,
+        "start_seconds": 951.93
+      },
+      {
+        "slide": 16,
+        "start_seconds": 1028.72
+      },
+      {
+        "slide": 17,
+        "start_seconds": 1114.24
+      },
+      {
+        "slide": 18,
+        "start_seconds": 1187.92
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1272.05
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1290.13
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1387.54
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1502.36
+      },
+      {
+        "slide": 23,
+        "start_seconds": 1607.71
+      },
+      {
+        "slide": 24,
+        "start_seconds": 1733.56
+      },
+      {
+        "slide": 25,
+        "start_seconds": 1751.84
+      },
+      {
+        "slide": 26,
+        "start_seconds": 1882.55
+      },
+      {
+        "slide": 27,
+        "start_seconds": 1989.16
+      },
+      {
+        "slide": 28,
+        "start_seconds": 2085.84
+      },
+      {
+        "slide": 29,
+        "start_seconds": 2192.47
+      },
+      {
+        "slide": 30,
+        "start_seconds": 2311.96
+      },
+      {
+        "slide": 31,
+        "start_seconds": 2414.54
+      },
+      {
+        "slide": 32,
+        "start_seconds": 2549.02
+      },
+      {
+        "slide": 33,
+        "start_seconds": 2567.04
+      },
+      {
+        "slide": 34,
+        "start_seconds": 2688.98
+      },
+      {
+        "slide": 35,
+        "start_seconds": 2828.18
+      }
     ],
-    "audio_generated": false,
-    "decimal_form_unified": {
-      "date": "2026-12-18",
-      "form": "celých po složených číslovkách končících na 1–4 (R97)",
-      "slides": [
-        26,
-        34
-      ]
-    }
+    "date": "2026-12-18"
   }
 }

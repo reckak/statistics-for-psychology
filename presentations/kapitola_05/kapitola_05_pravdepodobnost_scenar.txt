@@ -92,7 +92,7 @@ Okrajová četnost sedmdesát vznikla sečtením čtyřiceti žen a třiceti mu�
 [Snímek 12: Konjunkční klam: věrohodnější není pravděpodobnější]
 Z průniku plyne jednoduché omezení: pravděpodobnost obou jevů zároveň nemůže být vyšší než pravděpodobnost kteréhokoli z nich samostatně. Každá žena se zvýšeným stresem je také žena. Přidáním další podmínky žádné nové případy nepřibudou.
 
-Přečtěme si příklad Kláry. Studuje psychologii, ráda čte detektyvky a o víkendech hraje deskové hry. Porovnáváme možnost, že pracuje při studyju jako knihovnice, s možností, že pracuje jako knihovnice a je členkou čtenářského klubu.
+Přečtěme si příklad Kláry. Studuje psychologii, ráda čte detektyvky a o víkendech hraje deskové hry. Porovnáváme možnost, že pracuje při s​tudyju jako knihovnice, s možností, že pracuje jako knihovnice a je členkou čtenářského klubu.
 
 Druhá možnost může působit jako přesvědčivější příběh. Každá knihovnice ve čtenářském klubu je však zároveň knihovnice. Podrobnější možnost proto nemůže být pravděpodobnější než ta obecnější. Může mít nižší nebo stejnou pravděpodobnost.
 

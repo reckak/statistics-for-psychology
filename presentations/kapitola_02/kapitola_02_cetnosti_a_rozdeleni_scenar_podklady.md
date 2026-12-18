@@ -6,9 +6,11 @@
 
 Nulová hodnota a její četnost, více odpovědí, hranice intervalů, grafy a efekt podlahy. Změněné komentáře mají čísla 1, 4, 5, 7, 9, 10, 12, 14, 15, 17, 18, 19, 20, 21, 23, 25, 26, 30.
 
-[Manifest](kapitola_02_cetnosti_a_rozdeleni_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 141 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_02_cetnosti_a_rozdeleni_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 143 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nahrávka podle tohoto scénáře vznikla 2026-12-18 po snímcích ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)); údaje jsou v manifestu (`audio`, `web_audio`), po poslechu ji 2026-12-18 schválil autor.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 5, 7, 13, 19. Starší příklady níže mají původní tvar.
+
+Slovo „studie“ má scénář od 2026-12-18 zapsané s nulovou mezerou za „s“, „s​tudyje“, na snímcích 1 a 4 ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)). Tyto snímky byly po úpravě znovu nahrány. Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 
@@ -129,5 +131,5 @@ slovo na sh či sch bez nulové mezery nebo původní podobu ze slovníku
 výslovnosti. Nulové mezery (147 znaků v 52 různých celcích) jsou ověřeny
 podle kódu znaku. Konce řádků jsou LF bez BOM (`.gitattributes`).
 
-Poslech ani syntéza neproběhly; textová kontrola dokládá použití přepisů,
+Poslech ani syntéza nebyly součástí této kontroly; textová kontrola dokládá použití přepisů,
 nikoli skutečnou výslovnost.

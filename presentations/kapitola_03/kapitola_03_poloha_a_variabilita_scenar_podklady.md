@@ -6,7 +6,7 @@
 
 Průměr pěti časů, losování s vracením, odchylky, interpretace šikmosti a excesu. Změněné komentáře mají čísla 4, 5, 7, 8, 9, 10, 11, 14, 15, 16, 18, 19, 20, 21, 22, 24, 29, 31, 34, 35, 36.
 
-[Manifest](kapitola_03_poloha_a_variabilita_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 205 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_03_poloha_a_variabilita_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 205 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nahrávka podle tohoto scénáře vznikla 2026-12-18 po snímcích ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)); údaje jsou v manifestu (`audio`, `web_audio`), po poslechu ji 2026-12-18 schválil autor.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 10, 15. Starší příklady níže mají původní tvar.
 
@@ -31,8 +31,8 @@ Text má **5 045 slov**. Při tempu 105–125 slov za minutu vychází odhad na
 **40–48 minut** bez dalších pauz. Pro srovnání: scénář kapitoly 1 má
 3 954 slov, kapitoly 10 4 172 slov a kapitol 7–9 4 827 až 5 002 slov.
 Kapitola 3 zavádí mnoho ukazatelů a výklad provádí řadou dosazení, proto je
-scénář na horní hranici dosavadních kapitol. Syntéza nebyla spuštěna; hlas
-a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
+scénář na horní hranici dosavadních kapitol. Hlas
+a nastavení syntézy popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
 
@@ -158,4 +158,4 @@ každého snímku, grafy na grafových snímcích a slovník.
 
 ## Nahrávka
 
-Nahrávka nebyla vytvořena; syntéza ani poslech neproběhly.
+Současnou nahrávku popisuje úvod tohoto dokumentu a manifest (`audio`, `web_audio`).

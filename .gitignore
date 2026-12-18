@@ -28,3 +28,4 @@ assets/chapter-12/plots/
 
 # Audio recordings of presentations stay local.
 presentations/**/*.mp3
+/audio/

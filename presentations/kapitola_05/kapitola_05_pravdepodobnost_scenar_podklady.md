@@ -6,9 +6,11 @@
 
 Alespoň deset odpovědí, srovnání skupin u screeningu a zkrácení binomických výpočtů. Změněné komentáře mají čísla 1, 2, 6, 13, 17, 20, 21, 23, 25, 26, 28, 29, 31, 33, 34, 35.
 
-[Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 473 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 474 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nahrávka podle tohoto scénáře vznikla 2026-12-18 po snímcích ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)); údaje jsou v manifestu (`audio`, `web_audio`), po poslechu ji 2026-12-18 schválil autor.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 26, 34. Starší příklady níže mají původní tvar.
+
+Slovo „studie“ má scénář od 2026-12-18 zapsané s nulovou mezerou za „s“, „s​tudyje“, na snímku 12 ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)). Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 
@@ -27,7 +29,7 @@ zkrácených pro poslech. Vynechává předěl a závěrečné procvičování n
 
 Text má **5 310 slov**. Při tempu 105–125 slov za minutu vychází odhad na
 **42–51 minut** bez dalších pauz. Předchozí verze měla 5 708 slov včetně
-slovních oznámení snímků. Syntéza nebyla spuštěna; hlas a nastavení popisuje
+slovních oznámení snímků. Hlas a nastavení syntézy popisuje
 [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
@@ -138,10 +140,10 @@ ve 113 různých slovech; jejich výpis je v manifestu. Manifest uchovává
 SHA-256 scénáře, vstupu a podkladů, rozsah znaků a počet slov každého snímku
 a slovník.
 
-## Nahrávka
+## Předchozí nahrávka
 
 Místní nahrávka `kapitola_05_pravdepodobnost_Adam.mp3` z 2026-10-27
 (Creative Claw, hlas Adam, 51 minut 16 sekund) patří k **předchozí verzi
 scénáře** se slovně ohlašovanými snímky a starším čtením čísel. Její údaje
-jsou v manifestu pod klíčem `audio` spolu s SHA-256 předchozího scénáře;
-k současnému scénáři neodpovídá. Nová syntéza ani poslech neproběhly.
+jsou v manifestu pod klíčem `previous_audio` spolu s SHA-256 předchozího scénáře;
+k současnému scénáři neodpovídá. Současnou nahrávku popisuje úvod tohoto dokumentu.

@@ -45,13 +45,13 @@ Druhá část odpovídá na dvě otázky. Jak daleko může ležet podíl v popu
 [Snímek 7: Známý postup u podílů selhává]
 Vrátíme se k příkladu ze šesté kapitoly. Student odpověděl správně na deset z dvaceti otázek se čtyřmi možnostmi. Při pouhém hádání by měl pravděpodobnost úspěchu nula​celá​dva​pět. Jeho podíl správných odpovědí je nula​celá​pět​nula. Jakou dlouhodobou úspěšnost data připouštějí?
 
-V sedmé kapitole jsme interval sestavili podle vzoru odhad plus minus kvantyl krát směrodatná chyba. Vzorec na snímku dělá totéž pro podíl. Od jedné odečteme podíl. Výsledek vynásobíme podílem a vydělíme počtem otázek. Z toho spočítáme odmocninu. Směrodatná chyba vychází nula​celá​jedna​jedna​dva. Vynásobíme ji kvantylem jedna​celá​devět​šest. Tuto vzdálenost od výběrového podílu odečteme pro dolní mez a přičteme pro horní mez. Dostaneme interval od nula​celá​dva​osm do nula​celá​sedm​dva. Tomuto postupu se říká Waldův interval.
+V sedmé kapitole jsme interval sestavili podle vzoru odhad plus minus kvantyl krát směrodatná chyba. Vzorec na snímku dělá totéž pro podíl. Od jedné odečteme podíl. Výsledek vynásobíme podílem a vydělíme počtem otázek. Z toho spočítáme odmocninu. Směrodatná chyba vychází nula​celá​jedna​jedna​dva. Vynásobíme ji kvantylem jedna​celá​devět​šest. Tuto vzdálenost od výběrového podílu odečteme pro dolní mez a přičteme pro horní mez. Dostaneme interval od nula​celá​dva​osm do nula​celá​sedm​dva. Tomuto postupu se říká Woldův interval.
 
-Waldův interval má dvě slabiny. První: směrodatnou chybu počítá ze samotného výběrového podílu. Představte si, že u patnácti účastníků nenastal nežádoucí jev ani jednou. Podíl je nula, směrodatná chyba vyjde také nula a interval má nulovou šířku. Tvrdil by, že populační podíl je přesně nula, ačkoli jsme pozorovali jen patnáct lidí.
+Woldův interval má dvě slabiny. První: směrodatnou chybu počítá ze samotného výběrového podílu. Představte si, že u patnácti účastníků nenastal nežádoucí jev ani jednou. Podíl je nula, směrodatná chyba vyjde také nula a interval má nulovou šířku. Tvrdil by, že populační podíl je přesně nula, ačkoli jsme pozorovali jen patnáct lidí.
 
 Druhá slabina: podíl nemůže klesnout pod nulu ani překročit jedničku. Blízko těchto mezí je jeho výběrové rozdělení zešikmené a souměrný interval mu neodpovídá.
 
-Obrázek pod vzorcem porovnává oba příklady. Vodorovná osa ukazuje podíl. U deseti z dvaceti jsou si šedý Waldův a modrý Wilsonův interval podobné. U nuly z patnácti je Waldův interval jen bod v nule, kdežto Wilsonův sahá až k hodnotě nula​celá​dva​nula. Pro další odhady proto použijeme Wilsonův interval.
+Obrázek pod vzorcem porovnává oba příklady. Vodorovná osa ukazuje podíl. U deseti z dvaceti jsou si šedý Woldův a modrý Wilsonův interval podobné. U nuly z patnácti je Woldův interval jen bod v nule, kdežto Wilsonův sahá až k hodnotě nula​celá​dva​nula. Pro další odhady proto použijeme Wilsonův interval.
 
 [Snímek 8: Wilsonův interval]
 Wilsonův interval obrací naši úvahu. Pro každou uvažovanou hodnotu populačního podílu spočítáme směrodatnou chybu z této hodnoty. Potom zjistíme, jak daleko od ní leží výběrový podíl. Do devadesátipětiprocentního intervalu zařadíme ty hodnoty, u kterých je tato vzdálenost nejvýše jedna​celá​devět​šest směrodatné chyby.
@@ -64,7 +64,7 @@ Pro deset z dvaceti je Wilsonův interval od nula​celá​tři​nula do nula�
 
 Řádek nad grafy ověřuje dolní mez dosazením. Dolní mez je přibližně nula​celá​dva​devět​devět. Z ní spočítáme směrodatnou chybu: mez vynásobíme rozdílem jedna minus mez, vydělíme dvaceti a odmocníme. Vyjde nula​celá​jedna​nula​dva​čtyři. Náš výsledek nula​celá​pět​nula leží nad dolní mezí o nula​celá​dva​nula​jedna, tedy přibližně jedna​celá​devět​šest takové chyby.
 
-V grafech dole je na vodorovné ose populační podíl a na svislé skutečné pokrytí, tedy jak často by interval populační podíl obsahoval. Četnosti se mění po celých jednotkách a používáme normální přiblížení. Skutečné pokrytí proto kolísá kolem devadesáti​pěti procent. Všimněte si výkyvů modré křivky Wilsonova intervalu hlavně v levém grafu. Oranžová křivka Waldova intervalu u krajních podílů prudce klesá.
+V grafech dole je na vodorovné ose populační podíl a na svislé skutečné pokrytí, tedy jak často by interval populační podíl obsahoval. Četnosti se mění po celých jednotkách a používáme normální přiblížení. Skutečné pokrytí proto kolísá kolem devadesáti​pěti procent. Všimněte si výkyvů modré křivky Wilsonova intervalu hlavně v levém grafu. Oranžová křivka Woldova intervalu u krajních podílů prudce klesá.
 
 Wilsonův interval předpokládá nezávislé pokusy se stejnou pravděpodobností úspěchu. Věcně pro našeho studenta: s daty je slučitelná dlouhodobá úspěšnost přibližně od třiceti do sedmdesáti procent. Hádání do intervalu nepatří, interval je ale široký. Dvacet otázek o s​chopnosti studenta mnoho neprozradí.
 
@@ -86,7 +86,7 @@ Přecházíme ke druhému typu otázek. Liší se podíl studentů se zvýšený
 
 Potřebujeme směrodatnou chybu tohoto rozdílu. Ženy a muži tvoří dvě nezávislé skupiny. Platí proto totéž co u rozdílu dvou průměrů. Při odečítání nezávislých odhadů se sčítají jejich rozptyly. V každé skupině nejprve odečteme podíl od jedné. Výsledek vynásobíme podílem a vydělíme velikostí skupiny. Obě získané hodnoty sečteme a ze součtu spočítáme odmocninu. Vyjde přibližně nula​celá​nula​šest​sedm. Odhadujeme tedy, že rozdíl podílů by mezi opakovanými výběry kolísal se směrodatnou odchylkou necelých sedmi procentních bodů.
 
-Interval sestavený z této chyby by měl stejné slabiny jako Waldův interval. Používáme proto Newcombův interval, který vychází z Wilsonových intervalů obou skupin.
+Interval sestavený z této chyby by měl stejné slabiny jako Woldův interval. Používáme proto Newcombův interval, který vychází z Wilsonových intervalů obou skupin.
 
 Obrázek vpravo ukazuje jeho konstrukci ve třech krocích. Nahoře jsou Wilsonovy intervaly žen a mužů. U každého sledujte úsek od výběrového podílu k příslušné mezi. Pro dolní mez rozdílu bereme oranžové části: vzdálenost podílu u žen od jeho dolní meze, nula​celá​nula​devět​jedna, a vzdálenost podílu u mužů od jeho horní meze, nula​celá​nula​devět​šest. Rozdíl se totiž zmenší, když první podíl snížíme nebo druhý zvýšíme.
 
@@ -101,7 +101,7 @@ Test počítá směrodatnou chybu v modelu nulové hypotézy. Jsou-li oba popula
 
 Vzorec na snímku má v čitateli rozdíl obou podílů. Pro jmenovatel od jedné odečteme společný podíl a výsledek vynásobíme společným podílem. Pak tento součin vynásobíme součtem převrácených hodnot velikostí obou skupin. Odmocníme celý výsledek. Směrodatná chyba vychází nula​celá​nula​šest​sedm​pět. Statystyka zed je přibližně jedna​celá​čtyři​osm a oboustranná pé​hodnota přibližně nula​celá​jedna​tři​osm.
 
-Rozhodnutí testu: nulovou hypotézu nezamítáme. Věcná interpretace: ve výběru uvádí zvýšený stres o deset procentních bodů více žen. Data ale připouštějí nulový rozdíl i rozdíl kolem dvaceti bodů. Nezamítnutí tedy neznamená, že se podíly neliší. Studyje má pro rozdíl této velikosti malou přesnost.
+Rozhodnutí testu: nulovou hypotézu nezamítáme. Věcná interpretace: ve výběru uvádí zvýšený stres o deset procentních bodů více žen. Data ale připouštějí nulový rozdíl i rozdíl kolem dvaceti bodů. Nezamítnutí tedy neznamená, že se podíly neliší. Studie má pro rozdíl této velikosti malou přesnost.
 
 Poslední řádek snímku ukazuje vliv velikosti výběru. Se stejnými podíly a dvojnásobnými skupinami by pé​hodnota klesla na nula​celá​nula​tři​šest a interval by ležel celý nad nulou. Rozdíl ve výběru by byl stejný, jen přesněji odhadnutý.
 
@@ -204,7 +204,7 @@ Dolní polovina snímku ukazuje příklad z Howellovy učebnice. Z dvaceti stude
 Chybný výpočet nerozlišuje, zda souhlasilo sedmnáct z dvaceti, nebo sedmnáct ze dvou​tisíc studentů. Proto do tabulky patří i nevýskyty.
 
 [Snímek 22: Malé očekávané četnosti: Fisherův exaktní test]
-Co dělat, když jsou očekávané četnosti malé? Pilotní studyje porovnala krátkou intervenci s kontrolní podmínkou. Zlepšení nastalo u osmi z deseti lidí s intervencí a u tří z deseti kontrolních. Očekávané četnosti jsou pět​celých​pět a čtyři​celé​pět. Dvě jsou tedy menší než pět. Test chí​kvadrát by vedl k pé​hodnotě nula​celá​nula​dva​pět, na tu se ale nemůžeme spolehnout.
+Co dělat, když jsou očekávané četnosti malé? Pilotní studie porovnala krátkou intervenci s kontrolní podmínkou. Zlepšení nastalo u osmi z deseti lidí s intervencí a u tří z deseti kontrolních. Očekávané četnosti jsou pět​celých​pět a čtyři​celé​pět. Dvě jsou tedy menší než pět. Test chí​kvadrát by vedl k pé​hodnotě nula​celá​nula​dva​pět, na tu se ale nemůžeme spolehnout.
 
 Fisherův exaktní test odpovídá u tabulky dva krát dva na stejnou otázku bez přibližného rozdělení. Součty řádků a sloupců bere jako dané. Za předpokladu nezávislosti spočítá přesné pravděpodobnosti všech tabulek, které při těchto součtech mohou nastat.
 
@@ -215,9 +215,9 @@ Ve výběru se zlepšilo osmdesát procent lidí s intervencí a třicet procent
 Podívejme se ještě na simulovanou pé​hodnotu. Představte si dvacet lístků, jedenáct s nápisem zlepšení a devět bez zlepšení. Lístky zamícháme, deset přidělíme každé skupině a spočítáme statystyku chí​kvadrát. To zopakujeme desettisíckrát. Podíl přeskupení, v nichž vyšla hodnota alespoň tak velká jako v datech, činil šest​celých​osm procenta. V tomto příkladu je simulovaná pé​hodnota blízko přesné hodnotě z Fisherova testu a vede ke stejnému rozhodnutí. Přeskupování můžeme použít i u větších tabulek.
 
 [Snímek 23: Jak velká je souvislost? Rozdíl podílů]
-Významná souvislost může být velká i zanedbatelná. Potřebujeme proto míry její velikosti. Ukážeme je na jedné studyji, kterou přebíráme z učebnice Fielda a kolegů.
+Významná souvislost může být velká i zanedbatelná. Potřebujeme proto míry její velikosti. Ukážeme je na jedné studii, kterou přebíráme z učebnice Fielda a kolegů.
 
-Danielsová zkoumala, jak obrázky sportovkyň působí na mladé ženy. Jedna skupina si prohlédla fotografie sportovkyň pózujících v plavkách, druhá fotografie sportovkyň při sportovním výkonu. Potom ženy napsaly krátký text. Autorka zaznamenala, zda se v něm objevilo hodnocení vlastního vzhledu.
+Denjelsová zkoumala, jak obrázky sportovkyň působí na mladé ženy. Jedna skupina si prohlédla fotografie sportovkyň pózujících v plavkách, druhá fotografie sportovkyň při sportovním výkonu. Potom ženy napsaly krátký text. Autorka zaznamenala, zda se v něm objevilo hodnocení vlastního vzhledu.
 
 V první skupině se toto téma objevilo u padesáti​šesti ze sto​čtyřiceti žen. To je čtyřicet​celých​nula procenta. Ve druhé skupině psalo o vlastním vzhledu dvacet ze sto​sedmnácti žen, tedy sedmnáct​celých​jedna procenta. Test chí​kvadrát vede k pé​hodnotě menší než nula​celá​nula​nula​jedna.
 
@@ -238,14 +238,14 @@ Druhý řádek pracuje se šancemi. Šance je počet lidí, u nichž jev nastal,
 
 Poměr šancí a poměr rizik ukazují stejný směr souvislosti. Všimněte si ale, jak se tu jejich hodnoty liší. Bylo by chybou z více než trojnásobné šance usuzovat na více než trojnásobné riziko.
 
-Poslední řádek snímku uvádí známou studyji o aspirinu. Infarkt prodělalo jedna​celá​sedm​jedna procenta mužů s pla​cebem a nula​celá​devět​čtyři procenta mužů s aspirinem. Poměr rizik je jedna​celá​osm​dva. Rozdíl je ale méně než jeden procentní bod: sedmnáct proti devíti mužům z tisíce. Poměr i rozdíl popisují tentýž výsledek. Pro rozhodování potřebujeme obojí.
+Poslední řádek snímku uvádí známou studii o aspirinu. Infarkt prodělalo jedna​celá​sedm​jedna procenta mužů s pla​cebem a nula​celá​devět​čtyři procenta mužů s aspirinem. Poměr rizik je jedna​celá​osm​dva. Rozdíl je ale méně než jeden procentní bod: sedmnáct proti devíti mužům z tisíce. Poměr i rozdíl popisují tentýž výsledek. Pro rozhodování potřebujeme obojí.
 
 [Snímek 25: Koeficient φ a Cramérovo V]
 Poslední dvě míry vyjadřují těsnost vztahu pro celou tabulku jedním číslem. Obě vycházejí ze statystyky chí​kvadrát.
 
 Při stejných podílech a větším počtu pozorování vyjde větší statystyka chí​kvadrát. Pro srovnání ji vydělíme teoretycky největší možnou hodnotou pro daný počet pozorování a rozměry tabulky. Potom spočítáme odmocninu. Dostaneme číslo mezi nulou a jedničkou.
 
-Levý vzorec na snímku je koeficient fí pro tabulku dva krát dva. Pod odmocninou je chí​kvadrát děleno počtem pozorování. Pro studyji Danielsové vychází nula​celá​dva​pět.
+Levý vzorec na snímku je koeficient fí pro tabulku dva krát dva. Pod odmocninou je chí​kvadrát děleno počtem pozorování. Pro studii Denjelsové vychází nula​celá​dva​pět.
 
 Pravý vzorec je Kramérovo vé pro větší tabulky. Ve jmenovateli je navíc závorka, písmeno kvé minus jedna. Písmeno kvé je menší z počtu řádků a sloupců. Pro tabulku zvládání stresu je kvé rovno třem a Kramérovo vé vychází nula​celá​jedna​osm.
 
@@ -287,10 +287,10 @@ Třetí a čtvrtý řádek předpokládají, že pozorování jednotlivých lid�
 
 Poslední dva řádky patří párovým datům. Pro dvě kategorie je to McNemarův test. Využíváme-li jen směr rozdílu, je to znaménkový test.
 
-Zvýrazněná věta pod tabulkou platí pro všechny řádky. Do výpočtu vstupují absolutní četnosti a každý případ je v tabulce jednou. A volba postupu nerozhoduje o příčině. O té rozhoduje uspořádání studyje, zejména náhodné přiřazení k podmínkám.
+Zvýrazněná věta pod tabulkou platí pro všechny řádky. Do výpočtu vstupují absolutní četnosti a každý případ je v tabulce jednou. A volba postupu nerozhoduje o příčině. O té rozhoduje uspořádání studie, zejména náhodné přiřazení k podmínkám.
 
 [Snímek 30: Ukázka sdělení výsledků]
-Poslední snímek ukazuje, jak výsledek sdělit. Text v uvozovkách s​hrnuje studyji Danielsové podle normy á​pé​á.
+Poslední snímek ukazuje, jak výsledek sdělit. Text v uvozovkách s​hrnuje studii Denjelsové podle normy á​pé​á.
 
 Sledujte, co zpráva obsahuje. Nejprve počty žen v obou skupinách a oba podíly. Potom rozdíl v procentních bodech s intervalem spolehlivosti. Následuje statystyka chí​kvadrát. V závorce za ní je počet stupňů volnosti a celkový počet pozorování, který se ve zprávě značí velkým en. Pak pé​hodnota a nakonec poměr rizik se svým intervalem.
 

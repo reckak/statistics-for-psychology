@@ -124,13 +124,26 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
 - U výrazů určených k anglické výslovnosti ponech původní zápis, například
   `Pearson`, `jitter` a `bootstrap`. V české větě zachovej běžné skloňování
   a odvozování, například „Pearsonův korelační koeficient“. Pro tyto
-  výrazy nepoužívej český fonetický přepis. Výjimkou je jméno Welch:
-  zapisuj `Velčův`, `Velčova`, protože původní tvar četl hlas s „ch“.
+  výrazy nepoužívej český fonetický přepis. Výjimkou jsou jména, která
+  hlas v původním pravopisu četl špatně: Welch `Velčův`, `Velčova`, Cohen
+  `Kouenovo`, `Kouenova`, Wald `Woldův`, `Woldova` a Daniels `Denjelsová`,
+  `Denjelsové`
+  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-jmena)).
+- „Trénink“ v tvarech s koncovkou zapisuj s „g“: `tréningu`, `tréningem`
+  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-jmena)).
+  Je to výjimka z přepisu na „ny“. Tvar bez koncovky zkoušený není;
+  vyslovuje se s „k“ a před použitím jej ověř v celé větě.
 - Autorem schválené zápisy po poslechu
   ([upřesnění R53](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)):
   `mechanyzmus` (vyslovované „z“), `vinsorizace`, `vinsorizovaný`,
   `pla​cebem`, MedAD `med á​dé` s běžnou mezerou za „med“ a CI česky `cé​í`.
   Použij je ve všech tvarech.
+- Slovo „studie“ zapisuj běžným pravopisem (`studie`, `studii`, `studií`); hlas
+  v něm čte tvrdé „di“. Je to výjimka z přepisu na „dy“
+  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie-pravopis)).
+  Nahrané snímky kapitol 1, 2, 5 a 6 se zápisem `s​tudyje` neměň, dokud se
+  nenahrávají znovu. Běžný pravopis příbuzných slov („studijní“, „studiu“)
+  zkoušený není; před použitím jej ověř v celé větě.
 - Pro projekt nahrávky udržuj jeden slovník: odborný výraz, zápis pro
   syntézu, poskytovatel/model/hlas, původ přepisu (požadavek autora nebo
   jazykové posouzení), stav textové kontroly a případná nejistota.
@@ -185,6 +198,8 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
   ze scénářů, ve kterém každá položka zkouší jiný jev: od slova zpravidla
   jeden tvar, další jen při odlišné výslovnosti, a u čísel několik příkladů
   na typ. Výraz, který zní samostatně chybně, ověř před změnou scénářů ve větě.
+  Slova podobná angličtině zkoušej rovnou v celé větě ze scénáře: samostatně
+  mohou znít správně, a ve větě je hlas přesto přečte anglicky.
   Seznam a příkazy popisuje [provozní návod](PROVOZ.md#zkouska-vyslovnosti).
 - Zkontroluj dostupnost služby a případné omezení kredity, pokud je lze
   zjistit. Cenu ani zůstatek neodhaduj ze staré nahrávky. Respektuj zadaný
@@ -193,28 +208,29 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
 
 ## Syntéza, spojení a opravy
 
-- Výchozím výstupem je jeden souvislý MP3 soubor za celý zadaný rozsah.
-  Nahrávky jednotlivých snímků jsou pracovní mezikroky, nikoli náhrada
-  požadovaného celku. Sadu oddělených souborů předávej jen na žádost.
-- Rozděl text jen podle skutečných limitů služby nebo pro cílené opravy.
-  Upřednostni hranice snímků; dlouhý snímek děl na odstavcích, nikdy
-  uprostřed věty nebo výpočtu. Zachovej všechna slova, pořadí a jednoznačné
-  mapování snímků na úseky. Krátké snímky lze seskupit do jednoho úseku
-  jen tehdy, když služba vrací časování slov, z něhož se určí začátky
-  snímků; jinak syntetizuj každý snímek jako samostatný úsek a začátky
-  snímků urči z naměřených délek dekódovaných úseků. Předem stručně
-  vysvětli nutnost dílčích převodů a jejich následného spojení;
-  nezahltívej uživatele dílčími přehrávači či odkazy, pokud jejich
-  zobrazení můžeš ovlivnit.
+<a id="nahravky-po-snimcich"></a>
+
+- **Syntetizuj po snímcích** ([upřesnění R53](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)).
+  Každý snímek je samostatná nahrávka, aby šlo opravit jen ten, ve kterém
+  je chyba. Surové soubory ulož beze změny a v původním datovém toku do
+  `audio/kapitola_NN/slide_NN.mp3`; složka `audio/` je místní a Git ji ignoruje.
+- Výstupem pro posluchače je jeden souvislý MP3 soubor za celý zadaný
+  rozsah, sestavený ze surových snímků
+  ([postup a příkazy](provoz/prezentace-s-vykladem.md#nahravky-po-snimcich)).
+  Začátky snímků se určí z naměřených délek, nikoli z časování slov.
+- Přesáhne-li snímek limit služby, děl ho na odstavcích, nikdy uprostřed
+  věty nebo výpočtu. Nezahltívej uživatele dílčími přehrávači či odkazy,
+  pokud jejich zobrazení můžeš ovlivnit.
 - Pro všechny úseky zachovej stejný model, hlas, jazyk a rychlost.
   Nezkracuj scénář ani nezrychluj řeč jen kvůli limitům požadavku.
-- Uchovej přesný text, identifikátory úloh, nastavení, dokončené výstupy
-  a jejich pořadí. Po přerušení nejprve zjisti stav existujících úloh;
+- Uchovej přesný text, identifikátory úloh, nastavení a kredity každého
+  snímku (`slide_NN.txt` a `zaznam.json` vedle nahrávek). Odeslaný text
+  porovnej se scénářem znak po znaku včetně U+200B. Po přerušení nejprve zjisti stav existujících úloh;
   prodleva nebo timeout neznamenají neúspěch a neopravňují k placené duplicitě.
 - Spojuj až dokončené úseky, bez vynechání, duplikací a překrytí řeči.
   Neaplikuj prolínání, které by překrývalo mluvená slova. Omez opakované
-  ztrátové kódování, zkontroluj hlasitost a příliš dlouhé nebo useknuté
-  pauzy na spojích. Pokud nástroj vyžaduje postupné spojování, dokonči
+  ztrátové kódování, sjednoť hlasitost snímků stálým zesílením bez komprese
+  a zkontroluj příliš dlouhé nebo useknuté pauzy na spojích. Pokud nástroj vyžaduje postupné spojování, dokonči
   všechny kroky; hotový první dílčí spoj není celá přednáška.
 - Pokud je to spolehlivě možné, vlož do jediného MP3 značky kapitol podle
   skutečných časů začátků snímků a pojmenuj je podle značek snímků,
@@ -222,11 +238,11 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
   ovládání kapitol závisí na přehrávači. Posluchač s přehrávačem bez
   kapitol přechod na další snímek neuslyší; hlavním místem poslechu je
   [stránka s přehrávačem](PREZENTACE_S_VYKLADEM.md).
-- Při chybě urči dotčený úsek, oprav scénář nebo zápis výslovnosti
-  a podle oprávnění v zadání přegeneruj pouze nezbytnou část. Samotná
+- Při chybě urči dotčený snímek, oprav scénář nebo zápis výslovnosti
+  a podle oprávnění v zadání přegeneruj pouze tento snímek. Samotná
   stížnost není automatickým souhlasem s další placenou syntézou.
-  Zachovej ostatní použitelné úseky, znovu sestav jeden MP3 a přepočítej
-  časové značky. Nevytvářej znovu celou přednášku kvůli jediné opravě.
+  Předchozí verzi přesuň do `audio/kapitola_NN/stare/`, ostatní snímky
+  zachovej, znovu sestav jeden MP3 a přepočítej časové značky. Nevytvářej znovu celou přednášku kvůli jediné opravě.
 
 ## Ověření, uložení a předání
 
@@ -244,10 +260,11 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
   uchovej identitu/verzi podkladů, rozsah snímků, scénář, slovník,
   nastavení hlasu, mapování úseků a výsledky kontrol pro cílené opravy.
   Identifikátory ani přístupové údaje účtu nepatří do veřejné dokumentace.
-- Pracovní úseky a pomocné výstupy drž v `tmp/`; výsledné audio pojmenuj
-  podle kapitoly a hlasu, například
-  `presentations/kapitola_04/kapitola_04_normalni_rozdeleni_Adam.mp3`. Respektuj
-  pravidla repozitáře: generované MP3 se necommitují. Uložení a předání
+- Surové snímky zůstávají v `audio/`, pomocné výstupy v `tmp/`; výsledné
+  audio pojmenuj podle kapitoly, hlasu a datového toku, například
+  `presentations/kapitola_04/kapitola_04_normalni_rozdeleni_Adam_96k.mp3`. Respektuj
+  pravidla repozitáře: generované MP3 se necommitují, místní `audio/` proto
+  doporuč zálohovat. Uložení a předání
   přizpůsob prostředí a zadání; scénář a manifest musí zůstat dohledatelné
   pro pozdější opravu. Webovou publikaci ani vložení do prezentace
   neprováděj automaticky; webovou verzi nahrávky a její zveřejnění upravuje

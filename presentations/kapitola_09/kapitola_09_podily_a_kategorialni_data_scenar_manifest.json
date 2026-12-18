@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar.txt",
-  "script_sha256": "0aab5addab576dc80ff5cf0af1a3ee119801c55f7818b1231d7ff2be03823f03",
-  "synthesis_input_sha256": "98c8a9bfd84283c7e81582130b44b76ac84eb864379c9b0457a843b84348b989",
+  "script_sha256": "162f1d2d776753fedea91117b9c8f7e1d2de1a550f5a33eb17716c5a47fe6be9",
+  "synthesis_input_sha256": "9aad6671f9315d1089126568d3bba8e91bfab05c1264348046365bdfd1f1ac48",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5016,
-  "character_count": 35657,
+  "character_count": 35650,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -139,15 +139,15 @@
       "title": "Test se společným podílem",
       "marker": "[Snímek 11: Test se společným podílem]",
       "start_character": 11042,
-      "end_character": 12404,
+      "end_character": 12403,
       "word_count": 185
     },
     {
       "number": 12,
       "title": "Testy chí-kvadrát",
       "marker": "[Snímek 12: Testy chí-kvadrát]",
-      "start_character": 12404,
-      "end_character": 12622,
+      "start_character": 12403,
+      "end_character": 12621,
       "word_count": 32,
       "kind": "section"
     },
@@ -155,64 +155,64 @@
       "number": 13,
       "title": "Pozorované a očekávané četnosti",
       "marker": "[Snímek 13: Pozorované a očekávané četnosti]",
-      "start_character": 12622,
-      "end_character": 13733,
+      "start_character": 12621,
+      "end_character": 13732,
       "word_count": 157
     },
     {
       "number": 14,
       "title": "Statistika chí-kvadrát",
       "marker": "[Snímek 14: Statistika chí-kvadrát]",
-      "start_character": 13733,
-      "end_character": 14729,
+      "start_character": 13732,
+      "end_character": 14728,
       "word_count": 131
     },
     {
       "number": 15,
       "title": "Kdy je hodnota chí-kvadrát neobvykle velká?",
       "marker": "[Snímek 15: Kdy je hodnota chí-kvadrát neobvykle velká?]",
-      "start_character": 14729,
-      "end_character": 16139,
+      "start_character": 14728,
+      "end_character": 16138,
       "word_count": 198
     },
     {
       "number": 16,
       "title": "Jeden podíl třemi způsoby: přesně a přibližně",
       "marker": "[Snímek 16: Jeden podíl třemi způsoby: přesně a přibližně]",
-      "start_character": 16139,
-      "end_character": 17998,
+      "start_character": 16138,
+      "end_character": 17997,
       "word_count": 240
     },
     {
       "number": 17,
       "title": "Souvisejí spolu dvě kategoriální proměnné?",
       "marker": "[Snímek 17: Souvisejí spolu dvě kategoriální proměnné?]",
-      "start_character": 17998,
-      "end_character": 19450,
+      "start_character": 17997,
+      "end_character": 19449,
       "word_count": 218
     },
     {
       "number": 18,
       "title": "Kde se tabulka od nezávislosti odchyluje?",
       "marker": "[Snímek 18: Kde se tabulka od nezávislosti odchyluje?]",
-      "start_character": 19450,
-      "end_character": 20829,
+      "start_character": 19449,
+      "end_character": 20828,
       "word_count": 187
     },
     {
       "number": 19,
       "title": "Standardizovaná rezidua popisují vzorec odchylek",
       "marker": "[Snímek 19: Standardizovaná rezidua popisují vzorec odchylek]",
-      "start_character": 20829,
-      "end_character": 22912,
+      "start_character": 20828,
+      "end_character": 22911,
       "word_count": 281
     },
     {
       "number": 20,
       "title": "Předpoklady a velikost souvislosti",
       "marker": "[Snímek 20: Předpoklady a velikost souvislosti]",
-      "start_character": 22912,
-      "end_character": 23059,
+      "start_character": 22911,
+      "end_character": 23058,
       "word_count": 23,
       "kind": "section"
     },
@@ -220,48 +220,48 @@
       "number": 21,
       "title": "Na čem test chí-kvadrát stojí",
       "marker": "[Snímek 21: Na čem test chí-kvadrát stojí]",
-      "start_character": 23059,
-      "end_character": 24566,
+      "start_character": 23058,
+      "end_character": 24565,
       "word_count": 211
     },
     {
       "number": 22,
       "title": "Malé očekávané četnosti: Fisherův exaktní test",
       "marker": "[Snímek 22: Malé očekávané četnosti: Fisherův exaktní test]",
-      "start_character": 24566,
-      "end_character": 26436,
+      "start_character": 24565,
+      "end_character": 26434,
       "word_count": 254
     },
     {
       "number": 23,
       "title": "Jak velká je souvislost? Rozdíl podílů",
       "marker": "[Snímek 23: Jak velká je souvislost? Rozdíl podílů]",
-      "start_character": 26436,
-      "end_character": 27928,
+      "start_character": 26434,
+      "end_character": 27925,
       "word_count": 202
     },
     {
       "number": 24,
       "title": "Poměr rizik a poměr šancí",
       "marker": "[Snímek 24: Poměr rizik a poměr šancí]",
-      "start_character": 27928,
-      "end_character": 29387,
+      "start_character": 27925,
+      "end_character": 29383,
       "word_count": 213
     },
     {
       "number": 25,
       "title": "Koeficient φ a Cramérovo V",
       "marker": "[Snímek 25: Koeficient φ a Cramérovo V]",
-      "start_character": 29387,
-      "end_character": 30461,
+      "start_character": 29383,
+      "end_character": 30456,
       "word_count": 157
     },
     {
       "number": 26,
       "title": "Párová data, volba postupu a sdělení výsledků",
       "marker": "[Snímek 26: Párová data, volba postupu a sdělení výsledků]",
-      "start_character": 30461,
-      "end_character": 30599,
+      "start_character": 30456,
+      "end_character": 30594,
       "word_count": 23,
       "kind": "section"
     },
@@ -269,38 +269,38 @@
       "number": 27,
       "title": "Tíž lidé dvakrát: McNemarův test",
       "marker": "[Snímek 27: Tíž lidé dvakrát: McNemarův test]",
-      "start_character": 30599,
-      "end_character": 32327,
+      "start_character": 30594,
+      "end_character": 32322,
       "word_count": 252
     },
     {
       "number": 28,
       "title": "Znaménkový test: stejná úvaha pro párové rozdíly",
       "marker": "[Snímek 28: Znaménkový test: stejná úvaha pro párové rozdíly]",
-      "start_character": 32327,
-      "end_character": 33578,
+      "start_character": 32322,
+      "end_character": 33573,
       "word_count": 183
     },
     {
       "number": 29,
       "title": "Který postup?",
       "marker": "[Snímek 29: Který postup?]",
-      "start_character": 33578,
-      "end_character": 34617,
+      "start_character": 33573,
+      "end_character": 34611,
       "word_count": 151
     },
     {
       "number": 30,
       "title": "Ukázka sdělení výsledků",
       "marker": "[Snímek 30: Ukázka sdělení výsledků]",
-      "start_character": 34617,
-      "end_character": 35657,
+      "start_character": 34611,
+      "end_character": 35650,
       "word_count": 160
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -317,8 +317,8 @@
     },
     {
       "term": "studie",
-      "spoken": "studyje, studyji a tvary",
-      "origin": "Tvrdé di; návaznost na předchozí scénáře.",
+      "spoken": "studie, studii",
+      "origin": "Běžný pravopis zvolil autor 2026-12-18 po poslechu zkušebních vět; hlas ElevenLabs v4 Adam v něm čte tvrdé di. Zápis s+U+200B+tudyje četl místy anglicky (stadyje) nebo jej dělil.",
       "text_check": "applied"
     },
     {
@@ -353,8 +353,8 @@
     },
     {
       "term": "Wald, Wilson, Newcomb, Fisher, McNemar, Howell, Field, Pearson, Danielsová",
-      "spoken": "Waldův, Wilsonův, Newcombův, Fisherův, McNemarův, Howellovy, Fielda, Pearsonovo, Danielsová a tvary",
-      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle upřesnění R53 z 2026-12-01 (jako Cohen a Howell ve scénáři kapitoly 8 a Pearson a Fisher ve scénáři kapitoly 10); nahrazuje dřívější přepisy Valdův, Vilsonův, Ňúkomův, Fišerův, Meknemarův, Hauel, Fíld a Denjelsová.",
+      "spoken": "Woldův, Wilsonův, Newcombův, Fisherův, McNemarův, Howellovy, Fielda, Pearsonovo, Denjelsová a tvary",
+      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle upřesnění R53 z 2026-12-01 (jako Cohen a Howell ve scénáři kapitoly 8 a Pearson a Fisher ve scénáři kapitoly 10); nahrazuje dřívější přepisy Valdův, Vilsonův, Ňúkomův, Fišerův, Meknemarův, Hauel a Fíld. Jména Wald a Danielsová: Zápis zvolil autor 2026-12-18 po poslechu nahrávky a zkušebních vět (ElevenLabs v4 Adam); v původním pravopisu četl hlas Wald s a a Danielsová počeštěle.",
       "text_check": "applied"
     },
     {
@@ -565,6 +565,8 @@
     "sto​devadesáti",
     "sto​sedmnácti",
     "sto​čtyřiceti",
+    "studie",
+    "studii",
     "stupni",
     "střední",
     "s​chopnosti",
@@ -854,9 +856,7 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
-    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně (pla+U+200B+cebem i ve větě); výslovnost v souvislém textu scénáře ověřena nebyla.",
-    "Časy snímků vzniknou až z časování slov po syntéze."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
   "previous_script": {
     "date": "2026-11-24",
@@ -878,242 +878,392 @@
     "note": "Úplné znění předchozího manifestu včetně slovníku a kontrol tehdejšího scénáře je v historii Gitu."
   },
   "audio": {
-    "status": "recording_of_previous_script",
-    "note": "Nahrávka patří k předchozímu scénáři z 2026-11-24 se slovně ohlašovanými snímky (SHA-256 v script_sha256). Nový scénář podle R97 a aktualizované prezentace jí neodpovídá; nahrávka, její soubor ani údaje v recording nebyly změněny a nová syntéza neproběhla.",
-    "script_sha256": "63345e7677bb6d9244c4c8e0e622c64aa8d3e845dbac579255075cd3bc8b2b60",
-    "matches_current_script": false,
-    "synthesis_settings": {
-      "status": "completed",
-      "service": "Creative Claw",
-      "model": "speech/elevenlabs-v4",
-      "voice": "Adam – Velvety and Conversational",
-      "voice_id": "uYFJyGaibp4N2VwYQshk",
-      "language_code": "cs",
-      "input_audio_format": "mp3_44100_128",
-      "apply_saved_pronunciations": false,
-      "pronunciation_source": "Schválené přepisy jsou součástí scénáře."
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "162f1d2d776753fedea91117b9c8f7e1d2de1a550f5a33eb17716c5a47fe6be9",
+    "synthesis_input_sha256": "9aad6671f9315d1089126568d3bba8e91bfab05c1264348046365bdfd1f1ac48",
+    "raw_slides": "audio/kapitola_09/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 725,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 71.36,
+        "gain_db": 2.8,
+        "credits": 19,
+        "sha256": "6f64aaa166c59a6d05021c8a05d113591d7961bbe01788c460e9f34bb1458d48"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 50.96,
+        "gain_db": 1.8,
+        "credits": 14,
+        "sha256": "8a5c75240864f2f624b779adc263772a8b29bc042897c36c880c9bef30deb947"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 12.32,
+        "gain_db": 2,
+        "credits": 4,
+        "sha256": "93cae405b5415b4dad11917633f712cf920065a8ca5a21b92f3d148d20a8a99d"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 97.68,
+        "gain_db": 2.5,
+        "credits": 24,
+        "sha256": "6ceb3f7c30397673a3903a720138f4057203fd9ed29babb405b7229abd4ccc7b"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 70.56,
+        "gain_db": 2.8,
+        "credits": 18,
+        "sha256": "2b75c4f6456189501fea4406ba5eb80d5a66f3ab53237e2e273c1fbb6d4d1a96"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 11.44,
+        "gain_db": 1.7,
+        "credits": 3,
+        "sha256": "58b14b369a9dae0a6c728bdcf71088122ee387a6826eb0e9a8f30421b57a2687"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 128.72,
+        "gain_db": 2.9,
+        "credits": 33,
+        "sha256": "56af9e4f61014597fcb7fee19dd02b7704a9eb9c527f966edd812f923940d84a"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 168.64,
+        "gain_db": 2.7,
+        "credits": 44,
+        "sha256": "f1e6287fb00f531938c2b71bfc583358d50cb2cb7cdb99ebf4790a94dec67361"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 99.68,
+        "gain_db": 2.3,
+        "credits": 25,
+        "sha256": "b2060741b8b312e313a3e08b72eb45be99c8a042cb3405f5b5df30418a1f4bef"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 151.28,
+        "gain_db": 3.1,
+        "credits": 40,
+        "sha256": "2ba9a0d957f4090e2c9b71a1952313129a4cd26a7695a1b93d7c8b828b6e26d9"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 108.16,
+        "gain_db": 2.7,
+        "credits": 28,
+        "sha256": "3fd45695fd7c7b518c2d156d9e9ebde94d5af12bfade368abdda98a3421acaa6"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 15.84,
+        "gain_db": 2.8,
+        "credits": 5,
+        "sha256": "6eff49601bf08ddf7a0f784593c4f8f4f8bd06575e8176b3f3a9aeb855eb8d6e"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 88.24,
+        "gain_db": 2.3,
+        "credits": 23,
+        "sha256": "686e233f8fda4a4765e2f9719717646df8944c59ae5f84483ecac6327ae909af"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 72.48,
+        "gain_db": 2.6,
+        "credits": 20,
+        "sha256": "8b5f5eeb4e608143bb93466fc13b78302bcf4dd62a73ae61a41b09569862d591"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 106.32,
+        "gain_db": 2.9,
+        "credits": 29,
+        "sha256": "e72478223f45429ff50cd0c21b6f50c92753874a6a41e630d971aa27da882394"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 141.28,
+        "gain_db": 3,
+        "credits": 38,
+        "sha256": "34cd5d2e2ec9b899dda7896e935cc5617263cb7b17e2cdcd754002725b3f77db"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 116.32,
+        "gain_db": 3,
+        "credits": 29,
+        "sha256": "c6ac01178c7cd1e04317672ebe793ac67915eb0dfe17166dc9c191bd05b89e58"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 107.68,
+        "gain_db": 2.1,
+        "credits": 28,
+        "sha256": "28c735a338a41ea4605359f86a8daf80a2684dd676a13e97c3c0bd7795e04c96"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 160.64,
+        "gain_db": 2.4,
+        "credits": 42,
+        "sha256": "d7a1659a1de69dd4482c94d8413e0bdcba49298b734184ebe302c8c7fadfb9f5"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 11.76,
+        "gain_db": 1.5,
+        "credits": 3,
+        "sha256": "4c946f75375c7c50e01168163db2878f1bc541f8e7d7bd24f23ab16bf10225b6"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 115.04,
+        "gain_db": 2.7,
+        "credits": 31,
+        "sha256": "9865ba33383708715f383f6c8d84806fa9fc54278598519a1161a6a50d81fa9a"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 136.56,
+        "gain_db": 2.9,
+        "credits": 38,
+        "sha256": "cbfc6404fae120237436d0f62424987e02a5251c18c8b16bb7a75007b47dead9"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 108.72,
+        "gain_db": 2.6,
+        "credits": 30,
+        "sha256": "9f2da81b4bec5d9ad881ea73915892eb5e59ad715f31d5c22e988183dc804e9e"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 112.32,
+        "gain_db": 2.6,
+        "credits": 30,
+        "sha256": "5304d1f66068d8ff7bd5ce0d8e0f6be75aff4e5dc7373e3919c87f2046995031"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 81.44,
+        "gain_db": 2.1,
+        "credits": 22,
+        "sha256": "92cabd878b187bf5e52248fc96e09dffa8fca2a69a3c3a8cbee8890fd0341467"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 10.64,
+        "gain_db": 1.5,
+        "credits": 3,
+        "sha256": "c626511177a63a755242cc50b178be419296003313b473eae3c8438a5b524f0d"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 132.16,
+        "gain_db": 2.7,
+        "credits": 35,
+        "sha256": "88d1325b8a17d8ae75f67ba3282dcd590ae76a98c7a2ad6aa8ae0295746736ce"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 95.04,
+        "gain_db": 2.3,
+        "credits": 25,
+        "sha256": "fd7246bf0dbda94f510e1c275846f38cff7a48d51ae46689681e0e1290ca763b"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 75.6,
+        "gain_db": 2.2,
+        "credits": 21,
+        "sha256": "1e9109470e097b31a0a9575c65afae5473034b28e92cdf1495f86d6ce8280857"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 80.72,
+        "gain_db": 2.6,
+        "credits": 21,
+        "sha256": "d21d2c76a4af2654faa2643203b2267b8e49326f144a2e23e212b6a1de474fc1"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávka schválena po poslechu („Ano, v pořádku“); předtím byly na připomínku autora znovu nahrány snímky 7, 8, 10, 23, 25 a 30; rozsah poslechu autor neuvedl."
     },
-    "recording": {
-      "path": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_Adam.mp3",
-      "sha256": "50d049174fce435c65b92eb26a85cececbf2bfef3ba04ca42a7d04aae96f3c4e",
-      "duration_seconds": 2583.0661224489795,
-      "sum_parts_seconds": 2583.04,
-      "sample_rate": 44100,
-      "channels": 1,
-      "bitrate": 192000,
-      "parts": [
-        {
-          "slides": [
-            1,
-            8
-          ],
-          "duration_seconds": 567.92,
-          "sha256": "335d38ceaef30bec81629cc2595eef621f731fa4cecc1812ddac7acf23847f7c",
-          "credits": 147,
-          "timing_text_matches_script": true,
-          "timing_word_count": 1114,
-          "timing_within_audio": true
-        },
-        {
-          "slides": [
-            9,
-            16
-          ],
-          "duration_seconds": 736.48,
-          "sha256": "0809239b0b9bd0bc0e2ac718ba34a09ea6d670834ac788dada71a474bec821e0",
-          "credits": 191,
-          "timing_text_matches_script": true,
-          "timing_word_count": 1415,
-          "timing_within_audio": true
-        },
-        {
-          "slides": [
-            17,
-            23
-          ],
-          "duration_seconds": 699.36,
-          "sha256": "4ffa2b0d219064a61f034da24140b94f918115baaa6b7e03a6ec90f0309ec09a",
-          "credits": 181,
-          "timing_text_matches_script": true,
-          "timing_word_count": 1348,
-          "timing_within_audio": true
-        },
-        {
-          "slides": [
-            24,
-            30
-          ],
-          "duration_seconds": 579.28,
-          "sha256": "30542f518bab1be866d01ffdce75ee20f8fedfaa89c1f876f6a9a6cda1d9ce33",
-          "credits": 154,
-          "timing_text_matches_script": true,
-          "timing_word_count": 1182,
-          "timing_within_audio": true
-        }
-      ],
-      "embedded_chapters": 30,
-      "chapter_starts": [
-        {
-          "slide": 1,
-          "title": "Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti",
-          "start_seconds": 0
-        },
-        {
-          "slide": 2,
-          "title": "Obsah přednášky",
-          "start_seconds": 74.64
-        },
-        {
-          "slide": 3,
-          "title": "Od tabulky k otázce o populaci",
-          "start_seconds": 129.12
-        },
-        {
-          "slide": 4,
-          "title": "Kategoriální data shrnujeme četnostmi a podíly",
-          "start_seconds": 143.52
-        },
-        {
-          "slide": 5,
-          "title": "Tři typy otázek o kategoriálních datech",
-          "start_seconds": 240.72
-        },
-        {
-          "slide": 6,
-          "title": "Odhad a porovnání podílů",
-          "start_seconds": 299.52
-        },
-        {
-          "slide": 7,
-          "title": "Známý postup u podílů selhává",
-          "start_seconds": 312.56
-        },
-        {
-          "slide": 8,
-          "title": "Wilsonův interval",
-          "start_seconds": 441.44
-        },
-        {
-          "slide": 9,
-          "title": "Interval a test jednoho podílu",
-          "start_seconds": 567.92
-        },
-        {
-          "slide": 10,
-          "title": "Rozdíl dvou podílů a jeho interval",
-          "start_seconds": 666.9599999999999
-        },
-        {
-          "slide": 11,
-          "title": "Test se společným podílem",
-          "start_seconds": 810.48
-        },
-        {
-          "slide": 12,
-          "title": "Testy chí-kvadrát",
-          "start_seconds": 914.24
-        },
-        {
-          "slide": 13,
-          "title": "Pozorované a očekávané četnosti",
-          "start_seconds": 931.52
-        },
-        {
-          "slide": 14,
-          "title": "Statistika chí-kvadrát",
-          "start_seconds": 1020.64
-        },
-        {
-          "slide": 15,
-          "title": "Kdy je hodnota chí-kvadrát neobvykle velká?",
-          "start_seconds": 1101.1999999999998
-        },
-        {
-          "slide": 16,
-          "title": "Pravý chvost, a přesto nesměrový test",
-          "start_seconds": 1213.76
-        },
-        {
-          "slide": 17,
-          "title": "Souvisejí spolu dvě kategoriální proměnné?",
-          "start_seconds": 1304.4
-        },
-        {
-          "slide": 18,
-          "title": "Kde se tabulka od nezávislosti odchyluje?",
-          "start_seconds": 1422.4
-        },
-        {
-          "slide": 19,
-          "title": "Standardizovaná rezidua popisují vzorec odchylek",
-          "start_seconds": 1533.3600000000001
-        },
-        {
-          "slide": 20,
-          "title": "Předpoklady a velikost souvislosti",
-          "start_seconds": 1633.44
-        },
-        {
-          "slide": 21,
-          "title": "Na čem test chí-kvadrát stojí",
-          "start_seconds": 1646.96
-        },
-        {
-          "slide": 22,
-          "title": "Malé očekávané četnosti: Fisherův exaktní test",
-          "start_seconds": 1753.44
-        },
-        {
-          "slide": 23,
-          "title": "Jak velká je souvislost? Rozdíl podílů",
-          "start_seconds": 1896.96
-        },
-        {
-          "slide": 24,
-          "title": "Poměr rizik a poměr šancí",
-          "start_seconds": 2003.7600000000002
-        },
-        {
-          "slide": 25,
-          "title": "Koeficient φ a Cramérovo V",
-          "start_seconds": 2118.96
-        },
-        {
-          "slide": 26,
-          "title": "Párová data, volba postupu a sdělení výsledků",
-          "start_seconds": 2208.2400000000002
-        },
-        {
-          "slide": 27,
-          "title": "Tíž lidé dvakrát: McNemarův test",
-          "start_seconds": 2220.8
-        },
-        {
-          "slide": 28,
-          "title": "Znaménkový test: stejná úvaha pro párové rozdíly",
-          "start_seconds": 2340.8
-        },
-        {
-          "slide": 29,
-          "title": "Který postup?",
-          "start_seconds": 2428.96
-        },
-        {
-          "slide": 30,
-          "title": "Ukázka sdělení výsledků",
-          "start_seconds": 2503.2000000000003
-        }
-      ],
-      "mean_volume": "-26.9 dB",
-      "peak_volume": "-4.7 dB",
-      "pauses_at_least_3_seconds": [],
-      "decode_errors": false,
-      "listening_performed": false,
-      "independent_transcription_performed": false,
-      "assembly": "Dekódované úseky spojeny v pořadí bez prolínání, poté zakódovány do finálního MP3.",
-      "timing_source": "Značky snímků z časování slov služby a naměřených délek úseků.",
-      "total_credits": 673
-    }
+    "path": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_Adam_96k.mp3",
+    "sha256": "13bff6ea5ac56ff875ba86d5a7408b2dfc0cb32eea2b7b161a89e81dd1f5d0a1",
+    "duration_seconds": 2756.99,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 72.01
+      },
+      {
+        "slide": 3,
+        "title": "Od tabulky k otázce o populaci",
+        "start_seconds": 123.57
+      },
+      {
+        "slide": 4,
+        "title": "Kategoriální data shrnujeme četnostmi a podíly",
+        "start_seconds": 136.47
+      },
+      {
+        "slide": 5,
+        "title": "Tři typy otázek o kategoriálních datech",
+        "start_seconds": 234.71
+      },
+      {
+        "slide": 6,
+        "title": "Odhad a porovnání podílů",
+        "start_seconds": 305.84
+      },
+      {
+        "slide": 7,
+        "title": "Známý postup u podílů selhává",
+        "start_seconds": 317.95
+      },
+      {
+        "slide": 8,
+        "title": "Wilsonův interval",
+        "start_seconds": 447.3
+      },
+      {
+        "slide": 9,
+        "title": "Interval a test jednoho podílu",
+        "start_seconds": 616.55
+      },
+      {
+        "slide": 10,
+        "title": "Rozdíl dvou podílů a jeho interval",
+        "start_seconds": 716.84
+      },
+      {
+        "slide": 11,
+        "title": "Test se společným podílem",
+        "start_seconds": 868.73
+      },
+      {
+        "slide": 12,
+        "title": "Testy chí-kvadrát",
+        "start_seconds": 977.45
+      },
+      {
+        "slide": 13,
+        "title": "Pozorované a očekávané četnosti",
+        "start_seconds": 993.85
+      },
+      {
+        "slide": 14,
+        "title": "Statistika chí-kvadrát",
+        "start_seconds": 1082.66
+      },
+      {
+        "slide": 15,
+        "title": "Kdy je hodnota chí-kvadrát neobvykle velká?",
+        "start_seconds": 1155.77
+      },
+      {
+        "slide": 16,
+        "title": "Jeden podíl třemi způsoby: přesně a přibližně",
+        "start_seconds": 1262.65
+      },
+      {
+        "slide": 17,
+        "title": "Souvisejí spolu dvě kategoriální proměnné?",
+        "start_seconds": 1404.52
+      },
+      {
+        "slide": 18,
+        "title": "Kde se tabulka od nezávislosti odchyluje?",
+        "start_seconds": 1521.32
+      },
+      {
+        "slide": 19,
+        "title": "Standardizovaná rezidua popisují vzorec odchylek",
+        "start_seconds": 1629.56
+      },
+      {
+        "slide": 20,
+        "title": "Předpoklady a velikost souvislosti",
+        "start_seconds": 1790.8
+      },
+      {
+        "slide": 21,
+        "title": "Na čem test chí-kvadrát stojí",
+        "start_seconds": 1803.15
+      },
+      {
+        "slide": 22,
+        "title": "Malé očekávané četnosti: Fisherův exaktní test",
+        "start_seconds": 1918.73
+      },
+      {
+        "slide": 23,
+        "title": "Jak velká je souvislost? Rozdíl podílů",
+        "start_seconds": 2055.89
+      },
+      {
+        "slide": 24,
+        "title": "Poměr rizik a poměr šancí",
+        "start_seconds": 2165.19
+      },
+      {
+        "slide": 25,
+        "title": "Koeficient φ a Cramérovo V",
+        "start_seconds": 2278.1
+      },
+      {
+        "slide": 26,
+        "title": "Párová data, volba postupu a sdělení výsledků",
+        "start_seconds": 2360.03
+      },
+      {
+        "slide": 27,
+        "title": "Tíž lidé dvakrát: McNemarův test",
+        "start_seconds": 2371.26
+      },
+      {
+        "slide": 28,
+        "title": "Znaménkový test: stejná úvaha pro párové rozdíly",
+        "start_seconds": 2503.98
+      },
+      {
+        "slide": 29,
+        "title": "Který postup?",
+        "start_seconds": 2599.64
+      },
+      {
+        "slide": 30,
+        "title": "Ukázka sdělení výsledků",
+        "start_seconds": 2675.78
+      }
+    ]
   },
   "alternate_audio": {
     "status": "recording_of_previous_script",
@@ -1440,8 +1590,432 @@
           "slides": [
             24
           ]
+        },
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 7,
+          "slides": [
+            11,
+            22,
+            23,
+            24,
+            25,
+            29,
+            30
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        },
+        {
+          "from": "s+U+200B+tudyj",
+          "to": "studi",
+          "count": 7,
+          "slides": [
+            11,
+            22,
+            23,
+            24,
+            25,
+            29,
+            30
+          ],
+          "basis": "Poslech kapitoly 6 a zkušebních vět autorem"
+        },
+        {
+          "from": "Wald",
+          "to": "Wold",
+          "count": 6,
+          "slides": [
+            7,
+            8,
+            10
+          ],
+          "basis": "Poslech nahrávky a zkušebních vět autorem"
+        },
+        {
+          "from": "Daniels",
+          "to": "Denjels",
+          "count": 3,
+          "slides": [
+            23,
+            25,
+            30
+          ],
+          "basis": "Poslech nahrávky a zkušebních vět autorem"
         }
       ]
     }
+  },
+  "previous_audio": {
+    "status": "recording_of_previous_script",
+    "note": "Nahrávka patří k předchozímu scénáři z 2026-11-24 se slovně ohlašovanými snímky (SHA-256 v script_sha256). Nový scénář podle R97 a aktualizované prezentace jí neodpovídá; nahrávka, její soubor ani údaje v recording nebyly změněny a nová syntéza neproběhla.",
+    "script_sha256": "63345e7677bb6d9244c4c8e0e622c64aa8d3e845dbac579255075cd3bc8b2b60",
+    "matches_current_script": false,
+    "synthesis_settings": {
+      "status": "completed",
+      "service": "Creative Claw",
+      "model": "speech/elevenlabs-v4",
+      "voice": "Adam – Velvety and Conversational",
+      "voice_id": "uYFJyGaibp4N2VwYQshk",
+      "language_code": "cs",
+      "input_audio_format": "mp3_44100_128",
+      "apply_saved_pronunciations": false,
+      "pronunciation_source": "Schválené přepisy jsou součástí scénáře."
+    },
+    "recording": {
+      "path": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_Adam.mp3",
+      "sha256": "50d049174fce435c65b92eb26a85cececbf2bfef3ba04ca42a7d04aae96f3c4e",
+      "duration_seconds": 2583.0661224489795,
+      "sum_parts_seconds": 2583.04,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bitrate": 192000,
+      "parts": [
+        {
+          "slides": [
+            1,
+            8
+          ],
+          "duration_seconds": 567.92,
+          "sha256": "335d38ceaef30bec81629cc2595eef621f731fa4cecc1812ddac7acf23847f7c",
+          "credits": 147,
+          "timing_text_matches_script": true,
+          "timing_word_count": 1114,
+          "timing_within_audio": true
+        },
+        {
+          "slides": [
+            9,
+            16
+          ],
+          "duration_seconds": 736.48,
+          "sha256": "0809239b0b9bd0bc0e2ac718ba34a09ea6d670834ac788dada71a474bec821e0",
+          "credits": 191,
+          "timing_text_matches_script": true,
+          "timing_word_count": 1415,
+          "timing_within_audio": true
+        },
+        {
+          "slides": [
+            17,
+            23
+          ],
+          "duration_seconds": 699.36,
+          "sha256": "4ffa2b0d219064a61f034da24140b94f918115baaa6b7e03a6ec90f0309ec09a",
+          "credits": 181,
+          "timing_text_matches_script": true,
+          "timing_word_count": 1348,
+          "timing_within_audio": true
+        },
+        {
+          "slides": [
+            24,
+            30
+          ],
+          "duration_seconds": 579.28,
+          "sha256": "30542f518bab1be866d01ffdce75ee20f8fedfaa89c1f876f6a9a6cda1d9ce33",
+          "credits": 154,
+          "timing_text_matches_script": true,
+          "timing_word_count": 1182,
+          "timing_within_audio": true
+        }
+      ],
+      "embedded_chapters": 30,
+      "chapter_starts": [
+        {
+          "slide": 1,
+          "title": "Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti",
+          "start_seconds": 0
+        },
+        {
+          "slide": 2,
+          "title": "Obsah přednášky",
+          "start_seconds": 74.64
+        },
+        {
+          "slide": 3,
+          "title": "Od tabulky k otázce o populaci",
+          "start_seconds": 129.12
+        },
+        {
+          "slide": 4,
+          "title": "Kategoriální data shrnujeme četnostmi a podíly",
+          "start_seconds": 143.52
+        },
+        {
+          "slide": 5,
+          "title": "Tři typy otázek o kategoriálních datech",
+          "start_seconds": 240.72
+        },
+        {
+          "slide": 6,
+          "title": "Odhad a porovnání podílů",
+          "start_seconds": 299.52
+        },
+        {
+          "slide": 7,
+          "title": "Známý postup u podílů selhává",
+          "start_seconds": 312.56
+        },
+        {
+          "slide": 8,
+          "title": "Wilsonův interval",
+          "start_seconds": 441.44
+        },
+        {
+          "slide": 9,
+          "title": "Interval a test jednoho podílu",
+          "start_seconds": 567.92
+        },
+        {
+          "slide": 10,
+          "title": "Rozdíl dvou podílů a jeho interval",
+          "start_seconds": 666.9599999999999
+        },
+        {
+          "slide": 11,
+          "title": "Test se společným podílem",
+          "start_seconds": 810.48
+        },
+        {
+          "slide": 12,
+          "title": "Testy chí-kvadrát",
+          "start_seconds": 914.24
+        },
+        {
+          "slide": 13,
+          "title": "Pozorované a očekávané četnosti",
+          "start_seconds": 931.52
+        },
+        {
+          "slide": 14,
+          "title": "Statistika chí-kvadrát",
+          "start_seconds": 1020.64
+        },
+        {
+          "slide": 15,
+          "title": "Kdy je hodnota chí-kvadrát neobvykle velká?",
+          "start_seconds": 1101.1999999999998
+        },
+        {
+          "slide": 16,
+          "title": "Pravý chvost, a přesto nesměrový test",
+          "start_seconds": 1213.76
+        },
+        {
+          "slide": 17,
+          "title": "Souvisejí spolu dvě kategoriální proměnné?",
+          "start_seconds": 1304.4
+        },
+        {
+          "slide": 18,
+          "title": "Kde se tabulka od nezávislosti odchyluje?",
+          "start_seconds": 1422.4
+        },
+        {
+          "slide": 19,
+          "title": "Standardizovaná rezidua popisují vzorec odchylek",
+          "start_seconds": 1533.3600000000001
+        },
+        {
+          "slide": 20,
+          "title": "Předpoklady a velikost souvislosti",
+          "start_seconds": 1633.44
+        },
+        {
+          "slide": 21,
+          "title": "Na čem test chí-kvadrát stojí",
+          "start_seconds": 1646.96
+        },
+        {
+          "slide": 22,
+          "title": "Malé očekávané četnosti: Fisherův exaktní test",
+          "start_seconds": 1753.44
+        },
+        {
+          "slide": 23,
+          "title": "Jak velká je souvislost? Rozdíl podílů",
+          "start_seconds": 1896.96
+        },
+        {
+          "slide": 24,
+          "title": "Poměr rizik a poměr šancí",
+          "start_seconds": 2003.7600000000002
+        },
+        {
+          "slide": 25,
+          "title": "Koeficient φ a Cramérovo V",
+          "start_seconds": 2118.96
+        },
+        {
+          "slide": 26,
+          "title": "Párová data, volba postupu a sdělení výsledků",
+          "start_seconds": 2208.2400000000002
+        },
+        {
+          "slide": 27,
+          "title": "Tíž lidé dvakrát: McNemarův test",
+          "start_seconds": 2220.8
+        },
+        {
+          "slide": 28,
+          "title": "Znaménkový test: stejná úvaha pro párové rozdíly",
+          "start_seconds": 2340.8
+        },
+        {
+          "slide": 29,
+          "title": "Který postup?",
+          "start_seconds": 2428.96
+        },
+        {
+          "slide": 30,
+          "title": "Ukázka sdělení výsledků",
+          "start_seconds": 2503.2000000000003
+        }
+      ],
+      "mean_volume": "-26.9 dB",
+      "peak_volume": "-4.7 dB",
+      "pauses_at_least_3_seconds": [],
+      "decode_errors": false,
+      "listening_performed": false,
+      "independent_transcription_performed": false,
+      "assembly": "Dekódované úseky spojeny v pořadí bez prolínání, poté zakódovány do finálního MP3.",
+      "timing_source": "Značky snímků z časování slov služby a naměřených délek úseků.",
+      "total_credits": 673
+    }
+  },
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_09_podily_a_kategorialni_data_Adam_96k.mp3",
+    "path": "presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_Adam_96k.mp3",
+    "sha256": "13bff6ea5ac56ff875ba86d5a7408b2dfc0cb32eea2b7b161a89e81dd1f5d0a1",
+    "bytes": 33089403,
+    "bitrate": 96016,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2756.99,
+    "embedded_chapters": 30,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 72.01
+      },
+      {
+        "slide": 3,
+        "start_seconds": 123.57
+      },
+      {
+        "slide": 4,
+        "start_seconds": 136.47
+      },
+      {
+        "slide": 5,
+        "start_seconds": 234.71
+      },
+      {
+        "slide": 6,
+        "start_seconds": 305.84
+      },
+      {
+        "slide": 7,
+        "start_seconds": 317.95
+      },
+      {
+        "slide": 8,
+        "start_seconds": 447.3
+      },
+      {
+        "slide": 9,
+        "start_seconds": 616.55
+      },
+      {
+        "slide": 10,
+        "start_seconds": 716.84
+      },
+      {
+        "slide": 11,
+        "start_seconds": 868.73
+      },
+      {
+        "slide": 12,
+        "start_seconds": 977.45
+      },
+      {
+        "slide": 13,
+        "start_seconds": 993.85
+      },
+      {
+        "slide": 14,
+        "start_seconds": 1082.66
+      },
+      {
+        "slide": 15,
+        "start_seconds": 1155.77
+      },
+      {
+        "slide": 16,
+        "start_seconds": 1262.65
+      },
+      {
+        "slide": 17,
+        "start_seconds": 1404.52
+      },
+      {
+        "slide": 18,
+        "start_seconds": 1521.32
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1629.56
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1790.8
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1803.15
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1918.73
+      },
+      {
+        "slide": 23,
+        "start_seconds": 2055.89
+      },
+      {
+        "slide": 24,
+        "start_seconds": 2165.19
+      },
+      {
+        "slide": 25,
+        "start_seconds": 2278.1
+      },
+      {
+        "slide": 26,
+        "start_seconds": 2360.03
+      },
+      {
+        "slide": 27,
+        "start_seconds": 2371.26
+      },
+      {
+        "slide": 28,
+        "start_seconds": 2503.98
+      },
+      {
+        "slide": 29,
+        "start_seconds": 2599.64
+      },
+      {
+        "slide": 30,
+        "start_seconds": 2675.78
+      }
+    ],
+    "date": "2026-12-18"
   }
 }

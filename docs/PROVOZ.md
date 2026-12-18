@@ -129,7 +129,8 @@ k vizualizacím a aplikacím](provoz/vizualizace-a-aplikace.md#statisticke-aplik
 Stránky `quarto/prezentace_NN.qmd` generuje `node scripts/prezentace-prehravac.cjs`
 z obrázků snímků (`scripts/prezentace-snimky.ps1`, PowerPoint), podrobných poznámek
 v DOCX (pandoc) a manifestu nahrávky; přehrávač je `assets/prezentace/prehravac.js`
-a kontroluje ho `node scripts/check-prehravac.cjs`. Převod webové verze MP3 (ffmpeg),
+a kontroluje ho `node scripts/check-prehravac.cjs`. Nahrávky po snímcích kontroluje a slučuje
+`scripts/prezentace-audio-snimky.cjs`. Převod webové verze MP3 (ffmpeg),
 nahrání do vydání `prezentace-audio` a pořadí kroků popisuje [návod k prezentacím
 s výkladem](provoz/prezentace-s-vykladem.md).
 

@@ -631,6 +631,8 @@ U+200B a výrazy určené k anglické výslovnosti si zachovaly původní
 pravopis. Rozsah, umístění znaku a příklady udržuje
 [slovník výslovnosti](../TEXT2SPEECH.md#slovník-výslovnosti).
 
+Pro jména Cohen, Wald a Daniels je 2026-12-18 nahradil [přepis zvolený po poslechu](#r53-upresneni-2026-12-18-jmena).
+
 <a id="r53-doplneni-2026-12-01-bez-spojovniku"></a>
 
 ### Upřesnění 2026-12-01 — Nulové mezery ve výslovnostních přepisech
@@ -690,6 +692,89 @@ upravované scénáře. Stávající nahrávky přednášek se nemění.
 mu byl navržen k poslechu. Po dvou krátkých zkušebních nahrávkách uvedl: „Ano,
 teď je vše správně“. Schválení se týká samostatně čtených slov, „pla​cebem“ i jedné věty.
 Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
+<a id="r53-upresneni-2026-12-18-studie"></a>
+
+### Upřesnění 2026-12-18 — Zápis slova „studie“
+
+Ve scénářích se „studie“ zapisuje s nulovou mezerou za „s“: `s​tudyje`, `s​tudyji`,
+`s​tudyjní`, `s​tudyju`. Nahrazuje zápis `studyje`, který v seznamu výslovnosti zněl
+samostatně správně, ale v nahrávkách kapitol 1–3 jej hlas (ElevenLabs v4 Adam) četl
+ve větě anglicky, „stadyje“. Slova podobná angličtině se proto zkoušejí v celých větách.
+
+**Rozsah:** scénáře kapitol 1, 2 a 5–9 (71 výskytů), seznam výslovnosti a další nové nebo
+upravované scénáře. Scénář a nahrávka kapitoly 10 se nemění.
+
+**Doklad:** autor po poslechu uvedl: „největší problém je ve slově studyje kterou hlas čte
+anglicky "stadyje"“, navrhl „mezi "s" a "tudyje" nulovou mezeru“ a vyžádal si seznam podobných
+slov. Po poslechu zkušební nahrávky celých vět označil nový zápis za správný („Všude správně“).
+Pro další nahrávky jej téhož dne nahradil [běžný pravopis](#r53-upresneni-2026-12-18-studie-pravopis).
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
+<a id="r53-upresneni-2026-12-18-studie-pravopis"></a>
+
+### Upřesnění 2026-12-18 — „Studie“ běžným pravopisem
+
+Slovo „studie“ se ve scénářích zapisuje běžným pravopisem: `studie`, `studii`, `studií`,
+`studiích`. Nahrazuje [zápis `s​tudyje`](#r53-upresneni-2026-12-18-studie), který hlas
+(ElevenLabs v4 Adam) v nahrávce kapitoly 6 dvakrát četl „stadyji“ a jednou rozdělil na „study“ a „je“.
+Jde o výjimku z přepisu tvrdého „di“ na „dy“.
+
+**Rozsah:** scénáře kapitol 7–9, snímky 1, 12 a 16 kapitoly 6 a další nové nebo znovu nahrávané
+snímky. Ostatní nahrané snímky kapitol 1, 2, 5 a 6 si ponechávají zápis, podle kterého vznikly.
+
+**Doklad:** autor po poslechu kapitoly 6 uvedl, že „studyji je vyslovováno jako "stadyji"“ a že
+se v čase 0:56 přečte „study (pauza) je přebíráme“, a navrhl vyzkoušet jiný zápis. Ze dvou
+nahraných zápisů 21 vět (`stu​dyje` a `studie`) zvolil „studie“.
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
+<a id="r53-upresneni-2026-12-18-jmena"></a>
+
+### Upřesnění 2026-12-18 — Cohen, Wald, Daniels a trénink po poslechu
+
+Ve scénářích se zapisuje `Kouenovo`, `Woldův`, `Denjelsová` a v tvarech s koncovkou `tréningu`,
+`tréningem`. Jména Cohen, Wald a Daniels jsou tím další výjimkou z [původního pravopisu
+anglických jmen](#r53-doplneni-2026-12-01), „trénink“ z přepisu tvrdého „ni“ na „ny“.
+
+**Rozsah:** scénáře kapitol 8 a 9 (snímky 8/1, 8/2, 8/9, 8/23, 8/27, 8/31, 9/7, 9/8, 9/10, 9/23,
+9/25 a 9/30) a další nové nebo znovu nahrávané snímky. V kapitolách 1–7 tato slova nejsou. Scénář
+kapitoly 10 má dosud dřívější zápisy, podle kterých vznikla jeho nahrávka.
+
+**Doklad:** autor po poslechu kapitol 7–9 uvedl, že „Cohenovo“ hlas čte „se znělým h“, „tréninkem“
+s „k“, „Waldův“ s „a“ a „Danielsová“ počeštěle, a navrhl výslovnost „Kouenovo“, „tréningem“,
+„Woldův“ a „Denyjelsová“. Ze zkušební nahrávky 22 vět s jedenácti zápisy potom vybral
+„Kouenovo, tréningem, Woldův, Denjelsová“.
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
+<a id="r53-upresneni-2026-12-18-snimky"></a>
+
+### Upřesnění 2026-12-18 — Nahrávky po snímcích
+
+Každý snímek se syntetizuje jako samostatná nahrávka. Surové soubory zůstávají
+v původním datovém toku v místní složce `audio/kapitola_NN/slide_NN.mp3`, kterou Git
+ignoruje. Pro posluchače se sloučí do jednoho MP3 v 96 kb/s. Opravuje se jen snímek
+s chybou. Nahrazuje pravidlo, podle něhož se text dělil jen podle limitů služby
+a nahrávky snímků byly pracovní mezikroky; sloučený originál v plném datovém toku
+už nevzniká.
+
+**Rozsah:** nové nahrávky kapitol 1–9 a další nahrávky. Vznikají po trojicích
+kapitol (1–3, 4–6, 7–9), další trojice vždy po poslechu předchozí. Schválena je jedna
+placená syntéza každého snímku; opakovaná jen po dotazu s cenou. Stávající nahrávky
+se nemění.
+
+**Důvod:** chybu ve výslovnosti lze spojit s konkrétním snímkem i souborem a oprava
+stojí jen zlomek ceny přednášky. Poslech po trojicích zachytí společné chyby dřív, než
+se zaplatí všechny kapitoly.
+
+**Doklad:** autor 2026-12-18 navrhl složku `audio` mimo Git se složkami kapitol
+a soubory `slide_01.mp3`, `slide_02.mp3` atd.: „Myslím, že tak to bude nejlepší, protože
+když najdu chybu ve výslovnosti, můžu se vždy zaměřit na konkrétní snímek, resp. na
+konkrétní audio soubor k příslušnému snímku. Nakonec bych samozřejmě pro každou
+prezentaci audio soubory sloučil a převedl je na domluvený nižší bitrate.“ K návrhu
+začít jednou kapitolou uvedl: „Udělal bych kompromis a postupoval vždy po trojici
+kapitol“. Upravený plán s odhadem kreditů schválil téhož dne. Nahrávky všech tří trojic
+(kapitoly 1–9) schválil po poslechu a opravách rovněž 2026-12-18. Aktuální pravidlo udržuje
+[TEXT2SPEECH.md](../TEXT2SPEECH.md#nahravky-po-snimcich).
 
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
@@ -1073,6 +1158,10 @@ bez zbytečných pauz.
 **Omezení:** posluchač stažené MP3 v přehrávači bez kapitol neuslyší,
 kdy přejít na další snímek. Skript webové verze se pro nahrávky bez
 oznámení upraví až u první z nich.
+
+*Doplnění evidence 2026-12-18:* místo úpravy vznikl pro tyto nahrávky
+samostatný skript a začátky snímků se určují z délek jednotlivých nahrávek
+podle [upřesnění R53](#r53-upresneni-2026-12-18-snimky).
 
 **Doklad:**
 

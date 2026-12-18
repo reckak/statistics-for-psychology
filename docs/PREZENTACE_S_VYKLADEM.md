@@ -95,16 +95,16 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 
 - **Originál zůstává.** Původní MP3 ze syntézy se nemění.
 - **Webová verze** je převod originálu do mono s datovým tokem podle volby
-  autora. Ukládá se vedle originálu jako
+  autora (dohodnuto 96 kb/s). Ukládá se do složky prezentace jako
   `<základ>_<hlas>_<tok>k.mp3`; časy snímků zapisuje skript do manifestu
   (`web_audio`).
-- **Nahrávky bez oznámení snímků:** scénáře podle
+- **Nahrávky po snímcích:** scénáře podle
   [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
-  čísla snímků nevyslovují ([značky snímků](TEXT2SPEECH.md#znacky-snimku)).
-  Webová verze takové nahrávky je jen převod bez střihu a časy snímků
-  přebírá z manifestu nahrávky. Skript `scripts/prezentace-web-audio.cjs`
-  zatím počítá jen se staršími nahrávkami s oznámeními; upraví se při
-  převodu první nahrávky bez nich.
+  čísla snímků nevyslovují a každý snímek se syntetizuje zvlášť
+  ([pravidlo](TEXT2SPEECH.md#nahravky-po-snimcich)). Originálem jsou surové
+  snímky v místní složce `audio/kapitola_NN/`. Webovou verzi z nich bez střihu
+  řeči sestaví `scripts/prezentace-audio-snimky.cjs` a zapíše časy snímků
+  do manifestu. Sloučená nahrávka v plném datovém toku nevzniká.
 - **Starší nahrávky s oznámeními** (kapitoly 4–10 do 2026-12-17): na webu
   se snímky přepínají samy, proto se z webové verze vystřihnou oznámení
   snímků („Snímek dvacet tři.“) a na prvním snímku i věty, které vysvětlují

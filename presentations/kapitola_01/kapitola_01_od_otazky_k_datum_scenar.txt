@@ -1,7 +1,7 @@
 [Snímek 1: Od psychologické otázky k datům]
 Vítejte u výkladu k první kapitole. Nahrávku si pouštějte spolu se snímky prezentace. Kdykoli ji můžete pozastavit a prohlédnout si s​chéma nebo tabulku vlastním tempem.
 
-Dnes se budeme zabývat tím, co si potřebujeme ujasnit dřív, než začneme cokoli počítat. Psychologické otázky bývají obecné, například zda spánek souvisí s pamětí. Abychom na ně mohli odpovědět pomocí dat, musíme určit, koho budeme sledovat, co přesně zaznamenáme a které závěry budou získaná data podporovat. Jako průběžný příklad nám poslouží modelová studyje spánku a vybavování slov. Její čísla jen ilustrují postupy. Nedokládají skutečný vztah mezi spánkem a pamětí.
+Dnes se budeme zabývat tím, co si potřebujeme ujasnit dřív, než začneme cokoli počítat. Psychologické otázky bývají obecné, například zda spánek souvisí s pamětí. Abychom na ně mohli odpovědět pomocí dat, musíme určit, koho budeme sledovat, co přesně zaznamenáme a které závěry budou získaná data podporovat. Jako průběžný příklad nám poslouží modelová s​tudyje spánku a vybavování slov. Její čísla jen ilustrují postupy. Nedokládají skutečný vztah mezi spánkem a pamětí.
 
 [Snímek 2: Obsah přednášky]
 Čeká nás sedm výkladových částí a na konci samostatné procvičování. Od výzkumné otázky se dostaneme k tomu, koho budeme sledovat a jaké závěry budeme moci vyvodit. Potom si ukážeme, jak měřit psychologické vlastnosti, jak posoudit kvalitu měření a jak údaje uspořádat do datové matice.
@@ -12,9 +12,9 @@ Začneme tím, jak z běžné zkušenosti vznikne otázka, kterou lze zkoumat po
 [Snímek 4: Psychologická otázka a statistika]
 Na snímku je výrok, který zná mnoho studentů: po krátkém spánku si nic nepamatuji. Taková zkušenost je dobrým podnětem k výzkumné otázce. Sama ale neukazuje, jak pravidelný je vztah mezi spánkem a učením. Snadno si vybavíme případy, které odpovídají našemu očekávání, a opomeneme ty, které mu odporují. A před zkouškou se obvykle mění více věcí najednou. Méně spíme, ale také se učíme více látky a prožíváme větší úzkost.
 
-Výrok proto potřebujeme zpřesnit. Kolik hodin je krátký spánek? Kterou stránku paměti máme na mysli a jak ji posoudíme? V naší modelové studyji se ptáme, zda studentem uvedená doba spánku předchozí noci souvisí s počtem slov, která si vybaví ze seznamu dvanácti slov. Takové zpřesnění nemusí zachytit všechno důležité a případný vztah nemusí být příčinný.
+Výrok proto potřebujeme zpřesnit. Kolik hodin je krátký spánek? Kterou stránku paměti máme na mysli a jak ji posoudíme? V naší modelové s​tudyji se ptáme, zda studentem uvedená doba spánku předchozí noci souvisí s počtem slov, která si vybaví ze seznamu dvanácti slov. Takové zpřesnění nemusí zachytit všechno důležité a případný vztah nemusí být příčinný.
 
-Statystyka zahrnuje postupy, které pomáhají plánovat sběr dat, data popisovat a vyvozovat z nich závěry s přihlédnutím k nejistotě. Statystycké uvažování tedy potřebujeme už při rozhodování, jaká data mohou na otázku odpovědět. Kdyby část lidí uvedla dobu spánku a část dobu strávenou v posteli, ani správný výpočet by nezachránil údaje, které neznamenají totéž. A nejistotu zcela neodstraní ani dobře provedená studyje.
+Statystyka zahrnuje postupy, které pomáhají plánovat sběr dat, data popisovat a vyvozovat z nich závěry s přihlédnutím k nejistotě. Statystycké uvažování tedy potřebujeme už při rozhodování, jaká data mohou na otázku odpovědět. Kdyby část lidí uvedla dobu spánku a část dobu strávenou v posteli, ani správný výpočet by nezachránil údaje, které neznamenají totéž. A nejistotu zcela neodstraní ani dobře provedená s​tudyje.
 
 [Snímek 5: Případ, proměnná a hodnota]
 Podívejme se na záznam o jednom účastníkovi. Student s označením pé​nula​jedna uvedl šest hodin spánku, správně vybavil pět slov a přišel dopoledne.
@@ -38,14 +38,14 @@ Populaci od výběru neodlišuje velikost, ale otázka. Máme-li údaje od všec
 [Snímek 8: Popis, zobecnění a příčina]
 Tabulka ukazuje tři výroky, které vypadají podobně, ale kladou různé nároky na důkazy. Předpokládejme, že v našem souboru delší spánek souvisí s lepším výkonem.
 
-První výrok jen popisuje získaná data a patří do popisné statystyky. Může platit pro zkoumané účastníky, aniž by platil jinde. Druhý výrok očekává podobný vztah u všech studentů fakulty. To je úkol inferenční statystyky. Zobecnění vyžaduje zdůvodnit, jak data vznikla, a uvést nejistotu. Třetí výrok tvrdí, že prodloužení spánku výkon zlepší. Jde o kauzální závěr o účinku intervence. Pozorovaná souvislost jej nezaručuje, protože se spánkem i výkonem může souviset například studyjní zátěž.
+První výrok jen popisuje získaná data a patří do popisné statystyky. Může platit pro zkoumané účastníky, aniž by platil jinde. Druhý výrok očekává podobný vztah u všech studentů fakulty. To je úkol inferenční statystyky. Zobecnění vyžaduje zdůvodnit, jak data vznikla, a uvést nejistotu. Třetí výrok tvrdí, že prodloužení spánku výkon zlepší. Jde o kauzální závěr o účinku intervence. Pozorovaná souvislost jej nezaručuje, protože se spánkem i výkonem může souviset například s​tudyjní zátěž.
 
 Ani přesný popis, ani dobře získaný výběr tedy samy neprokazují příčinu. Podrobnější výpočet nedodá oporu, která chybí ve způsobu, jakým data vznikla.
 
 [Snímek 9: Jak získáme účastníky]
 Způsob získání účastníků rozhoduje o tom, na koho lze závěr vztáhnout. Pravděpodobnostní výběr, běžně nazývaný také náhodný výběr, používá náhodný mechanyzmus. Každý případ v populaci má známou a nenulovou pravděpodobnost, že bude vybrán. Nejjednodušší podobou je prostý náhodný výběr. Ze seznamu tisíce studentů vylosujeme sto tak, aby každá možná skupina sta studentů měla stejnou šanci. Každý student má pak desetiprocentní pravděpodobnost vybrání. Náhodný tu neznamená nahodilý ve smyslu oslovili jsme, koho jsme potkali. Ani řádné losování ale neřeší všechno, protože vylosovaní mohou účast odmítnout.
 
-Příležitostný výběr získává lidi podle dostupnosti, například ve vlastním semináři. Když se přihlásí jen dobrovolníci, složení dále ovlivní ochota zúčastnit se. Takové výběry jsou v psychologii běžné. Přenos závěrů na další lidi však musíme zdůvodnit zvlášť. Mnoho psychologických studyí zkoumá hlavně lidi ze západních, vzdělaných a bohatých společností a jejich výsledky nemusí platit jinde.
+Příležitostný výběr získává lidi podle dostupnosti, například ve vlastním semináři. Když se přihlásí jen dobrovolníci, složení dále ovlivní ochota zúčastnit se. Takové výběry jsou v psychologii běžné. Přenos závěrů na další lidi však musíme zdůvodnit zvlášť. Mnoho psychologických s​tudyjí zkoumá hlavně lidi ze západních, vzdělaných a bohatých společností a jejich výsledky nemusí platit jinde.
 
 Pravděpodobnostní výběr není totéž co reprezentatyvnost, tedy to, nakolik výběr vystihuje populaci v ohledech důležitých pro závěr. Větší počet účastníků nevhodný nábor neopraví.
 
@@ -53,16 +53,16 @@ Pravděpodobnostní výběr není totéž co reprezentatyvnost, tedy to, nakolik
 Třetí část odpovídá na otázku, kdy smíme souvislost dvou proměnných vykládat jako příčinný vztah a co k tomu přidává experiment s náhodným přiřazením.
 
 [Snímek 11: Souvislost a příčina]
-Souvislost dvou proměnných znamená, že znalost jedné hodnoty dává určitou informaci o druhé. Kauzální závěr jde dál. Tvrdí, že změna určité podmínky vyvolá změnu výsledku. V naší studyji ale spánek jen zaznamenáváme, záměrně jej neměníme. I kdyby studenti s kratším spánkem vybavili méně slov, ještě nevíme, co by způsobilo záměrné prodloužení spánku.
+Souvislost dvou proměnných znamená, že znalost jedné hodnoty dává určitou informaci o druhé. Kauzální závěr jde dál. Tvrdí, že změna určité podmínky vyvolá změnu výsledku. V naší s​tudyji ale spánek jen zaznamenáváme, záměrně jej neměníme. I kdyby studenti s kratším spánkem vybavili méně slov, ještě nevíme, co by způsobilo záměrné prodloužení spánku.
 
 S​chéma ukazuje dvě vysvětlení téže souvislosti. V horní řadě kratší spánek přímo zhoršuje výkon. V dolní řadě náročné zkouškové období zkracuje spánek a zároveň zvyšuje úzkost, která zhoršuje výkon. Spánek a výkon se pak vyskytují společně, protože mají společnou příčinu. Šipky vyjadřují hypotézy, ne prokázané účinky, a oba mechanyzmy mohou působit současně. Samotné pozorování dvou údajů mezi nimi nerozhodne. Potřebujeme vědět, jak data vznikla a co bylo záměrně měněno.
 
 [Snímek 12: Společná příčina a společný následek]
-Tento snímek patří k nepovinnému rozšíření. Body jsou simulovaní studenti, grafy tedy ilustrují mechanyzmy, nikoli výsledky výzkumu. Představme si, že motyvovanější studenti mívají lepší studyjní výsledky. Motyvace může podporovat úspěšnost, úspěch může posilovat motyvaci a obojí může působit postupně v čase. Grafy ukazují další dvě možnosti.
+Tento snímek patří k nepovinnému rozšíření. Body jsou simulovaní studenti, grafy tedy ilustrují mechanyzmy, nikoli výsledky výzkumu. Představme si, že motyvovanější studenti mívají lepší s​tudyjní výsledky. Motyvace může podporovat úspěšnost, úspěch může posilovat motyvaci a obojí může působit postupně v čase. Grafy ukazují další dvě možnosti.
 
-V levém grafu je na vodorovné ose studyjní motyvace a na svislé školní úspěšnost. Barvy a tvary bodů rozlišují nízkou, střední a vysokou podporu vyučujícího. V celém souboru jde vyšší motyvace ruku v ruce s vyšší úspěšností, uvnitř skupin se stejnou podporou je ale souvislost slabá. Data jsme vytvořili tak, aby podpora zvyšovala obě hodnoty. Podpora je tu společnou příčinou.
+V levém grafu je na vodorovné ose s​tudyjní motyvace a na svislé školní úspěšnost. Barvy a tvary bodů rozlišují nízkou, střední a vysokou podporu vyučujícího. V celém souboru jde vyšší motyvace ruku v ruce s vyšší úspěšností, uvnitř skupin se stejnou podporou je ale souvislost slabá. Data jsme vytvořili tak, aby podpora zvyšovala obě hodnoty. Podpora je tu společnou příčinou.
 
-V pravém grafu čteme na vodorovné ose inteligenci a na svislé studyjní motyvaci. V modelu obě přispívají ke školní úspěšnosti, která je jejich společným následkem, a v celém souboru spolu téměř nesouvisejí. Mezi jedničkáři, vyznačenými oranžovými trojúhelníky, se však objevuje záporná souvislost. Výborného výsledku totiž dosáhne i ten, komu nižší hodnotu jedné vlastnosti vyrovná vyšší hodnota druhé. Omezíme-li zkoumání na lidi, kteří splňují určitou podmínku výsledku, můžeme souvislost vytvořit nebo změnit. Tomu se říká zkreslení při výběru podle společného následku.
+V pravém grafu čteme na vodorovné ose inteligenci a na svislé s​tudyjní motyvaci. V modelu obě přispívají ke školní úspěšnosti, která je jejich společným následkem, a v celém souboru spolu téměř nesouvisejí. Mezi jedničkáři, vyznačenými oranžovými trojúhelníky, se však objevuje záporná souvislost. Výborného výsledku totiž dosáhne i ten, komu nižší hodnotu jedné vlastnosti vyrovná vyšší hodnota druhé. Omezíme-li zkoumání na lidi, kteří splňují určitou podmínku výsledku, můžeme souvislost vytvořit nebo změnit. Tomu se říká zkreslení při výběru podle společného následku.
 
 [Snímek 13: Experiment: ticho a rušivé zvuky]
 Vraťme se k vybavování slov. Tentokrát budeme sami měnit prostředí, ve kterém se lidé učí. V experimentu výzkumník záměrně mění určitou podmínku a sleduje její důsledky. Jedna skupina se učí seznam slov v tichu, druhá za přítomnosti zvukové nahrávky. Ostatní okolnosti se snažíme zachovat stejné: stejný seznam, stejné instrukce a stejný čas na učení i odpověď. Kdyby skupina se zvuky dostala i těžší seznam, nemohli bychom rozlišit, zda její horší výkon způsobily zvuky, nebo obtížnost.
@@ -72,18 +72,18 @@ O tom, kdo bude v které podmínce, rozhoduje náhodné přiřazení, napříkla
 Losování ale nezaručuje, že skupiny budou mít stejné s​chopnosti. Do jedné skupiny se mohou náhodou dostat lidé s lepší pamětí. Při vyhodnocení proto zohledňujeme nejistotu a ověřujeme, zda byly podmínky skutečně dodrženy.
 
 [Snímek 14: Role proměnných ve výzkumné otázce]
-V experimentu jsme rozlišili podmínku, kterou měníme, a výsledek, který měříme. Zvukové prostředí s úrovněmi ticho a rušivé zvuky je nezávislou proměnnou. Počet správně vybavených slov je závislou proměnnou. Označení závislá neznamená, že účinek už byl prokázán. A označení nezávislá netvrdí, že proměnná s ničím nesouvisí. Názvy jen vyjadřují roli proměnné v uspořádání studyje.
+V experimentu jsme rozlišili podmínku, kterou měníme, a výsledek, který měříme. Zvukové prostředí s úrovněmi ticho a rušivé zvuky je nezávislou proměnnou. Počet správně vybavených slov je závislou proměnnou. Označení závislá neznamená, že účinek už byl prokázán. A označení nezávislá netvrdí, že proměnná s ničím nesouvisí. Názvy jen vyjadřují roli proměnné v uspořádání s​tudyje.
 
 Tabulka ukazuje, že tytéž dvě role se v různých souvislostech jmenují různě. V učebnici pro obecné rozlišení používáme dvojici vysvětlující a výsledná proměnná. Při odhadování hodnot mluvíme o predyktoru a odhadované proměnné. Odhad přitom nemusí mířit do budoucnosti. V psychologickém testování se proměnná, kterou předpovídáme, nazývá kritérium.
 
 Roli určuje otázka, ne údaj. Délka spánku může být vysvětlující proměnnou při zkoumání paměti a výslednou proměnnou při zkoumání vlivu stresu na spánek. Samotné pojmenování přitom z pozorování experiment neudělá. Ani vztah zaznamenané délky spánku a výkonu tím nezačneme považovat za příčinný.
 
 [Snímek 15: Interní a externí validita]
-Při hodnocení výzkumu se ptáme, nakolik jsou jeho závěry opodstatněné. V tomto smyslu mluvíme o validytě. Interní validyta se týká opory pro kauzální závěr uvnitř studyje. Máme důvod připsat zjištěný rozdíl právě zkoumané intervenci? Ohrozilo by ji například, kdyby skupina se zvuky dostala i obtížnější slova. Takový rozdíl podmínek losování lidí neodstraní.
+Při hodnocení výzkumu se ptáme, nakolik jsou jeho závěry opodstatněné. V tomto smyslu mluvíme o validytě. Interní validyta se týká opory pro kauzální závěr uvnitř s​tudyje. Máme důvod připsat zjištěný rozdíl právě zkoumané intervenci? Ohrozilo by ji například, kdyby skupina se zvuky dostala i obtížnější slova. Takový rozdíl podmínek losování lidí neodstraní.
 
 Externí validyta se týká přenosu závěru na další lidi, situace, úlohy nebo období. I dobře doložený účinek zvuků u vysokoškoláků v krátké laboratorní úloze potřebuje další zdůvodnění, chceme-li jej vztáhnout na starší lidi, kteří se doma učí delší text.
 
-Silná interní validyta nezaručuje širokou zobecnitelnost a reprezentatyvní výběr sám neprokazuje příčinu. Pro přenos příčinného závěru potřebujeme oporu pro oba kroky. Intervence musela působit v původní studyji a my musíme mít důvod čekat její působení i v nových podmínkách.
+Silná interní validyta nezaručuje širokou zobecnitelnost a reprezentatyvní výběr sám neprokazuje příčinu. Pro přenos příčinného závěru potřebujeme oporu pro oba kroky. Intervence musela působit v původní s​tudyji a my musíme mít důvod čekat její působení i v nových podmínkách.
 
 [Snímek 16: Pravděpodobnostní výběr a náhodné přiřazení]
 Pravděpodobnostní výběr a náhodné přiřazení oba používají náhodu, ale rozhodují o různých věcech. S​chéma je ukazuje jako dva kroky a tečky v něm představují lidi.
@@ -167,7 +167,7 @@ V horní části vybíráme z téže populace třikrát stejným postupem šest 
 Dolní část ukazuje jiný problém. Pozvané lidi řádně vylosujeme, ale podporovatelé odmítají rozhovor častěji než ostatní. Mezi odpovídajícími je jich proto méně a postup má sklon podporu podhodnocovat. Jde o zkreslení v důsledku neúčasti. Původní losování neochrání závěr před tím, že ochota odpovědět souvisí právě se zjišťovanou vlastností. Přesnější měření ani další stejně získané odpovědi tuto potíž nenapraví. Obě situace mohou působit současně.
 
 [Snímek 29: Reliabilita a validita měření]
-Kvalitu měření posuzujeme podle dvou základních hledisek. Validyta měření vyjadřuje, zda a nakolik postup měří to, co měřit má. Posuzujeme ji pro určitý výklad výsledků a účel. Reliabilita vyjadřuje, jak přesně postup měří: opakovaná měření téže nezměněné vlastnosti dávají podobné výsledky. Nejde o přesnost záznamu. Dobu spánku můžeme zapisovat na minuty, a účastníci ji přesto mohou odhadovat velmi nepřesně. Validytu měření také odlišujeme od interní a externí validyty, které se týkají závěrů celé studyje.
+Kvalitu měření posuzujeme podle dvou základních hledisek. Validyta měření vyjadřuje, zda a nakolik postup měří to, co měřit má. Posuzujeme ji pro určitý výklad výsledků a účel. Reliabilita vyjadřuje, jak přesně postup měří: opakovaná měření téže nezměněné vlastnosti dávají podobné výsledky. Nejde o přesnost záznamu. Dobu spánku můžeme zapisovat na minuty, a účastníci ji přesto mohou odhadovat velmi nepřesně. Validytu měření také odlišujeme od interní a externí validyty, které se týkají závěrů celé s​tudyje.
 
 Každý terč představuje jednoho člověka, kterého bychom změřili mnohokrát, aniž by se jeho vlastnost změnila. Oranžový střed je hodnota, kterou má postup zachytit, modré body jsou jednotlivá měření. V levém sloupci jsou body těsně u sebe, reliabilita je tedy vysoká. V horní řadě se body seskupují kolem středu, výsledky tedy nejsou soustavně posunuté.
 

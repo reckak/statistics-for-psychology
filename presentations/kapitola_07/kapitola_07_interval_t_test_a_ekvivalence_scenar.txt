@@ -146,7 +146,7 @@ Výběrový průměr je sto​čtyři​celých​jedna​dva​pět, výběrov�
 
 Oboustranná pé​hodnota je asi nula​celá​nula​jedna​sedm. Na hladině nula​celá​nula​pět zamítáme rovnost s normou. Devadesátipětiprocentní interval má dolní mez přibližně sto​celých​sedm​pět a horní mez sto​sedm​celých​pět​nula bodu.
 
-Výsledek má nečekaný směr: průměr je asi o čtyři body nad normou. Samotné srovnání však neurčuje příčinu a nezaručuje zobecnitelnost na všechny děti s nízkou porodní hmotností. Jde o konkrétní soubor z konkrétní studyje.
+Výsledek má nečekaný směr: průměr je asi o čtyři body nad normou. Samotné srovnání však neurčuje příčinu a nezaručuje zobecnitelnost na všechny děti s nízkou porodní hmotností. Jde o konkrétní soubor z konkrétní studie.
 
 [Snímek 19: Interval a t-test v Excelu]
 Tabulka s​hrnuje funkce Excelu. Řetězec znaků si nemusíme pamatovat zpaměti. Potřebujeme rozumět, jakou veličinu funkce vrací a jak souvisí s otázkou.
@@ -193,7 +193,7 @@ Obecně k jednostrannému testu na hladině alfa patří jednostranný interval 
 Přecházíme k otázce, zda je rozdíl dost malý pro určité použití. Nejdříve vymezíme přijatelné rozdíly. Potom sestrojíme test, který může podpořit závěr o ekvivalenci.
 
 [Snímek 25: Online verze testu: kde začíná důležitý rozdíl]
-Vydavatel testu pozornosti připravuje online verzi a chce používat původní normy s průměrem padesát bodů. Potřebuje posoudit, zda posun průměru zůstává přijatelně malý. Obvyklý test rovnosti to sám nevyřeší. Nezamítnutí může být důsledkem malé studyje a zamítnutí ve velké studyji může odpovídat nepatrnému rozdílu.
+Vydavatel testu pozornosti připravuje online verzi a chce používat původní normy s průměrem padesát bodů. Potřebuje posoudit, zda posun průměru zůstává přijatelně malý. Obvyklý test rovnosti to sám nevyřeší. Nezamítnutí může být důsledkem malé studie a zamítnutí ve velké studii může odpovídat nepatrnému rozdílu.
 
 Nejmenší věcně důležitý rozdíl označíme delta. V tomto příkladu je to kladná hranice v bodech škály. Kolem normy vymezíme dolní a horní hranici ekvivalence odečtením a přičtením delty. Mezi nimi leží pásmo ekvivalence.
 
@@ -217,42 +217,42 @@ Proč tím celková hladina nevzroste na nula​celá​jedna? Při platnosti nu
 
 Rozhodnutí přečteme z devadesátiprocentního intervalu. Jeho dolní mez musí být alespoň čtyřicet​sedm a horní nejvýše padesát​tři. Celý interval tedy nesmí přesahovat pásmo. Přesný dotyk hranice podle našeho pravidla také stačí, protože odpovídá pé​hodnotě nula​celá​nula​pět. Rozhodujeme z nezaokrouhlených mezí.
 
-Pro jednu studyji tak používáme dva intervaly k různým účelům. Devadesátipětiprocentní pro oboustranný test rozdílu od padesáti. Devadesátiprocentní pro test ekvivalence na hladině nula​celá​nula​pět. Jeho nižší hladina spolehlivosti neznamená, že celý test ekvivalence pracuje na hladině nula​celá​jedna.
+Pro jednu studii tak používáme dva intervaly k různým účelům. Devadesátipětiprocentní pro oboustranný test rozdílu od padesáti. Devadesátiprocentní pro test ekvivalence na hladině nula​celá​nula​pět. Jeho nižší hladina spolehlivosti neznamená, že celý test ekvivalence pracuje na hladině nula​celá​jedna.
 
 [Snímek 28: Čtyři kombinace a sdělení výsledků]
 Spojíme nyní oba výsledky. Test rozdílu a test ekvivalence mohou vést ke čtyřem kombinacím. Devět příkladů ukáže také to, že stejná kombinace někdy připouští odlišné věcné závěry podle polohy intervalů.
 
 [Snímek 29: Devět studií vůči pásmu ekvivalence]
-V grafu je devět modelových studyjí online verze, označených písmeny Á až Í. Všechny mají výběrovou odchylku deset bodů, ale liší se průměrem a velikostí výběru. Vodorovná osa udává skór. Svislá tečkovaná čára označuje normu padesát. Vybarvené pásmo sahá od čtyřiceti​sedmi do padesáti​tří bodů.
+V grafu je devět modelových studií online verze, označených písmeny Á až Í. Všechny mají výběrovou odchylku deset bodů, ale liší se průměrem a velikostí výběru. Vodorovná osa udává skór. Svislá tečkovaná čára označuje normu padesát. Vybarvené pásmo sahá od čtyřiceti​sedmi do padesáti​tří bodů.
 
 Každý řádek obsahuje dvě úsečky. Tenká je devadesátipětiprocentní interval a používáme ji pro test rozdílu. Tlustá je devadesátiprocentní interval a porovnáváme ji s celým pásmem ekvivalence.
 
-Nejprve si všimněte přesnosti. Studyje Bé, Cé a Gé mají čtyři​sta studentů a krátké intervaly. Studyje Á s dvaceti​pěti a Ef se šestnácti studenty mají intervaly mnohem delší. Ve studyji Ef je průměr přesně padesát, přesto její tlustá úsečka přesahuje pásmo na obou stranách. Samotná s​hoda výběrového průměru s normou tedy nestačí k doložení ekvivalence.
+Nejprve si všimněte přesnosti. Studie Bé, Cé a Gé mají čtyři​sta studentů a krátké intervaly. Studie Á s dvaceti​pěti a Ef se šestnácti studenty mají intervaly mnohem delší. Ve studii Ef je průměr přesně padesát, přesto její tlustá úsečka přesahuje pásmo na obou stranách. Samotná s​hoda výběrového průměru s normou tedy nestačí k doložení ekvivalence.
 
-Studyje Gé, Há a Í jsou zrcadlové obrazy studyjí Bé, Dé a É. Posun je stejně velký, ale směrem nahoru. Pro ekvivalenci se souměrnými hranicemi na znaménku posunu nezáleží. Při zařazování výsledků si položte dvě otázky. Zasahuje tenká úsečka k normě? Vejde se tlustá úsečka do pásma?
+Studie Gé, Há a Í jsou zrcadlové obrazy studií Bé, Dé a É. Posun je stejně velký, ale směrem nahoru. Pro ekvivalenci se souměrnými hranicemi na znaménku posunu nezáleží. Při zařazování výsledků si položte dvě otázky. Zasahuje tenká úsečka k normě? Vejde se tlustá úsečka do pásma?
 
 [Snímek 30: Čtyři kombinace a jejich závěry]
-V prvním řádku najdete studyje Bé a Gé. U Bé je průměr čtyřicet​osm​celých​pět bodu. Devadesátipětiprocentní interval normu padesát nezahrnuje, ale celý devadesátiprocentní interval leží v pásmu ekvivalence. Rozdíl je tedy statystycky významný a zároveň dost malý pro stanovený účel.
+V prvním řádku najdete studie Bé a Gé. U Bé je průměr čtyřicet​osm​celých​pět bodu. Devadesátipětiprocentní interval normu padesát nezahrnuje, ale celý devadesátiprocentní interval leží v pásmu ekvivalence. Rozdíl je tedy statystycky významný a zároveň dost malý pro stanovený účel.
 
-Ve druhém řádku je studyje Cé. Také tady je ekvivalence doložena. Tentokrát ale devadesátipětiprocentní interval normu zahrnuje, takže rozdíl od normy není statystycky významný.
+Ve druhém řádku je studie Cé. Také tady je ekvivalence doložena. Tentokrát ale devadesátipětiprocentní interval normu zahrnuje, takže rozdíl od normy není statystycky významný.
 
-Třetí kombinace: rozdíl je statystycky významný a ekvivalence není doložena. Sem patří studyje Dé, É, Há a Í. U Dé leží celý devadesátiprocentní interval pod dolní hranicí, u Há nad horní. Data tedy podporují rozdíl větší než stanovená hranice. U É a Í však interval protíná hranici pásma. Rozdíl od nuly je doložen, ale zůstává nerozhodnuto, zda je menší, nebo větší než věcně důležitá hranice.
+Třetí kombinace: rozdíl je statystycky významný a ekvivalence není doložena. Sem patří studie Dé, É, Há a Í. U Dé leží celý devadesátiprocentní interval pod dolní hranicí, u Há nad horní. Data tedy podporují rozdíl větší než stanovená hranice. U É a Í však interval protíná hranici pásma. Rozdíl od nuly je doložen, ale zůstává nerozhodnuto, zda je menší, nebo větší než věcně důležitá hranice.
 
-V posledním řádku u studyjí Á a Ef není doložen ani rozdíl od normy, ani ekvivalence. Intervaly jsou široké a připouštějí malé i věcně důležité rozdíly. U Á je pé​hodnota přibližně nula​celá​nula​pět​sedm. Z nezamítnutí rovnosti tedy nemůžeme usoudit, že jsou průměry dostatečně blízké.
+V posledním řádku u studií Á a Ef není doložen ani rozdíl od normy, ani ekvivalence. Intervaly jsou široké a připouštějí malé i věcně důležité rozdíly. U Á je pé​hodnota přibližně nula​celá​nula​pět​sedm. Z nezamítnutí rovnosti tedy nemůžeme usoudit, že jsou průměry dostatečně blízké.
 
 [Snímek 31: Co ekvivalence vůči normě dokládá a co ne]
-Ve studyji Cé data podporují závěr, že populační průměr online verze leží v pásmu od čtyřiceti​sedmi do padesáti​tří bodů kolem normy padesát. Tento závěr je užitečný, ale vztahuje se právě k průměru a ke zvoleným hranicím.
+Ve studii Cé data podporují závěr, že populační průměr online verze leží v pásmu od čtyřiceti​sedmi do padesáti​tří bodů kolem normy padesát. Tento závěr je užitečný, ale vztahuje se právě k průměru a ke zvoleným hranicím.
 
 Obě verze mohou mít podobný průměr a přesto odlišnou variabilitu, tvar rozdělení nebo vztah k jiným ukazatelům. Mohou také poskytovat rozdílné výsledky jednotlivým lidem. Vyšší skóry u části osob a nižší u jiných se v průměru mohou vzájemně vyrušit. K posouzení indyviduální s​hody bychom potřebovali údaje týchž lidí v obou verzích. Samostatně bychom posuzovali i reliabilitu měření.
 
 Referenční hodnotu padesát jsme zatím brali jako pevné číslo. Pokud jde ve skutečnosti o odhad z normatyvního výběru, také tento odhad nese nejistotu. Jednovýběrový postup je přiměřený jen tehdy, pokud je tato nejistota vůči nejistotě našeho odhadu zanedbatelná. Jinak porovnáváme dva odhady a potřebujeme odpovídající postup.
 
-Závěr také závisí na hranicích. Při hranici jeden bod by stejná studyje nemusela ekvivalenci doložit. Ve zprávě proto vždy uvedeme jejich velikost a zdůvodnění. Závěr o ekvivalenci průměru nelze bez dalších důkazů rozšířit na celkovou zaměnitelnost testů.
+Závěr také závisí na hranicích. Při hranici jeden bod by stejná studie nemusela ekvivalenci doložit. Ve zprávě proto vždy uvedeme jejich velikost a zdůvodnění. Závěr o ekvivalenci průměru nelze bez dalších důkazů rozšířit na celkovou zaměnitelnost testů.
 
 [Snímek 32: Jak výsledky sdělit]
-Podívejme se, jak popsat studyji Bé, kde se průměr od normy průkazně liší, ale rozdíl je pro použití norem zanedbatelný. Zpráva podle pravidel á​pé​á používá velké em pro průměr, es​dé pro směrodatnou odchylku a cé​í pro interval spolehlivosti. Jde o zápis reportování; význam vypočtených veličin se nemění.
+Podívejme se, jak popsat studii Bé, kde se průměr od normy průkazně liší, ale rozdíl je pro použití norem zanedbatelný. Zpráva podle pravidel á​pé​á používá velké em pro průměr, es​dé pro směrodatnou odchylku a cé​í pro interval spolehlivosti. Jde o zápis reportování; význam vypočtených veličin se nemění.
 
-Studyje měla čtyři​sta studentů, průměr čtyřicet​osm​celých​pět bodu a směrodatnou odchylku deset​celých​nula bodu. Odhadovaný průměr je tedy o jedna​celá​pět bodu nižší než norma. V oboustranném té​testu s třemi​sty​devadesáti​devíti stupni volnosti vychází statystyka minus tři​celé​nula​nula a pé​hodnota přibližně nula​celá​nula​nula​tři. Devadesátipětiprocentní interval pro populační průměr leží celý pod normou.
+Studie měla čtyři​sta studentů, průměr čtyřicet​osm​celých​pět bodu a směrodatnou odchylku deset​celých​nula bodu. Odhadovaný průměr je tedy o jedna​celá​pět bodu nižší než norma. V oboustranném té​testu s třemi​sty​devadesáti​devíti stupni volnosti vychází statystyka minus tři​celé​nula​nula a pé​hodnota přibližně nula​celá​nula​nula​tři. Devadesátipětiprocentní interval pro populační průměr leží celý pod normou.
 
 Následuje druhá část závěru. Hranice ekvivalence tři body na obě strany byly stanoveny před analýzou podle zamýšleného použití norem. Devadesátiprocentní interval leží celý uvnitř pásma. Dva jednostranné testy proto doložily ekvivalenci. Uvedená pé​hodnota přibližně nula​celá​nula​nula​jedna je větší z obou dílčích pé​hodnot; na snímku je zaokrouhlená.
 

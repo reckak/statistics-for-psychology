@@ -28,14 +28,13 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
 
    Vytvoří `assets/prezentace/kapitola_10/snimek-NN.png` (1600 × 900 px) a `snimky.json`
    s titulky, textem snímků a SHA-256 PPTX. Výstup nejdřív sestaví v `tmp/prezentace-snimky/`.
-3. **Webová verze nahrávky** (jen poprvé nebo po nové syntéze). Skript ověří SHA-256
+3. **Webová verze nahrávky** (jen poprvé nebo po nové syntéze). Nahrávku po snímcích
+   sestavte podle [oddílu níže](#nahravky-po-snimcich). Následující skript je jen pro starší
+   nahrávky s oznámeními snímků (kapitola 10): ověří SHA-256
    originálu podle manifestu, vystřihne oznámení snímků a uvedené věty z prvního snímku,
    zakóduje mono MP3 se zvoleným datovým tokem a přepočtenými značkami kapitol a zapíše
    `web_audio` do manifestu (adresa ve vydání, velikost, SHA-256, délka, časy snímků
-   a vystřižené úseky). Skript zatím zpracuje jen starší nahrávky s oznámeními snímků;
-   nahrávky podle [R97](../rozhodnuti/postupy-a-dokumentace.md#r97-scenare-bez-oznameni)
-   se jen převedou bez střihu a skript se pro ně upraví při první takové nahrávce
-   ([pravidlo](../PREZENTACE_S_VYKLADEM.md#nahrávka-na-webu)).
+   a vystřižené úseky).
    Cesty k nástrojům předává proměnná `FFPROBE` (případně `FFMPEG`):
 
    ```powershell
@@ -83,6 +82,52 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
    GitHub soubor podává jako `application/octet-stream` s podporou rozsahů (HTTP 206) přes
    přesměrování na podepsanou adresu, která po čase vyprší; přehrávač to zvládá
    (viz [pravidla přehrávače](../PREZENTACE_S_VYKLADEM.md#přehrávač)).
+
+<a id="nahravky-po-snimcich"></a>
+
+## Nahrávky po snímcích
+
+Pravidla určuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#nahravky-po-snimcich). Surové nahrávky jsou
+v místní složce `audio/kapitola_NN/` (Git ji ignoruje, zálohujte ji zvlášť):
+
+- `slide_NN.txt`: přesný text snímku pro syntézu;
+- `slide_NN.mp3`: výstup služby beze změny, předchozí verze opravených snímků ve `stare/`;
+- `zaznam.json`: číslo úlohy, kredity, nastavení a otisky textu a MP3 každého snímku.
+
+Příkazy skriptu `scripts/prezentace-audio-snimky.cjs` přijmou i více kapitol oddělených čárkou.
+Potřebují ffmpeg a ffprobe na `PATH`, nebo v proměnných `FFMPEG` a `FFPROBE`:
+
+1. **Vstupy.** Ověří otisky scénáře podle manifestu a rozdělí ho na snímky:
+
+   ```powershell
+   node scripts/prezentace-audio-snimky.cjs --kapitola 1 --vstupy
+   ```
+
+2. **Syntéza** každého `slide_NN.txt` ve službě (placená, jen podle
+   [pravidel](../TEXT2SPEECH.md#příprava-před-placenou-syntézou)). Výstup uložte jako
+   `slide_NN.mp3` a doplňte `zaznam.json`.
+3. **Kontrola.** Nic nemění. Chybou je chybějící snímek, jiné znění, nastavení nebo poškozený
+   soubor. Nezvyklé tempo, dlouhé pauzy, náhlý konec, přebuzení a odlišnou hlasitost vypíše jako
+   místa k poslechu. Výslovnost neověřuje:
+
+   ```powershell
+   node scripts/prezentace-audio-snimky.cjs --kapitola 1 --kontrola
+   ```
+
+4. **Sloučení.** Sjednotí hlasitost snímků stálým zesílením, pauzu mezi nimi upraví na 0,8 s,
+   vloží značky kapitol, uloží mono MP3 do složky prezentace a zapíše `audio` a `web_audio`
+   do manifestu. Údaje o starší nahrávce přesune do `previous_audio`:
+
+   ```powershell
+   node scripts/prezentace-audio-snimky.cjs --kapitola 1 --sloucit --tok 96
+   ```
+
+Až autor nahrávku po poslechu schválí, zapište to ručně do manifestu (`audio.listening_performed`,
+`audio.listening`) a upravte `limitations`. Nové sloučení tyto údaje vrátí na neověřený stav.
+
+Po opravě snímku změňte scénář a jeho manifest, spusťte znovu `--vstupy`, nechte syntetizovat jen
+dotčený snímek a zopakujte kontrolu a sloučení. Tím se změní časy snímků: stránku kapitoly, pokud
+existuje, obnovte a nahrávku ve vydání nahraďte současně.
 
 ## Kontroly
 

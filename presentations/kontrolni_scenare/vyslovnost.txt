@@ -1,7 +1,5 @@
 Bayesova.
 Celsia.
-Cohenovo.
-Danielsová.
 Everitta.
 Fahrenheita.
 Fielda.
@@ -14,7 +12,6 @@ McNemarův.
 Newcombův.
 Pythagorovy.
 Stern.
-Waldův.
 Velčova.
 Wilsonův.
 Wilsonovými.
@@ -126,13 +123,10 @@ standardyzace.
 stanyn.
 statystyka.
 statystycky.
-studyje.
-studyjí.
 subjektyvní.
 systematycky.
 technyckou.
 teoretycky.
-trénynku.
 typů.
 validyta.
 vinsorizace.
@@ -208,3 +202,10 @@ dvakrát.
 desettisíckrát.
 dvojnásobek.
 devadesátipětiprocentní.
+Ve skutečné studii ji obvykle spočítat nedokážeme.
+Vraťme se k parkovací studii.
+Pilotní studie porovnala krátkou intervenci s kontrolní podmínkou.
+Kouenovo dé vztahuje rozdíl průměrů ke směrodatné odchylce jednotlivých hodnot.
+Pro posouzení účinku tréningu ale sledujte dolní úsečku.
+Tomuto postupu se říká Woldův interval.
+Pro studii Denjelsové vychází nula​celá​dva​pět.
