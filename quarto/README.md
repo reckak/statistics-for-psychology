@@ -9,6 +9,56 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="pravopis-studie-2026-12-18"></a>
+
+## 2026-12-18 – „Studie“ běžným pravopisem po poslechu kapitoly 6
+
+Autor v nahrávce kapitoly 6 zjistil, že hlas čte `s​tudyji` jako „stadyji“ a `s​tudyje` jednou
+dělí na „study“ a „je“. Ze dvou zkušebních nahrávek týchž 21 vět (`stu​dyje` a `studie`,
+63 kreditů) zvolil běžný pravopis
+([upřesnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie-pravopis)).
+Nový zápis mají snímky 6/1, 6/12 a 6/16 a celé scénáře kapitol 7–9 (41 výskytů) včetně manifestů
+a průvodních dokumentů. Tři snímky kapitoly 6 byly znovu nahrány (76 kreditů) a nahrávka
+kapitoly sloučena (48,1 min). Ostatní nahrané snímky mají dál zápis, podle kterého vznikly.
+
+V seznamu výslovnosti jsou tři věty nahrazeny větami s novým zápisem; jejich zvuk v místní nahrávce
+pochází ze zkušební nahrávky, bez další syntézy.
+
+**Kontroly:** první samohláska slova „studie“ byla změřena (formanty F1 a F2) ve všech 33 výskytech
+v kapitolách 1–6. Anglicky znějící samohlásku měly před opravou jen snímky 6/12 a 6/16, po opravě
+žádný. Propad hlasitosti uvnitř slova na snímku 6/1 (18 dB) po opravě zmizel. V obou zkušebních
+nahrávkách bylo všech 22 výskytů bez těchto chyb. Odeslané texty souhlasí se scénářem znak po znaku,
+korelace surových a sloučených snímků je nejméně 0,999. Stránka seznamu v Chromiu přehrála
+dvanáct vybraných položek ve správných úsecích a souvisle všech 211 po řadě.
+
+**Poslech:** opravenou nahrávku kapitoly 6 autor schválil („Ano, v pořádku“).
+
+**Omezení:** v kapitolách 7–9 zatím nový zápis v souvislém textu ověřen není.
+
+<a id="nahravky-kapitol-4-6-2026-12-18"></a>
+
+## 2026-12-18 – Nahrávky přednášek po snímcích: kapitoly 4–6
+
+Na pokyn autora vznikla druhá trojice nahrávek stejným postupem a nastavením jako
+[kapitoly 1–3](#nahravky-kapitol-1-3-2026-12-18). Starší nahrávky těchto kapitol zůstaly beze změny.
+
+| Kapitola | Snímků | Délka | Kreditů |
+|---|---|---|---|
+| 4 | 33 | 33,5 min | 533 |
+| 5 | 35 | 49,5 min | 781 |
+| 6 | 31 | 48,2 min | 770 |
+
+**Kontroly:** odeslaný text všech 99 snímků souhlasí se scénářem znak po znaku včetně U+200B,
+každý snímek byl odeslán jednou a součet 2 084 kreditů odpovídá úbytku na účtu. Ve sloučených
+nahrávkách byl každý snímek nalezen korelací se surovým souborem na začátku, uprostřed a na konci
+(nejméně 0,998) v čase podle manifestu; pauzy mezi snímky jsou 0,70–0,85 s. Hlasitost snímků
+se od mediánu liší nejvýš o 0,6 LU.
+
+**Poslech:** po poslechu autor požádal o opravu slova „studie“ v kapitole 6
+([záznam výše](#pravopis-studie-2026-12-18)), potom nahrávky všech tří kapitol schválil.
+
+**Omezení:** v Chromiu byly ověřeny skoky na začátky 17 snímků, jiné přehrávače se nezkoušely.
+
 <a id="zapis-studie-2026-12-18"></a>
 
 ## 2026-12-18 – Zápis slova „studie“ po poslechu kapitol 1–3

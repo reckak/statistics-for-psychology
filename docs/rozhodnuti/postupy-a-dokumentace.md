@@ -706,6 +706,24 @@ upravované scénáře. Scénář a nahrávka kapitoly 10 se nemění.
 **Doklad:** autor po poslechu uvedl: „největší problém je ve slově studyje kterou hlas čte
 anglicky "stadyje"“, navrhl „mezi "s" a "tudyje" nulovou mezeru“ a vyžádal si seznam podobných
 slov. Po poslechu zkušební nahrávky celých vět označil nový zápis za správný („Všude správně“).
+Pro další nahrávky jej téhož dne nahradil [běžný pravopis](#r53-upresneni-2026-12-18-studie-pravopis).
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
+<a id="r53-upresneni-2026-12-18-studie-pravopis"></a>
+
+### Upřesnění 2026-12-18 — „Studie“ běžným pravopisem
+
+Slovo „studie“ se ve scénářích zapisuje běžným pravopisem: `studie`, `studii`, `studií`,
+`studiích`. Nahrazuje [zápis `s​tudyje`](#r53-upresneni-2026-12-18-studie), který hlas
+(ElevenLabs v4 Adam) v nahrávce kapitoly 6 dvakrát četl „stadyji“ a jednou rozdělil na „study“ a „je“.
+Jde o výjimku z přepisu tvrdého „di“ na „dy“.
+
+**Rozsah:** scénáře kapitol 7–9, snímky 1, 12 a 16 kapitoly 6 a další nové nebo znovu nahrávané
+snímky. Ostatní nahrané snímky kapitol 1, 2, 5 a 6 si ponechávají zápis, podle kterého vznikly.
+
+**Doklad:** autor po poslechu kapitoly 6 uvedl, že „studyji je vyslovováno jako "stadyji"“ a že
+se v čase 0:56 přečte „study (pauza) je přebíráme“, a navrhl vyzkoušet jiný zápis. Ze dvou
+nahraných zápisů 21 vět (`stu​dyje` a `studie`) zvolil „studie“.
 Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
 
 <a id="r53-upresneni-2026-12-18-snimky"></a>
@@ -734,8 +752,8 @@ když najdu chybu ve výslovnosti, můžu se vždy zaměřit na konkrétní sní
 konkrétní audio soubor k příslušnému snímku. Nakonec bych samozřejmě pro každou
 prezentaci audio soubory sloučil a převedl je na domluvený nižší bitrate.“ K návrhu
 začít jednou kapitolou uvedl: „Udělal bych kompromis a postupoval vždy po trojici
-kapitol“. Upravený plán s odhadem kreditů schválil téhož dne. Nahrávky první trojice schválil
-po poslechu a opravě slova „studie“ rovněž 2026-12-18. Aktuální pravidlo udržuje
+kapitol“. Upravený plán s odhadem kreditů schválil téhož dne. Nahrávky první a druhé trojice
+(kapitoly 1–6) schválil po poslechu a opravách slova „studie“ rovněž 2026-12-18. Aktuální pravidlo udržuje
 [TEXT2SPEECH.md](../TEXT2SPEECH.md#nahravky-po-snimcich).
 
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)

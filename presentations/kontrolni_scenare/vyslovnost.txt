@@ -206,6 +206,6 @@ dvakrát.
 desettisíckrát.
 dvojnásobek.
 devadesátipětiprocentní.
-S​tudyje má pro rozdíl této velikosti malou přesnost.
-Vraťme se k parkovací s​tudyji.
-V obou s​tudyjích pozorujeme průměr padesát​jedna bodů.
+Ve skutečné studii ji obvykle spočítat nedokážeme.
+Vraťme se k parkovací studii.
+Pilotní studie porovnala krátkou intervenci s kontrolní podmínkou.

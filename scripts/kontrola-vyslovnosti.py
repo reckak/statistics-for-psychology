@@ -63,14 +63,17 @@ SEZNAM = {
         devadesát·pět·celých·čtyři, sto·čtyři·celých·jedna·dva·pět, minus třicet,
         minus nula·celá·osm·čtyři·jedna, minus jedna·celá·devět·šest""",
     "Násobky a složeniny": "dvakrát, desettisíckrát, dvojnásobek, devadesátipětiprocentní",
-    "Slova podobná angličtině (v celé větě)": """S·tudyje má pro rozdíl této velikosti malou přesnost,
-        Vraťme se k parkovací s·tudyji, V obou s·tudyjích pozorujeme průměr padesát·jedna bodů""",
+    "Slova podobná angličtině (v celé větě)": """Ve skutečné studii ji obvykle spočítat nedokážeme,
+        Vraťme se k parkovací studii, Pilotní studie porovnala krátkou intervenci s kontrolní podmínkou""",
 }
 
 # Spojení, která zastupuje jiná položka seznamu, ačkoli začínají jinak.
 ZASTOUPENO = """norm·tečka·dyst, norm·tečka·inv, té·tečka·dyst, té·tečka·inv·tečka·dva·té,
     pé·nula·jedna, pé·nula·čtyři, pé·nula·šest, á·dé, á·dva, á·šest, í·kvé, té·postupu, té·postupy,
     té·skór"""
+
+# Dřívější zápis slova „studie“ zůstává jen ve snímcích, které podle něj byly nahrány.
+DRIVEJSI = "s·tudyje, s·tudyji, s·tudyjí, s·tudyjích, s·tudyjní, s·tudyju"
 
 CISLO = re.compile(
     r"(?:minus|nula|cel(?:á|é|ých)|jed(?:en|n\w*)|dv(?:a|ě|ou|ěma)|tř(?:i|í|em|emi)|"
@@ -135,7 +138,7 @@ def main():
     if chybi:
         sys.exit("Ve scénářích už není: " + ", ".join(chybi))
 
-    zname = {rodina(p) for p in seznam + polozky(ZASTOUPENO)}
+    zname = {rodina(p) for p in seznam + polozky(ZASTOUPENO) + polozky(DRIVEJSI)}
     slova = {w.lower() for t in snimky.values() for w in re.findall(rf"[\w{Z}-]+", t) if Z in w}
     nove = sorted(
         w

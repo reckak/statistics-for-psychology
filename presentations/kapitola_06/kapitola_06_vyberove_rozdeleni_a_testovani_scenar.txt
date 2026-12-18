@@ -3,7 +3,7 @@ Tato nahrávka doprovází výkladovou část prezentace k šesté kapitole. Př
 
 Výzkumníci pozorovali řidiče, kteří odjížděli z parkoviště. Ti, na jejichž místo čekalo jiné auto, odjížděli v průměru o necelých sedm sekund déle. Kdybychom ale pozorovali jiných dvě​stě řidičů, vyšla by jiná čísla. Jak poznat, zda výsledek jednoho výzkumu říká něco také o řidičích obecně?
 
-Nejprve popíšeme, jak se výsledky mění mezi výběry. Potom tento popis použijeme k testování hypotéz. Navazujeme na výběrovou variabilitu, normální model a binomické rozdělení z předchozích kapitol. Údaje skutečné parkovací s​tudyje přebíráme z Howellovy učebnice. Vedle nich budeme pracovat s výukovým modelem a počítačovou simulací. Tyto zdroje čísel potřebujeme důsledně rozlišovat.
+Nejprve popíšeme, jak se výsledky mění mezi výběry. Potom tento popis použijeme k testování hypotéz. Navazujeme na výběrovou variabilitu, normální model a binomické rozdělení z předchozích kapitol. Údaje skutečné parkovací studie přebíráme z Howellovy učebnice. Vedle nich budeme pracovat s výukovým modelem a počítačovou simulací. Tyto zdroje čísel potřebujeme důsledně rozlišovat.
 
 [Snímek 2: Obsah přednášky]
 Obsah přednášky ukazuje celou cestu od kolísání výběrů k interpretaci testu. První část zavede výběrové rozdělení. Druhá popíše jeho šířku pomocí směrodatné chyby a vysvětlí zákon velkých čísel. Třetí přidá centrální limitní větu, která nám pomůže popsat tvar rozdělení průměrů a počítat jejich pravděpodobnosti.
@@ -104,7 +104,7 @@ Směrodatná odchylka popisuje, jak moc se liší jednotliví lidé. V modelu do
 
 Výběrová variabilita označuje samotný jev: výsledky se mezi výběry mění. Směrodatná chyba toto kolísání vyčísluje. Pro průměry třiceti řidičů v našem modelu je přibližně dvě​celé​sedm​čtyři sekundy. Při větším počtu nezávislých pozorování se zmenšuje.
 
-Výběrová chyba je rozdíl mezi jedním konkrétním odhadem a skutečným populačním parametrem. Pokud výběr ukáže průměr třicet​šest​celých​pět sekundy při populačním průměru třicet​pět, chyba je plus jedna​celá​pět sekundy. V simulaci ji známe, protože známe i populaci. Ve skutečné s​tudyji ji obvykle spočítat nedokážeme. Směrodatná chyba nám poskytuje měřítko obvyklého kolísání, nikoli přesnou chybu našeho jediného výsledku.
+Výběrová chyba je rozdíl mezi jedním konkrétním odhadem a skutečným populačním parametrem. Pokud výběr ukáže průměr třicet​šest​celých​pět sekundy při populačním průměru třicet​pět, chyba je plus jedna​celá​pět sekundy. V simulaci ji známe, protože známe i populaci. Ve skutečné studii ji obvykle spočítat nedokážeme. Směrodatná chyba nám poskytuje měřítko obvyklého kolísání, nikoli přesnou chybu našeho jediného výsledku.
 
 Systematycké zkreslení posouvá výsledky určitým směrem. Pokud například stopky pokaždé spustíme pozdě, naměřené doby soustavně zkrátíme. Více pozorování takovou chybu měření neodstraní. Směrodatná chyba může být malá, a přesto můžeme být kvůli zkreslení soustavně vedle.
 
@@ -152,7 +152,7 @@ V grafu je na vodorovné ose průměr výběru v sekundách, na svislé hustota.
 
 V Excelu si u funkce norm​tečka​dyst dejte pozor na třetí argument. Patří tam směrodatná chyba průměru, tedy jedna​celá​pět sekundy.
 
-Zatím jsme sledovali jeden průměr. V parkovací s​tudyji potřebujeme porovnat dva.
+Zatím jsme sledovali jeden průměr. V parkovací studii potřebujeme porovnat dva.
 
 [Snímek 17: Rozdíl dvou průměrů jako statistika]
 Parkovací příklad porovnává dva výběrové průměry. Statystykou je nyní jejich rozdíl. I rozdíl průměrů má své výběrové rozdělení, protože při novém výběru by se změnily oba průměry.

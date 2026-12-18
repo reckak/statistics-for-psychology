@@ -130,9 +130,13 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
   ([upřesnění R53](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)):
   `mechanyzmus` (vyslovované „z“), `vinsorizace`, `vinsorizovaný`,
   `pla​cebem`, MedAD `med á​dé` s běžnou mezerou za „med“ a CI česky `cé​í`.
-  Slovo „studie“ zapisuj `s​tudyje`
-  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)),
-  obdobně `s​tudyjní` a `s​tudyju`. Použij je ve všech tvarech.
+  Použij je ve všech tvarech.
+- Slovo „studie“ zapisuj běžným pravopisem (`studie`, `studii`, `studií`); hlas
+  v něm čte tvrdé „di“. Je to výjimka z přepisu na „dy“
+  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie-pravopis)).
+  Nahrané snímky kapitol 1, 2, 5 a 6 se zápisem `s​tudyje` neměň, dokud se
+  nenahrávají znovu. Běžný pravopis příbuzných slov („studijní“, „studiu“)
+  zkoušený není; před použitím jej ověř v celé větě.
 - Pro projekt nahrávky udržuj jeden slovník: odborný výraz, zápis pro
   syntézu, poskytovatel/model/hlas, původ přepisu (požadavek autora nebo
   jazykové posouzení), stav textové kontroly a případná nejistota.

@@ -319,8 +319,8 @@
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -747,12 +747,433 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
-    "Výslovnost přepisů (zejména stanyn, leptokurtycké, platykurtycké, mezokurtycké, dyagnostycký, norm+U+200B+tečka+U+200B+es+U+200B+tečka+U+200B+inv a í+U+200B+kvé+U+200B+skór) nebyla ověřena poslechem.",
     "Starší nahrávka kapitola_04_normalni_rozdeleni_Adam.mp3 v hlavní pracovní složce (mimo Git) vznikla z dřívější podoby prezentace a tomuto scénáři neodpovídá.",
-    "Časy snímků vzniknou až z časování slov po syntéze."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
-  "audio": null,
+  "audio": {
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "789682505278cb6ec01a1aa035c48521fe14bc7f21023b521b4a28627b27675a",
+    "synthesis_input_sha256": "ec2a57a16ccc90c43d11c2362bfdb0f67a40b2df4c1e2eeee873783cab4df27d",
+    "raw_slides": "audio/kapitola_04/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 533,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 63.04,
+        "gain_db": 2.3,
+        "credits": 17,
+        "sha256": "a128e693d23c6d00aa632c0f1a9997746b93bb01b4ab5ed8085767cf4f184f96"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 27.68,
+        "gain_db": 1.5,
+        "credits": 8,
+        "sha256": "2ce03876fe7a71cafd9edb2ca5405d63898ee14a529a65edfe1a02fe15411e45"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 8.4,
+        "gain_db": 1.7,
+        "credits": 3,
+        "sha256": "baea51666d4e0f1bf143ab41c31df0507f021984520cc539636e54c1de1aec33"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 65.68,
+        "gain_db": 2.3,
+        "credits": 18,
+        "sha256": "da9fad809a47e25069d79f1621ba6877c1c705b6322d40a5e846ac6d70615285"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 95.84,
+        "gain_db": 2.5,
+        "credits": 24,
+        "sha256": "25bd3b3f165be009cfad6447b7113071e144c769643c65848fe951e71a8d58bb"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 65.6,
+        "gain_db": 1.8,
+        "credits": 17,
+        "sha256": "cbf627ea72d489209f5ca2aca76c9f574151d0a3a31b5cf21bd9930ba70cb18f"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 12.08,
+        "gain_db": 2.3,
+        "credits": 4,
+        "sha256": "a06b8cf362152498c8ef78701f7f52c80268293ba2176f6eef2016474c3d1f0e"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 70,
+        "gain_db": 2.2,
+        "credits": 19,
+        "sha256": "fd08ef655576ca251e657bfb5762fec81d04d0ffc090eb546c814be2fdf444cc"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 74.08,
+        "gain_db": 2.7,
+        "credits": 19,
+        "sha256": "5dfa17c4ffa9cd6d25921810587daec4c8142b664dfeb6bbbfe33a7ed189f200"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 85.28,
+        "gain_db": 2.4,
+        "credits": 24,
+        "sha256": "8fdfdb4a7cb4c0b5cbc589889bbce8ce1dbcb048ebe998896ffb07cd16d5c28d"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 61.36,
+        "gain_db": 2.4,
+        "credits": 17,
+        "sha256": "038a57579e5f19dbcc4a0341c31295bff453792d1b9e9af11151ddda010bfe72"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 70.32,
+        "gain_db": 2.4,
+        "credits": 19,
+        "sha256": "ec49edee350ea92e21a94c19a32c6447a5e129f8dc1922b2f82a819c388a731e"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 11.12,
+        "gain_db": 1.6,
+        "credits": 3,
+        "sha256": "307b8b20610fa23d28087c369282015c1a12c95420f4747a894a7cf6efba1d54"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 91.84,
+        "gain_db": 2.5,
+        "credits": 25,
+        "sha256": "0d1487e3de25165bd1b1036692beb1ddf5edcf9347f302ddb5f83a3ec982c0bc"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 78.48,
+        "gain_db": 2.6,
+        "credits": 20,
+        "sha256": "340647a0af89b72402c00599e4b9e8ec96259f0f89414540cf13a5009bdb38a8"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 88.32,
+        "gain_db": 2.8,
+        "credits": 23,
+        "sha256": "cc740ef19635fca620b4e0d8688edce8cd1ab046af90c59698223c4765c54bb5"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 86.4,
+        "gain_db": 2.6,
+        "credits": 23,
+        "sha256": "7c1ac60677ac1486ea86cb04bc41292869188dba927cc37172025728ee24b0c2"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 49.04,
+        "gain_db": 2,
+        "credits": 13,
+        "sha256": "c1c85409d920cb1396d8a645e4968a8ace3b4904b82eaa3c0f1ebf29ce976884"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 12.16,
+        "gain_db": 1.7,
+        "credits": 4,
+        "sha256": "90263029bcac869555df758d0446ea66987d5e208c7979d592026b48120f933c"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 102,
+        "gain_db": 2.6,
+        "credits": 27,
+        "sha256": "7ad97fcc854703d9194eac9bf1f4a4b31c0303477a4044b2bc678106a8d16bd6"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 97.92,
+        "gain_db": 2.5,
+        "credits": 26,
+        "sha256": "f4d0f36731473afcda51daa7411510fa0b2c4bfbef524c51c6c51db391b3cef9"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 79.04,
+        "gain_db": 2.1,
+        "credits": 20,
+        "sha256": "96999d6f2ed8b9b5bacb92a5906c8f7c9cb3a98a860226674f6de6b9977163fc"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 8.56,
+        "gain_db": 1.3,
+        "credits": 3,
+        "sha256": "569c4991f39a2fdcde06abda7e6cbeb808b8591d9476620d8546a733fc9abb8b"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 74.72,
+        "gain_db": 2.1,
+        "credits": 21,
+        "sha256": "6534edc3d8555f8efb1b25ee0aa16b0848f96a688b75de24531d6d8c6b789241"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 65.92,
+        "gain_db": 1.8,
+        "credits": 18,
+        "sha256": "4078ea62e84878cb72b756d9be85088a7ddffd1269dccf44b296e102ea4af2a4"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 90.32,
+        "gain_db": 2.6,
+        "credits": 22,
+        "sha256": "fd946406a487bb2fc8650287ae7f39a4aefd02bd4e7649130058bdcf7f4880a6"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 59.04,
+        "gain_db": 2.2,
+        "credits": 16,
+        "sha256": "725ba90abcf696ad2b18e5c5f6ec0fa9b798f484a1a35fc42e45b2215d3f8ab9"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 46.08,
+        "gain_db": 2.5,
+        "credits": 13,
+        "sha256": "74c6ad60ab231032d8d446bcfc050d5c7ddb3d4c4ddda934cbd2adec63a4336c"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 43.36,
+        "gain_db": 2.2,
+        "credits": 12,
+        "sha256": "299f7a085c44e9aac5e5bb21a9eaed2bcb0a5ee59b03ab4f53384aabcb53f037"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 45.44,
+        "gain_db": 2.4,
+        "credits": 12,
+        "sha256": "078d5e2d1488149f9c8725c373c387c635d3ce0e1b811d22026b332edc4a81ba"
+      },
+      {
+        "slide": 31,
+        "duration_seconds": 46,
+        "gain_db": 2.1,
+        "credits": 12,
+        "sha256": "b2a7d3e57061119a94993ada6a2c52244018beaf0fdcdf7f03f706d6b00c0fc9"
+      },
+      {
+        "slide": 32,
+        "duration_seconds": 52.32,
+        "gain_db": 2.3,
+        "credits": 14,
+        "sha256": "9d26c602c79aae9b4a30b03c2f939537fc9f762deac0ebb67e7f31f270e62268"
+      },
+      {
+        "slide": 33,
+        "duration_seconds": 62.64,
+        "gain_db": 1.8,
+        "credits": 17,
+        "sha256": "a6b7fcfe2cfba293ef53add93342f93e0a356b3adf4cfa29a49167d721216786"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávka schválena po poslechu („Ano, v pořádku“); rozsah poslechu autor neuvedl."
+    },
+    "path": "presentations/kapitola_04/kapitola_04_normalni_rozdeleni_Adam_96k.mp3",
+    "sha256": "0fca4e75d5e22f23a1d826a92dfb1dffa5938d39d7403d4779417fcd2f7c23f2",
+    "duration_seconds": 2009.34,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Normální rozdělení a standardní skóry",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 63.62
+      },
+      {
+        "slide": 3,
+        "title": "Kde leží výsledek: z-skór",
+        "start_seconds": 91.86
+      },
+      {
+        "slide": 4,
+        "title": "Výsledek posuzujeme vůči skupině",
+        "start_seconds": 100.81
+      },
+      {
+        "slide": 5,
+        "title": "z-skór: vzdálenost v jednotkách směrodatné odchylky",
+        "start_seconds": 167.05
+      },
+      {
+        "slide": 6,
+        "title": "Standardizace nemění tvar rozdělení",
+        "start_seconds": 263.46
+      },
+      {
+        "slide": 7,
+        "title": "Normální rozdělení jako model",
+        "start_seconds": 329.68
+      },
+      {
+        "slide": 8,
+        "title": "Normální rozdělení je model, ne data",
+        "start_seconds": 342.39
+      },
+      {
+        "slide": 9,
+        "title": "Dva parametry: N(μ, σ)",
+        "start_seconds": 412.99
+      },
+      {
+        "slide": 10,
+        "title": "Podíl výsledků je plocha, ne výška křivky",
+        "start_seconds": 487.69
+      },
+      {
+        "slide": 11,
+        "title": "Jedna přesná hodnota a zaokrouhlený výsledek",
+        "start_seconds": 573.54
+      },
+      {
+        "slide": 12,
+        "title": "Orientační pravidlo 68–95–99,7",
+        "start_seconds": 635.48
+      },
+      {
+        "slide": 13,
+        "title": "Od hodnoty k podílu a zpět",
+        "start_seconds": 706.4
+      },
+      {
+        "slide": 14,
+        "title": "Distribuční funkce kumuluje plochu zleva",
+        "start_seconds": 718.08
+      },
+      {
+        "slide": 15,
+        "title": "Pod hranicí, nad ní a mezi dvěma mezemi",
+        "start_seconds": 810.46
+      },
+      {
+        "slide": 16,
+        "title": "Od podílu zpět k hranici: modelový percentil",
+        "start_seconds": 889.52
+      },
+      {
+        "slide": 17,
+        "title": "Prostředních 95 % a horních 5 % jsou různé úlohy",
+        "start_seconds": 978.44
+      },
+      {
+        "slide": 18,
+        "title": "Hodnoty z, které je užitečné znát zpaměti",
+        "start_seconds": 1065.39
+      },
+      {
+        "slide": 19,
+        "title": "Standardní skóry v psychologii",
+        "start_seconds": 1115
+      },
+      {
+        "slide": 20,
+        "title": "Stejná poloha, různá čísla: standardní skóry",
+        "start_seconds": 1127.78
+      },
+      {
+        "slide": 21,
+        "title": "Steny a staniny: pásma místo jemné škály",
+        "start_seconds": 1230.36
+      },
+      {
+        "slide": 22,
+        "title": "Standardizace není normalizace",
+        "start_seconds": 1328.88
+      },
+      {
+        "slide": 23,
+        "title": "Je normální model přiměřený?",
+        "start_seconds": 1408.49
+      },
+      {
+        "slide": 24,
+        "title": "Začínáme významem měření a histogramem",
+        "start_seconds": 1417.6
+      },
+      {
+        "slide": 25,
+        "title": "Normální Q–Q graf: data proti kvantilům modelu",
+        "start_seconds": 1492.9
+      },
+      {
+        "slide": 26,
+        "title": "Jak vzniká bod Q–Q grafu",
+        "start_seconds": 1559.42
+      },
+      {
+        "slide": 27,
+        "title": "Normální model: body kolísají kolem přímky",
+        "start_seconds": 1650.28
+      },
+      {
+        "slide": 28,
+        "title": "Zešikmení doprava: oblouk a vysoký pravý konec",
+        "start_seconds": 1709.93
+      },
+      {
+        "slide": 29,
+        "title": "Zešikmení doleva: opačný oblouk pod stropem",
+        "start_seconds": 1756.58
+      },
+      {
+        "slide": 30,
+        "title": "Těžší chvosty: leptokurtické rozdělení",
+        "start_seconds": 1800.54
+      },
+      {
+        "slide": 31,
+        "title": "Lehčí chvosty: platykurtické rozdělení",
+        "start_seconds": 1846.55
+      },
+      {
+        "slide": 32,
+        "title": "Směs dvou skupin: dva vrcholy a zlom uprostřed",
+        "start_seconds": 1893.15
+      },
+      {
+        "slide": 33,
+        "title": "Přiměřenost modelu je závěr s omezeními",
+        "start_seconds": 1946.1
+      }
+    ]
+  },
   "revision": {
     "date": "2026-12-18",
     "slides_changed": [
@@ -770,5 +1191,151 @@
       32
     ],
     "audio_generated": false
+  },
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_04_normalni_rozdeleni_Adam_96k.mp3",
+    "path": "presentations/kapitola_04/kapitola_04_normalni_rozdeleni_Adam_96k.mp3",
+    "sha256": "0fca4e75d5e22f23a1d826a92dfb1dffa5938d39d7403d4779417fcd2f7c23f2",
+    "bytes": 24118128,
+    "bitrate": 96024,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2009.34,
+    "embedded_chapters": 33,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 63.62
+      },
+      {
+        "slide": 3,
+        "start_seconds": 91.86
+      },
+      {
+        "slide": 4,
+        "start_seconds": 100.81
+      },
+      {
+        "slide": 5,
+        "start_seconds": 167.05
+      },
+      {
+        "slide": 6,
+        "start_seconds": 263.46
+      },
+      {
+        "slide": 7,
+        "start_seconds": 329.68
+      },
+      {
+        "slide": 8,
+        "start_seconds": 342.39
+      },
+      {
+        "slide": 9,
+        "start_seconds": 412.99
+      },
+      {
+        "slide": 10,
+        "start_seconds": 487.69
+      },
+      {
+        "slide": 11,
+        "start_seconds": 573.54
+      },
+      {
+        "slide": 12,
+        "start_seconds": 635.48
+      },
+      {
+        "slide": 13,
+        "start_seconds": 706.4
+      },
+      {
+        "slide": 14,
+        "start_seconds": 718.08
+      },
+      {
+        "slide": 15,
+        "start_seconds": 810.46
+      },
+      {
+        "slide": 16,
+        "start_seconds": 889.52
+      },
+      {
+        "slide": 17,
+        "start_seconds": 978.44
+      },
+      {
+        "slide": 18,
+        "start_seconds": 1065.39
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1115
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1127.78
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1230.36
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1328.88
+      },
+      {
+        "slide": 23,
+        "start_seconds": 1408.49
+      },
+      {
+        "slide": 24,
+        "start_seconds": 1417.6
+      },
+      {
+        "slide": 25,
+        "start_seconds": 1492.9
+      },
+      {
+        "slide": 26,
+        "start_seconds": 1559.42
+      },
+      {
+        "slide": 27,
+        "start_seconds": 1650.28
+      },
+      {
+        "slide": 28,
+        "start_seconds": 1709.93
+      },
+      {
+        "slide": 29,
+        "start_seconds": 1756.58
+      },
+      {
+        "slide": 30,
+        "start_seconds": 1800.54
+      },
+      {
+        "slide": 31,
+        "start_seconds": 1846.55
+      },
+      {
+        "slide": 32,
+        "start_seconds": 1893.15
+      },
+      {
+        "slide": 33,
+        "start_seconds": 1946.1
+      }
+    ],
+    "date": "2026-12-18"
   }
 }
