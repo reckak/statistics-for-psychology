@@ -9,6 +9,31 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="oprava-prehravace-2026-12-18"></a>
+
+## 2026-12-18 – Přehrávač prezentací: pozastavení a posun při obnově nahrávky
+
+Kontrola kapitoly 2 odhalila dvě vzácné chyby funkce `obnov()` v `assets/prezentace/prehravac.js`,
+která po vypršení adresy nebo výpadku sítě načte nahrávku znovu. Autor zvolil jejich opravu:
+
+- **Pozastavená nahrávka se sama rozběhla,** pokud obnova přišla mezi voláním `pause()` a událostí
+  `pause`. Přehrávač si nově pamatuje poslední pokyn hned. Stav `paused` sám nestačí, protože
+  Chromium při chybě sítě pozastavuje nahrávku samo a ta má po obnově hrát dál.
+- **Nahrávka po obnově hrála od začátku,** pokud prohlížeč neprovedl posun na cílový snímek.
+  Přehrávač nově i tento posun ověří a zopakuje.
+
+Samovolně se chyby podařilo zachytit jen jednou (pozastavení v Chromiu, posun ve WebKitu); při
+510 a 180 cílených opakováních nenastaly. `check-prehravac.cjs` je proto vyvolává uměle. S původním
+přehrávačem oba testy selhaly v obou prohlížečích a test posunu dal stejné příznaky jako původní
+selhání. U prvního selhání v Chromiu je souběh s obnovou pravděpodobná, ne doložená příčina.
+
+**Kontroly:** `check-prehravac.cjs` s novými testy prošel u kapitol 1–10 v Chromiu i WebKitu s místními
+nahrávkami i s nahrávkami z vydání a u kapitoly 2 v osmi dalších opakováních. `check-html.cjs`,
+`check-table-layout.cjs` a `check-doc-maps.cjs` bez chyb; kniha se znovu nevykreslovala, ve webu se
+změnil jen tento skript.
+
+**Omezení:** neověřeno v Safari ani na iPhonu.
+
 <a id="prezentace-s-vykladem-opravy-2026-12-18"></a>
 
 ## 2026-12-18 – Prezentace s výkladem: oslovení v řešeních a grafy k úloze 4
@@ -26,15 +51,8 @@ Na pokyn autora byla odstraněna dvě omezení z [předchozího záznamu](#preze
 
 **Kontroly:** převod DOCX přes Pandoc před úpravou a po ní se liší jen v uvedených větách. Celá
 kniha se vykreslila bez varování; `check-html.cjs`, `check-table-layout.cjs` a `check-doc-maps.cjs`
-bez chyb. `check-prehravac.cjs` (kapitoly 1–10, Chromium a WebKit, místní nahrávky) prošel,
-u nezměněné kapitoly 2 ale až při opakování.
-
-**Nález v přehrávači (neopraveno):** kontrola kapitoly 2 dvakrát selhala, pokaždé jinde.
-V Chromiu nahrávka po pozastavení a šipce zpět hrála; ve WebKitu po obnově vypršené adresy hrála
-od začátku místo od cílového snímku. Při opakování se chyby neukázaly (Chromium 510 pokusů s daným
-krokem, WebKit 12 celých kontrol). Cílený pokus v obou prohlížečích potvrdil souběh ve funkci
-`obnov()` v `prehravac.js`: obnova zdroje mezi voláním `pause()` a událostí `pause` pozastavenou
-nahrávku znovu spustí. Zda právě on způsobil první selhání, doloženo není.
+bez chyb. `check-prehravac.cjs` (kapitoly 1–10, Chromium a WebKit, místní nahrávky) při tom dvakrát
+selhal u nezměněné kapitoly 2, pokaždé jinde; vedlo to k [opravě přehrávače](#oprava-prehravace-2026-12-18).
 
 **Omezení:** upravené DOCX nebyly otevřeny ve Wordu.
 
