@@ -6,13 +6,15 @@
 
 Wilsonův interval, vzdálenosti k mezím, očekávané četnosti, rezidua, poměr šancí a párová data. Změněné komentáře mají čísla 5, 7, 8, 9, 10, 11, 16, 17, 18, 19, 21, 22, 23, 24, 25, 27, 28, 29, 30.
 
-[Manifest](kapitola_09_podily_a_kategorialni_data_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 425 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_09_podily_a_kategorialni_data_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 425 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nahrávka podle tohoto scénáře vznikla 2026-12-18 po snímcích ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)); údaje jsou v manifestu (`audio`, `web_audio`), po poslechu ji 2026-12-18 schválil autor.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 23. Starší příklady níže mají původní tvar.
 
 Po poslechu seznamu výslovnosti autorem má scénář na snímku 24 zápis „pla​cebem“ s nulovou mezerou místo „placebem“ ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)). Starší záznamy níže mají původní zápis.
 
 Slovo „studie“ má scénář od 2026-12-18 v běžném pravopisu, na snímcích 11, 22, 23, 24, 25, 29 a 30 ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie-pravopis)). Starší záznamy níže mají původní zápis.
+
+Po poslechu autora mají od 2026-12-18 nový zápis „Woldův“ (snímky 7, 8 a 10) a „Denjelsová“ (snímky 23, 25 a 30) ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-jmena)); tyto snímky byly znovu nahrány. Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 
@@ -33,17 +35,17 @@ a organizační pokyny. Nepovinná rozšíření kapitoly nevykládá; retrospek
 studii zmiňuje jen jednou větou u poměru šancí, stejně jako poznámky.
 
 Text má **5 172 slov**. Při tempu 105–125 slov za minutu vychází odhad na
-**41–49 minut** bez dalších pauz; předchozí scénář měl 5 002 slov. Syntéza
-nebyla spuštěna; hlas a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
+**41–49 minut** bez dalších pauz; předchozí scénář měl 5 002 slov. Hlas
+a nastavení syntézy popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
-## Dosavadní nahrávky
+## Předchozí nahrávky
 
 Místní nahrávky hlasem Adam (43:03) a Judita (36:21) vznikly z předchozího
 scénáře se slovně ohlašovanými snímky. Novému scénáři ani aktualizované
 prezentaci neodpovídají a nebyly změněny. Manifest je uchovává beze ztráty
-v položkách `audio` a `alternate_audio` spolu s SHA-256 předchozího scénáře
-a jeho tehdejšími kontrolami (`previous_script`). Nová syntéza je na
-rozhodnutí autora.
+v položkách `previous_audio` a `alternate_audio` spolu s SHA-256 předchozího scénáře
+a jeho tehdejšími kontrolami (`previous_script`).
+Současnou nahrávku popisuje úvod tohoto dokumentu.
 
 ## Formát scénáře
 
@@ -93,8 +95,8 @@ Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozho
   linie: vysvětlení hodnoty 1,96 a hodnota pro π = 0,40 na snímku 8,
   věta o kritických hodnotách 1,96² = 3,84 na snímku 16 a Pearsonovo
   reziduum na snímku 19.
-- **Jména v původním pravopisu** nebyla ověřena poslechem; u ženského tvaru
-  Danielsová může hlas měkce vyslovit „ni“.
+- **Jména** mají původní pravopis kromě přepisů Woldův, Denjelsová
+  a Kramérovo. Nahrávku s nimi po poslechu schválil autor 2026-12-18.
 - **Desetinná čísla ve větách s předložkou** zůstávají v základním tvaru
   („od nula​celá​tři​nula do nula​celá​sedm​nula“, „činil šest​celých​osm
   procenta“), jak je obvyklé při čtení po číslicích.
@@ -128,7 +130,8 @@ převzaty z kapitoly a výkladového sešitu.
 | kritická, teoreticky | kritycká, teoretycky a tvary | Tvrdé ti. |
 | homogenita | homogenyta a tvary | Tvrdé ni. |
 | senioři | senyjoři, senyjory a tvary | Tvrdé ni a přechod mezi samohláskami. |
-| Wald, Wilson, Newcomb, Fisher, McNemar, Howell, Field, Pearson, Danielsová | původní pravopis s českými koncovkami | Upřesnění R53 z 2026-12-01; bez poslechového ověření. |
+| Wald, Danielsová | Woldův, Denjelsová a tvary | Volba autora po poslechu 2026-12-18; původní pravopis četl hlas s „a“ a počeštěle. |
+| Wilson, Newcomb, Fisher, McNemar, Howell, Field, Pearson | původní pravopis s českými koncovkami | Upřesnění R53 z 2026-12-01; bez poslechového ověření. |
 | Cramérovo V | Kramérovo vé | Český přepis švédského příjmení; bez poslechového ověření. |
 | chí-kvadrát, p-hodnota, z-test, t-test | chí​kvadrát, pé​hodnota, zed​test, té​test | Spojovník nahrazen U+200B. |
 | p, π, π₀, z, N, f, e, q, V, φ | pé, pí, pí s indexem nula, zed, velké en, ef, é, kvé, vé, fí | Mluvené názvy písmen. |
@@ -155,6 +158,6 @@ znaku; všechny stojí mezi písmeny a text neobsahuje doslovný řetězec
 
 ## Omezení
 
-Kontrola je pouze textová: syntéza ani poslech neproběhly. Výslovnost jmen
-v původním pravopisu a přepisu Kramérovo zůstává neověřená. Časy snímků
-vzniknou až z časování slov po syntéze.
+Kontrola je pouze textová; syntéza ani poslech nebyly její součástí. Výslovnost
+v nahrávce po poslechu schválil autor. Časy snímků
+nahrávky jsou v `web_audio.chapter_starts`.

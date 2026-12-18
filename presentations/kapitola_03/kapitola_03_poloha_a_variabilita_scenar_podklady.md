@@ -31,8 +31,8 @@ Text má **5 045 slov**. Při tempu 105–125 slov za minutu vychází odhad na
 **40–48 minut** bez dalších pauz. Pro srovnání: scénář kapitoly 1 má
 3 954 slov, kapitoly 10 4 172 slov a kapitol 7–9 4 827 až 5 002 slov.
 Kapitola 3 zavádí mnoho ukazatelů a výklad provádí řadou dosazení, proto je
-scénář na horní hranici dosavadních kapitol. Syntéza nebyla spuštěna; hlas
-a nastavení popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
+scénář na horní hranici dosavadních kapitol. Hlas
+a nastavení syntézy popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
 
@@ -158,4 +158,4 @@ každého snímku, grafy na grafových snímcích a slovník.
 
 ## Nahrávka
 
-Nahrávka nebyla vytvořena; syntéza ani poslech neproběhly.
+Současnou nahrávku popisuje úvod tohoto dokumentu a manifest (`audio`, `web_audio`).

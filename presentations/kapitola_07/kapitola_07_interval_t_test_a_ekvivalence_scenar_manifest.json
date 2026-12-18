@@ -342,8 +342,8 @@
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md (pro pokračování dosavadní nahrávky Creative Claw, speech/heygen-voice-1, hlas Adam, čeština, rychlost 1); nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -829,12 +829,483 @@
     "standalone_letters_note": "Á, É a Í jsou názvy studií A, E a I (samostatná písmena záměrně)."
   },
   "limitations": [
-    "Kontrola scénáře je pouze textová: jeho nová syntéza ani poslech neproběhly.",
-    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
-    "Zápis studie poslechl autor 2026-12-18 ve zkušebních větách, nikoli v nahrávce tohoto scénáře.",
-    "Časy snímků pro novou nahrávku vzniknou až z časování slov po syntéze; časy v klíči audio patří ke staré nahrávce."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
   "audio": {
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "2c9849ed1c17e9e460d49d62725552f0277455577a2d093d84f164cd116b7770",
+    "synthesis_input_sha256": "f17b82d18a42e57c5d7a2dc1208da8fd2bcfe90a8f08743c231da24f1750d8a9",
+    "raw_slides": "audio/kapitola_07/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 663,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 31.2,
+        "gain_db": 2,
+        "credits": 9,
+        "sha256": "85f23ae758eb6aff92793ceeb44e4ae8a1e6cae042a59de1663ab302b5fb5b50"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 47.76,
+        "gain_db": 2.4,
+        "credits": 13,
+        "sha256": "4420811d01710a2209ab2619e20cd662e2aa14cf28e4a366176258c8461377f1"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 10.56,
+        "gain_db": 2.2,
+        "credits": 3,
+        "sha256": "13c5777c015d4b82124158b294cef6a3a20a63853065b7baa456c828d55438db"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 95.36,
+        "gain_db": 2.5,
+        "credits": 25,
+        "sha256": "8ed2d4991b4a3e4d9cb808e66f55e2b6fbb34a28690cd7128a882af286553b4e"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 98.88,
+        "gain_db": 3,
+        "credits": 27,
+        "sha256": "7246daa1f66bd8141205553543fded63ff7dcc047fce47deb633e75caea3130d"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 103.36,
+        "gain_db": 2.6,
+        "credits": 27,
+        "sha256": "dcd2880c7da309fe840b763823f739da92720ea8ab92896240d19bf030b41959"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 87.6,
+        "gain_db": 2.1,
+        "credits": 24,
+        "sha256": "7571a4f3d8d633029389a8ba8b85c0d5560f904e1be447d1c92a31ec4e7555b2"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 10.16,
+        "gain_db": 1.5,
+        "credits": 3,
+        "sha256": "bf2514448c4bda7c6fb0b3e19a148eef07fe2a3a467c28ddfa2628203eb5d29b"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 98.72,
+        "gain_db": 2.5,
+        "credits": 26,
+        "sha256": "cdfaa1be34747e34cb7ea20ad11c6859209693b03c78067c8d389ea2a504c45c"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 113.52,
+        "gain_db": 2.2,
+        "credits": 32,
+        "sha256": "23acc041a580dc8730d6687c260f0259a70e993e8a64530c0b54b3f1380bde68"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 84.08,
+        "gain_db": 2.4,
+        "credits": 22,
+        "sha256": "8903a0a08633dd4ae69d0b514d4aeba199d256dcbbedab74e23efdc8694773b7"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 92.16,
+        "gain_db": 2.7,
+        "credits": 24,
+        "sha256": "3eb6eba04b5af9ecede0a32560db8d224398371c93b02e49fe8d46a0ecd97e33"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 89.44,
+        "gain_db": 2.5,
+        "credits": 25,
+        "sha256": "d17e2e5065c9c2aeca96ebe3e37733e9ee1ae6b5bfee64abc98ac199ec00c6de"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 96.16,
+        "gain_db": 2.3,
+        "credits": 26,
+        "sha256": "2dafcf8407ad8ccf2b6933be93f0f61839e73c7facedf4134a1d6d4473a620a1"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 13.84,
+        "gain_db": 0.6,
+        "credits": 4,
+        "sha256": "f589eb7190c8082b2fa2355bd96b132dc957c9a5ca8e40ceea751c0e7b6ebf49"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 100.72,
+        "gain_db": 2.5,
+        "credits": 26,
+        "sha256": "cedff126b1d584077d7b1815b28978a7d0e25b99371854361ddd67fce66c8266"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 103.84,
+        "gain_db": 2,
+        "credits": 29,
+        "sha256": "93f9e128f49fd27d63a214b296390e6759212c8247127934d27348e3bebdd8b2"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 101.52,
+        "gain_db": 2.3,
+        "credits": 27,
+        "sha256": "9545fc251634e4461a71e79ad56cfc64f1054a473b4b564ccc52fd274d33a369"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 94.4,
+        "gain_db": 2.5,
+        "credits": 24,
+        "sha256": "71c32f7ddda62fbe38d66e9b5bae82d2e5b652e1a14b1b8811e6f76f0c4d0f60"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 9.92,
+        "gain_db": 1.6,
+        "credits": 3,
+        "sha256": "269b065010872bc2da06197d1c8fc169f2465b39132697ced621ef5b116ca902"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 98,
+        "gain_db": 2.8,
+        "credits": 26,
+        "sha256": "dfb8164883469ecd7047d65a6a0b31d740a9fa00edca2b6ffe3833b4013411bf"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 82.32,
+        "gain_db": 2.1,
+        "credits": 23,
+        "sha256": "e28baa0878186b6f4b439c05d0f0dded37599302efda253512c5194cadba5a50"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 108,
+        "gain_db": 2.5,
+        "credits": 30,
+        "sha256": "a7eeda41d7b614f373d783769babb0ad596805bb87700d2e27a9911c34c47234"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 12.72,
+        "gain_db": 1.5,
+        "credits": 4,
+        "sha256": "c728e7f9259990940a7b60809d11142da115738a1d5286ad7e97c6ab0281c9af"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 104.56,
+        "gain_db": 3.1,
+        "credits": 27,
+        "sha256": "5a290eae79ed1c1a2ba86c85f8fbd859062273f9f89958d670232202b9073e3e"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 76.32,
+        "gain_db": 2.4,
+        "credits": 20,
+        "sha256": "6d239383e931dbfc230cfcbbf6d027407d366cd07ac6e73f8b70e4812dee03f9"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 113.36,
+        "gain_db": 2.2,
+        "credits": 31,
+        "sha256": "b0980f027065386a89beb0b2da8be6e68e88de39b55d69ea11899080bca026f4"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 15.68,
+        "gain_db": 2.1,
+        "credits": 5,
+        "sha256": "69c1294c5166becc3f1b1108ca08f19580f4587f3942742f7a659416ca91c7c2"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 93.12,
+        "gain_db": 2.8,
+        "credits": 23,
+        "sha256": "e791fd43015b94db1e97babef45ef9e9ab3a5e96496290f88af6887f036e8bc5"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 88.32,
+        "gain_db": 2.4,
+        "credits": 23,
+        "sha256": "7f5b71363e960a4667d005ebc8ee57556eeba792ee8f8d404f213a80a895c38c"
+      },
+      {
+        "slide": 31,
+        "duration_seconds": 84.8,
+        "gain_db": 1.9,
+        "credits": 24,
+        "sha256": "df3d99167452e6e878b057493d5065a45c9b5d1e9eefe47ad404766ee14b82ef"
+      },
+      {
+        "slide": 32,
+        "duration_seconds": 106.4,
+        "gain_db": 2.5,
+        "credits": 28,
+        "sha256": "ca9e7caca438f85ca1e984f7ca0bb1de453b1243f6f265b0d27325305a68ee3f"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávku autor po poslechu přijal („Jinak se zdá být vše v pořádku“); rozsah poslechu autor neuvedl."
+    },
+    "path": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_Adam_96k.mp3",
+    "sha256": "a73a891e3eaea2f3de269af76603bcdba9d5a1e14e9f36f9f09597d2eef997c7",
+    "duration_seconds": 2485.45,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Interval spolehlivosti, jednovýběrový t-test a test ekvivalence",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 31.75
+      },
+      {
+        "slide": 3,
+        "title": "Od rozhodnutí testu k odhadu",
+        "start_seconds": 80.09
+      },
+      {
+        "slide": 4,
+        "title": "Co víme po z-testu a co ne",
+        "start_seconds": 91.28
+      },
+      {
+        "slide": 5,
+        "title": "Bodový a intervalový odhad: obrácení úvahy",
+        "start_seconds": 187.24
+      },
+      {
+        "slide": 6,
+        "title": "Výpočet 95% intervalu při známé σ",
+        "start_seconds": 286.74
+      },
+      {
+        "slide": 7,
+        "title": "Co znamená „95 %“",
+        "start_seconds": 390.75
+      },
+      {
+        "slide": 8,
+        "title": "Šířka intervalu a t-rozdělení",
+        "start_seconds": 478.97
+      },
+      {
+        "slide": 9,
+        "title": "Šířka intervalu: spolehlivost, variabilita, velikost výběru",
+        "start_seconds": 489.73
+      },
+      {
+        "slide": 10,
+        "title": "Když dosadíme s: t-rozdělení",
+        "start_seconds": 589.04
+      },
+      {
+        "slide": 11,
+        "title": "Kvantily t-rozdělení",
+        "start_seconds": 703.11
+      },
+      {
+        "slide": 12,
+        "title": "Interval s t-kvantilem v pěti krocích",
+        "start_seconds": 787.77
+      },
+      {
+        "slide": 13,
+        "title": "Opakované intervaly s výběrovou s",
+        "start_seconds": 880.52
+      },
+      {
+        "slide": 14,
+        "title": "Normalita, odolnost a nezávislost",
+        "start_seconds": 970.56
+      },
+      {
+        "slide": 15,
+        "title": "Jednovýběrový t-test",
+        "start_seconds": 1067.27
+      },
+      {
+        "slide": 16,
+        "title": "Jednovýběrový t-test na datech pozornosti",
+        "start_seconds": 1081.68
+      },
+      {
+        "slide": 17,
+        "title": "Věcná interpretace a srovnání se z-testem",
+        "start_seconds": 1182.98
+      },
+      {
+        "slide": 18,
+        "title": "Skutečná data: psychomotorický vývoj dětí",
+        "start_seconds": 1287.39
+      },
+      {
+        "slide": 19,
+        "title": "Interval a t-test v Excelu",
+        "start_seconds": 1389.46
+      },
+      {
+        "slide": 20,
+        "title": "Interval a p-hodnota",
+        "start_seconds": 1484.34
+      },
+      {
+        "slide": 21,
+        "title": "Vnitřek intervalu: hodnoty, které test nezamítá",
+        "start_seconds": 1494.89
+      },
+      {
+        "slide": 22,
+        "title": "Tři cesty k témuž rozhodnutí",
+        "start_seconds": 1593.46
+      },
+      {
+        "slide": 23,
+        "title": "Jednostranný test a 90% interval",
+        "start_seconds": 1676.38
+      },
+      {
+        "slide": 24,
+        "title": "Test ekvivalence",
+        "start_seconds": 1784.95
+      },
+      {
+        "slide": 25,
+        "title": "Online verze testu: kde začíná důležitý rozdíl",
+        "start_seconds": 1798.25
+      },
+      {
+        "slide": 26,
+        "title": "Obrácené hypotézy testu ekvivalence",
+        "start_seconds": 1903.46
+      },
+      {
+        "slide": 27,
+        "title": "Dva jednostranné testy a 90% interval",
+        "start_seconds": 1980.36
+      },
+      {
+        "slide": 28,
+        "title": "Čtyři kombinace a sdělení výsledků",
+        "start_seconds": 2094.23
+      },
+      {
+        "slide": 29,
+        "title": "Devět studií vůči pásmu ekvivalence",
+        "start_seconds": 2110.53
+      },
+      {
+        "slide": 30,
+        "title": "Čtyři kombinace a jejich závěry",
+        "start_seconds": 2204.21
+      },
+      {
+        "slide": 31,
+        "title": "Co ekvivalence vůči normě dokládá a co ne",
+        "start_seconds": 2293.09
+      },
+      {
+        "slide": 32,
+        "title": "Jak výsledky sdělit",
+        "start_seconds": 2378.45
+      }
+    ]
+  },
+  "revision": {
+    "date": "2026-12-18",
+    "slides_changed": [
+      1,
+      4,
+      6,
+      10,
+      12,
+      14,
+      17,
+      18,
+      23,
+      29,
+      30,
+      32
+    ],
+    "audio_generated": false,
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "sí+U+200B+aj",
+          "to": "cé+U+200B+í",
+          "count": 1,
+          "slides": [
+            32
+          ]
+        },
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 18,
+          "slides": [
+            18,
+            25,
+            27,
+            29,
+            30,
+            31,
+            32
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        },
+        {
+          "from": "s+U+200B+tudyj",
+          "to": "studi",
+          "count": 18,
+          "slides": [
+            18,
+            25,
+            27,
+            29,
+            30,
+            31,
+            32
+          ],
+          "basis": "Poslech kapitoly 6 a zkušebních vět autorem"
+        }
+      ]
+    }
+  },
+  "previous_audio": {
     "date": "2026-11-09",
     "file": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_Adam.mp3",
     "sha256": "f78f65c08c0d2032b7e91ed65d602319073348d78ae9522d193b75cd31102564",
@@ -1032,8 +1503,8 @@
         0.9990990054423692
       ],
       "part_alignment_lags_seconds": [
-        0.0,
-        0.0,
+        0,
+        0,
         2.2675736961451248e-05,
         2.2675736961451248e-05,
         2.2675736961451248e-05,
@@ -1481,66 +1952,146 @@
       "note": "Údaje předchozího manifestu z 2026-11-09 o scénáři, z něhož nahrávka vznikla; rozsahy znaků se týkají tehdejšího scénáře včetně slovního ohlašování."
     }
   },
-  "revision": {
-    "date": "2026-12-18",
-    "slides_changed": [
-      1,
-      4,
-      6,
-      10,
-      12,
-      14,
-      17,
-      18,
-      23,
-      29,
-      30,
-      32
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_07_interval_t_test_a_ekvivalence_Adam_96k.mp3",
+    "path": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_Adam_96k.mp3",
+    "sha256": "a73a891e3eaea2f3de269af76603bcdba9d5a1e14e9f36f9f09597d2eef997c7",
+    "bytes": 29831092,
+    "bitrate": 96018,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2485.45,
+    "embedded_chapters": 32,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 31.75
+      },
+      {
+        "slide": 3,
+        "start_seconds": 80.09
+      },
+      {
+        "slide": 4,
+        "start_seconds": 91.28
+      },
+      {
+        "slide": 5,
+        "start_seconds": 187.24
+      },
+      {
+        "slide": 6,
+        "start_seconds": 286.74
+      },
+      {
+        "slide": 7,
+        "start_seconds": 390.75
+      },
+      {
+        "slide": 8,
+        "start_seconds": 478.97
+      },
+      {
+        "slide": 9,
+        "start_seconds": 489.73
+      },
+      {
+        "slide": 10,
+        "start_seconds": 589.04
+      },
+      {
+        "slide": 11,
+        "start_seconds": 703.11
+      },
+      {
+        "slide": 12,
+        "start_seconds": 787.77
+      },
+      {
+        "slide": 13,
+        "start_seconds": 880.52
+      },
+      {
+        "slide": 14,
+        "start_seconds": 970.56
+      },
+      {
+        "slide": 15,
+        "start_seconds": 1067.27
+      },
+      {
+        "slide": 16,
+        "start_seconds": 1081.68
+      },
+      {
+        "slide": 17,
+        "start_seconds": 1182.98
+      },
+      {
+        "slide": 18,
+        "start_seconds": 1287.39
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1389.46
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1484.34
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1494.89
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1593.46
+      },
+      {
+        "slide": 23,
+        "start_seconds": 1676.38
+      },
+      {
+        "slide": 24,
+        "start_seconds": 1784.95
+      },
+      {
+        "slide": 25,
+        "start_seconds": 1798.25
+      },
+      {
+        "slide": 26,
+        "start_seconds": 1903.46
+      },
+      {
+        "slide": 27,
+        "start_seconds": 1980.36
+      },
+      {
+        "slide": 28,
+        "start_seconds": 2094.23
+      },
+      {
+        "slide": 29,
+        "start_seconds": 2110.53
+      },
+      {
+        "slide": 30,
+        "start_seconds": 2204.21
+      },
+      {
+        "slide": 31,
+        "start_seconds": 2293.09
+      },
+      {
+        "slide": 32,
+        "start_seconds": 2378.45
+      }
     ],
-    "audio_generated": false,
-    "pronunciation_corrected": {
-      "date": "2026-12-18",
-      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
-      "changes": [
-        {
-          "from": "sí+U+200B+aj",
-          "to": "cé+U+200B+í",
-          "count": 1,
-          "slides": [
-            32
-          ]
-        },
-        {
-          "from": "studyj",
-          "to": "s+U+200B+tudyj",
-          "count": 18,
-          "slides": [
-            18,
-            25,
-            27,
-            29,
-            30,
-            31,
-            32
-          ],
-          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
-        },
-        {
-          "from": "s+U+200B+tudyj",
-          "to": "studi",
-          "count": 18,
-          "slides": [
-            18,
-            25,
-            27,
-            29,
-            30,
-            31,
-            32
-          ],
-          "basis": "Poslech kapitoly 6 a zkušebních vět autorem"
-        }
-      ]
-    }
+    "date": "2026-12-18"
   }
 }

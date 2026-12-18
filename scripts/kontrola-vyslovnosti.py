@@ -5,7 +5,7 @@ Vyžaduje Python 3.10+ bez externích knihoven. Neodesílá text k syntéze.
 
 Seznam je redakční výběr ze scénářů kapitol 1–9: každá položka zkouší jiný jev,
 od slova je zpravidla jeden tvar a čísla zastupuje několik příkladů na typ.
-Slova, která hlas čte anglicky jen v souvislém textu, jsou v seznamu v celé větě.
+Slova, u nichž výslovnost závisí na souvislém textu, jsou v seznamu v celé větě.
 Zápis je stejný jako ve scénářích; prostřední tečka zde značí nulovou mezeru.
 Skript skončí chybou, pokud položka ve scénářích už není, a upozorní na slova
 s nulovou mezerou (mimo čísla), která seznam nezastupuje. Nové přepisy dy, ty,
@@ -23,9 +23,9 @@ DEST = Path("presentations/kontrolni_scenare")
 NAZEV = "vyslovnost"
 
 SEZNAM = {
-    "Jména": """Bayesova, Celsia, Cohenovo, Danielsová, Everitta, Fahrenheita, Fielda,
+    "Jména": """Bayesova, Celsia, Everitta, Fahrenheita, Fielda,
         Fisherův, Gelman, Howell, Howellovy, Kramérovo, McNemarův, Newcombův, Pythagorovy,
-        Stern, Waldův, Velčova, Wilsonův, Wilsonovými""",
+        Stern, Velčova, Wilsonův, Wilsonovými""",
     "Angličtina a Excel": """ampersand, binom·tečka·dyst, Excelu, kaunt·ifs, kurt,
         norm·tečka·es·tečka·dyst, norm·tečka·es·tečka·inv, online, percentyl·tečka·ink,
         screening, screeningovým, SKEW, smodch·tečka·výběr·tečka·es, softwaru,
@@ -44,7 +44,7 @@ SEZNAM = {
         panyky, parametrycký, percentyl, pozityvní, praktycky, predyktoru, problematycké,
         relatyvní, reprezentatyvní, senyjorů, senzityvita, standardyzace, stanyn, statystyka,
         statystycky, subjektyvní, systematycky, technyckou, teoretycky,
-        trénynku, typů, validyta, vinsorizace""",
+        typů, validyta, vinsorizace""",
     "Další cizí slova": """analýza, anorexií, aposteriorní, aproximace, aspirinu, bimodální,
         binomické, entropie, exaktní, exces, faktoriál, homogenyty, hypotéza, inferenční,
         inteligenci, interpretace, intervence, kategoriální, kauzální, koeficient, konjunkční,
@@ -63,8 +63,11 @@ SEZNAM = {
         devadesát·pět·celých·čtyři, sto·čtyři·celých·jedna·dva·pět, minus třicet,
         minus nula·celá·osm·čtyři·jedna, minus jedna·celá·devět·šest""",
     "Násobky a složeniny": "dvakrát, desettisíckrát, dvojnásobek, devadesátipětiprocentní",
-    "Slova podobná angličtině (v celé větě)": """Ve skutečné studii ji obvykle spočítat nedokážeme,
-        Vraťme se k parkovací studii, Pilotní studie porovnala krátkou intervenci s kontrolní podmínkou""",
+    "Slova ověřovaná v celé větě": """Ve skutečné studii ji obvykle spočítat nedokážeme,
+        Vraťme se k parkovací studii, Pilotní studie porovnala krátkou intervenci s kontrolní podmínkou,
+        Kouenovo dé vztahuje rozdíl průměrů ke směrodatné odchylce jednotlivých hodnot,
+        Pro posouzení účinku tréningu ale sledujte dolní úsečku,
+        Tomuto postupu se říká Woldův interval, Pro studii Denjelsové vychází nula·celá·dva·pět""",
 }
 
 # Spojení, která zastupuje jiná položka seznamu, ačkoli začínají jinak.

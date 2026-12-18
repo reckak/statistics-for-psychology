@@ -124,8 +124,15 @@ a čtení čísel upravuje [R97](rozhodnuti/postupy-a-dokumentace.md#r97-scenare
 - U výrazů určených k anglické výslovnosti ponech původní zápis, například
   `Pearson`, `jitter` a `bootstrap`. V české větě zachovej běžné skloňování
   a odvozování, například „Pearsonův korelační koeficient“. Pro tyto
-  výrazy nepoužívej český fonetický přepis. Výjimkou je jméno Welch:
-  zapisuj `Velčův`, `Velčova`, protože původní tvar četl hlas s „ch“.
+  výrazy nepoužívej český fonetický přepis. Výjimkou jsou jména, která
+  hlas v původním pravopisu četl špatně: Welch `Velčův`, `Velčova`, Cohen
+  `Kouenovo`, `Kouenova`, Wald `Woldův`, `Woldova` a Daniels `Denjelsová`,
+  `Denjelsové`
+  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-jmena)).
+- „Trénink“ v tvarech s koncovkou zapisuj s „g“: `tréningu`, `tréningem`
+  ([upřesnění](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-jmena)).
+  Je to výjimka z přepisu na „ny“. Tvar bez koncovky zkoušený není;
+  vyslovuje se s „k“ a před použitím jej ověř v celé větě.
 - Autorem schválené zápisy po poslechu
   ([upřesnění R53](rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)):
   `mechanyzmus` (vyslovované „z“), `vinsorizace`, `vinsorizovaný`,

@@ -6,7 +6,7 @@
 
 Směrodatná chyba, návaznost příkladů a společné čtení intervalů a testů. Změněné komentáře mají čísla 1, 4, 6, 10, 12, 14, 17, 18, 23, 29, 30, 32.
 
-[Manifest](kapitola_07_interval_t_test_a_ekvivalence_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 479 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_07_interval_t_test_a_ekvivalence_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 479 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nahrávka podle tohoto scénáře vznikla 2026-12-18 po snímcích ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)); údaje jsou v manifestu (`audio`, `web_audio`), po poslechu ji 2026-12-18 schválil autor.
 
 Po poslechu seznamu výslovnosti autorem čte scénář na snímku 32 zkratku CI česky, „cé​í“ místo „sí​aj“ ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)). Starší záznamy níže mají původní zápis.
 
@@ -33,7 +33,7 @@ Text má **4 553 slov** (slova jednoho čísla spojená nulovou mezerou se poč�
 jako jedno slovo; dřívější verze se slovním ohlašováním snímků a běžnými
 mezerami v číslech měla podle svého manifestu 4 827 slov). Při tempu 105–125 slov
 za minutu vychází odhad na **36–44 minut** bez dalších pauz; stará nahrávka
-dřívější verze trvala 38:43. Nová syntéza nebyla spuštěna; hlas a nastavení
+dřívější verze trvala 38:43. Hlas a nastavení syntézy
 popisuje [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
@@ -47,7 +47,7 @@ Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozho
 - **Vstup pro syntézu** je scénář bez řádků se značkami (řádek značky se
   vynechá i se svým koncem řádku). Manifest u každého snímku uvádí značku
   (`marker`) a rozsah znaků `start_character`–`end_character` v tomto vstupu;
-  časy snímků nové nahrávky vzniknou až z časování slov po syntéze.
+  časy snímků nahrávky jsou v `web_audio.chapter_starts`.
 - Desetinná čísla se čtou po číslicích: celá část číslovkou, potom „celá“,
   „celé“ nebo „celých“ a jednotlivé číslice včetně nul, například
   „čtyřicet​dva​celých​nula​osm“, „nula​celá​nula​dva​tři“ nebo
@@ -180,7 +180,7 @@ jejich výpis je v manifestu. Manifest uchovává SHA-256 scénáře, vstupu
 a podkladů, rozsah znaků a počet slov každého snímku, grafy na grafových
 snímcích a slovník.
 
-## Nahrávka
+## Předchozí nahrávka
 
 Místní nahrávka `kapitola_07_interval_t_test_a_ekvivalence_Adam.mp3`
 (Creative Claw, `speech/heygen-voice-1`, hlas Adam, čeština, rychlost 1,
@@ -191,8 +191,8 @@ proběhly technické kontroly souboru (dekódování, délka, pořadí, úrovně
 a pauzy), nikoli poslech. Úprava snímku 23 podle
 [R75](../../docs/rozhodnuti/kapitola-07.md#r75-oboustranny-jednostranny-interval)
 z 2026-11-13 (SHA-256 `8fae621f…`, v pracovní kopii CRLF `8689ad3b…`) už
-syntetizována nebyla. Údaje o nahrávce zůstávají v klíči `audio` manifestu
+syntetizována nebyla. Údaje o nahrávce zůstávají v klíči `previous_audio` manifestu
 i s časy kapitol, záznamem o úpravě po nahrávce a údaji předchozího manifestu.
 Nahrávka **neodpovídá** tomuto scénáři: liší se úvodem, slovním ohlašováním
-snímků, čtením čísel a několika formulacemi. Novou syntézu je třeba spustit jen
-na výslovnou žádost; MP3 se necommituje.
+snímků, čtením čísel a několika formulacemi.
+Současnou nahrávku popisuje úvod tohoto dokumentu. MP3 se necommituje.

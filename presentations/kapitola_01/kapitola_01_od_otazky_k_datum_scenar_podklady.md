@@ -30,7 +30,7 @@ studií v mluveném výkladu nezaznějí.
 
 Text má **3 954 slov**. Při tempu 105–125 slov za minutu vychází odhad na
 **32–38 minut** bez dalších pauz (scénář kapitoly 10 má 4 172 slov).
-Syntéza nebyla spuštěna; hlas a nastavení popisuje
+Hlas a nastavení syntézy popisuje
 [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
@@ -126,4 +126,4 @@ znaků a počet slov každého snímku, grafy na grafových snímcích a slovní
 
 ## Nahrávka
 
-Nahrávka nebyla vytvořena; syntéza ani poslech neproběhly.
+Současnou nahrávku popisuje úvod tohoto dokumentu a manifest (`audio`, `web_audio`).

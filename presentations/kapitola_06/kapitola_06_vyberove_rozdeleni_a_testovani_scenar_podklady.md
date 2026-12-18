@@ -30,7 +30,7 @@ Text má **5 331 slov** (slova jednoho čísla spojená nulovou mezerou se poč�
 jako jedno slovo; dřívější verze se slovním ohlašováním snímků a běžnými mezerami
 v číslech měla 5 714 slov). Při tempu 105–125 slov za minutu vychází odhad na
 **43–51 minut** bez dalších pauz; stará nahrávka dřívější verze trvala 46:07.
-Nová syntéza nebyla spuštěna; hlas a nastavení popisuje
+Hlas a nastavení syntézy popisuje
 [TEXT2SPEECH.md](../../docs/TEXT2SPEECH.md).
 
 ## Formát scénáře
@@ -44,7 +44,7 @@ Scénář je připraven podle dohody autora z 2026-12-17 ([R97](../../docs/rozho
 - **Vstup pro syntézu** je scénář bez řádků se značkami (řádek značky se
   vynechá i se svým koncem řádku). Manifest u každého snímku uvádí značku
   (`marker`) a rozsah znaků `start_character`–`end_character` v tomto vstupu;
-  časy snímků nové nahrávky vzniknou až z časování slov po syntéze.
+  časy snímků nahrávky jsou v `web_audio.chapter_starts`.
 - Desetinná čísla se čtou po číslicích: celá část číslovkou, potom „celá“,
   „celé“ nebo „celých“ a jednotlivé číslice včetně nul, například
   „šest​celých​osm​osm“, „nula​celá​nula​nula​jedna​dva“ nebo
@@ -153,7 +153,7 @@ znaků U+200B ve 107 různých slovech; jejich výpis je v manifestu. Manifest
 uchovává SHA-256 scénáře, vstupu a podkladů, rozsah znaků a počet slov
 každého snímku, grafy na grafových snímcích a slovník.
 
-## Nahrávka
+## Předchozí nahrávka
 
 Místní nahrávka `kapitola_06_vyberove_rozdeleni_a_testovani_Adam.mp3`
 (Creative Claw, `speech/heygen-voice-1`, hlas Adam, čeština, rychlost 1,
@@ -161,7 +161,7 @@ Místní nahrávka `kapitola_06_vyberove_rozdeleni_a_testovani_Adam.mp3`
 z **předchozí verze scénáře** (SHA-256 `bfda3274…`; dřívější manifest uváděl
 hash pracovní kopie s konci řádků CRLF `c24a0528…`, obsah je shodný). Tehdy
 proběhly technické kontroly souboru (dekódování, délka, pořadí, úrovně
-a pauzy), nikoli poslech. Údaje o ní zůstávají v klíči `audio` manifestu
+a pauzy), nikoli poslech. Údaje o ní zůstávají v klíči `previous_audio` manifestu
 i s časy kapitol. Nahrávka **neodpovídá** tomuto scénáři: liší se úvodem,
-slovním ohlašováním snímků, čtením čísel a několika formulacemi. Novou syntézu
-je třeba spustit jen na výslovnou žádost; MP3 se necommituje.
+slovním ohlašováním snímků, čtením čísel a několika formulacemi.
+Současnou nahrávku popisuje úvod tohoto dokumentu. MP3 se necommituje.

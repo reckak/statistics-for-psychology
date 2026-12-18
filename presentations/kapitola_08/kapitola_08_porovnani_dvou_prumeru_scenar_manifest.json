@@ -1,8 +1,8 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt",
-  "script_sha256": "cc381c28027c331cfb0693ee0a5e5e6b9e70674abea46a00e409d921e9570791",
-  "synthesis_input_sha256": "0dd6e9e4a311f60b8334723ede348cb38229974dbf25033c7095b95383e0b921",
+  "script_sha256": "2f5a34ba1a6d3135030e1a084c802a0c810c1b6785047c1150ae56f346af72b3",
+  "synthesis_input_sha256": "ab3c7331aec7ac6ad0246dd67277bab5e49289e3e6e3ca3399f31159a0e66544",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
@@ -305,8 +305,8 @@
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -341,8 +341,8 @@
     },
     {
       "term": "trénink",
-      "spoken": "trénynk a tvary",
-      "origin": "Tvrdé ni; návaznost na scénář kapitoly 10.",
+      "spoken": "tréningem, tréningu",
+      "origin": "Zápis zvolil autor 2026-12-18 po poslechu nahrávky a zkušebních vět (ElevenLabs v4 Adam); v tvarech s koncovkou se vyslovuje g, zápis trénynk četl hlas s k.",
       "text_check": "applied"
     },
     {
@@ -365,8 +365,8 @@
     },
     {
       "term": "Cohen, Howell, Everitt, Gelman, Stern",
-      "spoken": "Cohenovo, Howellovy, Howell, Howella, Everitta, Gelman a Stern",
-      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle doplnění R53 z 2026-12-01 (jako Pearson a Cohen ve scénáři kapitoly 10); nahrazuje dřívější přepisy Kouenovo a Hauel.",
+      "spoken": "Kouenovo, Kouenova, Howellovy, Howell, Howella, Everitta, Gelman a Stern",
+      "origin": "Původní pravopis jmen určených k anglické výslovnosti podle doplnění R53 z 2026-12-01 (jako Pearson a Cohen ve scénáři kapitoly 10); nahrazuje dřívější přepis Hauel. Jméno Cohen: Zápis zvolil autor 2026-12-18 po poslechu nahrávky a zkušebních vět (ElevenLabs v4 Adam); v původním pravopisu je hlas četl se znělým h.",
       "text_check": "applied"
     },
     {
@@ -596,6 +596,8 @@
     "testováni",
     "testování",
     "totiž",
+    "tréningem",
+    "tréningu",
     "té​rozdělení",
     "tím",
     "tímto",
@@ -849,12 +851,542 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
-    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
-    "Zápis studie poslechl autor 2026-12-18 ve zkušebních větách, nikoli v nahrávce tohoto scénáře.",
-    "Časy snímků vzniknou až z časování slov po syntéze."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
   "audio": {
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "2f5a34ba1a6d3135030e1a084c802a0c810c1b6785047c1150ae56f346af72b3",
+    "synthesis_input_sha256": "ab3c7331aec7ac6ad0246dd67277bab5e49289e3e6e3ca3399f31159a0e66544",
+    "raw_slides": "audio/kapitola_08/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 683,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 71.6,
+        "gain_db": 1.9,
+        "credits": 20,
+        "sha256": "54848b2c573b046164c87ba34fa4084aa0c19611f5b4a11098d2b5f29280972e"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 54.64,
+        "gain_db": 1.8,
+        "credits": 15,
+        "sha256": "ab95de0f40372ae86a3136df877c0337e070a38257e14b59efbf31dd30226817"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 11.2,
+        "gain_db": 2.1,
+        "credits": 3,
+        "sha256": "eeaad161e5147748d45a789351d4ff63d853912980bcc3202c79a60ee08356d2"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 67.68,
+        "gain_db": 2.3,
+        "credits": 18,
+        "sha256": "8711e42708d0458f947a4a380644ac25e6b348baa4dd03c7fd0a5681803d8b0d"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 72.8,
+        "gain_db": 2,
+        "credits": 20,
+        "sha256": "df673fefdd5448f4ab0ae3f0c4da51b4ca5ae7049048226bc15700db39ac0313"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 58.56,
+        "gain_db": 2.6,
+        "credits": 16,
+        "sha256": "097843f75ab52351bec2c8aa61a6cda491c1b595af5ce02ec241e795ba110c0c"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 13.36,
+        "gain_db": 1.8,
+        "credits": 4,
+        "sha256": "3c4a24a0010ceeadd82b6cb83681ae7bda427c651ad11b720967545801adad91"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 91.28,
+        "gain_db": 2.46,
+        "credits": 24,
+        "sha256": "853fef558a54426d46c4487fcfa7718fe5e4414e2192b38db45a3b425ea99d92"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 104,
+        "gain_db": 2.7,
+        "credits": 27,
+        "sha256": "faf63ffd65df5002f7dd989f96929d6afd9711e0082ccfc349d0b3194be5d841"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 114.72,
+        "gain_db": 2.78,
+        "credits": 31,
+        "sha256": "70df31579d25c844bebd8bab1320f5a71b19332df81bff9380a8a1dccde9fb17"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 14.72,
+        "gain_db": 1.2,
+        "credits": 5,
+        "sha256": "070817ad26e73299ae90c490962834077146313aa33b9a08bcba8d908ae964fe"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 70.32,
+        "gain_db": 2.4,
+        "credits": 19,
+        "sha256": "9999d285a47fda14fc2527786a7cf16f50a1a41843acf668198d24c6c55da503"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 93.12,
+        "gain_db": 1.7,
+        "credits": 25,
+        "sha256": "aaf4741bd8a698c1fffd7d2d0dec8c0605d9b3bf2be9160610803652fa8303ec"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 113.52,
+        "gain_db": 2.1,
+        "credits": 31,
+        "sha256": "4a8d5b5492c2cccf5c1fa41b9e329b461677b4bc7557974892eeeb34ea4e26d6"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 14.88,
+        "gain_db": 1.8,
+        "credits": 4,
+        "sha256": "151ac232cf4ef88276c858b04ff5f55141e7ec201bb61ae03984f2a8a915f5f4"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 124.64,
+        "gain_db": 2.9,
+        "credits": 33,
+        "sha256": "e1bdf9c54fd760d2215a79047e9473c2b9d1246893500d27a97589b0f8f608d1"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 119.68,
+        "gain_db": 3,
+        "credits": 32,
+        "sha256": "e144a077ab051d26d0676254f2031671ac4ed4ba1e6ea222b27b551973674817"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 109.6,
+        "gain_db": 2.7,
+        "credits": 29,
+        "sha256": "fefe0e78a73b10fbba94500471a833f36f72f55d696430b291d1b3b90b9a3fd7"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 139.04,
+        "gain_db": 2.6,
+        "credits": 38,
+        "sha256": "9ffbcac241064ea9929b48c3352795a461cdaf7a6de5dc38fc10949928a93da8"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 103.44,
+        "gain_db": 2.4,
+        "credits": 29,
+        "sha256": "ca6178c1c318fb80178e41920d591995faa0f94ddb5e7aed851838458c26ce89"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 132.08,
+        "gain_db": 2.9,
+        "credits": 35,
+        "sha256": "039b05b53a63e12563803677edff909ce3ee447c7b1896ca9a8d5dbc6efa662e"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 17.92,
+        "gain_db": 1.9,
+        "credits": 5,
+        "sha256": "01f197828bb43a47266f55aa4a8e99ffa1f98c66c4fb81f5822ce47b3911c2b6"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 128.72,
+        "gain_db": 2.9,
+        "credits": 35,
+        "sha256": "ff3b3f0ecb4090bc106bdb02daf06e63653a3a86d9e2502158ebdc1a834539d8"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 93.84,
+        "gain_db": 1.9,
+        "credits": 26,
+        "sha256": "0bb1e7b6e1cef3f9e34b2da97ae52b865842b94f728f62615b24c8a56c669eb8"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 16.8,
+        "gain_db": 1.9,
+        "credits": 5,
+        "sha256": "920a6edff869dff80bf18656c5039095f072314ede91f3463ff010fffec75237"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 120.8,
+        "gain_db": 3.1,
+        "credits": 32,
+        "sha256": "b7e2afdc9f7932967fdff0fe4af161fb9443664bc03fd1b33dde765ac87ec590"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 130.16,
+        "gain_db": 2.8,
+        "credits": 35,
+        "sha256": "584bdbbbbc3d7323542b7184531ce74155fc58ab75dc314055a19f189a140f07"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 136.48,
+        "gain_db": 2.9,
+        "credits": 36,
+        "sha256": "f11db5687c09268c2d073c194feb2ed731d306fbff1e9a9739745c81402fe577"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 12.24,
+        "gain_db": 2.7,
+        "credits": 4,
+        "sha256": "c8987f219d858cc6f5ee006de27096ba60821cab7e8a539889646d4e198cf209"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 77.04,
+        "gain_db": 2,
+        "credits": 22,
+        "sha256": "e44f7a5ee2a69f4f4f9a8e14bf542fdb4a04cf31dfcb1513b1ed14a6af8f82c6"
+      },
+      {
+        "slide": 31,
+        "duration_seconds": 95.44,
+        "gain_db": 2.5,
+        "credits": 25,
+        "sha256": "30d147d6f7b545e909ef9594c83d1e645354b7d4d6170740439a3b3e26b78f38"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávka schválena po poslechu („Ano, v pořádku“); předtím byly na připomínku autora znovu nahrány snímky 1, 2, 9, 23, 27 a 31; rozsah poslechu autor neuvedl."
+    },
+    "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_Adam_96k.mp3",
+    "sha256": "5b11a20fe68fbe1ffe5ea06488469bdebf3a065ed006716ec62a8ed500b524bc",
+    "duration_seconds": 2542.41,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Porovnání dvou průměrů: párová data a nezávislé skupiny",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 72.2
+      },
+      {
+        "slide": 3,
+        "title": "Párová data, nebo nezávislé skupiny?",
+        "start_seconds": 127.35
+      },
+      {
+        "slide": 4,
+        "title": "Dvě podoby téže otázky",
+        "start_seconds": 139.16
+      },
+      {
+        "slide": 5,
+        "title": "Rozhoduje uspořádání studie, ne čísla",
+        "start_seconds": 207.51
+      },
+      {
+        "slide": 6,
+        "title": "Jak vypadají v datové matici",
+        "start_seconds": 280.87
+      },
+      {
+        "slide": 7,
+        "title": "Párový t-test",
+        "start_seconds": 339.99
+      },
+      {
+        "slide": 8,
+        "title": "Úplné a neúplné dvojice",
+        "start_seconds": 353.96
+      },
+      {
+        "slide": 9,
+        "title": "Rozdílové skóre a párový t-test",
+        "start_seconds": 445.85
+      },
+      {
+        "slide": 10,
+        "title": "Varianta A: výpočet a interpretace",
+        "start_seconds": 550.36
+      },
+      {
+        "slide": 11,
+        "title": "Kdy párování zpřesňuje odhad",
+        "start_seconds": 665.66
+      },
+      {
+        "slide": 12,
+        "title": "Stejná data, chybná analýza",
+        "start_seconds": 680.89
+      },
+      {
+        "slide": 13,
+        "title": "Proč rozdíly kolísají méně",
+        "start_seconds": 751.71
+      },
+      {
+        "slide": 14,
+        "title": "Co párování neřeší",
+        "start_seconds": 845.41
+      },
+      {
+        "slide": 15,
+        "title": "Dvě nezávislé skupiny",
+        "start_seconds": 959.52
+      },
+      {
+        "slide": 16,
+        "title": "Směrodatná chyba rozdílu dvou průměrů",
+        "start_seconds": 975.02
+      },
+      {
+        "slide": 17,
+        "title": "Klasický t-test: společný odhad rozptylu",
+        "start_seconds": 1100.29
+      },
+      {
+        "slide": 18,
+        "title": "Parkovací studie bez známé σ",
+        "start_seconds": 1220.52
+      },
+      {
+        "slide": 19,
+        "title": "Welchův t-test: když se rozptyly liší",
+        "start_seconds": 1330.67
+      },
+      {
+        "slide": 20,
+        "title": "Kterou variantu zvolit",
+        "start_seconds": 1470.3
+      },
+      {
+        "slide": 21,
+        "title": "Předpoklady a odolnost",
+        "start_seconds": 1574.29
+      },
+      {
+        "slide": 22,
+        "title": "Jak velký je rozdíl",
+        "start_seconds": 1706.9
+      },
+      {
+        "slide": 23,
+        "title": "Původní jednotky a Cohenovo d",
+        "start_seconds": 1725.44
+      },
+      {
+        "slide": 24,
+        "title": "Párová data: kterou směrodatnou odchylku?",
+        "start_seconds": 1854.77
+      },
+      {
+        "slide": 25,
+        "title": "Rozdíl posuzujeme přímo",
+        "start_seconds": 1949.17
+      },
+      {
+        "slide": 26,
+        "title": "Dva intervaly vedle sebe nejsou interval rozdílu",
+        "start_seconds": 1966.61
+      },
+      {
+        "slide": 27,
+        "title": "Změna ve dvou skupinách: intervence a kontrola",
+        "start_seconds": 2088.05
+      },
+      {
+        "slide": 28,
+        "title": "Ekvivalence dvou skupin",
+        "start_seconds": 2218.82
+      },
+      {
+        "slide": 29,
+        "title": "Volba postupu a sdělení výsledků",
+        "start_seconds": 2355.89
+      },
+      {
+        "slide": 30,
+        "title": "Který postup?",
+        "start_seconds": 2368.76
+      },
+      {
+        "slide": 31,
+        "title": "Ukázka sdělení výsledků",
+        "start_seconds": 2446.34
+      }
+    ]
+  },
+  "revision": {
+    "date": "2026-12-18",
+    "slides_changed": [
+      1,
+      3,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      19,
+      20,
+      23,
+      24,
+      26,
+      27,
+      28,
+      31
+    ],
+    "audio_generated": false,
+    "decimal_form_unified": {
+      "date": "2026-12-18",
+      "form": "celých po složených číslovkách končících na 1–4 (R97)",
+      "slides": [
+        14,
+        18,
+        19
+      ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "Welchův",
+          "to": "Velčův",
+          "count": 7,
+          "slides": [
+            19,
+            20,
+            21,
+            30
+          ]
+        },
+        {
+          "from": "Welchova",
+          "to": "Velčova",
+          "count": 5,
+          "slides": [
+            2,
+            19,
+            21,
+            31
+          ]
+        },
+        {
+          "from": "Welchovým",
+          "to": "Velčovým",
+          "count": 1,
+          "slides": [
+            19
+          ]
+        },
+        {
+          "from": "sí+U+200B+aj",
+          "to": "cé+U+200B+í",
+          "count": 1,
+          "slides": [
+            31
+          ]
+        },
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 13,
+          "slides": [
+            3,
+            4,
+            16,
+            18,
+            21,
+            23,
+            24,
+            28,
+            31
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        },
+        {
+          "from": "s+U+200B+tudyj",
+          "to": "studi",
+          "count": 13,
+          "slides": [
+            3,
+            4,
+            16,
+            18,
+            21,
+            23,
+            24,
+            28,
+            31
+          ],
+          "basis": "Poslech kapitoly 6 a zkušebních vět autorem"
+        },
+        {
+          "from": "Cohen",
+          "to": "Kouen",
+          "count": 4,
+          "slides": [
+            2,
+            9,
+            23,
+            31
+          ],
+          "basis": "Poslech nahrávky a zkušebních vět autorem"
+        },
+        {
+          "from": "trénynk",
+          "to": "tréning",
+          "count": 5,
+          "slides": [
+            1,
+            9,
+            27
+          ],
+          "basis": "Poslech nahrávky a zkušebních vět autorem"
+        }
+      ]
+    }
+  },
+  "previous_audio": {
     "status": "recording_of_previous_script",
     "note": "Místní MP3 z 2026-11-17 patří k předchozímu scénáři s vyslovovanými oznámeními snímků (SHA-256 v script_sha256). Nový scénář podle R97 mu neodpovídá; nahrávka ani její soubor nebyly změněny, nová syntéza neproběhla.",
     "script_sha256": "d6e1765026f0376547b99d1350d6cc5da85ea6906a5fc3edf54cb525d16e50c0",
@@ -1285,114 +1817,142 @@
       "note": "Úplné znění předchozího manifestu (oznámení snímků, slovník a kontroly tehdejšího scénáře) je v historii Gitu."
     }
   },
-  "revision": {
-    "date": "2026-12-18",
-    "slides_changed": [
-      1,
-      3,
-      8,
-      9,
-      10,
-      12,
-      13,
-      14,
-      16,
-      19,
-      20,
-      23,
-      24,
-      26,
-      27,
-      28,
-      31
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_08_porovnani_dvou_prumeru_Adam_96k.mp3",
+    "path": "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_Adam_96k.mp3",
+    "sha256": "5b11a20fe68fbe1ffe5ea06488469bdebf3a065ed006716ec62a8ed500b524bc",
+    "bytes": 30514055,
+    "bitrate": 96016,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2542.41,
+    "embedded_chapters": 31,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 72.2
+      },
+      {
+        "slide": 3,
+        "start_seconds": 127.35
+      },
+      {
+        "slide": 4,
+        "start_seconds": 139.16
+      },
+      {
+        "slide": 5,
+        "start_seconds": 207.51
+      },
+      {
+        "slide": 6,
+        "start_seconds": 280.87
+      },
+      {
+        "slide": 7,
+        "start_seconds": 339.99
+      },
+      {
+        "slide": 8,
+        "start_seconds": 353.96
+      },
+      {
+        "slide": 9,
+        "start_seconds": 445.85
+      },
+      {
+        "slide": 10,
+        "start_seconds": 550.36
+      },
+      {
+        "slide": 11,
+        "start_seconds": 665.66
+      },
+      {
+        "slide": 12,
+        "start_seconds": 680.89
+      },
+      {
+        "slide": 13,
+        "start_seconds": 751.71
+      },
+      {
+        "slide": 14,
+        "start_seconds": 845.41
+      },
+      {
+        "slide": 15,
+        "start_seconds": 959.52
+      },
+      {
+        "slide": 16,
+        "start_seconds": 975.02
+      },
+      {
+        "slide": 17,
+        "start_seconds": 1100.29
+      },
+      {
+        "slide": 18,
+        "start_seconds": 1220.52
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1330.67
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1470.3
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1574.29
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1706.9
+      },
+      {
+        "slide": 23,
+        "start_seconds": 1725.44
+      },
+      {
+        "slide": 24,
+        "start_seconds": 1854.77
+      },
+      {
+        "slide": 25,
+        "start_seconds": 1949.17
+      },
+      {
+        "slide": 26,
+        "start_seconds": 1966.61
+      },
+      {
+        "slide": 27,
+        "start_seconds": 2088.05
+      },
+      {
+        "slide": 28,
+        "start_seconds": 2218.82
+      },
+      {
+        "slide": 29,
+        "start_seconds": 2355.89
+      },
+      {
+        "slide": 30,
+        "start_seconds": 2368.76
+      },
+      {
+        "slide": 31,
+        "start_seconds": 2446.34
+      }
     ],
-    "audio_generated": false,
-    "decimal_form_unified": {
-      "date": "2026-12-18",
-      "form": "celých po složených číslovkách končících na 1–4 (R97)",
-      "slides": [
-        14,
-        18,
-        19
-      ]
-    },
-    "pronunciation_corrected": {
-      "date": "2026-12-18",
-      "basis": "Poslech seznamu výslovnosti a zkušebních slov autorem (ElevenLabs v4 Adam)",
-      "changes": [
-        {
-          "from": "Welchův",
-          "to": "Velčův",
-          "count": 7,
-          "slides": [
-            19,
-            20,
-            21,
-            30
-          ]
-        },
-        {
-          "from": "Welchova",
-          "to": "Velčova",
-          "count": 5,
-          "slides": [
-            2,
-            19,
-            21,
-            31
-          ]
-        },
-        {
-          "from": "Welchovým",
-          "to": "Velčovým",
-          "count": 1,
-          "slides": [
-            19
-          ]
-        },
-        {
-          "from": "sí+U+200B+aj",
-          "to": "cé+U+200B+í",
-          "count": 1,
-          "slides": [
-            31
-          ]
-        },
-        {
-          "from": "studyj",
-          "to": "s+U+200B+tudyj",
-          "count": 13,
-          "slides": [
-            3,
-            4,
-            16,
-            18,
-            21,
-            23,
-            24,
-            28,
-            31
-          ],
-          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
-        },
-        {
-          "from": "s+U+200B+tudyj",
-          "to": "studi",
-          "count": 13,
-          "slides": [
-            3,
-            4,
-            16,
-            18,
-            21,
-            23,
-            24,
-            28,
-            31
-          ],
-          "basis": "Poslech kapitoly 6 a zkušebních vět autorem"
-        }
-      ]
-    }
+    "date": "2026-12-18"
   }
 }

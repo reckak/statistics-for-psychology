@@ -131,5 +131,5 @@ slovo na sh či sch bez nulové mezery nebo původní podobu ze slovníku
 výslovnosti. Nulové mezery (147 znaků v 52 různých celcích) jsou ověřeny
 podle kódu znaku. Konce řádků jsou LF bez BOM (`.gitattributes`).
 
-Poslech ani syntéza neproběhly; textová kontrola dokládá použití přepisů,
+Poslech ani syntéza nebyly součástí této kontroly; textová kontrola dokládá použití přepisů,
 nikoli skutečnou výslovnost.

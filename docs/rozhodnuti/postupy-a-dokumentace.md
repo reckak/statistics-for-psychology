@@ -631,6 +631,8 @@ U+200B a výrazy určené k anglické výslovnosti si zachovaly původní
 pravopis. Rozsah, umístění znaku a příklady udržuje
 [slovník výslovnosti](../TEXT2SPEECH.md#slovník-výslovnosti).
 
+Pro jména Cohen, Wald a Daniels je 2026-12-18 nahradil [přepis zvolený po poslechu](#r53-upresneni-2026-12-18-jmena).
+
 <a id="r53-doplneni-2026-12-01-bez-spojovniku"></a>
 
 ### Upřesnění 2026-12-01 — Nulové mezery ve výslovnostních přepisech
@@ -726,6 +728,24 @@ se v čase 0:56 přečte „study (pauza) je přebíráme“, a navrhl vyzkouše
 nahraných zápisů 21 vět (`stu​dyje` a `studie`) zvolil „studie“.
 Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
 
+<a id="r53-upresneni-2026-12-18-jmena"></a>
+
+### Upřesnění 2026-12-18 — Cohen, Wald, Daniels a trénink po poslechu
+
+Ve scénářích se zapisuje `Kouenovo`, `Woldův`, `Denjelsová` a v tvarech s koncovkou `tréningu`,
+`tréningem`. Jména Cohen, Wald a Daniels jsou tím další výjimkou z [původního pravopisu
+anglických jmen](#r53-doplneni-2026-12-01), „trénink“ z přepisu tvrdého „ni“ na „ny“.
+
+**Rozsah:** scénáře kapitol 8 a 9 (snímky 8/1, 8/2, 8/9, 8/23, 8/27, 8/31, 9/7, 9/8, 9/10, 9/23,
+9/25 a 9/30) a další nové nebo znovu nahrávané snímky. V kapitolách 1–7 tato slova nejsou. Scénář
+kapitoly 10 má dosud dřívější zápisy, podle kterých vznikla jeho nahrávka.
+
+**Doklad:** autor po poslechu kapitol 7–9 uvedl, že „Cohenovo“ hlas čte „se znělým h“, „tréninkem“
+s „k“, „Waldův“ s „a“ a „Danielsová“ počeštěle, a navrhl výslovnost „Kouenovo“, „tréningem“,
+„Woldův“ a „Denyjelsová“. Ze zkušební nahrávky 22 vět s jedenácti zápisy potom vybral
+„Kouenovo, tréningem, Woldův, Denjelsová“.
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
 <a id="r53-upresneni-2026-12-18-snimky"></a>
 
 ### Upřesnění 2026-12-18 — Nahrávky po snímcích
@@ -752,8 +772,8 @@ když najdu chybu ve výslovnosti, můžu se vždy zaměřit na konkrétní sní
 konkrétní audio soubor k příslušnému snímku. Nakonec bych samozřejmě pro každou
 prezentaci audio soubory sloučil a převedl je na domluvený nižší bitrate.“ K návrhu
 začít jednou kapitolou uvedl: „Udělal bych kompromis a postupoval vždy po trojici
-kapitol“. Upravený plán s odhadem kreditů schválil téhož dne. Nahrávky první a druhé trojice
-(kapitoly 1–6) schválil po poslechu a opravách slova „studie“ rovněž 2026-12-18. Aktuální pravidlo udržuje
+kapitol“. Upravený plán s odhadem kreditů schválil téhož dne. Nahrávky všech tří trojic
+(kapitoly 1–9) schválil po poslechu a opravách rovněž 2026-12-18. Aktuální pravidlo udržuje
 [TEXT2SPEECH.md](../TEXT2SPEECH.md#nahravky-po-snimcich).
 
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)

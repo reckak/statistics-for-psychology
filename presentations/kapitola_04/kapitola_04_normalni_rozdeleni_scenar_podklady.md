@@ -85,4 +85,4 @@ a výsledky textových kontrol jsou v [manifestu](kapitola_04_normalni_rozdeleni
 Kontrola je pouze textová: scénář neobsahuje číslice, matematické značky,
 řecká písmena, zkratky, URL ani značky snímků ve vstupu pro syntézu; žádné
 slovo jednoho čísla neodděluje běžná mezera a každá nulová mezera stojí mezi
-písmeny. Poslech ani syntéza neproběhly.
+písmeny. Poslech ani syntéza nebyly její součástí.
