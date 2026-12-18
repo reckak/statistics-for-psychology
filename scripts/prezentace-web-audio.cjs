@@ -54,6 +54,7 @@ if (manifestName.length !== 1) fail(`ve složce ${rel(presDir)} čekám právě 
 const manifestPath = path.join(presDir, manifestName[0]);
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const audio = manifest.audio;
+if (audio && audio.raw_slides) fail('nahrávka je po snímcích bez oznámení; použijte scripts/prezentace-audio-snimky.cjs --sloucit');
 if (!audio || !audio.path || !Array.isArray(audio.chapter_starts)) fail('manifest nemá audio.path a audio.chapter_starts');
 const zdroj = path.join(ROOT, audio.path);
 if (!fs.existsSync(zdroj)) fail(`chybí originální nahrávka ${audio.path}`);

@@ -6,7 +6,9 @@
 
 Předpoklady modelu, oba směry rozdílu, porovnání testů po řádcích a více testů. Změněné komentáře mají čísla 1, 4, 5, 6, 10, 14, 16, 17, 21, 23, 25, 26, 29, 30, 31.
 
-[Manifest](kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 377 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 394 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+
+Slovo „studie“ má scénář od 2026-12-18 zapsané s nulovou mezerou za „s“, „s​tudyje“, na snímcích 1, 4, 7, 10, 12, 16, 19, 23, 26, 27, 29 a 31 ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)). Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 

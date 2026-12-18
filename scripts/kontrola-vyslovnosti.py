@@ -5,6 +5,7 @@ Vyžaduje Python 3.10+ bez externích knihoven. Neodesílá text k syntéze.
 
 Seznam je redakční výběr ze scénářů kapitol 1–9: každá položka zkouší jiný jev,
 od slova je zpravidla jeden tvar a čísla zastupuje několik příkladů na typ.
+Slova, která hlas čte anglicky jen v souvislém textu, jsou v seznamu v celé větě.
 Zápis je stejný jako ve scénářích; prostřední tečka zde značí nulovou mezeru.
 Skript skončí chybou, pokud položka ve scénářích už není, a upozorní na slova
 s nulovou mezerou (mimo čísla), která seznam nezastupuje. Nové přepisy dy, ty,
@@ -42,7 +43,7 @@ SEZNAM = {
         mezikvartylové, minymální, motyvace, multymodální, negatyvní, normatyvní, ordynální,
         panyky, parametrycký, percentyl, pozityvní, praktycky, predyktoru, problematycké,
         relatyvní, reprezentatyvní, senyjorů, senzityvita, standardyzace, stanyn, statystyka,
-        statystycky, studyje, studyjí, subjektyvní, systematycky, technyckou, teoretycky,
+        statystycky, subjektyvní, systematycky, technyckou, teoretycky,
         trénynku, typů, validyta, vinsorizace""",
     "Další cizí slova": """analýza, anorexií, aposteriorní, aproximace, aspirinu, bimodální,
         binomické, entropie, exaktní, exces, faktoriál, homogenyty, hypotéza, inferenční,
@@ -62,6 +63,8 @@ SEZNAM = {
         devadesát·pět·celých·čtyři, sto·čtyři·celých·jedna·dva·pět, minus třicet,
         minus nula·celá·osm·čtyři·jedna, minus jedna·celá·devět·šest""",
     "Násobky a složeniny": "dvakrát, desettisíckrát, dvojnásobek, devadesátipětiprocentní",
+    "Slova podobná angličtině (v celé větě)": """S·tudyje má pro rozdíl této velikosti malou přesnost,
+        Vraťme se k parkovací s·tudyji, V obou s·tudyjích pozorujeme průměr padesát·jedna bodů""",
 }
 
 # Spojení, která zastupuje jiná položka seznamu, ačkoli začínají jinak.

@@ -6,9 +6,11 @@
 
 Alespoň deset odpovědí, srovnání skupin u screeningu a zkrácení binomických výpočtů. Změněné komentáře mají čísla 1, 2, 6, 13, 17, 20, 21, 23, 25, 26, 28, 29, 31, 33, 34, 35.
 
-[Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 473 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_05_pravdepodobnost_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 474 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 26, 34. Starší příklady níže mají původní tvar.
+
+Slovo „studie“ má scénář od 2026-12-18 zapsané s nulovou mezerou za „s“, „s​tudyje“, na snímku 12 ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)). Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 

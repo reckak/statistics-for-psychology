@@ -3,7 +3,7 @@ Tato nahrávka doprovází výkladovou část prezentace k šesté kapitole. Př
 
 Výzkumníci pozorovali řidiče, kteří odjížděli z parkoviště. Ti, na jejichž místo čekalo jiné auto, odjížděli v průměru o necelých sedm sekund déle. Kdybychom ale pozorovali jiných dvě​stě řidičů, vyšla by jiná čísla. Jak poznat, zda výsledek jednoho výzkumu říká něco také o řidičích obecně?
 
-Nejprve popíšeme, jak se výsledky mění mezi výběry. Potom tento popis použijeme k testování hypotéz. Navazujeme na výběrovou variabilitu, normální model a binomické rozdělení z předchozích kapitol. Údaje skutečné parkovací studyje přebíráme z Howellovy učebnice. Vedle nich budeme pracovat s výukovým modelem a počítačovou simulací. Tyto zdroje čísel potřebujeme důsledně rozlišovat.
+Nejprve popíšeme, jak se výsledky mění mezi výběry. Potom tento popis použijeme k testování hypotéz. Navazujeme na výběrovou variabilitu, normální model a binomické rozdělení z předchozích kapitol. Údaje skutečné parkovací s​tudyje přebíráme z Howellovy učebnice. Vedle nich budeme pracovat s výukovým modelem a počítačovou simulací. Tyto zdroje čísel potřebujeme důsledně rozlišovat.
 
 [Snímek 2: Obsah přednášky]
 Obsah přednášky ukazuje celou cestu od kolísání výběrů k interpretaci testu. První část zavede výběrové rozdělení. Druhá popíše jeho šířku pomocí směrodatné chyby a vysvětlí zákon velkých čísel. Třetí přidá centrální limitní větu, která nám pomůže popsat tvar rozdělení průměrů a počítat jejich pravděpodobnosti.
@@ -14,15 +14,15 @@ Obsah přednášky ukazuje celou cestu od kolísání výběrů k interpretaci t
 Začneme výběrovým rozdělením. Zajímá nás, jakých hodnot může nabývat číslo vypočtené z výběru, jestliže výběr pořídíme znovu. Nejprve si ukážeme, proč takový popis potřebujeme.
 
 [Snímek 4: Rozdíl necelých sedmi sekund]
-Parkovací studyje porovnávala dvě skupiny po stu řidičích. Pokud na místo nikdo nečekal, trval odjezd v průměru třicet​dva​celých​jedna​pět sekundy. Pokud čekalo jiné auto, průměr činil třicet​devět​celých​nula​tři sekundy. Směrodatná odchylka dob byla v obou skupinách čtrnáct​celých​šest sekundy. Rozdíl průměrů je šest​celých​osm​osm sekundy.
+Parkovací s​tudyje porovnávala dvě skupiny po stu řidičích. Pokud na místo nikdo nečekal, trval odjezd v průměru třicet​dva​celých​jedna​pět sekundy. Pokud čekalo jiné auto, průměr činil třicet​devět​celých​nula​tři sekundy. Směrodatná odchylka dob byla v obou skupinách čtrnáct​celých​šest sekundy. Rozdíl průměrů je šest​celých​osm​osm sekundy.
 
 Pozorovaný rozdíl průměrů může odrážet obecný rozdíl mezi příslušnými skupinami řidičů. Může ale vzniknout i tím, kteří lidé se právě do pozorování dostali. Abychom obě vysvětlení posoudili, potřebujeme vědět, jak velké rozdíly vytváří samotné střídání výběrů.
 
 Postup na snímku má tři kroky. Výběrové rozdělení popíše možné hodnoty výsledku a jejich pravděpodobnosti. Směrodatná chyba vyčíslí jejich kolísání. Test hypotézy potom porovná pozorovaný výsledek s modelem podle předem stanoveného pravidla.
 
-Pro další výpočty si zvolíme výukový model populace dob odjezdu: průměr třicet​pět sekund, směrodatnou odchylku patnáct sekund a rozdělení zešikmené doprava. Z tohoto modelu bude počítač losovat simulované výběry. Neopakujeme původní analýzu skutečné studyje.
+Pro další výpočty si zvolíme výukový model populace dob odjezdu: průměr třicet​pět sekund, směrodatnou odchylku patnáct sekund a rozdělení zešikmené doprava. Z tohoto modelu bude počítač losovat simulované výběry. Neopakujeme původní analýzu skutečné s​tudyje.
 
-Už samotná data dovolují popsat rozdíl v pozorovaných skupinách. Zobecnění na další řidiče vyžaduje úvahu o výběru a jeho nejistotě. Otázka příčiny navíc závisí na uspořádání studyje. Než se k tomuto modelu vrátíme, ukážeme si princip na dvou jednodušších příkladech.
+Už samotná data dovolují popsat rozdíl v pozorovaných skupinách. Zobecnění na další řidiče vyžaduje úvahu o výběru a jeho nejistotě. Otázka příčiny navíc závisí na uspořádání s​tudyje. Než se k tomuto modelu vrátíme, ukážeme si princip na dvou jednodušších příkladech.
 
 [Snímek 5: Počet správných tipů jako statistika]
 V minulé kapitole student náhodně typoval odpovědi na dvacet otázek se čtyřmi možnostmi. Počet správných odpovědí měl binomické rozdělení s pravděpodobností úspěchu nula​celá​dva​pět. Nyní tento příklad přečteme jako výběrový problém.
@@ -59,7 +59,7 @@ Uprostřed je jeden výběr třiceti řidičů. Každý bod představuje jednoho
 
 Dole je histogram deseti​tisíc výběrových průměrů. Každý z těchto průměrů pochází z jednoho celého výběru třiceti řidičů. Průměr ze střední řady je pouze jedním z nich. Histogram je mnohem užší než rozdělení jednotlivých dob nahoře.
 
-První dvě rozdělení se týkají hodnot jednotlivých lidí. Třetí se týká výsledků celých výběrů vyjádřených jedním číslem. V běžné studyji přitom máme jen prostřední řádek, jeden skutečný výběr. O jeho výběrovém rozdělení usuzujeme pomocí modelu. Právě ono nám pomáhá posoudit, jak moc by se výsledek měnil při jiném výběru.
+První dvě rozdělení se týkají hodnot jednotlivých lidí. Třetí se týká výsledků celých výběrů vyjádřených jedním číslem. V běžné s​tudyji přitom máme jen prostřední řádek, jeden skutečný výběr. O jeho výběrovém rozdělení usuzujeme pomocí modelu. Právě ono nám pomáhá posoudit, jak moc by se výsledek měnil při jiném výběru.
 
 [Snímek 8: Velikost výběru a počet opakování]
 U velké populace už všechny výběry vypsat nedokážeme. Počítač ale může opakovat stejný postup: vylosovat výběr, spočítat jeho průměr a zaznamenat jej. Tak vzniká simulace výběrového rozdělení.
@@ -84,7 +84,7 @@ Levý graf porovnává jednotlivé řidiče s průměry sta řidičů. Obě rozd
 
 Pravý graf má na vodorovné ose velikost výběru a na svislé směrodatnou chybu. Křivka klesá, ale stále pomaleji. Ke zmenšení chyby na polovinu potřebujeme čtyřnásobně velký výběr. Ve jmenovateli je totiž odmocnina z počtu, nikoli samotný počet.
 
-Ve skutečném výzkumu populační sigmu obvykle neznáme. Nahrazujeme ji výběrovou směrodatnou odchylkou es. Vznikne odhad směrodatné chyby, es s indexem em, rovný es děleno odmocninou z en. Pro průměr každé skupiny zvlášť by z údajů parkovací studyje vyšlo čtrnáct​celých​šest děleno deseti, tedy jedna​celá​čtyři​šest sekundy. Odhad ale sám kolísá mezi výběry. Pro následující modelové výpočty pracujeme se známou směrodatnou chybou; odhad a jeho další nejistotu řeší kapitola sedm.
+Ve skutečném výzkumu populační sigmu obvykle neznáme. Nahrazujeme ji výběrovou směrodatnou odchylkou es. Vznikne odhad směrodatné chyby, es s indexem em, rovný es děleno odmocninou z en. Pro průměr každé skupiny zvlášť by z údajů parkovací s​tudyje vyšlo čtrnáct​celých​šest děleno deseti, tedy jedna​celá​čtyři​šest sekundy. Odhad ale sám kolísá mezi výběry. Pro následující modelové výpočty pracujeme se známou směrodatnou chybou; odhad a jeho další nejistotu řeší kapitola sedm.
 
 [Snímek 11: Zákon velkých čísel]
 S rostoucí velikostí výběru se průměry stále těsněji soustřeďují kolem populačního průměru. Zákon velkých čísel říká, že odchylka výběrového průměru od populační hodnoty větší než zvolená kladná mez je při rostoucím výběru stále méně pravděpodobná.
@@ -104,7 +104,7 @@ Směrodatná odchylka popisuje, jak moc se liší jednotliví lidé. V modelu do
 
 Výběrová variabilita označuje samotný jev: výsledky se mezi výběry mění. Směrodatná chyba toto kolísání vyčísluje. Pro průměry třiceti řidičů v našem modelu je přibližně dvě​celé​sedm​čtyři sekundy. Při větším počtu nezávislých pozorování se zmenšuje.
 
-Výběrová chyba je rozdíl mezi jedním konkrétním odhadem a skutečným populačním parametrem. Pokud výběr ukáže průměr třicet​šest​celých​pět sekundy při populačním průměru třicet​pět, chyba je plus jedna​celá​pět sekundy. V simulaci ji známe, protože známe i populaci. Ve skutečné studyji ji obvykle spočítat nedokážeme. Směrodatná chyba nám poskytuje měřítko obvyklého kolísání, nikoli přesnou chybu našeho jediného výsledku.
+Výběrová chyba je rozdíl mezi jedním konkrétním odhadem a skutečným populačním parametrem. Pokud výběr ukáže průměr třicet​šest​celých​pět sekundy při populačním průměru třicet​pět, chyba je plus jedna​celá​pět sekundy. V simulaci ji známe, protože známe i populaci. Ve skutečné s​tudyji ji obvykle spočítat nedokážeme. Směrodatná chyba nám poskytuje měřítko obvyklého kolísání, nikoli přesnou chybu našeho jediného výsledku.
 
 Systematycké zkreslení posouvá výsledky určitým směrem. Pokud například stopky pokaždé spustíme pozdě, naměřené doby soustavně zkrátíme. Více pozorování takovou chybu měření neodstraní. Směrodatná chyba může být malá, a přesto můžeme být kvůli zkreslení soustavně vedle.
 
@@ -152,7 +152,7 @@ V grafu je na vodorovné ose průměr výběru v sekundách, na svislé hustota.
 
 V Excelu si u funkce norm​tečka​dyst dejte pozor na třetí argument. Patří tam směrodatná chyba průměru, tedy jedna​celá​pět sekundy.
 
-Zatím jsme sledovali jeden průměr. V parkovací studyji potřebujeme porovnat dva.
+Zatím jsme sledovali jeden průměr. V parkovací s​tudyji potřebujeme porovnat dva.
 
 [Snímek 17: Rozdíl dvou průměrů jako statistika]
 Parkovací příklad porovnává dva výběrové průměry. Statystykou je nyní jejich rozdíl. I rozdíl průměrů má své výběrové rozdělení, protože při novém výběru by se změnily oba průměry.
@@ -177,7 +177,7 @@ Obě jsou statystycké hypotézy. Nulová poskytuje referenci, se kterou data po
 
 K odvození konkrétního výběrového rozdělení připojujeme další předpoklady modelu: velikosti výběrů, variabilitu a nezávislost. Samotné tvrzení o rovnosti průměrů by k určení celé křivky nestačilo. V našem zvoleném modelu má rozdíl průměrů střed nula a směrodatnou chybu přibližně dvě​celé​jedna​dva sekundy.
 
-Hypotézy se týkají populací. Rozdíl pozorovaných výběrových průměrů, šest​celých​osm​osm sekundy, už známe. Testovat nepotřebujeme jeho existenci v datech, ale porovnat jej s tím, co bychom očekávali při určité populační hypotéze. Význam závěru pro výzkumnou otázku pak závisí i na kvalitě měření a uspořádání studyje.
+Hypotézy se týkají populací. Rozdíl pozorovaných výběrových průměrů, šest​celých​osm​osm sekundy, už známe. Testovat nepotřebujeme jeho existenci v datech, ale porovnat jej s tím, co bychom očekávali při určité populační hypotéze. Význam závěru pro výzkumnou otázku pak závisí i na kvalitě měření a uspořádání s​tudyje.
 
 [Snímek 20: Směr testu a extrémnější výsledky]
 Které výsledky považujeme za extrémnější, určuje alternatyvní hypotéza. Oboustranný test se zajímá o rozdíly v kterémkoli směru. Jednostranný test sleduje předem určený směr, například delší odjezd při čekajícím autě.
@@ -221,7 +221,7 @@ Výsledek nyní vyjádříme ve dvou krocích. Rozhodnutí testu zní: na hladin
 
 Věcná interpretace se vrací k otázce o řidičích. Sledujeme směr rozdílu: při čekajícím autě byl odjezd pomalejší. Rozdíl průměrů je šest​celých​osm​osm sekundy, přibližně pětina průměrné doby bez čekajícího auta. Nejistotu vyjadřuje modelová směrodatná chyba rozdílu, přibližně dvě​celé​jedna​dva sekundy. V jiné dvojici výběrů by rozdíl mohl vyjít o několik sekund větší či menší.
 
-Uspořádání studyje ovšem omezuje závěr o příčině. Řidiči nebyli k podmínkám náhodně přiřazeni a skupiny se mohly lišit i jinak. Výsledek podporuje existenci rozdílu za předpokladů modelu. Samotné srovnání nedokazuje, že jej způsobilo čekající auto.
+Uspořádání s​tudyje ovšem omezuje závěr o příčině. Řidiči nebyli k podmínkám náhodně přiřazeni a skupiny se mohly lišit i jinak. Výsledek podporuje existenci rozdílu za předpokladů modelu. Samotné srovnání nedokazuje, že jej způsobilo čekající auto.
 
 Zápis dole na snímku připomíná podmíněnou pravděpodobnost. Jak často by za předpokladů nulového modelu dosáhl rozdíl průměrů alespoň šest​celých​osm​osm sekundy v kterémkoli směru? Na tuto otázku odpovídá pé​hodnota. Nevyjadřuje pravděpodobnost nulové hypotézy při známých datech ani pravděpodobnost, že výsledek vznikl náhodou. Obrácení podmínky je stejný problém, který jsme řešili u screeningu v minulé kapitole. Tímto výpočtem jsme pravděpodobnost hypotézy neurčili.
 
@@ -240,11 +240,11 @@ Obdobu známe ze screeningu. Chyba prvního druhu odpovídá falešně pozityvn�
 Pětiprocentní hladina se vztahuje k případům, kdy nulová hypotéza platí. Neříká, že je chybných pět procent všech našich zamítnutí. Takový podíl by závisel také na tom, jak často testované nulové hypotézy skutečně platí. Jednou se ptáme na všechna rozhodnutí při platné nulové hypotéze, podruhé jen na případy, kdy jsme ji zamítli.
 
 [Snímek 26: Statistická síla pro konkrétní alternativy]
-Statystycká síla je pravděpodobnost zamítnutí nulové hypotézy při konkrétní uvažované alternatyvě a daném uspořádání studyje. Pro nulový rozdíl a pro rozdíl osmi sekund tedy sledujeme jiné situace. Výrok, že nulová hypotéza neplatí, sám ještě velikost rozdílu neurčuje.
+Statystycká síla je pravděpodobnost zamítnutí nulové hypotézy při konkrétní uvažované alternatyvě a daném uspořádání s​tudyje. Pro nulový rozdíl a pro rozdíl osmi sekund tedy sledujeme jiné situace. Výrok, že nulová hypotéza neplatí, sám ještě velikost rozdílu neurčuje.
 
 Ve čtyřech grafech jsou na vodorovné ose rozdíly výběrových průměrů v sekundách a na svislé hustota. Přerušované svislé čáry vymezují stále stejný kritycký obor za hranicemi přibližně minus čtyři​celé​jedna​šest a plus čtyři​celé​jedna​šest sekundy. Posouvá se křivka podle skutečného populačního rozdílu. Vybarvené plochy označují pravděpodobnost zamítnutí.
 
-Při skutečném rozdílu nula je to nula​celá​nula​pět, tedy chyba prvního druhu. Při rozdílu tři sekundy je pravděpodobnost zamítnutí přibližně nula​celá​dva​devět. Takový rozdíl by studyje odhalila jen asi ve dvaceti​devíti procentech případů. Při pěti sekundách je síla přibližně nula​celá​šest​pět a při osmi sekundách nula​celá​devět​šest.
+Při skutečném rozdílu nula je to nula​celá​nula​pět, tedy chyba prvního druhu. Při rozdílu tři sekundy je pravděpodobnost zamítnutí přibližně nula​celá​dva​devět. Takový rozdíl by s​tudyje odhalila jen asi ve dvaceti​devíti procentech případů. Při pěti sekundách je síla přibližně nula​celá​šest​pět a při osmi sekundách nula​celá​devět​šest.
 
 Větší výběr zmenší směrodatnou chybu a zvýší sílu pro stejný rozdíl. Kdybychom místo sta měli čtyři​sta řidičů v každé skupině, síla pro třísekundový rozdíl by vzrostla přibližně z dvaceti​devíti na osmdesát​jedna procent. Menší variabilita hodnot má za jinak stejných podmínek podobný přínos. Přesnější měření může pomoci, pokud skutečně zmenší příslušné kolísání.
 
@@ -253,13 +253,13 @@ Mírnější hladina zvyšuje sílu, ale zároveň dovoluje více chyb prvního 
 Síla tedy není jediné pevné číslo přiřazené názvu testu. Vztahuje se ke konkrétnímu rozdílu, velikosti výběru, variabilitě a rozhodovacímu pravidlu.
 
 [Snímek 27: Když nulovou hypotézu nezamítneme]
-Představme si smyšlenou variantu studyje, ve které vyšel rozdíl průměrů jen dvě​celé​devět sekundy. Při stejné modelové směrodatné chybě vychází zed​skór přibližně jedna​celá​tři​sedm a oboustranná pé​hodnota nula​celá​jedna​sedm.
+Představme si smyšlenou variantu s​tudyje, ve které vyšel rozdíl průměrů jen dvě​celé​devět sekundy. Při stejné modelové směrodatné chybě vychází zed​skór přibližně jedna​celá​tři​sedm a oboustranná pé​hodnota nula​celá​jedna​sedm.
 
 Na hladině nula​celá​nula​pět nulovou hypotézu nezamítáme. Pozorovaný rozdíl neleží v krityckém oboru. To je rozhodnutí testu. Věcně můžeme říci, že výsledky neposkytly dostatečně přesvědčivou podporu předpokládanému rozdílu, ale jeho existenci nevylučují.
 
-Už totiž víme, že při skutečném rozdílu tří sekund by tato studyje rozdíl asi v sedmdesáti​jednom procentu případů neodhalila. Nezamítnutí proto může nastat při nulovém i nenulovém rozdílu. Nemůžeme je automatycky převést na tvrzení, že rozdíl není nebo že jsou obě skupiny stejné.
+Už totiž víme, že při skutečném rozdílu tří sekund by tato s​tudyje rozdíl asi v sedmdesáti​jednom procentu případů neodhalila. Nezamítnutí proto může nastat při nulovém i nenulovém rozdílu. Nemůžeme je automatycky převést na tvrzení, že rozdíl není nebo že jsou obě skupiny stejné.
 
-Informační hodnota nezamítnutí závisí na tom, jak velký rozdíl by studyje dokázala zachytit. Pro osm sekund měla sílu přibližně devadesát​šest procent, takže nezamítnutí by bylo důvodem pochybovat o tak velkém rozdílu. Pro tři sekundy měla sílu nízkou, a její nezamítnutí nám proto o takovém rozdílu řekne podstatně méně.
+Informační hodnota nezamítnutí závisí na tom, jak velký rozdíl by s​tudyje dokázala zachytit. Pro osm sekund měla sílu přibližně devadesát​šest procent, takže nezamítnutí by bylo důvodem pochybovat o tak velkém rozdílu. Pro tři sekundy měla sílu nízkou, a její nezamítnutí nám proto o takovém rozdílu řekne podstatně méně.
 
 [Snímek 28: Co výsledek znamená a meze testování]
 V poslední výkladové části se vrátíme k významu výsledku pro výzkumnou otázku. Odlišíme statystyckou významnost od velikosti účinku, porovnáme společné kroky dvou testů a upozorníme na postupy, které znehodnocují jejich interpretaci.
@@ -271,7 +271,7 @@ U parkování může být rozdíl zajímavý pro otázku mezilidského chování
 
 Velikost účinku odpovídá na otázku, jak velký rozdíl pozorujeme. Začněme původními jednotkami: zde šest​celých​osm​osm sekundy, přibližně pětina výchozí doby. Slovo účinek je ustálený název ukazatele a samo o sobě nezaručuje příčinný výklad.
 
-Grafy ukazují stejný rozdíl jednoho bodu mezi výběrovým průměrem a průměrem předpokládaným nulovou hypotézou při různých velikostech výběru. Populační směrodatnou odchylku ilustračního skóru pozornosti považujeme za známou a rovnou deseti bodům. Nulová hypotéza předpokládá průměr padesát. V obou studyjích pozorujeme průměr padesát​jedna bodů.
+Grafy ukazují stejný rozdíl jednoho bodu mezi výběrovým průměrem a průměrem předpokládaným nulovou hypotézou při různých velikostech výběru. Populační směrodatnou odchylku ilustračního skóru pozornosti považujeme za známou a rovnou deseti bodům. Nulová hypotéza předpokládá průměr padesát. V obou s​tudyjích pozorujeme průměr padesát​jedna bodů.
 
 V levém grafu je výběr dvaceti​pěti studentů. Směrodatná chyba je dva body a rozdíl jednoho bodu představuje jen polovinu směrodatné chyby. Oboustranná pé​hodnota je přibližně nula​celá​šest​dva. V pravém grafu je výběr dvou​tisíc​pěti​set studentů. Směrodatná chyba je nula​celá​dva bodu, takže stejný rozdíl leží pět směrodatných chyb nad předpokládanými padesáti body. Pé​hodnota je menší než nula​celá​nula​nula​jedna.
 
@@ -299,4 +299,4 @@ Výběr jen úspěšně vycházející analýzy tuto souvislost skrývá. Podobn
 
 Proto určujeme hypotézy, směr, plánovanou velikost výběru a postup analýzy předem. Uvádíme všechny provedené testy a vedle rozhodnutí také velikost rozdílu. Překvapivý jednotlivý výsledek je podnětem k dalšímu ověřování výzkumem.
 
-Tím výklad končí. Výběrové rozdělení popisuje, jak se statystyka mění mezi výběry. Směrodatná chyba vyčísluje toto kolísání. Test porovnává pozorovaný výsledek s určitým modelem podle předem zvoleného pravidla. Věcná interpretace potom připojuje směr a velikost rozdílu, nejistotu i uspořádání studyje. Na další snímky s procvičováním můžete navázat samostatně.
+Tím výklad končí. Výběrové rozdělení popisuje, jak se statystyka mění mezi výběry. Směrodatná chyba vyčísluje toto kolísání. Test porovnává pozorovaný výsledek s určitým modelem podle předem zvoleného pravidla. Věcná interpretace potom připojuje směr a velikost rozdílu, nejistotu i uspořádání s​tudyje. Na další snímky s procvičováním můžete navázat samostatně.

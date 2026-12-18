@@ -15,10 +15,10 @@ První část vysvětlí rozdíl mezi párovými daty a nezávislými skupinami.
 Šestá část spojuje tři situace: překryv intervalů, změnu ve dvou skupinách a ekvivalenci dvou skupin. Ve všech posuzujeme přímo rozdíl, který nás zajímá. Sedmá část s​hrne volbu postupu a ukáže, jak výsledek sdělit. Závěrečné procvičování v této nahrávce zahrnuto není.
 
 [Snímek 3: Párová data, nebo nezávislé skupiny?]
-Jak můžeme tutéž otázku o spánku zkoumat dvěma způsoby? Podle uspořádání studyje poznáme, zda pracujeme s párovými daty, nebo s nezávislými skupinami.
+Jak můžeme tutéž otázku o spánku zkoumat dvěma způsoby? Podle uspořádání s​tudyje poznáme, zda pracujeme s párovými daty, nebo s nezávislými skupinami.
 
 [Snímek 4: Dvě podoby téže otázky]
-Výzkumnici zajímá, zda se pozornost liší po běžném a po krátkém spánku. Přímé srovnání ve stejné studyji má výhodu proti porovnání se starší normou. Lidé jsou testováni stejným postupem a v podobném období. Stále ale musíme promyslet, jak srovnání uspořádáme.
+Výzkumnici zajímá, zda se pozornost liší po běžném a po krátkém spánku. Přímé srovnání ve stejné s​tudyji má výhodu proti porovnání se starší normou. Lidé jsou testováni stejným postupem a v podobném období. Stále ale musíme promyslet, jak srovnání uspořádáme.
 
 Ve variantě Á otestujeme tytéž studenty dvakrát. Jednou po běžném spánku, podruhé po noci s méně než pěti hodinami spánku. Přibližně polovina začne krátkým spánkem a druhá polovina běžným. Pořadí určíme náhodně, aby se podmínka nekryla s tím, zda student píše test poprvé, nebo podruhé.
 
@@ -114,7 +114,7 @@ Každý průměr má vlastní nejistotu. U nezávislých výběrů se příspěv
 
 Vzorec vlevo přečteme po krocích. Výběrový rozptyl první skupiny vydělíme počtem jejích členů. Totéž uděláme ve druhé skupině. Oba výsledky sečteme a z celého součtu uděláme odmocninu. Dostaneme odhad směrodatné chyby rozdílu průměrů. Odmocnina vrátí výsledek do původních jednotek.
 
-V modelu parkovací studyje z šesté kapitoly měla směrodatná chyba každého průměru hodnotu jedna​celá​pět sekundy. Směrodatná chyba rozdílu proto není tři sekundy. Je to odmocnina ze součtu dvou druhých mocnin čísla jedna​celá​pět, přibližně dvě​celé​jedna​dva sekundy.
+V modelu parkovací s​tudyje z šesté kapitoly měla směrodatná chyba každého průměru hodnotu jedna​celá​pět sekundy. Směrodatná chyba rozdílu proto není tři sekundy. Je to odmocnina ze součtu dvou druhých mocnin čísla jedna​celá​pět, přibližně dvě​celé​jedna​dva sekundy.
 
 Graf pod textem má tři panely. Sledujte nejprve plné oranžové křivky. Vodorovná osa zachycuje poměr velikostí skupin, svislá směrodatnou chybu rozdílu průměrů v bodech. Celkem máme vždy devadesát lidí. Vlevo mají obě populace směrodatnou odchylku deset bodů. Při rozdělení na čtyřicet​pět a čtyřicet​pět lidí je chyba nejmenší, přibližně dvě​celé​jedna​jedna bodu. Při rozdělení na osmdesát a deset lidí dosáhne přibližně tři​celé​tři​pět bodu. Průměr menší skupiny totiž odhadujeme méně přesně.
 
@@ -134,7 +134,7 @@ Testujeme-li nulový rozdíl populačních průměrů, vydělíme rozdíl výbě
 Interval pro rozdíl sestavíme stejně jako dříve. K odhadu rozdílu přičteme a od něj odečteme mezní chybu, tedy příslušný kvantyl té​rozdělení násobený odhadem směrodatné chyby. Platnost přesného té​postupu stojí vedle s​hody rozptylů také na nezávislosti a normálním modelu populací. Odolnost vůči odchylkám probereme za chvíli.
 
 [Snímek 18: Parkovací studie bez známé σ]
-Vraťme se k parkovací studyji. V šesté kapitole jsme ji testovali zed​testem se známou směrodatnou odchylkou. Tentokrát ji nepovažujeme za známou a odhadneme ji z dat. Podle Howella sto řidičů, na jejichž místo čekalo jiné auto, odjíždělo v průměru za třicet​devět​celých​nula​tři sekundy. Sto řidičů bez čekajícího auta odjíždělo za třicet​dva​celých​jedna​pět sekundy. Rozdíl průměrů je šest​celých​osm​osm sekundy.
+Vraťme se k parkovací s​tudyji. V šesté kapitole jsme ji testovali zed​testem se známou směrodatnou odchylkou. Tentokrát ji nepovažujeme za známou a odhadneme ji z dat. Podle Howella sto řidičů, na jejichž místo čekalo jiné auto, odjíždělo v průměru za třicet​devět​celých​nula​tři sekundy. Sto řidičů bez čekajícího auta odjíždělo za třicet​dva​celých​jedna​pět sekundy. Rozdíl průměrů je šest​celých​osm​osm sekundy.
 
 Výběrová směrodatná odchylka je v obou skupinách čtrnáct​celých​šest sekundy, a stejný je tedy i společný odhad. Vynásobíme ho odmocninou ze součtu dvou zlomků, jedna děleno sto plus jedna děleno sto. Odhad směrodatné chyby rozdílu je přibližně dvě​celé​nula​šest​pět sekundy. Rozdíl průměrů vydělíme tímto odhadem. Té vychází přibližně tři​celé​tři​tři se sto​devadesáti​osmi stupni volnosti.
 
@@ -173,7 +173,7 @@ Té​postupy jsou vůči odchylkám od normality poměrně odolné, zvlášť u
 
 Poslední řádek tabulky připomíná, že s​hodné rozptyly vyžaduje jen klasický test. Velčův test jejich s​hodu nepotřebuje, ale stále potřebuje ostatní předpoklady.
 
-Nakonec oddělme dvě další otázky. Zobecnění na populaci závisí na tom, jak byli lidé vybráni. O příčině rozdílu mezi skupinami rozhoduje uspořádání studyje, zejména náhodné přiřazení k podmínkám, nikoli volba testu. Ve variantě Bé výzkumnice studenty do skupin náhodně rozdělila, v parkovací studyji skupiny vznikly pozorováním.
+Nakonec oddělme dvě další otázky. Zobecnění na populaci závisí na tom, jak byli lidé vybráni. O příčině rozdílu mezi skupinami rozhoduje uspořádání s​tudyje, zejména náhodné přiřazení k podmínkám, nikoli volba testu. Ve variantě Bé výzkumnice studenty do skupin náhodně rozdělila, v parkovací s​tudyji skupiny vznikly pozorováním.
 
 [Snímek 22: Jak velký je rozdíl]
 Dosud jsme řešili odhad nejistoty a test rozdílu. Test ale říká, zda je rozdíl odlišitelný od nuly, ne jak je velký. Teď se proto zaměříme na velikost rozdílu. Vyjádříme ji v jednotkách měření a potom ve směrodatných odchylkách jednotlivých hodnot.
@@ -183,7 +183,7 @@ Začněme původními jednotkami. Průměrný přírůstek hmotnosti o tři​ce
 
 U psychologické škály je to obtížnější. Co znamená průměrný pokles skóru pozornosti o tři​celé​pět bodu? Bez znalosti škály to nevíme. Potřebujeme vědět, jak se lidé na škále běžně liší. Cohenovo dé vztahuje rozdíl průměrů ke směrodatné odchylce jednotlivých hodnot. U dvou nezávislých skupin s podobnou variabilitou můžeme použít společnou směrodatnou odchylku es s indexem pé z klasického postupu.
 
-V parkovací studyji vydělíme rozdíl šest​celých​osm​osm sekundy směrodatnou odchylkou čtrnáct​celých​šest sekundy. Vyjde přibližně nula​celá​čtyři​sedm. Řidiči s čekajícím autem tedy odjížděli v průměru o necelou polovinu směrodatné odchylky doby odjezdu déle.
+V parkovací s​tudyji vydělíme rozdíl šest​celých​osm​osm sekundy směrodatnou odchylkou čtrnáct​celých​šest sekundy. Vyjde přibližně nula​celá​čtyři​sedm. Řidiči s čekajícím autem tedy odjížděli v průměru o necelou polovinu směrodatné odchylky doby odjezdu déle.
 
 Ve jmenovateli je směrodatná odchylka jednotlivých hodnot, nikoli směrodatná chyba průměru nebo rozdílu. Tím se dé liší od testové statystyky té. Při stejných průměrech a směrodatných odchylkách zůstane dé stejné i ve větším výběru, zatímco směrodatná chyba se zmenší. Samo dé přitom také mezi výběry kolísá, a proto je ve zprávě doplníme intervalem spolehlivosti.
 
@@ -198,7 +198,7 @@ Jestliže stejnou průměrnou změnu vydělíme směrodatnou odchylkou změn, t�
 
 Oba výpočty jsou správné. Nevyjadřují ale stejnou veličinu. Druhá varianta navíc závisí na vztahu obou měření, který ovlivňuje variabilitu změn. V tomto příkladu vyšla menší, v jiných datech může být naopak výrazně větší.
 
-Proto nelze uvést jen neurčité párové dé bez dalšího vysvětlení. Vždy řekneme, jakou směrodatnou odchylku jsme použili. Dé z různých studyjí můžeme porovnávat, pokud se měřila stejná veličina a zvolená směrodatná odchylka má v obou studyjích srovnatelný význam. Žádná volba standardyzace sama nedoplňuje chybějící srovnání s kontrolní skupinou.
+Proto nelze uvést jen neurčité párové dé bez dalšího vysvětlení. Vždy řekneme, jakou směrodatnou odchylku jsme použili. Dé z různých s​tudyjí můžeme porovnávat, pokud se měřila stejná veličina a zvolená směrodatná odchylka má v obou s​tudyjích srovnatelný význam. Žádná volba standardyzace sama nedoplňuje chybějící srovnání s kontrolní skupinou.
 
 [Snímek 25: Rozdíl posuzujeme přímo]
 Následující tři příklady mají společnou zásadu: rozdíl, který nás zajímá, posuzujeme přímo. Nestačí porovnat dva intervaly pohledem, dva samostatné výsledky testů ani jen zjistit, že test rozdílu nezamítl nulovou hypotézu.
@@ -228,15 +228,15 @@ Pro posouzení účinku trénynku ale sledujte dolní úsečku. Ukazuje rozdíl 
 Na pětiprocentní hladině tedy nezamítáme nulovou hypotézu, že se populační průměrné změny obou skupin neliší. Jak zdůrazňují Gelman a Stern, statystycky významná změna v jedné skupině a nevýznamná ve druhé samy nedokládají rozdíl mezi změnami. Náhodné přiřazení podporuje kauzální interpretaci přímého srovnání, odhad účinku je ale velmi nepřesný.
 
 [Snímek 28: Ekvivalence dvou skupin]
-Teď obrátíme otázku. Chceme doložit, že se průměry dvou verzí testu liší jen zanedbatelně. Vydavatel proto porovná online a papírovou verzi ve stejné studyji. Před analýzou stanoví věcně zdůvodněné hranice ekvivalence: minus tři a plus tři body pro rozdíl online minus papír. Větší posun průměru by příliš změnil podíl lidí, kterým se doporučuje další vyšetření.
+Teď obrátíme otázku. Chceme doložit, že se průměry dvou verzí testu liší jen zanedbatelně. Vydavatel proto porovná online a papírovou verzi ve stejné s​tudyji. Před analýzou stanoví věcně zdůvodněné hranice ekvivalence: minus tři a plus tři body pro rozdíl online minus papír. Větší posun průměru by příliš změnil podíl lidí, kterým se doporučuje další vyšetření.
 
-Ve větší studyji má každá skupina dvě​stě studentů. Rozdíl průměrů je minus nula​celá​devět bodu. V obou skupinách je směrodatná odchylka deset bodů.
+Ve větší s​tudyji má každá skupina dvě​stě studentů. Rozdíl průměrů je minus nula​celá​devět bodu. V obou skupinách je směrodatná odchylka deset bodů.
 
 V grafu je vodorovně rozdíl průměrů. Modré pásmo leží mezi hranicemi ekvivalence. Tenká úsečka je devadesátipětiprocentní interval pro test rozdílu. Silná je devadesátiprocentní interval pro test ekvivalence na hladině nula​celá​nula​pět. Tyto dvě hladiny intervalu mají různé funkce. Devadesátiprocentní interval odpovídá dvojici jednostranných testů, každý na pětiprocentní hladině.
 
 V horním řádku tenká úsečka zahrnuje nulu, takže rozdíl od nuly doložen není. Silná úsečka sahá od minus dvě​celé​pět​pět do nula​celá​sedm​pět bodu. Leží celá uvnitř pásma, a ekvivalence je tedy doložena.
 
-Dolní dvojice úseček patří studyji se třiceti studenty v každé skupině a se stejným rozdílem průměrů i stejnými směrodatnými odchylkami. Silná úsečka teď sahá od minus pět​celých​dva​dva do tři​celé​čtyři​dva bodu. Přesahuje hranice ekvivalence. Výsledek je nerozhodný: data připouštějí nulový rozdíl i rozdíly, které už za zanedbatelné nepovažujeme.
+Dolní dvojice úseček patří s​tudyji se třiceti studenty v každé skupině a se stejným rozdílem průměrů i stejnými směrodatnými odchylkami. Silná úsečka teď sahá od minus pět​celých​dva​dva do tři​celé​čtyři​dva bodu. Přesahuje hranice ekvivalence. Výsledek je nerozhodný: data připouštějí nulový rozdíl i rozdíly, které už za zanedbatelné nepovažujeme.
 
 Nevýznamný test rozdílu proto ekvivalenci nenahrazuje. Potřebujeme věcně zdůvodněné hranice a dost přesný interval. Závěr se týká populačních průměrů verzí. Neříká, že oba testy dávají stejné výsledky každému jednotlivému člověku. Obě strany srovnání navíc odhadujeme z dat, a proto se na nejistotě podílejí obě skupiny.
 
@@ -263,6 +263,6 @@ První věta popisuje náhodné přiřazení studentů k podmínkám. V závork�
 
 Druhá věta uvádí rozdíl průměrů osm​celých​nula​nula bodu a výsledek Velčova té​testu. Pé​hodnota je nula​celá​nula​osm​čtyři. Na pětiprocentní hladině tedy nulovou hypotézu nezamítáme. Devadesátipětiprocentní interval rozdílu sahá od minus jedna​celá​dva​dva do sedmnáct​celých​dva​dva bodu.
 
-Ve třetí větě se dozvíme, že rozdíl odpovídá přibližně jedné směrodatné odchylce skupiny po běžném spánku. Zpráva tím upřesňuje, kterou odchylkou jsme při výpočtu Cohenova dé dělili. Také interval pro dé je široký a zahrnuje nulu. U párové studyje bychom navíc uvedli počet úplných dvojic a směrodatnou odchylku rozdílů.
+Ve třetí větě se dozvíme, že rozdíl odpovídá přibližně jedné směrodatné odchylce skupiny po běžném spánku. Zpráva tím upřesňuje, kterou odchylkou jsme při výpočtu Cohenova dé dělili. Také interval pro dé je široký a zahrnuje nulu. U párové s​tudyje bychom navíc uvedli počet úplných dvojic a směrodatnou odchylku rozdílů.
 
 Co z výsledku plyne věcně? S daty je slučitelný nulový rozdíl i podstatně vyšší průměr po běžném spánku. Odhad osmi bodů je tedy velmi nepřesný. Tím výkladová část prezentace končí.

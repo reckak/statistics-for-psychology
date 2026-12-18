@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar.txt",
-  "script_sha256": "26b5fbb420dc4caa74cf0301ea98cc09cc7f9ae6848d8cc15ebe32d94496d789",
-  "synthesis_input_sha256": "f67567eb76764321bbc2f2132c80b98cdbd76050327f2b603a785d1b9683f01a",
+  "script_sha256": "47f7478a8b8983edae54a2700ef42967847d35b8aac7bde8f3a3ce73ffb01fac",
+  "synthesis_input_sha256": "f7bc7d4ab04c71b43d10658bc92240a87c1a35a33cb6a2bc8d03f3bbda6afa1d",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 4352,
-  "character_count": 32523,
+  "character_count": 32541,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -204,23 +204,23 @@
       "title": "Skutečná data: psychomotorický vývoj dětí",
       "marker": "[Snímek 18: Skutečná data: psychomotorický vývoj dětí]",
       "start_character": 16978,
-      "end_character": 18299,
+      "end_character": 18300,
       "word_count": 168
     },
     {
       "number": 19,
       "title": "Interval a t-test v Excelu",
       "marker": "[Snímek 19: Interval a t-test v Excelu]",
-      "start_character": 18299,
-      "end_character": 19498,
+      "start_character": 18300,
+      "end_character": 19499,
       "word_count": 142
     },
     {
       "number": 20,
       "title": "Interval a p-hodnota",
       "marker": "[Snímek 20: Interval a p-hodnota]",
-      "start_character": 19498,
-      "end_character": 19636,
+      "start_character": 19499,
+      "end_character": 19637,
       "word_count": 17,
       "kind": "section"
     },
@@ -228,8 +228,8 @@
       "number": 21,
       "title": "Vnitřek intervalu: hodnoty, které test nezamítá",
       "marker": "[Snímek 21: Vnitřek intervalu: hodnoty, které test nezamítá]",
-      "start_character": 19636,
-      "end_character": 20892,
+      "start_character": 19637,
+      "end_character": 20893,
       "word_count": 167,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: p-funkce"
@@ -239,8 +239,8 @@
       "number": 22,
       "title": "Tři cesty k témuž rozhodnutí",
       "marker": "[Snímek 22: Tři cesty k témuž rozhodnutí]",
-      "start_character": 20892,
-      "end_character": 22018,
+      "start_character": 20893,
+      "end_character": 22019,
       "word_count": 140,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: zrcadlo-intervalu"
@@ -250,8 +250,8 @@
       "number": 23,
       "title": "Jednostranný test a 90% interval",
       "marker": "[Snímek 23: Jednostranný test a 90% interval]",
-      "start_character": 22018,
-      "end_character": 23493,
+      "start_character": 22019,
+      "end_character": 23494,
       "word_count": 185,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: jednostranne-intervaly"
@@ -261,8 +261,8 @@
       "number": 24,
       "title": "Test ekvivalence",
       "marker": "[Snímek 24: Test ekvivalence]",
-      "start_character": 23493,
-      "end_character": 23661,
+      "start_character": 23494,
+      "end_character": 23662,
       "word_count": 24,
       "kind": "section"
     },
@@ -270,8 +270,8 @@
       "number": 25,
       "title": "Online verze testu: kde začíná důležitý rozdíl",
       "marker": "[Snímek 25: Online verze testu: kde začíná důležitý rozdíl]",
-      "start_character": 23661,
-      "end_character": 25002,
+      "start_character": 23662,
+      "end_character": 25005,
       "word_count": 192,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: pasmo-pouziti"
@@ -281,8 +281,8 @@
       "number": 26,
       "title": "Obrácené hypotézy testu ekvivalence",
       "marker": "[Snímek 26: Obrácené hypotézy testu ekvivalence]",
-      "start_character": 25002,
-      "end_character": 25960,
+      "start_character": 25005,
+      "end_character": 25963,
       "word_count": 135,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: hypotezy-ekvivalence"
@@ -292,16 +292,16 @@
       "number": 27,
       "title": "Dva jednostranné testy a 90% interval",
       "marker": "[Snímek 27: Dva jednostranné testy a 90% interval]",
-      "start_character": 25960,
-      "end_character": 27478,
+      "start_character": 25963,
+      "end_character": 27482,
       "word_count": 199
     },
     {
       "number": 28,
       "title": "Čtyři kombinace a sdělení výsledků",
       "marker": "[Snímek 28: Čtyři kombinace a sdělení výsledků]",
-      "start_character": 27478,
-      "end_character": 27682,
+      "start_character": 27482,
+      "end_character": 27686,
       "word_count": 30,
       "kind": "section"
     },
@@ -309,8 +309,8 @@
       "number": 29,
       "title": "Devět studií vůči pásmu ekvivalence",
       "marker": "[Snímek 29: Devět studií vůči pásmu ekvivalence]",
-      "start_character": 27682,
-      "end_character": 28813,
+      "start_character": 27686,
+      "end_character": 28823,
       "word_count": 172,
       "graph": [
         "scripts/kapitola_07-prezentace-grafy.R: ctyri-kombinace"
@@ -320,24 +320,24 @@
       "number": 30,
       "title": "Čtyři kombinace a jejich závěry",
       "marker": "[Snímek 30: Čtyři kombinace a jejich závěry]",
-      "start_character": 28813,
-      "end_character": 29962,
+      "start_character": 28823,
+      "end_character": 29976,
       "word_count": 171
     },
     {
       "number": 31,
       "title": "Co ekvivalence vůči normě dokládá a co ne",
       "marker": "[Snímek 31: Co ekvivalence vůči normě dokládá a co ne]",
-      "start_character": 29962,
-      "end_character": 31158,
+      "start_character": 29976,
+      "end_character": 31174,
       "word_count": 176
     },
     {
       "number": 32,
       "title": "Jak výsledky sdělit",
       "marker": "[Snímek 32: Jak výsledky sdělit]",
-      "start_character": 31158,
-      "end_character": 32523,
+      "start_character": 31174,
+      "end_character": 32541,
       "word_count": 177
     }
   ],
@@ -396,8 +396,8 @@
     },
     {
       "term": "studie",
-      "spoken": "studyje, studyji, studyjí a tvary",
-      "origin": "Tvrdé di; návaznost na scénáře kapitol 1–6.",
+      "spoken": "s+U+200B+tudyje, s+U+200B+tudyji, s+U+200B+tudyjí a tvary",
+      "origin": "Tvrdé di; návaznost na scénáře kapitol 1–6. Nulovou mezeru za „s“ navrhl autor po poslechu kapitol 1–3: zápis studyje četl hlas ve větě anglicky (stadyje).",
       "text_check": "applied"
     },
     {
@@ -707,10 +707,11 @@
     "fraction_words_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 479,
+    "zwsp_count": 497,
     "zwsp_tokens": {
       "Devadesát+U+200B+pět": 2,
       "Pé+U+200B+hodnota": 1,
+      "S+U+200B+tudyje": 4,
       "Té+U+200B+rozdělení": 2,
       "cé+U+200B+í": 1,
       "deset+U+200B+celých+U+200B+nula": 1,
@@ -783,6 +784,9 @@
       "s+U+200B+hoda": 1,
       "s+U+200B+hody": 1,
       "s+U+200B+hrnuje": 1,
+      "s+U+200B+tudyje": 6,
+      "s+U+200B+tudyji": 5,
+      "s+U+200B+tudyjí": 3,
       "sedm+U+200B+celých+U+200B+osm+U+200B+čtyři": 2,
       "sto+U+200B+celých+U+200B+sedm+U+200B+pět": 1,
       "sto+U+200B+sedm+U+200B+celých+U+200B+pět+U+200B+nula": 1,
@@ -828,6 +832,7 @@
   "limitations": [
     "Kontrola scénáře je pouze textová: jeho nová syntéza ani poslech neproběhly.",
     "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
+    "Zápis s+U+200B+tudyje poslechl autor 2026-12-18 ve zkušebních větách, nikoli v nahrávce tohoto scénáře.",
     "Časy snímků pro novou nahrávku vzniknou až z časování slov po syntéze; časy v klíči audio patří ke staré nahrávce."
   ],
   "audio": {
@@ -1505,6 +1510,21 @@
           "slides": [
             32
           ]
+        },
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 18,
+          "slides": [
+            18,
+            25,
+            27,
+            29,
+            30,
+            31,
+            32
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
         }
       ]
     }

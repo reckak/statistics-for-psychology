@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar.txt",
-  "script_sha256": "74310897c4a7929a8839564db7134461be20434469ff60068bdbd2cc2fde35ef",
-  "synthesis_input_sha256": "5ade0862cb7e51e510a1633a68e9c2d8736424d53626a2fbdd0eeee9f7beac36",
+  "script_sha256": "b1b2d195876c21d454c4081aaf9b36743467311d3f3a240a92c7fade81da983a",
+  "synthesis_input_sha256": "38a300c87c8428137e6bbf2eab0afc73b71457bf82e07d0f095dafe444016063",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 3837,
-  "character_count": 26377,
+  "character_count": 26391,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -48,15 +48,15 @@
       "title": "Od psychologické otázky k datům",
       "marker": "[Snímek 1: Od psychologické otázky k datům]",
       "start_character": 0,
-      "end_character": 643,
+      "end_character": 644,
       "word_count": 94
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
       "marker": "[Snímek 2: Obsah přednášky]",
-      "start_character": 643,
-      "end_character": 930,
+      "start_character": 644,
+      "end_character": 931,
       "word_count": 44,
       "kind": "overview"
     },
@@ -64,8 +64,8 @@
       "number": 3,
       "title": "Od otázky k proměnným",
       "marker": "[Snímek 3: Od otázky k proměnným]",
-      "start_character": 930,
-      "end_character": 1056,
+      "start_character": 931,
+      "end_character": 1057,
       "word_count": 20,
       "kind": "section"
     },
@@ -73,24 +73,24 @@
       "number": 4,
       "title": "Psychologická otázka a statistika",
       "marker": "[Snímek 4: Psychologická otázka a statistika]",
-      "start_character": 1056,
-      "end_character": 2258,
+      "start_character": 1057,
+      "end_character": 2261,
       "word_count": 184
     },
     {
       "number": 5,
       "title": "Případ, proměnná a hodnota",
       "marker": "[Snímek 5: Případ, proměnná a hodnota]",
-      "start_character": 2258,
-      "end_character": 3330,
+      "start_character": 2261,
+      "end_character": 3333,
       "word_count": 164
     },
     {
       "number": 6,
       "title": "Populace, výběr a druhy závěrů",
       "marker": "[Snímek 6: Populace, výběr a druhy závěrů]",
-      "start_character": 3330,
-      "end_character": 3486,
+      "start_character": 3333,
+      "end_character": 3489,
       "word_count": 28,
       "kind": "section"
     },
@@ -98,8 +98,8 @@
       "number": 7,
       "title": "Populace a výběr",
       "marker": "[Snímek 7: Populace a výběr]",
-      "start_character": 3486,
-      "end_character": 4440,
+      "start_character": 3489,
+      "end_character": 4443,
       "word_count": 139,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: populace-vyber-inference"
@@ -109,24 +109,24 @@
       "number": 8,
       "title": "Popis, zobecnění a příčina",
       "marker": "[Snímek 8: Popis, zobecnění a příčina]",
-      "start_character": 4440,
-      "end_character": 5247,
+      "start_character": 4443,
+      "end_character": 5251,
       "word_count": 118
     },
     {
       "number": 9,
       "title": "Jak získáme účastníky",
       "marker": "[Snímek 9: Jak získáme účastníky]",
-      "start_character": 5247,
-      "end_character": 6430,
+      "start_character": 5251,
+      "end_character": 6436,
       "word_count": 161
     },
     {
       "number": 10,
       "title": "Souvislost, příčina a experiment",
       "marker": "[Snímek 10: Souvislost, příčina a experiment]",
-      "start_character": 6430,
-      "end_character": 6582,
+      "start_character": 6436,
+      "end_character": 6588,
       "word_count": 23,
       "kind": "section"
     },
@@ -134,8 +134,8 @@
       "number": 11,
       "title": "Souvislost a příčina",
       "marker": "[Snímek 11: Souvislost a příčina]",
-      "start_character": 6582,
-      "end_character": 7412,
+      "start_character": 6588,
+      "end_character": 7419,
       "word_count": 121,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: souvislost-pricina"
@@ -145,8 +145,8 @@
       "number": 12,
       "title": "Společná příčina a společný následek",
       "marker": "[Snímek 12: Společná příčina a společný následek]",
-      "start_character": 7412,
-      "end_character": 8712,
+      "start_character": 7419,
+      "end_character": 8722,
       "word_count": 186,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: podpora-motivace",
@@ -157,32 +157,32 @@
       "number": 13,
       "title": "Experiment: ticho a rušivé zvuky",
       "marker": "[Snímek 13: Experiment: ticho a rušivé zvuky]",
-      "start_character": 8712,
-      "end_character": 9721,
+      "start_character": 8722,
+      "end_character": 9731,
       "word_count": 151
     },
     {
       "number": 14,
       "title": "Role proměnných ve výzkumné otázce",
       "marker": "[Snímek 14: Role proměnných ve výzkumné otázce]",
-      "start_character": 9721,
-      "end_character": 10746,
+      "start_character": 9731,
+      "end_character": 10757,
       "word_count": 143
     },
     {
       "number": 15,
       "title": "Interní a externí validita",
       "marker": "[Snímek 15: Interní a externí validita]",
-      "start_character": 10746,
-      "end_character": 11640,
+      "start_character": 10757,
+      "end_character": 11653,
       "word_count": 130
     },
     {
       "number": 16,
       "title": "Pravděpodobnostní výběr a náhodné přiřazení",
       "marker": "[Snímek 16: Pravděpodobnostní výběr a náhodné přiřazení]",
-      "start_character": 11640,
-      "end_character": 12496,
+      "start_character": 11653,
+      "end_character": 12509,
       "word_count": 127,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: vyber-prideleni"
@@ -192,8 +192,8 @@
       "number": 17,
       "title": "Co vlastně měříme",
       "marker": "[Snímek 17: Co vlastně měříme]",
-      "start_character": 12496,
-      "end_character": 12630,
+      "start_character": 12509,
+      "end_character": 12643,
       "word_count": 20,
       "kind": "section"
     },
@@ -201,8 +201,8 @@
       "number": 18,
       "title": "Konstrukt a operacionalizace",
       "marker": "[Snímek 18: Konstrukt a operacionalizace]",
-      "start_character": 12630,
-      "end_character": 13785,
+      "start_character": 12643,
+      "end_character": 13798,
       "word_count": 166,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: od-konstruktu-k-zaznamu"
@@ -212,8 +212,8 @@
       "number": 19,
       "title": "Co ukazatel zachytí a co ne",
       "marker": "[Snímek 19: Co ukazatel zachytí a co ne]",
-      "start_character": 13785,
-      "end_character": 14922,
+      "start_character": 13798,
+      "end_character": 14935,
       "word_count": 166,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: rozsah-konstruktu"
@@ -223,8 +223,8 @@
       "number": 20,
       "title": "Úrovně měření",
       "marker": "[Snímek 20: Úrovně měření]",
-      "start_character": 14922,
-      "end_character": 15058,
+      "start_character": 14935,
+      "end_character": 15071,
       "word_count": 18,
       "kind": "section"
     },
@@ -232,24 +232,24 @@
       "number": 21,
       "title": "Nominální a ordinální měření",
       "marker": "[Snímek 21: Nominální a ordinální měření]",
-      "start_character": 15058,
-      "end_character": 15802,
+      "start_character": 15071,
+      "end_character": 15815,
       "word_count": 107
     },
     {
       "number": 22,
       "title": "Intervalové a poměrové měření",
       "marker": "[Snímek 22: Intervalové a poměrové měření]",
-      "start_character": 15802,
-      "end_character": 16426,
+      "start_character": 15815,
+      "end_character": 16439,
       "word_count": 96
     },
     {
       "number": 23,
       "title": "Co se zachová při změně zápisu",
       "marker": "[Snímek 23: Co se zachová při změně zápisu]",
-      "start_character": 16426,
-      "end_character": 17515,
+      "start_character": 16439,
+      "end_character": 17528,
       "word_count": 158,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: zmena-zapisu"
@@ -259,16 +259,16 @@
       "number": 24,
       "title": "Psychologické skóry a význam rozdílů",
       "marker": "[Snímek 24: Psychologické skóry a význam rozdílů]",
-      "start_character": 17515,
-      "end_character": 18378,
+      "start_character": 17528,
+      "end_character": 18391,
       "word_count": 127
     },
     {
       "number": 25,
       "title": "Diskrétnost, spojitost a přesnost",
       "marker": "[Snímek 25: Diskrétnost, spojitost a přesnost]",
-      "start_character": 18378,
-      "end_character": 19480,
+      "start_character": 18391,
+      "end_character": 19493,
       "word_count": 159,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: diskretnost-a-zaznam"
@@ -278,8 +278,8 @@
       "number": 26,
       "title": "Chyba, nejistota a kvalita měření",
       "marker": "[Snímek 26: Chyba, nejistota a kvalita měření]",
-      "start_character": 19480,
-      "end_character": 19619,
+      "start_character": 19493,
+      "end_character": 19632,
       "word_count": 22,
       "kind": "section"
     },
@@ -287,16 +287,16 @@
       "number": 27,
       "title": "Rozdíly, chyby a nejistota",
       "marker": "[Snímek 27: Rozdíly, chyby a nejistota]",
-      "start_character": 19619,
-      "end_character": 20695,
+      "start_character": 19632,
+      "end_character": 20708,
       "word_count": 151
     },
     {
       "number": 28,
       "title": "Výběrová variabilita a zkreslení neúčastí",
       "marker": "[Snímek 28: Výběrová variabilita a zkreslení neúčastí]",
-      "start_character": 20695,
-      "end_character": 21582,
+      "start_character": 20708,
+      "end_character": 21595,
       "word_count": 122,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: variabilita-a-neucast"
@@ -306,8 +306,8 @@
       "number": 29,
       "title": "Reliabilita a validita měření",
       "marker": "[Snímek 29: Reliabilita a validita měření]",
-      "start_character": 21582,
-      "end_character": 22918,
+      "start_character": 21595,
+      "end_character": 22932,
       "word_count": 200,
       "graph": [
         "scripts/kapitola_01-prezentace-grafy.R: terc-reliabilita-validita"
@@ -317,16 +317,16 @@
       "number": 30,
       "title": "Jak spolu souvisí reliabilita a validita",
       "marker": "[Snímek 30: Jak spolu souvisí reliabilita a validita]",
-      "start_character": 22918,
-      "end_character": 23857,
+      "start_character": 22932,
+      "end_character": 23871,
       "word_count": 135
     },
     {
       "number": 31,
       "title": "Datová matice",
       "marker": "[Snímek 31: Datová matice]",
-      "start_character": 23857,
-      "end_character": 23983,
+      "start_character": 23871,
+      "end_character": 23997,
       "word_count": 21,
       "kind": "section"
     },
@@ -334,22 +334,22 @@
       "number": 32,
       "title": "Datová matice: modelová data",
       "marker": "[Snímek 32: Datová matice: modelová data]",
-      "start_character": 23983,
-      "end_character": 25071,
+      "start_character": 23997,
+      "end_character": 25085,
       "word_count": 153
     },
     {
       "number": 33,
       "title": "Chybějící údaj, nula a číselný kód",
       "marker": "[Snímek 33: Chybějící údaj, nula a číselný kód]",
-      "start_character": 25071,
-      "end_character": 26377,
+      "start_character": 25085,
+      "end_character": 26391,
       "word_count": 183
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -360,8 +360,8 @@
     },
     {
       "term": "studie, studijní",
-      "spoken": "studyje, studyji, studyí; studyjní",
-      "origin": "Tvrdé di; návaznost na předchozí scénáře.",
+      "spoken": "s+U+200B+tudyje, s+U+200B+tudyji, s+U+200B+tudyjí; s+U+200B+tudyjní",
+      "origin": "Tvrdé di; návaznost na předchozí scénáře. Nulovou mezeru za „s“ navrhl autor po poslechu kapitol 1–3: zápis studyje četl hlas ve větě anglicky (stadyje).",
       "text_check": "applied"
     },
     {
@@ -609,7 +609,7 @@
     "souvislosti",
     "společností",
     "studenti",
-    "studyjní",
+    "s+U+200B+tudyjní",
     "stupnic",
     "stupnice",
     "stupních",
@@ -736,7 +736,7 @@
     "fraction_words_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 54,
+    "zwsp_count": 67,
     "zwsp_tokens": {
       "S+U+200B+chéma": 5,
       "devadesát+U+200B+devět": 1,
@@ -757,6 +757,10 @@
       "s+U+200B+hora": 1,
       "s+U+200B+hrnout": 1,
       "s+U+200B+hrnuje": 1,
+      "s+U+200B+tudyje": 5,
+      "s+U+200B+tudyji": 3,
+      "s+U+200B+tudyjní": 4,
+      "s+U+200B+tudyjí": 1,
       "sedm+U+200B+celých+U+200B+dva": 1,
       "sto+U+200B+deset": 1,
       "sto+U+200B+pět": 2,
@@ -771,11 +775,432 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola scénáře je pouze textová: jeho syntéza ani poslech neproběhly.",
-    "Poslechem autora 2026-12-18 prošly jen vybrané výrazy společného seznamu výslovnosti, čtené samostatně; výslovnost v souvislém textu scénáře ověřena nebyla.",
-    "Časy snímků vzniknou až z časování slov po syntéze."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
-  "audio": null,
+  "audio": {
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "b1b2d195876c21d454c4081aaf9b36743467311d3f3a240a92c7fade81da983a",
+    "synthesis_input_sha256": "38a300c87c8428137e6bbf2eab0afc73b71457bf82e07d0f095dafe444016063",
+    "raw_slides": "audio/kapitola_01/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 543,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 47.2,
+        "gain_db": 2,
+        "credits": 13,
+        "sha256": "31a33fe8dd15c94a2e9abf0edad74c7eec3bb85f22371a039d8f97482e91ea88"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 21.36,
+        "gain_db": 1.6,
+        "credits": 6,
+        "sha256": "94ba7f277b8490af790ddd1435d702b3411c28b71892933efa6ec4a414d567aa"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 9.44,
+        "gain_db": 2.4,
+        "credits": 3,
+        "sha256": "464f02026f4304ef968afbfd0551e16b9994613dee79281a75c6bf7abc8a5cb7"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 89.44,
+        "gain_db": 2.1,
+        "credits": 25,
+        "sha256": "aa5a33c6cd1dad00da2bd41901cbf6b040fc640315e0a5516cc5ff231f123767"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 83.68,
+        "gain_db": 2.2,
+        "credits": 22,
+        "sha256": "78491897c2926a98574d30e1f7e3a93c5b9e4607be9b07a5fa54486f6d02c422"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 13.04,
+        "gain_db": 1.8,
+        "credits": 4,
+        "sha256": "11cb0a34227f44fef0428a4320a50484f253a38ec3891944ccdbcd6d51506a26"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 72.24,
+        "gain_db": 2.1,
+        "credits": 20,
+        "sha256": "1ace13837453e7e9cdf32dc6b4a91aefaa207029ef736a27eb04d761f81c9979"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 61.76,
+        "gain_db": 2.4,
+        "credits": 17,
+        "sha256": "6fed8b3eabe71baff8ed9947c8d81cd284ff87638ecf8dee12977b0e56bbfd64"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 91.04,
+        "gain_db": 2.7,
+        "credits": 24,
+        "sha256": "0218d73e057eba5da6ddca09fcb47a1965a722098b3137aa3f36e3ce1210f2c2"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 10.72,
+        "gain_db": 1.4,
+        "credits": 3,
+        "sha256": "26139b21c7c945c8f7b6e3fbce65186a3c1e9ea1a537e8dd4670ff2433b4c555"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 65.2,
+        "gain_db": 2.7,
+        "credits": 17,
+        "sha256": "1a34c8016d96d3441a153ff9747330b7c7a5a8a13e2dda0c9597f66662270bed"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 99.04,
+        "gain_db": 2.4,
+        "credits": 27,
+        "sha256": "b42c59387f85c1beaf482732419274373f1afe59eac7d17378715f2e64cc3c8f"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 73.28,
+        "gain_db": 2.4,
+        "credits": 21,
+        "sha256": "8d48894c02643824916d3b3fd312e012ee939633e7f83c2c26b9503e88683077"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 78.8,
+        "gain_db": 2.1,
+        "credits": 21,
+        "sha256": "41cb89b244c3f92b86e60d91dc759e140235bed7e71c29447402b2a484ee4d9f"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 67.6,
+        "gain_db": 2.4,
+        "credits": 18,
+        "sha256": "c57b95f693737749443f83cc2f72e19a51dc7a1d636f64ab5de5aee457462da8"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 66.24,
+        "gain_db": 2.4,
+        "credits": 18,
+        "sha256": "b4a47e622d522c80e9059a64660922e4c41ac63557c9ccdd4a27d2d3660b36a0"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 10.24,
+        "gain_db": 2,
+        "credits": 3,
+        "sha256": "e76ea1b6e02bde7e7118f91971d35753b8034a0067d80b410c8c24f362678fa6"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 90.88,
+        "gain_db": 2.4,
+        "credits": 24,
+        "sha256": "16b96d1f186472523a2d969abedf61b7bfba0bdebec5be9c4b0d0ea505887781"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 85.76,
+        "gain_db": 2.2,
+        "credits": 23,
+        "sha256": "ab343d266e58274af7ee47741283dc3f3f124b88186036563f29292aa3b3a6c7"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 11.28,
+        "gain_db": 2.3,
+        "credits": 3,
+        "sha256": "268136d801cf27ae65716cc75151264fd6aacc159e7ae9ae6b3d9687dd725388"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 57.36,
+        "gain_db": 2.2,
+        "credits": 15,
+        "sha256": "939c99e09972d728ed9d36d991123e5b714078893e75d3fb61fdbcb1ff325c29"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 48.96,
+        "gain_db": 2.8,
+        "credits": 13,
+        "sha256": "092f2a96b2d56ae5e84b5d3d7624e66c102cd4182ce43aae0378e998785e127d"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 84.64,
+        "gain_db": 2.3,
+        "credits": 22,
+        "sha256": "7f953eedafbc2a1b5a66adefeb1d91a0eb2a061aa845fe58b5a0ac3881de45c4"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 66.8,
+        "gain_db": 2.5,
+        "credits": 18,
+        "sha256": "53134f94c949641b4c4702c6aaa7be46342f23df8068a999240727bfd9e0f715"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 87.84,
+        "gain_db": 2.5,
+        "credits": 22,
+        "sha256": "24ecf28b125f7d8f54803d6832e1e2ab5aaf0e435ba16ca9bb97eda3ba501542"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 10.56,
+        "gain_db": 2.2,
+        "credits": 3,
+        "sha256": "550651eab8c74261a2a343c0a706870e550ffade71693096906864857a8f6206"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 82.16,
+        "gain_db": 2.4,
+        "credits": 22,
+        "sha256": "4bdb38c62c9b6946e7c7dee3bb0bc4c586d2f00bfcf7bfb9f825b11679536a67"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 67.68,
+        "gain_db": 2.7,
+        "credits": 18,
+        "sha256": "6af9127c4a7f1245283f48cfb4ebc14da78aee82bf09774f859ea96b81378c9a"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 99.04,
+        "gain_db": 2.4,
+        "credits": 27,
+        "sha256": "518d190f905b770bea340b608a867fcd2a1c1690ac761c13eda639b961a26762"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 72.96,
+        "gain_db": 2.7,
+        "credits": 19,
+        "sha256": "cb50451192716dc0651b463ec8617a637acdabbde751de3fa451f9fd454227d7"
+      },
+      {
+        "slide": 31,
+        "duration_seconds": 9.84,
+        "gain_db": 1.9,
+        "credits": 3,
+        "sha256": "d1db4371dc86491ce4e7e8ffbfa052e3d398c920f231576fc7968ab2b75ee0cc"
+      },
+      {
+        "slide": 32,
+        "duration_seconds": 83.04,
+        "gain_db": 2.7,
+        "credits": 22,
+        "sha256": "0935d4892cfe7c7a0a0b9a217fcf3783a6620e0b795ece261b9dd573227d86d1"
+      },
+      {
+        "slide": 33,
+        "duration_seconds": 97.52,
+        "gain_db": 2.4,
+        "credits": 27,
+        "sha256": "b710d34876bf7e4390b9835dd6166dd700b5ea09d2904ad50768fd5a169167a3"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávka schválena po poslechu („Ano, v pořádku“); rozsah poslechu autor neuvedl."
+    },
+    "path": "presentations/kapitola_01/kapitola_01_od_otazky_k_datum_Adam_96k.mp3",
+    "sha256": "2226baf7d039966c6ca93e49e9e0917f7125a161466df8c87c7df8074796fcc7",
+    "duration_seconds": 2036.1,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Od psychologické otázky k datům",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 47.83
+      },
+      {
+        "slide": 3,
+        "title": "Od otázky k proměnným",
+        "start_seconds": 69.82
+      },
+      {
+        "slide": 4,
+        "title": "Psychologická otázka a statistika",
+        "start_seconds": 79.87
+      },
+      {
+        "slide": 5,
+        "title": "Případ, proměnná a hodnota",
+        "start_seconds": 169.91
+      },
+      {
+        "slide": 6,
+        "title": "Populace, výběr a druhy závěrů",
+        "start_seconds": 254.19
+      },
+      {
+        "slide": 7,
+        "title": "Populace a výběr",
+        "start_seconds": 267.8
+      },
+      {
+        "slide": 8,
+        "title": "Popis, zobecnění a příčina",
+        "start_seconds": 340.55
+      },
+      {
+        "slide": 9,
+        "title": "Jak získáme účastníky",
+        "start_seconds": 402.83
+      },
+      {
+        "slide": 10,
+        "title": "Souvislost, příčina a experiment",
+        "start_seconds": 494.5
+      },
+      {
+        "slide": 11,
+        "title": "Souvislost a příčina",
+        "start_seconds": 505.82
+      },
+      {
+        "slide": 12,
+        "title": "Společná příčina a společný následek",
+        "start_seconds": 571.59
+      },
+      {
+        "slide": 13,
+        "title": "Experiment: ticho a rušivé zvuky",
+        "start_seconds": 671.2
+      },
+      {
+        "slide": 14,
+        "title": "Role proměnných ve výzkumné otázce",
+        "start_seconds": 745.09
+      },
+      {
+        "slide": 15,
+        "title": "Interní a externí validita",
+        "start_seconds": 824.46
+      },
+      {
+        "slide": 16,
+        "title": "Pravděpodobnostní výběr a náhodné přiřazení",
+        "start_seconds": 892.62
+      },
+      {
+        "slide": 17,
+        "title": "Co vlastně měříme",
+        "start_seconds": 959.45
+      },
+      {
+        "slide": 18,
+        "title": "Konstrukt a operacionalizace",
+        "start_seconds": 970.32
+      },
+      {
+        "slide": 19,
+        "title": "Co ukazatel zachytí a co ne",
+        "start_seconds": 1061.78
+      },
+      {
+        "slide": 20,
+        "title": "Úrovně měření",
+        "start_seconds": 1148.17
+      },
+      {
+        "slide": 21,
+        "title": "Nominální a ordinální měření",
+        "start_seconds": 1160.03
+      },
+      {
+        "slide": 22,
+        "title": "Intervalové a poměrové měření",
+        "start_seconds": 1217.98
+      },
+      {
+        "slide": 23,
+        "title": "Co se zachová při změně zápisu",
+        "start_seconds": 1267.57
+      },
+      {
+        "slide": 24,
+        "title": "Psychologické skóry a význam rozdílů",
+        "start_seconds": 1352.8
+      },
+      {
+        "slide": 25,
+        "title": "Diskrétnost, spojitost a přesnost",
+        "start_seconds": 1420.14
+      },
+      {
+        "slide": 26,
+        "title": "Chyba, nejistota a kvalita měření",
+        "start_seconds": 1508.55
+      },
+      {
+        "slide": 27,
+        "title": "Rozdíly, chyby a nejistota",
+        "start_seconds": 1519.74
+      },
+      {
+        "slide": 28,
+        "title": "Výběrová variabilita a zkreslení neúčastí",
+        "start_seconds": 1602.52
+      },
+      {
+        "slide": 29,
+        "title": "Reliabilita a validita měření",
+        "start_seconds": 1670.72
+      },
+      {
+        "slide": 30,
+        "title": "Jak spolu souvisí reliabilita a validita",
+        "start_seconds": 1770.32
+      },
+      {
+        "slide": 31,
+        "title": "Datová matice",
+        "start_seconds": 1843.92
+      },
+      {
+        "slide": 32,
+        "title": "Datová matice: modelová data",
+        "start_seconds": 1854.36
+      },
+      {
+        "slide": 33,
+        "title": "Chybějící údaj, nula a číselný kód",
+        "start_seconds": 1938.01
+      }
+    ]
+  },
   "revision": {
     "date": "2026-12-18",
     "slides_changed": [
@@ -806,8 +1231,171 @@
             11,
             12
           ]
+        },
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 13,
+          "slides": [
+            1,
+            4,
+            8,
+            9,
+            11,
+            12,
+            14,
+            15,
+            29
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
         }
       ]
     }
+  },
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_01_od_otazky_k_datum_Adam_96k.mp3",
+    "path": "presentations/kapitola_01/kapitola_01_od_otazky_k_datum_Adam_96k.mp3",
+    "sha256": "2226baf7d039966c6ca93e49e9e0917f7125a161466df8c87c7df8074796fcc7",
+    "bytes": 24438549,
+    "bitrate": 96021,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2036.1,
+    "embedded_chapters": 33,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 47.83
+      },
+      {
+        "slide": 3,
+        "start_seconds": 69.82
+      },
+      {
+        "slide": 4,
+        "start_seconds": 79.87
+      },
+      {
+        "slide": 5,
+        "start_seconds": 169.91
+      },
+      {
+        "slide": 6,
+        "start_seconds": 254.19
+      },
+      {
+        "slide": 7,
+        "start_seconds": 267.8
+      },
+      {
+        "slide": 8,
+        "start_seconds": 340.55
+      },
+      {
+        "slide": 9,
+        "start_seconds": 402.83
+      },
+      {
+        "slide": 10,
+        "start_seconds": 494.5
+      },
+      {
+        "slide": 11,
+        "start_seconds": 505.82
+      },
+      {
+        "slide": 12,
+        "start_seconds": 571.59
+      },
+      {
+        "slide": 13,
+        "start_seconds": 671.2
+      },
+      {
+        "slide": 14,
+        "start_seconds": 745.09
+      },
+      {
+        "slide": 15,
+        "start_seconds": 824.46
+      },
+      {
+        "slide": 16,
+        "start_seconds": 892.62
+      },
+      {
+        "slide": 17,
+        "start_seconds": 959.45
+      },
+      {
+        "slide": 18,
+        "start_seconds": 970.32
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1061.78
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1148.17
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1160.03
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1217.98
+      },
+      {
+        "slide": 23,
+        "start_seconds": 1267.57
+      },
+      {
+        "slide": 24,
+        "start_seconds": 1352.8
+      },
+      {
+        "slide": 25,
+        "start_seconds": 1420.14
+      },
+      {
+        "slide": 26,
+        "start_seconds": 1508.55
+      },
+      {
+        "slide": 27,
+        "start_seconds": 1519.74
+      },
+      {
+        "slide": 28,
+        "start_seconds": 1602.52
+      },
+      {
+        "slide": 29,
+        "start_seconds": 1670.72
+      },
+      {
+        "slide": 30,
+        "start_seconds": 1770.32
+      },
+      {
+        "slide": 31,
+        "start_seconds": 1843.92
+      },
+      {
+        "slide": 32,
+        "start_seconds": 1854.36
+      },
+      {
+        "slide": 33,
+        "start_seconds": 1938.01
+      }
+    ],
+    "date": "2026-12-18"
   }
 }

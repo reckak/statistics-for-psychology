@@ -691,6 +691,53 @@ mu byl navržen k poslechu. Po dvou krátkých zkušebních nahrávkách uvedl: 
 teď je vše správně“. Schválení se týká samostatně čtených slov, „pla​cebem“ i jedné věty.
 Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
 
+<a id="r53-upresneni-2026-12-18-studie"></a>
+
+### Upřesnění 2026-12-18 — Zápis slova „studie“
+
+Ve scénářích se „studie“ zapisuje s nulovou mezerou za „s“: `s​tudyje`, `s​tudyji`,
+`s​tudyjní`, `s​tudyju`. Nahrazuje zápis `studyje`, který v seznamu výslovnosti zněl
+samostatně správně, ale v nahrávkách kapitol 1–3 jej hlas (ElevenLabs v4 Adam) četl
+ve větě anglicky, „stadyje“. Slova podobná angličtině se proto zkoušejí v celých větách.
+
+**Rozsah:** scénáře kapitol 1, 2 a 5–9 (71 výskytů), seznam výslovnosti a další nové nebo
+upravované scénáře. Scénář a nahrávka kapitoly 10 se nemění.
+
+**Doklad:** autor po poslechu uvedl: „největší problém je ve slově studyje kterou hlas čte
+anglicky "stadyje"“, navrhl „mezi "s" a "tudyje" nulovou mezeru“ a vyžádal si seznam podobných
+slov. Po poslechu zkušební nahrávky celých vět označil nový zápis za správný („Všude správně“).
+Aktuální pravidlo udržuje [TEXT2SPEECH.md](../TEXT2SPEECH.md#slovník-výslovnosti).
+
+<a id="r53-upresneni-2026-12-18-snimky"></a>
+
+### Upřesnění 2026-12-18 — Nahrávky po snímcích
+
+Každý snímek se syntetizuje jako samostatná nahrávka. Surové soubory zůstávají
+v původním datovém toku v místní složce `audio/kapitola_NN/slide_NN.mp3`, kterou Git
+ignoruje. Pro posluchače se sloučí do jednoho MP3 v 96 kb/s. Opravuje se jen snímek
+s chybou. Nahrazuje pravidlo, podle něhož se text dělil jen podle limitů služby
+a nahrávky snímků byly pracovní mezikroky; sloučený originál v plném datovém toku
+už nevzniká.
+
+**Rozsah:** nové nahrávky kapitol 1–9 a další nahrávky. Vznikají po trojicích
+kapitol (1–3, 4–6, 7–9), další trojice vždy po poslechu předchozí. Schválena je jedna
+placená syntéza každého snímku; opakovaná jen po dotazu s cenou. Stávající nahrávky
+se nemění.
+
+**Důvod:** chybu ve výslovnosti lze spojit s konkrétním snímkem i souborem a oprava
+stojí jen zlomek ceny přednášky. Poslech po trojicích zachytí společné chyby dřív, než
+se zaplatí všechny kapitoly.
+
+**Doklad:** autor 2026-12-18 navrhl složku `audio` mimo Git se složkami kapitol
+a soubory `slide_01.mp3`, `slide_02.mp3` atd.: „Myslím, že tak to bude nejlepší, protože
+když najdu chybu ve výslovnosti, můžu se vždy zaměřit na konkrétní snímek, resp. na
+konkrétní audio soubor k příslušnému snímku. Nakonec bych samozřejmě pro každou
+prezentaci audio soubory sloučil a převedl je na domluvený nižší bitrate.“ K návrhu
+začít jednou kapitolou uvedl: „Udělal bych kompromis a postupoval vždy po trojici
+kapitol“. Upravený plán s odhadem kreditů schválil téhož dne. Nahrávky první trojice schválil
+po poslechu a opravě slova „studie“ rovněž 2026-12-18. Aktuální pravidlo udržuje
+[TEXT2SPEECH.md](../TEXT2SPEECH.md#nahravky-po-snimcich).
+
 ## Přesunutý záznam R65 (část „Interaktivní vizualizace“)
 
 Záznam R65 včetně všech upřesnění je od 2026-11-27 v souboru [Interaktivní vizualizace
@@ -1073,6 +1120,10 @@ bez zbytečných pauz.
 **Omezení:** posluchač stažené MP3 v přehrávači bez kapitol neuslyší,
 kdy přejít na další snímek. Skript webové verze se pro nahrávky bez
 oznámení upraví až u první z nich.
+
+*Doplnění evidence 2026-12-18:* místo úpravy vznikl pro tyto nahrávky
+samostatný skript a začátky snímků se určují z délek jednotlivých nahrávek
+podle [upřesnění R53](#r53-upresneni-2026-12-18-snimky).
 
 **Doklad:**
 

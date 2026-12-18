@@ -6,11 +6,13 @@
 
 Párová data, trénink, rozdílné rozptyly, individuální účinky a zpráva o variantě B. Změněné komentáře mají čísla 1, 3, 8, 9, 10, 12, 13, 14, 16, 19, 20, 23, 24, 26, 27, 28, 31.
 
-[Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 353 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
+[Manifest](kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json) obsahuje aktuální slovník, kontrolní součty, počty slov a pozice všech snímků. Ověřeno pořadí značek, návaznost rozsahů a 366 nulových mezer. Číselné kontroly níže se vztahují k původnímu výkladu. Nová syntéza ani poslech neproběhly.
 
 Po složených číslovkách končících na 1–4 má scénář jednotně tvar „celých“ ([upřesnění R97](../../docs/rozhodnuti/postupy-a-dokumentace.md#r97-upresneni-2026-12-18)); týká se snímků 14, 18, 19. Starší příklady níže mají původní tvar.
 
 Po poslechu seznamu výslovnosti autorem má scénář na snímcích 2, 19, 20, 21, 30 a 31 přepis „Velčův“, „Velčova“ a „Velčovým“ místo původního pravopisu jména Welch a na snímku 31 čte zkratku CI česky, „cé​í“ místo „sí​aj“ ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-zapisy)). Starší záznamy níže mají původní zápis.
+
+Slovo „studie“ má scénář od 2026-12-18 zapsané s nulovou mezerou za „s“, „s​tudyje“, na snímcích 3, 4, 16, 18, 21, 23, 24, 28 a 31 ([upřesnění R53](../../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)). Starší záznamy níže mají původní zápis.
 
 ## Podklady k verzi ze 17. 12. 2026
 

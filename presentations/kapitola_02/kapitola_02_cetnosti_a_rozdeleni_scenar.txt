@@ -3,7 +3,7 @@ Tato nahrávka provází prezentaci ke druhé kapitole. U tabulek, grafů a výp
 
 V první kapitole jsme uspořádali údaje do datové matice: jeden řádek představuje jednoho účastníka a sloupce jeho proměnné. Z matice snadno vyhledáme konkrétního člověka, ale na první pohled z ní nepoznáme, které odpovědi převažují nebo jak dlouho účastníci obvykle spali.
 
-Pomohou nám četnosti, tabulky a grafy. Příklady navazují na studyji spánku a vybavování slov z první kapitoly. První tabulky používají šest účastníků, hlavní grafy větší soubor třiceti​šesti účastníků.
+Pomohou nám četnosti, tabulky a grafy. Příklady navazují na s​tudyji spánku a vybavování slov z první kapitoly. První tabulky používají šest účastníků, hlavní grafy větší soubor třiceti​šesti účastníků.
 
 [Snímek 2: Obsah přednášky]
 Přednáška má šest částí. První ukazuje, jak z jednotlivých záznamů vznikne četnostní tabulka a jak četnosti převedeme na podíly a procenta. Zvláštní pozornost věnujeme tomu, z jakého celku procenta počítáme.
@@ -14,7 +14,7 @@ Druhá část zavádí znak sumace jako zkrácený zápis součtu a kumulatyvní
 První část odpovídá na otázku, kolik případů má určitou hodnotu a jakou část celku tvoří. Uvidíme také, že tatáž četnost může vést k různým procentům podle toho, z jakého celku je počítáme.
 
 [Snímek 4: Absolutní četnost]
-Začneme šesti záznamy ze studyje spánku a vybavování slov. Tabulka vlevo je výřez datové matice. Před paměťovou úlohou odpovídal každý účastník na otázku, jak odpočatě se cítí: vůbec, trochu, dost, nebo zcela. Odpověď trochu se v tabulce objevuje dvakrát, stejně jako odpověď dost.
+Začneme šesti záznamy ze s​tudyje spánku a vybavování slov. Tabulka vlevo je výřez datové matice. Před paměťovou úlohou odpovídal každý účastník na otázku, jak odpočatě se cítí: vůbec, trochu, dost, nebo zcela. Odpověď trochu se v tabulce objevuje dvakrát, stejně jako odpověď dost.
 
 Absolutní četnost je počet případů s určitou hodnotou nebo v dané kategorii. Četnostní tabulka vpravo přiřazuje každé kategorii její četnost a součet odpovídá šesti účastníkům. Přehled zastoupení hodnot nazýváme rozdělení četností. Tabulka a graf jsou jen způsoby jeho zobrazení, nikoli rozdělování lidí do skupin.
 

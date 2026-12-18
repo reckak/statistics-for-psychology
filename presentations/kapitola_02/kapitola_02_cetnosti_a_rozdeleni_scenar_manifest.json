@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_scenar.txt",
-  "script_sha256": "3b51f6600d01b3c287c403a92488f94c23bd790fac46ba7a5c70a6bbc578d739",
-  "synthesis_input_sha256": "ed3ae555238eeb9503f29b838f45052dd85f027bfb80b75a0f406ebb8bbb3ddf",
+  "script_sha256": "d0e4b62a4643a922e128d143f5c8eb917d191b977868e8cf175f86e59aaaaa5d",
+  "synthesis_input_sha256": "576162b5c30eef63358a4259a85278ef86efcd7f85804803ec373cadf1013a9b",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 3879,
-  "character_count": 26447,
+  "character_count": 26449,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -52,15 +52,15 @@
       "title": "Četnosti, rozdělení dat a jejich zobrazení",
       "marker": "[Snímek 1: Četnosti, rozdělení dat a jejich zobrazení]",
       "start_character": 0,
-      "end_character": 621,
+      "end_character": 622,
       "word_count": 91
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
       "marker": "[Snímek 2: Obsah přednášky]",
-      "start_character": 621,
-      "end_character": 1163,
+      "start_character": 622,
+      "end_character": 1164,
       "word_count": 78,
       "kind": "overview"
     },
@@ -68,8 +68,8 @@
       "number": 3,
       "title": "Četnosti, podíly a jejich základ",
       "marker": "[Snímek 3: Četnosti, podíly a jejich základ]",
-      "start_character": 1163,
-      "end_character": 1354,
+      "start_character": 1164,
+      "end_character": 1355,
       "word_count": 32,
       "kind": "section"
     },
@@ -77,40 +77,40 @@
       "number": 4,
       "title": "Absolutní četnost",
       "marker": "[Snímek 4: Absolutní četnost]",
-      "start_character": 1354,
-      "end_character": 2419,
+      "start_character": 1355,
+      "end_character": 2421,
       "word_count": 160
     },
     {
       "number": 5,
       "title": "Relativní četnost a procenta",
       "marker": "[Snímek 5: Relativní četnost a procenta]",
-      "start_character": 2419,
-      "end_character": 3444,
+      "start_character": 2421,
+      "end_character": 3446,
       "word_count": 141
     },
     {
       "number": 6,
       "title": "Porovnání různě velkých skupin",
       "marker": "[Snímek 6: Porovnání různě velkých skupin]",
-      "start_character": 3444,
-      "end_character": 4193,
+      "start_character": 3446,
+      "end_character": 4195,
       "word_count": 99
     },
     {
       "number": 7,
       "title": "Chybějící údaj mění základ procent",
       "marker": "[Snímek 7: Chybějící údaj mění základ procent]",
-      "start_character": 4193,
-      "end_character": 5337,
+      "start_character": 4195,
+      "end_character": 5339,
       "word_count": 157
     },
     {
       "number": 8,
       "title": "Součty a kumulativní četnosti",
       "marker": "[Snímek 8: Součty a kumulativní četnosti]",
-      "start_character": 5337,
-      "end_character": 5565,
+      "start_character": 5339,
+      "end_character": 5567,
       "word_count": 33,
       "kind": "section"
     },
@@ -118,24 +118,24 @@
       "number": 9,
       "title": "Součet četností jako kontrola",
       "marker": "[Snímek 9: Součet četností jako kontrola]",
-      "start_character": 5565,
-      "end_character": 6554,
+      "start_character": 5567,
+      "end_character": 6556,
       "word_count": 164
     },
     {
       "number": 10,
       "title": "Kumulativní četnosti",
       "marker": "[Snímek 10: Kumulativní četnosti]",
-      "start_character": 6554,
-      "end_character": 7721,
+      "start_character": 6556,
+      "end_character": 7723,
       "word_count": 178
     },
     {
       "number": 11,
       "title": "Intervalové třídění a grafy četností",
       "marker": "[Snímek 11: Intervalové třídění a grafy četností]",
-      "start_character": 7721,
-      "end_character": 7944,
+      "start_character": 7723,
+      "end_character": 7946,
       "word_count": 37,
       "kind": "section"
     },
@@ -143,16 +143,16 @@
       "number": 12,
       "title": "Intervalové třídění spánku",
       "marker": "[Snímek 12: Intervalové třídění spánku]",
-      "start_character": 7944,
-      "end_character": 9458,
+      "start_character": 7946,
+      "end_character": 9460,
       "word_count": 221
     },
     {
       "number": 13,
       "title": "Sloupcový a výsečový graf",
       "marker": "[Snímek 13: Sloupcový a výsečový graf]",
-      "start_character": 9458,
-      "end_character": 10558,
+      "start_character": 9460,
+      "end_character": 10560,
       "word_count": 147,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: vysecovy"
@@ -162,8 +162,8 @@
       "number": 14,
       "title": "Jednotlivé hodnoty: tečky, stonek a list",
       "marker": "[Snímek 14: Jednotlivé hodnoty: tečky, stonek a list]",
-      "start_character": 10558,
-      "end_character": 11602,
+      "start_character": 10560,
+      "end_character": 11604,
       "word_count": 160,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: tecky"
@@ -173,16 +173,16 @@
       "number": 15,
       "title": "Příliš mnoho listů v řádku: dělení stonků",
       "marker": "[Snímek 15: Příliš mnoho listů v řádku: dělení stonků]",
-      "start_character": 11602,
-      "end_character": 12846,
+      "start_character": 11604,
+      "end_character": 12848,
       "word_count": 191
     },
     {
       "number": 16,
       "title": "Histogram",
       "marker": "[Snímek 16: Histogram]",
-      "start_character": 12846,
-      "end_character": 13886,
+      "start_character": 12848,
+      "end_character": 13888,
       "word_count": 149,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: histogram"
@@ -192,8 +192,8 @@
       "number": 17,
       "title": "Šířka intervalů a obraz dat",
       "marker": "[Snímek 17: Šířka intervalů a obraz dat]",
-      "start_character": 13886,
-      "end_character": 14739,
+      "start_character": 13888,
+      "end_character": 14741,
       "word_count": 123,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: sirka"
@@ -203,8 +203,8 @@
       "number": 18,
       "title": "Poloha mezí a obraz dat",
       "marker": "[Snímek 18: Poloha mezí a obraz dat]",
-      "start_character": 14739,
-      "end_character": 15601,
+      "start_character": 14741,
+      "end_character": 15603,
       "word_count": 132,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: poloha"
@@ -214,8 +214,8 @@
       "number": 19,
       "title": "Kumulativní graf jednotlivých hodnot",
       "marker": "[Snímek 19: Kumulativní graf jednotlivých hodnot]",
-      "start_character": 15601,
-      "end_character": 16477,
+      "start_character": 15603,
+      "end_character": 16479,
       "word_count": 131,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: kumulativni"
@@ -225,8 +225,8 @@
       "number": 20,
       "title": "Kumulativní graf intervalů",
       "marker": "[Snímek 20: Kumulativní graf intervalů]",
-      "start_character": 16477,
-      "end_character": 17571,
+      "start_character": 16479,
+      "end_character": 17573,
       "word_count": 154,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: kumulativni-seskupene"
@@ -236,8 +236,8 @@
       "number": 21,
       "title": "Polygon četností",
       "marker": "[Snímek 21: Polygon četností]",
-      "start_character": 17571,
-      "end_character": 18412,
+      "start_character": 17573,
+      "end_character": 18414,
       "word_count": 120,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: polygon"
@@ -247,8 +247,8 @@
       "number": 22,
       "title": "Tvar rozdělení a čtení grafů",
       "marker": "[Snímek 22: Tvar rozdělení a čtení grafů]",
-      "start_character": 18412,
-      "end_character": 18661,
+      "start_character": 18414,
+      "end_character": 18663,
       "word_count": 38,
       "kind": "section"
     },
@@ -256,8 +256,8 @@
       "number": 23,
       "title": "Tvar rozdělení",
       "marker": "[Snímek 23: Tvar rozdělení]",
-      "start_character": 18661,
-      "end_character": 19808,
+      "start_character": 18663,
+      "end_character": 19810,
       "word_count": 157,
       "graph": [
         "scripts/kapitola_02-prezentace-grafy.R: tvary"
@@ -267,40 +267,40 @@
       "number": 24,
       "title": "Odlehlá pozorování",
       "marker": "[Snímek 24: Odlehlá pozorování]",
-      "start_character": 19808,
-      "end_character": 20534,
+      "start_character": 19810,
+      "end_character": 20536,
       "word_count": 101
     },
     {
       "number": 25,
       "title": "Efekt podlahy a stropu",
       "marker": "[Snímek 25: Efekt podlahy a stropu]",
-      "start_character": 20534,
-      "end_character": 21563,
+      "start_character": 20536,
+      "end_character": 21565,
       "word_count": 154
     },
     {
       "number": 26,
       "title": "Zešikmení bez efektu podlahy či stropu",
       "marker": "[Snímek 26: Zešikmení bez efektu podlahy či stropu]",
-      "start_character": 21563,
-      "end_character": 22912,
+      "start_character": 21565,
+      "end_character": 22914,
       "word_count": 207
     },
     {
       "number": 27,
       "title": "Zavádějící grafické porovnání",
       "marker": "[Snímek 27: Zavádějící grafické porovnání]",
-      "start_character": 22912,
-      "end_character": 23876,
+      "start_character": 22914,
+      "end_character": 23878,
       "word_count": 141
     },
     {
       "number": 28,
       "title": "Četnosti a grafy v Excelu",
       "marker": "[Snímek 28: Četnosti a grafy v Excelu]",
-      "start_character": 23876,
-      "end_character": 24050,
+      "start_character": 23878,
+      "end_character": 24052,
       "word_count": 27,
       "kind": "section"
     },
@@ -308,22 +308,22 @@
       "number": 29,
       "title": "Četnosti v Excelu",
       "marker": "[Snímek 29: Četnosti v Excelu]",
-      "start_character": 24050,
-      "end_character": 25261,
+      "start_character": 24052,
+      "end_character": 25263,
       "word_count": 176
     },
     {
       "number": 30,
       "title": "Intervaly a histogram v Excelu",
       "marker": "[Snímek 30: Intervaly a histogram v Excelu]",
-      "start_character": 25261,
-      "end_character": 26447,
+      "start_character": 25263,
+      "end_character": 26449,
       "word_count": 180
     }
   ],
   "intended_synthesis": {
-    "status": "not_synthesized",
-    "note": "Syntéza nebyla na pokyn autora spuštěna. Hlas a model zvolí autor před syntézou podle TEXT2SPEECH.md; nulové mezery U+200B jsou již přímo ve scénáři, do vstupu se nic nedoplňuje."
+    "status": "synthesized",
+    "note": "Nahrávka odpovídá tomuto scénáři; údaje jsou v audio a web_audio."
   },
   "pronunciation_dictionary": [
     {
@@ -340,8 +340,8 @@
     },
     {
       "term": "studie",
-      "spoken": "studyje, studyji",
-      "origin": "Tvrdé di; návaznost na předchozí scénáře.",
+      "spoken": "s+U+200B+tudyje, s+U+200B+tudyji",
+      "origin": "Tvrdé di; návaznost na předchozí scénáře. Nulovou mezeru za „s“ navrhl autor po poslechu kapitol 1–3: zápis studyje četl hlas ve větě anglicky (stadyje).",
       "text_check": "applied"
     },
     {
@@ -659,7 +659,7 @@
     "šedesáti",
     "šesti"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté upraven zápis slova studie podle poslechu autora (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3, nezávislý přepočet hodnot ve výkladu z data/kapitola_02.csv (scenar_build.py a pomocné skripty v ignorované složce tmp/); hodnoty cvičných dat z nezávislého přepočtu sešitu cvičení.",
     "values": [
@@ -690,7 +690,7 @@
     ],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 141,
+    "zwsp_count": 143,
     "zwsp_tokens": {
       "Třicet+U+200B+šest": 1,
       "devadesát+U+200B+devět+U+200B+celých+U+200B+devět": 1,
@@ -711,6 +711,8 @@
       "padesát+U+200B+celých+U+200B+nula": 1,
       "padesát+U+200B+čtyři+U+200B+celých+U+200B+pět": 1,
       "s+U+200B+chodů": 1,
+      "s+U+200B+tudyje": 1,
+      "s+U+200B+tudyji": 1,
       "sedm+U+200B+celých+U+200B+nula": 1,
       "sedm+U+200B+celých+U+200B+pět": 2,
       "sedmdesát+U+200B+dva+U+200B+celých+U+200B+dva": 1,
@@ -746,11 +748,396 @@
     "bom": false
   },
   "limitations": [
-    "Kontrola je pouze textová: poslech ani syntéza neproběhly.",
-    "Výslovnost přepisů (zejména kaunt+U+200B+ifs, dyskrétní, minymální, multymodální a panyky) nebyla ověřena poslechem; jde o návrhy k posouzení autorem.",
-    "Časy snímků vzniknou až z časování slov po syntéze."
+    "Schválení výslovnosti platí pro tuto nahrávku (audio.sha256); nová syntéza téhož textu může znít jinak."
   ],
-  "audio": null,
+  "audio": {
+    "status": "recording_of_current_script",
+    "date": "2026-12-18",
+    "provider": "Creative Claw",
+    "model": "speech/elevenlabs-v4",
+    "voice_id": "uYFJyGaibp4N2VwYQshk",
+    "language_code": "cs",
+    "apply_saved_pronunciations": false,
+    "voice": "Adam – Velvety and Conversational",
+    "script_sha256": "d0e4b62a4643a922e128d143f5c8eb917d191b977868e8cf175f86e59aaaaa5d",
+    "synthesis_input_sha256": "576162b5c30eef63358a4259a85278ef86efcd7f85804803ec373cadf1013a9b",
+    "raw_slides": "audio/kapitola_02/slide_NN.mp3 (místní, mimo Git)",
+    "credits_used": 540,
+    "slides": [
+      {
+        "slide": 1,
+        "duration_seconds": 46.08,
+        "gain_db": 1.7,
+        "credits": 13,
+        "sha256": "9a7ef98cf1b26e959ce5c9f10cbd305b08a4b31eab2875290b231c2aa3a0a2a0"
+      },
+      {
+        "slide": 2,
+        "duration_seconds": 41.92,
+        "gain_db": 1.9,
+        "credits": 11,
+        "sha256": "4911b95fecb7d53ef3df88321b17a57d5dc792ecb5d345451cf3a3e9427791de"
+      },
+      {
+        "slide": 3,
+        "duration_seconds": 14.72,
+        "gain_db": 2.4,
+        "credits": 4,
+        "sha256": "6298493a37a44d9ba6945966d70a0c27e6ff00bb000d812569ba8e2d78961046"
+      },
+      {
+        "slide": 4,
+        "duration_seconds": 83.92,
+        "gain_db": 2.6,
+        "credits": 22,
+        "sha256": "7d371a36ab9f8537d3f900ce949d738543e42bc8b9c178d1883d7376409e076c"
+      },
+      {
+        "slide": 5,
+        "duration_seconds": 77.68,
+        "gain_db": 2,
+        "credits": 21,
+        "sha256": "677fd9babdbcb44379d71b49215b45815698bb9d2ca34b257e9b9e9a432c40a6"
+      },
+      {
+        "slide": 6,
+        "duration_seconds": 57.44,
+        "gain_db": 2.4,
+        "credits": 15,
+        "sha256": "e9a00dbc805ae95446f04250d31eb457d0ff8e2e0241220de4248c5b2e1b7f23"
+      },
+      {
+        "slide": 7,
+        "duration_seconds": 89.44,
+        "gain_db": 2.2,
+        "credits": 23,
+        "sha256": "07c040ccdc2a859aba1c400fcc0f6f6e8c01c72caf009267b3ed24e1d4ee634a"
+      },
+      {
+        "slide": 8,
+        "duration_seconds": 17.36,
+        "gain_db": 2.1,
+        "credits": 5,
+        "sha256": "2f92859ac591ea808ce4938f573575da1c48ce1d7b9413be376ce082484acb3e"
+      },
+      {
+        "slide": 9,
+        "duration_seconds": 80,
+        "gain_db": 2.4,
+        "credits": 20,
+        "sha256": "b90052d8163e9ffa37eb3fe95ba6a28f3ddd35e945068d801e3e79b82d53a52f"
+      },
+      {
+        "slide": 10,
+        "duration_seconds": 91.2,
+        "gain_db": 2.9,
+        "credits": 24,
+        "sha256": "063175b2156d66a235b02cfcab94366eeb86630a90fe4342b1551a5df0238079"
+      },
+      {
+        "slide": 11,
+        "duration_seconds": 16,
+        "gain_db": 1.9,
+        "credits": 5,
+        "sha256": "8ec90b4520c181bfd48ff083cad3cb4ffda8182505b841d13be01950f19f25ea"
+      },
+      {
+        "slide": 12,
+        "duration_seconds": 117.12,
+        "gain_db": 2.8,
+        "credits": 31,
+        "sha256": "7c9754b51d76dcc8e19c56417b031a57acefd07f5f6bf92b35a86df957e8b4c0"
+      },
+      {
+        "slide": 13,
+        "duration_seconds": 86.48,
+        "gain_db": 2.6,
+        "credits": 22,
+        "sha256": "97cd0feb299dbf19abb0e4b502b9ea3b9b9c96d6b38fa8c97a7c464f6ac983b7"
+      },
+      {
+        "slide": 14,
+        "duration_seconds": 83.92,
+        "gain_db": 2.6,
+        "credits": 21,
+        "sha256": "4e160f836dd7d15c8edae571bfee20a4bda2d3d890c136eef7cb3bc0b4659667"
+      },
+      {
+        "slide": 15,
+        "duration_seconds": 96.32,
+        "gain_db": 2.9,
+        "credits": 25,
+        "sha256": "4249a0a0c0c2d8f84e17995e37ac4188adfb3a783ab157943b65e8d71b4880be"
+      },
+      {
+        "slide": 16,
+        "duration_seconds": 77.36,
+        "gain_db": 2.1,
+        "credits": 21,
+        "sha256": "66d5064814ddb85e3ac44dd22963310f6bf3b7f0bfadc453e7d111676406eeee"
+      },
+      {
+        "slide": 17,
+        "duration_seconds": 64.56,
+        "gain_db": 2.1,
+        "credits": 18,
+        "sha256": "a62d48a306a55198d2df452430b546239198ad28fcb6e405f547379dfa48bf92"
+      },
+      {
+        "slide": 18,
+        "duration_seconds": 64.32,
+        "gain_db": 2.1,
+        "credits": 18,
+        "sha256": "e709be22cbbf3700e77291a03482bef065c5b0fdc18ff74e371e78f8f5192c41"
+      },
+      {
+        "slide": 19,
+        "duration_seconds": 66.32,
+        "gain_db": 2.6,
+        "credits": 18,
+        "sha256": "a01478639e0a86ec96c8f83732f33919199501d8bf3d78f748008253e4aaf6d3"
+      },
+      {
+        "slide": 20,
+        "duration_seconds": 81.84,
+        "gain_db": 2.2,
+        "credits": 22,
+        "sha256": "26d89e9010861b04b0e16470c2adf29a216e25d30e52fc0e560cb1f0f5d87dba"
+      },
+      {
+        "slide": 21,
+        "duration_seconds": 63.28,
+        "gain_db": 2.4,
+        "credits": 17,
+        "sha256": "2bab1d0d657fadc50e840a80ad190e56569e3ec21a3e7c9e3367a3f497e8443a"
+      },
+      {
+        "slide": 22,
+        "duration_seconds": 19.2,
+        "gain_db": 2.2,
+        "credits": 5,
+        "sha256": "5690875641dabda19c23b99578e42e323d8342a7e161f4adedee4c62b11535f2"
+      },
+      {
+        "slide": 23,
+        "duration_seconds": 87.44,
+        "gain_db": 2.3,
+        "credits": 23,
+        "sha256": "6579d5a8c80b46322aa84245ae9d2d121db7230f0e03013580de5e698556f3f9"
+      },
+      {
+        "slide": 24,
+        "duration_seconds": 54.88,
+        "gain_db": 1.8,
+        "credits": 15,
+        "sha256": "fdf49d12a8cfd80008ade231f521e17991ccb3b818c816b167fb4772e4a0dc83"
+      },
+      {
+        "slide": 25,
+        "duration_seconds": 77.68,
+        "gain_db": 2.6,
+        "credits": 21,
+        "sha256": "fb1af71dd7b0b1f8a7ade193be0bb4ac5d0e6c9667a0b1f9d61d594fbf03274f"
+      },
+      {
+        "slide": 26,
+        "duration_seconds": 101.92,
+        "gain_db": 2.9,
+        "credits": 27,
+        "sha256": "231450b66bcbdc98fda60fd6a830c2fc87085b9abe0ba34983fb569971af60c1"
+      },
+      {
+        "slide": 27,
+        "duration_seconds": 72.72,
+        "gain_db": 2.3,
+        "credits": 20,
+        "sha256": "5bb6d40ab1c588e1e02a4772ac845700b564263380ea240ee7084d03c808ea92"
+      },
+      {
+        "slide": 28,
+        "duration_seconds": 12.8,
+        "gain_db": 2.1,
+        "credits": 4,
+        "sha256": "5a85d13e096c833495a1c71dfe7c98b40fe2c9b9577440ea78d9bc3d201347b5"
+      },
+      {
+        "slide": 29,
+        "duration_seconds": 96.08,
+        "gain_db": 2.9,
+        "credits": 25,
+        "sha256": "d5b5cb63ccd5c72e8847d8ac6d43fe449498be5007e25692411cf4e62dfebda2"
+      },
+      {
+        "slide": 30,
+        "duration_seconds": 92.96,
+        "gain_db": 2.8,
+        "credits": 24,
+        "sha256": "bc5b4cc08b07f3ff6b75d357d73bc67727a25fb517f7542cc129faf571824d9c"
+      }
+    ],
+    "assembly": "Každý snímek je samostatná syntéza. Dekódované snímky spojeny v pořadí, stálé zesílení na -23 LUFS (špička nejvýš -1.5 dB), pauza mezi snímky 0.8 s, jedno kódování (scripts/prezentace-audio-snimky.cjs).",
+    "listening_performed": true,
+    "listening": {
+      "date": "2026-12-18",
+      "by": "autor",
+      "result": "Nahrávka schválena po poslechu („Ano, v pořádku“); rozsah poslechu autor neuvedl."
+    },
+    "path": "presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_Adam_96k.mp3",
+    "sha256": "6b37f6e70aaabe45883980c34074e3433065ca9c13bb2a2faea80aa10d23178a",
+    "duration_seconds": 2050.36,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "title": "Četnosti, rozdělení dat a jejich zobrazení",
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "title": "Obsah přednášky",
+        "start_seconds": 46.65
+      },
+      {
+        "slide": 3,
+        "title": "Četnosti, podíly a jejich základ",
+        "start_seconds": 89.13
+      },
+      {
+        "slide": 4,
+        "title": "Absolutní četnost",
+        "start_seconds": 104.43
+      },
+      {
+        "slide": 5,
+        "title": "Relativní četnost a procenta",
+        "start_seconds": 188.96
+      },
+      {
+        "slide": 6,
+        "title": "Porovnání různě velkých skupin",
+        "start_seconds": 267.28
+      },
+      {
+        "slide": 7,
+        "title": "Chybějící údaj mění základ procent",
+        "start_seconds": 325.27
+      },
+      {
+        "slide": 8,
+        "title": "Součty a kumulativní četnosti",
+        "start_seconds": 415.24
+      },
+      {
+        "slide": 9,
+        "title": "Součet četností jako kontrola",
+        "start_seconds": 433.19
+      },
+      {
+        "slide": 10,
+        "title": "Kumulativní četnosti",
+        "start_seconds": 513.81
+      },
+      {
+        "slide": 11,
+        "title": "Intervalové třídění a grafy četností",
+        "start_seconds": 605.57
+      },
+      {
+        "slide": 12,
+        "title": "Intervalové třídění spánku",
+        "start_seconds": 622.15
+      },
+      {
+        "slide": 13,
+        "title": "Sloupcový a výsečový graf",
+        "start_seconds": 739.84
+      },
+      {
+        "slide": 14,
+        "title": "Jednotlivé hodnoty: tečky, stonek a list",
+        "start_seconds": 826.88
+      },
+      {
+        "slide": 15,
+        "title": "Příliš mnoho listů v řádku: dělení stonků",
+        "start_seconds": 911.39
+      },
+      {
+        "slide": 16,
+        "title": "Histogram",
+        "start_seconds": 1008.29
+      },
+      {
+        "slide": 17,
+        "title": "Šířka intervalů a obraz dat",
+        "start_seconds": 1086.27
+      },
+      {
+        "slide": 18,
+        "title": "Poloha mezí a obraz dat",
+        "start_seconds": 1151.42
+      },
+      {
+        "slide": 19,
+        "title": "Kumulativní graf jednotlivých hodnot",
+        "start_seconds": 1216.38
+      },
+      {
+        "slide": 20,
+        "title": "Kumulativní graf intervalů",
+        "start_seconds": 1283.24
+      },
+      {
+        "slide": 21,
+        "title": "Polygon četností",
+        "start_seconds": 1365.59
+      },
+      {
+        "slide": 22,
+        "title": "Tvar rozdělení a čtení grafů",
+        "start_seconds": 1429.4
+      },
+      {
+        "slide": 23,
+        "title": "Tvar rozdělení",
+        "start_seconds": 1449.19
+      },
+      {
+        "slide": 24,
+        "title": "Odlehlá pozorování",
+        "start_seconds": 1537.21
+      },
+      {
+        "slide": 25,
+        "title": "Efekt podlahy a stropu",
+        "start_seconds": 1592.71
+      },
+      {
+        "slide": 26,
+        "title": "Zešikmení bez efektu podlahy či stropu",
+        "start_seconds": 1670.9
+      },
+      {
+        "slide": 27,
+        "title": "Zavádějící grafické porovnání",
+        "start_seconds": 1773.45
+      },
+      {
+        "slide": 28,
+        "title": "Četnosti a grafy v Excelu",
+        "start_seconds": 1846.78
+      },
+      {
+        "slide": 29,
+        "title": "Četnosti v Excelu",
+        "start_seconds": 1860.18
+      },
+      {
+        "slide": 30,
+        "title": "Intervaly a histogram v Excelu",
+        "start_seconds": 1956.82
+      }
+    ]
+  },
   "revision": {
     "date": "2026-12-18",
     "slides_changed": [
@@ -783,6 +1170,156 @@
         13,
         19
       ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech zkušebních vět autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 2,
+          "slides": [
+            1,
+            4
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        }
+      ]
     }
+  },
+  "web_audio": {
+    "url": "https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_02_cetnosti_a_rozdeleni_Adam_96k.mp3",
+    "path": "presentations/kapitola_02/kapitola_02_cetnosti_a_rozdeleni_Adam_96k.mp3",
+    "sha256": "6b37f6e70aaabe45883980c34074e3433065ca9c13bb2a2faea80aa10d23178a",
+    "bytes": 24609256,
+    "bitrate": 96019,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_seconds": 2050.36,
+    "embedded_chapters": 30,
+    "chapter_starts": [
+      {
+        "slide": 1,
+        "start_seconds": 0
+      },
+      {
+        "slide": 2,
+        "start_seconds": 46.65
+      },
+      {
+        "slide": 3,
+        "start_seconds": 89.13
+      },
+      {
+        "slide": 4,
+        "start_seconds": 104.43
+      },
+      {
+        "slide": 5,
+        "start_seconds": 188.96
+      },
+      {
+        "slide": 6,
+        "start_seconds": 267.28
+      },
+      {
+        "slide": 7,
+        "start_seconds": 325.27
+      },
+      {
+        "slide": 8,
+        "start_seconds": 415.24
+      },
+      {
+        "slide": 9,
+        "start_seconds": 433.19
+      },
+      {
+        "slide": 10,
+        "start_seconds": 513.81
+      },
+      {
+        "slide": 11,
+        "start_seconds": 605.57
+      },
+      {
+        "slide": 12,
+        "start_seconds": 622.15
+      },
+      {
+        "slide": 13,
+        "start_seconds": 739.84
+      },
+      {
+        "slide": 14,
+        "start_seconds": 826.88
+      },
+      {
+        "slide": 15,
+        "start_seconds": 911.39
+      },
+      {
+        "slide": 16,
+        "start_seconds": 1008.29
+      },
+      {
+        "slide": 17,
+        "start_seconds": 1086.27
+      },
+      {
+        "slide": 18,
+        "start_seconds": 1151.42
+      },
+      {
+        "slide": 19,
+        "start_seconds": 1216.38
+      },
+      {
+        "slide": 20,
+        "start_seconds": 1283.24
+      },
+      {
+        "slide": 21,
+        "start_seconds": 1365.59
+      },
+      {
+        "slide": 22,
+        "start_seconds": 1429.4
+      },
+      {
+        "slide": 23,
+        "start_seconds": 1449.19
+      },
+      {
+        "slide": 24,
+        "start_seconds": 1537.21
+      },
+      {
+        "slide": 25,
+        "start_seconds": 1592.71
+      },
+      {
+        "slide": 26,
+        "start_seconds": 1670.9
+      },
+      {
+        "slide": 27,
+        "start_seconds": 1773.45
+      },
+      {
+        "slide": 28,
+        "start_seconds": 1846.78
+      },
+      {
+        "slide": 29,
+        "start_seconds": 1860.18
+      },
+      {
+        "slide": 30,
+        "start_seconds": 1956.82
+      }
+    ],
+    "date": "2026-12-18"
   }
 }

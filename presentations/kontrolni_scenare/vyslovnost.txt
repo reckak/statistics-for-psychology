@@ -126,8 +126,6 @@ standardyzace.
 stanyn.
 statystyka.
 statystycky.
-studyje.
-studyjí.
 subjektyvní.
 systematycky.
 technyckou.
@@ -208,3 +206,6 @@ dvakrát.
 desettisíckrát.
 dvojnásobek.
 devadesátipětiprocentní.
+S​tudyje má pro rozdíl této velikosti malou přesnost.
+Vraťme se k parkovací s​tudyji.
+V obou s​tudyjích pozorujeme průměr padesát​jedna bodů.

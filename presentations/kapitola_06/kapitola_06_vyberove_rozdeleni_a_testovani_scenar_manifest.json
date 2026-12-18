@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_scenar.txt",
-  "script_sha256": "6d7ea0b6e90f1ab13d6b901ce93b2bb97af5381a49a17ff7ea0c5ddf9d81416d",
-  "synthesis_input_sha256": "bed2005e077ca37c5098e199f0b3b69356cc1d06051612eea7cba4687831612a",
+  "script_sha256": "b6ccb5f1873599e96e5e0a0ef67c990139dc1d7464a8581c069b46103cbfeb26",
+  "synthesis_input_sha256": "6057b350e0b1cdece7096cd2463fef88ce6edfcc3204789e4c22ff0cd888aac3",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5101,
-  "character_count": 37843,
+  "character_count": 37860,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -52,15 +52,15 @@
       "title": "Výběrové rozdělení a testování hypotéz",
       "marker": "[Snímek 1: Výběrové rozdělení a testování hypotéz]",
       "start_character": 0,
-      "end_character": 905,
+      "end_character": 906,
       "word_count": 124
     },
     {
       "number": 2,
       "title": "Obsah přednášky",
       "marker": "[Snímek 2: Obsah přednášky]",
-      "start_character": 905,
-      "end_character": 1511,
+      "start_character": 906,
+      "end_character": 1512,
       "word_count": 84,
       "kind": "overview"
     },
@@ -68,8 +68,8 @@
       "number": 3,
       "title": "Výběrové rozdělení: jak kolísají výsledky výběrů",
       "marker": "[Snímek 3: Výběrové rozdělení: jak kolísají výsledky výběrů]",
-      "start_character": 1511,
-      "end_character": 1689,
+      "start_character": 1512,
+      "end_character": 1690,
       "word_count": 24,
       "kind": "section"
     },
@@ -77,16 +77,16 @@
       "number": 4,
       "title": "Rozdíl necelých sedmi sekund",
       "marker": "[Snímek 4: Rozdíl necelých sedmi sekund]",
-      "start_character": 1689,
-      "end_character": 3071,
+      "start_character": 1690,
+      "end_character": 3075,
       "word_count": 183
     },
     {
       "number": 5,
       "title": "Počet správných tipů jako statistika",
       "marker": "[Snímek 5: Počet správných tipů jako statistika]",
-      "start_character": 3071,
-      "end_character": 4714,
+      "start_character": 3075,
+      "end_character": 4718,
       "word_count": 219,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: podil-rozdeleni"
@@ -96,8 +96,8 @@
       "number": 6,
       "title": "Všech devět výběrů",
       "marker": "[Snímek 6: Všech devět výběrů]",
-      "start_character": 4714,
-      "end_character": 6355,
+      "start_character": 4718,
+      "end_character": 6359,
       "word_count": 226,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: devet-vyberu"
@@ -107,8 +107,8 @@
       "number": 7,
       "title": "Tři rozdělení, tři významy jedné hodnoty",
       "marker": "[Snímek 7: Tři rozdělení, tři významy jedné hodnoty]",
-      "start_character": 6355,
-      "end_character": 7485,
+      "start_character": 6359,
+      "end_character": 7490,
       "word_count": 164,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: tri-urovne"
@@ -118,8 +118,8 @@
       "number": 8,
       "title": "Velikost výběru a počet opakování",
       "marker": "[Snímek 8: Velikost výběru a počet opakování]",
-      "start_character": 7485,
-      "end_character": 8778,
+      "start_character": 7490,
+      "end_character": 8783,
       "word_count": 181,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: prumery-simulace"
@@ -129,8 +129,8 @@
       "number": 9,
       "title": "Směrodatná chyba a zákon velkých čísel",
       "marker": "[Snímek 9: Směrodatná chyba a zákon velkých čísel]",
-      "start_character": 8778,
-      "end_character": 8974,
+      "start_character": 8783,
+      "end_character": 8979,
       "word_count": 28,
       "kind": "section"
     },
@@ -138,8 +138,8 @@
       "number": 10,
       "title": "Směrodatná chyba průměru",
       "marker": "[Snímek 10: Směrodatná chyba průměru]",
-      "start_character": 8974,
-      "end_character": 10815,
+      "start_character": 8979,
+      "end_character": 10821,
       "word_count": 258,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: smerodatna-chyba"
@@ -149,24 +149,24 @@
       "number": 11,
       "title": "Zákon velkých čísel",
       "marker": "[Snímek 11: Zákon velkých čísel]",
-      "start_character": 10815,
-      "end_character": 12067,
+      "start_character": 10821,
+      "end_character": 12073,
       "word_count": 171
     },
     {
       "number": 12,
       "title": "Pět pojmů, které se pletou",
       "marker": "[Snímek 12: Pět pojmů, které se pletou]",
-      "start_character": 12067,
-      "end_character": 13319,
+      "start_character": 12073,
+      "end_character": 13326,
       "word_count": 166
     },
     {
       "number": 13,
       "title": "Centrální limitní věta a pravděpodobnost průměru",
       "marker": "[Snímek 13: Centrální limitní věta a pravděpodobnost průměru]",
-      "start_character": 13319,
-      "end_character": 13523,
+      "start_character": 13326,
+      "end_character": 13530,
       "word_count": 27,
       "kind": "section"
     },
@@ -174,8 +174,8 @@
       "number": 14,
       "title": "Šířka a tvar se mění současně",
       "marker": "[Snímek 14: Šířka a tvar se mění současně]",
-      "start_character": 13523,
-      "end_character": 14965,
+      "start_character": 13530,
+      "end_character": 14972,
       "word_count": 213,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: zvc-clv"
@@ -185,16 +185,16 @@
       "number": 15,
       "title": "Co centrální limitní věta říká",
       "marker": "[Snímek 15: Co centrální limitní věta říká]",
-      "start_character": 14965,
-      "end_character": 16516,
+      "start_character": 14972,
+      "end_character": 16523,
       "word_count": 205
     },
     {
       "number": 16,
       "title": "Průměr sta řidičů: řešený výpočet",
       "marker": "[Snímek 16: Průměr sta řidičů: řešený výpočet]",
-      "start_character": 16516,
-      "end_character": 18103,
+      "start_character": 16523,
+      "end_character": 18111,
       "word_count": 209,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: plocha-prumeru"
@@ -204,8 +204,8 @@
       "number": 17,
       "title": "Rozdíl dvou průměrů jako statistika",
       "marker": "[Snímek 17: Rozdíl dvou průměrů jako statistika]",
-      "start_character": 18103,
-      "end_character": 19637,
+      "start_character": 18111,
+      "end_character": 19645,
       "word_count": 200,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: rozdil-prumeru"
@@ -215,8 +215,8 @@
       "number": 18,
       "title": "Princip testu: hypotézy, p-hodnota a rozhodnutí",
       "marker": "[Snímek 18: Princip testu: hypotézy, p-hodnota a rozhodnutí]",
-      "start_character": 19637,
-      "end_character": 19857,
+      "start_character": 19645,
+      "end_character": 19865,
       "word_count": 33,
       "kind": "section"
     },
@@ -224,16 +224,16 @@
       "number": 19,
       "title": "Výzkumná a statistická hypotéza",
       "marker": "[Snímek 19: Výzkumná a statistická hypotéza]",
-      "start_character": 19857,
-      "end_character": 21298,
+      "start_character": 19865,
+      "end_character": 21307,
       "word_count": 202
     },
     {
       "number": 20,
       "title": "Směr testu a extrémnější výsledky",
       "marker": "[Snímek 20: Směr testu a extrémnější výsledky]",
-      "start_character": 21298,
-      "end_character": 22951,
+      "start_character": 21307,
+      "end_character": 22960,
       "word_count": 222,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: extremnejsi"
@@ -243,8 +243,8 @@
       "number": 21,
       "title": "Jak neobvyklý je náš výsledek: p-hodnota",
       "marker": "[Snímek 21: Jak neobvyklý je náš výsledek: p-hodnota]",
-      "start_character": 22951,
-      "end_character": 24574,
+      "start_character": 22960,
+      "end_character": 24583,
       "word_count": 206,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: p-hodnota"
@@ -254,24 +254,24 @@
       "number": 22,
       "title": "Hladina významnosti a kritický obor",
       "marker": "[Snímek 22: Hladina významnosti a kritický obor]",
-      "start_character": 24574,
-      "end_character": 26228,
+      "start_character": 24583,
+      "end_character": 26237,
       "word_count": 205
     },
     {
       "number": 23,
       "title": "Rozhodnutí testu a věcná interpretace",
       "marker": "[Snímek 23: Rozhodnutí testu a věcná interpretace]",
-      "start_character": 26228,
-      "end_character": 27597,
+      "start_character": 26237,
+      "end_character": 27607,
       "word_count": 181
     },
     {
       "number": 24,
       "title": "Chyby rozhodnutí a statistická síla",
       "marker": "[Snímek 24: Chyby rozhodnutí a statistická síla]",
-      "start_character": 27597,
-      "end_character": 27813,
+      "start_character": 27607,
+      "end_character": 27823,
       "word_count": 32,
       "kind": "section"
     },
@@ -279,16 +279,16 @@
       "number": 25,
       "title": "Chyba I. a II. druhu",
       "marker": "[Snímek 25: Chyba I. a II. druhu]",
-      "start_character": 27813,
-      "end_character": 29145,
+      "start_character": 27823,
+      "end_character": 29155,
       "word_count": 186
     },
     {
       "number": 26,
       "title": "Statistická síla pro konkrétní alternativy",
       "marker": "[Snímek 26: Statistická síla pro konkrétní alternativy]",
-      "start_character": 29145,
-      "end_character": 30866,
+      "start_character": 29155,
+      "end_character": 30878,
       "word_count": 229,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: sila"
@@ -298,16 +298,16 @@
       "number": 27,
       "title": "Když nulovou hypotézu nezamítneme",
       "marker": "[Snímek 27: Když nulovou hypotézu nezamítneme]",
-      "start_character": 30866,
-      "end_character": 31962,
+      "start_character": 30878,
+      "end_character": 31977,
       "word_count": 148
     },
     {
       "number": 28,
       "title": "Co výsledek znamená a meze testování",
       "marker": "[Snímek 28: Co výsledek znamená a meze testování]",
-      "start_character": 31962,
-      "end_character": 32197,
+      "start_character": 31977,
+      "end_character": 32212,
       "word_count": 31,
       "kind": "section"
     },
@@ -315,8 +315,8 @@
       "number": 29,
       "title": "Statistická významnost není velikost účinku",
       "marker": "[Snímek 29: Statistická významnost není velikost účinku]",
-      "start_character": 32197,
-      "end_character": 34029,
+      "start_character": 32212,
+      "end_character": 34045,
       "word_count": 241,
       "graph": [
         "scripts/kapitola_06-prezentace-grafy.R: stejny-rozdil"
@@ -326,16 +326,16 @@
       "number": 30,
       "title": "Stejné kroky, jiná statistika",
       "marker": "[Snímek 30: Stejné kroky, jiná statistika]",
-      "start_character": 34029,
-      "end_character": 35974,
+      "start_character": 34045,
+      "end_character": 35990,
       "word_count": 261
     },
     {
       "number": 31,
       "title": "Meze testování a poctivé zacházení s testy",
       "marker": "[Snímek 31: Meze testování a poctivé zacházení s testy]",
-      "start_character": 35974,
-      "end_character": 37843,
+      "start_character": 35990,
+      "end_character": 37860,
       "word_count": 242
     }
   ],
@@ -394,8 +394,8 @@
     },
     {
       "term": "studie",
-      "spoken": "studyje, studyji, studyjích",
-      "origin": "Tvrdé di s vyjádřením přechodu mezi samohláskami; převzato.",
+      "spoken": "s+U+200B+tudyje, s+U+200B+tudyji, s+U+200B+tudyjích",
+      "origin": "Tvrdé di s vyjádřením přechodu mezi samohláskami; převzato. Nulovou mezeru za „s“ navrhl autor po poslechu kapitol 1–3: zápis studyje četl hlas ve větě anglicky (stadyje).",
       "text_check": "applied"
     },
     {
@@ -678,7 +678,7 @@
     "řidičích",
     "řidičů"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté upraven zápis slova studie podle poslechu autora (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3 (math, statistics.NormalDist, scipy.stats.gamma), nezávislý přepočet hodnot ve výkladu přímo v build_scenar.py (ignorovaná složka tmp/). Výsledky simulací (6,77; 2,74; 1,51; 34, 73 a 95 %; 2,3, 3,6, 0,5, 2,4 a 2,2 %; 0,02 s; 497 zamítnutí; výběr s průměrem 36,5 s) převzaty z kapitoly 6 a skriptu scripts/kapitola_06-prezentace-grafy.R; simulace se znovu nespouštěla.",
     "values": {
@@ -773,7 +773,7 @@
     "half_or_quarter_number_words_found": [],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 377,
+    "zwsp_count": 394,
     "zwsp_tokens": {
       "Deset+U+200B+tisíc": 1,
       "Pé+U+200B+hodnota": 4,
@@ -843,6 +843,9 @@
       "pé+U+200B+hodnotu": 3,
       "pé+U+200B+hodnoty": 2,
       "pé+U+200B+hodnotě": 1,
+      "s+U+200B+tudyje": 13,
+      "s+U+200B+tudyji": 3,
+      "s+U+200B+tudyjích": 1,
       "sedmdesát+U+200B+tři": 1,
       "sedmdesáti+U+200B+jednom": 1,
       "tři+U+200B+celé+U+200B+dva+U+200B+čtyři": 2,
@@ -879,7 +882,8 @@
   },
   "limitations": [
     "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
-    "Výslovnost přepisů (zejména Howellovy, screening, studyje a norm+U+200B+tečka+U+200B+es+U+200B+tečka+U+200B+dyst) nebyla ověřena poslechem.",
+    "Výslovnost přepisů (zejména Howellovy, screening a norm+U+200B+tečka+U+200B+es+U+200B+tečka+U+200B+dyst) nebyla ověřena poslechem.",
+    "Zápis s+U+200B+tudyje poslechl autor 2026-12-18 ve zkušebních větách, nikoli v nahrávce tohoto scénáře.",
     "Časy snímků pro novou nahrávku vzniknou až z časování slov po syntéze; časy v klíči audio patří ke staré nahrávce."
   ],
   "audio": {
@@ -1117,6 +1121,32 @@
       30,
       31
     ],
-    "audio_generated": false
+    "audio_generated": false,
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech zkušebních vět autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 17,
+          "slides": [
+            1,
+            4,
+            7,
+            10,
+            12,
+            16,
+            19,
+            23,
+            26,
+            27,
+            29,
+            31
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        }
+      ]
+    }
   }
 }

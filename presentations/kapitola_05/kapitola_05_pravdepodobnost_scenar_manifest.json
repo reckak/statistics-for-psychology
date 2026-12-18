@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
   "script": "presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar.txt",
-  "script_sha256": "4726cb7cbc6d5d7d97f39f9c9b4294b833070948700746f79a4c00a5d821b11c",
-  "synthesis_input_sha256": "eff7acca6bea05db9a555ee42dfc789476887992497e8fb88dcb705514753c53",
+  "script_sha256": "c2ef549ece81abd068d59e69e0b9d470c4d363360b3e344a5f501b403d99ccbc",
+  "synthesis_input_sha256": "15e40add16615ae126eacae36f96ddbb86a39d425ed8a57887304f4036e588b0",
   "encoding": "UTF-8",
   "format": "Podle R97 (dohoda autora 2026-12-17): každý snímek uvádí samostatný nevyslovovaný řádek [Snímek N: titulek]; snímky se neohlašují slovně a úvod nevysvětluje čísla snímků.",
   "synthesis_input": "Scénář bez řádků se značkami: každý řádek značky se vynechá i se svým koncem řádku; prázdný řádek před další značkou zůstává jako oddělovač úseků.",
   "word_count": 5142,
-  "character_count": 38391,
+  "character_count": 38392,
   "offset_convention": "Zero-based Unicode code point offsets in the synthesis input (script without marker lines), end exclusive; each range includes its trailing blank-line separator.",
   "scope": {
     "included_slides": [
@@ -143,15 +143,15 @@
       "title": "Konjunkční klam: věrohodnější není pravděpodobnější",
       "marker": "[Snímek 12: Konjunkční klam: věrohodnější není pravděpodobnější]",
       "start_character": 10266,
-      "end_character": 11202,
+      "end_character": 11203,
       "word_count": 132
     },
     {
       "number": 13,
       "title": "Podmíněná pravděpodobnost a nezávislost",
       "marker": "[Snímek 13: Podmíněná pravděpodobnost a nezávislost]",
-      "start_character": 11202,
-      "end_character": 11362,
+      "start_character": 11203,
+      "end_character": 11363,
       "word_count": 25,
       "kind": "section"
     },
@@ -159,48 +159,48 @@
       "number": 14,
       "title": "Podmínka zužuje celek",
       "marker": "[Snímek 14: Podmínka zužuje celek]",
-      "start_character": 11362,
-      "end_character": 12420,
+      "start_character": 11363,
+      "end_character": 12421,
       "word_count": 141
     },
     {
       "number": 15,
       "title": "Z koho počítám? P(A | B) ≠ P(B | A)",
       "marker": "[Snímek 15: Z koho počítám? P(A | B) ≠ P(B | A)]",
-      "start_character": 12420,
-      "end_character": 13383,
+      "start_character": 12421,
+      "end_character": 13384,
       "word_count": 133
     },
     {
       "number": 16,
       "title": "Součinové pravidlo: průnik krok za krokem",
       "marker": "[Snímek 16: Součinové pravidlo: průnik krok za krokem]",
-      "start_character": 13383,
-      "end_character": 14539,
+      "start_character": 13384,
+      "end_character": 14540,
       "word_count": 144
     },
     {
       "number": 17,
       "title": "Nezávislé jevy: jeden nemění pravděpodobnost druhého",
       "marker": "[Snímek 17: Nezávislé jevy: jeden nemění pravděpodobnost druhého]",
-      "start_character": 14539,
-      "end_character": 15496,
+      "start_character": 14540,
+      "end_character": 15497,
       "word_count": 126
     },
     {
       "number": 18,
       "title": "Co nezávislost neznamená",
       "marker": "[Snímek 18: Co nezávislost neznamená]",
-      "start_character": 15496,
-      "end_character": 16580,
+      "start_character": 15497,
+      "end_character": 16581,
       "word_count": 149
     },
     {
       "number": 19,
       "title": "Obrácení podmínky: Bayesova věta",
       "marker": "[Snímek 19: Obrácení podmínky: Bayesova věta]",
-      "start_character": 16580,
-      "end_character": 16825,
+      "start_character": 16581,
+      "end_character": 16826,
       "word_count": 35,
       "kind": "section"
     },
@@ -208,40 +208,40 @@
       "number": 20,
       "title": "Screening: co víme a na co se ptáme",
       "marker": "[Snímek 20: Screening: co víme a na co se ptáme]",
-      "start_character": 16825,
-      "end_character": 18111,
+      "start_character": 16826,
+      "end_character": 18112,
       "word_count": 175
     },
     {
       "number": 21,
       "title": "Přirozené četnosti: tisíc studentů ve stromu",
       "marker": "[Snímek 21: Přirozené četnosti: tisíc studentů ve stromu]",
-      "start_character": 18111,
-      "end_character": 19646,
+      "start_character": 18112,
+      "end_character": 19647,
       "word_count": 201
     },
     {
       "number": 22,
       "title": "Úplná pravděpodobnost a Bayesova věta",
       "marker": "[Snímek 22: Úplná pravděpodobnost a Bayesova věta]",
-      "start_character": 19646,
-      "end_character": 21024,
+      "start_character": 19647,
+      "end_character": 21025,
       "word_count": 171
     },
     {
       "number": 23,
       "title": "Stejný dotazník, jiná prevalence",
       "marker": "[Snímek 23: Stejný dotazník, jiná prevalence]",
-      "start_character": 21024,
-      "end_character": 22687,
+      "start_character": 21025,
+      "end_character": 22688,
       "word_count": 215
     },
     {
       "number": 24,
       "title": "Rozdělení pravděpodobnosti a binomický model",
       "marker": "[Snímek 24: Rozdělení pravděpodobnosti a binomický model]",
-      "start_character": 22687,
-      "end_character": 22925,
+      "start_character": 22688,
+      "end_character": 22926,
       "word_count": 33,
       "kind": "section"
     },
@@ -249,64 +249,64 @@
       "number": 25,
       "title": "Náhodná proměnná přiřazuje výsledkům čísla",
       "marker": "[Snímek 25: Náhodná proměnná přiřazuje výsledkům čísla]",
-      "start_character": 22925,
-      "end_character": 24550,
+      "start_character": 22926,
+      "end_character": 24551,
       "word_count": 223
     },
     {
       "number": 26,
       "title": "Rozdělení je model, data se od něj liší",
       "marker": "[Snímek 26: Rozdělení je model, data se od něj liší]",
-      "start_character": 24550,
-      "end_character": 25992,
+      "start_character": 24551,
+      "end_character": 25993,
       "word_count": 191
     },
     {
       "number": 27,
       "title": "Kdy použít binomický model",
       "marker": "[Snímek 27: Kdy použít binomický model]",
-      "start_character": 25992,
-      "end_character": 27178,
+      "start_character": 25993,
+      "end_character": 27179,
       "word_count": 177
     },
     {
       "number": 28,
       "title": "Kombinační číslo: kolika způsoby lze vybrat",
       "marker": "[Snímek 28: Kombinační číslo: kolika způsoby lze vybrat]",
-      "start_character": 27178,
-      "end_character": 28468,
+      "start_character": 27179,
+      "end_character": 28469,
       "word_count": 196
     },
     {
       "number": 29,
       "title": "Binomický vzorec",
       "marker": "[Snímek 29: Binomický vzorec]",
-      "start_character": 28468,
-      "end_character": 30010,
+      "start_character": 28469,
+      "end_character": 30011,
       "word_count": 207
     },
     {
       "number": 30,
       "title": "Tvar, střední hodnota a směrodatná odchylka",
       "marker": "[Snímek 30: Tvar, střední hodnota a směrodatná odchylka]",
-      "start_character": 30010,
-      "end_character": 31295,
+      "start_character": 30011,
+      "end_character": 31296,
       "word_count": 174
     },
     {
       "number": 31,
       "title": "Právě, nejvýše, alespoň",
       "marker": "[Snímek 31: Právě, nejvýše, alespoň]",
-      "start_character": 31295,
-      "end_character": 33011,
+      "start_character": 31296,
+      "end_character": 33012,
       "word_count": 234
     },
     {
       "number": 32,
       "title": "Normální aproximace a podíl",
       "marker": "[Snímek 32: Normální aproximace a podíl]",
-      "start_character": 33011,
-      "end_character": 33252,
+      "start_character": 33012,
+      "end_character": 33253,
       "word_count": 33,
       "kind": "section"
     },
@@ -314,24 +314,24 @@
       "number": 33,
       "title": "Normální aproximace: postup",
       "marker": "[Snímek 33: Normální aproximace: postup]",
-      "start_character": 33252,
-      "end_character": 34779,
+      "start_character": 33253,
+      "end_character": 34780,
       "word_count": 192
     },
     {
       "number": 34,
       "title": "Jak přesná aproximace je",
       "marker": "[Snímek 34: Jak přesná aproximace je]",
-      "start_character": 34779,
-      "end_character": 36581,
+      "start_character": 34780,
+      "end_character": 36582,
       "word_count": 219
     },
     {
       "number": 35,
       "title": "Od počtu k podílu: víc pokusů, menší kolísání",
       "marker": "[Snímek 35: Od počtu k podílu: víc pokusů, menší kolísání]",
-      "start_character": 36581,
-      "end_character": 38391,
+      "start_character": 36582,
+      "end_character": 38392,
       "word_count": 232
     }
   ],
@@ -408,8 +408,8 @@
     },
     {
       "term": "studium",
-      "spoken": "studyju",
-      "origin": "Tvrdé di; obdoba studyje ve scénáři kapitoly 1.",
+      "spoken": "s+U+200B+tudyju",
+      "origin": "Tvrdé di; obdoba s+U+200B+tudyje ve scénáři kapitoly 1. Nulovou mezeru za „s“ navrhl autor po poslechu kapitol 1–3: zápis studyje četl hlas ve větě anglicky (stadyje).",
       "text_check": "applied"
     },
     {
@@ -769,7 +769,7 @@
     "šestnáctina",
     "šestnáctiny"
   ],
-  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu.",
+  "pronunciation_review": "2026-12-18: Textová revize přepisů, anglických výrazů, čísel a nulových mezer podle R53 a R97. Bez syntézy a poslechu. Poté upraven zápis slova studie podle poslechu autora (revision.pronunciation_corrected).",
   "numeric_verification": {
     "method": "Python 3, nezávislý přepočet hodnot ve výkladu přímo v build_scenar.py (ignorovaná složka tmp/): binomické pravděpodobnosti součtem členů s kombinačním číslem, normální chvost komplementární chybovou funkcí; výsledky simulace (rozmezí relativních četností, 26,4 %, data 40 studentů) převzaty z výstupu scripts/kapitola_05.R a kapitoly 5.",
     "values": {
@@ -845,7 +845,7 @@
     ],
     "normal_space_inside_numbers_found": [],
     "sh_sch_without_zwsp_found": [],
-    "zwsp_count": 473,
+    "zwsp_count": 474,
     "zwsp_tokens": {
       "Devadesát+U+200B+pět": 1,
       "Nula+U+200B+celá+U+200B+pět+U+200B+nula": 1,
@@ -932,6 +932,7 @@
       "s+U+200B+hora": 2,
       "s+U+200B+hrnout": 1,
       "s+U+200B+hrnuje": 1,
+      "s+U+200B+tudyju": 1,
       "sta+U+200B+třiceti+U+200B+pěti": 2,
       "stem+U+200B+osmdesáti+U+200B+pěti": 1,
       "sto+U+200B+dvacet": 4,
@@ -962,6 +963,7 @@
   "limitations": [
     "Kontrola je pouze textová: poslech ani nová syntéza neproběhly.",
     "Výslovnost přepisů (zejména screening, typ, senzityvita, predyktyvní, dyagram, binom+U+200B+tečka+U+200B+dyst+U+200B+tečka+U+200B+rejndž a Bayesova) nebyla ověřena poslechem.",
+    "Zápis s+U+200B+tudyje poslechl autor 2026-12-18 ve zkušebních větách, nikoli v nahrávce tohoto scénáře.",
     "Časy snímků vzniknou až z časování slov po syntéze; časy v klíči audio patří předchozí verzi."
   ],
   "audio": {
@@ -1684,6 +1686,21 @@
       "slides": [
         26,
         34
+      ]
+    },
+    "pronunciation_corrected": {
+      "date": "2026-12-18",
+      "basis": "Poslech zkušebních vět autorem (ElevenLabs v4 Adam)",
+      "changes": [
+        {
+          "from": "studyj",
+          "to": "s+U+200B+tudyj",
+          "count": 1,
+          "slides": [
+            12
+          ],
+          "basis": "Poslech kapitol 1–3 a zkušebních vět autorem"
+        }
       ]
     }
   }

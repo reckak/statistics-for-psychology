@@ -9,6 +9,68 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="zapis-studie-2026-12-18"></a>
+
+## 2026-12-18 – Zápis slova „studie“ po poslechu kapitol 1–3
+
+Autor v nahrávkách kapitol 1–3 zjistil, že hlas čte zápis „studyje“ anglicky. Zkušební nahrávka
+89 vět ze scénářů (ElevenLabs v4 Adam, 5 815 znaků, 117 kreditů) ověřovala nový zápis `s​tudyje`
+a dalších zhruba sto slov podobných angličtině. Nový zápis autor schválil
+([upřesnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-studie)).
+Je na 71 místech scénářů: snímky 1/1, 1/4, 1/8, 1/9, 1/11, 1/12, 1/14, 1/15, 1/29, 2/1, 2/4, 5/12,
+6/1, 6/4, 6/7, 6/10, 6/12, 6/16, 6/19, 6/23, 6/26, 6/27, 6/29, 6/31, 7/18, 7/25, 7/27, 7/29 až 7/32,
+8/3, 8/4, 8/16, 8/18, 8/21, 8/23, 8/24, 8/28, 8/31, 9/11, 9/22 až 9/25, 9/29 a 9/30. Ojedinělý tvar
+„studyí“ na snímku 1/9 je sjednocen na `s​tudyjí`. Upraveny jsou i manifesty a průvodní dokumenty.
+
+Seznam výslovnosti má místo dvou samostatných tvarů tři celé věty (211 položek); do jeho místní
+nahrávky byly doplněny úseky ze zkušební nahrávky, bez nové syntézy.
+
+**Kontroly:** u scénářů 1–9 souhlasí otisky, počty slov a znaků, pozice snímků a nulové mezery
+s manifestem; kromě zápisu slova „studie“ se mluvený text nezměnil. Stránka seznamu v Chromiu
+přehrála dvanáct vybraných položek ve správných úsecích a souvisle všech 211 po řadě.
+
+Jedenáct dotčených snímků kapitol 1 a 2 bylo po schválení ceny autorem znovu nahráno (224 kreditů)
+a obě nahrávky znovu sloučeny (kapitola 1 33,9 min, kapitola 2 34,2 min). Odeslané texty souhlasí
+se scénářem znak po znaku, kontrola snímků a korelace surových a sloučených nahrávek jsou bez chyb.
+
+Nahrávky kapitol 1–3 autor po poslechu schválil („Ano, v pořádku“).
+
+**Omezení:** v kapitolách 5–9 nový zápis zatím poslechem ověřen není; shodný zápis může v jiné
+větě znít jinak.
+
+<a id="nahravky-kapitol-1-3-2026-12-18"></a>
+
+## 2026-12-18 – Nahrávky přednášek po snímcích: kapitoly 1–3
+
+Podle [upřesnění R53](../docs/rozhodnuti/postupy-a-dokumentace.md#r53-upresneni-2026-12-18-snimky)
+vznikly první nahrávky ze scénářů bez oznámení snímků (Creative Claw, ElevenLabs v4 Adam).
+Každý snímek je samostatná syntéza, surové soubory jsou v místní složce `audio/`.
+Sloučené nahrávky v 96 kb/s jsou ve složkách prezentací (mimo Git), časy snímků v manifestech.
+
+| Kapitola | Snímků | Délka | Kreditů |
+|---|---|---|---|
+| 1 | 33 | 33,8 min | 541 |
+| 2 | 30 | 34,2 min | 540 |
+| 3 | 36 | 45,5 min | 712 |
+
+Nový skript [prezentace-audio-snimky.cjs](../scripts/prezentace-audio-snimky.cjs) připraví texty
+snímků, zkontroluje nahrávky a sloučí je
+([návod](../docs/provoz/prezentace-s-vykladem.md#nahravky-po-snimcich)). Hlasitost snímků
+sjednocuje stálým zesílením (1,4 až 3,1 dB), výsledek má −23,4 LUFS; nahrávka kapitoly 10
+na webu je o 3,2 LU tišší.
+
+**Kontroly:** odeslaný text všech 99 snímků souhlasí se scénářem znak po znaku včetně U+200B,
+každý snímek byl zaplacen jednou a součet 1 793 kreditů odpovídá úbytku na účtu. Ve sloučených
+nahrávkách byl každý snímek nalezen korelací se surovým souborem na začátku, uprostřed a na konci
+(nejméně 0,998) v čase podle manifestu; pauzy mezi snímky jsou 0,65–0,83 s. Dekódování bez chyb,
+počet značek kapitol souhlasí.
+
+**Poslech:** po poslechu autor požádal o opravu slova „studie“
+([záznam výše](#zapis-studie-2026-12-18)) a opravené nahrávky schválil.
+
+**Omezení:** přehrávání v konkrétních přehrávačích ani na stránce s výkladem se nezkoušelo; stránky těchto kapitol
+zatím neexistují.
+
 <a id="poslech-vyslovnosti-2026-12-18"></a>
 
 ## 2026-12-18 – Poslech seznamu výslovnosti a opravy zápisů
