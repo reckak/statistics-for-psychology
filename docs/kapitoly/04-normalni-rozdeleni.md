@@ -211,6 +211,13 @@ Rozsah kapitoly se nemění; postup a kontroly jsou v
 [autorské historii](../../quarto/README.md#prezentace-04-2026-12-17). Soulad tohoto doplnění s prezentací
 zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
 
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 4: Normální rozdělení a standardní skóry](../../quarto/prezentace_04.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+41 snímků, z toho 1–33 se zvukovým výkladem a 34–41 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí. V podrobných poznámkách snímků 35–38 jsou věty pro vyučujícího
+přeformulované pro studenta, bez změny obsahu.
 
 ## Vazby na podklady
 

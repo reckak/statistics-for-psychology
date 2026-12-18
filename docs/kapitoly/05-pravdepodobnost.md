@@ -256,6 +256,13 @@ Gitem, patří k předchozí verzi scénáře. Obsah kapitoly ani její hranice 
 se tím nemění; prezentace má 27 obsahových slidů, tedy více než orientačních
 15–20 (kandidáti na zkrácení jsou uvedeni v historii).
 
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 5: Pravděpodobnost](../../quarto/prezentace_05.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+43 snímků, z toho 1–35 se zvukovým výkladem a 36–43 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí.
+
 ### Pracovní PDF
 
 Od 2026-10-23 je ověřen [ruční PDF export](../PROVOZ.md#ruční-pdf-vybrané-kapitoly).

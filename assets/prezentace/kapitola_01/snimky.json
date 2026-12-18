@@ -1,0 +1,503 @@
+{
+    "zdroj":  "presentations/kapitola_01/kapitola_01_od_otazky_k_datum.pptx",
+    "sha256":  "166a2dee86bbf11e1de39f0f5df063800c3d6983e0f31278701a79ede816c2f6",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Od psychologické otázky k datům",
+                       "text":  [
+                                    "Základy statistiky pro psychology 1",
+                                    "Kapitola 1"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Od otázky k proměnným",
+                                    "2. Populace, výběr a druhy závěrů",
+                                    "3. Souvislost, příčina a experiment",
+                                    "4. Co vlastně měříme",
+                                    "5. Úrovně měření",
+                                    "6. Chyba, nejistota a kvalita měření",
+                                    "7. Datová matice",
+                                    "8. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Od otázky k proměnným",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Psychologická otázka a statistika",
+                       "text":  [
+                                    "„Po krátkém spánku si nic nepamatuji.“",
+                                    "Co znamená krátký spánek? Kterou stránku paměti posuzujeme a jak?",
+                                    "Souvisí uvedená doba spánku předchozí noci s počtem vybavených slov ze seznamu 12 slov?",
+                                    "Statistika propojuje otázku, data a závěr s nejistotou."
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Případ, proměnná a hodnota",
+                       "text":  [
+                                    "Případ | Spánek (h) | Vybavená slova | Část dne",
+                                    "P01 při návštěvě | 6 | 5 | dopoledne",
+                                    "Proměnná",
+                                    "Počet správně vybavených slov. Možné hodnoty: 0 až 12.",
+                                    "Hodnota",
+                                    "U P01 jsme zaznamenali 5 slov.",
+                                    "Ročník je konstantou jen v souboru, v němž je stále stejný."
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Populace, výběr a druhy závěrů",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Populace a výběr",
+                       "text":  [
+                                    "Populace (population)",
+                                    "Všichni bakalářští studenti jedné fakulty v daném akademickém roce.",
+                                    "Výběr (sample)",
+                                    "Účastníci z této populace, od nichž jsme získali údaje.",
+                                    "Máme data od všech studentů jednoho ročníku.",
+                                    "Pro otázku na tento ročník: celá populace. Pro otázku na všechny studenty psychologie v Česku: výběr."
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Popis, zobecnění a příčina",
+                       "text":  [
+                                    "Druh závěru | Příklad výroku | Potřebná opora",
+                                    "Popisná statistika | V tomto souboru delší spánek souvisí s lepším výkonem. | Správný popis získaných dat.",
+                                    "Inferenční statistika | Podobný vztah očekáváme u všech studentů fakulty. | Zdůvodnění zobecnění a jeho nejistoty.",
+                                    "Kauzální závěr | Prodloužení spánku zlepší výkon. | Zdůvodnění příčiny a posouzení jiných vysvětlení.",
+                                    "Správný popis souvislosti sám nezdůvodňuje další dva závěry."
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Jak získáme účastníky",
+                       "text":  [
+                                    "Pravděpodobnostní výběr",
+                                    "Náhodný mechanismus. Známá a nenulová pravděpodobnost vybrání pro každého v populaci. Například losování ze seznamu.",
+                                    "Příležitostný výběr",
+                                    "Získáváme dostupné lidi. Například studenty vlastního semináře. Složení dále mění dobrovolná účast.",
+                                    "Více účastníků samo neodstraní výběrové zkreslení.",
+                                    "Losování také neodstraní problém rozdílné ochoty odpovědět."
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Souvislost, příčina a experiment",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Souvislost a příčina",
+                       "text":  [
+                                    "Pozorování: spánek a výkon mohou v datech souviset.",
+                                    "Souvislost sama neříká, co by způsobilo záměrné prodloužení spánku."
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Společná příčina a společný následek",
+                       "text":  [
+                                    "Nepovinné rozšíření · simulovaná data, nikoli výsledky výzkumu"
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Experiment: ticho a rušivé zvuky",
+                       "text":  [
+                                    "Záměrně měníme | Zachováváme stejné",
+                                    "Ticho / zvuková nahrávka | Seznam slov, instrukce a čas.",
+                                    "Účastníky k podmínkám přiřadíme náhodně.",
+                                    "Stejné schopnosti skupin nejsou zaručeny. Při vyhodnocení potřebujeme zohlednit nejistotu."
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Role proměnných ve výzkumné otázce",
+                       "text":  [
+                                    "Kontext | Pomocí ní vysvětlujeme | Její hodnoty vysvětlujeme",
+                                    "Experiment | Nezávislá proměnná\r(independent variable) | Závislá proměnná\r(dependent variable)",
+                                    "Obecně; tato učebnice | Vysvětlující proměnná\r(explanatory variable) | Výsledná proměnná\r(outcome variable)",
+                                    "Predikce | Prediktor (predictor) | Odhadovaná proměnná\r(predictand)",
+                                    "Psychologické testování | Prediktor | Kritérium (criterion)",
+                                    "Role určuje otázka, ne údaj. Označení samo neprokazuje příčinný vztah.",
+                                    "K zamyšlení: Měníme čas na učení a měříme počet vybavených slov. Co je nezávislou a co závislou proměnnou?"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Interní a externí validita",
+                       "text":  [
+                                    "Interní validita",
+                                    "Máme oporu pro příčinu? Příklad problému: skupina se zvuky dostala také těžší slova.",
+                                    "Externí validita",
+                                    "Máme oporu pro přenos? Platí závěr také pro starší lidi při učení doma?",
+                                    "Pro přenos příčinného závěru potřebujeme oporu pro oba kroky."
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Pravděpodobnostní výběr a náhodné přiřazení",
+                       "text":  [
+                                    "Losování mezi dobrovolníky nezmění způsob jejich náboru.",
+                                    "Nábor a přiřazení k podmínkám posuzujeme odděleně."
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Co vlastně měříme",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Konstrukt a operacionalizace",
+                       "text":  [
+                                    "Výsledek v jedné úloze nepokrývá automaticky celou paměť."
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Co ukazatel zachytí a co ne",
+                       "text":  [
+                                    "Ukazatel nezachytí celý konstrukt a zachytí i něco navíc.",
+                                    "Mimo záznam: rozpoznávání viděného, vzpomínky na události, učení nového textu.",
+                                    "Navíc v čísle: znalost češtiny, únava, snaha.",
+                                    "Sklon souhlasit bez ohledu na obsah zčásti vyrovnají tvrzení v obou směrech („Jsem odpočatý“ i „Jsem unavený“).",
+                                    "Schéma podle Billieta (2016, s. 200); plochy nejsou změřené podíly."
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Úrovně měření",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Nominální a ordinální měření",
+                       "text":  [
+                                    "Úroveň | Příklad | Co hodnoty opravňují tvrdit",
+                                    "Nominální | Ticho / zvuky\r(kódy 1 / 2) | Stejná nebo odlišná kategorie.\rKódy nevyjadřují množství.",
+                                    "Ordinální \u000b(pořadová) | Odpočatost:\rvůbec → trochu → dost → zcela | Vyšší hodnocení odpočatosti.\rRovnost rozdílů zatím nevíme.",
+                                    "Číselné kódy samy nedokládají velikost rozdílů v prožitku."
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Intervalové a poměrové měření",
+                       "text":  [
+                                    "Úroveň | Příklad | Rozdíly a poměry",
+                                    "Intervalová | Teplota ve °C | 10 → 15 a 20 → 25: stejný rozdíl.\r20 °C neznamená dvakrát tolik teploty jako 10 °C.",
+                                    "Poměrová | Doba spánku v hodinách | 8 hodin je dvojnásobná doba oproti 4.\r0 hodin znamená žádný spánek v daném období.",
+                                    "10 vybavených slov je dvakrát více než 5 slov. Dvojnásobnou paměťovou schopnost tím nedokládáme."
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Co se zachová při změně zápisu",
+                       "text":  [
+                                    "Jak lze změnit čísla, aniž by se změnila zachycená informace?"
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Psychologické skóry a význam rozdílů",
+                       "text":  [
+                                    "Stejný rozdíl v bodech nemusí znamenat stejný rozdíl v psychologické vlastnosti.",
+                                    "Počet položek ani jemnost stupnice samy rovnost rozdílů nedokládají.",
+                                    "Kvaziintervalové měření: pro určitý účel zacházíme s rozdíly jako s přibližně srovnatelnými.",
+                                    "Jde o zdůvodňovaný předpoklad s omezeními."
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Diskrétnost, spojitost a přesnost",
+                       "text":  [
+                                    "Zápis „7 hodin“ může být jen zaokrouhlením spojité doby.",
+                                    "Úroveň měření a možné hodnoty posuzujeme odděleně: počet slov je diskrétní i poměrový.",
+                                    "Jakých hodnot může proměnná nabývat?",
+                                    "Diskrétní: počet slov 0 až 12; mezi 5 a 6 slovy nic není.",
+                                    "Spojitý podklad: doba spánku; záznam má jen určitou přesnost."
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Chyba, nejistota a kvalita měření",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Rozdíly, chyby a nejistota",
+                       "text":  [
+                                    "Situace | Co potřebujeme rozlišit",
+                                    "Dva lidé vybaví různý počet slov. | Může jít o skutečný rozdíl výkonu.",
+                                    "Do spánku je zahrnuto bdění v posteli. | Chyba měření; soustavný posun = systematické zkreslení.",
+                                    "8 hodin přepsáno jako 80. | Chyba záznamu; oprava podle podkladu.",
+                                    "Jiný pravděpodobnostní výběr dá jiný výsledek. | Výběrová variabilita.",
+                                    "Nábor soustavně vynechává pracující studenty. | Riziko výběrového zkreslení.",
+                                    "Nejistota není synonymem chyby a výzkum ji nemusí zcela odstranit."
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Výběrová variabilita a zkreslení neúčastí",
+                       "text":  [
+                                    "Náhodné kolísání, nebo soustavný posun?",
+                                    "Nahoře: tři výběry týmž postupem, 2, 3 a 4 podporovatelé ze 6: výběrová variabilita.",
+                                    "Dole: řádné losování, ale podporovatelé častěji odmítají: zkreslení v důsledku neúčasti.",
+                                    "Větší výběr zmenší kolísání, posun neúčastí neodstraní.",
+                                    "Schéma, nikoli výsledky průzkumu."
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Reliabilita a validita měření",
+                       "text":  [
+                                    "Validita měření (validity)",
+                                    "Měří postup to, co má, pro daný účel?",
+                                    "Reliabilita (reliability)",
+                                    "Jak přesně? Opakovaná měření nezměněné vlastnosti dávají podobné výsledky.",
+                                    "Terč = jeden člověk měřený mnohokrát; oranžový střed = hodnota, kterou má postup zachytit.",
+                                    "Stálý výsledek nemusí být správný (vlevo dole).",
+                                    "Validita měření ≠ interní a externí validita (ty se týkají závěrů studie)."
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Jak spolu souvisí reliabilita a validita",
+                       "text":  [
+                                    "Reliabilita je podmínkou validity",
+                                    "Výsledek, který při opakování hodně kolísá, nemůže dobře vypovídat o vlastnosti.",
+                                    "Validita je podmínkou smysluplné reliability",
+                                    "Reliabilita je přesnost měření něčeho. I nesmyslný test může dávat stálé výsledky.",
+                                    "Nejdřív se ptáme, co měříme, a teprve potom, jak přesně.",
+                                    "Častý omyl: „Test dává stálé výsledky, takže měří dobře.“ Správně: Stálost dokládá reliabilitu; co výsledky zachycují, musíme doložit zvlášť."
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Datová matice",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Datová matice: modelová data",
+                       "text":  [
+                                    "id | spanek_h | slova | cast_dne | odpocatost",
+                                    "P01 | 6 | 5 | dopoledne | 2",
+                                    "P02 | 8 | 9 | odpoledne | 4",
+                                    "P03 | 7 | 8 | dopoledne | 3",
+                                    "P04 | 5 | 6 | odpoledne | 2",
+                                    "P05 |  | 7 | dopoledne | 3",
+                                    "P06 | 7 | 0 | odpoledne | 1",
+                                    "Jeden řádek = jeden případ. Jeden sloupec = jedna proměnná.",
+                                    "Přehled proměnných a jejich kódování (codebook): význam, jednotky, přípustné hodnoty, kódy a chybění."
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Chybějící údaj, nula a číselný kód",
+                       "text":  [
+                                    "Událost | Zápis výsledku v našem Excelu",
+                                    "Účastník splnil úlohu, vybavil 0 slov. | 0: pozorovaný nulový výkon.",
+                                    "Úloha neproběhla pro poruchu počítače. | Prázdná buňka + důvod chybění.",
+                                    "Kategorie „odpoledne“ je označena 2. | 2 je kód kategorie, nikoli množství.",
+                                    "Kód −99 musí být před analýzou rozpoznán jako chybění.",
+                                    "Bez nastavení je to obyčejné číslo, které může vstoupit do výpočtu."
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Úloha 1: Spojité a diskrétní proměnné",
+                       "text":  [
+                                    "Uvažujte o proměnných, které můžeme sledovat v psychologickém výzkumu.",
+                                    "Uveďte příklady spojitých proměnných.",
+                                    "Uveďte příklady diskrétních proměnných.",
+                                    "Howell (2013), s. 11, úlohy 1.7–1.8. Česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Úloha 2: Průměr populace a srovnání populací",
+                       "text":  [
+                                    "Navrhněte dva příklady psychologického výzkumu s odlišným cílem.",
+                                    "V prvním nás zajímá odhad konkrétní hodnoty průměrného skóru v určité populaci.",
+                                    "Ve druhém nás zajímá především, zda je průměr jedné populace vyšší než průměr druhé populace.",
+                                    "Howell (2013), s. 11, úlohy 1.9–1.10. Česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Úloha 3: Úrovně měření v psychologii",
+                       "text":  [
+                                    "Uveďte jeden psychologický příklad pro každou úroveň měření.",
+                                    "Nominální měření",
+                                    "Ordinální měření",
+                                    "Intervalové měření",
+                                    "Poměrové měření",
+                                    "Howell (2013), s. 12, úloha 1.14. Adaptace pro psychologické příklady."
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Úloha 4: Souvislosti a rozdíly mezi skupinami",
+                       "text":  [
+                                    "Navrhněte příklady psychologických studií pro oba cíle.",
+                                    "Studie, v nichž nás zajímají především vztahy mezi proměnnými.",
+                                    "Studie, v nichž nás zajímají především rozdíly mezi skupinami.",
+                                    "Howell (2013), s. 12, úlohy 1.18–1.19. Česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Úloha 5: Kapesné dívek a chlapců",
+                       "text":  [
+                                    "Historický příklad z Chicago Tribune (21. 7. 1995): čtvrťačka Beth Peres se spolužáků ptala na kapesné, aby podpořila žádost o jeho zvýšení. Odpovědělo 11 dívek a 7 chlapců.",
+                                    "Průměr za týden: dívky 2,63 USD, chlapci 3,18 USD (asi o 21 % více). Podle zprávy měli chlapci také méně domácích povinností.",
+                                    "a) Která proměnná je zde vysvětlující a která výsledná a jak jsou měřeny?",
+                                    "b) O jaký druh výběru jde?",
+                                    "Howell (2013), s. 12, úloha 1.22(a–b). Historické údaje, česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  40,
+                       "soubor":  "snimek-40.png",
+                       "titulek":  "Úloha 5: Výběr a náhodné přiřazení",
+                       "text":  [
+                                    "Beth získala údaje od 18 spolužáků. Dívky uvedly průměrně 2,63 USD a chlapci 3,18 USD týdně.",
+                                    "c) Jak mohlo složení výběru ovlivnit zjištěné výsledky?",
+                                    "d) Jak by Beth mohla uskutečnit pravděpodobnostní výběr? Jak by v tomto výzkumu připadalo v úvahu náhodné přiřazení k podmínkám?",
+                                    "Howell (2013), s. 12, úloha 1.22(c–d). Česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  41,
+                       "soubor":  "snimek-41.png",
+                       "titulek":  "Úloha 5: Platnost a dosah závěrů",
+                       "text":  [
+                                    "Zpráva o kapesném vyvolala otázku, zda rozdíly v příjmech žen a mužů začínají už v dětství.",
+                                    "e) Pokud nelze náhodně přidělit skupinovou příslušnost, co to znamená pro platnost závěrů studie?",
+                                    "f) Jaké další proměnné mohou ovlivnit zjištěný rozdíl v kapesném?",
+                                    "g) Co v tomto příkladu patří k popisné a co k inferenční statistice?",
+                                    "Howell (2013), s. 12, úloha 1.22(e–g). Česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  42,
+                       "soubor":  "snimek-42.png",
+                       "titulek":  "Úloha 6: Kouření a zdraví v různých zemích",
+                       "text":  [
+                                    "Historický soubor zahrnoval 21 převážně západních, ekonomicky rozvinutých zemí. Podle zadání měly země s vyšší spotřebou cigaret také vyšší míru koronárních srdečních onemocnění.",
+                                    "Za každou zemi: spotřeba cigaret na dospělého a míra koronárních srdečních onemocnění.",
+                                    "a) Proč mohl být výběr omezen převážně na západní a rozvinuté země?",
+                                    "b) Jak byste obě proměnné zařadili podle úrovně měření?",
+                                    "Howell (2013), s. 12–13, úloha 1.23(a–b), s odkazem na Landwehr a Watkins (1987)."
+                                ]
+                   },
+                   {
+                       "cislo":  43,
+                       "soubor":  "snimek-43.png",
+                       "titulek":  "Úloha 6: Co lze vyvodit z porovnání zemí",
+                       "text":  [
+                                    "V historických údajích za 21 zemí souvisela vyšší spotřeba cigaret na dospělého s vyšší mírou koronárních srdečních onemocnění.",
+                                    "c) Jak tato data přispívají k otázce zdravotních účinků kouření a co z nich samotných nemůžeme vyvodit?",
+                                    "d) Jaké další proměnné bychom měli v takové studii vzít v úvahu?",
+                                    "Howell (2013), s. 12–13, úloha 1.23(c–d). Česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  44,
+                       "soubor":  "snimek-44.png",
+                       "titulek":  "Úloha 6: Návrh následné studie",
+                       "text":  [
+                                    "Historické zadání uvádí rozšiřování tabákové reklamy v Asii a kouření u 7 % čínských žen oproti 61 % mužů. Tato procenta nejsou aktuálním odhadem.",
+                                    "Jak by psycholog zdraví navrhl studii zdravotních důsledků možného rozšíření kouření mezi čínskými ženami?",
+                                    "Howell (2013), s. 13, úloha 1.23(e). Historický scénář, česká adaptace."
+                                ]
+                   },
+                   {
+                       "cislo":  45,
+                       "soubor":  "snimek-45.png",
+                       "titulek":  "Úloha 7: Stálý výsledek, ale čeho?",
+                       "text":  [
+                                    "Test paměti ve škole: žák minutu čte 15 českých slov a pak zapíše, co si vybaví. Při opakování po týdnu se srovnatelným seznamem vycházejí velmi podobné výsledky. Žáci, kteří se česky teprve učí, mají v obou měřeních soustavně nižší výsledky.",
+                                    "a) Učitel: „Test dává pořád stejné výsledky, takže měří paměť dobře.“ Posuďte jeho úvahu.",
+                                    "b) Co vypovídá vysoká stálost výsledků o paměti žáků, kteří se česky teprve učí?",
+                                    "c) Proč o paměti jednotlivého žáka dobře nevypovídá ani test, jehož výsledky silně kolísají, ale v průměru nejsou posunuté?",
+                                    "Zkrácená verze úlohy 9 (situace A) z kapitoly 1 učebnice."
+                                ]
+                   }
+               ]
+}

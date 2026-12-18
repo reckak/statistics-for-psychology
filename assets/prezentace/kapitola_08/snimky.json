@@ -1,0 +1,453 @@
+{
+    "zdroj":  "presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx",
+    "sha256":  "c949d1ec5e186eef32ab048966d9f50b3c746bc8ad7b0a59509d4f855d0d3172",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Porovnání dvou průměrů: párová data a nezávislé skupiny",
+                       "text":  [
+                                    "Kapitola 8"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Párová data, nebo nezávislé skupiny?",
+                                    "2. Párový t-test",
+                                    "3. Kdy párování zpřesňuje odhad",
+                                    "4. Dvě nezávislé skupiny",
+                                    "5. Jak velký je rozdíl",
+                                    "6. Rozdíl posuzujeme přímo",
+                                    "7. Volba postupu a sdělení výsledků",
+                                    "8. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Párová data, nebo nezávislé skupiny?",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Dvě podoby téže otázky",
+                       "text":  [
+                                    "Liší se pozornost po krátkém a po běžném spánku?",
+                                    "Varianta A: tytéž studenty otestujeme dvakrát, pořadí podmínek určíme náhodně",
+                                    "Varianta B: studenty náhodně rozdělíme do dvou skupin, každý je testován jednou",
+                                    "Otázka je stejná. Liší se data i způsob, jak vyčíslíme nejistotu."
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Rozhoduje uspořádání studie, ne čísla",
+                       "text":  [
+                                    "Párová data: hodnoty tvoří dvojice – opakované měření, nebo dvojice různých osob",
+                                    "Nezávislé skupiny: každý člověk je jen v jedné skupině, velikosti se mohou lišit",
+                                    "Patří hodnota k určité hodnotě ve druhém sloupci?"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Jak vypadají v datové matici",
+                       "text":  [
+                                    "Uspořádání | Řádek matice | Sloupce | Počet hodnot v podmínkách",
+                                    "Párová data (A) | jeden student = jedna dvojice | ID, skór po běžném spánku, skór po krátkém spánku | vždy stejný",
+                                    "Nezávislé skupiny (B) | jeden student | ID, skupina, skór | může se lišit",
+                                    "Hodnoty jedné dvojice musejí zůstat ve stejném řádku",
+                                    "Jednotkou analýzy párových dat je dvojice"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Párový t-test",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Úplné a neúplné dvojice",
+                       "text":  [
+                                    "13 studentů; student 9 nepřišel na druhé měření",
+                                    "Zachováme ID a řádky: prázdnou buňku nemažeme, sloupec neposouváme",
+                                    "Úplné dvojice vybíráme společně: do analýzy vstoupí 12 studentů",
+                                    "n je počet úplných dvojic: 12, ne 13 ani 25",
+                                    "Průměry sloupců zvlášť: 50,54 − 46,83 = 3,71 (dvě různé skupiny lidí); úplné dvojice: 3,50",
+                                    "Proč údaj chybí? Vyřazení může změnit složení souboru."
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Rozdílové skóre a párový t-test",
+                       "text":  [
+                                    "Rozdílové skóre: rozdíl obou hodnot jednoho člověka (zde běžný − krátký spánek)",
+                                    "Dvě řady hodnot → jedna řada rozdílů → postup jednovýběrového t-testu",
+                                    "𝑡= 𝑚 𝐷 − μ 0 𝑠 𝐷 𝑛",
+                                    "mD průměr rozdílů, sD jejich směrodatná odchylka, n počet úplných dvojic",
+                                    "Stupně volnosti v = n − 1; nejčastěji μ0 = 0"
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Varianta A: výpočet a interpretace",
+                       "text":  [
+                                    "Rozdíly: 5, 2, 6, 1, 7, 3, 4, −1, 5, 2, 6, 2 → mD = 3,50 bodu, sD = 2,39 bodu, n = 12",
+                                    "𝑠 𝑚 = 2,393 12 ≈ 0,691, 𝑡= 3,50 0,691 ≈5,07",
+                                    "v = 11, oboustranná p-hodnota ≈ 0,0004 → zamítáme H0: μD = 0",
+                                    "95% interval: 3,50 ± 2,201 × 0,691 = (1,98; 5,02) bodu",
+                                    "Po krátkém spánku v průměru o 3,5 bodu nižší pozornost; s daty slučitelné průměrné poklesy asi od 2 do 5 bodů"
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Kdy párování zpřesňuje odhad",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Stejná data, chybná analýza",
+                       "text":  [
+                                    "Analýza | Odhad směrodatné chyby | t | v | p-hodnota | 95% interval (body)",
+                                    "Párová (správně) | 0,69 | 5,07 | 11 | 0,0004 | (1,98; 5,02)",
+                                    "Jako dvě nezávislé skupiny (chybně) | 2,82 | 1,24 | 22 | 0,227 | (−2,34; 9,34)",
+                                    "Odhad rozdílu je stejný (3,5 bodu), nejistota úplně jiná",
+                                    "Zde spolu oba skóry téhož studenta souvisejí. Analýza pro nezávislé skupiny tuto souvislost pomíjí."
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Proč rozdíly kolísají méně",
+                       "text":  [
+                                    "Skóry studentů: s = 7,34 a 6,42 bodu; jejich rozdíly jen sD = 2,39 bodu",
+                                    "Stabilní rozdíly mezi lidmi se při odečtení z velké části odstraní",
+                                    "Ověřte pohledem na data: mění se lidé přibližně o stejný kus?"
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Co párování neřeší",
+                       "text":  [
+                                    "Efekt pořadí: učení, únava → vyvážení pořadí (polovina začíná krátkým spánkem)",
+                                    "U měření před intervencí a po ní pořadí vyvážit nejde",
+                                    "Rodinná terapie anorexie: 17 dívek, 37,75 → 41,05 kg",
+                                    "mD = 3,30 kg; t ≈ 4,18; v = 16; p ≈ 0,0007; 95% interval (1,63; 4,96) kg",
+                                    "Změnu bez kontrolní skupiny nelze připsat terapii",
+                                    "Howell (2013), s. 198–201; data Everitta, převedeno z liber na kilogramy"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Dvě nezávislé skupiny",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Směrodatná chyba rozdílu dvou průměrů",
+                       "text":  [
+                                    "𝑠 𝑚 1 − 𝑚 2 = 𝑠 1 2 𝑛 1 + 𝑠 2 2 𝑛 2",
+                                    "Nezávislé výběry: sčítají se rozptyly obou průměrů, i když je odečítáme",
+                                    "Parkovací studie: √(1,52 + 1,52) ≈ 2,12 s, ne 1,5 + 1,5 = 3 s",
+                                    "90 lidí, σ = 10: od 2,11 bodu (45 a 45) po 3,35 bodu (80 a 10)",
+                                    "Malá a variabilní skupina přispívá k nejistotě nejvíc"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Klasický t-test: společný odhad rozptylu",
+                       "text":  [
+                                    "Předpoklad shody rozptylů: obě populace mají stejnou σ",
+                                    "𝑠 𝑝 2 = 𝑛 1 −1 𝑠 1 2 + 𝑛 2 −1 𝑠 2 2 𝑛 1 + 𝑛 2 −2 ; 𝑠 𝑝 = 𝑠 𝑝 2",
+                                    "𝑡= 𝑚 1 − 𝑚 2 𝑠 𝑚 1 − 𝑚 2 , 𝑠 𝑚 1 − 𝑚 2 = 𝑠 𝑝 2 𝑛 1 + 𝑠 𝑝 2 𝑛 2 = 𝒔 𝒑 1 𝒏 𝟏 + 1 𝒏 𝟐",
+                                    "Stupně volnosti v = n1 + n2 − 2; větší skupina má ve společném odhadu větší váhu"
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Parkovací studie bez známé σ",
+                       "text":  [
+                                    "Čekající auto: m1 = 39,03 s; bez čekání: m2 = 32,15 s; s1 = s2 = 14,6 s; 100 a 100 řidičů",
+                                    "𝑠 𝑚 1 − 𝑚 2 =14,6 × 1 100 + 1 100 ≈ 2,065, 𝑡= 6,88 2,065 ≈3,33",
+                                    "v = 198, oboustranná p-hodnota ≈ 0,001 → zamítáme H0: μ1 = μ2",
+                                    "95% interval pro rozdíl průměrů: (2,81; 10,95) s",
+                                    "Řidiči nebyli k podmínkám náhodně přiřazeni: test nerozhoduje o příčině",
+                                    "Howell (2013), s. 86"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Welchův t-test: když se rozptyly liší",
+                       "text":  [
+                                    "Varianta B: 30 a 12 studentů, rozdíl průměrů 8 bodů",
+                                    " | Klasický | Welchův",
+                                    "Rozptyly skupin | společný odhad | každý zvlášť",
+                                    "Odhad směrodatné chyby | 3,41 | 4,30",
+                                    "Stupně volnosti v | 40 | 13,95 (korigované)",
+                                    "t | 2,34 | 1,86",
+                                    "p-hodnota | 0,024 | 0,084",
+                                    "95% interval | (1,10; 14,90) | (−1,22; 17,22)",
+                                    "Liší se odhad směrodatné chyby a počet stupňů volnosti; obojí spočítá software"
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Kterou variantu zvolit",
+                       "text":  [
+                                    "Stejně velké skupiny: t vyjde oběma postupy stejně; klasický test je dost robustní",
+                                    "Menší skupina variabilnější: klasický test nejistotu podceňuje",
+                                    "Welchův test je bezpečná výchozí volba",
+                                    "Postup volíme předem, ne podle předběžného testu shody rozptylů",
+                                    "Rozdílné rozptyly mohou být samy důležitým zjištěním"
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Předpoklady a odolnost",
+                       "text":  [
+                                    "Předpoklad | Párový | Klasický | Welchův",
+                                    "Nezávislost | dvojice navzájem | uvnitř skupin i mezi nimi | jako klasický",
+                                    "Tvar rozdělení | rozdíly přibližně normální | obě populace přibližně normální | jako klasický",
+                                    "Rozptyly | — | shodné | mohou se lišit",
+                                    "Nezávislost je nejdůležitější a výpočtem se neopraví",
+                                    "Normalita: u větších skupin a souměrných rozdělení odolné; malé zešikmené skupiny a odlehlé hodnoty mohou výsledky zkreslit",
+                                    "O příčině rozdílu rozhoduje náhodné přiřazení, ne volba testu"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Jak velký je rozdíl",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Původní jednotky a Cohenovo d",
+                       "text":  [
+                                    "Nejdřív rozdíl v jednotkách měření: 3,3 kg, 7 s. U škál hůř čitelné: 3,5 bodu?",
+                                    "𝑑= 𝑚 1 − 𝑚 2 𝑠 𝑝",
+                                    "Parkovací studie: d = 6,88 / 14,6 ≈ 0,47 směrodatné odchylky",
+                                    "Ve jmenovateli je směrodatná odchylka jednotlivých hodnot, ne směrodatná chyba",
+                                    "Rozdílné rozptyly (varianta B): vztáhnout ke kontrolní skupině, d = 8,00 / 7,97 ≈ 1,00"
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Párová data: kterou směrodatnou odchylku?",
+                       "text":  [
+                                    "Anorexie: průměrná změna 3,30 kg",
+                                    "Vůči směrodatné odchylce hmotnosti před terapií (2,28 kg): d ≈ 1,45",
+                                    "Vůči směrodatné odchylce změn (3,25 kg): 1,01",
+                                    "Obě čísla jsou spočítána správně, odpovídají ale na jiné otázky",
+                                    "Vždy uveďte, kterou směrodatnou odchylku jste použili"
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Rozdíl posuzujeme přímo",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Dva intervaly vedle sebe nejsou interval rozdílu",
+                       "text":  [
+                                    "2 × 25 studentů, průměry 46 a 52, s = 10: 95% intervaly průměrů se překrývají",
+                                    "95% interval rozdílu průměrů (0,31; 11,69) nulu nezahrnuje, p = 0,039",
+                                    "Sčítají se rozptyly, ne mezní chyby: 5,69 \u003c 4,13 + 4,13"
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Změna ve dvou skupinách: intervence a kontrola",
+                       "text":  [
+                                    "1. změna u každého studenta (po − před) → 2. změny porovnat mezi skupinami",
+                                    "Trénink: +4,0 bodu, p = 0,033; aktivní kontrola: +2,0 bodu, p = 0,183",
+                                    "Rozdíl změn: 2,0 bodu; p = 0,376; 95% interval (−2,55; 6,55)"
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Ekvivalence dvou skupin",
+                       "text":  [
+                                    "Online a papírová verze testu: hranice ekvivalence ±3 body, stanovené předem",
+                                    "2 × 200: 90% interval rozdílu (−2,55; 0,75) leží uvnitř → ekvivalence doložena",
+                                    "2 × 30: 90% interval (−5,22; 3,42) přesahuje hranice → nerozhodný výsledek"
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Volba postupu a sdělení výsledků",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Který postup?",
+                       "text":  [
+                                    "Situace | Co porovnáváme | Postup",
+                                    "Jedna skupina a pevná hodnota | průměr s normou | jednovýběrový t-test",
+                                    "Tíž lidé dvakrát nebo dvojice osob | průměr rozdílů s nulou | párový t-test",
+                                    "Dvě různé skupiny | dva průměry | klasický nebo Welchův t-test",
+                                    "Změna před a po ve dvou skupinách | průměrné změny skupin | změny jednotlivců, pak test dvou skupin",
+                                    "Je rozdíl zanedbatelný? | rozdíl a předem zvolené hranice | test ekvivalence, 90% interval",
+                                    "Volíme podle otázky a vzniku dat, ne podle „lepší“ p-hodnoty"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Ukázka sdělení výsledků",
+                       "text":  [
+                                    "„Studenti byli náhodně rozděleni do skupiny s běžnou dobou spánku (n = 30; M = 50,00; SD = 7,97) a s krátkou dobou spánku (n = 12; M = 42,00; SD = 14,00). Rozdíl průměrů 8,00 bodu (95% CI [−1,22; 17,22]) nebyl podle Welchova t-testu statisticky významný (t(13,95) = 1,86; p = 0,084). Rozdíl mezi průměry odpovídal jedné směrodatné odchylce skupiny s běžnou dobou spánku: d = 1,00 (95% CI [−0,13; 2,13]). Odhad rozdílu je nicméně velmi nepřesný. Skóry po krátkém spánku byly variabilnější. Nakolik se účinek lišil mezi studenty, z těchto údajů neurčíme.“",
+                                    "Zpráva obsahuje",
+                                    "uspořádání a počty · rozdíl v původních jednotkách s intervalem · název testu, t, v, p · d a jeho jmenovatel",
+                                    "Dva kroky: rozhodnutí testu a věcná interpretace"
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Úloha 1: Párová data, nebo nezávislé skupiny?",
+                       "text":  [
+                                    "U každé studie určete uspořádání a zdůvodněte. U párových dat rozlište opakované měření a dvojice různých osob.",
+                                    "a) Z každé z 20 dvojic jednovaječných dvojčat absolvuje jedno dvojče trénink paměti, druhé ne; porovná se skór paměti.",
+                                    "b) 18 řidičů projede trasu na simulátoru bez telefonování a při telefonování; měří se reakční čas.",
+                                    "c) Porovnává se úzkost pacientů dvou různých klinik.",
+                                    "d) 60 dětí je náhodně rozděleno ke dvěma metodám výuky čtení; na konci roku píšou stejný test.",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Úloha 2: Párový t-test ze souhrnů",
+                       "text":  [
+                                    "16 studentů se učilo jeden seznam slov opakovaným čtením a druhý zkoušením sebe sama, ve vyváženém pořadí. Rozdíl počtu vybavených slov (zkoušení − čtení): mD = 3,0 slova, sD = 4,8 slova.",
+                                    "a) Vypočtěte odhad směrodatné chyby a statistiku t. Kolik má stupňů volnosti?",
+                                    "b) Rozhodněte oboustranný test H0: μD = 0 na hladině 0,05 (t0,975 (15) = 2,131).",
+                                    "c) Sestrojte 95% interval a výsledek věcně interpretujte.",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Úloha 3: Co přináší párování?",
+                       "text":  [
+                                    "Rozhodněte, zda výrok platí, a chybný opravte.",
+                                    "a) „U úplných dvojic se rozdíl průměrů obou podmínek rovná průměru rozdílů.“",
+                                    "b) „Analýza párových dat jako dvou nezávislých skupin vede k jinému odhadu rozdílu.“",
+                                    "c) „Párové uspořádání zaručuje přesnější odhad než dvě nezávislé skupiny.“",
+                                    "d) „Statisticky významná změna před intervencí a po ní dokládá, že intervence působí.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Úloha 4: Cohenovo d",
+                       "text":  [
+                                    "Dvě nezávislé skupiny po 20 lidech mají průměry 24 a 20 bodů a společnou směrodatnou odchylku sp = 8 bodů.",
+                                    "a) Vypočtěte Cohenovo d a výsledek popište slovy.",
+                                    "b) Jak by se změnilo d a jak statistika t, kdyby stejné souhrny pocházely ze skupin po 80 lidech?",
+                                    "c) V párové studii je průměrná změna 4 body, směrodatná odchylka před intervencí 8 bodů a směrodatná odchylka změn 5 bodů. Jaké d uvedete?",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Úloha 5: Najděte chybu v závěru",
+                       "text":  [
+                                    "Proč závěr z uvedeného výsledku neplyne? Co by bylo potřeba?",
+                                    "a) „95% intervaly průměrů obou skupin se překrývají, průměry se tedy neliší.“",
+                                    "b) „V intervenční skupině vyšla změna významně (p = 0,03), v kontrolní ne (p = 0,20). Intervence tedy funguje.“",
+                                    "c) „Test rozdílu obou verzí dotazníku vyšel nevýznamně (p = 0,37). Verze jsou tedy rovnocenné.“",
+                                    "d) „Klasický test vyšel významně, Welchův ne. Uvedeme klasický.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Úloha 6: Volba postupu a zpráva",
+                       "text":  [
+                                    "40 studentů bylo náhodně rozděleno do dvou skupin po 20. Jedna čtyři týdny cvičila všímavost, druhá ve stejném rozsahu poslouchala podcasty. Na konci vyplnili škálu stresu.",
+                                    "Všímavost: m = 18,2; s = 4,6. Podcasty: m = 21,6; s = 5,1. Klasický t-test (všímavost − podcasty): t = −2,21; v = 38; p = 0,033; 95% interval rozdílu (−6,51; −0,29).",
+                                    "a) Proč je na místě test pro dva nezávislé výběry a proč lze použít klasický?",
+                                    "b) Napište rozhodnutí testu a věcnou interpretaci.",
+                                    "c) Vypočtěte Cohenovo d (sp = 4,86) a uveďte, co ve zprávě nesmí chybět.",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_08_porovnani_dvou_prumeru_cviceni.xlsx",
+                                    "U1_parova_data: slova vybavená v tichu a při hluku, neúplné dvojice, párový t-test a interval",
+                                    "U2_dve_skupiny: zkoušení a opakované čtení, klasický t-test, interval a Cohenovo d",
+                                    "U3_zmeny_skupin: změna duševní pohody v intervenční a kontrolní skupině, rozdíl změn",
+                                    "U4_ekvivalence: prezenční a online administrace testu ze souhrnů, 95% a 90% interval",
+                                    "Vlastní modelová data pro tuto výuku",
+                                    "Procvičení v Excelu · přibližně 18 minut"
+                                ]
+                   }
+               ]
+}

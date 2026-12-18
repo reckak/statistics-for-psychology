@@ -109,6 +109,13 @@ místní nahrávka z 2026-11-09 patří k předchozí verzi scénáře a nová s
 nemění; postup a kontroly jsou v [autorské historii](../../quarto/README.md#prezentace-kapitoly-07). Soulad
 tohoto doplnění s prezentací zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
 
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 7: Interval spolehlivosti pro populační průměr, jednovýběrový *t*-test a test ekvivalence](../../quarto/prezentace_07.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+40 snímků, z toho 1–32 se zvukovým výkladem a 33–40 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí.
+
 [Sešit kapitoly 7](../../data/kapitola_07.xlsx) má 19 listů (stav 2026-11-09): `Prehled`, čtyři
 výpočtové listy (`Interval_z`, `Interval_t`, `T_test`, `Ekvivalence`), tři
 vstupní listy výkladu (`Pozornost`, `PDI`, `Studie_ekv`), simulovaný list

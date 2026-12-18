@@ -241,6 +241,13 @@ Rozsah kapitoly se nemění; postup a kontroly jsou v autorské historii
 Soulad prezentace, poznámek, sešitu výkladu a scénáře s kapitolou zkontrolován 2026-12-17; datum kontroly
 výkladu kapitoly výše se tím nemění.
 
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 9: Podíly a kategoriální data](../../quarto/prezentace_09.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+38 snímků, z toho 1–30 se zvukovým výkladem a 31–38 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí.
+
 ## Vazby na podklady
 
 Výběr karet pro dohledání podkladů k tématům této kapitoly vychází z tematického rozcestníku a záznamů čtení a použití. Samotný odkaz neznamená převzetí příkladu ani nové prostudování; přesné lokátory, použití, nálezy a rozsah ověření jsou v cílových kartách.

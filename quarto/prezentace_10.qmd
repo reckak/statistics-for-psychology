@@ -22,7 +22,7 @@ Zvukový výklad provází snímky 1–47 a trvá 34 minut. Namluvil jej synteti
 
 **Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
 
-**Ke stažení:** [nahrávka výkladu (MP3, 24 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx).
+**Ke stažení:** [nahrávka výkladu (MP3, 24 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_10_korelace_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx), [grafy k řešení úloh ze sešitu (PDF)](../presentations/kapitola_10/kapitola_10_korelace_cviceni_grafy.pdf), [sešit s daty a výpočty z výkladu (XLSX)](../presentations/kapitola_10/kapitola_10_korelace_vyklad.xlsx).
 
 :::
 

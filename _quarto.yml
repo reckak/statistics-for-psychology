@@ -19,8 +19,11 @@ project:
     - /data/kapitola_11/jasp/reseni/*.jasp
     - /data/kapitola_11/spss/*.sav
     - /data/kapitola_11/csv/*.csv
-    # Doprovodné sešity k procvičování, na které odkazují stránky „Prezentace s výkladem“ (R96).
-    - /presentations/kapitola_10/kapitola_10_korelace_cviceni.xlsx
+    # Soubory ke stažení, na které odkazují stránky „Prezentace s výkladem“ (R96): doprovodné sešity
+    # k procvičování, grafy k jejich řešení a sešity výkladu.
+    - /presentations/kapitola_*/*_cviceni.xlsx
+    - /presentations/kapitola_*/*_cviceni_grafy.pdf
+    - /presentations/kapitola_*/*_vyklad.xlsx
     - "!data/*.csv"
     - "!sources/**"
     - "!quarto/README.md"
@@ -78,6 +81,15 @@ book:
         - quarto/app_jeden_prumer.qmd
     - part: "Prezentace s výkladem"
       chapters:
+        - quarto/prezentace_01.qmd
+        - quarto/prezentace_02.qmd
+        - quarto/prezentace_03.qmd
+        - quarto/prezentace_04.qmd
+        - quarto/prezentace_05.qmd
+        - quarto/prezentace_06.qmd
+        - quarto/prezentace_07.qmd
+        - quarto/prezentace_08.qmd
+        - quarto/prezentace_09.qmd
         - quarto/prezentace_10.qmd
     - part: "Literatura a přehledy"
       chapters:

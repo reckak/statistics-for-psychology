@@ -1,0 +1,473 @@
+{
+    "zdroj":  "presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence.pptx",
+    "sha256":  "baddb28bddfb1be175bae9345536cb7009f426b9b1a27062fb9521db7878f8f7",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Interval spolehlivosti, jednovýběrový t-test a test ekvivalence",
+                       "text":  [
+                                    "Kapitola 7"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Od rozhodnutí testu k odhadu",
+                                    "2. Šířka intervalu a t-rozdělení",
+                                    "3. Jednovýběrový t-test",
+                                    "4. Interval a p-hodnota",
+                                    "5. Test ekvivalence",
+                                    "6. Čtyři kombinace a sdělení výsledků",
+                                    "7. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Od rozhodnutí testu k odhadu",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Co víme po z-testu a co ne",
+                       "text":  [
+                                    "25 studentů po krátkém spánku: m = 46 bodů, norma 50",
+                                    "z-test (σ = 10): z = −2, p-hodnota 0,023 → zamítáme μ ≥ 50",
+                                    "Test odpověděl: „je populační průměr nižší než 50?“",
+                                    "Neodpověděl: o kolik je průměr nižší? 49, nebo 40 bodů?",
+                                    "Modelový předpoklad σ = 10 (z norem) × údaj z dat s = 11 (z výběru)"
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Bodový a intervalový odhad: obrácení úvahy",
+                       "text":  [
+                                    "Bodový odhad: m = 46, jedno číslo, nejlepší tip pro μ",
+                                    "Intervalový odhad: rozmezí hodnot μ slučitelných s daty",
+                                    "Minule: známe μ → kde leží průměry výběrů?",
+                                    "95 % průměrů leží nejvýše 1,96 × σm = 1,96 × 2 = 3,92 bodu od μ",
+                                    "Dnes: známe m → kde asi leží μ?",
+                                    "Vzdálenost je souměrná: je-li m nejvýše 3,92 od μ, je i μ nejvýše 3,92 od m"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Výpočet 95% intervalu při známé σ",
+                       "text":  [
+                                    "𝑚 ± 𝑧 0,975 × σ 𝑚 , σ 𝑚 = σ 𝑛",
+                                    "σm = 10 / √25 = 2; mezní chyba odhadu 1,96 × 2 = 3,92",
+                                    "Meze: 46 − 3,92 = 42,08 a 46 + 3,92 = 49,92 → (42,08; 49,92) bodu",
+                                    "Hladina spolehlivosti 1 − α (zde 95 %); oboustranný interval: kvantil z1−α/2",
+                                    "Věcně: s daty jsou slučitelné průměry přibližně od 42 do 50 bodů"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Co znamená „95 %“",
+                       "text":  [
+                                    "Výukový model μ = 47, σ = 10; 100 výběrů po 25",
+                                    "Stejná šířka 7,84, mění se poloha; μ zachytilo 94 ze 100",
+                                    "95 % = dlouhodobé pokrytí postupu při opakování",
+                                    "Jeden interval μ buď obsahuje, nebo ne",
+                                    "Ne: „μ leží v (42,08; 49,92) s pravděpodobností 95 %“"
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Šířka intervalu a t-rozdělení",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Šířka intervalu: spolehlivost, variabilita, velikost výběru",
+                       "text":  [
+                                    "Šířka 90 %, 95 %, 99 % intervalu: 6,58; 7,84; 10,30",
+                                    "Dvojnásobná σ → dvojnásobná šířka",
+                                    "Čtyřnásobné n → poloviční šířka: pro 100 lidí 3,92",
+                                    "Šířka = přesnost, ne správnost"
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Když dosadíme s: t-rozdělení",
+                       "text":  [
+                                    "𝑡 = 𝑚 − μ 𝑠 𝑚 = 𝑚 − μ 𝑠 𝑛",
+                                    "Mimo ±1,96 při σ: 4,8 %; při s (výběry po 5): 12,4 % · stupně volnosti v = n − 1; těžší chvosty"
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Kvantily t-rozdělení",
+                       "text":  [
+                                    "t0,975 (v = 24): kvantil, pod nímž leží 97,5 % t-rozdělení s 24 stupni volnosti",
+                                    "Stupně volnosti v | 4 | 9 | 24 | 99 | normální (z)",
+                                    "t0,975 (v) | 2,776 | 2,262 | 2,064 | 1,984 | 1,960",
+                                    "Excel: T.INV(0,975; 24) → 2,064",
+                                    "Menší výběr → kvantil dál od nuly → širší interval",
+                                    "Souměrnost: t0,025 (v = 24) = −2,064"
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Interval s t-kvantilem v pěti krocích",
+                       "text":  [
+                                    "𝑚 ± 𝑡 0,975 (𝑣) × 𝑠 𝑚 , 𝑠 𝑚 = 𝑠 𝑛",
+                                    "1. sm = 11 / √25 = 2,2 2. v = 25 − 1 = 24 3. t0,975 (v = 24) ≈ 2,064",
+                                    "4. Mezní chyba 2,064 × 2,2 ≈ 4,54 5. Meze 46 ± 4,54 → (41,46; 50,54)",
+                                    "O 1,24 bodu širší než (42,08; 49,92): kvantil +0,42, vyšší s +0,83",
+                                    "Excel: list Interval_t; ve vzorci =T.INV(1 − (1 − 0,95)/2; v)"
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Opakované intervaly s výběrovou s",
+                       "text":  [
+                                    "Tytéž výběry, interval s t-kvantilem a s",
+                                    "Kolísá i šířka: 5,6 až 12,0 bodu; μ zachytilo 96 ze 100",
+                                    "Pokrytí postupu opět 95 %",
+                                    "S násobkem 1,96 místo t: pokrytí 93,8 % (n = 25), 91,8 % (10), 87,8 % (5)"
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Normalita, odolnost a nezávislost",
+                       "text":  [
+                                    "Přesné t-rozdělení: nezávislý náhodný výběr z normální populace",
+                                    "Vůči odchylkám od normality poměrně odolné, hlavně u větších výběrů a souměrných populací",
+                                    "Šikmost: pokrytí nižší, jednostranný test v jednom směru zamítá příliš často",
+                                    "Souměrné s občasnými odlehlými hodnotami: intervaly zbytečně široké, menší síla",
+                                    "Data prohlédněte: histogram, krabicový graf, Q–Q graf",
+                                    "Nezávislost je důležitější a výpočtem se neopraví"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Jednovýběrový t-test",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Jednovýběrový t-test na datech pozornosti",
+                       "text":  [
+                                    "1. Hypotézy (směr stanoven předem): H1: μ \u003c 50, H0: μ ≥ 50; μ0 = 50",
+                                    "2. Hladina významnosti α = 0,05",
+                                    "3. Testová statistika, 24 stupňů volnosti:",
+                                    "𝑡 = 𝑚 − μ 0 𝑠 𝑚 = 46 − 50 2,2 ≈ −1,818",
+                                    "4. p-hodnota = plocha vlevo od −1,818: =T.DIST(−1,818; 24; PRAVDA) ≈ 0,041",
+                                    "5. Rozhodnutí testu: zamítáme H0 (kritická hodnota −1,711)"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Věcná interpretace a srovnání se z-testem",
+                       "text":  [
+                                    "6. Věcná interpretace",
+                                    "Směr podle hypotézy; průměr o 4 body pod normou",
+                                    "90% interval (42,24; 49,76): pod normou o čtvrt bodu až téměř 8 bodů",
+                                    "Příčinný závěr o spánku závisí na tom, jak se studenti do skupiny dostali",
+                                    "p-hodnota: z-test 0,023 → t, s = 10: 0,028 → t, s = 11: 0,041",
+                                    "Oboustranně by p-hodnota byla 0,082"
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Skutečná data: psychomotorický vývoj dětí",
+                       "text":  [
+                                    "56 dětí s nízkou porodní hmotností, index PDI v 6 měsících; norma μ = 100",
+                                    "Oboustranný test: H0: μ = 100, H1: μ ≠ 100 (opačný směr nelze předem vyloučit)",
+                                    "m = 104,125; s = 12,584; sm ≈ 1,682; t ≈ 2,45; 55 st. v.; p-hodnota ≈ 0,017",
+                                    "95% interval (100,75; 107,50)",
+                                    "Nečekaný směr: v průměru o 4 body nad normou",
+                                    "Howell (2013), s. 186–189; data ze studie Nurcomba et al. (1984)"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Interval a t-test v Excelu",
+                       "text":  [
+                                    "Funkce | Co vrací | Pozornost (24 st. v.)",
+                                    "=T.INV(0,975; v) | kvantil s podílem 0,975 vlevo | 2,064",
+                                    "=T.DIST(t; v; PRAVDA) | plocha vlevo od t („menší“) | 0,041",
+                                    "=1 − T.DIST(t; v; PRAVDA) | plocha vpravo od t („větší“) | 0,959",
+                                    "=T.DIST.2T(ABS(t); v) | oboustranná p-hodnota | 0,082",
+                                    "=T.INV.2T(α; v) | kladná kritická hodnota oboustranně | 2,064",
+                                    "Sešit kapitoly: listy Interval_t a T_test"
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Interval a p-hodnota",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Vnitřek intervalu: hodnoty, které test nezamítá",
+                       "text":  [
+                                    "Oboustranný test pro různá μ0; vrchol křivky u m = 46",
+                                    "Nezamítá hodnoty striktně uvnitř 95% intervalu",
+                                    "Mimo interval a přesně na mezi zamítá (tam p = 0,05)",
+                                    "Interval navíc: velikost, přesnost (šířka 9,08) a slučitelné hodnoty"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Tři cesty k témuž rozhodnutí",
+                       "text":  [
+                                    "Test: oblast nezamítnutí kolem μ0 = 50: 45,46 až 54,54; leží v ní m = 46?",
+                                    "Interval kolem m = 46: 41,46 až 50,54; leží v něm μ0 = 50?",
+                                    "Obojí porovnává |m − μ0| = 4 s mezní chybou 4,54; třetí cesta: p-hodnota \u003e 0,05"
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Jednostranný test a 90% interval",
+                       "text":  [
+                                    "Test „menší“ zamítl (p = 0,041), ale 95% interval obsahuje 50: není to rozpor",
+                                    "95% jednostranný interval s horní mezí: 46 + t0,95 (v = 24) × 2,2 ≈ 49,76 = horní mez 90% intervalu",
+                                    "Jednostranný test na hladině α ↔ mez oboustranného intervalu 1 − 2α (ve správném směru)"
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Test ekvivalence",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Online verze testu: kde začíná důležitý rozdíl",
+                       "text":  [
+                                    "Platí normy (průměr 50) i pro online verzi? Nezamítnutí ≠ shoda, zamítnutí ≠ důležitý rozdíl",
+                                    "Nejmenší věcně důležitý rozdíl Δ → hranice ekvivalence μ0 ± Δ",
+                                    "Pod 40 bodů: 15,9 % → posun o 3 body: 24,2 % / 9,7 %",
+                                    "Δ = 3, pásmo 47–53, zvoleno před analýzou"
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Obrácené hypotézy testu ekvivalence",
+                       "text":  [
+                                    "H0: μ ≤ μ0 − Δ nebo μ ≥ μ0 + Δ · H1: μ0 − Δ \u003c μ \u003c μ0 + Δ",
+                                    "Online verze: H0: μ ≤ 47 nebo μ ≥ 53; H1: 47 \u003c μ \u003c 53",
+                                    "Zamítnutí → průměr v pásmu; nezamítnutí → ekvivalence nedoložena (ne „rozdíl je důležitý“)"
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Dva jednostranné testy a 90% interval",
+                       "text":  [
+                                    "TOST: test vůči 47 (H1: μ \u003e 47) a test vůči 53 (H1: μ \u003c 53), každý na hladině 0,05",
+                                    "Ekvivalence doložena, jen když zamítnou oba",
+                                    "Celý test na hladině 0,05: μ nemůže být zároveň pod 47 i nad 53",
+                                    "Dolní mez 90% intervalu ≥ 47 a horní mez ≤ 53 ⇔ oba testy zamítají",
+                                    "Celý 90% interval uvnitř pásma (dotyk stačí) → ekvivalence doložena",
+                                    "Dva intervaly, dvě funkce: 95 % test rozdílu od 50, 90 % test ekvivalence"
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Čtyři kombinace a sdělení výsledků",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Devět studií vůči pásmu ekvivalence",
+                       "text":  [
+                                    "Norma 50, pásmo 47–53, s = 10",
+                                    "Tenká: 95% interval, test rozdílu",
+                                    "Tlustá: 90% interval, test ekvivalence",
+                                    "B, C, G v pásmu; D, H mimo; A, E, F, I přes hranici"
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Čtyři kombinace a jejich závěry",
+                       "text":  [
+                                    "Test rozdílu | Ekvivalence | Studie | Závěr",
+                                    "zamítá | doložena | B, G | statisticky, ale ne věcně významný rozdíl",
+                                    "nezamítá | doložena | C | rozdíl menší než hranice",
+                                    "zamítá | nedoložena | D, H; E, I | D, H: rozdíl větší než hranice; E, I: nerozhodnuto",
+                                    "nezamítá | nedoložena | A, F | neprůkazné, studie příliš malá",
+                                    "Omyl: „nezamítli jsme, tedy je to stejné“ (A: p = 0,057)",
+                                    "Neprokázaná ekvivalence ≠ důležitý rozdíl (doložen jen u D a H)"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Co ekvivalence vůči normě dokládá a co ne",
+                       "text":  [
+                                    "Studie C: populační průměr online verze leží v pásmu 47–53 kolem normy 50",
+                                    "Nedokládá:",
+                                    "• zaměnitelnost verzí (variabilita, tvar, vztah k jiným ukazatelům)",
+                                    "• shodu individuálních výsledků (titíž lidé oběma verzemi)",
+                                    "• stejnou reliabilitu",
+                                    "Norma jako pevné číslo; závěr platí jen pro zvolené hranice"
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Jak výsledky sdělit",
+                       "text":  [
+                                    "Studie B, ukázka podle APA 7 (M, SD, CI):",
+                                    "„Průměrný skór v online verzi (n = 400; M = 48,5; SD = 10,0) byl statisticky významně nižší než norma 50 (t(399) = −3,00; p = 0,003; 95% CI [47,52; 49,48]). Hranice ekvivalence ±3 body byly stanoveny před analýzou podle vlivu posunu na podíl osob pod 40 body. Test ekvivalence (dva jednostranné testy) doložil, že rozdíl leží uvnitř těchto hranic (90% CI [47,68; 49,32]; t(399) = 3,00; p = 0,001 pro větší z obou p-hodnot). Rozdíl asi 1,5 bodu je pro použití norem zanedbatelný.“",
+                                    "Odhad a přesnost · test rozdílu · zdůvodněné hranice · test ekvivalence · věcný závěr"
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Úloha 1: Interval s kalkulačkou",
+                       "text":  [
+                                    "36 dětí z programu pro nadané má v testu pracovní paměti průměr m = 106. Normy: μ = 100, σ = 15; předpokládejte, že σ = 15 platí i pro tyto děti.",
+                                    "a) Spočítejte 95% interval spolehlivosti (z0,975 = 1,96).",
+                                    "b) Spočítejte 99% interval (z0,995 = 2,576).",
+                                    "c) Co z obou intervalů plyne pro oboustranný test μ = 100 na hladinách 0,05 a 0,01?",
+                                    "d) Kolik dětí by bylo potřeba pro poloviční šířku 95% intervalu?",
+                                    "e) Dokládá výsledek, že program paměť zlepšuje?",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Úloha 2: Co o intervalu platí?",
+                       "text":  [
+                                    "Studie 40 seniorů: 95% interval pro průměrnou dobu reakce je (412; 448) ms. Rozhodněte, zda výrok platí, a chybný opravte.",
+                                    "a) „S pravděpodobností 95 % leží populační průměr mezi 412 a 448 ms.“",
+                                    "b) „95 % seniorů reaguje za 412 až 448 ms.“",
+                                    "c) „Při mnoha opakováních studie by asi 95 % takových intervalů zachytilo populační průměr.“",
+                                    "d) „Senioři se přihlásili v klubu aktivních seniorů; interval je úzký, takže platí pro všechny seniory.“",
+                                    "e) „Oboustranný test na hladině 0,05 by zamítl μ = 450 ms.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Úloha 3: Kdo se přeceňuje?",
+                       "text":  [
+                                    "Jedenáct studentů, jejichž výkon v testu logického uvažování patřil do nejnižší čtvrtiny, odhadlo své umístění v průměru na 68. percentilu.",
+                                    "a) Zapište hypotézy pro otázku, zda se odhadují nad průměrem (50. percentil). Proč je tu jednostranný test obhajitelný a kdy musí být zvolen?",
+                                    "b) Námitka: „Kdo je u dna, nemůže se moc podcenit, jen přecenit; proto průměrný odhad vychází vysoko.“ Proč nevysvětluje velikost přecenění?",
+                                    "c) Výpočet provedete v sešitu na listu U1_Kruger_Dunning.",
+                                    "Howell (2013), s. 222, úlohy 7.6, 7.7 a 7.9; studie Krugera a Dunninga (1999). Česká adaptace.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Úloha 4: Rozhodnutí z intervalů bez výpočtu",
+                       "text":  [
+                                    "Tři studie škály spokojenosti (norma 50; každá n = 25, s = 10):",
+                                    "Studie | m | 95% interval | 90% interval",
+                                    "P | 53,0 | (48,87; 57,13) | (49,58; 56,42)",
+                                    "Q | 54,0 | (49,87; 58,13) | (50,58; 57,42)",
+                                    "R | 55,5 | (51,37; 59,63) | (52,08; 58,92)",
+                                    "a) Oboustranný test vůči 50 (α = 0,05) pro P, Q, R. b) Studie P: zamítne oboustranný test μ0 = 48, 50, 57?",
+                                    "c) Předem zvolený test „větší“ (H1: μ \u003e 50) pro P, Q, R. d) Přesná dolní mez 95% intervalu vyjde přesně 50,000: výsledek oboustranného testu?",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Úloha 5: Hranice ekvivalence pro tabletovou verzi",
+                       "text":  [
+                                    "Poradna chce u tabletové verze testu čtenářského porozumění používat normy papírové verze (průměr 100, SD 15). Dítěti pod 85 body se doporučí další vyšetření.",
+                                    "a) Posun průměru o 5 bodů dolů zvýší podíl dětí pod 85 z 15,9 % na 25,2 %, posun nahoru jej sníží na 9,1 %. Jak by z toho poradna mohla odvodit Δ?",
+                                    "b) Posuďte zdůvodnění: (1) „Δ = 3 body, protože 0,2 SD je podle konvence malý účinek.“ (2) „Δ zvolíme po pilotáži tak, aby ekvivalence vyšla.“ (3) „Δ = 5, protože větší změnu podílu doporučení neuneseme.“",
+                                    "c) Proč musí být hranice stanoveny před analýzou?",
+                                    "Vlastní úloha pro tuto výuku; navazuje na list U4_tablet_ekvivalence",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Úloha 6: Čtyři kombinace",
+                       "text":  [
+                                    "Čtyři studie tabletové verze (norma 100, pásmo 95–105, ve všech s = 15):",
+                                    "Studie | n | m | 95% interval | 90% interval",
+                                    "W | 400 | 101 | (99,53; 102,47) | (99,76; 102,24)",
+                                    "X | 400 | 103 | (101,53; 104,47) | (101,76; 104,24)",
+                                    "Y | 20 | 98 | (90,98; 105,02) | (92,20; 103,80)",
+                                    "Z | 100 | 92 | (89,02; 94,98) | (89,51; 94,49)",
+                                    "a) Výsledek testu rozdílu od 100 a testu ekvivalence u každé studie (α = 0,05).",
+                                    "b) Zařaďte do čtyř kombinací a zformulujte závěr. c) Opravte: „Studie Y: p = 0,558, tablet tedy dává stejné výsledky jako papír.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  40,
+                       "soubor":  "snimek-40.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_07_interval_t_test_a_ekvivalence_cviceni.xlsx",
+                                    "U1_Kruger_Dunning: odhady 11 nejslabších studentů, jednostranný t-test, 95% a 90% interval",
+                                    "U2_SAT_bez_textu: odpovídání bez přečtení textu ze souhrnů",
+                                    "U3_lez_skala: škála lži u dětí ve stresu, soulad intervalů s testem",
+                                    "U4_tablet_ekvivalence: test rozdílu a test ekvivalence pro 60 a 15 dětí",
+                                    "Howell (2013), s. 222–223, úlohy 7.6–7.7 a 7.13–7.15. Česká adaptace; U4 vlastní modelová data.",
+                                    "Procvičení v Excelu · přibližně 18 minut"
+                                ]
+                   }
+               ]
+}

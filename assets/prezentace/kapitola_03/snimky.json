@@ -1,0 +1,573 @@
+{
+    "zdroj":  "presentations/kapitola_03/kapitola_03_poloha_a_variabilita.pptx",
+    "sha256":  "8c3774513c151967f9c0d63c69b89a6d92cee0263bf596a17b63e96d6460b42f",
+    "sirka":  1600,
+    "vyska":  900,
+    "snimky":  [
+                   {
+                       "cislo":  1,
+                       "soubor":  "snimek-01.png",
+                       "titulek":  "Ukazatele polohy, variability a tvaru",
+                       "text":  [
+                                    "Kapitola 3"
+                                ]
+                   },
+                   {
+                       "cislo":  2,
+                       "soubor":  "snimek-02.png",
+                       "titulek":  "Obsah přednášky",
+                       "text":  [
+                                    "1. Souhrnné ukazatele a střed rozdělení",
+                                    "2. Kvantily a percentilové pořadí",
+                                    "3. Rozpětí, rozptyl a směrodatná odchylka",
+                                    "4. Odolná shrnutí, krabicový graf a entropie",
+                                    "5. Změna jednotek a sdělení výsledků",
+                                    "6. Tvar rozdělení a výpočty v Excelu",
+                                    "7. Procvičování"
+                                ]
+                   },
+                   {
+                       "cislo":  3,
+                       "soubor":  "snimek-03.png",
+                       "titulek":  "Souhrnné ukazatele a střed rozdělení",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  4,
+                       "soubor":  "snimek-04.png",
+                       "titulek":  "Stejný průměr, jiná variabilita",
+                       "text":  [
+                                    "Kde data leží a jak se navzájem liší",
+                                    "Ukazatele polohy: kde se rozdělení na škále nachází",
+                                    "Ukazatele variability: jak se hodnoty navzájem liší",
+                                    "Statistika popisuje výběr, parametr populaci nebo model",
+                                    "Dva modelové soubory dob dokončení úlohy v minutách"
+                                ]
+                   },
+                   {
+                       "cislo":  5,
+                       "soubor":  "snimek-05.png",
+                       "titulek":  "Modus: nejčastější hodnota",
+                       "text":  [
+                                    "4",
+                                    "6",
+                                    "10",
+                                    "minut",
+                                    "Modus = 5 minut",
+                                    "Hodnota nebo kategorie s nejvyšší četností; lze jej určit i u nominálních dat",
+                                    "Nejčastější neznamená většinový: 5 minut mají 2 z 5 osob (40,0 %)",
+                                    "Modů může být více; u jemně měřených veličin bývá málo informativní",
+                                    "Průběžný příklad: doby dokončení úlohy pěti účastníků"
+                                ]
+                   },
+                   {
+                       "cislo":  6,
+                       "soubor":  "snimek-06.png",
+                       "titulek":  "Medián: prostřední poloha",
+                       "text":  [
+                                    "4",
+                                    "5",
+                                    "5",
+                                    "10",
+                                    "minut",
+                                    "Medián x̃ = 5 minut: prostřední hodnota seřazené řady",
+                                    "Sudý počet hodnot: průměr dvou prostředních; 4, 5, 6, 10 → 5,5 minuty",
+                                    "Alespoň polovina hodnot je nejvýše rovna mediánu a alespoň polovina nejméně rovna",
+                                    "Ordinální kategorie: kódy neprůměrujeme, uvedeme obě prostřední kategorie"
+                                ]
+                   },
+                   {
+                       "cislo":  7,
+                       "soubor":  "snimek-07.png",
+                       "titulek":  "Aritmetický průměr",
+                       "text":  [
+                                    "4",
+                                    "5",
+                                    "5",
+                                    "6",
+                                    "10",
+                                    "minut",
+                                    "𝑚 = 1 𝑛 𝑖=1 𝑛 𝑥 𝑖",
+                                    "𝑚 = 4 + 5 + 5 + 6 + 10 5 = 30 5 = 6 minut",
+                                    "Součet rozdělený rovnoměrně mezi všechny případy",
+                                    "Využívá velikost každé hodnoty; nemusí být pozorovanou hodnotou",
+                                    "n = počet pozorování, xi = hodnota i-tého pozorování, m = výběrový průměr"
+                                ]
+                   },
+                   {
+                       "cislo":  8,
+                       "soubor":  "snimek-08.png",
+                       "titulek":  "Jedno vzdálenější pozorování",
+                       "text":  [
+                                    "Dobu 10 minut nahradíme 30 minutami",
+                                    "Průměr: 6 → 10 minut",
+                                    "Medián a modus: stále 5 minut",
+                                    "Žádný výsledek není chybný; každý odpovídá na jinou otázku"
+                                ]
+                   },
+                   {
+                       "cislo":  9,
+                       "soubor":  "snimek-09.png",
+                       "titulek":  "Tři středy, tři otázky",
+                       "text":  [
+                                    "Volíme podle otázky, úrovně měření a tvaru rozdělení",
+                                    "Ukazatel | Na co odpovídá | Na co dát pozor",
+                                    "Modus | Co se vyskytuje nejčastěji? | Nemusí být jediný ani většinový",
+                                    "Medián | Kde leží prostředek seřazených hodnot? | Nezachytí změny mimo prostředek řady",
+                                    "Průměr | Kolik připadá na jeden případ? | Reaguje i na jedinou vzdálenou hodnotu",
+                                    "V příkladu 4, 5, 5, 6, 10 minut: modus 5, medián 5, průměr 6 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  10,
+                       "soubor":  "snimek-10.png",
+                       "titulek":  "Střed a tvar rozdělení",
+                       "text":  [
+                                    "Směr zešikmení určuje delší chvost",
+                                    "Vzdálené hodnoty v chvostu táhnou průměr za sebou; medián se posune méně",
+                                    "Pořadí průměru, mediánu a modu je vodítko, ne test šikmosti",
+                                    "Vlastní modelová rozdělení testových skórů, nikoli naměřená data"
+                                ]
+                   },
+                   {
+                       "cislo":  11,
+                       "soubor":  "snimek-11.png",
+                       "titulek":  "Průměr více skupin",
+                       "text":  [
+                                    "Skupiny 10 a 30 osob, průměry 4 a 8 minut",
+                                    "(10 × 4 + 30 × 8) / 40 = 7 minut",
+                                    "Prostý průměr (4 + 8) / 2 = 6 odpovídá na jinou otázku",
+                                    "Ze skupinových mediánů společný medián neurčíme"
+                                ]
+                   },
+                   {
+                       "cislo":  12,
+                       "soubor":  "snimek-12.png",
+                       "titulek":  "Kvantily a percentilové pořadí",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  13,
+                       "soubor":  "snimek-13.png",
+                       "titulek":  "Kvantily, percentily a kvartily",
+                       "text":  [
+                                    "Kvantil qp: hodnota na škále pro zvolenou úroveň p",
+                                    "Úroveň p | 0,25 | 0,50 | 0,75",
+                                    "Percentil | 25. percentil | 50. percentil | 75. percentil",
+                                    "Kvartil | 1. kvartil | 2. kvartil = medián | 3. kvartil",
+                                    "Příklad 4, 5, 5, 6, 10 | 5 minut | 5 minut | 6 minut",
+                                    "Kvartil je hraniční hodnota na škále, ne čtvrtina lidí",
+                                    "Číselná data: lineární interpolace, v Excelu PERCENTIL.INC"
+                                ]
+                   },
+                   {
+                       "cislo":  14,
+                       "soubor":  "snimek-14.png",
+                       "titulek":  "Výpočet kvantilu s interpolací",
+                       "text":  [
+                                    "pozice = 1 + 𝑛 − 1 × 𝑝",
+                                    "Jedenáct časů, 17. percentil: pozice = 1 + 10 × 0,17 = 2,7",
+                                    "Mezi 2. hodnotou (5 minut) a 3. hodnotou (7 minut), v sedmi desetinách cesty",
+                                    "𝑞 0,17 = 5 + 0,7 × (7 − 5) = 6,4",
+                                    "Výsledek 6,4 minuty nemusí být pozorovanou hodnotou",
+                                    "Seřazené časy: 4, 5, 7, 8, 9, 10, 12, 13, 15, 18, 22 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  15,
+                       "soubor":  "snimek-15.png",
+                       "titulek":  "Kvantil jako pozorovaná hodnota nebo kategorie",
+                       "text":  [
+                                    "Vybereme první hodnotu či kategorii, u níž kumulativní podíl dosáhne úrovně",
+                                    "Doba (minuty) | 4 | 5 | 6 | 10",
+                                    "Kumulativní podíl | 20 % | 60 % | 80 % | 100 %",
+                                    "90. percentil: 10 minut; interpolací 8,4 minuty – jiné pravidlo, ne chyba",
+                                    "Odpočatost: 75. percentil = „dost“ (kumulativně „trochu“ 50,0 %, „dost“ 83,3 %)",
+                                    "Kódy kategorií neinterpolujeme: „odpočatost 3,5“ není kategorie"
+                                ]
+                   },
+                   {
+                       "cislo":  16,
+                       "soubor":  "snimek-16.png",
+                       "titulek":  "Percentil a percentilové pořadí",
+                       "text":  [
+                                    "Dvě opačné otázky",
+                                    "Percentil: známe úroveň, hledáme hodnotu; 50. percentil = 5 minut",
+                                    "Percentilové pořadí: známe hodnotu, počítáme podíl hodnot nejvýše rovných; 5 minut: 3 z 5, tedy 60",
+                                    "Se shodami: inkluzivně 60, exkluzivně 20, kompromisně 40"
+                                ]
+                   },
+                   {
+                       "cislo":  17,
+                       "soubor":  "snimek-17.png",
+                       "titulek":  "Rozpětí, rozptyl a směrodatná odchylka",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  18,
+                       "soubor":  "snimek-18.png",
+                       "titulek":  "Rozpětí celku a prostřední části",
+                       "text":  [
+                                    "4",
+                                    "5",
+                                    "5",
+                                    "6",
+                                    "10",
+                                    "minut",
+                                    "Variační rozpětí = maximum − minimum = 10 − 4 = 6 minut",
+                                    "Využívá jen dvě krajní hodnoty; po změně 10 → 30 vzroste na 26 minut",
+                                    "mezikvartilové rozpětí = 𝑞 0,75 − 𝑞 0,25 = 6 − 5 = 1 minuta",
+                                    "Šířka prostřední části rozdělení; změna 10 → 30 ji zde nezmění",
+                                    "IQR (interquartile range) je běžná zkratka mezikvartilového rozpětí"
+                                ]
+                   },
+                   {
+                       "cislo":  19,
+                       "soubor":  "snimek-19.png",
+                       "titulek":  "Odchylky od průměru",
+                       "text":  [
+                                    "Doba (min) | Odchylka | Absolutní odchylka",
+                                    "4 | −2 | 2",
+                                    "5 | −1 | 1",
+                                    "5 | −1 | 1",
+                                    "6 | 0 | 0",
+                                    "10 | 4 | 4",
+                                    "Součet | 0 | 8",
+                                    "Součet odchylek od průměru je vždy 0",
+                                    "Průměrná absolutní odchylka: 8 / 5 = 1,6 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  20,
+                       "soubor":  "snimek-20.png",
+                       "titulek":  "Čtverce odchylek a rozptyl",
+                       "text":  [
+                                    "Součet čtverců odchylek: 4 + 1 + 1 + 0 + 16 = 22 min²",
+                                    "Průměr čtverců těchto pěti hodnot: 22 / 5 = 4,4 min²",
+                                    "𝑠 2 = 𝑖=1 𝑛 𝑥 𝑖 − 𝑚 2 𝑛 − 1",
+                                    "𝑠 2 = 22 4 = 5,5 min²",
+                                    "Výběrový rozptyl odhaduje rozptyl populace"
+                                ]
+                   },
+                   {
+                       "cislo":  21,
+                       "soubor":  "snimek-21.png",
+                       "titulek":  "Proč při odhadu dělíme n − 1",
+                       "text":  [
+                                    "Průměr je přizpůsoben týmž datům",
+                                    "Populace: μ a σ2; výběr: m a s2",
+                                    "Dělení n dává v průměru (n − 1)/n × σ2; dělení n − 1 je nestranné",
+                                    "Stupně volnosti: odchylky se sčítají na nulu, volně lze určit jen n − 1",
+                                    "Simulace: 20 000 výběrů pro každé n z populace 2, 4, 6, 8 a 10 minut (σ2 = 8 min²)"
+                                ]
+                   },
+                   {
+                       "cislo":  22,
+                       "soubor":  "snimek-22.png",
+                       "titulek":  "Směrodatná odchylka",
+                       "text":  [
+                                    "4",
+                                    "5",
+                                    "5",
+                                    "6",
+                                    "10",
+                                    "minut",
+                                    "𝑠 = 𝑠 2 = 5,5 ≈ 2,35 minuty",
+                                    "Odmocnina vrací původní jednotky: minuty místo min²",
+                                    "Není totožná s průměrnou absolutní odchylkou (1,6 minuty)",
+                                    "Neříká, že se každý liší od průměru právě o 2,35 minuty",
+                                    "Bez předpokladu o tvaru rozdělení neurčuje podíl hodnot mezi m − s a m + s"
+                                ]
+                   },
+                   {
+                       "cislo":  23,
+                       "soubor":  "snimek-23.png",
+                       "titulek":  "Odolná shrnutí, krabicový graf a entropie",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  24,
+                       "soubor":  "snimek-24.png",
+                       "titulek":  "Medián absolutních odchylek od mediánu",
+                       "text":  [
+                                    "4",
+                                    "5",
+                                    "5",
+                                    "6",
+                                    "10",
+                                    "minut; medián 5 minut",
+                                    "1",
+                                    "0",
+                                    "0",
+                                    "1",
+                                    "5",
+                                    "vzdálenosti od mediánu",
+                                    "0",
+                                    "0",
+                                    "1",
+                                    "1",
+                                    "5",
+                                    "seřazeno: MedAD = 1 minuta",
+                                    "Změna 10 → 30: MedAD stále 1 minuta, s vzroste z 2,35 na 11,20 minuty",
+                                    "Odolný vůči několika krajním hodnotám; může ale přehlédnout variabilitu menší části souboru"
+                                ]
+                   },
+                   {
+                       "cislo":  25,
+                       "soubor":  "snimek-25.png",
+                       "titulek":  "Ořezaný a winsorizovaný průměr",
+                       "text":  [
+                                    "Krajní hodnoty vynecháme, nebo nahradíme",
+                                    "10 % na každém konci: jedna nejnižší a jedna nejvyšší hodnota",
+                                    "Ořezaný průměr: 47 / 8 = 5,875 ≈ 5,88 minuty",
+                                    "Winsorizovaný průměr: 59 / 10 = 5,9 minuty",
+                                    "Pravidlo volíme předem; původní data uchováme",
+                                    "Deset časů: 2, 3, 4, 5, 5, 6, 7, 8, 9, 31 minut; průměr 8, medián 5,5 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  26,
+                       "soubor":  "snimek-26.png",
+                       "titulek":  "Krabicový graf",
+                       "text":  [
+                                    "Krabice: 1. kvartil 40, medián 50, 3. kvartil 60",
+                                    "IQR = 20 bodů; 1,5 × IQR = 30 bodů",
+                                    "Pomocné meze: 40 − 30 = 10 a 60 + 30 = 90",
+                                    "Vousy končí na pozorováních uvnitř mezí: 15 a 85",
+                                    "Body za mezemi (2, 5, 95, 98): podezřelá odlehlá pozorování, ne důkaz chyby",
+                                    "41 modelových testových skórů v bodech"
+                                ]
+                   },
+                   {
+                       "cislo":  27,
+                       "soubor":  "snimek-27.png",
+                       "titulek":  "Variabilita kategorií: entropie",
+                       "text":  [
+                                    "Četnosti popíší rozdělení úplně; entropie je jedním souhrnným číslem",
+                                    "Nulová při úplné koncentraci; pro daný počet kategorií nejvyšší při rovnoměrném zastoupení",
+                                    "Nerozlišuje pořadí ani vzdálenosti kategorií; porovnáváme při stejném vymezení kategorií"
+                                ]
+                   },
+                   {
+                       "cislo":  28,
+                       "soubor":  "snimek-28.png",
+                       "titulek":  "Změna jednotek a sdělení výsledků",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  29,
+                       "soubor":  "snimek-29.png",
+                       "titulek":  "Posun a změna jednotek",
+                       "text":  [
+                                    "𝑦 𝑖 = 𝑎 + 𝑏 𝑥 𝑖",
+                                    "Ukazatel | Původní data | Přičteme 2 minuty | Převod na sekundy (× 60)",
+                                    "Průměr | 6 min | 8 min | 360 s",
+                                    "Medián | 5 min | 7 min | 300 s",
+                                    "Směrodatná odchylka | 2,35 min | 2,35 min | 140,71 s",
+                                    "Rozptyl | 5,5 min² | 5,5 min² | 19 800 s²",
+                                    "Posun mění polohu, ne variabilitu; s se násobí |b|, rozptyl b2",
+                                    "Nelineární převod (např. x2): statistiky počítáme znovu"
+                                ]
+                   },
+                   {
+                       "cislo":  30,
+                       "soubor":  "snimek-30.png",
+                       "titulek":  "Jak vybrat a sdělit statistiky",
+                       "text":  [
+                                    "Otázka → význam měření → graf → souhrn",
+                                    "Otázka a data | Užitečný popis",
+                                    "Které strategie učení lidé uvádějí? | Četnosti, podíly, modus; případně entropie",
+                                    "Jak lidé hodnotí odpočatost slovními kategoriemi? | Četnosti, kumulativní podíly, prostřední kategorie",
+                                    "Kolik času připadá v průměru na člověka? | Průměr, směrodatná odchylka a graf",
+                                    "Jak vypadá prostřední část silně zešikmených dob? | Medián, 1. a 3. kvartil; ukázat i chvost",
+                                    "Liší se rozdělení mezi dvěma skupinami? | Stejné ukazatele a měřítka; krabicové grafy s body",
+                                    "Stejný průměr a směrodatná odchylka neurčují tvar rozdělení; souhrn doplňujeme grafem"
+                                ]
+                   },
+                   {
+                       "cislo":  31,
+                       "soubor":  "snimek-31.png",
+                       "titulek":  "Popis dat a zápis podle APA 7",
+                       "text":  [
+                                    "Dobu spánku uvedlo 33 z 36 účastníků",
+                                    "Průměr 7,06 h, směrodatná odchylka 1,29 h, medián 7,10 h; kvartily 6,20 a 8,00 h; rozsah 4,50–⁠9,50 h",
+                                    "APA 7: (n = 33; M = 7,06 hodiny; SD = 1,29; Mdn = 7,10)",
+                                    "Celočíselná data na jedno desetinné místo: paměť M = 7,0 slova; SD = 2,6",
+                                    "„Průměr ± směrodatná odchylka“ není interval nejistoty průměru"
+                                ]
+                   },
+                   {
+                       "cislo":  32,
+                       "soubor":  "snimek-32.png",
+                       "titulek":  "Tvar rozdělení a výpočty v Excelu",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  33,
+                       "soubor":  "snimek-33.png",
+                       "titulek":  "Stejný průměr i směrodatná odchylka, různé rozdělení",
+                       "text":  [
+                                    "Všechny tři modely: průměr 0, směrodatná odchylka 1",
+                                    "Dvě čísla obecně neurčují celé rozdělení",
+                                    "„Normální rozdělení s průměrem 0 a směrodatnou odchylkou 1“ už určuje jeden model"
+                                ]
+                   },
+                   {
+                       "cislo":  34,
+                       "soubor":  "snimek-34.png",
+                       "titulek":  "Šikmost: směr a míra protažení",
+                       "text":  [
+                                    "Znaménko napovídá, na které straně převažují velké odchylky",
+                                    "Kladná šikmost často provází delší pravý chvost, záporná levý",
+                                    "Souměrné rozdělení má šikmost 0; nulová šikmost ale souměrnost nedokazuje"
+                                ]
+                   },
+                   {
+                       "cislo":  35,
+                       "soubor":  "snimek-35.png",
+                       "titulek":  "Exces: jak často se objevují velmi vzdálené hodnoty",
+                       "text":  [
+                                    "Zde s excesem přibývá hodnot dál než tři směrodatné odchylky od průměru",
+                                    "Samotný exces neurčuje tento podíl ani výšku vrcholu"
+                                ]
+                   },
+                   {
+                       "cislo":  36,
+                       "soubor":  "snimek-36.png",
+                       "titulek":  "Ukazatele v Excelu",
+                       "text":  [
+                                    "Ukazatel | Český vzorec | Anglický název funkce | Výsledek",
+                                    "Průměr | =PRŮMĚR(A2:A6) | AVERAGE | 6",
+                                    "Medián | =MEDIAN(A2:A6) | MEDIAN | 5",
+                                    "3. kvartil | =PERCENTIL.INC(A2:A6;0,75) | PERCENTILE.INC | 6",
+                                    "Výběrový rozptyl | =VAR.S(A2:A6) | VAR.S | 5,5",
+                                    "Směrodatná odchylka | =SMODCH.VÝBĚR.S(A2:A6) | STDEV.S | 2,35",
+                                    "Šikmost | =SKEW(A2:A6) | SKEW | 1,74",
+                                    "Exces | =KURT(A2:A6) | KURT | 3,32",
+                                    "PERCENTIL.INC: úroveň jako podíl 0,75, nikoli 75; KURT už vrací exces",
+                                    "SKEW a KURT v malých souborech silně kolísají; čteme je spolu s grafem",
+                                    "Sešit ke kapitole 3, list Priklad: časy 4, 5, 5, 6, 10 minut v buňkách A2:A6"
+                                ]
+                   },
+                   {
+                       "cislo":  37,
+                       "soubor":  "snimek-37.png",
+                       "titulek":  "Procvičování",
+                       "text":  [
+
+                                ]
+                   },
+                   {
+                       "cislo":  38,
+                       "soubor":  "snimek-38.png",
+                       "titulek":  "Úloha 1: Průměr větší než medián",
+                       "text":  [
+                                    "Sestavte malý soubor dat, například sedm dob řešení úlohy v minutách, v němž je průměr větší než medián.",
+                                    "Jaký tvar má rozdělení vašich dat?",
+                                    "Leží u dat zešikmených doprava průměr nad mediánem, nebo pod ním? Proč? Platí to vždy?",
+                                    "Howell (2013), s. 60, úlohy 2.30–⁠2.31. Česká adaptace s doplňující otázkou.",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  39,
+                       "soubor":  "snimek-39.png",
+                       "titulek":  "Úloha 2: Stejný průměr a medián, jiný modus",
+                       "text":  [
+                                    "Sestavte soubor dat s jedním vrcholem, v němž se průměr rovná mediánu, ale modus má jinou hodnotu.",
+                                    "Je vaše rozdělení souměrné?",
+                                    "Co z toho plyne pro posuzování souměrnosti podle shody průměru a mediánu?",
+                                    "Howell (2013), s. 60, úloha 2.32. Česká adaptace s doplňujícími otázkami.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  40,
+                       "soubor":  "snimek-40.png",
+                       "titulek":  "Úloha 3: Průměr a medián z četností",
+                       "text":  [
+                                    "Patnáct potkanů se učilo probíhat přímou uličkou. Tabulka uvádí, kolik potkanů potřebovalo daný počet pokusů k dosažení předem stanoveného kritéria.",
+                                    "Počet pokusů | 18 | 19 | 20 | 21 | 22 | 23 | 24",
+                                    "Četnost | 1 | 0 | 4 | 3 | 3 | 3 | 1",
+                                    "Určete průměr a medián počtu pokusů. Který ukazatel souvisí s celkovým počtem pokusů všech potkanů?",
+                                    "Howell (2013), s. 60, úloha 2.33. Česká adaptace s doplňující otázkou.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  41,
+                       "soubor":  "snimek-41.png",
+                       "titulek":  "Úloha 4: Odečtení a násobení konstantou",
+                       "text":  [
+                                    "Soubor A: 8, 7, 12, 14, 3, 7. Od každé hodnoty odečtěte 5 a ukažte, co se stane s průměrem, mediánem a modem.",
+                                    "Soubor B: 8, 3, 5, 5, 6, 2. Každou hodnotu vynásobte 3 a ukažte totéž.",
+                                    "Předpovězte bez výpočtu: jak se v obou případech změní směrodatná odchylka?",
+                                    "Howell (2013), s. 61, úlohy 2.34–⁠2.35. Česká adaptace; otázka na směrodatnou odchylku doplněna.",
+                                    "Procvičení · přibližně 5 minut"
+                                ]
+                   },
+                   {
+                       "cislo":  42,
+                       "soubor":  "snimek-42.png",
+                       "titulek":  "Úloha 5: Průměr 8,6 a stupně volnosti",
+                       "text":  [
+                                    "Sestavte soubor deseti čísel, jehož průměr je přesně 8,6.",
+                                    "Kolik čísel jste mohli zvolit zcela libovolně?",
+                                    "Jak to souvisí se stupni volnosti při výpočtu výběrového rozptylu?",
+                                    "Howell (2013), s. 61, úloha 2.36. Česká adaptace.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  43,
+                       "soubor":  "snimek-43.png",
+                       "titulek":  "Úloha 6: Kdy transformace změní tvar rozdělení",
+                       "text":  [
+                                    "Za jakých podmínek změní transformace dat tvar jejich rozdělení?",
+                                    "Uveďte příklad převodu, který tvar zachová.",
+                                    "Uveďte příklad převodu, který tvar změní, a popište, co se stane se stejně velkými rozdíly mezi hodnotami.",
+                                    "Howell (2013), s. 62, úloha 2.54. Česká adaptace s doplňujícími pokyny.",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  44,
+                       "soubor":  "snimek-44.png",
+                       "titulek":  "Úloha 7: Co říkají šikmost a exces",
+                       "text":  [
+                                    "Program uvádí pro reakční časy 40 lidí šikmost 1,8 a exces 4,2. Posuďte tři výroky:",
+                                    "a) „Exces 4,2 znamená, že rozdělení má vysoký a úzký vrchol.“",
+                                    "b) „Kladná šikmost říká, že delší je pravý chvost.“",
+                                    "c) „Kdyby oba koeficienty vyšly blízko nuly, měli bychom doloženo normální rozdělení.“",
+                                    "Vlastní úloha pro tuto výuku",
+                                    "Procvičení · přibližně 4 minuty"
+                                ]
+                   },
+                   {
+                       "cislo":  45,
+                       "soubor":  "snimek-45.png",
+                       "titulek":  "Práce v Excelu: doprovodný sešit",
+                       "text":  [
+                                    "kapitola_03_poloha_a_variabilita_cviceni.xlsx",
+                                    "U1_stred až U5_orezani: výrok „a potom…“ při vyprávění filmu u 50 dětí a 50 dospělých; jeden úkol na list, stejná data",
+                                    "U6_transformace: osm hodnot a převod na směrodatnou odchylku 1",
+                                    "U7_tvar: medián absolutních odchylek, šikmost a exces; vliv jedné vzdálené hodnoty",
+                                    "Na každém listu: zadání, žlutá pracovní oblast se stejnými kroky jako řešení, řešení po krocích; funkce Excelu až ke kontrole",
+                                    "Howell (2013), s. 55–⁠56 a 62, úlohy 2.1, 2.4, 2.40–⁠2.46 a 2.51. Česká adaptace.",
+                                    "Procvičení v Excelu · přibližně 15 minut"
+                                ]
+                   }
+               ]
+}

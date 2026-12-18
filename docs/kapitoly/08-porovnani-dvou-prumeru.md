@@ -213,6 +213,13 @@ postup, nález zaokrouhlení na slidu 19 a kontroly jsou v
 [autorské historii](../../quarto/README.md#prezentace-kapitoly-08). Soulad tohoto doplnění s prezentací
 zkontrolován 2026-12-17; datum kontroly výkladu kapitoly výše se tím nemění.
 
+Od 2026-12-18 má prezentace webovou stránku [Kapitola 8: Porovnání dvou průměrů](../../quarto/prezentace_08.qmd)
+v části „Prezentace s výkladem“ ([R96](../rozhodnuti/postupy-a-dokumentace.md#r96-prezentace-s-vykladem)):
+39 snímků, z toho 1–31 se zvukovým výkladem a 32–39 procvičování bez zvuku. Nahrávka
+podle současného scénáře vznikla a byla schválena 2026-12-18; starší údaje o nahrávce v této kartě platí
+k uvedeným datům. Text kapitoly je od vzniku scénáře beze změny (otisk v manifestu), soulad prezentace
+zkontrolovaný 2026-12-17 tedy platí.
+
 Předchozí stav: na výslovnou žádost autora připraven 2026-11-17
 [scénář pro syntézu řeči](../../presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar.txt)
 ke snímkům 1–31 prezentace, podle aktuálních podrobných poznámek v DOCX.

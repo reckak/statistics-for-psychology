@@ -15,8 +15,8 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   vedle něj podrobné poznámky a ovládání zvukového výkladu. Snímek
   i poznámky se přepínají podle nahrávky. Přechod na jiný snímek posune
   nahrávku na jeho výklad.
-- Stránky vznikají jen na výslovné vyžádání a po kapitolách. Pilotem je
-  kapitola 10; zařazení další kapitoly je samostatný úkol.
+- Stránky vznikají jen na výslovné vyžádání a po kapitolách. Hotové jsou
+  kapitoly 1–10; zařazení další kapitoly je samostatný úkol.
 - Výklad kapitoly obstojí bez stránky. Stránka nezavádí nové pojmy ani
   výklad. Není součástí PDF ani balíčku AI tutora.
 
@@ -29,9 +29,8 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   a značení. Rozpory oprav v PPTX i DOCX podle PREZENTACE.md a změněné snímky
   vizuálně zkontroluj.
 - **Nahrávka s časy snímků.** Manifest scénáře musí obsahovat
-  `audio.chapter_starts` se začátkem výkladu každého snímku. Starší manifesty
-  (kapitoly 5–8) mají časy v jiném tvaru a před použitím se sjednotí.
-  Kapitola 4 manifest nemá a časy se vyčtou ze značek kapitol v MP3.
+  `audio.chapter_starts` se začátkem výkladu každého snímku. Zapisují je
+  skripty webové verze nahrávky spolu s `web_audio.chapter_starts`.
 - **Webová verze nahrávky** podle oddílu níže.
 
 ## Obsah a podoba stránky
@@ -41,12 +40,17 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 - **Text vedle snímku** pochází z podrobných poznámek v DOCX, které jsou
   hlavním místem jejich znění. Nepoužívej scénář ve výslovnostním zápisu
   ani heslovité poznámky z PPTX.
-- **Organizační pokyny** pro výuku (odrážky začínající „*Organizace:*“) se
-  na webu pro samostudium vynechávají.
+- **Organizační pokyny** pro výuku se na webu pro samostudium vynechávají.
+  Generátor je pozná jen podle začátku odrážky „Organizace:“ nebo
+  „Doporučený postup:“ (kurziva není nutná).
 - **Řešení úloh** procvičování jsou ve výchozím stavu sbalená v bloku
-  „Ukázat řešení“. Úvodní snímek procvičování blok nemá.
-- **Doprovodný sešit** k procvičování je na stránce ke stažení. Jeho cestu
-  doplň mezi `resources` v `_quarto.yml`.
+  „Ukázat řešení“. Týká se snímků s titulkem „Úloha N“ a „Práce v Excelu“.
+  Poznámky ostatních snímků procvičování (úvod, popis cvičné studie) řešení
+  nemají a zůstávají vidět.
+- **Soubory ke stažení:** vedle nahrávky stránka nabízí doprovodný sešit
+  k procvičování (`*_cviceni.xlsx`), grafy k jeho řešení
+  (`*_cviceni_grafy.pdf`) a sešit výkladu (`*_vyklad.xlsx`), pokud je
+  kapitola má. Na web je kopírují vzory v `resources` souboru `_quarto.yml`.
 - **Úvod stránky** odkazuje na kapitolu a uvádí:
   - ovládání a rozsah zvukového výkladu;
   - že jde o syntetický hlas;

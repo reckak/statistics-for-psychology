@@ -1,0 +1,1361 @@
+---
+code-copy: false
+toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
+---
+
+<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 1; neupravujte ručně.
+     Zdroje: presentations/kapitola_01/kapitola_01_od_otazky_k_datum.pptx (sha256 166a2dee86bbf11e1de39f0f5df063800c3d6983e0f31278701a79ede816c2f6),
+     presentations/kapitola_01/kapitola_01_poznamky.docx (sha256 84a4c0e6d0c635172254423ecbe1a2fad838d1ada62be2adebe8dd64b6a057df),
+     presentations/kapitola_01/kapitola_01_od_otazky_k_datum_scenar_manifest.json (sha256 c19170afb8cd202e5a9c6b69e8859b64a3ef3075c71122726220df81bfedfa28). -->
+
+# Kapitola 1: Od psychologické otázky k datům {#sec-prezentace-01 .unnumbered}
+
+::: prez-uvod
+
+Tato stránka nabízí prezentaci ke [kapitole 1](kapitola_01.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
+
+Zvukový výklad provází snímky 1–33 a trvá 34 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 34–45) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+
+**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
+
+**Ke stažení:** [nahrávka výkladu (MP3, 24 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_01_od_otazky_k_datum_Adam_96k.mp3).
+
+:::
+
+::: {#prehravac-01 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_01_od_otazky_k_datum_Adam_96k.mp3" data-delka="2036.1" data-klic="prezentace-01"}
+
+:::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Od psychologické otázky k datům" data-start="0"}
+
+## Snímek 1: Od psychologické otázky k datům {#nadpis-snimek-01 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-01.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 1: Od psychologické otázky k datům. Základy statistiky pro psychology 1 Kapitola 1"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:00]{.prez-cas-snimku}
+
+- Na prvním semináři se budeme zabývat tím, co si potřebujeme ujasnit dřív, než začneme cokoli počítat.
+
+- Psychologické otázky bývají formulovány obecně, například zda spánek souvisí s pamětí. Abychom na takovou otázku mohli odpovědět, musíme určit, **koho budeme sledovat**, **co přesně zaznamenáme** a **které závěry budou získaná data podporovat**.
+
+- Pro ilustraci použijeme modelovou studii spánku a vybavování slov. *Její čísla slouží k výkladu postupů; nedokládají skutečný vztah mezi spánkem a pamětí.*
+
+- **Otázka k zamyšlení:** *Stačí k závěru „málo spánku zhoršuje učení“ přesvědčivá osobní zkušenost?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nestačí. Musíme upřesnit, co rozumíme krátkým spánkem a učením, získat vhodné údaje a posoudit i jiná vysvětlení.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="47.83"}
+
+## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-02.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 2: Obsah přednášky. 1. Od otázky k proměnným 2. Populace, výběr a druhy závěrů 3. Souvislost, příčina a experiment 4. Co vlastně měříme 5. Úrovně měření 6. Chyba, nejistota a kvalita měření 7. Datová matice 8. Procvičování"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:48]{.prez-cas-snimku}
+
+- Přednáška má sedm částí a závěrečné procvičování. Nejprve převedeme obecnou otázku na konkrétní proměnné a hodnoty a vymezíme, o kom chceme něco tvrdit.
+
+- Potom rozlišíme souvislost a příčinu a ukážeme, co k příčinnému závěru přidává experiment. Další dvě části se věnují měření: co ukazatel zachycuje a které vztahy mezi hodnotami můžeme věcně interpretovat.
+
+- Šestá část rozliší různé druhy chyb a zdroje nejistoty a vysvětlí reliabilitu a validitu měření. Sedmá ukáže, jak údaje uspořádat do datové matice, aby si zachovaly svůj význam.
+
+- Na závěr procvičíme úvahy na úlohách, které nevyžadují výpočty.
+
+:::::
+
+::::
+
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Od otázky k proměnným" data-start="69.82"}
+
+## Snímek 3: Od otázky k proměnným {#nadpis-snimek-03 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-03.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 3: Od otázky k proměnným."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:10]{.prez-cas-snimku}
+
+- První část odpovídá na otázku, jak z běžné zkušenosti vytvořit otázku, kterou lze zkoumat pomocí dat, a jak vypadá záznam o jednom účastníkovi.
+
+:::::
+
+::::
+
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Psychologická otázka a statistika" data-start="79.87"}
+
+## Snímek 4: Psychologická otázka a statistika {#nadpis-snimek-04 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-04.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 4: Psychologická otázka a statistika. „Po krátkém spánku si nic nepamatuji.“ Co znamená krátký spánek? Kterou stránku paměti posuzujeme a jak? Souvisí uvedená doba spánku předchozí noci s počtem vybavených slov ze seznamu 12 slov? Statistika propojuje otázku, data a závěr s nejistotou."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:20]{.prez-cas-snimku}
+
+- Mnoho psychologických otázek vychází z **běžné zkušenosti**, například že po nedostatečném spánku se učení jde obtížněji. Taková zkušenost je dobrým **podnětem k výzkumné otázce**, sama však neukazuje, jak pravidelný je vztah mezi spánkem a učením.
+
+- Snadno si vybavíme případy, které odpovídají našemu očekávání, a opomeneme ty, které mu odporují. Navíc se obvykle **mění více okolností současně**: před zkouškou můžeme méně spát, ale také se učit větší objem učiva a prožívat větší úzkost.
+
+- Výrok „Po krátkém spánku si nic nepamatuji“ proto potřebujeme **zpřesnit**. Není jasné, kolik hodin znamená krátký spánek ani jakou stránku paměti máme na mysli. V naší modelové studii se ptáme, zda **studentem uvedená doba spánku během předchozí noci souvisí s počtem slov, která si vybaví po předložení seznamu dvanácti slov**. *Takové zpřesnění nemusí zachytit všechny důležité stránky spánku a paměti a případný vztah nemusí být příčinný.*
+
+- **Statistika** (*statistics*) zahrnuje postupy, které pomáhají **plánovat sběr dat**, **data popisovat** a **vyvozovat z nich závěry s přihlédnutím k nejistotě**. Statistické uvažování potřebujeme už při rozhodování, jaká data mohou na otázku odpovědět. Pokud část lidí uvede dobu spánku a část dobu strávenou v posteli, ani správný výpočet nezachrání údaje, které neznamenají totéž.
+
+- *Nejistota není nedostatek, který by dobrý výpočet vždy odstranil.* I dobře provedená studie může podpořit určitý závěr a současně ponechat prostor pro jeho pozdější zpřesnění nebo zpochybnění.
+
+- **Otázka k zamyšlení:** *Jak byste převedli tvrzení „Ve stresu se hůře učím“ na otázku, kterou lze zkoumat pomocí dat?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Musíme vymezit, koho sledujeme, jak a kdy zjistíme míru stresu a jakou učební úlohu a pravidlo hodnocení použijeme. Například: souvisí studenty hodnocený stres v týdnu před zkouškou s počtem správně vybavených slov v paměťové úloze?
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Případ, proměnná a hodnota" data-start="169.91"}
+
+## Snímek 5: Případ, proměnná a hodnota {#nadpis-snimek-05 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-05.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 5: Případ, proměnná a hodnota. Případ | Spánek (h) | Vybavená slova | Část dne P01 při návštěvě | 6 | 5 | dopoledne Proměnná Počet správně vybavených slov. Možné hodnoty: 0 až 12. Hodnota U P01 jsme zaznamenali 5 slov. Ročník je konstantou jen v souboru, v němž je stále stejný."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 2:50]{.prez-cas-snimku}
+
+- Nejprve se podíváme na záznam o jednom účastníkovi. Student označený P01 uvedl šest hodin spánku, správně vybavil pět slov a přišel dopoledne. Na tomto jediném řádku rozlišíme několik základních pojmů.
+
+- **Případ** (*case*) je jednotka, o níž v daném výzkumu vedeme soubor údajů. Zde je případem student při jedné návštěvě; v jiném výzkumu jím může být rodina, školní třída nebo jedna návštěva klienta. *Vždy musíme výslovně určit, co jeden případ představuje.*
+
+- **Proměnná** (*variable*) je vlastnost či údaj, který může u různých případů nabývat různých hodnot: zde doba spánku, počet vybavených slov a část dne. **Hodnota** (*value*) je konkrétní záznam: šest hodin, pět slov nebo dopoledne. Hodnoty tedy nemusí být číselné. Samotné číslo šest navíc neříká, zda jde o hodiny, počet odpovědí, nebo identifikační kód.
+
+- Od **zaznamenané hodnoty** odlišujeme **možné hodnoty**. V úloze s dvanácti slovy lze správně vybavit nula až dvanáct slov; u P01 jsme zaznamenali pět. To, že se určitá hodnota v našich záznamech neobjeví, neznamená, že ji proměnná nemůže nabýt.
+
+- **Konstanta** (*constant*) má ve vymezeném souboru stále stejnou hodnotu. Sledujeme-li jen druhý ročník, je ročník v tomto souboru konstantní; po přidání prváků se začne lišit. *Konstantnost tedy posuzujeme vzhledem ke konkrétnímu souboru.*
+
+- Pokud tentýž člověk přijde vícekrát, může mít více záznamů. Počet řádků proto nesmíme automaticky zaměnit za počet různých lidí.
+
+- **Otázka k zamyšlení:** *Když u deseti studentů zaznamenáme odpočatost každé ráno po dobu týdne, co bude jeden případ?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Případem je student v jednom dni. Tabulka bude mít sedmdesát záznamů od deseti lidí, takže potřebujeme identifikátor studenta i den.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Populace, výběr a druhy závěrů" data-start="254.19"}
+
+## Snímek 6: Populace, výběr a druhy závěrů {#nadpis-snimek-06 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-06.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 6: Populace, výběr a druhy závěrů."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 4:14]{.prez-cas-snimku}
+
+- Druhá část odpovídá na otázku, o kom chceme něco tvrdit a od koho máme údaje. Ukážeme, jak způsob získání účastníků omezuje zobecnění a že popis dat, zobecnění a závěr o příčině kladou různé nároky.
+
+:::::
+
+::::
+
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Populace a výběr" data-start="267.8"}
+
+## Snímek 7: Populace a výběr {#nadpis-snimek-07 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-07.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 7: Populace a výběr. Populace (population) Všichni bakalářští studenti jedné fakulty v daném akademickém roce. Výběr (sample) Účastníci z této populace, od nichž jsme získali údaje. Máme data od všech studentů jednoho ročníku. Pro otázku na tento ročník: celá populace. Pro otázku na všechny studenty psychologie v Česku: výběr."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 4:28]{.prez-cas-snimku}
+
+- **Populace** (*population*) je soubor případů, ke kterému se vztahuje výzkumná otázka. Mohou ji tvořit například bakalářští studenti jedné fakulty v určitém akademickém roce. Vymezení fakulty, typu studia a období je podstatné: bez něj bychom nevěděli, na koho chceme závěr vztáhnout. Populace přitom nemusí být mimořádně velká.
+
+- **Výběr** (*sample*) je část populace zahrnutá do studie. V psychologii se používá také označení výzkumný soubor nebo vzorek; v učebnici mluvíme o výběru. Samotné slovo výběr ale neříká, jak byli lidé získáni: mohli být vylosováni, osloveni podle dostupnosti nebo se přihlásit sami.
+
+- Schéma vpravo odlišuje dvě cesty. Modrá šipka zleva doprava znázorňuje **vybírání případů** (*sampling*), tedy proces, jehož výsledkem je výběr. **Popisná statistika** shrnuje získaná data. Zpětná oranžová šipka představuje **inferenční statistiku**: z dat výběru usuzujeme na populaci, *a to vždy s předpoklady a nejistotou*. Šipka neznázorňuje návrat účastníků do populace.
+
+- Rozdíl mezi populací a výběrem **není dán velikostí skupiny**. Získáme-li údaje od všech studentů druhého ročníku psychologie jedné fakulty a chceme popsat právě tento ročník, máme údaje o celé populaci. Chceme-li z nich usuzovat na všechny studenty psychologie v Česku, je tatáž skupina výběrem. *Lidé ani údaje se nezměnily; změnila se otázka a rozsah zamýšleného závěru.*
+
+- U každého výzkumného výsledku je proto užitečné položit si dvě otázky: o kom chtějí autoři něco tvrdit a od koho skutečně získali údaje.
+
+- **Otázka k zamyšlení:** *Pro jakou otázku by všichni lidé přítomní v této učebně tvořili celou populaci a pro jakou jen výběr?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Celou populací jsou, pokud nás zajímá právě tato skupina, například jak dlouho spali před dnešním seminářem. Pro otázku o všech studentech oboru nebo fakulty jsou výběrem a zobecnění potřebuje další oporu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Popis, zobecnění a příčina" data-start="340.55"}
+
+## Snímek 8: Popis, zobecnění a příčina {#nadpis-snimek-08 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-08.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 8: Popis, zobecnění a příčina. Druh závěru | Příklad výroku | Potřebná opora Popisná statistika | V tomto souboru delší spánek souvisí s lepším výkonem. | Správný popis získaných dat. Inferenční statistika | Podobný vztah očekáváme u všech studentů fakulty. | Zdůvodnění zobecnění a jeho nejistoty. Kauzální závěr | Prodloužení spánku zlepší výkon. | Zdůvodnění příčiny a posouzení jiných vysvětlení. Správný popis souvislosti sám nezdůvodňuje další dva závěry."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 5:41]{.prez-cas-snimku}
+
+- Když něco zkoumáme, můžeme dojít k **různě silným závěrům**. Tři výroky v tabulce mohou působit podobně, ale každý klade jiný nárok na důkazy. Předpokládejme, že jsme v našem výběru zjistili, že delší uvedený spánek souvisí s lepším výkonem v úloze s vybavováním slov.
+
+- První výrok říká jen to, co se objevilo v získaných datech. Patří do **popisné statistiky** (*descriptive statistics*), která data uspořádává a shrnuje. Může být správný pro zkoumané účastníky, aniž by platil v jiné skupině nebo v celé populaci.
+
+- Druhý výrok jde za rámec těchto účastníků: očekává podobný vztah u všech studentů fakulty. Postupy pro takové usuzování poskytuje **inferenční statistika** (*inferential statistics*). *Zobecnění vyžaduje předpoklady o tom, jak data vznikla, a vždy zahrnuje nejistotu.*
+
+- Třetí výrok předpovídá účinek **intervence**: prodloužíme-li studentům spánek, zlepšíme jejich výkon. Jde o **kauzální závěr**. Pozorovaná souvislost jej nezaručuje, protože se spánkem i výkonem může souviset například studijní zátěž.
+
+- Tyto tři otázky je vhodné rozlišit už při plánování studie. *Ani přesný popis souboru, ani to, že dobře zastupuje populaci, neprokazuje příčinu; podrobnější výpočet nedodá oporu, která chybí ve způsobu vzniku dat.*
+
+- **Otázka k zamyšlení:** *Kdybychom u všech studentů fakulty zjistili, že delší spánek souvisí s lepším výkonem, mohli bychom doporučit prodloužení spánku jako způsob, jak výkon zlepšit?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne. Měli bychom přesný popis celé populace, ale stále jen souvislost. Pro doporučení potřebujeme oporu pro účinek intervence, například vhodně provedený experiment.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Jak získáme účastníky" data-start="402.83"}
+
+## Snímek 9: Jak získáme účastníky {#nadpis-snimek-09 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-09.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 9: Jak získáme účastníky. Pravděpodobnostní výběr Náhodný mechanismus. Známá a nenulová pravděpodobnost vybrání pro každého v populaci. Například losování ze seznamu. Příležitostný výběr Získáváme dostupné lidi. Například studenty vlastního semináře. Složení dále mění dobrovolná účast. Více účastníků samo neodstraní výběrové zkreslení. Losování také neodstraní problém rozdílné ochoty odpovědět."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 6:43]{.prez-cas-snimku}
+
+- Jak lidi do studie získáme, rozhoduje o tom, na koho můžeme závěr vztáhnout. **Pravděpodobnostní výběr** (*probability sampling*), běžně nazývaný také náhodný výběr, používá náhodný mechanismus: každý případ ve vymezené populaci má **známou a nenulovou pravděpodobnost vybrání**. Tyto pravděpodobnosti nemusí být u všech stejné.
+
+- Nejjednodušší podobou je **prostý náhodný výběr** (*simple random sampling*). Ze seznamu všech 1 000 studentů fakulty vylosujeme 100 tak, aby každá možná skupina sta studentů měla stejnou šanci. Každý student má pak desetiprocentní pravděpodobnost, že bude vylosován. *„Náhodný“ neznamená nahodilý ve smyslu „oslovili jsme, koho jsme potkali“.* Ani řádné losování neřeší vše: vylosovaní mohou účast odmítnout a různé výběry se mohou náhodou lišit svým složením.
+
+- **Příležitostný výběr** (*convenience sampling*) získává účastníky podle dostupnosti, například v semináři, který výzkumnice vyučuje. Přihlásí-li se jen dobrovolníci, složení dále ovlivní ochota zúčastnit se. Jde o jeden z postupů, které nejsou pravděpodobnostní.
+
+- Příležitostné výběry jsou v psychologii běžné a pomáhají výzkum uskutečnit. *Přenos závěrů na další lidi je však třeba zdůvodnit zvlášť.* Mnoho psychologických studií zkoumá hlavně obyvatele západních, vzdělaných, industrializovaných, bohatých a demokratických společností (Henrich et al., 2010) a jejich výsledky nemusí platit v jiném prostředí. Zobecnění podporuje také vysvětlení, proč podobný výsledek očekáváme u jiných lidí; takové očekávání pak ověřujeme dalšími studiemi.
+
+- Pravděpodobnostní výběr není synonymem **reprezentativnosti** (*representativeness*). První pojem označuje způsob výběru, druhý to, nakolik výběr vystihuje populaci v ohledech důležitých pro daný závěr. Větší počet odpovědí přináší více údajů, ale **nevhodný nábor sám neopraví**.
+
+- **Otázka k zamyšlení:** *Proč může tisíc odpovědí získaných ve skupině pro lidi s nespavostí poskytovat zavádějící obraz spánku všech vysokoškoláků?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nábor v takové skupině zvýhodňuje lidi s potížemi se spánkem, takže jejich zastoupení bude vyšší než mezi všemi studenty. Větší počet odpovědí tento posun neodstraní.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Souvislost, příčina a experiment" data-start="494.5"}
+
+## Snímek 10: Souvislost, příčina a experiment {#nadpis-snimek-10 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-10.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 10: Souvislost, příčina a experiment."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 8:15]{.prez-cas-snimku}
+
+- Třetí část odpovídá na otázku, kdy můžeme souvislost dvou proměnných vykládat jako příčinný vztah. Ukážeme, co k tomu přidává experiment s náhodným přiřazením, jak pojmenovat role proměnných a čím se liší interní a externí validita.
+
+:::::
+
+::::
+
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Souvislost a příčina" data-start="505.82"}
+
+## Snímek 11: Souvislost a příčina {#nadpis-snimek-11 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-11.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 11: Souvislost a příčina. Pozorování: spánek a výkon mohou v datech souviset. Souvislost sama neříká, co by způsobilo záměrné prodloužení spánku."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 8:26]{.prez-cas-snimku}
+
+- **Souvislost** (*association*) dvou proměnných znamená, že jejich hodnoty vykazují vztah: znalost jedné poskytuje určitou informaci o druhé. **Kauzální závěr** (*causal conclusion*) jde dále, tvrdí, že změna určité podmínky vyvolá změnu výsledku.
+
+- V naší studii necháváme studenty spát obvyklým způsobem a jen zaznamenáme dobu spánku a následný výkon. *I kdyby studenti s kratším spánkem vybavili méně slov, ještě nevíme, co by způsobilo záměrné prodloužení jejich spánku.*
+
+- Schéma ukazuje dvě vysvětlení téže souvislosti. V horní řadě kratší spánek přímo zhoršuje výkon. V dolní řadě náročné zkouškové období zkracuje spánek a současně zvyšuje úzkost, která zhoršuje soustředění. Kratší spánek a horší výkon se pak vyskytují společně, protože mají **společnou příčinu**.
+
+- Šipky vyjadřují hypotézy, nikoli prokázané účinky. Oba mechanismy mohou působit současně a mohou existovat i další. Jde o možné alternativní vysvětlení, nikoli o výsledek této modelové studie. *Pozorování dvou údajů samo mezi vysvětleními nerozhodne; potřebujeme vědět, jak data vznikla a co bylo záměrně měněno.*
+
+- **Otázka k zamyšlení:** *Studenti s kratším spánkem si vybavili méně slov. Dokazuje to, že spánek výkon ovlivňuje?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nedokazuje. Stejnou souvislost by vytvořila i společná příčina, například zkouškové období. K příčinnému závěru potřebujeme uspořádání studie, které jiná vysvětlení omezí.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Společná příčina a společný následek" data-start="571.59"}
+
+## Snímek 12: Společná příčina a společný následek {#nadpis-snimek-12 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-12.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 12: Společná příčina a společný následek. Nepovinné rozšíření · simulovaná data, nikoli výsledky výzkumu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 9:32]{.prez-cas-snimku}
+
+- Tento slide patří k nepovinnému rozšíření. Představme si, že motivovanější studenti mívají lepší studijní výsledky. Taková souvislost může vzniknout několika způsoby: motivace může podporovat úspěšnost, předchozí úspěch může posilovat motivaci a oba směry mohou působit postupně v čase. Další dvě možnosti ukazují grafy. *Body jsou simulovaní studenti; grafy ilustrují mechanismy, nejsou výsledkem skutečného výzkumu.*
+
+- V levém grafu je na vodorovné ose studijní motivace a na svislé školní úspěšnost. Barva a tvar bodu rozlišují nízkou, střední a vysokou **podporu vyučujícího**. V celém souboru vyšší motivaci zpravidla doprovází vyšší úspěšnost, uvnitř skupin se stejnou podporou je však souvislost slabá. Data jsme vytvořili tak, aby podpora zvyšovala obě hodnoty: jde o **společnou příčinu**. *Obdobný obraz ve skutečných datech by společnou příčinu nedokazoval.*
+
+- V pravém grafu sledujeme jinou dvojici, inteligenci a studijní motivaci. V modelu obě přispívají ke školní úspěšnosti, která je jejich **společným následkem**, a v celém souboru spolu téměř nesouvisejí. Mezi jedničkáři, vyznačenými oranžovými trojúhelníky, se však objevuje záporná souvislost. Výborného výsledku totiž dosáhne i ten, komu nižší hodnotu jedné vlastnosti vyrovná vyšší hodnota druhé.
+
+- Tento problém se nazývá **zkreslení při výběru podle společného následku** (*collider bias*). *Omezení zkoumání na lidi splňující určitou podmínku výsledku může souvislost vytvořit nebo změnit;* záporný směr je vlastností našeho příkladu, ne obecným pravidlem. Pravý graf je vlastní simulací inspirovanou ilustrací Griffitha et al. (2020, obr. 1).
+
+- **Otázka k zamyšlení:** *Proč se mezi jedničkáři objevuje záporná souvislost inteligence a motivace, přestože v celém souboru téměř nesouvisejí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Mezi jedničkáře se dostanou studenti, kterým k výbornému výsledku pomohla vyšší inteligence, vyšší motivace, nebo obojí. Kdo má jednu z vlastností nižší, dostal se mezi ně spíše díky vyšší hodnotě druhé.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Experiment: ticho a rušivé zvuky" data-start="671.2"}
+
+## Snímek 13: Experiment: ticho a rušivé zvuky {#nadpis-snimek-13 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-13.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 13: Experiment: ticho a rušivé zvuky. Záměrně měníme | Zachováváme stejné Ticho / zvuková nahrávka | Seznam slov, instrukce a čas. Účastníky k podmínkám přiřadíme náhodně. Stejné schopnosti skupin nejsou zaručeny. Při vyhodnocení potřebujeme zohlednit nejistotu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 11:11]{.prez-cas-snimku}
+
+- Jinou situaci vytváří **experiment** (*experiment*): výzkumník v něm záměrně mění určitou podmínku a sleduje její důsledky. Spánek nyní ponecháme stranou a zkoumáme, zda učení slov ovlivňují rušivé zvuky. Jedna skupina se seznam slov učí v tichu, druhá za přítomnosti zvukové nahrávky.
+
+- Ostatní okolnosti, které by mohly ovlivnit výkon, se snažíme zachovat stejné: obě skupiny dostanou stejný seznam, stejné instrukce a stejný čas na učení i odpověď. Kdyby skupina se zvuky dostala také těžší seznam, nemohli bychom rozlišit, zda její horší výkon souvisí se zvuky, nebo s obtížností.
+
+- **Náhodné přiřazení k podmínkám** (*random assignment*) znamená, že o podmínce účastníka rozhoduje náhodný mechanismus, například předem připravené losování. Nerozhoduje tedy jeho paměť ani přání. Kdyby si lidé vybírali sami, mohli by ticho častěji volit ti, které zvuky snadno rozptylují, a rozdíl výsledků by odrážel i odlišné složení skupin.
+
+- *Náhodné přiřazení a stejné provedení pomáhají posoudit účinek zvuků, ale nezaručují, že každý zjištěný rozdíl způsobily právě zvuky.* I při řádném losování se do jedné skupiny mohou náhodou dostat lidé s lepší pamětí. Při vyhodnocení proto zohledňujeme nejistotu a ověřujeme, zda byly podmínky skutečně dodrženy.
+
+- **Otázka k zamyšlení:** *Co by nám bránilo připsat rozdíl ve výkonu zvukům, kdyby se skupina v tichu učila ráno a skupina se zvuky večer?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Podmínky by se lišily dvěma věcmi současně, zvuky i denní dobou. Večer mohou být lidé unavenější, takže rozdíl nelze jednoznačně připsat zvukům.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Role proměnných ve výzkumné otázce" data-start="745.09"}
+
+## Snímek 14: Role proměnných ve výzkumné otázce {#nadpis-snimek-14 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-14.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 14: Role proměnných ve výzkumné otázce. Kontext | Pomocí ní vysvětlujeme | Její hodnoty vysvětlujeme Experiment | Nezávislá proměnná (independent variable) | Závislá proměnná (dependent variable) Obecně; tato učebnice | Vysvětlující proměnná (explanatory variable) | Výsledná proměnná (outcome variable) Predikce | Prediktor (predictor) | Odhadovaná proměnná (predictand) Psychologické testování | Prediktor | Kritérium (criterion) Role určuje otázka, ne údaj. Označení samo neprokazuje příčinný vztah. K zamyšlení: Měníme čas na učení a měříme počet vybavených slov. Co je nezávislou a co závislou proměnnou?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 12:25]{.prez-cas-snimku}
+
+- V experimentu jsme rozlišili podmínku, kterou záměrně měníme, a výsledek, který měříme. **Nezávislá proměnná** (*independent variable*) je zde zvukové prostředí při učení s úrovněmi ticho a rušivé zvuky; nemusí být číselná. **Závislá proměnná** (*dependent variable*) je počet správně vybavených slov, na němž hledáme případný účinek.
+
+- Označení „závislá“ neznamená, že účinek už byl prokázán; experiment může skončit i tím, že přesvědčivý rozdíl nenajdeme. Ani „nezávislá“ netvrdí, že proměnná s ničím nesouvisí. *Názvy vyjadřují roli proměnné v uspořádání studie.*
+
+- S těmito názvy se setkáme i mimo experiment, kde nezávislá proměnná označuje proměnnou, pomocí níž vysvětlujeme nebo odhadujeme hodnoty jiné proměnné. V učebnici pro obecné rozlišení rolí používáme dvojici **vysvětlující proměnná** (*explanatory variable*) a **výsledná proměnná** (*outcome variable*). Při odhadování hodnot mluvíme o **prediktoru** (*predictor*); odhad přitom nemusí mířit do budoucnosti. V psychologickém testování se předpovídaná proměnná nazývá **kritérium**.
+
+- Role nejsou trvalou vlastností údaje: délka spánku může být vysvětlující proměnnou při zkoumání paměti a výslednou při zkoumání vlivu stresu na spánek. *Samotné pojmenování proměnných neurčuje, zda je jejich vztah příčinný.* Označíme-li zaznamenanou délku spánku za vysvětlující proměnnou, z pozorování tím experiment neuděláme. V bodovém grafu obvykle kreslíme vysvětlující proměnnou na vodorovnou osu a výslednou na svislou.
+
+- **Otázka k zamyšlení:** *Měníme čas na učení a měříme počet vybavených slov. Co je nezávislou a co závislou proměnnou?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nezávislou proměnnou je čas na učení, protože jej záměrně měníme. Závislou proměnnou zůstává počet správně vybavených slov, na němž sledujeme výsledek.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Interní a externí validita" data-start="824.46"}
+
+## Snímek 15: Interní a externí validita {#nadpis-snimek-15 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-15.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 15: Interní a externí validita. Interní validita Máme oporu pro příčinu? Příklad problému: skupina se zvuky dostala také těžší slova. Externí validita Máme oporu pro přenos? Platí závěr také pro starší lidi při učení doma? Pro přenos příčinného závěru potřebujeme oporu pro oba kroky."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 13:44]{.prez-cas-snimku}
+
+- Při hodnocení výzkumu se ptáme, nakolik jsou jeho závěry opodstatněné; v tomto smyslu zde mluvíme o validitě. **Interní validita** (*internal validity*) se týká opory pro kauzální závěr v dané studii: máme důvod připsat zjištěný rozdíl právě zkoumané intervenci, nebo připadají v úvahu jiná vysvětlení?
+
+- V experimentu se slovy by interní validitu ohrozilo, kdyby skupina se zvuky dostala také obtížnější seznam. Horší výsledek bychom nemohli oddělit od obtížnosti. *Náhodné přiřazení lidí takto vytvořený rozdíl podmínek neodstraní.*
+
+- **Externí validita** (*external validity*) se týká opory pro přenos závěru na další lidi, situace, úlohy nebo období. I dobře doložený účinek zvuků u vysokoškoláků při krátké laboratorní úloze potřebuje další zdůvodnění, chceme-li jej vztáhnout na starší lidi, kteří se doma učí delší text. Posuzujeme, proč podobný účinek očekáváme a co by jej mohlo změnit; očekávání pak ověřujeme další studií.
+
+- Silná interní validita nezaručuje širokou zobecnitelnost a reprezentativní výběr sám neprokazuje příčinu. Neplatí ani pravidlo, že posílení jedné validity musí oslabit druhou. *Pro přenos příčinného závěru potřebujeme oporu pro oba kroky: že intervence působila v původní studii a že máme důvod očekávat její působení i v nových podmínkách.*
+
+- **Otázka k zamyšlení:** *Proč by dobře doložený účinek rušivých zvuků při zapamatování dvanácti slov nemusel být stejně velký při domácí přípravě na zkoušku?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Mění se úloha, prostředí, motivace i délka učení; doma se navíc lidé mohou zvukům přizpůsobit nebo je vypnout. Přenos závěru proto potřebuje další oporu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Pravděpodobnostní výběr a náhodné přiřazení" data-start="892.62"}
+
+## Snímek 16: Pravděpodobnostní výběr a náhodné přiřazení {#nadpis-snimek-16 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-16.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 16: Pravděpodobnostní výběr a náhodné přiřazení. Losování mezi dobrovolníky nezmění způsob jejich náboru. Nábor a přiřazení k podmínkám posuzujeme odděleně."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 14:53]{.prez-cas-snimku}
+
+- Pravděpodobnostní výběr a náhodné přiřazení používají náhodný mechanismus, ale rozhodují o různých věcech. Schéma je ukazuje jako dva po sobě jdoucí kroky; tečky představují lidi.
+
+- V prvním kroku **pravděpodobnostní výběr** určuje, kdo se z populace dostane do výběru. Podle toho, jak tento krok proběhl, posuzujeme, na koho lze závěr zobecnit; jde o jednu z opor **externí validity**. Ani zde nesmíme zapomenout, že někteří vylosovaní mohou účast odmítnout.
+
+- Ve druhém kroku **náhodné přiřazení** určuje, kterou podmínku dostanou již získaní účastníci. Podle toho posuzujeme, zda lze rozdíl mezi podmínkami připsat právě jim; jde o jednu z opor **interní validity**. *Náhodu můžeme použít v obou krocích, jen v jednom z nich, nebo v žádném.*
+
+- Představme si čtyřicet dobrovolníků z vlastního semináře, které losem rozdělíme do ticha a rušivých zvuků. Provedli jsme náhodné přiřazení, nikoli pravděpodobnostní výběr ze všech studentů fakulty: nábor se nadále řídil dostupností a dobrovolností. Dobře provedené srovnání může přispět k posouzení účinku zvuků v dané situaci, přenos na fakultu, jiné věkové skupiny nebo jiné úlohy však potřebuje další oporu.
+
+- **Otázka k zamyšlení:** *Co jsme vyřešili a co zůstalo nevyřešené, když dobrovolníky ze semináře losem přiřadíme k podmínkám?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Losování podporuje příčinné srovnání podmínek uvnitř studie. Nevyřešilo, na koho lze závěr zobecnit. Naopak ani pravděpodobnostní výběr by nevyřešil experiment, v němž se podmínky liší také obtížností seznamu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Co vlastně měříme" data-start="959.45"}
+
+## Snímek 17: Co vlastně měříme {#nadpis-snimek-17 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-17.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 17: Co vlastně měříme."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 15:59]{.prez-cas-snimku}
+
+- Čtvrtá část odpovídá na otázku, jak se obecná psychologická vlastnost promění v konkrétní zaznamenané číslo a co toto číslo zachytí a co ne.
+
+:::::
+
+::::
+
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Konstrukt a operacionalizace" data-start="970.32"}
+
+## Snímek 18: Konstrukt a operacionalizace {#nadpis-snimek-18 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-18.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 18: Konstrukt a operacionalizace. Výsledek v jedné úloze nepokrývá automaticky celou paměť."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:10]{.prez-cas-snimku}
+
+- Psychologické otázky se často týkají paměti, úzkosti, motivace nebo důvěry. Takové teoreticky vymezené vlastnosti a procesy označujeme jako **konstrukty** (*constructs*). Konstrukt není totéž co odpověď na jednu otázku nebo číslo v tabulce.
+
+- **Měření** (*measurement*) podle stanovených pravidel spojuje vlastnost či její projev se zaznamenanou hodnotou. **Operacionalizace** (*operationalization*) převádí obecné vymezení toho, co chceme zkoumat, do konkrétního pozorovatelného postupu a jeho přesný popis tvoří **operacionální definici** (*operational definition*).
+
+- Schéma ukazuje cestu v naší úloze. Konstruktem je určitá stránka paměti. Účastník jednu minutu čte seznam dvanácti běžných českých slov a potom má jednu minutu na zapsání slov, která si vybaví. Každé správné slovo započítáme jednou a předem určíme, jak posoudit drobné pravopisné odchylky. Zaznamenanou proměnnou je počet různých správně vybavených slov s možnými hodnotami od nuly do dvanácti; u P01 je její hodnota pět. *Šipky ukazují postup vymezení a záznamu, nikoli příčinné působení.*
+
+- Tento počet je **ukazatelem** (*indicator*) výkonu v dané úloze. Může přinášet informaci o určité stránce paměti, ale nepokrývá automaticky všechny její stránky. Rozpoznávání již viděných slov nebo vlastní hodnocení paměti používají jiné postupy a mohou vést k jinému obrazu.
+
+- Stejnou pozornost potřebuje údaj o spánku. Zápis „spánek: 7“ může znamenat sedm hodin, hodnocení kvality spánku nebo čas vstávání. My jím myslíme účastníkem odhadnutou dobu skutečného spánku během předchozí noci, bez doby bdění. *Přesná definice objasňuje význam záznamu, sama však nezaručuje jeho přesnost.* U stupnic souhlasu záleží také na znění tvrzení: hodnota 4 u „Jsem odpočatý“ vyjadřuje spíše odpočatost, u „Jsem unavený“ spíše únavu.
+
+- **Otázka k zamyšlení:** *Měří počet vybavených slov paměť?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Měří výkon v úloze bezprostředního vybavení krátkého seznamu slov. O paměti vypovídá jen zčásti a bez dalšího zdůvodnění jej nelze považovat za čisté měření paměťové schopnosti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Co ukazatel zachytí a co ne" data-start="1061.78"}
+
+## Snímek 19: Co ukazatel zachytí a co ne {#nadpis-snimek-19 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-19.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 19: Co ukazatel zachytí a co ne. Ukazatel nezachytí celý konstrukt a zachytí i něco navíc. Mimo záznam: rozpoznávání viděného, vzpomínky na události, učení nového textu. Navíc v čísle: znalost češtiny, únava, snaha. Sklon souhlasit bez ohledu na obsah zčásti vyrovnají tvrzení v obou směrech („Jsem odpočatý“ i „Jsem unavený“). Schéma podle Billieta (2016, s. 200); plochy nejsou změřené podíly."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 17:42]{.prez-cas-snimku}
+
+- Víme už, že konstrukt není totožný se svým ukazatelem. Schéma ukazuje, jak velkou část konstruktu zaznamenaná proměnná zachytí a co se do ní dostane navíc. *Velikost ploch neodpovídá žádným změřeným podílům;* jde o schéma inspirované obrázkem Billieta (2016, s. 200, obr. 14.1).
+
+- Každý krok operacionalizace rozsah zužuje. Paměť zahrnuje například zapamatování nového učiva, rozpoznávání již viděného nebo vzpomínky na osobní události. Z toho jsme vybrali bezprostřední vybavení krátkého seznamu slov a počet slov z jednoho konkrétního seznamu zachycuje ještě užší výsek.
+
+- Zaznamenaný výsledek zároveň obsahuje vlivy, které ke konstruktu nepatří. Ve schématu je znázorňuje oranžová část, která přesahuje mimo konstrukt. Počet vybavených českých slov ovlivňuje také **znalost češtiny**, únava v den měření nebo snaha účastníka. *Tyto vlivy se do čísla dostanou spolu s pamětí a z jeho hodnoty je samotné neoddělíme.*
+
+- Podobný problém známe ze stupnic souhlasu. Někteří lidé mají sklon souhlasit s tvrzeními do jisté míry bez ohledu na jejich obsah. Kdyby všechna tvrzení o odpočatosti byla formulována stejným směrem, například „Jsem odpočatý“ a „Mám dost energie“, tento sklon by zvýšil skóre odpočatosti. Zařadíme-li i tvrzení jako „Jsem unavený“ a souhlas s ním budeme počítat jako nižší odpočatost, sklon k souhlasu se v celkovém skóre zčásti vyrovná a snáze jej odhalíme.
+
+- Ukazatel tedy část konstruktu nezachytí a zároveň zachytí něco navíc; obojí omezuje, co z čísel smíme tvrdit o konstruktu. Zjistíme-li, že výsledky ovlivňuje něco, s čím jsme nepočítali, můžeme upravit měření, nebo zpřesnit samotné vymezení konstruktu.
+
+- **Otázka k zamyšlení:** *Co znamená oranžový přesah pro žáka, který se česky teprve učí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Jeho nižší počet vybavených slov může zčásti odrážet znalost jazyka, nikoli paměť. Nízký výsledek proto nemůžeme bez dalšího vykládat jako slabší paměť.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Úrovně měření" data-start="1148.17"}
+
+## Snímek 20: Úrovně měření {#nadpis-snimek-20 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-20.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 20: Úrovně měření."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 19:08]{.prez-cas-snimku}
+
+- Pátá část odpovídá na otázku, které vztahy mezi zaznamenanými hodnotami můžeme věcně interpretovat. Probereme čtyři úrovně měření, psychologické skóry a rozdíl mezi úrovní měření a tím, jakých hodnot může proměnná nabývat.
+
+:::::
+
+::::
+
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Nominální a ordinální měření" data-start="1160.03"}
+
+## Snímek 21: Nominální a ordinální měření {#nadpis-snimek-21 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-21.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 21: Nominální a ordinální měření. Úroveň | Příklad | Co hodnoty opravňují tvrdit Nominální | Ticho / zvuky (kódy 1 / 2) | Stejná nebo odlišná kategorie. Kódy nevyjadřují množství. Ordinální (pořadová) | Odpočatost: vůbec → trochu → dost → zcela | Vyšší hodnocení odpočatosti. Rovnost rozdílů zatím nevíme. Číselné kódy samy nedokládají velikost rozdílů v prožitku."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 19:20]{.prez-cas-snimku}
+
+- **Úroveň měření** (*level of measurement*) vyjadřuje, které vztahy mezi zaznamenanými hodnotami můžeme věcně interpretovat: odlišnost, pořadí, rozdíly a poměry. Nerozhoduje vzhled čísel. *Úroveň zdůvodňujeme tím, jak hodnoty reprezentují sledovanou vlastnost, a nesmí být pouhou volbou toho, co se hodí pro zamýšlený výpočet.*
+
+- Při **nominální úrovni** hodnoty pouze rozlišují kategorie. V experimentu jde o ticho a rušivé zvuky: můžeme určit, zda byli dva účastníci ve stejné, nebo odlišné podmínce. Označíme-li ticho jedničkou a zvuky dvojkou, dvojka neznamená dvojnásobnou intenzitu. Kódy bychom mohli zaměnit nebo použít písmena, pokud zachováme jejich jednoznačné vysvětlení.
+
+- Při **ordinální úrovni** hodnoty navíc vyjadřují pořadí. Jestliže účastníci chápou odpovědi „vůbec“, „trochu“, „dost“ a „zcela“ v zamýšleném pořadí, znamená vyšší odpověď vyšší hodnocení odpočatosti.
+
+- Z pořadí ale samo neplyne, že rozdíl mezi „vůbec“ a „trochu“ je stejně velký jako mezi „dost“ a „zcela“. *Když možnosti očíslujeme od jedné do čtyř, čísla jsou od sebe stejně vzdálená, rozdíly v prožitku však takto vzdálené být nemusí.*
+
+- **Otázka k zamyšlení:** *Znamená odpověď „zcela“ s kódem 4 dvakrát vyšší odpočatost než odpověď „trochu“ s kódem 2?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Neznamená. Ordinální odpovědi vyjadřují jen pořadí; poměr kódů ani velikost jejich rozdílů nemá doložený význam.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Intervalové a poměrové měření" data-start="1217.98"}
+
+## Snímek 22: Intervalové a poměrové měření {#nadpis-snimek-22 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-22.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 22: Intervalové a poměrové měření. Úroveň | Příklad | Rozdíly a poměry Intervalová | Teplota ve °C | 10 → 15 a 20 → 25: stejný rozdíl. 20 °C neznamená dvakrát tolik teploty jako 10 °C. Poměrová | Doba spánku v hodinách | 8 hodin je dvojnásobná doba oproti 4. 0 hodin znamená žádný spánek v daném období. 10 vybavených slov je dvakrát více než 5 slov. Dvojnásobnou paměťovou schopnost tím nedokládáme."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 20:18]{.prez-cas-snimku}
+
+- **Intervalová úroveň** navíc umožňuje interpretovat rovnost rozdílů: stejný číselný rozdíl představuje stejný rozdíl měřené veličiny. Nulový bod však není určen nepřítomností této veličiny. U teploty ve stupních Celsia je zvýšení z deseti na patnáct stupňů stejně velký rozdíl jako z dvaceti na dvacet pět, ale nula je zvolený referenční bod. Výrok, že dvacet stupňů je dvakrát vyšší teplota než deset, proto nemá věcný smysl; po převodu na jinou stupnici se poměr změní.
+
+- **Poměrová úroveň** přidává věcně určený nulový bod, takže mají význam i poměry. Osm hodin spánku je dvojnásobná doba oproti čtyřem a po převodu na minuty poměr zůstane stejný. Nula hodin znamená žádný spánek ve vymezeném období.
+
+- Podobně deset správně vybavených slov je dvojnásobný počet oproti pěti. *Z toho však neplyne dvojnásobná paměťová schopnost: poměrová interpretace počtu se automaticky nepřenáší na konstrukt, který úlohou chceme měřit.*
+
+- U psychologického dotazníku nesmíme intervalovou interpretaci odvodit jen z toho, že má body se shodnými rozestupy. Rozdíl mezi 10 a 15 body v dotazníku únavy by musel představovat stejně velký rozdíl v únavě jako rozdíl mezi 20 a 25 body. Zjištění, že lidé s vyšším skóre bývají unavenější, podporuje jen pořadí.
+
+- **Otázka k zamyšlení:** *Proč lze osm hodin spánku označit za dvojnásobek čtyř hodin, zatímco 20 °C nelze vykládat jako dvojnásobnou teplotu oproti 10 °C?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Doba spánku má věcnou nulu, která znamená žádný spánek. Nula na Celsiově stupnici je zvolená, a poměr teplot se proto mění se zvolenou stupnicí.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Co se zachová při změně zápisu" data-start="1267.57"}
+
+## Snímek 23: Co se zachová při změně zápisu {#nadpis-snimek-23 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-23.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 23: Co se zachová při změně zápisu. Jak lze změnit čísla, aniž by se změnila zachycená informace?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 21:08]{.prez-cas-snimku}
+
+- Čtyři úrovně měření můžeme shrnout jedinou otázkou: **jak můžeme změnit číselný zápis, aniž bychom změnili věcnou informaci, kterou má zachycovat?** Na tomto rozlišení stojí klasické vymezení úrovní měření (Stevens, 1946, s. 677–679). Ve schématu sledujte v každém řádku vztah, který zůstává zachován.
+
+- U nominálních kategorií lze kódy libovolně vyměnit, pokud nadále rozlišujeme stejné kategorie: kódy 1 a 2 pro ticho a zvuky můžeme nahradit kódy 7 a 9. U ordinálních odpovědí musíme navíc zachovat pořadí. Odpovědi „vůbec“ až „zcela“ můžeme označit čísly 1, 2, 3, 4, ale stejně dobře 1, 2, 5, 10. *Pořadí zůstane stejné, číselné rozestupy se změní, a samotné pořadí proto neopravňuje k interpretaci velikosti rozdílů.*
+
+- U intervalového měření můžeme změnit jednotku i nulový bod, jako při převodu stupňů Celsia na stupně Fahrenheita. Oba rozdíly pěti stupňů Celsia odpovídají devíti stupňům Fahrenheita, takže stejné rozdíly zůstávají stejné. Poměr hodnot se ale mění: dvacet ku deseti je dva, šedesát osm ku padesáti jen 1,36.
+
+- U poměrového měření smíme změnit jen jednotku, například převést hodiny na minuty; věcný nulový bod zůstává. Poměr osmi a čtyř hodin je stejný jako poměr 480 a 240 minut.
+
+- Tatáž vlastnost může být zaznamenána na různé úrovni podle toho, jak se ptáme. Věk zjištěný jako přesná doba od narození je poměrový, věková pásma jsou ordinální, odpověď ano/ne na otázku, zda je člověku 20 až 30 let, je nominální a kalendářní rok narození je intervalový údaj. *Rozlišení úrovní slouží ke kontrole smyslu tvrzení, ne jako automatický návod na volbu metody.*
+
+- **Otázka k zamyšlení:** *Proč u ordinálních odpovědí nemá smysl porovnávat velikost rozdílů jejich kódů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Kódování 1, 2, 5, 10 je stejně oprávněné jako 1, 2, 3, 4, protože zachovává pořadí. Rozdíly kódů by však vycházely jinak, a nevypovídají proto o velikosti rozdílů v prožitku.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Psychologické skóry a význam rozdílů" data-start="1352.8"}
+
+## Snímek 24: Psychologické skóry a význam rozdílů {#nadpis-snimek-24 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-24.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 24: Psychologické skóry a význam rozdílů. Stejný rozdíl v bodech nemusí znamenat stejný rozdíl v psychologické vlastnosti. Počet položek ani jemnost stupnice samy rovnost rozdílů nedokládají. Kvaziintervalové měření: pro určitý účel zacházíme s rozdíly jako s přibližně srovnatelnými. Jde o zdůvodňovaný předpoklad s omezeními."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 22:33]{.prez-cas-snimku}
+
+- **Testový skór** (*test score*) je číselný výsledek získaný podle pravidel testu, například součtem bodů. Pravidla bodování však samy nedokládají, že body zachycují stejně velké kroky v psychologické vlastnosti.
+
+- Rozdíl mezi IQ 100 a 105 je číselně stejný jako mezi 105 a 110. Z toho samotného neplyne, že jde o stejně velké rozdíly v inteligenci. Nestačí ani prohlásit, že případná nerovnost je určitě zanedbatelná; *potřebujeme oporu pro konkrétní test a účel použití.* Jednou cestou je ověřovat model měření, který popisuje, jak má úroveň vlastnosti souviset s odpověďmi.
+
+- O **kvaziintervalovém měření** (*quasi-interval measurement*) mluvíme tehdy, když pro určitý účel zacházíme s rozdíly ve skórech jako s přibližně srovnatelnými. Jde o zdůvodňované přiblížení s omezeními, nikoli o pátou základní úroveň měření ani o obecné vyřešení sporu.
+
+- Někdy se argumentuje velkým počtem položek či odpovědních kategorií nebo tvarem rozdělení skórů. Více položek umožňuje jemnější rozlišení výsledků a tvar rozdělení popisuje jejich zastoupení; ani jedno ale nevypovídá o tom, zda stejný krok ve skóru znamená stejnou změnu rysu. *Jemnost stupnice, význam rozdílů a vhodnost analytického postupu jsou tři různé otázky.* Zacházení s ordinálními výsledky jako s intervalovými může v některých případech změnit i směr zjištěného rozdílu.
+
+- **Otázka k zamyšlení:** *Test má šedesát položek a velmi jemně rozlišené výsledky. Jsou jeho skóry intervalové?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Ne automaticky. Počet položek určuje jemnost rozlišení, ale nedokládá, že stejné rozdíly ve skóru představují stejné rozdíly v rysu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Diskrétnost, spojitost a přesnost" data-start="1420.14"}
+
+## Snímek 25: Diskrétnost, spojitost a přesnost {#nadpis-snimek-25 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-25.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 25: Diskrétnost, spojitost a přesnost. Zápis „7 hodin“ může být jen zaokrouhlením spojité doby. Úroveň měření a možné hodnoty posuzujeme odděleně: počet slov je diskrétní i poměrový. Jakých hodnot může proměnná nabývat? Diskrétní: počet slov 0 až 12; mezi 5 a 6 slovy nic není. Spojitý podklad: doba spánku; záznam má jen určitou přesnost."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 23:40]{.prez-cas-snimku}
+
+- Úrovně měření se týkaly toho, co vztahy mezi hodnotami vypovídají o sledované vlastnosti. **Diskrétnost a spojitost** odpovídají na jinou otázku: jakých hodnot může proměnná nabývat.
+
+- **Diskrétní proměnná** (*discrete variable*) nabývá oddělených hodnot. Počet správně vybavených slov je celé číslo od nuly do dvanácti a mezi pěti a šesti slovy není přípustná hodnota pět a půl. **Spojitá proměnná** (*continuous variable*) může v příslušném intervalu teoreticky nabývat kterékoli hodnoty; takto chápeme dobu trvání.
+
+- Měření nebo odhad zaznamená spojitou veličinu jen s určitou **přesností záznamu**. Ve schématu vpravo se doba 6,8 i 7,2 hodiny při zaokrouhlení na celé hodiny zapíše jako sedm hodin, takže *shodný zápis nemusí znamenat shodnou dobu*. Rozhodující není desetinná čárka: bodování 0, 0,5 a 1 bod je diskrétní, přestože používá desetinnou hodnotu, a reakční doba zapsaná v celých milisekundách má spojitý podklad.
+
+- Obě hlediska se kombinují. Počet slov je diskrétní a zároveň poměrový: deset slov je dvakrát více než pět. Doba spánku má spojitý podklad a poměrovou interpretaci také. *Poměrová úroveň tedy nevyžaduje spojitost.*
+
+- Jemnost odpovědi je také jiná otázka než význam rozdílů. Na **vizuální analogové škále** (*visual analogue scale*) účastník označí míru únavy na nečleněné úsečce. Odpověď rozlišuje jemněji než čtyři slovní možnosti, ale máme-li zdůvodněno jen pořadí únavy, zůstává interpretace ordinální.
+
+- **Otázka k zamyšlení:** *Jestliže stopky zapisují reakční dobu jen v celých milisekundách, znamená to, že skutečná reakční doba nemůže ležet mezi dvěma zaznamenatelnými hodnotami?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Neznamená. Trvání je spojité; omezená je jen přesnost záznamu, která mezilehlé hodnoty nerozliší.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Chyba, nejistota a kvalita měření" data-start="1508.55"}
+
+## Snímek 26: Chyba, nejistota a kvalita měření {#nadpis-snimek-26 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-26.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 26: Chyba, nejistota a kvalita měření."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 25:09]{.prez-cas-snimku}
+
+- Šestá část odpovídá na otázku, čím mohou být způsobeny rozdíly v údajích, jak rozlišit různé druhy chyb a zdroje nejistoty a podle čeho posuzujeme kvalitu měření.
+
+:::::
+
+::::
+
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Rozdíly, chyby a nejistota" data-start="1519.74"}
+
+## Snímek 27: Rozdíly, chyby a nejistota {#nadpis-snimek-27 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-27.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 27: Rozdíly, chyby a nejistota. Situace | Co potřebujeme rozlišit Dva lidé vybaví různý počet slov. | Může jít o skutečný rozdíl výkonu. Do spánku je zahrnuto bdění v posteli. | Chyba měření; soustavný posun = systematické zkreslení. 8 hodin přepsáno jako 80. | Chyba záznamu; oprava podle podkladu. Jiný pravděpodobnostní výběr dá jiný výsledek. | Výběrová variabilita. Nábor soustavně vynechává pracující studenty. | Riziko výběrového zkreslení. Nejistota není synonymem chyby a výzkum ji nemusí zcela odstranit."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 25:20]{.prez-cas-snimku}
+
+- Když si dva studenti ve stejné úloze vybaví různý počet slov, nemusí jít o chybu. Mohou skutečně podat odlišný výkon a také jeden člověk se může měnit v čase. *Abychom mohli mluvit o chybě, musíme určit, vůči čemu výsledek posuzujeme.* Tabulka rozlišuje situace, které vyžadují různá opatření.
+
+- **Chyba měření** (*measurement error*) je odchylka získaného údaje od toho, co má postup podle svého vymezení zachycovat, například když účastník do doby spánku započítá i bdění v posteli. Opakuje-li se stejným směrem, vzniká **systematické zkreslení** (*bias*), které soustavně posouvá výsledky; neodstraníme je opakováním měření ani přibíráním dalších účastníků. U psychologických vlastností bývá obtížné určit, jak by vypadalo zcela přesné měření, a nečekanou odpověď proto nemůžeme automaticky označit za chybnou.
+
+- **Chyba záznamu** je jiný problém. Čitelných osm hodin přepsaných jako osmdesát opravíme podle původního formuláře a opravu zaznamenáme. Tím však neopravíme nepřesnou vzpomínku účastníka ani nezískáme údaje od člověka, který nepřišel.
+
+- **Výběrová variabilita** (*sampling variability*) znamená, že různé pravděpodobnostní výběry z téže populace poskytují různé výsledky, i když měříme bezchybně. **Výběrové zkreslení** (*sampling bias*) naproti tomu vzniká, když způsob získávání lidí soustavně zvýhodňuje určité složení výběru. Vynechává-li dopolední nábor pracující studenty, přidávání dalších dopoledních účastníků problém neodstraní.
+
+- **Nejistota** (*uncertainty*) je širší pojem: označuje omezení toho, co na základě dostupných informací víme. Není synonymem chyby ani jediným číslem. *K posouzení výsledku proto potřebujeme znát měření, nábor, pravidla záznamu i důvody provedených oprav.*
+
+- **Otázka k zamyšlení:** *Pro které situace v tabulce by bylo oprávněné „opravit čísla, aby odpovídala očekávání“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Pro žádnou. Chybu záznamu opravujeme podle doloženého původního formuláře, ne podle očekávání. U ostatních situací nemáme podklad pro opravu konkrétní hodnoty; pomůže lepší měření, nábor nebo vyhodnocení, které nejistotu zohlední.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Výběrová variabilita a zkreslení neúčastí" data-start="1602.52"}
+
+## Snímek 28: Výběrová variabilita a zkreslení neúčastí {#nadpis-snimek-28 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-28.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 28: Výběrová variabilita a zkreslení neúčastí. Náhodné kolísání, nebo soustavný posun? Nahoře: tři výběry týmž postupem, 2, 3 a 4 podporovatelé ze 6: výběrová variabilita. Dole: řádné losování, ale podporovatelé častěji odmítají: zkreslení v důsledku neúčasti. Větší výběr zmenší kolísání, posun neúčastí neodstraní. Schéma, nikoli výsledky průzkumu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 26:43]{.prez-cas-snimku}
+
+- Tento slide odlišuje náhodné kolísání od mechanismu, který může závěr soustavně posunout. Kolečka představují podporovatele určité politické strany, trojúhelníky ostatní lidi. *Jde o schéma, nikoli o výsledky skutečného průzkumu.*
+
+- V horní části vybíráme z téže populace třikrát stejným postupem a pokaždé získáme šest lidí. Výběry přesto obsahují dva, tři a čtyři podporovatele. To je **výběrová variabilita**: různé pravděpodobnostní výběry dávají různé výsledky, i když postup i měření jsou v pořádku. Větší pravděpodobnostní výběr toto kolísání zpravidla zmenší.
+
+- Dolní část ukazuje jiný problém. Pozvané osoby řádně vylosujeme ze seznamu populace, ale podporovatelé strany odmítají rozhovor častěji než ostatní. Spočítáme-li podíl podporovatelů jen mezi odpovídajícími, bude mít postup sklon podporu podhodnocovat. Jde o **zkreslení v důsledku neúčasti** (*nonresponse bias*).
+
+- *Původní losování neochrání závěr před tím, že ochota odpovědět souvisí právě se zjišťovanou vlastností.* Jak velké zkreslení vznikne, závisí na tom, jak se neodpovídající liší od odpovídajících. Přesnější měření ani další stejně získaní respondenti tuto potíž nenapraví. Obě situace mohou působit současně: výsledek může kolísat náhodou a zároveň být posunutý.
+
+- **Otázka k zamyšlení:** *Poradna rozešle dotazník spokojenosti klientům vylosovaným ze seznamu. Klienti, kteří spolupráci předčasně ukončili, bývají méně spokojení a odpovídají méně často. Jakým směrem se posune odhad podílu spokojených?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nahoru. Méně spokojení klienti jsou mezi vrácenými dotazníky zastoupeni slaběji než mezi oslovenými, takže podíl spokojených vyjde příliš vysoký.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Reliabilita a validita měření" data-start="1670.72"}
+
+## Snímek 29: Reliabilita a validita měření {#nadpis-snimek-29 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-29.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 29: Reliabilita a validita měření. Validita měření (validity) Měří postup to, co má, pro daný účel? Reliabilita (reliability) Jak přesně? Opakovaná měření nezměněné vlastnosti dávají podobné výsledky. Terč = jeden člověk měřený mnohokrát; oranžový střed = hodnota, kterou má postup zachytit. Stálý výsledek nemusí být správný (vlevo dole). Validita měření ≠ interní a externí validita (ty se týkají závěrů studie)."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 27:51]{.prez-cas-snimku}
+
+- Víme už, že měření může obsahovat nahodilé nepřesnosti i soustavný posun a že ukazatel nezachytí celý konstrukt. Kvalitu měření posuzujeme podle dvou základních hledisek. **Validita měření** (*validity*) vyjadřuje, zda a nakolik postup měří to, co měřit má. **Reliabilita** (*reliability*) vyjadřuje, jak přesně to měří.
+
+- Přesností zde rozumíme malé nahodilé nepřesnosti: opakovaná měření téže nezměněné vlastnosti dávají podobné výsledky. Nejde o přesnost záznamu; dobu spánku můžeme zapisovat na minuty, a účastníci ji přesto mohou odhadovat velmi nepřesně. Validitu měření neposuzujeme obecně, ale pro určitou interpretaci a účel. Odlišujeme ji od interní a externí validity, které se týkají závěrů celé studie.
+
+- Každý terč představuje jednoho člověka, kterého bychom hypoteticky změřili mnohokrát, aniž by se měřená vlastnost změnila. Oranžový střed je hodnota, kterou má postup zachytit, modré body jsou jednotlivá měření. Těsně seskupené body v levém sloupci znamenají vysokou reliabilitu. Skupina bodů kolem středu v horní řadě znamená, že výsledky nejsou soustavně posunuté.
+
+- Vlevo nahoře jsou výsledky stálé a blízko středu. Vlevo dole jsou stálé, ale posunuté: tak může dopadnout účastník, kterému slabší znalost češtiny pokaždé ubere několik slov. *Stálost výsledku nedokazuje, že je správný.* Vpravo nahoře by průměr mnoha měření ležel u středu, my však obvykle máme jediný výsledek, který může ležet daleko. Vpravo dole výsledky kolísají a jsou i posunuté.
+
+- Metafora terče má mez: předpokládá, že víme, kde je střed a že na něj míříme. U psychologických konstruktů polohu středu přímo neznáme a můžeme se mýlit i v tom, na co vůbec míříme; na to odpovídá až schéma rozsahu konstruktu.
+
+- **Otázka k zamyšlení:** *Proč nepovažujeme za validní ani výsledky v pravém horním terči, když by jejich průměr ležel u středu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  U člověka máme obvykle jen jeden výsledek. Při velkém kolísání může náhodou ležet daleko od hodnoty, kterou má postup zachytit, a o měřené vlastnosti pak vypovídá málo.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Jak spolu souvisí reliabilita a validita" data-start="1770.32"}
+
+## Snímek 30: Jak spolu souvisí reliabilita a validita {#nadpis-snimek-30 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-30.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 30: Jak spolu souvisí reliabilita a validita. Reliabilita je podmínkou validity Výsledek, který při opakování hodně kolísá, nemůže dobře vypovídat o vlastnosti. Validita je podmínkou smysluplné reliability Reliabilita je přesnost měření něčeho. I nesmyslný test může dávat stálé výsledky. Nejdřív se ptáme, co měříme, a teprve potom, jak přesně. Častý omyl: „Test dává stálé výsledky, takže měří dobře.“ Správně: Stálost dokládá reliabilitu; co výsledky zachycují, musíme doložit zvlášť."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 29:30]{.prez-cas-snimku}
+
+- Reliabilita a validita spolu souvisejí ve dvou směrech. Prvním je, že **reliabilita je podmínkou validity**. Pokud výsledky téhož člověka při opakování hodně kolísají, jednotlivý výsledek nemůže dobře vypovídat o měřené vlastnosti, ať míříme kamkoli. *Vysoká reliabilita ale validitu nezaručuje:* levý dolní terč ukazoval stálý, a přesto posunutý výsledek.
+
+- Druhým směrem je, že **validita je podmínkou toho, aby odhad reliability dával smysl**. Reliabilita je přesnost měření *něčeho*. Když zjistíme, jak stálé jsou výsledky postupu, ještě nevíme, čeho stálost to je. Borsboom a Mellenbergh (2002, s. 507–508) to ukazují na záměrně nesmyslném testu: body za nesouvisející otázky sečteme a vynásobíme počtem písmen ve jménu účastníka. Výsledek bude při opakování nejspíš velmi stálý, přestože neměří žádnou smysluplnou vlastnost.
+
+- Pokud počet slov silně ovlivňuje znalost češtiny, popisuje vysoká stálost výsledků stálost směsi paměti a jazykové znalosti, nikoli přesnost měření paměti. *Pořadí otázek je proto zřejmé: nejdřív se ptáme, co měříme, a teprve potom, jak přesně to měříme.*
+
+- Častým omylem je úvaha, že postup, který při opakování dává podobné výsledky, měří dobře. Stálost vypovídá jen o reliabilitě. Správná interpretace zní: „Výsledky jsou při opakování stálé, reliabilita je tedy dobrá. Zda zachycují paměť, a ne například znalost češtiny, musíme doložit zvlášť.“
+
+- Reliabilitu lze posuzovat například opakováním měření v čase, shodou dvou posuzovatelů, srovnatelnými verzemi postupu nebo vnitřní konzistencí položek. Validitu nedokládá jedno číslo, ale souhrn argumentů, například o obsahu úloh nebo o vztahu k jinému zavedenému měření. Tyto postupy patří k nepovinnému rozšíření kapitoly.
+
+- **Otázka k zamyšlení:** *Nový dotazník dává při opakování téměř stejné skóre. Co ještě potřebujeme vědět, než jej použijeme ke zkoumání odpočatosti?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Potřebujeme oporu pro jeho validitu: zda skóre zachycuje odpočatost, a ne například sklon souhlasit s tvrzeními, a zda se hodí pro náš účel. Teprve pak má smysl číst jeho stálost jako přesnost měření odpočatosti.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Datová matice" data-start="1843.92"}
+
+## Snímek 31: Datová matice {#nadpis-snimek-31 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-31.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 31: Datová matice."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 30:44]{.prez-cas-snimku}
+
+- Sedmá část odpovídá na otázku, jak získané údaje uspořádat a popsat, abychom poznali, který údaj patří ke kterému člověku a co znamená.
+
+:::::
+
+::::
+
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Datová matice: modelová data" data-start="1854.36"}
+
+## Snímek 32: Datová matice: modelová data {#nadpis-snimek-32 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-32.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 32: Datová matice: modelová data. id | spanek_h | slova | cast_dne | odpocatost P01 | 6 | 5 | dopoledne | 2 P02 | 8 | 9 | odpoledne | 4 P03 | 7 | 8 | dopoledne | 3 P04 | 5 | 6 | odpoledne | 2 P05 | | 7 | dopoledne | 3 P06 | 7 | 0 | odpoledne | 1 Jeden řádek = jeden případ. Jeden sloupec = jedna proměnná. Přehled proměnných a jejich kódování (codebook): význam, jednotky, přípustné hodnoty, kódy a chybění."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 30:54]{.prez-cas-snimku}
+
+- Dosud jsme mluvili o tom, co chceme zkoumat, koho oslovíme a jak budeme vlastnosti měřit. Teď údaje uspořádáme. **Datová matice** (*data matrix*) má v základní podobě v jednom řádku jeden případ, v jednom sloupci jednu proměnnou a v jedné buňce její hodnotu pro daný případ. Záhlaví obsahuje názvy proměnných a není dalším případem.
+
+- První řádek říká, že P01 uvedl šest hodin spánku, vybavil pět slov, přišel dopoledne a odpočatost ohodnotil dvojkou. U P05 chybí odhad doby spánku. U P06 je naopak znám skutečný nulový výsledek: úlohu dokončil, ale nevybavil žádné slovo. *Chybějící údaj a nula nejsou zaměnitelné.* Z této malé modelové tabulky přitom nevyvozujeme vztah mezi spánkem a výkonem.
+
+- **Identifikátor** (*identifier*) je stálé označení účastníka, nikoli pořadí řádku: když tabulku seřadíme jinak, P01 zůstane P01. Přijde-li člověk dvakrát, rozliší jeho záznamy kombinace identifikátoru a čísla návštěvy. Dva lidé se dvěma návštěvami tak tvoří čtyři řádky a počet řádků není počtem lidí. Identifikátor odpovědi, který přiděluje online dotazník, navíc nemusí být identifikátorem člověka.
+
+- Názvy sloupců volíme krátké a srozumitelné, bez mezer a diakritiky, například spanek_h. **Kódování** (*coding*) je přiřazování hodnot odpovědím podle stanovených pravidel. Kategorii „dopoledne“ můžeme ponechat jako text, nebo jí přiřadit kód 1; číselný kód však nevyjadřuje množství.
+
+- Samotná matice nestačí. **Přehled proměnných a jejich kódování** (*codebook*) vysvětluje, co každý sloupec znamená a jak byly hodnoty získány: například že spanek_h je odhad skutečné doby spánku předchozí noci v hodinách s přípustným rozsahem 0 až 24 a že odpočatost má kódy 1 vůbec, 2 trochu, 3 dost a 4 zcela. *Přípustný rozsah pomáhá odhalit zjevné chyby, hodnota uvnitř rozsahu však ještě není důkazem bezchybnosti.*
+
+- **Otázka k zamyšlení:** *Co znamená hodnota 3 ve sloupci odpocatost?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Odpověď „dost“ na otázku „Jak odpočatě se právě cítíte?“ položenou před úlohou. Neznamená třetího účastníka ani obecnou míru únavy; význam určuje přehled proměnných.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Chybějící údaj, nula a číselný kód" data-start="1938.01"}
+
+## Snímek 33: Chybějící údaj, nula a číselný kód {#nadpis-snimek-33 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-33.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 33: Chybějící údaj, nula a číselný kód. Událost | Zápis výsledku v našem Excelu Účastník splnil úlohu, vybavil 0 slov. | 0: pozorovaný nulový výkon. Úloha neproběhla pro poruchu počítače. | Prázdná buňka + důvod chybění. Kategorie „odpoledne“ je označena 2. | 2 je kód kategorie, nikoli množství. Kód −99 musí být před analýzou rozpoznán jako chybění. Bez nastavení je to obyčejné číslo, které může vstoupit do výpočtu."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 32:18]{.prez-cas-snimku}
+
+- **Chybějící údaj** (*missing value*) znamená, že hodnotu nemáme k dispozici: účastník mohl otázku přeskočit, měření nemuselo proběhnout nebo se záznam ztratil. Skutečná nula naproti tomu může být platným výsledkem. Pokud člověk dokončil úlohu a nevybavil žádné slovo, zaznamenáme nulu. Pokud úloha neproběhla pro poruchu počítače, výsledek chybí; *zapsáním nuly bychom vytvořili výkon, který jsme nezměřili.*
+
+- Pro výpočty přímo v Excelu ponecháváme v učebnici chybějící číselné údaje v prázdných buňkách a důvod chybění můžeme uchovat v samostatném sloupci. Ani tato konvence sama nezajišťuje správný výsledek každého výpočtu: součet zcela prázdných buněk může vrátit nulu, přestože o výkonu nemáme žádný údaj.
+
+- Při přípravě dat pro statistický program lze použít zvláštní číselný kód, například −99. Musí ležet mimo přípustné hodnoty konkrétní proměnné a jeho význam musí být zdokumentován. *Samotná neobvyklost čísla nestačí; rozhoduje nepřípustnost podle vymezení proměnné.* Před analýzou musíme zajistit, aby program kód rozpoznal nebo převedl na chybějící údaj, jinak se započítá jako obyčejné číslo.
+
+- Číselný kód může označovat i kategorii, například dvojka odpoledne; ani tehdy nevyjadřuje množství. Před analýzou kontrolujeme identifikátory, jednotky, přípustné hodnoty a chybění. Do číselné buňky zapisujeme jen samotnou hodnotu a jednotku uvedeme v přehledu proměnných.
+
+- Neobvyklá hodnota je podnětem ke kontrole, nikoli automatickým důvodem k přepsání. Má-li P04 v matici 50 hodin spánku, ale formulář jednoznačně uvádí 5, opravíme překlep a zaznamenáme, co a podle čeho jsme opravili. *Opravy provádíme dohledatelně a původní data zachováme.*
+
+- **Otázka k zamyšlení:** *Proč nelze jako kód chybění u doby spánku použít hodnotu 20?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Dvacet hodin spánku je sice neobvyklé, ale podle vymezení proměnné přípustné, protože rozsah je 0 až 24 hodin. Kód by se dal zaměnit za skutečnou hodnotu.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Procvičování" .prez-bez-zvuku}
+
+## Snímek 34: Procvičování {#nadpis-snimek-34 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-34.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 34: Procvičování."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- Závěrečná část obsahuje sedm úloh, které nevyžadují výpočty. Ověřují rozlišení spojitých a diskrétních proměnných, cílů výzkumu, úrovní měření, výběru a přiřazení, interní a externí validity a reliability a validity měření. U otevřených úloh porovnávejte hlavně logiku zdůvodnění; dobrých formulací může být více. Možná řešení jsou v těchto poznámkách.
+
+:::::
+
+::::
+
+:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Úloha 1: Spojité a diskrétní proměnné" .prez-bez-zvuku}
+
+## Snímek 35: Úloha 1: Spojité a diskrétní proměnné {#nadpis-snimek-35 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-35.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 35: Úloha 1: Spojité a diskrétní proměnné. Uvažujte o proměnných, které můžeme sledovat v psychologickém výzkumu. Uveďte příklady spojitých proměnných. Uveďte příklady diskrétních proměnných. Howell (2013), s. 11, úlohy 1.7–1.8. Česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Možné řešení: Spojitý podklad mají například **reakční doba na podnět**, doba trvání spánku nebo doba řešení úlohy. V příslušném intervalu připouštíme i hodnoty mezi dvěma naměřenými hodnotami. Přístroj však výsledky zaznamenává s omezeným rozlišením a člověk může délku spánku odhadovat jen přibližně. Zápis v celých milisekundách nebo hodinách proto sám nedokládá diskrétnost sledovaného trvání.
+
+- Diskrétními proměnnými jsou například **počet správně vybavených slov**, **počet chyb v úloze** nebo **počet návštěv poradny za vymezené období**. Počty nabývají oddělených celočíselných hodnot. Při zadání seznamu dvanácti slov můžeme správně vybavit nula až dvanáct různých slov, ale ne pět a půl slova. Diskrétní může být i proměnná s desetinnými hodnotami: při bodování pouze 0, 0,5 a 1 bod zůstávají možnosti oddělené.
+
+- Správné jsou i jiné věcně zdůvodněné příklady. Podstatné je vymezit proměnnou a její přípustné hodnoty. Nezaměňujeme diskrétnost se zápisem bez desetinné čárky ani spojitost s velkým počtem desetinných míst. Rozdělení na spojité a diskrétní proměnné také neřeší samo o sobě úroveň měření. Počet chyb i doba řešení mohou mít poměrovou interpretaci, přestože první proměnná je diskrétní a druhá má spojitý podklad.
+
+- Zdroj zadání: Howell (2013), s. 11, úlohy 1.7–1.8. Česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Úloha 2: Průměr populace a srovnání populací" .prez-bez-zvuku}
+
+## Snímek 36: Úloha 2: Průměr populace a srovnání populací {#nadpis-snimek-36 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-36.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 36: Úloha 2: Průměr populace a srovnání populací. Navrhněte dva příklady psychologického výzkumu s odlišným cílem. V prvním nás zajímá odhad konkrétní hodnoty průměrného skóru v určité populaci. Ve druhém nás zajímá především, zda je průměr jedné populace vyšší než průměr druhé populace. Howell (2013), s. 11, úlohy 1.9–1.10. Česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- První možný příklad: **Poradenské centrum chce odhadnout průměrný počet správně vyřešených úloh v konkrétním testu studijních dovedností u všech prváků dané univerzity v daném akademickém roce.** Cílem je číselně popsat úroveň výsledků vymezené populace. Potřebujeme určit test, pravidla bodování, období a populaci, získat vhodný výběr a uvést nejistotu odhadu. Průměr skóru přitom není automaticky čistým měřením obecné studijní schopnosti.
+
+- Druhý možný příklad: **Zajímá nás, zda je průměrný počet správně vyřešených úloh ve stejném testu vyšší u všech studentů druhého ročníku než u všech prváků této univerzity.** Hlavní otázkou je porovnání obou populačních průměrů, nikoli izolovaná hodnota jednoho z nich. Obě skupiny musí absolvovat srovnatelný postup. Případný rozdíl nelze automaticky připsat jednomu roku studia, protože skupiny se mohou lišit také předchozí přípravou nebo tím, kdo ve studiu pokračoval.
+
+- Průměr zde stačí chápat jako součet výsledků dělený jejich počtem. Úloha nevyžaduje výpočet ani statistický test. Formulace, že nás konkrétní hodnota nezajímá, znamená rozdíl hlavního cíle výzkumu. V praxi bývá užitečné znát také velikost rozdílu, jeho nejistotu a praktický význam; nestačí pouze rozhodnout, který průměr je vyšší.
+
+- Zdroj zadání: Howell (2013), s. 11, úlohy 1.9–1.10. Česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Úloha 3: Úrovně měření v psychologii" .prez-bez-zvuku}
+
+## Snímek 37: Úloha 3: Úrovně měření v psychologii {#nadpis-snimek-37 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-37.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 37: Úloha 3: Úrovně měření v psychologii. Uveďte jeden psychologický příklad pro každou úroveň měření. Nominální měření Ordinální měření Intervalové měření Poměrové měření Howell (2013), s. 12, úloha 1.14. Adaptace pro psychologické příklady."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- **Nominální příklad:** Zařazení účastníka do podmínky ticho nebo rušivé zvuky. Hodnoty rozlišují kategorie, nemají přirozené pořadí a číselné kódy 1 a 2 nevyjadřují množství.
+
+- **Ordinální příklad:** Odpověď na otázku o aktuální odpočatosti vůbec, trochu, dost nebo zcela. Při zamýšleném porozumění odpovědím máme pořadí, ale samotné očíslování nezaručuje stejně velké rozdíly v prožitku.
+
+- **Intervalový příklad:** Zde je třeba zvláštní opatrnost. V psychologii se běžně uvádí IQ skór, s nímž se pro některé analýzy zachází jako s přibližně intervalovým. Jako odpověď obstojí jen s vysvětlením tohoto předpokladu: stejné bodové rozdíly samy nedokládají stejné rozdíly v inteligenci. Podle terminologie výkladu jde o kvaziintervalovou interpretaci. Nespornějším intervalovým údajem používaným v psychologickém výzkumu je kalendářní datum návštěvy poradny vyjádřené počtem dnů od zvoleného počátku. Rozdíly vyjadřují dobu mezi návštěvami, ale poměr těchto hodnot závisí na volbě počátku. Je to údaj z psychologického výzkumu, nikoli přímé měření psychologického rysu.
+
+- **Poměrový příklad:** Počet správně vybavených různých slov nebo reakční doba. Deset slov je dvojnásobný počet oproti pěti, nikoli důkaz dvojnásobné paměťové schopnosti. U doby dává nula význam žádného uplynulého času a poměry se při změně jednotky zachovávají. Hodnotíme vždy význam konkrétního údaje, nikoli jen jeho číselný zápis.
+
+- Zdroj zadání: Howell (2013), s. 12, úloha 1.14. Adaptace pro psychologické příklady.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Úloha 4: Souvislosti a rozdíly mezi skupinami" .prez-bez-zvuku}
+
+## Snímek 38: Úloha 4: Souvislosti a rozdíly mezi skupinami {#nadpis-snimek-38 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-38.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 38: Úloha 4: Souvislosti a rozdíly mezi skupinami. Navrhněte příklady psychologických studií pro oba cíle. Studie, v nichž nás zajímají především vztahy mezi proměnnými. Studie, v nichž nás zajímají především rozdíly mezi skupinami. Howell (2013), s. 12, úlohy 1.18–1.19. Česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Příklady zkoumání vztahů: Můžeme se ptát, zda u studentů souvisí **počet hodin spánku předchozí noci s počtem správně vybavených slov**, nebo zda se s **vyšším hodnocením vnímaného stresu pojí delší doba usínání**. Vždy potřebujeme určit, kdo údaje poskytl, za jaké období a jak proměnné měříme. Jde o možné výzkumné otázky, nikoli o již zjištěné výsledky.
+
+- Příklady zkoumání rozdílů: **Můžeme porovnat výkon účastníků náhodně rozdělených do ticha a rušivých zvuků.** Jinou otázkou je rozdíl v hodnocení stresu mezi studenty, kteří vedle studia pracují, a těmi, kteří nepracují. Druhý příklad používá existující skupiny. Zjištěný rozdíl proto sám nedokládá účinek zaměstnání, protože skupiny se mohou lišit například finanční situací nebo rozsahem studijních povinností.
+
+- **Tyto cíle se nevylučují. Porovnání skupin je také zkoumáním vztahu mezi skupinovou příslušností a měřeným výsledkem.** Rozlišujeme zde hlavní formulaci výzkumné otázky. Zároveň nespojujeme vztahy automaticky s pozorováním a rozdíly automaticky s experimentem. Rozdíly mezi skupinami lze sledovat, i když výzkumník podmínky nemění, a záměrně měněná podmínka může mít více než dvě hodnoty.
+
+- Zdroj zadání: Howell (2013), s. 12, úlohy 1.18–1.19. Česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-39 .prez-snimek data-snimek="39" data-titulek="Úloha 5: Kapesné dívek a chlapců" .prez-bez-zvuku}
+
+## Snímek 39: Úloha 5: Kapesné dívek a chlapců {#nadpis-snimek-39 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-39.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 39: Úloha 5: Kapesné dívek a chlapců. Historický příklad z Chicago Tribune (21. 7. 1995): čtvrťačka Beth Peres se spolužáků ptala na kapesné, aby podpořila žádost o jeho zvýšení. Odpovědělo 11 dívek a 7 chlapců. Průměr za týden: dívky 2,63 USD, chlapci 3,18 USD (asi o 21 % více). Podle zprávy měli chlapci také méně domácích povinností. a) Která proměnná je zde vysvětlující a která výsledná a jak jsou měřeny? b) O jaký druh výběru jde? Howell (2013), s. 12, úloha 1.22(a–b). Historické údaje, česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Příklad vychází z historické novinové zprávy reprodukované v učebnici. Beth oslovila spolužáky při snaze podpořit zvýšení vlastního kapesného. Zpráva získala širší pozornost a vyvolala otázku, zda rozdíly v příjmech dospělých žen a mužů mohou mít předobraz již v dětství. To je podnět k dalšímu výzkumu, nikoli závěr doložený osmnácti odpověďmi.
+
+- K bodu a: Vysvětlující proměnnou je v zadání pohlaví zaznamenané kategoriemi dívka a chlapec; má nominální úroveň. Výslednou proměnnou je částka týdenního kapesného. Pohlaví není manipulováno ani náhodně přiděleno, proto je lze nazvat nezávislou proměnnou jen v širším smyslu, mimo experiment; přesnější je mluvit o skupinové vysvětlující proměnné a sledovaném výsledku. Kapesné se zaznamenává v USD za týden a pro peněžní částku ve stejném období má poměrovou interpretaci. Nevíme, jak přesně děti částku uváděly ani zda šlo o pravidelné kapesné nebo všechny příjmy. Domácí povinnosti jsou další sledovanou proměnnou, ale zadání nepopisuje jejich měření. Bez něj nelze určit, zda jde o počet úkolů, časovou zátěž nebo pořadové hodnocení.
+
+- K bodu b: Jde o příležitostný výběr spolužáků, jehož konečné složení může ovlivnit ochota odpovědět. Známe 11 dívek a 7 chlapců, ne počet všech oslovených ani důvody neúčasti. Nemáme pravděpodobnostní výběr ze všech dětí. Z uvedených zaokrouhlených průměrů vychází rozdíl 0,55 USD a relativní rozdíl přibližně 20,9 %, tedy uváděných 21 %.
+
+- Zdroj zadání: Howell (2013), s. 12, úloha 1.22(a–b). Historické údaje, česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-40 .prez-snimek data-snimek="40" data-titulek="Úloha 5: Výběr a náhodné přiřazení" .prez-bez-zvuku}
+
+## Snímek 40: Úloha 5: Výběr a náhodné přiřazení {#nadpis-snimek-40 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-40.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 40: Úloha 5: Výběr a náhodné přiřazení. Beth získala údaje od 18 spolužáků. Dívky uvedly průměrně 2,63 USD a chlapci 3,18 USD týdně. c) Jak mohlo složení výběru ovlivnit zjištěné výsledky? d) Jak by Beth mohla uskutečnit pravděpodobnostní výběr? Jak by v tomto výzkumu připadalo v úvahu náhodné přiřazení k podmínkám? Howell (2013), s. 12, úloha 1.22(c–d). Česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- K bodu c: Jedna třída nebo škola může sdružovat rodiny z podobného prostředí, s podobnými příjmy, zvyklostmi a představami o kapesném. **V malých skupinách může průměr ovlivnit i několik neobvykle vysokých částek.** **Odpovídající se mohou lišit od neodpovídajících.** Rozdíl proto může odrážet složení souboru, náhodné kolísání nebo jiné okolnosti vedle případného širšího rozdílu mezi dívkami a chlapci. K posouzení potřebujeme jednotlivé částky a další informace. Samotné rozdílné počty dívek a chlapců nejsou důkazem zkreslení.
+
+- K bodu d: Nejprve vymezíme cílovou populaci, například všechny žáky čtvrtých tříd škol v daném městě v daném roce. Z úplného dostupného seznamu lze náhodně vylosovat žáky k oslovení. Musíme zajistit potřebné souhlasy a zohlednit odmítnutí účasti. Pro větší území lze náhodně vybírat školy, třídy a následně děti, ale pravděpodobnosti vybrání musí odpovídat zvolenému postupu.
+
+- Náhodné přiřazení ke skupinám dívky a chlapci zde provést nelze. Náhodné vybírání dívek a chlapců není náhodným přiřazením pohlaví. Náhodně lze přidělit jinou manipulovatelnou podmínku, ovšem tím změníme výzkumnou otázku. **Například dospělí mohou náhodně dostat jinak shodný modelový popis dítěte označeného jako dívka nebo chlapec a navrhnout kapesné.** Takový experiment by zkoumal účinek **označení v hypotetické situaci**, nikoli přímo skutečné kapesné oslovených dětí. Původní pozorovací studii proto nelze jednoduše proměnit v experiment s náhodným přiřazením skupinové příslušnosti.
+
+- Zdroj zadání: Howell (2013), s. 12, úloha 1.22(c–d). Česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-41 .prez-snimek data-snimek="41" data-titulek="Úloha 5: Platnost a dosah závěrů" .prez-bez-zvuku}
+
+## Snímek 41: Úloha 5: Platnost a dosah závěrů {#nadpis-snimek-41 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-41.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 41: Úloha 5: Platnost a dosah závěrů. Zpráva o kapesném vyvolala otázku, zda rozdíly v příjmech žen a mužů začínají už v dětství. e) Pokud nelze náhodně přidělit skupinovou příslušnost, co to znamená pro platnost závěrů studie? f) Jaké další proměnné mohou ovlivnit zjištěný rozdíl v kapesném? g) Co v tomto příkladu patří k popisné a co k inferenční statistice? Howell (2013), s. 12, úloha 1.22(e–g). Česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- K bodu e: Nemožnost náhodně přidělit skupinovou příslušnost neznamená, že je celá studie bezcenná nebo že její popis musí být neplatný. Můžeme správně popsat odpovědi získaných dětí. **Omezená je opora pro příčinné tvrzení, že samotné pohlaví nebo odlišné zacházení kvůli pohlaví způsobilo rozdíl.** Pro zobecnění je zvlášť důležitý způsob náboru. Interní a externí validitu neposuzujeme jediným verdiktem a žádnou z nich nezaručuje samotný název studie.
+
+- K bodu f: Možnými vlivy jsou **příjem rodiny, věk dítěte, počet sourozenců, rodinná pravidla, rozsah a náročnost povinností, jiné odměny a to, co si dítě musí z kapesného hradit**. Uváděné částky může ovlivnit **paměť**, **zaokrouhlování** nebo **snaha působit určitým dojmem**. Vysoké kapesné při povinnosti platit si dopravu není nutně větším volně použitelným příjmem. Tyto proměnné nemusí působit a jejich seznam není důkazem konkrétního vysvětlení. Některé, například domácí povinnosti, mohou být také součástí širšího rozdílného zacházení. Jejich statistické zohlednění by pak měnilo otázku, na kterou odpovídáme.
+
+- K bodu g: **Popisnou část tvoří počty odpovídajících, jejich skupinové průměry, rozdíl 0,55 USD a přibližně 21% relativní rozdíl vůči průměru dívek.** Inferenční otázkou je, **zda obdobný rozdíl očekáváme u širší populace dětí a s jakou nejistotou**. Tvrzení o vzniku příjmových rozdílů v dospělosti jde ještě dále a vyžadovalo by další údaje i oporu pro příčinné a časové souvislosti. Dětské kapesné a příjem dospělého navíc nejsou totožné veličiny. Zadání neobsahuje jednotlivé částky, proto z něj nelze vypočítat variabilitu výsledků ani nejistotu rozdílu průměrů.
+
+- Zdroj zadání: Howell (2013), s. 12, úloha 1.22(e–g). Česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-42 .prez-snimek data-snimek="42" data-titulek="Úloha 6: Kouření a zdraví v různých zemích" .prez-bez-zvuku}
+
+## Snímek 42: Úloha 6: Kouření a zdraví v různých zemích {#nadpis-snimek-42 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-42.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 42: Úloha 6: Kouření a zdraví v různých zemích. Historický soubor zahrnoval 21 převážně západních, ekonomicky rozvinutých zemí. Podle zadání měly země s vyšší spotřebou cigaret také vyšší míru koronárních srdečních onemocnění. Za každou zemi: spotřeba cigaret na dospělého a míra koronárních srdečních onemocnění. a) Proč mohl být výběr omezen převážně na západní a rozvinuté země? b) Jak byste obě proměnné zařadili podle úrovně měření? Howell (2013), s. 12–13, úloha 1.23(a–b), s odkazem na Landwehr a Watkins (1987)."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Zadání reprodukuje historický soubor, který Howell uvádí s odkazem na Landwehr a Watkins (1987) a publikaci v Journal of Public Health. Tvrzení o pozorovaném vztahu přebíráme jako součást zadání. Nemáme zde původní datovou tabulku, přesné období ani úplnou definici zdravotního ukazatele. Nejde o aktuální srovnání zemí. Případem v této datové matici je země, nikoli jednotlivý člověk.
+
+- K bodu a: Možnými důvody omezení byly dostupnost údajů, **srovnatelnější statistická evidence spotřeby a nemocnosti** nebo **snaha omezit některé rozdíly životních podmínek**. Jsou to hypotézy o výběru, nikoli ověřené důvody autorů. **Omezení zároveň zužuje rozsah zobecnění a nemusí odstranit rozdíly v kvalitě dat.** Známe-li údaje pouze za tento okruh zemí, nemůžeme bez další opory tvrdit, že stejný vztah platí všude.
+
+- K bodu b: **Spotřeba cigaret na dospělého za stejné období má obvykle poměrovou interpretaci.** Nula znamená nulovou spotřebu a dvojnásobná hodnota dvojnásobnou spotřebu na dospělého. Tento průměr může zahrnovat i nekuřáky, nejde tedy automaticky o spotřebu jednoho kuřáka. Jestliže zdravotní ukazatel znamená počet nových případů na stanovený počet obyvatel za stejné období, má také **poměrovou interpretaci**. Zadání však **neupřesňuje, zda jde o nové případy, výskyt onemocnění v populaci nebo úmrtnost**. Správná odpověď proto musí podmínit zařazení přesnou definicí ukazatele a srovnatelnými jmenovateli. Kdyby byl ukazatel pouze pořadím zemí nebo nejasným indexem, závěr by byl jiný.
+
+- Zdroj zadání: Howell (2013), s. 12–13, úloha 1.23(a–b), s odkazem na Landwehr a Watkins (1987).
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-43 .prez-snimek data-snimek="43" data-titulek="Úloha 6: Co lze vyvodit z porovnání zemí" .prez-bez-zvuku}
+
+## Snímek 43: Úloha 6: Co lze vyvodit z porovnání zemí {#nadpis-snimek-43 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-43.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 43: Úloha 6: Co lze vyvodit z porovnání zemí. V historických údajích za 21 zemí souvisela vyšší spotřeba cigaret na dospělého s vyšší mírou koronárních srdečních onemocnění. c) Jak tato data přispívají k otázce zdravotních účinků kouření a co z nich samotných nemůžeme vyvodit? d) Jaké další proměnné bychom měli v takové studii vzít v úvahu? Howell (2013), s. 12–13, úloha 1.23(c–d). Česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- K bodu c: Porovnání zemí ukazuje **souvislost dvou souhrnných ukazatelů**. Je slučitelné s **hypotézou škodlivého účinku kouření a může motivovat podrobnější výzkum, ale samo neodděluje příčinné působení od jiných vysvětlení**. Nevíme například, zda lidé s onemocněním v jednotlivých zemích byli právě ti, kteří kouřili, ani jak dlouho kouřili před vznikem nemoci. Ze souvislosti souhrnných údajů proto nelze automaticky odvodit stejnou souvislost nebo velikost účinku u jednotlivců. Takový neoprávněný přenos se označuje jako ekologický klam. Pro tuto úlohu je podstatná jeho myšlenka, nikoli zapamatování názvu.
+
+- Data mají omezení také v časovém uspořádání: současná spotřeba nemusí dobře vyjadřovat předchozí dlouhodobou expozici. K otázce účinku by přispělo sledování individuálních kuřáckých historií a pozdějších zdravotních výsledků se zohledněním dalších vlivů. Rozbor tohoto jediného zadání není hodnocením veškerých důkazů o zdravotních účincích kouření.
+
+- K bodu d: Zvážit lze **věkovou strukturu, zastoupení žen a mužů, stravování, pohybovou aktivitu, socioekonomické podmínky, dostupnost zdravotní péče a rozdíly v diagnostice a evidenci**. Důležitá je také předchozí spotřeba, délka kouření a způsob výpočtu ukazatelů. Jde o možné relevantní proměnné, jejichž roli musíme věcně zdůvodnit. Pouhé zahrnutí co největšího počtu proměnných do výpočtu nezaručuje správný kauzální závěr. Některé mohou být následkem expozice a jejich nevhodné zohlednění by změnilo interpretaci.
+
+- Zdroj zadání: Howell (2013), s. 12–13, úloha 1.23(c–d). Česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-44 .prez-snimek data-snimek="44" data-titulek="Úloha 6: Návrh následné studie" .prez-bez-zvuku}
+
+## Snímek 44: Úloha 6: Návrh následné studie {#nadpis-snimek-44 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-44.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 44: Úloha 6: Návrh následné studie. Historické zadání uvádí rozšiřování tabákové reklamy v Asii a kouření u 7 % čínských žen oproti 61 % mužů. Tato procenta nejsou aktuálním odhadem. Jak by psycholog zdraví navrhl studii zdravotních důsledků možného rozšíření kouření mezi čínskými ženami? Howell (2013), s. 13, úloha 1.23(e). Historický scénář, česká adaptace."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Možným řešením je **dlouhodobá pozorovací studie**. Nejprve vymezíme populaci žen, místo a věkové skupiny. Získáme soubor s vhodným zastoupením cílové populace a při vstupu zaznamenáme kuřáckou historii i výchozí zdravotní stav. V dalších letech opakovaně sledujeme, kdo začne kouřit, kdo přestane, jaká je intenzita a délka kouření a jaké zdravotní výsledky později nastanou. Pro dlouhodobé výsledky potřebujeme odpovídající dobu sledování.
+
+- **Porovnávat lze zdravotní výsledky žen s různými průběhy kouření, přičemž je třeba posoudit věk, socioekonomické podmínky, další expozice a další příčiny, které mohou ovlivňovat kouření i zdraví.** Zohledníme změny chování v čase, například ukončení kouření kvůli zdravotním potížím. Důležité je také sledovat neúčast a ztráty během sledování, protože odcházející ženy se mohou systematicky lišit od těch, které zůstávají.
+
+- Účastnice bychom z výzkumných důvodů nepřidělovali k zahájení kouření. Náhodně lze zkoumat například nabídku preventivního programu nebo podpory odvykání, ale to odpovídá otázce účinku dané podpory, nikoli přímo náhodně přiděleného kouření. Samotné srovnání celkového zdraví žen a mužů rovněž neizoluje účinek kouření.
+
+- Uvedených 7 % a 61 % označuje podíl kouřících v historickém zadání, nikoli počet nových kuřáků za určité období. Podíl aktuálně kouřících odlišujeme od četnosti zahajování kouření a také od výskytu nových onemocnění. Zadání tím zpřesňujeme, aniž bychom jeho historické údaje vydávali za současnou situaci. Studie by musela mít informovaný souhlas, ochranu údajů a odpovídající etické posouzení.
+
+- Zdroj zadání: Howell (2013), s. 13, úloha 1.23(e). Historický scénář, česká adaptace.
+
+- Howell, D. C. (2013). Statistical methods for psychology (8. vyd.). Wadsworth, Cengage Learning.
+
+- Uvedená řešení jsou možné odpovědi se zdůvodněním; jiné věcně správné návrhy jsou přijatelné.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-45 .prez-snimek data-snimek="45" data-titulek="Úloha 7: Stálý výsledek, ale čeho?" .prez-bez-zvuku}
+
+## Snímek 45: Úloha 7: Stálý výsledek, ale čeho? {#nadpis-snimek-45 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_01/snimek-45.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 45: Úloha 7: Stálý výsledek, ale čeho? Test paměti ve škole: žák minutu čte 15 českých slov a pak zapíše, co si vybaví. Při opakování po týdnu se srovnatelným seznamem vycházejí velmi podobné výsledky. Žáci, kteří se česky teprve učí, mají v obou měřeních soustavně nižší výsledky. a) Učitel: „Test dává pořád stejné výsledky, takže měří paměť dobře.“ Posuďte jeho úvahu. b) Co vypovídá vysoká stálost výsledků o paměti žáků, kteří se česky teprve učí? c) Proč o paměti jednotlivého žáka dobře nevypovídá ani test, jehož výsledky silně kolísají, ale v průměru nejsou posunuté? Zkrácená verze úlohy 9 (situace A) z kapitoly 1 učebnice."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- K bodu a: Úvaha zaměňuje reliabilitu za validitu. Stálé výsledky ukazují, že test měří přesně, tedy s malými nahodilými nepřesnostmi. Neukazují, *co* měří. Situace odpovídá levému dolnímu terči: výsledky žáků, kteří se česky teprve učí, jsou stálé, ale soustavně posunuté. Správně: **„Výsledky jsou při opakování stálé. Zda zachycují paměť, a ne například znalost češtiny, je potřeba doložit zvlášť.“**
+
+- K bodu b: U těchto žáků zachycuje výsledek **směs paměti a znalosti češtiny**. Vysoká stálost proto popisuje stálost této směsi: žák má pokaždé nižší výsledek, protože se jeho znalost češtiny za týden nezmění. Odhad reliability vypovídá o stálosti výsledku testu, nikoli o tom, čeho je tento výsledek ukazatelem. Jako přesnost měření paměti jej můžeme číst teprve tehdy, když máme oporu, že test měří právě paměť. **Validita je tedy podmínkou toho, aby odhad reliability dával smysl.**
+
+- K bodu c: Průměr mnoha opakování by sice ležel blízko hodnoty, kterou má test zachytit, ale u žáka obvykle máme jen jeden výsledek. Ten může náhodou ležet daleko nad nebo pod touto hodnotou; odpovídá to pravému hornímu terči. **Nízká reliabilita omezuje validitu jednotlivých výsledků: reliabilita je podmínkou validity.**
+
+- Zdroj zadání: úloha 9 (situace A, body a–c) v kapitole 1 učebnice, zkráceno. Přijatelné jsou i jiné formulace, pokud oddělí stálost výsledku od toho, co výsledek zachycuje.
+:::
+
+:::::
+
+::::
+
+:::
+
+```{=html}
+<script src="../assets/prezentace/prehravac.js" defer></script>
+```

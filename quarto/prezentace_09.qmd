@@ -1,0 +1,1069 @@
+---
+code-copy: false
+toc: false
+format:
+  html:
+    grid:
+      body-width: 1200px
+---
+
+<!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 9; neupravujte ručně.
+     Zdroje: presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data.pptx (sha256 a0d4df6bc01c5bb38709dffa56968228ac7f14c729df52846c4510f3a4c923fd),
+     presentations/kapitola_09/kapitola_09_poznamky.docx (sha256 920951fad0bb655b8d6379a587549e37716e13c8094c7b89446cd8424cef73eb),
+     presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_manifest.json (sha256 d71a860ee3434138d0d343baf1a228fd2a9c8aed2e231221ed11d58826acbb54). -->
+
+# Kapitola 9: Podíly a kategoriální data {#sec-prezentace-09 .unnumbered}
+
+::: prez-uvod
+
+Tato stránka nabízí prezentaci ke [kapitole 9](kapitola_09.qmd) se zvukovým výkladem. Vlevo je snímek, vpravo podrobné poznámky k němu a nad nimi ovládání nahrávky. Během poslechu se snímek i poznámky přepínají samy. Když přejdete na jiný snímek tlačítkem nebo v osnově, nahrávka se posune na jeho výklad. Prezentace shrnuje hlavní myšlenky kapitoly; podrobnější výklad, odvození a cvičení s řešením najdete v kapitole samotné.
+
+Zvukový výklad provází snímky 1–30 a trvá 46 minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle. Závěrečné procvičování (snímky 31–38) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.
+
+**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
+
+**Ke stažení:** [nahrávka výkladu (MP3, 33 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_09_podily_a_kategorialni_data_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_cviceni.xlsx), [grafy k řešení úloh ze sešitu (PDF)](../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_cviceni_grafy.pdf), [sešit s daty a výpočty z výkladu (XLSX)](../presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_vyklad.xlsx).
+
+:::
+
+::: {#prehravac-09 .prehravac .viz data-audio="https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_09_podily_a_kategorialni_data_Adam_96k.mp3" data-delka="2756.99" data-klic="prezentace-09"}
+
+:::: {#snimek-01 .prez-snimek data-snimek="1" data-titulek="Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti" data-start="0"}
+
+## Snímek 1: Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti {#nadpis-snimek-01 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-01.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 1: Podíly a kategoriální data: odhad, testy chí-kvadrát a velikost souvislosti. Kapitola 9"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 0:00]{.prez-cas-snimku}
+
+- V minulé přednášce jsme porovnávali průměry. Mnoho psychologických údajů ale nemá podobu čísla na škále: zaznamenáváme, zda člověk zažívá zvýšený stres, kterou strategii zvládání stresu používá nebo zda vyhledal pomoc. Takové údaje shrnujeme **četnostmi a podíly**.
+
+- Logika zůstává stejná jako u průměrů: odhad s intervalem spolehlivosti, test hypotézy, velikost výsledku a závěr ve dvou krocích, tedy rozhodnutí testu a věcná interpretace. Mění se jen nástroje.
+
+- **Otázka k zamyšlení:** *Proč nestačí říct, že zvýšený stres uvádí 40 % žen a 30 % mužů?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Taková věta jen popisuje výběr. Neříká, jak přesně čísla odhadují podíly v populaci, ani zda rozdíl nemohl vzniknout náhodným kolísáním mezi výběry.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-02 .prez-snimek data-snimek="2" data-titulek="Obsah přednášky" data-start="72.01"}
+
+## Snímek 2: Obsah přednášky {#nadpis-snimek-02 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-02.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 2: Obsah přednášky. 1. Od tabulky k otázce o populaci 2. Odhad a porovnání podílů 3. Testy chí-kvadrát 4. Předpoklady a velikost souvislosti 5. Párová data, volba postupu a sdělení výsledků 6. Procvičování"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 1:12]{.prez-cas-snimku}
+
+- Přednáška má šest částí. První rozdělí otázky o kategoriálních datech do tří typů. Druhá ukáže, jak odhadnout podíl v populaci intervalem a jak porovnat podíly dvou nezávislých skupin.
+
+- Třetí část zavádí testy chí-kvadrát pro jednu proměnnou s více kategoriemi a pro kontingenční tabulku. Čtvrtá probírá jejich předpoklady, Fisherův exaktní test a míry velikosti souvislosti. Pátá se věnuje opakovanému měření týchž lidí, volbě postupu a podobě zprávy.
+
+- Na závěr procvičíme úvahy bez počítače a výpočty v doprovodném excelovém sešitu.
+
+:::::
+
+::::
+
+:::: {#snimek-03 .prez-snimek data-snimek="3" data-titulek="Od tabulky k otázce o populaci" data-start="123.57"}
+
+## Snímek 3: Od tabulky k otázce o populaci {#nadpis-snimek-03 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-03.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 3: Od tabulky k otázce o populaci."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 2:04]{.prez-cas-snimku}
+
+- První část odpovídá na otázku, o čem tabulka četností vypovídá. Dosud jsme tabulkou popisovali konkrétní lidi; nyní ji budeme chápat jako výběr z populace a rozlišíme tři typy otázek, které provázejí celou přednášku.
+
+:::::
+
+::::
+
+:::: {#snimek-04 .prez-snimek data-snimek="4" data-titulek="Kategoriální data shrnujeme četnostmi a podíly" data-start="136.47"}
+
+## Snímek 4: Kategoriální data shrnujeme četnostmi a podíly {#nadpis-snimek-04 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-04.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 4: Kategoriální data shrnujeme četnostmi a podíly. | Zvýšený stres | Nízký stres | Celkem Ženy | 40 | 60 | 100 Muži | 30 | 70 | 100 Celkem | 70 | 130 | 200 Kategoriální proměnná: hodnotou je zařazení do kategorie, ne číslo na škále Podíl: četnost kategorie dělená počtem všech případů; ženy p = 40 / 100 = 0,40 Průměr proměnné kódované 0/1 je podíl jedniček; průměr libovolných kódů význam nemá Podíl ve výběru p odhaduje podíl v populaci π"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 2:16]{.prez-cas-snimku}
+
+- U 200 studentů známe pohlaví a to, zda zažívají zvýšený stres. Obě proměnné jsou **kategoriální**: hodnotou je zařazení do kategorie, ne číslo na škále. Shrnujeme je četnostmi a **podíly**, u žen 40 / 100 = 0,40.
+
+- Průměr kódů kategorií význam nemá, protože by se změnil s přečíslováním kódů. Výjimkou je kódování 0 a 1: *průměr proměnné kódované 0/1 je podíl jedniček.* Tabulku nyní chápeme jako výběr: podíl ve výběru *p* odhaduje podíl v populaci π.
+
+- **Otázka k zamyšlení:** *Odpovědi „ano“ kódujeme 1 a „ne“ 0. U 50 lidí vyjde průměr 0,24. Co to znamená?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  „Ano“ odpovědělo 24 % lidí, tedy 0,24 × 50 = 12 osob.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-05 .prez-snimek data-snimek="5" data-titulek="Tři typy otázek o kategoriálních datech" data-start="234.71"}
+
+## Snímek 5: Tři typy otázek o kategoriálních datech {#nadpis-snimek-05 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-05.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 5: Tři typy otázek o kategoriálních datech. Uspořádání | Otázka | Postup Jedna proměnná | Jak velký je podíl v populaci? Odpovídá rozdělení četností očekávanému? | Wilsonův interval, test dobré shody Dvě proměnné u každého člověka | Liší se podíl mezi skupinami? Souvisejí spolu dvě proměnné? | rozdíl dvou podílů, test nezávislosti, míry souvislosti Tíž lidé dvakrát | Změnil se podíl mezi dvěma měřeními? | McNemarův test, znaménkový test Stejně jako u průměrů rozhoduje otázka a vznik dat"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 3:55]{.prez-cas-snimku}
+
+- Tabulka je mapou přednášky. U **jedné proměnné** se ptáme, jak velký je podíl v populaci a zda rozdělení četností odpovídá očekávanému. U **dvou proměnných měřených u každého člověka** se ptáme, zda se podíl liší mezi skupinami a zda proměnné souvisejí. Předpokládáme přitom nezávislost pozorování mezi lidmi. Když **tytéž lidi měříme dvakrát**, ptáme se, zda se podíl změnil.
+
+- *Stejně jako u průměrů o postupu nerozhoduje vzhled tabulky, ale otázka a to, jak data vznikla.*
+
+- **Otázka k zamyšlení:** *U 80 klientů zaznamenáme před terapií a po ní, zda mají potíže se spánkem. O který typ otázky jde?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  O třetí. Obě odpovědi jednoho klienta patří k sobě, takže podíly před a po nejsou dva nezávislé podíly.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-06 .prez-snimek data-snimek="6" data-titulek="Odhad a porovnání podílů" data-start="305.84"}
+
+## Snímek 6: Odhad a porovnání podílů {#nadpis-snimek-06 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-06.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 6: Odhad a porovnání podílů."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 5:06]{.prez-cas-snimku}
+
+- Druhá část odpovídá na otázku, jak daleko může ležet podíl v populaci od podílu ve výběru a jak porovnat podíly dvou nezávislých skupin. Postup známý z průměrů u podílů selhává, a nahradíme ho proto lepším.
+
+:::::
+
+::::
+
+:::: {#snimek-07 .prez-snimek data-snimek="7" data-titulek="Známý postup u podílů selhává" data-start="317.95"}
+
+## Snímek 7: Známý postup u podílů selhává {#nadpis-snimek-07 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-07.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 7: Známý postup u podílů selhává. Student: 10 správně z 20 otázek se čtyřmi možnostmi, p = 0,50. „Odhad ± kvantil × směrodatná chyba“: 𝑝 ± 1,96 𝑝 1 − 𝑝 𝑛 = 0,50 ± 1,96 × 0,112 = (0,28; 0,72) Waldův interval selhává u malých výběrů a krajních podílů: 0 z 15 → interval (0; 0)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 5:18]{.prez-cas-snimku}
+
+- Student odpověděl správně na 10 z 20 otázek se čtyřmi možnostmi, *p* = 0,50. Podle vzoru „odhad ± kvantil × směrodatná chyba“ se směrodatnou chybou spočítanou z *p* vychází **Waldův interval** (0,28; 0,72).
+
+- Waldův interval má dvě slabiny. Při 0 z 15 je odhad směrodatné chyby nulový a interval (0; 0) by tvrdil, že populační podíl je přesně nula. U krajních podílů je navíc výběrové rozdělení zešikmené a souměrný interval mu neodpovídá. *Waldův interval proto obsahuje populační podíl méně často, než slibuje,* a uvádíme ho jen jako mezikrok.
+
+- **Otázka k zamyšlení:** *U žádného z 15 lidí se neprojevil nežádoucí účinek. Je populační podíl nula?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Není. Výběr bez jediného výskytu by nebyl výjimečný ani při populačním podílu kolem 0,20.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-08 .prez-snimek data-snimek="8" data-titulek="Wilsonův interval" data-start="447.3"}
+
+## Snímek 8: Wilsonův interval {#nadpis-snimek-08 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-08.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 8: Wilsonův interval. Pro která π je náš výsledek nejvýše 1,96 směrodatné chyby daleko, když chybu počítáme z tohoto π, nikoli z pozorovaného podílu p? Střed se blíží k 0,5 nebo se jí rovná. Šířka je kladná, meze jsou v [0, 1]. 10 z 20: (0,30; 0,70) · 0 z 15: (0; 0,20) · 40 z 80: (0,39; 0,61) Ověření dolní meze: (0,50 − 0,299) / √(0,299 × 0,701 / 20) = 0,201 / 0,1024 ≈ 1,96"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 7:27]{.prez-cas-snimku}
+
+- **Wilsonův interval** se ptá opačně: pro které hodnoty π by byl náš výsledek vzdálen nejvýše 1,96 směrodatné chyby spočítané **z tohoto π**? Pro 10 z 20 vychází (0,30; 0,70), pro 0 z 15 (0; 0,20). Věcně: s daty je slučitelná úspěšnost studenta přibližně od 0,30 do 0,70.
+
+- Meze ověříme dosazením. Z dolní meze 0,299 je směrodatná chyba 0,1024 a výsledek 0,50 leží (0,50 − 0,299) / 0,1024 ≈ 1,96 chyby nad ní. Pro π = 0,40 uvnitř intervalu vychází vzdálenost 0,91, pro 0,25 vně intervalu 2,58.
+
+- Grafy ukazují skutečné pokrytí pro *n* = 10, 20, 50 a 100. Četnosti jsou diskrétní a Wilsonův interval využívá normální přiblížení. Jeho pokrytí proto kolísá kolem 95 %. Při výběrovém podílu 0,5 se střed intervalu neposouvá. Pokrytí Waldova intervalu u krajních podílů prudce klesá; při *n* = 20 a π = 0,05 na 64 %.
+
+- **Otázka k zamyšlení:** *Člověk spal 87 % doby strávené v posteli. Lze pro toto procento spočítat Wilsonův interval?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nelze. Jde o podíl času, ne o podíl nezávislých pokusů, a chybějí četnosti, ze kterých by podíl vznikl.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-09 .prez-snimek data-snimek="9" data-titulek="Interval a test jednoho podílu" data-start="616.55"}
+
+## Snímek 9: Interval a test jednoho podílu {#nadpis-snimek-09 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-09.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 9: Interval a test jednoho podílu. Skórový test: z-test, který počítá směrodatnou chybu z testované hodnoty π0 𝑧 = 𝑝 − π 0 π 0 1 − π 0 𝑛 = 0,50 −0,25 0,25×0,75 20 = 0,50 − 0,25 0,0968 ≈ 2,58 Oboustranná p-hodnota ≈ 0,0098 → zamítáme H0: π = 0,25; hodnota 0,25 leží mimo Wilsonův interval Binomický test z kapitoly 6: přesný a jednostranný, p = 0,014 Interval a test poskytují související informace; přesná shoda rozhodnutí závisí na použitých postupech"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 10:17]{.prez-cas-snimku}
+
+- Hodnoty přísně uvnitř 95% Wilsonova intervalu oboustranným skórovým testem na hladině 0,05 nezamítáme. Při rozhodování používáme nezaokrouhlené meze. Skórový test počítá směrodatnou chybu z testované hodnoty: pro π~0~ = 0,25 je 0,0968, *z* = 0,25 / 0,0968 ≈ 2,58 a *p* ≈ 0,0098.
+
+- **Rozhodnutí testu:** hypotézu, že student jen hádá, zamítáme; hodnota 0,25 leží mimo interval. Jednostranný binomický test ze šesté kapitoly vedl k *p* = 0,014. Nejde o rozpor, ale o jiný postup s jinou alternativní hypotézou.
+
+- **Otázka k zamyšlení:** *Zamítl by skórový test nulovou hypotézu π = 0,40?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nezamítl. Hodnota 0,40 leží uvnitř Wilsonova intervalu (0,30; 0,70).
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-10 .prez-snimek data-snimek="10" data-titulek="Rozdíl dvou podílů a jeho interval" data-start="716.84"}
+
+## Snímek 10: Rozdíl dvou podílů a jeho interval {#nadpis-snimek-10 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-10.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 10: Rozdíl dvou podílů a jeho interval. Ženy p1 = 0,40, muži p2 = 0,30: rozdíl 0,10, tedy 10 procentních bodů 𝑠 𝑝 1 − 𝑝 2 = 𝑝 1 1 − 𝑝 1 𝑛 1 + 𝑝 2 1 − 𝑝 2 𝑛 2 Nezávislé skupiny: sčítají se rozptyly, jako u rozdílu průměrů; zde vychází ≈ 0,067 Newcombův interval skládá vzdálenosti k mezím Wilsonových intervalů obou skupin 95% interval rozdílu: (−0,03; 0,23)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 11:57]{.prez-cas-snimku}
+
+- Zvýšený stres uvádí 40 % žen a 30 % mužů, *p*~1~ − *p*~2~ = 0,10, tedy 10 procentních bodů. U nezávislých skupin se rozptyly odhadů sčítají a směrodatná chyba rozdílu je přibližně 0,067.
+
+- **Newcombův interval** vychází z Wilsonových intervalů obou skupin. Úseky po stranách každého výběrového podílu mohou mít různou délku. Pro dolní mez rozdílu spojíme vzdálenost 0,091 podílu žen od jeho dolní meze a 0,096 podílu mužů od jeho horní meze: odmocnina ze součtu čtverců je 0,132. Horní mez stejně spojí 0,098 a 0,081 a vyjde 0,127.
+
+- Interval **(−0,03; 0,23)** připouští populační rozdíly od tří bodů ve prospěch mužů po 23 bodů ve prospěch žen.
+
+- **Otázka k zamyšlení:** *Proč vzdálenosti výběrových podílů k příslušným mezím prostě nesečteme?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Je nepravděpodobné, že se oba nezávislé odhady současně odchýlí nejvíce a opačným směrem. Sčítají se proto čtverce vzdáleností a výsledek je menší než prostý součet.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-11 .prez-snimek data-snimek="11" data-titulek="Test se společným podílem" data-start="868.73"}
+
+## Snímek 11: Test se společným podílem {#nadpis-snimek-11 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-11.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 11: Test se společným podílem. H0: π1 = π2. Pro ověření H0 proto odhadneme jediný společný podíl: p = (40 + 30) / (100 + 100) = 0,35 𝑧 = 𝑝 1 − 𝑝 2 𝑝 1 − 𝑝 1 𝑛 1 + 1 𝑛 2 = 0,10 0,0675 ≈ 1,48 Oboustranná p-hodnota ≈ 0,138 → H0 nezamítáme Data připouštějí nulový rozdíl i rozdíl kolem 20 bodů: nezamítnutí neznamená, že se podíly neliší Dvojnásobný výběr se stejnými podíly: p = 0,036; interval (0,007; 0,191)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 14:29]{.prez-cas-snimku}
+
+- Test počítá v modelu nulové hypotézy, a odhadne proto **společný podíl** z obou skupin: (40 + 30) / 200 = 0,35. Směrodatná chyba rozdílu je 0,0675, *z* ≈ 1,48 a *p* ≈ 0,138.
+
+- **Rozhodnutí testu:** nezamítáme. **Věcná interpretace:** ve výběru uvádí zvýšený stres o 10 procentních bodů více žen, data ale připouštějí nulový rozdíl i rozdíl kolem 20 bodů. Se stejnými podíly a dvojnásobnými skupinami by vyšlo *p* = 0,036 a interval (0,007; 0,191).
+
+- **Otázka k zamyšlení:** *Znamená p-hodnota 0,138, že ženy a muži zažívají zvýšený stres stejně často?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Neznamená. Interval od −3 do 23 procentních bodů je slučitelný i s věcně významným rozdílem.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-12 .prez-snimek data-snimek="12" data-titulek="Testy chí-kvadrát" data-start="977.45"}
+
+## Snímek 12: Testy chí-kvadrát {#nadpis-snimek-12 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-12.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 12: Testy chí-kvadrát."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:17]{.prez-cas-snimku}
+
+- Třetí část rozšiřuje úvahy o podílech na proměnné s více kategoriemi a na celé tabulky. Testy chí-kvadrát srovnávají pozorované četnosti s četnostmi, které bychom čekali při platnosti nulové hypotézy.
+
+:::::
+
+::::
+
+:::: {#snimek-13 .prez-snimek data-snimek="13" data-titulek="Pozorované a očekávané četnosti" data-start="993.85"}
+
+## Snímek 13: Pozorované a očekávané četnosti {#nadpis-snimek-13 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-13.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 13: Pozorované a očekávané četnosti. 80 lidí vybírá nejlepší ze čtyř stejných vzorků čaje. Záleží na pozici? H0: všechny čtyři pozice mají podíl 0,25 Očekávaná četnost ej = n × π0j = 80 × 0,25 = 20 Pozorované četnosti fj: 12, 16, 21, 31 Očekávané podíly musejí být známé předem, ne odhadnuté z jiného malého výběru"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 16:34]{.prez-cas-snimku}
+
+- Osmdesát lidí vybíralo nejlepší ze čtyř stejných vzorků čaje, každý jednou a sám; pozice vzorků byly náhodně střídány. Podle nulové hypotézy volí každou pozici s pravděpodobností 0,25, takže **očekávaná četnost** *e* je 80 × 0,25 = 20. **Pozorované četnosti** *f* jsou 12, 16, 21 a 31.
+
+- Očekávané podíly nemusejí být stejné, musí ale být známé předem. Převzít je z jiného malého výběru je chyba, protože jeho podíly samy kolísají.
+
+- **Otázka k zamyšlení:** *Výběr má 150 lidí a nulová hypotéza předpokládá podíly 50 %, 30 % a 20 %. Jaké jsou očekávané četnosti?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  75, 45 a 30; jejich součet je opět 150.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-14 .prez-snimek data-snimek="14" data-titulek="Statistika chí-kvadrát" data-start="1082.66"}
+
+## Snímek 14: Statistika chí-kvadrát {#nadpis-snimek-14 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-14.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 14: Statistika chí-kvadrát. 𝑒 𝑗 = 𝑛 × π 0𝑗 , χ 2 = 𝑗=1 𝑘 𝑓 𝑗 − 𝑒 𝑗 2 𝑒 𝑗 Pozice | fj | ej | fj − ej | (fj − ej)2 / ej 1. zleva | 12 | 20 | −8 | 3,20 2. zleva | 16 | 20 | −4 | 0,80 3. zleva | 21 | 20 | 1 | 0,05 4. zleva (vpravo) | 31 | 20 | 11 | 6,05 Celkem | 80 | 80 | 0 | 10,10 Dělení ej: odchylka o 5 znamená něco jiného při očekávaných 20 než při 2 000 χ2 = 10,10. Je to hodně?"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 18:03]{.prez-cas-snimku}
+
+- **Statistika chí-kvadrát** sčítá (*f* − *e*)² / *e*. Umocnění brání tomu, aby se kladné a záporné odchylky vyrušily; dělení očekávanou četností převádí odchylky na srovnatelnou velikost.
+
+- Příspěvky jsou 3,20; 0,80; 0,05 a 6,05, součet **10,10**. Nejvíce přispívají krajní pozice. Statistika je nulová jen při dokonalé shodě, samotná hodnota ale zatím nic neříká.
+
+- **Otázka k zamyšlení:** *Může statistika chí-kvadrát vyjít záporná?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nemůže. Sčítáme nezáporné příspěvky.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-15 .prez-snimek data-snimek="15" data-titulek="Kdy je hodnota chí-kvadrát neobvykle velká?" data-start="1155.77"}
+
+## Snímek 15: Kdy je hodnota chí-kvadrát neobvykle velká? {#nadpis-snimek-15 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-15.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 15: Kdy je hodnota chí-kvadrát neobvykle velká? Chí-kvadrát rozdělení: jediný parametr, stupně volnosti; test dobré shody v = k − 1 = 3 p-hodnota = P(χ2 ≥ 10,10) ≈ 0,018; kritická hodnota 7,81 → zamítáme H0 Lidé častěji volili vzorek vpravo (39 %) a méně často vlevo (15 %)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 19:16]{.prez-cas-snimku}
+
+- Simulace 10 000 výběrů při platnosti nulové hypotézy dává histogram zešikmený doprava, který sleduje **chí-kvadrát rozdělení**. Jeho parametrem je **počet stupňů volnosti**, u testu dobré shody *k* − 1 = 3.
+
+- *p*-hodnota je pravděpodobnost hodnoty alespoň 10,10, přibližně **0,018**; kritická hodnota je 7,81. **Rozhodnutí testu:** zamítáme. **Věcná interpretace:** vpravo volilo 39 % a vlevo 15 % lidí; protože se lišila jen pozice, nabízí se vysvětlit rozdíl umístěním.
+
+- Které kategorie se liší, test neříká. Ukážou to Wilsonovy intervaly: vpravo (0,29; 0,50), vlevo (0,09; 0,24).
+
+- **Otázka k zamyšlení:** *Kolik stupňů volnosti má test dobré shody pro šest kategorií?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Pět; šestá četnost je dána celkovým počtem.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-16 .prez-snimek data-snimek="16" data-titulek="Jeden podíl třemi způsoby: přesně a přibližně" data-start="1262.65"}
+
+## Snímek 16: Jeden podíl třemi způsoby: přesně a přibližně {#nadpis-snimek-16 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-16.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 16: Jeden podíl třemi způsoby: přesně a přibližně. 10 z 20, H0: π = 0,25, oboustranně. Přesně z binomického rozdělení: p = 0,017 Přibližně z normálního rozdělení (z = 2,58) i chí-kvadrát (χ2 = z2 = 6,667): p = 0,0098 Umocnění překlopí oba chvosty do pravého (1,962 = 3,84): test je přesto nesměrový Očekáváme jen 5 úspěchů, shoda je proto hrubá: u jednoho podílu přednost přesnému testu"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 21:03]{.prez-cas-snimku}
+
+- Tři postupy na jedněch datech: 10 z 20, π~0~ = 0,25, tentokrát oboustranně. *Všechny odpovídají na tutéž otázku, první přesně, zbylé dva přibližně.*
+
+- **Přesně:** binomické rozdělení není souměrné, sečteme proto pravděpodobnosti počtů stejně nebo méně pravděpodobných než pozorovaný. Počty 10 až 20 mají dohromady 0,0139, na druhé straně jen žádná správná odpověď, 0,0032; *p* ≈ **0,017**.
+
+- **Přibližně:** normální křivka se střední hodnotou 5 a směrodatnou odchylkou 1,94 dává *z* = 2,58 a plochu obou chvostů **0,0098**. Statistika chí-kvadrát (10 − 5)² / 5 + (10 − 15)² / 15 = 6,667 je *z*². Umocnění překlopí oba chvosty do pravého: test chí-kvadrát proto počítá s pravým chvostem, a přesto je nesměrový. Hodnota 1,96² = 3,84 je kritická hodnota pro jeden stupeň volnosti.
+
+- Aproximace je zde hrubá: binomické rozdělení je nespojité a zešikmené a očekáváme jen 5 úspěchů. U jednoho podílu dáváme přednost přesnému testu.
+
+- **Otázka k zamyšlení:** *Využije test chí-kvadrát předpověď, že student bude lepší než náhoda?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Nevyužije. Statistika je stejná při odchylce oběma směry; směr popíšeme podílem 0,50 proti 0,25.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-17 .prez-snimek data-snimek="17" data-titulek="Souvisejí spolu dvě kategoriální proměnné?" data-start="1404.52"}
+
+## Snímek 17: Souvisejí spolu dvě kategoriální proměnné? {#nadpis-snimek-17 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-17.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 17: Souvisejí spolu dvě kategoriální proměnné? Nezávislost (kapitola 5): podíl buňky = podíl řádku × podíl sloupce 𝑒 𝑗𝑙 = 𝑓 𝑗+ × 𝑓 +𝑙 𝑛 , 𝑒 11 = 100 × 70 200 = 35 Stres × pohlaví: očekávané četnosti 35 a 65 v obou řádcích; χ2 ≈ 2,198 = 1,48252; p = 0,138 Stupně volnosti v = (R − 1)(S − 1): tabulka 2 × 2 má 1, tabulka 3 × 3 má 4 Test nezávislosti (jeden výběr) a test homogenity (skupiny dané předem): stejný výpočet, jiná formulace | Zvýšený stres | Nízký stres | Celkem Ženy | 40 (0,20) | 60 (0,30) | 100 (0,50) Muži | 30 (0,15) | 70 (0,35) | 100 (0,50) Celkem | 70 (0,35) | 130 (0,65) | 200 (1,00)"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 23:25]{.prez-cas-snimku}
+
+- Při nezávislosti je **očekávaná četnost buňky součet řádku krát součet sloupce děleno celkovým počtem**, pro ženy se zvýšeným stresem 100 × 70 / 200 = 35. Buňka má četnost *f*~jl~, součet řádku *f*~j+~ a součet sloupce *f*~+l~.
+
+- Statistika vychází 2,198 = 1,4825² a *p* = 0,138 jako v testu dvou podílů. Stupně volnosti jsou (*R* − 1)(*S* − 1). Výpočet slouží jako **test nezávislosti** (jeden výběr, obě proměnné u každého) i jako **test homogenity** (předem dané skupiny). Yatesovu korekci nepoužíváme.
+
+- **Otázka k zamyšlení:** *Kolik stupňů volnosti má tabulka se třemi řádky a čtyřmi sloupci?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  (3 − 1) × (4 − 1) = 6.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-18 .prez-snimek data-snimek="18" data-titulek="Kde se tabulka od nezávislosti odchyluje?" data-start="1521.32"}
+
+## Snímek 18: Kde se tabulka od nezávislosti odchyluje? {#nadpis-snimek-18 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-18.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 18: Kde se tabulka od nezávislosti odchyluje? Věk × strategie zvládání stresu, 190 dospělých, tabulka 3 × 3 χ2 = 11,78; v = 4; p = 0,019 → zamítáme nezávislost Řádkové podíly: četnosti řádku dělené jeho součtem Mladí: řešení problému 0,45; senioři 0,18. Sociální opora: 0,22 a 0,45 Významný test říká jen, že nějaká souvislost existuje; vzorec ukazují podíly Věková skupina | Řešení problému | Vyhýbání | Sociální opora | Celkem mladí | 25 | 18 | 12 | 55 dospělí | 30 | 22 | 28 | 80 senioři | 10 | 20 | 25 | 55 celkem | 65 | 60 | 65 | 190"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 25:21]{.prez-cas-snimku}
+
+- Dospělí ze tří věkových skupin (*n* = 190) uvedli nejčastější strategii zvládání stresu. Statistika chí-kvadrát je 11,78 se čtyřmi stupni volnosti, *p* = 0,019: nezávislost zamítáme.
+
+- Kde se tabulka odchyluje, ukazují **řádkové podíly**. Řešení problému uvádí 45 % mladých, 38 % dospělých a 18 % seniorů, sociální oporu 22 %, 35 % a 45 %. Přerušované čáry ukazují podíly celého výběru, které bychom při nezávislosti očekávali v každém řádku. Jde o průřezové srovnání, ne o změnu u jednotlivých lidí.
+
+- **Otázka k zamyšlení:** *Proč nestačí porovnat četnosti 25, 30 a 10 u řešení problému?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Skupiny jsou různě velké. Třicet z 80 dospělých je méně než 25 z 55 mladých.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-19 .prez-snimek data-snimek="19" data-titulek="Standardizovaná rezidua popisují vzorec odchylek" data-start="1629.56"}
+
+## Snímek 19: Standardizovaná rezidua popisují vzorec odchylek {#nadpis-snimek-19 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-19.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 19: Standardizovaná rezidua popisují vzorec odchylek. 𝒇 𝒋𝒍 − 𝒆 𝒋𝒍 𝒆 𝒋𝒍 1 − 𝑓 𝑗+ 𝑛 1 − 𝑓 +𝑙 𝑛 Věková skupina | Řešení problému | Vyhýbání | Sociální opora Mladí | 2,09 | 0,22 | −2,30 Dospělí | 0,82 | −1,03 | 0,20 Senioři | −2,97 | 0,91 | 2,09 Kladné reziduum: v buňce je víc lidí, než bychom čekali při nezávislosti; záporné: méně Devět buněk není devět samostatných testů: bez korekce jen popis Pod odmocninou: očekávaná četnost × podíl případů v ostatních řádcích × podíl v ostatních sloupcích Senioři × řešení problému: f = 10, e = 55 × 65 / 190 = 18,816; mimo řádek 135/190 = 0,7105, mimo sloupec 125/190 = 0,6579 −8,816 / √(18,816 × 0,7105 × 0,6579) = −8,816 / 2,966 ≈ −2,97"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 27:10]{.prez-cas-snimku}
+
+- **Pearsonovo reziduum** dělí rozdíl *f* − *e* odmocninou z *e*. **Standardizované reziduum** dělí rozdíl přesnějším odhadem směrodatné odchylky a při nezávislosti má přibližně normované normální rozdělení.
+
+- Pod odmocninou je *e* krát **podíl případů v ostatních řádcích** krát podíl případů v ostatních sloupcích. Při daných součtech řádků a sloupců musejí změnu v jedné buňce vyrovnat změny v dalších buňkách. Oba podíly jsou menší než 1. Pokud se pozorovaná a očekávaná četnost liší, má standardizované reziduum větší absolutní hodnotu než Pearsonovo.
+
+- Senioři × řešení problému: *f* = 10, *e* = 18,816, rozdíl −8,816. Pearsonovo reziduum je −8,816 / 4,338 ≈ −2,03, standardizované −8,816 / √(18,816 × 135/190 × 125/190) = −8,816 / 2,966 ≈ **−2,97**. Rezidua popisují vzorec odchylek; o jednotlivých buňkách rozhodujeme jen s korekcí pro více testů, například Holmovou.
+
+- **Otázka k zamyšlení:** *Co znamená reziduum −2,97?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Senioři uvádějí řešení problému méně často, než by odpovídalo nezávislosti. Bez korekce je to popis nejvýraznější odchylky, ne samostatný průkazný výsledek.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-20 .prez-snimek data-snimek="20" data-titulek="Předpoklady a velikost souvislosti" data-start="1790.8"}
+
+## Snímek 20: Předpoklady a velikost souvislosti {#nadpis-snimek-20 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-20.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 20: Předpoklady a velikost souvislosti."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 29:51]{.prez-cas-snimku}
+
+- Čtvrtá část odpovídá na dvě otázky: kdy se na *p*-hodnotu testu chí-kvadrát lze spolehnout a jak vyjádřit, zda je statisticky významná souvislost také velká.
+
+:::::
+
+::::
+
+:::: {#snimek-21 .prez-snimek data-snimek="21" data-titulek="Na čem test chí-kvadrát stojí" data-start="1803.15"}
+
+## Snímek 21: Na čem test chí-kvadrát stojí {#nadpis-snimek-21 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-21.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 21: Na čem test chí-kvadrát stojí. Nezávislá pozorování: každý člověk je v tabulce právě jednou Absolutní četnosti včetně nevýskytů, ne procenta Dost velké očekávané četnosti: všechny alespoň 5 (konzervativní vodítko) Letní čas: pro 17 z 20 studentů z venkova a 11 z 20 z města Jen souhlasy (17 a 11 proti 14 a 14): χ2 = 1,29; p = 0,26 – chybně Tabulka 2 × 2 i s nesouhlasy (3 a 9): χ2 = 4,29; p = 0,038 Howell (2013), s. 154"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 30:03]{.prez-cas-snimku}
+
+- **Nezávislá pozorování:** každý člověk je v tabulce jednou. **Absolutní četnosti včetně nevýskytů:** v Howellově příkladu o letním čase vede chybný výpočet jen se souhlasy 17 a 11 k hodnotě 1,29 (*p* = 0,26), správná tabulka 2 × 2 k 4,29 (*p* = 0,038).
+
+- **Dost velké očekávané četnosti:** všechny alespoň 5. Je to konzervativní vodítko, ne přesná hranice. Při očekávaných četnostech mezi pěti a deseti je přibližná *p*-hodnota hrubá, jak ukázal student s 10 z 20 otázek: 0,0098 místo přesných 0,017. U jednoho podílu proto dáváme přednost přesnému binomickému testu.
+
+- **Otázka k zamyšlení:** *Třicet studentů hodnotí každý čtyři fotografie a do tabulky zapíšeme 120 hodnocení. Co je špatně?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Každý student je v tabulce čtyřikrát, pozorování tedy nejsou nezávislá.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-22 .prez-snimek data-snimek="22" data-titulek="Malé očekávané četnosti: Fisherův exaktní test" data-start="1918.73"}
+
+## Snímek 22: Malé očekávané četnosti: Fisherův exaktní test {#nadpis-snimek-22 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-22.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 22: Malé očekávané četnosti: Fisherův exaktní test. Pilot: zlepšení u 8 z 10 lidí s intervencí a u 3 z 10 kontrolních; očekávané četnosti 5,5 a 4,5 Chí-kvadrát: p = 0,025. Fisherův test sečte přesné pravděpodobnosti tabulek: p = 0,070 Totéž odhadne simulovaná p-hodnota: 6,8 % z 10 000 přeskupení"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 31:59]{.prez-cas-snimku}
+
+- Zlepšení nastalo u 8 z 10 lidí s intervencí a u 3 z 10 kontrolních. Dvě očekávané četnosti jsou 4,5, a na *p*-hodnotu testu chí-kvadrát 0,025 se proto nemůžeme spolehnout.
+
+- **Fisherův exaktní test** bere okrajové součty jako dané a počítá přesné pravděpodobnosti všech deseti možných tabulek. Pozorovaná tabulka má pravděpodobnost 0,032; tabulky stejně nebo méně pravděpodobné dávají dohromady *p* = **0,070**. **Rozhodnutí testu:** nezamítáme. **Věcná interpretace:** 80 % proti 30 % je velký rozdíl, dvacet lidí ale k průkaznému závěru nestačí.
+
+- **Simulovaná *p*-hodnota** opakovaně náhodně přerozděluje 11 výsledků se zlepšením a 9 bez zlepšení mezi skupiny; vyšla 6,8 %.
+
+- **Otázka k zamyšlení:** *Proč se oba testy rozešly?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Malá tabulka připouští jen několik hodnot statistiky a hladká křivka chí-kvadrát rozdělení jim neodpovídá.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-23 .prez-snimek data-snimek="23" data-titulek="Jak velká je souvislost? Rozdíl podílů" data-start="2055.89"}
+
+## Snímek 23: Jak velká je souvislost? Rozdíl podílů {#nadpis-snimek-23 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-23.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 23: Jak velká je souvislost? Rozdíl podílů. Text o vlastním vzhledu: 56 ze 140 žen po sexualizovaných fotografiích sportovkyň (40,0 %), 20 ze 117 po fotografiích sportovního výkonu (17,1 %); χ2 = 16,06; p &lt; 0,001 Rozdíl 22,9 procentního bodu, 95% interval (11,9; 33,0) Procentní body nejsou procenta: +23 bodů je také „+134 %“. Uvádějte oba podíly Field et al. (2025), s. 638; údaje Danielsové Typ fotografií | Téma přítomno | Téma nepřítomno | Celkem Sexuali-zované | 56 | 84 | 140 sportovní výkon | 20 | 97 | 117 celkem | 76 | 181 | 257"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 34:16]{.prez-cas-snimku}
+
+- Ve studii Danielsové, převzaté z učebnice Fielda a kolegů, psalo o vlastním vzhledu 56 ze 140 žen po sexualizovaných fotografiích sportovkyň (40,0 %) a 20 ze 117 žen po fotografiích sportovního výkonu (17,1 %). Statistika chí-kvadrát je 16,06, *p* \< 0,001.
+
+- **Rozdíl podílů** je 22,9 procentního bodu, 95% Newcombův interval 11,9 až 33,0. Ze 100 žen tedy přibližně 40 proti 17. Nárůst o 23 procentních bodů je zároveň nárůstem o 134 %, proto uvádíme oba podíly. Náhodné rozdělení do skupin zdroj neuvádí.
+
+- **Otázka k zamyšlení:** *Podíl vzrostl ze 2 % na 4 %. O kolik?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  O dva procentní body a zároveň o 100 %.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-24 .prez-snimek data-snimek="24" data-titulek="Poměr rizik a poměr šancí" data-start="2165.19"}
+
+## Snímek 24: Poměr rizik a poměr šancí {#nadpis-snimek-24 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-24.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 24: Poměr rizik a poměr šancí. | Sexualizované | Sportovní výkon | Poměr Riziko: podíl žen s tématem | 56 / 140 = 0,400 | 20 / 117 = 0,171 | poměr rizik 2,34 Šance: s tématem / bez tématu | 56 / 84 = 0,667 | 20 / 97 = 0,206 | poměr šancí 3,23 Ve jmenovateli je referenční skupina; při opačné volbě vyjde 1 / 2,34 = 0,43 Poměr šancí není poměr rizik Aspirin a infarkt: 1,71 % proti 0,94 %. Poměr rizik 1,82, ale rozdíl jen 0,77 bodu (17 proti 9 z 1 000) Aspirin: Howell (2013), s. 160–162"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 36:05]{.prez-cas-snimku}
+
+- **Riziko** je podíl lidí, u nichž jev nastal. **Poměr rizik** je 0,400 / 0,171 = 2,34; ve jmenovateli je **referenční skupina**, při opačné volbě vyjde 0,43. **Šance** dělí počet lidí s jevem počtem lidí bez něj: 0,667 a 0,206, **poměr šancí** je 3,23.
+
+- *Poměr šancí není poměr rizik;* při vzácném jevu v obou skupinách bývají podobné. V retrospektivní studii můžeme vybírat náhodně zvlášť lidi s jevem a bez něj. I tehdy můžeme odhadnout populační poměr šancí. V příkladu se šikanou a depresí vyšel ve výběru stejně jako v populaci (2,25), i když se poměr podílů změnil z 2,00 na 1,36. Přesná shoda je vlastností příkladu, výběrový odhad kolísá.
+
+- Aspirin: poměr rizik 1,82, ale rozdíl jen 0,77 procentního bodu, tedy 17 proti 9 infarktům z 1 000 mužů.
+
+- **Otázka k zamyšlení:** *Riziko je 0,50 a 0,25. Jaký je poměr rizik a poměr šancí?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Poměr rizik je 2,0. Šance jsou 1,0 a 0,333, poměr šancí 3,0.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-25 .prez-snimek data-snimek="25" data-titulek="Koeficient φ a Cramérovo V" data-start="2278.1"}
+
+## Snímek 25: Koeficient φ a Cramérovo V {#nadpis-snimek-25 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-25.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 25: Koeficient φ a Cramérovo V. φ = χ 2 𝑛 , 𝑉 = χ 2 𝑛 𝑞 − 1 Samotné χ2 roste s n; po vydělení největší možnou hodnotou leží koeficient mezi 0 a 1 Danielsová (2 × 2): φ = √(16,06 / 257) = 0,25. Zvládání (3 × 3, q = 3): V = √(11,78 / 380) = 0,18 q je menší z počtu řádků a sloupců; u tabulky 2 × 2 je V = φ Souhrn pro celou tabulku; vždy vedle podílů, ne místo nich"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 37:58]{.prez-cas-snimku}
+
+- Statistika chí-kvadrát roste s počtem pozorování. Po vydělení největší možnou hodnotou a odmocnění dostaneme míru mezi 0 a 1: **koeficient φ** pro tabulku 2 × 2, u Danielsové √(16,06 / 257) = 0,25, a **Cramérovo *V*** pro větší tabulky, u zvládání stresu √(11,78 / 380) = 0,18.
+
+- Obě míry závisejí i na okrajových součtech a neříkají, které kategorie se liší. U aspirinu je φ = 0,034, ačkoli rozdíl je pro prevenci infarktu podstatný. *Uvádíme je vedle podílů, ne místo nich.*
+
+- **Otázka k zamyšlení:** *Tabulka má stejné podíly, ale čtyřikrát více lidí. Co se stane?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Statistika chí-kvadrát vzroste čtyřikrát, φ se nezmění.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-26 .prez-snimek data-snimek="26" data-titulek="Párová data, volba postupu a sdělení výsledků" data-start="2360.03"}
+
+## Snímek 26: Párová data, volba postupu a sdělení výsledků {#nadpis-snimek-26 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-26.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 26: Párová data, volba postupu a sdělení výsledků."></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:20]{.prez-cas-snimku}
+
+- Pátá část se věnuje třetímu typu otázek: změnil se podíl u týchž lidí mezi dvěma měřeními? Potom shrneme, jak z otázky a uspořádání studie poznat vhodný postup a jak výsledek sdělit.
+
+:::::
+
+::::
+
+:::: {#snimek-27 .prez-snimek data-snimek="27" data-titulek="Tíž lidé dvakrát: McNemarův test" data-start="2371.26"}
+
+## Snímek 27: Tíž lidé dvakrát: McNemarův test {#nadpis-snimek-27 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-27.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 27: Tíž lidé dvakrát: McNemarův test. Podzim | Jaro: ano | Jaro: ne | Celkem Ano | 38 | 4 | 42 Ne | 12 | 18 | 30 Celkem | 50 | 22 | 72 Tabulka párových dat: 72 dětí, vyhledání pomoci před intervencí a po ní Podíl 42 / 72 = 0,583 → 50 / 72 = 0,694; rozdíl (12 − 4) / 72 = 0,111 O rozdílu rozhodují neshodné dvojice: 12 a 4. H0: oba směry změny stejně pravděpodobné Binomický test: 2 × P(X ≤ 4) při n = 16 a π = 0,5 → p ≈ 0,077 Smyšlená data: Howell (2013), s. 154–155"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 39:31]{.prez-cas-snimku}
+
+- U 72 dětí psycholožka na podzim a na jaře zaznamenala, zda požádaly o pomoc; mezitím proběhla intervence. Jde o smyšlená data z Howellovy učebnice. Podíl vzrostl z 0,583 na 0,694, o 11 procentních bodů.
+
+- Rozdíl závisí jen na **neshodných dvojicích**: 12 dětí přešlo z „ne“ na „ano“, 4 opačně. Bez změny podílu by byly oba směry stejně pravděpodobné, a počet změn má proto binomické rozdělení s *n* = 16 a π = 0,5. **McNemarův test** dává *p* = 2 × P(*X* ≤ 4) ≈ **0,077**. Přibližná verze (12 − 4)² / 16 = 4,0 by dala 0,046; při málo neshodných dvojicích počítáme přesně.
+
+- **Rozhodnutí testu:** nezamítáme. Bez kontrolní skupiny by ani významná změna nešla připsat intervenci.
+
+- **Otázka k zamyšlení:** *Která čísla McNemarův test nepoužije?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Shodné dvojice 38 a 18; zůstávají ale ve jmenovateli rozdílu podílů.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-28 .prez-snimek data-snimek="28" data-titulek="Znaménkový test: stejná úvaha pro párové rozdíly" data-start="2503.98"}
+
+## Snímek 28: Znaménkový test: stejná úvaha pro párové rozdíly {#nadpis-snimek-28 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-28.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 28: Znaménkový test: stejná úvaha pro párové rozdíly. Pozornost po běžném a krátkém spánku (kapitola 8): rozdíly 5, 2, 6, 1, 7, 3, 4, −1, 5, 2, 6, 2 Znaménkový test si ponechá jen znaménko: 11 kladných, 1 záporný H0: kladný a záporný rozdíl jsou stejně pravděpodobné → 2 × P(X ≤ 1) při n = 12: p ≈ 0,006 Nevyužívá velikost rozdílů: menší síla než párový t-test (p = 0,0004), ale bez předpokladu normality McNemarův test je znaménkový test pro odpovědi „ano“ a „ne“"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 41:44]{.prez-cas-snimku}
+
+- U 12 studentů je jedenáct rozdílů pozornosti po běžném a krátkém spánku kladných a jeden záporný. **Znaménkový test** si ponechá jen znaménka: *p* = 2 × P(*X* ≤ 1) při *n* = 12 a π = 0,5, přibližně 0,006. Nulové rozdíly vynecháme.
+
+- Párový *t*-test vedl k *p* = 0,0004. Znaménkový test nevyužívá velikost rozdílů a má menší sílu, nepředpokládá ale normální rozdělení. *McNemarův test je znaménkový test pro odpovědi „ano“ a „ne“.*
+
+- **Otázka k zamyšlení:** *Úzkost u deseti klientů poklesla, u dvou vzrostla a u tří se nezměnila. Jaké n vstoupí do testu?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Dvanáct.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-29 .prez-snimek data-snimek="29" data-titulek="Který postup?" data-start="2599.64"}
+
+## Snímek 29: Který postup? {#nadpis-snimek-29 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-29.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 29: Který postup? Otázka | Uspořádání | Postup Jak velký je podíl v populaci? | jeden výběr, dvě kategorie | Wilsonův interval, skórový nebo binomický test Odpovídá rozdělení předem danému? | jeden výběr, více kategorií | test dobré shody Liší se podíl mezi dvěma skupinami? | dvě nezávislé skupiny | Newcombův interval, test se společným podílem; Fisherův test Souvisejí dvě kategoriální proměnné? | různí lidé, tabulka R × S | test nezávislosti nebo homogenity, řádkové podíly, rezidua Změnil se podíl u týchž lidí? | párová data, dvě kategorie | McNemarův test Převažuje změna jedním směrem? | párová data, jen směr rozdílu | znaménkový test Vždy absolutní četnosti a každý případ v tabulce jednou; o příčině rozhoduje uspořádání studie"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 43:20]{.prez-cas-snimku}
+
+- Postup určují dvě otázky: kolik proměnných a kategorií máme a zda jde o různé lidi, nebo o tytéž lidi dvakrát. Při malých očekávaných četnostech nahradí aproximaci Fisherův test nebo simulace, u párových dat s málo neshodnými dvojicemi přesný McNemarův test.
+
+- Ke každému testu patří míra velikosti: podíl s intervalem, rozdíl podílů, poměr rizik a šancí, řádkové podíly s φ nebo *V*. *O příčině nerozhoduje test, ale uspořádání studie.*
+
+- **Otázka k zamyšlení:** *Studenti tří oborů volí mezi ústní a písemnou zkouškou. Který postup použijeme?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Test nezávislosti v tabulce 3 × 2 se dvěma stupni volnosti, řádkové podíly a Cramérovo V.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-30 .prez-snimek data-snimek="30" data-titulek="Ukázka sdělení výsledků" data-start="2675.78"}
+
+## Snímek 30: Ukázka sdělení výsledků {#nadpis-snimek-30 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-30.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 30: Ukázka sdělení výsledků. „Ženy, které si prohlédly sexualizované fotografie sportovkyň (n = 140), psaly o vlastním vzhledu častěji (40,0 %) než ženy, které si prohlédly fotografie sportovního výkonu (n = 117; 17,1 %). Rozdíl činil 22,9 procentního bodu (95% CI [11,9; 33,0]), χ2(1, N = 257) = 16,06, p &lt; 0,001; poměr rizik byl 2,34 (95% CI [1,50; 3,66]).“ Zpráva obsahuje počty a podíly · velikost rozdílu s intervalem · χ2 se stupni volnosti a N, p-hodnotu · míru souvislosti Fisherův test, simulaci nebo přesný McNemarův test uveďte výslovně"></div>
+```
+
+::::: prez-poznamky
+
+[Výklad od 44:36]{.prez-cas-snimku}
+
+- Zpráva uvádí statistiku chí-kvadrát se stupni volnosti a *N*, *p*-hodnotu a vedle testu vždy podíly a míru velikosti. Ukázka pro studii Danielsové obsahuje počty, oba podíly, rozdíl s intervalem, test a poměr rizik s intervalem.
+
+- U větší tabulky popíšeme hlavní vzorec slovy: strategie souvisela s věkem, χ²(4, *N* = 190) = 11,78, *p* = 0,019, Cramérovo *V* = 0,18. Fisherův test, simulaci nebo přesný McNemarův test uvedeme výslovně.
+
+- **Otázka k zamyšlení:** *Co chybí ve zprávě „χ² = 16,06, p \< 0,001“?*
+
+  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
+
+  Stupně volnosti, N, podíly obou skupin a velikost rozdílu s intervalem.
+
+  </details>
+
+:::::
+
+::::
+
+:::: {#snimek-31 .prez-snimek data-snimek="31" data-titulek="Procvičování" .prez-bez-zvuku}
+
+## Snímek 31: Procvičování {#nadpis-snimek-31 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-31.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 31: Procvičování."></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+- Následuje procvičování. Šest úloh na slidech se obejde bez počítače; jejich řešení jsou v poznámkách k jednotlivým slidům. Potom následuje práce s doprovodným excelovým sešitem, který má pět listů.
+
+:::::
+
+::::
+
+:::: {#snimek-32 .prez-snimek data-snimek="32" data-titulek="Úloha 1: Který postup?" .prez-bez-zvuku}
+
+## Snímek 32: Úloha 1: Který postup? {#nadpis-snimek-32 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-32.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 32: Úloha 1: Který postup? U každé studie určete vhodný postup a zdůvodněte ho. a) 150 studentů uvede, který ze tří termínů zkoušky by si vybrali; fakulta předpokládá rovnoměrný zájem. b) 90 klientů poradny je náhodně přiřazeno k osobní nebo online konzultaci; sleduje se, zda přijdou na druhé sezení. c) 64 studentů odpoví před zkouškovým obdobím a po něm, zda mají potíže se spánkem (ano / ne). d) 240 dospělých uvede nejvyšší dosažené vzdělání (tři úrovně) a to, zda někdy vyhledali psychologickou pomoc. e) Pilotní studie: úlohu vyřešilo 6 ze 7 dětí s nápovědou a 2 ze 7 bez ní. Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Úloha procvičuje volbu postupu podle otázky a uspořádání studie.
+
+- **a)** Jedna proměnná se třemi kategoriemi a předem dané rovnoměrné rozdělení: **test dobré shody**. Očekávané četnosti jsou 150 / 3 = 50 a test má dva stupně volnosti.
+
+- **b)** Dvě nezávislé skupiny a dvě kategorie: rozdíl podílů s **Newcombovým intervalem** a **test se společným podílem**, který je totožný s testem chí-kvadrát v tabulce 2 × 2. Protože klienti byli přiřazeni náhodně, lze rozdíl číst jako odhad účinku formy konzultace.
+
+- **c)** Tíž studenti odpovídají dvakrát a odpověď má dvě kategorie: **McNemarův test**. Rozhodují neshodné dvojice, tedy studenti, jejichž odpověď se změnila.
+
+- **d)** Jeden výběr a dvě kategoriální proměnné: **test nezávislosti** v tabulce 3 × 2 se dvěma stupni volnosti, doplněný řádkovými podíly a Cramérovým *V*. Nejde o experiment, příčinný závěr tedy není možný.
+
+- **e)** Dvě nezávislé skupiny, ale velmi malé četnosti: očekávané četnosti jsou 4 a 3, všechny pod 5. Použijeme **Fisherův exaktní test**.
+
+- *Přijatelné jsou i jiné názvy téhož postupu se správným zdůvodněním, například test homogenity v části b.*
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-33 .prez-snimek data-snimek="33" data-titulek="Úloha 2: Test dobré shody ručně" .prez-bez-zvuku}
+
+## Snímek 33: Úloha 2: Test dobré shody ručně {#nadpis-snimek-33 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-33.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 33: Úloha 2: Test dobré shody ručně. 60 dětí si jednotlivě vybralo jednu ze tří hraček, které se lišily jen barvou. Červenou zvolilo 28 dětí, modrou 20 a žlutou 12. a) Zformulujte nulovou hypotézu a určete očekávané četnosti. b) Vypočtěte statistiku χ2 a počet stupňů volnosti. c) Rozhodněte na hladině 0,05 (kritická hodnota pro 2 stupně volnosti je 5,99) a výsledek věcně interpretujte. d) Co test neříká? Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Úloha procvičuje ruční výpočet testu dobré shody.
+
+- **a)** Hračky se lišily jen barvou. Nulová hypotéza tvrdí, že děti volí všechny tři barvy se stejnou pravděpodobností 1/3. Očekávané četnosti jsou 60 / 3 = 20 pro každou barvu.
+
+- **b)** Rozdíly jsou 8, 0 a −8. Příspěvky jsou 64 / 20 = 3,2; 0 a 3,2. Statistika chí-kvadrát je **6,4**. Tři kategorie dávají 3 − 1 = **2 stupně volnosti**.
+
+- **c)** Hodnota 6,4 je větší než kritická hodnota 5,99, nulovou hypotézu tedy na hladině 0,05 **zamítáme**; *p*-hodnota je přibližně 0,041. Věcně: děti nevolily barvy stejně často. Červenou zvolilo 47 %, modrou 33 % a žlutou 20 % dětí.
+
+- **d)** Test neříká, které barvy se od očekávání liší ani o kolik; k tomu bychom uvedli podíly s Wilsonovými intervaly. Je nesměrový, takže stejná hodnota by vyšla i při opačném pořadí četností. Závěr se týká těchto hraček a dětí podobných účastníkům.
+
+- *Předpokladem je, že každé dítě volilo jednou a samo, tedy že pozorování jsou nezávislá.*
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-34 .prez-snimek data-snimek="34" data-titulek="Úloha 3: Najděte chybu" .prez-bez-zvuku}
+
+## Snímek 34: Úloha 3: Najděte chybu {#nadpis-snimek-34 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-34.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 34: Úloha 3: Najděte chybu. Proč je postup nebo závěr chybný? Co by bylo správně? a) „Ve skupině A souhlasilo 60 %, ve skupině B 45 %. Do tabulky jsem dosadil 60, 40, 45 a 55 a spočítal χ2.“ b) „Každý z 25 účastníků hodnotil tvář před tréninkem i po něm. Do tabulky 2 × 2 (měření × odpověď) jsem zapsal 50 odpovědí a provedl test nezávislosti.“ c) „Standardizované reziduum jedné z dvanácti buněk je 2,1, tato buňka se tedy statisticky významně liší.“ d) „Poměr šancí je 3,2; riziko je tedy ve skupině 3,2krát vyšší.“ e) „Test dobré shody vyšel nevýznamně (p = 0,40), kategorie jsou tedy v populaci zastoupeny rovnoměrně.“ Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Úloha procvičuje rozpoznání chybných postupů a závěrů.
+
+- **a)** Do výpočtu statistiky chí-kvadrát patří **absolutní četnosti**. Dosazení procent předstírá, že v každé skupině bylo právě 100 lidí. Správně je dosadit skutečné počty lidí, kteří souhlasili a nesouhlasili.
+
+- **b)** Každý účastník je v tabulce dvakrát, takže pozorování nejsou nezávislá a součet buněk, 50, neodpovídá počtu lidí, 25. Správně je sestavit **tabulku párových dat** s 25 dvojicemi a použít **McNemarův test**.
+
+- **c)** Tabulka má dvanáct buněk, a posuzujeme tedy dvanáct reziduí najednou. Pravděpodobnost, že aspoň jedno překročí hodnotu 1,96 jen náhodou, je mnohem vyšší než 0,05. Bez **korekce pro více testů** slouží rezidua jen k popisu vzorce odchylek.
+
+- **d)** **Poměr šancí není poměr rizik.** Správná formulace je „šance je 3,2krát vyšší“. Kolikrát je vyšší riziko, zjistíme jen z podílů obou skupin, které je třeba uvést.
+
+- **e)** **Nezamítnutí není důkaz rovnoměrnosti.** Test jen neprokázal odchylku; při malém výběru může přehlédnout i podstatnou. Správně je uvést podíly kategorií s intervaly, které ukážou, jak velké odchylky data připouštějí.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-35 .prez-snimek data-snimek="35" data-titulek="Úloha 4: Jak velká je souvislost?" .prez-bez-zvuku}
+
+## Snímek 35: Úloha 4: Jak velká je souvislost? {#nadpis-snimek-35 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-35.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 35: Úloha 4: Jak velká je souvislost? 120 studentů bylo náhodně rozděleno do dvou skupin po 60. První absolvovala krátký kurz plánování času, druhá ne. Seminární práci odevzdalo pozdě 12 studentů s kurzem a 24 studentů bez kurzu; χ2 = 5,71; p = 0,017. a) Vypočtěte oba podíly a jejich rozdíl v procentních bodech. b) Vypočtěte poměr rizik a poměr šancí; referenční je skupina bez kurzu. c) Vypočtěte koeficient φ. d) Napište jednu větu o výsledku, která nezamění procentní body, poměr rizik a poměr šancí. Vlastní úloha pro tuto výuku Procvičení · přibližně 5 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Úloha procvičuje míry velikosti souvislosti v tabulce 2 × 2.
+
+- **a)** Pozdě odevzdalo 12 / 60 = **0,20** studentů s kurzem a 24 / 60 = **0,40** studentů bez kurzu. Rozdíl je **−20 procentních bodů**. Pro úplnost: 95% Newcombův interval sahá přibližně od −35 do −4 bodů.
+
+- **b)** Poměr rizik je 0,20 / 0,40 = **0,50**: riziko pozdního odevzdání je s kurzem poloviční. Šance jsou 12 / 48 = 0,25 a 24 / 36 = 0,667, poměr šancí je **0,375**.
+
+- **c)** Koeficient φ je odmocnina z 5,71 / 120, tedy přibližně **0,22**.
+
+- **d)** Možná věta: „S kurzem odevzdalo práci pozdě 20 % studentů, bez kurzu 40 %; rozdíl činí 20 procentních bodů a riziko pozdního odevzdání bylo s kurzem poloviční.“ Věta nesmí zaměnit procentní body za procenta ani poměr šancí za poměr rizik.
+
+- *Studenti byli do skupin rozděleni náhodně, rozdíl lze tedy číst jako odhad účinku kurzu.* Přijatelná je i opačná referenční skupina s poměrem rizik 2,0 a poměrem šancí 2,67, je-li ve větě uvedena.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-36 .prez-snimek data-snimek="36" data-titulek="Úloha 5: Výstup programu u malé studie" .prez-bez-zvuku}
+
+## Snímek 36: Úloha 5: Výstup programu u malé studie {#nadpis-snimek-36 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-36.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 36: Úloha 5: Výstup programu u malé studie. V pilotní studii se po nácviku relaxace zmírnila tréma u 7 z 9 studentů; v kontrolní skupině u 3 z 10. Program vypsal: | Hodnota | p-hodnota Test chí-kvadrát (1 stupeň volnosti) | 4,34 | 0,037 Fisherův exaktní test | — | 0,070 Nejmenší očekávaná četnost | 4,26 | a) Který výsledek uvedete a proč? b) Napište rozhodnutí testu a věcnou interpretaci. c) Kolegyně navrhuje uvést test chí-kvadrát, „protože vyšel významně“. Co jí odpovíte? Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Úloha procvičuje čtení výstupu programu a kontrolu předpokladů.
+
+- **a)** Uvedeme **Fisherův exaktní test**. Očekávané četnosti jsou 4,74; 4,26; 5,26 a 4,74, tři z nich jsou tedy pod 5 a na aproximaci chí-kvadrát rozdělením se nelze spolehnout.
+
+- **b)** Rozhodnutí testu: *p*-hodnota 0,070 je větší než 0,05, nulovou hypotézu, že zmírnění trémy se skupinou nesouvisí, **nezamítáme**. Věcná interpretace: tréma se zmírnila u 78 % studentů po nácviku relaxace a u 30 % kontrolních. Rozdíl ve výběru je velký, devatenáct lidí ale nestačí k průkaznému závěru; potřebujeme větší studii.
+
+- **c)** Postup se volí podle předpokladů a předem, ne podle toho, který výsledek vyjde významně. Zde předpoklad dost velkých očekávaných četností neplatí, a *p*-hodnota 0,037 proto není spolehlivá.
+
+- *Přijatelná je i zmínka o simulované p-hodnotě jako o další možnosti.*
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-37 .prez-snimek data-snimek="37" data-titulek="Úloha 6: Tíž lidé dvakrát" .prez-bez-zvuku}
+
+## Snímek 37: Úloha 6: Tíž lidé dvakrát {#nadpis-snimek-37 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-37.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 37: Úloha 6: Tíž lidé dvakrát. 50 studentů psalo test nanečisto před přípravným kurzem a po něm. Uspělo 24 studentů před kurzem a 32 po něm. Před kurzem | Po: uspěl | Po: neuspěl | Celkem Uspěl | 22 | 2 | 24 Neuspěl | 10 | 16 | 26 Celkem | 32 | 18 | 50 a) Vypočtěte oba podíly a jejich rozdíl. Které dvojice o rozdílu rozhodují? b) Rozhodněte McNemarův test na hladině 0,05, víte-li, že při n = 12 a π = 0,5 je P(X ≤ 2) ≈ 0,019. c) Lze zlepšení připsat kurzu? Vlastní úloha pro tuto výuku Procvičení · přibližně 4 minuty"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Úloha procvičuje McNemarův test a jeho interpretaci.
+
+- **a)** Před kurzem uspělo 24 / 50 = **0,48** studentů, po kurzu 32 / 50 = **0,64**. Rozdíl je **0,16**, tedy 16 procentních bodů. O rozdílu rozhodují **neshodné dvojice**: 10 studentů, kteří se zlepšili, a 2, kteří se zhoršili; (10 − 2) / 50 = 0,16.
+
+- **b)** Neshodných dvojic je 12. Při platnosti nulové hypotézy má počet změn jedním směrem binomické rozdělení s *n* = 12 a π = 0,5. Oboustranná *p*-hodnota je 2 × 0,019 ≈ **0,039**. Nulovou hypotézu, že se podíl úspěšných nezměnil, na hladině 0,05 **zamítáme**.
+
+- *Jmenovatelem rozdílu podílů je 50, tedy všechny úplné dvojice, ne 12 neshodných.*
+
+- **c)** Zlepšení nelze připsat kurzu, protože chybí kontrolní skupina. Studenti se mohli zlepšit opakováním testu nebo vlastní přípravou.
+
+- Přijatelná je i přibližná verze (10 − 2)² / 12 = 5,33 s poznámkou, že při dvanácti neshodných dvojicích je vhodnější přesný výpočet.
+:::
+
+:::::
+
+::::
+
+:::: {#snimek-38 .prez-snimek data-snimek="38" data-titulek="Práce v Excelu: doprovodný sešit" .prez-bez-zvuku}
+
+## Snímek 38: Práce v Excelu: doprovodný sešit {#nadpis-snimek-38 .unnumbered .prez-nadpis}
+
+```{=html}
+<div class="prez-obraz"><img src="../assets/prezentace/kapitola_09/snimek-38.png" width="1600" height="900" loading="lazy" decoding="async" alt="Snímek 38: Práce v Excelu: doprovodný sešit. kapitola_09_podily_a_kategorialni_data_cviceni.xlsx U1_podil: správné odpovědi dítěte v úloze se třemi možnostmi, Waldův interval (Wilsonův pro srovnání) a skórový test U2_dva_podily: účast na druhém sezení s připomínkou a bez ní, Waldův interval rozdílu (Newcombův pro srovnání), test, poměr rizik a šancí U3_dobra_shoda: ročníky ve výběru proti známému složení fakulty, test dobré shody U4_tabulka: ročník a hlavní zdroj stresu, test nezávislosti, řádkové podíly, rezidua, Cramérovo V U5_parova_data: potíže se spánkem před zkouškovým obdobím a po něm, McNemarův test Vlastní modelová data pro tuto výuku Procvičení v Excelu · přibližně 18 minut"></div>
+```
+
+::::: prez-poznamky
+
+[Bez zvukového výkladu]{.prez-cas-snimku}
+
+::: {.callout-note collapse="true" title="Ukázat řešení"}
+- Početní úlohy vyžadující Excel jsou v doprovodném sešitu **kapitola_09_podily_a_kategorialni_data_cviceni.xlsx**. Každý list obsahuje zadání, vstupní údaje, blok potřebných vztahů, žlutou pracovní oblast a řešení po krocích s interpretací. Pracovní oblast je rozdělena na malé kroky: každý žlutý řádek je jeden mezivýsledek a odpovídá stejnému řádku řešení, takže student snadno najde, kde se ve výpočtu odchýlil.
+
+- List **U1_podil** porovnává malý a velký pokus se stejným podílem správných odpovědí, 16 z 36 a 64 ze 144. Studenti počítají 95% Waldovy intervaly (0,282; 0,607) a (0,363; 0,526); výpočetně náročnější Wilsonovy intervaly (0,295; 0,604) a (0,366; 0,526) jsou na listu uvedeny jen pro srovnání a liší se jen o setiny. Ve zprávě uvádíme Wilsonův interval, protože Waldův u malých výběrů a podílů blízko 0 či 1 selhává. Skórový test proti hádání s pravděpodobností 1/3 dává *z* ≈ 1,41 a *p* ≈ 0,157 v malém pokusu a *z* ≈ 2,83 a *p* ≈ 0,005 ve velkém. *List ukazuje, že stejný podíl vede při větším výběru k užšímu intervalu a k jinému rozhodnutí.*
+
+- List **U2_dva_podily** porovnává účast na druhém sezení s připomínkou a bez ní: 45 z 60 proti 33 z 60. Rozdíl je 0,200; studenti nejprve spočítají směrodatné chyby obou podílů (0,0559 a 0,0642), potom směrodatnou chybu rozdílu 0,0851 a 95% Waldův interval (0,033; 0,367). Newcombův interval (0,029; 0,355) je uveden pro srovnání. Test se společným podílem dává *z* ≈ 2,30, *p* ≈ 0,022 a chí-kvadrát ≈ 5,27. Poměr rizik je 1,36 a poměr šancí 2,45.
+
+- List **U3_dobra_shoda** porovnává ročníky 150 respondentů se známým složením fakulty. Očekávané četnosti jsou 52,5; 45; 30 a 22,5, chí-kvadrát ≈ 6,48 se třemi stupni volnosti a *p* ≈ 0,091. Nulovou hypotézu nezamítáme, což ovšem neznamená, že je výběr reprezentativní.
+
+- List **U4_tabulka** zkoumá souvislost ročníku a hlavního zdroje stresu u 200 studentů. Chí-kvadrát ≈ 16,21 se čtyřmi stupni volnosti, *p* ≈ 0,003 a Cramérovo *V* ≈ 0,20. Finance uvádí 17 % studentů prvního, 31 % třetího a 50 % pátého ročníku; největší standardizovaná rezidua jsou 3,57 a −3,31.
+
+- List **U5_parova_data** obsahuje tabulku párových dat 80 studentů s pořadím kategorií ne, ano. Studenti nejprve vypíšou četnosti čtyř typů dvojic: 37 ne → ne, 15 ne → ano, 4 ano → ne a 24 ano → ano. Podíl s potížemi se spánkem vzrostl z 0,350 na 0,488; neshodných dvojic je 19. Přesný McNemarův test dává *p* ≈ 0,019, přibližná verze chí-kvadrát ≈ 6,37 a *p* ≈ 0,012.
+
+- *Řešení je rozepsané po krocích základními operacemi; funkce CHISQ.TEST, CHISQ.DIST.RT a BINOM.DIST slouží až ke kontrole.* Ke všem listům jsou k dispozici pomocné grafy v samostatném PDF; u U1 a U2 porovnávají Waldův interval s uvedeným Wilsonovým, resp. Newcombovým. Data jsou vlastní modelové údaje pro tuto výuku.
+
+- Data a výpočty z výkladové části přednášky (slidy 3–30) jsou v dalším sešitu **kapitola_09_podily_a_kategorialni_data_vyklad.xlsx**. Každý list odpovídá jedné studii nebo jednomu datovému souboru: Stres, Test_20, Pozice, Zvladani, Letni_cas, Pilot, Daniels, Aspirin, Pomoc a Spanek. List obsahuje data, potřebné vztahy a hotové výpočty po krocích; sloupec „Na slidu“ ukazuje u každého kroku číslo slidu a hodnotu tak, jak ji uvádí výklad. Sešit poslouží k opakování nebo k ukázce výpočtu během přednášky a nemá pracovní oblast.
+:::
+
+:::::
+
+::::
+
+:::
+
+```{=html}
+<script src="../assets/prezentace/prehravac.js" defer></script>
+```

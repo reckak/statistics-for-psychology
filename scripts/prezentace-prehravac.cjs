@@ -9,7 +9,8 @@
    - webová verze nahrávky a časy začátků snímků v ní z manifestu *_scenar_manifest.json
      (web_audio, který vytváří scripts/prezentace-web-audio.cjs; titulky snímků při syntéze
      z audio.chapter_starts),
-   - doprovodný sešit *_cviceni.xlsx (nepovinný; odkaz ke stažení),
+   - soubory ke stažení, pokud existují: doprovodný sešit *_cviceni.xlsx, grafy k jeho řešení
+     *_cviceni_grafy.pdf a sešit výkladu *_vyklad.xlsx,
    - název kapitoly z quarto/kapitola_NN.qmd.
    Výstup: quarto/prezentace_NN.qmd. Stránku negeneruje CI (PowerPoint ani DOCX tam nejsou);
    výsledek se commituje. S --kontrola jen porovná vygenerovaný obsah s uloženým souborem
@@ -59,8 +60,16 @@ const manifestPath = one(presDir, f => f.endsWith('_scenar_manifest.json'), '*_s
 const pptx = one(presDir, f => f.endsWith('.pptx') && !f.startsWith('~$'), '*.pptx');
 const snimkyPath = path.join(assetsDir, 'snimky.json');
 if (!fs.existsSync(snimkyPath)) fail(`chybí ${rel(snimkyPath)}; spusťte scripts/prezentace-snimky.ps1 -Kapitola ${kapitola}`);
-const sesity = fs.readdirSync(presDir).filter(f => f.endsWith('_cviceni.xlsx'));
-const sesit = sesity.length === 1 ? path.join(presDir, sesity[0]) : null;
+// Soubory ke stažení; na web je kopírují vzory v `resources` souboru _quarto.yml.
+const keStazeni = [
+  ['_cviceni.xlsx', 'doprovodný sešit k procvičování (XLSX)'],
+  ['_cviceni_grafy.pdf', 'grafy k řešení úloh ze sešitu (PDF)'],
+  ['_vyklad.xlsx', 'sešit s daty a výpočty z výkladu (XLSX)'],
+].flatMap(([pripona, popis]) => {
+  const nalezeno = fs.readdirSync(presDir).filter(f => f.endsWith(pripona) && !f.startsWith('~$'));
+  if (nalezeno.length > 1) fail(`ve složce ${rel(presDir)} je více souborů *${pripona}`);
+  return nalezeno.map(f => ({ soubor: rel(path.join(presDir, f)), popis }));
+});
 const kapQmd = path.join(ROOT, `quarto/kapitola_${nn}.qmd`);
 
 const snimky = JSON.parse(fs.readFileSync(snimkyPath, 'utf8').replace(/^﻿/, ''));
@@ -114,7 +123,9 @@ for (const s of seznam) {
 }
 const procvicovani = seznam.filter(s => s.cislo > posledniSeZvukem);
 
-// Organizační pokyny pro výuku (odrážky „*Organizace:* …“) na webu pro samostudium vynecháváme.
+// Organizační pokyny pro výuku (odrážky „Organizace: …“ a „Doporučený postup: …“) na webu pro
+// samostudium vynecháváme.
+const ORGANIZACE = /^- \*?(Organizace|Doporučený postup):/;
 // U otázky k zamyšlení („**Otázka k zamyšlení:** *otázka?* odpověď“) zůstane vidět otázka;
 // odpověď se zobrazí až po rozbalení (<details>, funguje i bez JavaScriptu).
 const OTAZKA = /^- \*\*Otázka k zamyšlení:\*\*/;
@@ -124,13 +135,18 @@ const otazka = b => {
   if (!m) fail(`otázku k zamyšlení se nepodařilo rozdělit na otázku a odpověď: ${b.slice(0, 120)}`);
   return `- ${m[1]}\n\n  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>\n\n  ${m[2].replace(/\n/g, '\n  ')}\n\n  </details>`;
 };
-let otazek = 0;
-const telo = s => s.telo.split(/\n{2,}/).filter(b => !/^- \*Organizace:\*/.test(b.trim())).map(b => {
+let otazek = 0, vynechano = 0;
+const telo = s => s.telo.split(/\n{2,}/).filter(b => {
+  const pokyn = ORGANIZACE.test(b.trim());
+  if (pokyn) vynechano += 1;
+  return !pokyn;
+}).map(b => {
   if (OTAZKA.test(b.trim())) otazek += 1;
   return otazka(b.trim());
 }).join('\n\n').trim();
-// Poznámky k úlohám obsahují řešení: kromě úvodního snímku části „Procvičování“ jsou sbalené.
-const jeUvodProcvicovani = s => /^procvičování$/i.test(s.titulek);
+// Poznámky k úlohám a k sešitu obsahují řešení, proto jsou sbalené. Ostatní snímky bez zvuku (úvod
+// „Procvičování“, popis cvičné studie) řešení nemají a jejich poznámky zůstávají vidět.
+const maReseni = s => /^(Úloha \d|Práce v Excelu)/.test(s.titulek);
 
 // --- Stránka ----------------------------------------------------------------------
 const delka = web.duration_seconds;
@@ -149,7 +165,7 @@ out.push(`Tato stránka nabízí prezentaci ke [kapitole ${kapitola}](kapitola_$
 out.push(`Zvukový výklad provází snímky ${prvni}–${posledniSeZvukem} a trvá ${Math.round(delka / 60)} minut. Namluvil jej syntetický hlas, výslovnost některých výrazů proto může znít neobvykle.${procvicovani.length ? ` Závěrečné procvičování (snímky ${procvicovani[0].cislo}–${posledni}) je bez zvuku; řešení úloh rozbalíte tlačítkem „Ukázat řešení“ u poznámek.` : ''}`, '');
 out.push(`**Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.`, '');
 const ke = [`[nahrávka výkladu (MP3, ${mb} MB)](${web.url})`];
-if (sesit) ke.push(`[doprovodný sešit k procvičování (XLSX)](../${rel(sesit)})`);
+for (const s of keStazeni) ke.push(`[${s.popis}](../${s.soubor})`);
 out.push(`**Ke stažení:** ${ke.join(', ')}.`, '');
 out.push(':::', '');
 out.push(`::: {#prehravac-${nn} .prehravac .viz data-audio="${escAttr(web.url)}" data-delka="${delka}" data-klic="prezentace-${nn}"}`, '');
@@ -168,7 +184,7 @@ for (const s of seznam) {
   if (s.start !== undefined) out.push(`[Výklad od ${cas(s.start)}]{.prez-cas-snimku}`, '');
   else out.push('[Bez zvukového výkladu]{.prez-cas-snimku}', '');
   const t = telo(s);
-  if (s.start === undefined && !jeUvodProcvicovani(s) && t) {
+  if (s.start === undefined && maReseni(s) && t) {
     out.push('::: {.callout-note collapse="true" title="Ukázat řešení"}', t, ':::', '');
   } else if (t) out.push(t, '');
   out.push(':::::', '', '::::', '');
@@ -184,5 +200,7 @@ if (jenKontrola) {
   console.log(`${rel(cil)} odpovídá zdrojům.`);
 } else {
   fs.writeFileSync(cil, text);
-  console.log(`${rel(cil)}: ${seznam.length} snímků, se zvukem ${seznam.length - procvicovani.length}, procvičování ${procvicovani.length}, otázek k zamyšlení ${otazek}.`);
+  console.log(`${rel(cil)}: ${seznam.length} snímků, se zvukem ${seznam.length - procvicovani.length}, procvičování ${procvicovani.length}, otázek k zamyšlení ${otazek}, vynechaných organizačních pokynů ${vynechano}.`);
+  const bezReseni = procvicovani.filter(s => !maReseni(s)).map(s => `${s.cislo} („${s.titulek}“)`);
+  if (bezReseni.length) console.log(`  Procvičování s viditelnými poznámkami (bez bloku „Ukázat řešení“): ${bezReseni.join(', ')}.`);
 }
