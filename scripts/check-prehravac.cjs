@@ -13,6 +13,7 @@
    - ovládání tlačítky, osnovou, posuvníkem, rychlostí a klávesnicí;
    - procvičování bez zvuku se sbalenými řešeními a událost „prez-zobraz“;
    - konec nahrávky, obnovení po vypršení podepsané adresy (HTTP 403) a uložení pozice;
+   - souběhy při obnově zdroje: pozastavená nahrávka stojí a posun po obnově se vždy dokončí;
    - rozložení vedle sebe na počítači, pod sebou na mobilu a bez vodorovného přetečení.
    S --github navíc přehraje a posune skutečnou nahrávku z vydání na GitHubu (potřebuje síť).
    Bez místní MP3 (v CI se nahrávky necommitují) ověří vše kromě přehrávání.
@@ -152,7 +153,7 @@ async function zkontroluj(nazev) {
   });
   assert(loaded.every(w => w === snimkyJson.sirka), 'Všechny obrázky snímků se načtou');
   // Soubory ke stažení: stránka nabízí právě ty, které kapitola má (kapitola 1 doprovodný sešit nemá).
-  const keStazeni = fs.readdirSync(presDir).filter(f => /(_cviceni\.xlsx|_cviceni_grafy\.pdf|_vyklad\.xlsx)$/.test(f) && !f.startsWith('~$')).sort();
+  const keStazeni = fs.readdirSync(presDir).filter(f => /(_cviceni\.xlsx|_cviceni_grafy\.pdf|_vyklad\.xlsx|_uloha_\d+_.*_grafy\.pdf)$/.test(f) && !f.startsWith('~$')).sort();
   const odkazy = await page.evaluate(() => [...document.querySelectorAll('.prez-uvod a[href*="/presentations/"]')].map(a => a.href));
   assert.deepEqual(odkazy.map(h => path.posix.basename(new URL(h).pathname)).sort(), keStazeni, 'Odkazy na soubory ke stažení');
   for (const h of odkazy) assert.equal((await page.request.get(h)).status(), 200, `Soubor ke stažení je ve webu: ${h}`);
@@ -371,6 +372,55 @@ async function zkontroluj(nazev) {
     const text = await jina.locator('.prez-varovani').textContent();
     assert(text.includes('30:00') && text.includes(`(${Math.floor(web.duration_seconds / 60)}:`), `Varování uvádí obě délky: ${text}`);
     await jina.close();
+  }
+
+  // Souběhy při obnově zdroje. Samy nastanou jen zřídka, proto je test vyvolá uměle: obnovu spustí
+  // událost „error“ a první posun po novém načtení nahrávky se na pokyn testu neprovede.
+  if (mp3Ok && maMp3) {
+    const obnova = await context.newPage();
+    obnova.on('pageerror', e => errors.push(e.message));
+    await obnova.addInitScript(() => {
+      const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
+      Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { ...d, set(v) { if (window.zahoditPosun) window.zahoditPosun = false; else d.set.call(this, v); } });
+    });
+    const otevri = async n => {
+      await obnova.goto('about:blank');
+      await obnova.goto(base + prefix + stranka);
+      await obnova.waitForSelector('.prez-aktivni');
+      await obnova.locator('.prez-osnova select').selectOption({ label: `${n}. ${data[n - 1].t}` });
+      await obnova.getByRole('button', { name: 'Přehrát výklad' }).click();
+      await cekej(obnova, t => { const a = document.querySelector('.prehravac audio'); return !a.paused && a.currentTime > t + 0.3 && a.currentTime < t + 10; }, startOf(n), `přehrávání od snímku ${n}`, 30000);
+    };
+    // První požadavek na nahrávku skončí 403: přehrávač načte zdroj znovu a hraje.
+    if (!github) vyprsele.add(String(podpis + 1));
+    await otevri(3);
+    // Obnova hned po pozastavení, ještě před událostí „pause“: nahrávka zůstane stát na svém místě.
+    // Pozastavení zvenčí (ovládání systému) bez chyby nahrávky a tlačítkem při chybě sítě.
+    for (const tlacitkem of [false, true]) {
+      if (tlacitkem) await otevri(3);
+      const pozice = await obnova.evaluate(tlacitkem => {
+        const a = document.querySelector('.prehravac audio');
+        if (tlacitkem) {
+          document.querySelector('.prez-play').click();
+          Object.defineProperty(a, 'error', { value: { code: 2 }, configurable: true });
+        } else a.pause();
+        const t = a.currentTime;
+        a.dispatchEvent(new Event('error'));
+        delete a.error;
+        return t;
+      }, tlacitkem);
+      const popis = tlacitkem ? 'pozastavení tlačítkem' : 'pozastavení zvenčí';
+      await cekej(obnova, t => { const a = document.querySelector('.prehravac audio'); return a.readyState >= 1 && !a.seeking && Math.abs(a.currentTime - t) < 1.5; }, pozice, `obnova po pozastavení: nahrávka na svém místě (${popis})`);
+      await obnova.waitForTimeout(800);
+      assert.equal((await stav(obnova)).paused, true, `Obnova zdroje nespustí pozastavenou nahrávku (${popis})`);
+      assert(await obnova.getByRole('button', { name: 'Přehrát výklad' }).isVisible(), `Po obnově pozastavené nahrávky tlačítko nabízí přehrání (${popis})`);
+    }
+    // Posun po obnově se neprovede: přehrávač to pozná a pokračuje na správném místě, ne od začátku.
+    await otevri(5);
+    await obnova.evaluate(() => { window.zahoditPosun = true; document.querySelector('.prehravac audio').dispatchEvent(new Event('error')); });
+    await cekej(obnova, () => !window.zahoditPosun, null, 'posun po obnově se neprovedl');
+    await cekej(obnova, t => { const a = document.querySelector('.prehravac audio'); return !a.paused && !a.seeking && a.currentTime >= t && a.currentTime < t + 30 && !document.querySelector('#snimek-05').hidden; }, startOf(5), 'po neprovedeném posunu hraje dál snímek 5');
+    await obnova.close();
   }
 
   assert.deepEqual(errors, [], `Chyby na stránce (${nazev})`);

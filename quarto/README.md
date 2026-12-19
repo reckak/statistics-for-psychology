@@ -9,6 +9,53 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="oprava-prehravace-2026-12-18"></a>
+
+## 2026-12-18 – Přehrávač prezentací: pozastavení a posun při obnově nahrávky
+
+Kontrola kapitoly 2 odhalila dvě vzácné chyby funkce `obnov()` v `assets/prezentace/prehravac.js`,
+která po vypršení adresy nebo výpadku sítě načte nahrávku znovu. Autor zvolil jejich opravu:
+
+- **Pozastavená nahrávka se sama rozběhla,** pokud obnova přišla mezi voláním `pause()` a událostí
+  `pause`. Přehrávač si nově pamatuje poslední pokyn hned. Stav `paused` sám nestačí, protože
+  Chromium při chybě sítě pozastavuje nahrávku samo a ta má po obnově hrát dál.
+- **Nahrávka po obnově hrála od začátku,** pokud prohlížeč neprovedl posun na cílový snímek.
+  Přehrávač nově i tento posun ověří a zopakuje.
+
+Samovolně se chyby podařilo zachytit jen jednou (pozastavení v Chromiu, posun ve WebKitu); při
+510 a 180 cílených opakováních nenastaly. `check-prehravac.cjs` je proto vyvolává uměle. S původním
+přehrávačem oba testy selhaly v obou prohlížečích a test posunu dal stejné příznaky jako původní
+selhání. U prvního selhání v Chromiu je souběh s obnovou pravděpodobná, ne doložená příčina.
+
+**Kontroly:** `check-prehravac.cjs` s novými testy prošel u kapitol 1–10 v Chromiu i WebKitu s místními
+nahrávkami i s nahrávkami z vydání a u kapitoly 2 v osmi dalších opakováních. `check-html.cjs`,
+`check-table-layout.cjs` a `check-doc-maps.cjs` bez chyb; kniha se znovu nevykreslovala, ve webu se
+změnil jen tento skript.
+
+**Omezení:** neověřeno v Safari ani na iPhonu.
+
+<a id="prezentace-s-vykladem-opravy-2026-12-18"></a>
+
+## 2026-12-18 – Prezentace s výkladem: oslovení v řešeních a grafy k úloze 4
+
+Na pokyn autora byla odstraněna dvě omezení z [předchozího záznamu](#prezentace-s-vykladem-1-9-2026-12-18)
+([doplnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-doplneni-2026-12-18)):
+
+- **Podrobné poznámky:** v DOCX kapitol 5, 6, 7 a 9 osm vět nově oslovuje studenta místo psaní
+  o „studentech“ ve třetí osobě (snímky 5/40, 6/35, 6/37, 7/36 a čtyři věty na 9/38). Snímek 5/42
+  byl mezi omezeními uveden omylem: „student“ je tam člověk z příkladu, který vyplňuje test.
+  Snímky nemají zvuk; otisk DOCX v manifestech těchto kapitol popisuje verzi před úpravou.
+- **Grafy:** stránka kapitoly 6 nabízí ke stažení grafy k řešení úlohy 4 na snímku 36. Generátor,
+  kontrola i `_quarto.yml` takové soubory poznají podle názvu `*_uloha_N_*_grafy.pdf`. Hodnoty síly
+  v grafech souhlasí s řešením na snímku.
+
+**Kontroly:** převod DOCX přes Pandoc před úpravou a po ní se liší jen v uvedených větách. Celá
+kniha se vykreslila bez varování; `check-html.cjs`, `check-table-layout.cjs` a `check-doc-maps.cjs`
+bez chyb. `check-prehravac.cjs` (kapitoly 1–10, Chromium a WebKit, místní nahrávky) při tom dvakrát
+selhal u nezměněné kapitoly 2, pokaždé jinde; vedlo to k [opravě přehrávače](#oprava-prehravace-2026-12-18).
+
+**Omezení:** upravené DOCX nebyly otevřeny ve Wordu.
+
 <a id="prezentace-s-vykladem-1-9-2026-12-18"></a>
 
 ## 2026-12-18 – Prezentace s výkladem: stránky kapitol 1–9

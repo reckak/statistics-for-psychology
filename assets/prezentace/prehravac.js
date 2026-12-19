@@ -123,6 +123,7 @@
     let cilPosunu = null;     // cíl posledního posunu, dokud se nedokončí (seeked)
     let nasPosun = false;     // právě začíná posun spuštěný přehrávačem (ne ovládáním systému)
     let posledniCas = 0;
+    let maHrat = false;       // posledním pokynem bylo přehrávání; na rozdíl od události „pause“ platí hned
     let obnoveni = 0;
     let posledniObnoveni = 0;
     let tazeni = false;
@@ -175,14 +176,19 @@
       if (cekajiciCas === null && audio.readyState < 1 && posledniCas > 0) cekajiciCas = posledniCas;
       // Na snímku procvičování pokračuje výklad tam, kde skončil.
       if (aktualni && aktualni.start === null) zobraz(snimekProCas(posledniCas), { oznamit: true });
+      maHrat = true;
       const p = audio.play();
       if (p && p.catch) p.catch(() => { /* chybu řeší posluchač „error“ */ });
+    }
+    function pozastav() {
+      maHrat = false;
+      audio.pause();
     }
     function jdiNa(s) {
       if (!s) return;
       zobraz(s, { oznamit: true });
       if (s.start !== null) nastavCas(s.start);
-      else if (!audio.paused) audio.pause();
+      else if (!audio.paused) pozastav();
       ulozit();
     }
     const krok = d => jdiNa(info[aktualni.i + d]);
@@ -194,7 +200,14 @@
 
     // --- Události nahrávky ---------------------------------------------------------------
     audio.addEventListener('loadedmetadata', () => {
-      if (cekajiciCas !== null) { audio.currentTime = cekajiciCas; cekajiciCas = null; }
+      if (cekajiciCas !== null) {
+        // I tento posun se hlídá (overPosun): prohlížeč ho může po obnově zdroje tiše vynechat
+        // a nahrávka by hrála od začátku.
+        cilPosunu = Number.isFinite(audio.duration) ? Math.min(cekajiciCas, audio.duration) : cekajiciCas;
+        cekajiciCas = null;
+        nasPosun = true;
+        audio.currentTime = cilPosunu;
+      }
       // Časy snímků platí jen pro nahrávku, pro kterou byla stránka vytvořena. Jiná verze téhož souboru
       // ve vydání (např. nahraná před obnovou stránky nebo po ní) by snímky přepínala jinde než výklad.
       const d = audio.duration;
@@ -227,15 +240,18 @@
       if (!audio.paused || audio.seeking || (aktualni && aktualni.start !== null)) zobraz(snimekProCas(posledniCas));
     });
     audio.addEventListener('play', () => {
+      if (!audio.paused) maHrat = true;
       bPlay.innerHTML = IKONY.pause; bPlay.setAttribute('aria-label', 'Pozastavit výklad'); bPlay.title = 'Pozastavit výklad';
       root.classList.add('prez-hraje');
       stav.textContent = '';
     });
-    audio.addEventListener('pause', () => {
+    const ukazPozastaveni = () => {
+      maHrat = false;
       bPlay.innerHTML = IKONY.play; bPlay.setAttribute('aria-label', 'Přehrát výklad'); bPlay.title = 'Přehrát výklad';
       root.classList.remove('prez-hraje');
       ulozit();
-    });
+    };
+    audio.addEventListener('pause', ukazPozastaveni);
     audio.addEventListener('ended', () => {
       zobraz(seZvukem[seZvukem.length - 1]);
       stav.textContent = 'Zvukový výklad skončil.';
@@ -256,7 +272,9 @@
         stav.textContent = 'Nahrávku se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu, případně si ji stáhněte odkazem nad přehrávačem.';
         return;
       }
-      const hralo = root.classList.contains('prez-hraje');
+      // Pozastavená nahrávka se po obnově nesmí sama rozběhnout, ani když událost „pause“ ještě nenastala.
+      // Při chybě (audio.error) ale nahrávku pozastavuje sám Chromium; tehdy rozhoduje jen poslední pokyn.
+      const hralo = maHrat && (!audio.paused || !!audio.error);
       obnoveni += 1;
       posledniObnoveni = ted;
       cekajiciCas = cilPosunu !== null ? cilPosunu : posledniCas;
@@ -264,6 +282,7 @@
       audio.src = url;
       audio.load();
       if (hralo) prehraj();
+      else ukazPozastaveni(); // load() zruší událost „pause“, která ještě nenastala
     }
     let hlidac = null;
     let hlidacCas = 0;
@@ -283,7 +302,7 @@
     audio.addEventListener('pause', zrusHlidace);
 
     // --- Ovládací prvky ------------------------------------------------------------------
-    bPlay.addEventListener('click', () => (audio.paused ? prehraj() : audio.pause()));
+    bPlay.addEventListener('click', () => (audio.paused ? prehraj() : pozastav()));
     bPrev.addEventListener('click', () => krok(-1));
     bNext.addEventListener('click', () => krok(1));
     // Pruh se šipkami pod snímkem (hlavně pro procvičování a prohlížení bez zvuku); snímek
@@ -341,7 +360,7 @@
       const pole = t.closest('select, input, textarea');
       if (e.key === ' ' && !pole && !t.closest('button, a, summary, [data-bs-toggle]')) {
         e.preventDefault();
-        if (audio.paused) prehraj(); else audio.pause();
+        if (audio.paused) prehraj(); else pozastav();
       } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !pole) {
         e.preventDefault();
         krok(e.key === 'ArrowLeft' ? -1 : 1);

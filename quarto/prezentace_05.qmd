@@ -9,7 +9,7 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 5; neupravujte ručně.
      Zdroje: presentations/kapitola_05/kapitola_05_pravdepodobnost.pptx (sha256 c72fdfa22c7144fe292ca8e3f666fb7c383a1428e8b67fcc1850da4513c57000),
-     presentations/kapitola_05/kapitola_05_poznamky.docx (sha256 0501f7dc712f8d175e8cf659d48bb57cc5f2f1313256c87f1f5a69255ec909b7),
+     presentations/kapitola_05/kapitola_05_poznamky.docx (sha256 fe48b700002e63b49aaeb2e193844bea22069433987bda6229100825db197ebd),
      presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar_manifest.json (sha256 5036b70241c2e9f2fb642fb3d48360a0a997c6cf8b95ae49aa7f94fde1c23d09). -->
 
 # Kapitola 5: Pravděpodobnost {#sec-prezentace-05 .unnumbered}
@@ -1183,7 +1183,7 @@ Zvukový výklad provází snímky 1–35 a trvá 50 minut. Namluvil jej synteti
 [Bez zvukového výkladu]{.prez-cas-snimku}
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
-- Čtvrtá úloha procvičuje rozpoznání čtyř typických chyb. U každého výroku má student pojmenovat chybu a říct, jak úvahu opravit.
+- Čtvrtá úloha procvičuje rozpoznání čtyř typických chyb. U každého výroku pojmenujte chybu a řekněte, jak úvahu opravit.
 
 - **a) Záměna podmínky.** Senzitivita je *P*(pozitivní \| porucha), výrok mluví o *P*(porucha \| pozitivní). Tu nelze určit bez prevalence a specificity; *při vzácné poruše bývá výrazně nižší* než senzitivita.
 

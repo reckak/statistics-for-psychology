@@ -9,7 +9,7 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 6; neupravujte ručně.
      Zdroje: presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani.pptx (sha256 3028600c7ab13d3df199584131b109495b698f0c571717f465a3aab12b7b9b8f),
-     presentations/kapitola_06/kapitola_06_poznamky.docx (sha256 d1afde5d36610abd4e1287be9edaeb272e9bd11e93a9c892ebce2633b0b27ae5),
+     presentations/kapitola_06/kapitola_06_poznamky.docx (sha256 4e27b8b24d4e4cb09ccbd09edca11df50193c865e5d7894eeb6df9d624742131),
      presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json (sha256 3f103db2153d74994720014189d688c6ffcb2338be2cd981b47d45e1480e1806). -->
 
 # Kapitola 6: Výběrové rozdělení a testování hypotéz {#sec-prezentace-06 .unnumbered}
@@ -22,7 +22,7 @@ Zvukový výklad provází snímky 1–31 a trvá 48 minut. Namluvil jej synteti
 
 **Ovládání z klávesnice:** mezerník spustí nebo pozastaví nahrávku, šipky vlevo a vpravo přejdou na předchozí nebo další snímek. Prohlížeč si pamatuje, kde jste skončili.
 
-**Ke stažení:** [nahrávka výkladu (MP3, 35 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_06_vyberove_rozdeleni_a_testovani_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_cviceni.xlsx), [grafy k řešení úloh ze sešitu (PDF)](../presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_cviceni_grafy.pdf).
+**Ke stažení:** [nahrávka výkladu (MP3, 35 MB)](https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/kapitola_06_vyberove_rozdeleni_a_testovani_Adam_96k.mp3), [doprovodný sešit k procvičování (XLSX)](../presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_cviceni.xlsx), [grafy k řešení úloh ze sešitu (PDF)](../presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_cviceni_grafy.pdf), [grafy k řešení úlohy 4 na snímku 36 (PDF)](../presentations/kapitola_06/kapitola_06_uloha_4_sila_grafy.pdf).
 
 :::
 
@@ -1057,7 +1057,7 @@ Zvukový výklad provází snímky 1–31 a trvá 48 minut. Namluvil jej synteti
 
 - **a)** Parametry jsou populační průměry kapesného: μ~1~ u chlapců a μ~2~ u dívek ve 4. třídě (v populaci, o které chceme mluvit, ne ve výběru). Při oboustranném testu H~0~: μ~1~ − μ~2~ = 0, H~1~: μ~1~ − μ~2~ ≠ 0. Při jednostranném H~0~: μ~1~ − μ~2~ ≤ 0, H~1~: μ~1~ − μ~2~ \> 0. *Chybné jsou hypotézy o výběrových průměrech*, ty známe z dat.
 
-- **b)** Obvykle **oboustranný**: kdyby dívky dostávaly více, bylo by to také zajímavé a chtěli bychom to odhalit. Jednostranný test je obhajitelný jen tehdy, když opačný směr opravdu nezajímá, a jen pokud je zvolen **před sběrem dat**. Přijatelná je i volba jednostranného testu se zdůvodněním, pokud student uvede, že rozdíl ve prospěch dívek pak test nemůže označit za statisticky významný.
+- **b)** Obvykle **oboustranný**: kdyby dívky dostávaly více, bylo by to také zajímavé a chtěli bychom to odhalit. Jednostranný test je obhajitelný jen tehdy, když opačný směr opravdu nezajímá, a jen pokud je zvolen **před sběrem dat**. Přijatelná je i volba jednostranného testu se zdůvodněním, pokud uvedete, že rozdíl ve prospěch dívek pak test nemůže označit za statisticky významný.
 
 - **c)** Zamítnutí: rozdíl výběrových průměrů (v předpokládaném směru u jednostranného testu) tak velký vzhledem ke směrodatné chybě rozdílu, že padne do kritického oboru, tedy *p*-hodnota ≤ 0,05. Nezamítnutí: rozdíl malý vzhledem ke směrodatné chybě, například i rozdíl několika desítek korun při malém výběru a velké variabilitě kapesného. *Rozhoduje poměr rozdílu a směrodatné chyby, ne samotná velikost rozdílu.*
 
@@ -1117,7 +1117,7 @@ Zvukový výklad provází snímky 1–31 a trvá 48 minut. Namluvil jej synteti
 [Bez zvukového výkladu]{.prez-cas-snimku}
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
-- Pátá úloha procvičuje rozpoznání šesti typických chyb. U každého výroku má student chybu pojmenovat a výrok opravit.
+- Pátá úloha procvičuje rozpoznání šesti typických chyb. U každého výroku chybu pojmenujte a výrok opravte.
 
 - **a) Obrácení podmínky.** *p*-hodnota je *P*(takto extrémní data \| H~0~), ne *P*(H~0~ \| data). Správně: „Kdyby nulová hypotéza platila, vyšel by tak extrémní nebo extrémnější výsledek s pravděpodobností 0,02.“
 
