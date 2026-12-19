@@ -82,7 +82,9 @@ Pokud se tutor nespustí, oslovte jej výslovně, například: „Použij dovedn
 
 ## Instalace v Gemini {#sec-ai-tutor-gemini}
 
-Nahrání dovednosti:
+Nejjednodušší je přidat si tutora přímým odkazem. Přihlaste se do Gemini, otevřete [sdílenou dovednost **statistika-tutor**](https://gemini.google.com/customize/skills/d/1yxUi30YXEM7OxCMaA-yjdXcMZmgD3Wdk?usp=sharing) a přidejte si ji. Žádný soubor přitom nestahujete ani nenahráváte.
+
+Pokud odkaz nefunguje, nahrajte dovednost ze souboru:
 
 1. Otevřete **gemini.google.com** a přihlaste se.
 2. Otevřete **Přizpůsobit → Dovednosti**. Na stejné místo se dostanete také přes **Nastavení → Dovednosti**.
@@ -118,10 +120,13 @@ Několik rad pro práci s tutorem:
 
 ## Přechod na novou verzi {#sec-ai-tutor-nova-verze}
 
-Novou verzi tutora stáhnete stejnými odkazy z tabulky [-@tbl-ai-tutor-soubory]; co se v ní změnilo, uvádí [stránka vydání](https://github.com/reckak/statistics-for-psychology/releases). Nainstalujete ji takto:
+Novou verzi tutora stáhnete stejnými odkazy z tabulky [-@tbl-ai-tutor-soubory]; co se v ní změnilo, uvádí [stránka vydání](https://github.com/reckak/statistics-for-psychology/releases). Starou verzi není nutné předem mazat, nová ji nahradí:
 
-- **ChatGPT:** v nabídce Pluginy otevřete tutora a nahrajte nový archiv. Pokud tato možnost chybí, starý plugin odeberte a nainstalujte nový stejným postupem jako poprvé.
-- **Claude a Gemini:** starou dovednost **statistika-tutor** smažte a nahrajte nový soubor stejným postupem jako poprvé.
+- **ChatGPT:** v nabídce **Pluginy** otevřete plugin **Statistika pro psychology – AI tutor**, klikněte na tři tečky a zvolte **Upravit**. Potom klikněte znovu na tři tečky, tentokrát vedle tlačítka **Uložit a publikovat**, zvolte **Nahrát novou verzi** a vyberte stažený soubor.
+- **Claude:** postupujte stejně jako při [první instalaci](#sec-ai-tutor-claude). Na konci se Claude zeptá, zda má nahradit dosavadní verzi (**Replace existing plugin?**); potvrďte to tlačítkem **Replace**.
+- **Gemini:** nejjednodušší je otevřít [sdílenou dovednost **statistika-tutor**](https://gemini.google.com/customize/skills/d/1yxUi30YXEM7OxCMaA-yjdXcMZmgD3Wdk?usp=sharing) přímým odkazem, bez stahování a nahrávání souboru. Pokud jste tutora dříve nahráli ze souboru, můžete také stáhnout nový soubor, otevřít **Přizpůsobit → Dovednosti**, u dovednosti **statistika-tutor** kliknout na tři tečky, zvolit **Nahradit dovednost** a soubor vybrat. U dovednosti přidané odkazem tato volba není dostupná.
+
+Pokud volba pro nahrazení chybí, starou verzi odeberte a nainstalujte novou stejným postupem jako poprvé.
 
 Kterou verzi právě používáte, zjistíte dotazem „Jakou verzi tutora používáš?“
 

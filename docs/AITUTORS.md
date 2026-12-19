@@ -176,6 +176,10 @@ klienta; vydání nepodmiňuje.
   CSV, PY, TXT a MD, proto se registr přibaluje jako `KAPITOLY.txt` a licence
   kódu jako `LICENSE.txt`. Zda by Gemini přijal i jiné uspořádání, doloženo
   není; jde o pojistku podle pokynu autora z 2026-11-21.
+- Studentům je dovednost dostupná i přímým odkazem na sdílenou dovednost
+  ([upřesnění R79](rozhodnuti/ai-tutor.md#r79-upresneni-2026-12-19)). Po každém
+  vydání ji nahraď novou verzí, jinak odkaz nabízí starou; nahrání zůstává
+  krokem na výslovný pokyn autora.
 - Gemini dříve odmítl skill se 125 soubory. Přesný limit Google
   nezveřejňuje; kontrola exportu drží nejvýše 100 souborů jako projektovou
   pojistku. Dne 2026-11-21 klient přijal archiv s 36 soubory. Pokud by počet

@@ -148,8 +148,10 @@ souborů jako projektovou pojistku; doložený limit počtu souborů neznáme.
 
 Nahrání: Claude – Customize → Skills → + → Upload a skill (vyžaduje zapnuté
 spouštění kódu); Gemini – Přizpůsobit → Dovednosti → Vytvořit → Nahrát;
-ChatGPT – u existujícího pluginu **Další akce → Nahrát novou verzi**, nikoli
-přidání dalšího pluginu. Po nahrání ověřte verzi a čtení materiálů v novém chatu
+ChatGPT – u existujícího pluginu **⋯ → Upravit → ⋯ → Nahrát novou verzi**, nikoli
+přidání dalšího pluginu. Aktualizace v Claude je stejná jako první nahrání
+a končí potvrzením **Replace**; v Gemini slouží **⋯ → Nahradit dovednost**
+(rozhraní podle snímků autora z 2026-12-19). Po nahrání ověřte verzi a čtení materiálů v novém chatu
 bez příloh podle [testovací sady](../../scripts/tutor/smoke-prompts.md). Gemini
 může při nahrání ohlásit chybu, i když se dovednost uložila: ověřte stav
 v seznamu dovedností. Kontrola archivu nepotvrzuje, že klient soubory načte.
@@ -233,6 +235,10 @@ odkazy `releases/latest/download/…` ze stránky
 6. Teprve potom nahrajte novou verzi do cloudového pluginu ChatGPT podle
    odstavce výše. Stránka učebnice se při nové verzi nemění, pokud se
    nezměnil postup instalace nebo rozsah tutora.
+7. Novou verzí nahraďte také dovednost v Gemini, na kterou vede
+   [přímý odkaz ze stránky učebnice](../../quarto/ai_tutor.qmd). Ověřte, že
+   odkaz zůstal stejný a nabízí novou verzi; s vydáním na GitHubu se
+   nesynchronizuje.
 
 Přepínač `--report <soubor>` slouží jen k vyzkoušení pojistek nad upravenou
 kopií `overeni.json`; s `--draft` jej nelze použít.
