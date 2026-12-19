@@ -12,10 +12,10 @@
    přehrávání, jehož čas se 8 s nepohne. */
 (() => {
   'use strict';
-  // Rychlost přehrávání: posuvník s krokem 0,05.
-  const RYCHLOST = { min: 0.75, max: 2, krok: 0.05 };
+  // Rychlost přehrávání: číselné pole s krokem 0,01 (Page Up a Page Down po 0,1).
+  const RYCHLOST = { min: 0.75, max: 2, krok: 0.01, velkyKrok: 0.1 };
   const naKrok = r => Math.round(r / RYCHLOST.krok) / Math.round(1 / RYCHLOST.krok);
-  const fmtRychlost = r => `${naKrok(r).toFixed(2).replace('.', ',')}×`;
+  const fmtRychlost = r => naKrok(r).toFixed(2).replace('.', ',');
   const fmt = s => {
     s = Math.max(0, Math.floor(s || 0));
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = String(s % 60).padStart(2, '0');
@@ -42,6 +42,8 @@
     fwd: ikona('M8 3V1l4 3-4 3V5a4 4 0 1 0 4 4h2a6 6 0 1 1-6-6z'),
     vlevo: ikona('M10.5 1.5 12 3 7 8l5 5-1.5 1.5L4 8z'),
     vpravo: ikona('M5.5 1.5 4 3l5 5-5 5 1.5 1.5L12 8z'),
+    nahoru: ikona('M8 4.5 14 11.5H2z'),
+    dolu: ikona('M8 11.5 2 4.5h12z'),
   };
 
   function init(root) {
@@ -81,18 +83,67 @@
       znacky.append(z);
     }
     osa.append(znacky, posuvnik);
-    const rychlost = el('input', { type: 'range', min: String(RYCHLOST.min), max: String(RYCHLOST.max), step: String(RYCHLOST.krok), value: '1', 'aria-label': 'Rychlost přehrávání', 'aria-valuetext': fmtRychlost(1) });
-    const rychlostHodnota = el('span', { class: 'prez-rychlost-hodnota', 'aria-hidden': 'true' }, fmtRychlost(1));
-    const rychlostLabel = el('label', { class: 'prez-pole prez-rychlost' });
-    rychlostLabel.append(el('span', {}, 'Rychlost'), rychlost, rychlostHodnota);
-    const nastavRychlost = r => {
-      r = Math.min(RYCHLOST.max, Math.max(RYCHLOST.min, naKrok(r)));
-      rychlost.value = String(r);
-      rychlost.setAttribute('aria-valuetext', fmtRychlost(r));
-      rychlostHodnota.textContent = fmtRychlost(r);
+    // Textové pole místo type="number": WebKit s anglickým rozhraním v něm desetinnou čárku zahodí
+    // (z „1,25“ je 125) a mobilní prohlížeče u něj neukazují šipky. Krokují proto vlastní tlačítka.
+    const rychlost = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', spellcheck: 'false', role: 'spinbutton', 'aria-label': 'Rychlost přehrávání', 'aria-valuemin': String(RYCHLOST.min), 'aria-valuemax': String(RYCHLOST.max), title: `Rychlost od ${fmtRychlost(RYCHLOST.min)} do ${fmtRychlost(RYCHLOST.max)}` });
+    const krokovac = (d, ikonaHtml, popis) => {
+      const b = tlacitko(ikonaHtml, popis);
+      b.tabIndex = -1; // na klávesnici krokují šipky v poli
+      let odklad = null, opakovani = null, opakovalo = false;
+      const konec = () => {
+        clearTimeout(odklad);
+        clearInterval(opakovani);
+        if (opakovalo) ulozit();
+      };
+      b.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        e.preventDefault(); // fokus zůstane, kde byl
+        konec();
+        opakovalo = false;
+        odklad = setTimeout(() => {
+          opakovalo = true;
+          opakovani = setInterval(() => {
+            zmenRychlost(d * RYCHLOST.krok);
+            // Na mezi se tlačítko vypne a „pointerup“ ani „click“ už nemusí přijít.
+            if (b.disabled) { konec(); opakovalo = false; }
+          }, 60);
+        }, 400);
+      });
+      for (const u of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(u, konec);
+      b.addEventListener('click', () => {
+        // Po podržení tlačítka už se krokovalo opakovaně.
+        if (!opakovalo) zmenRychlost(d * RYCHLOST.krok);
+        opakovalo = false;
+        ulozit();
+      });
+      return b;
+    };
+    const bRychleji = krokovac(1, IKONY.nahoru, 'Zrychlit o 0,01');
+    const bPomaleji = krokovac(-1, IKONY.dolu, 'Zpomalit o 0,01');
+    const rychlostPole = el('span', { class: 'prez-cislo' });
+    rychlostPole.append(rychlost, bRychleji, bPomaleji);
+    const rychlostSkupina = el('div', { class: 'prez-pole prez-rychlost' });
+    rychlostSkupina.append(el('span', { 'aria-hidden': 'true' }, 'Rychlost'), rychlostPole, el('span', { 'aria-hidden': 'true' }, '×'));
+    const pouzijRychlost = r => {
+      rychlost.setAttribute('aria-valuenow', String(r));
+      rychlost.setAttribute('aria-valuetext', `${fmtRychlost(r)}×`);
+      bRychleji.disabled = r >= RYCHLOST.max;
+      bPomaleji.disabled = r <= RYCHLOST.min;
       // load() při obnově zdroje vrací rychlost na výchozí, proto se nastavuje i ta.
       audio.defaultPlaybackRate = audio.playbackRate = r;
     };
+    const nastavRychlost = r => {
+      r = Math.min(RYCHLOST.max, Math.max(RYCHLOST.min, naKrok(r)));
+      rychlost.value = fmtRychlost(r);
+      pouzijRychlost(r);
+    };
+    const zmenRychlost = d => nastavRychlost(audio.playbackRate + d);
+    // Zapsaná rychlost (s čárkou i tečkou), nebo NaN.
+    const zapsanaRychlost = () => {
+      const t = rychlost.value.trim().replace(/\s*[×x]$/, '').replace(',', '.');
+      return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+    };
+    nastavRychlost(1);
     const osnova = el('select', { 'aria-label': 'Přejít na snímek' });
     const skupiny = [
       [el('optgroup', { label: 'Výklad se zvukem' }), info.filter(s => s.start !== null)],
@@ -111,7 +162,7 @@
     const radek1 = el('div', { class: 'prez-radek' });
     radek1.append(bPrev, bBack, bPlay, bFwd, bNext, cas, osa);
     const radek2 = el('div', { class: 'prez-radek' });
-    radek2.append(osnovaLabel, rychlostLabel);
+    radek2.append(osnovaLabel, rychlostSkupina);
     panel.append(radek1, radek2, varovani, stav, audio);
     root.prepend(panel);
     root.classList.add('prez-aktivni');
@@ -313,9 +364,8 @@
       const obraz = s.el.querySelector('.prez-obraz');
       if (!obraz) continue;
       const pruh = el('div', { class: 'prez-navigace' });
-      const sipka = (d, ikona, text, popis) => {
-        const b = el('button', { type: 'button', class: `prez-sipka prez-sipka-${d < 0 ? 'vlevo' : 'vpravo'}`, 'aria-label': popis });
-        b.innerHTML = d < 0 ? `${ikona}<span>${text}</span>` : `<span>${text}</span>${ikona}`;
+      const sipka = (d, ikonaHtml, popis) => {
+        const b = tlacitko(ikonaHtml, popis, `prez-sipka prez-sipka-${d < 0 ? 'vlevo' : 'vpravo'}`);
         if (info[s.i + d]) b.addEventListener('click', () => krok(d));
         else b.disabled = true;
         return b;
@@ -326,20 +376,31 @@
       const vypln = el('span');
       vypln.style.width = `${(100 * s.cislo / posledni).toFixed(2)}%`;
       postup.append(vypln);
-      // V úzkém pruhu (mobil) se místo „Snímek 49 z 55“ ukáže kratší „49 / 55“.
-      const cislo = el('span', { class: 'prez-navigace-cislo' });
-      cislo.append(el('span', { class: 'prez-cislo-dlouhe' }, `Snímek ${s.cislo} z ${posledni}`),
-        el('span', { class: 'prez-cislo-kratke', 'aria-label': `Snímek ${s.cislo} z ${posledni}` }, `${s.cislo} / ${posledni}`));
-      stred.append(cislo, postup);
-      pruh.append(sipka(-1, IKONY.vlevo, 'Předchozí', 'Předchozí snímek'), stred,
-        sipka(1, IKONY.vpravo, 'Další', 'Další snímek'));
+      stred.append(el('span', { class: 'prez-navigace-cislo' }, `Snímek ${s.cislo} z ${posledni}`), postup);
+      pruh.append(sipka(-1, IKONY.vlevo, 'Předchozí snímek'), stred, sipka(1, IKONY.vpravo, 'Další snímek'));
       obraz.append(pruh);
     }
     bBack.addEventListener('click', () => posun(-10));
     bFwd.addEventListener('click', () => posun(10));
     osnova.addEventListener('change', () => jdiNa(info[Number(osnova.value)]));
-    rychlost.addEventListener('input', () => nastavRychlost(Number(rychlost.value)));
-    rychlost.addEventListener('change', ulozit);
+    // Platná hodnota se použije už při psaní; po potvrzení (Enter, opuštění pole) se zápis upraví na
+    // dvě desetinná místa a povolené rozmezí, nečitelný zápis se vrátí na platnou rychlost.
+    rychlost.addEventListener('input', () => {
+      const r = zapsanaRychlost();
+      if (r >= RYCHLOST.min && r <= RYCHLOST.max) pouzijRychlost(naKrok(r));
+    });
+    rychlost.addEventListener('change', () => {
+      const r = zapsanaRychlost();
+      nastavRychlost(Number.isNaN(r) ? audio.playbackRate : r);
+      ulozit();
+    });
+    rychlost.addEventListener('keydown', e => {
+      const d = { ArrowUp: RYCHLOST.krok, ArrowDown: -RYCHLOST.krok, PageUp: RYCHLOST.velkyKrok, PageDown: -RYCHLOST.velkyKrok }[e.key];
+      if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      zmenRychlost(d);
+      ulozit();
+    });
     posuvnik.addEventListener('input', () => {
       tazeni = true;
       const t = Number(posuvnik.value);

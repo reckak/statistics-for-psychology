@@ -1142,6 +1142,25 @@ patří také grafy k řešení jednotlivé úlohy prezentace; zatím je má jen
 kapitoly 6. **Doklad:** pokyn autora „Můžeš tedy tyto nedostatky opravit?“
 k oběma bodům závěrečné zprávy.
 
+<a id="r96-upresneni-2026-12-19"></a>
+
+**Upřesnění 2026-12-19 (ovládání a odkazy na vizualizace):**
+
+- **Ukazatel postupu:** „aby byl progress bar širší, myslím, že u tlačítek
+  "Předchozí" a "Další" stačí mít pouze šipky bez verbálních popisků“.
+- **Odkazy na vizualizace:** „V poznámkách bych zkontroloval, jestli obsahují
+  na vhodném místě odkaz na relevantní interaktivní vizualizaci (žádná
+  prezentace by ale neměla odkazovat na jednu a tutéž interaktivní
+  vizualizaci více než jednou).“ Odkazy jsou v podrobných poznámkách v DOCX,
+  které jsou hlavním místem jejich znění. Pravidlo R82 o poznámkách bez
+  odkazu na oddíl kapitoly platí dál a těchto odkazů se netýká.
+- **Rychlost:** „Rychlost bych místo slideru nechal stanovit něčím, jako ve
+  v shinyR numericInput s kroky po 0.01“. Nahrazuje posuvník s krokem 0,05
+  z [upřesnění 2026-12-16](#r96-upresneni-2026-12-16); rozsah 0,75–2×
+  zůstává.
+
+**Doklad:** zadání autora z 2026-12-19, citované výše.
+
 <a id="r97-scenare-bez-oznameni"></a>
 
 ## R97 — Scénáře bez oznámení snímků, desetinná čísla po číslicích

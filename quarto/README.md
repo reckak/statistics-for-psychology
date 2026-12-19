@@ -9,6 +9,40 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="ovladani-prehravace-2026-12-19"></a>
+
+## 2026-12-19 – Prezentace s výkladem: ovládání a odkazy na vizualizace
+
+Podle zadání autora
+([upřesnění R96](../docs/rozhodnuti/postupy-a-dokumentace.md#r96-upresneni-2026-12-19)):
+
+- **Pruh pod snímkem:** tlačítka na předchozí a další snímek mají jen šipku (název zůstává pro
+  čtečky obrazovky a v nápovědě). Ukazatel postupu zabírá celou zbylou šířku. Zkrácené číslo
+  snímku na mobilu už není potřeba.
+- **Rychlost:** místo posuvníku je číselné pole s tlačítky po 0,01. Je to textové pole, ne
+  `type="number"`: WebKit s anglickým rozhraním v něm desetinnou čárku zahodí, takže z „1,25“
+  vznikne 125.
+- **Odkazy na vizualizace:** v poznámkách nebyl žádný odkaz, jen snímek 8/23 vizualizaci zmiňoval.
+  Podrobné poznámky v DOCX nově odkazují na všech 16 vizualizací, každou v jedné prezentaci právě
+  jednou: 3/29, 4/17, 5/23, 5/31, 6/8, 6/26, 7/10, 7/13, 7/23, 8/13, 8/23, 8/26, 9/8, 9/19, 9/25
+  a 10/15 (kapitola/snímek). Kapitola 10 odkazuje na vizualizaci korelace dvakrát, prezentace jen
+  u Pearsonova *r*. Ke kapitolám 1 a 2 žádná vizualizace není.
+- **Kontrola:** generátor skončí chybou u opakovaného nebo neplatného odkazu a ohlásí vizualizaci
+  kapitoly, která v poznámkách chybí.
+
+Nahrávky vizualizace nezmiňují; dotčené snímky jsou zapsané v manifestech. PPTX se neměnily.
+
+**Kontroly:** převod DOCX přes Pandoc před úpravou a po ní se liší jen o uvedené odrážky; Word všech
+osm DOCX otevřel a převedl do PDF, tři strany byly prohlédnuty. Celá kniha se vykreslila bez varování.
+`check-html.cjs`, `check-table-layout.cjs` a `check-doc-maps.cjs` bez chyb. `check-prehravac.cjs`
+s novými testy pole rychlosti, šířky ukazatele a odkazů prošel u kapitol 1–10 v Chromiu i WebKitu
+s místními nahrávkami. Chybové stavy generátoru byly vyvolány na kopii mimo projekt. Nové ovládání
+bylo prohlédnuto na snímku 8/23 v Chromiu na počítači i mobilu a ve WebKitu na mobilu.
+
+**Omezení:** neověřeno v Safari ani na iPhonu a s nahrávkami z vydání. WebKit pro Windows při
+emulaci mobilu stránku vodorovně přetéká o 37 px; s původním přehrávačem je to stejné a bez
+emulace mobilu k tomu nedochází.
+
 <a id="oprava-prehravace-2026-12-18"></a>
 
 ## 2026-12-18 – Přehrávač prezentací: pozastavení a posun při obnově nahrávky

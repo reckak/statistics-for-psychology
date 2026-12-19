@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 4; neupravujte ručně.
      Zdroje: presentations/kapitola_04/kapitola_04_normalni_rozdeleni.pptx (sha256 19aa0e9fbc6fec251baff144faee8d093cf04ce6bb42e8afc466daeb2920d875),
-     presentations/kapitola_04/kapitola_04_poznamky.docx (sha256 3c8e9ce7c60a0ef45753fdbc38c48680b1804a34583003c94b6fc9c8de1c9862),
-     presentations/kapitola_04/kapitola_04_normalni_rozdeleni_scenar_manifest.json (sha256 51144c9d5699ee6a54116ce6ba4019362d302706f88ce1d5861a4626b2200d2d). -->
+     presentations/kapitola_04/kapitola_04_poznamky.docx (sha256 4207766431d51aca6989141408dc03c407df3e0d3f9529eb679d2d9f266e4525),
+     presentations/kapitola_04/kapitola_04_normalni_rozdeleni_scenar_manifest.json (sha256 f3735fb1a7e1dac088cce0390f21b5edad92553dd22df563dc54981203663a59). -->
 
 # Kapitola 4: Normální rozdělení a standardní skóry {#sec-prezentace-04 .unnumbered}
 
@@ -529,6 +529,8 @@ Zvukový výklad provází snímky 1–33 a trvá 33 minut. Namluvil jej synteti
 - Hranice **horních 5 %** je naproti tomu 95. percentil: vlevo 95 %, vpravo 5 %. *Chvost tu nepůlíme*: =NORM.INV(0,95;50;10) vrací **66,45 bodu**.
 
 - Obrázek obě úlohy staví vedle sebe. Interval vpravo popisuje rozdělení **jednotlivých výsledků** v zadaném modelu. Není to interval spolehlivosti průměru, s nímž se setkáme později, a ani meze prostředních 95 % nejsou samy hranicí zdraví nebo diagnostickým prahem.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_normalni_rozdeleni.qmd) si zvolíte průměr a směrodatnou odchylku normálního modelu a zjistíte podíl pod hranicí, nad ní i mezi dvěma mezemi. Umí i opačný postup: k zadanému podílu najde meze prostředních 95 % nebo hranici horních 5 %.
 
 - **Otázka k zamyšlení:** *Kde začíná dolních 5 % modelu N(50, 10)?*
 

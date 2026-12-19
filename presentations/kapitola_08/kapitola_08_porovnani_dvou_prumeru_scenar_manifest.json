@@ -1954,5 +1954,25 @@
       }
     ],
     "date": "2026-12-18"
-  }
+  },
+  "post_audio_presentation_edits": [
+    {
+      "date": "2026-12-19",
+      "slide": 13,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_prinos_parovani.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    },
+    {
+      "date": "2026-12-19",
+      "slide": 23,
+      "change": "Podrobné poznámky v DOCX: zmínka o interaktivní vizualizaci na webu učebnice nahrazena odrážkou „Vyzkoušejte si“ s odkazem na viz_cohenovo_d.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    },
+    {
+      "date": "2026-12-19",
+      "slide": 26,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_dva_intervaly.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    }
+  ]
 }

@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 10; neupravujte ručně.
      Zdroje: presentations/kapitola_10/kapitola_10_korelace.pptx (sha256 4b2f4952a5173abcc137fe1392f19fc35dd6a94a5744192c087cc91792076318),
-     presentations/kapitola_10/kapitola_10_poznamky.docx (sha256 a4ee0ec7be1ed9b3f81f368692c9d3c56c5ae7fe5b99c49f11665a0c64abf94e),
-     presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json (sha256 6d3aaa992364d915982fe703db6676bb94b124da143bfed447d622a53fe2a135). -->
+     presentations/kapitola_10/kapitola_10_poznamky.docx (sha256 29aa33a0ce89aea762c0d6cf823462e66296962da206ed48067f0483c455ea3f),
+     presentations/kapitola_10/kapitola_10_korelace_scenar_manifest.json (sha256 cdd43eaefd04aea5fc26da94b480373196b354056d90956f208da938108469eb). -->
 
 # Kapitola 10: Korelace {#sec-prezentace-10 .unnumbered}
 
@@ -409,6 +409,8 @@ Zvukový výklad provází snímky 1–47 a trvá 34 minut. Namluvil jej synteti
 - Čím blíže je \|*r*\| jedné, tím těsněji body sledují přímku. Při *r* = 1 nebo −1 leží na přímce všechny. Obrátíme-li škálu úzkosti na klid před testem výpočtem 50 − úzkost, změní se *r* z −0,788 na +0,788.
 
 - Je-li úzkost všech studentů stejná, její směrodatná odchylka je nulová a *r* nelze vypočítat. Při *r* = 0 se obě veličiny mohou měnit a mohou spolu souviset například ve tvaru U.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_korelace.qmd) nastavíte *r* posuvníkem a uvidíte, jak se mění rozmístění bodů v grafu. Body lze také přesouvat, přidávat a mazat a sledovat, jak *r* změní jediný bod.
 
 - **Otázka k zamyšlení:** *Která lineární souvislost je těsnější, r = −0,90, nebo 0,40?*
 

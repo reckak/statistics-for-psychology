@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 7; neupravujte ručně.
      Zdroje: presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence.pptx (sha256 baddb28bddfb1be175bae9345536cb7009f426b9b1a27062fb9521db7878f8f7),
-     presentations/kapitola_07/kapitola_07_poznamky.docx (sha256 c44206028157a25587a72110445401fef31267f28171a3d7ca808b4074b04786),
-     presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar_manifest.json (sha256 5423c5f6597c349d24db608c5f3aa478adf144541d421d777f2e564334aca9bb). -->
+     presentations/kapitola_07/kapitola_07_poznamky.docx (sha256 911705da09461c0747c1ee7ceb5e885b35167ad4a33018031abafe1ccf938edd),
+     presentations/kapitola_07/kapitola_07_interval_t_test_a_ekvivalence_scenar_manifest.json (sha256 bf0e0bb469f987c2c67721d81453f6858f3fccec6675c077841a81f3a98136ed). -->
 
 # Kapitola 7: Interval spolehlivosti pro populační průměr, jednovýběrový *t*-test a test ekvivalence {#sec-prezentace-07 .unnumbered}
 
@@ -320,6 +320,8 @@ Zvukový výklad provází snímky 1–32 a trvá 41 minut. Namluvil jej synteti
 
 - *t*-rozdělení má jediný parametr, **stupně volnosti** *v*; pro jeden výběr je jich *n* − 1, stejně jako u dělení výběrového rozptylu ve třetí kapitole. Pro 25 studentů je to 24. Je souměrné kolem nuly, ale má **těžší chvosty**: hodnoty daleko od nuly jsou pravděpodobnější. Vpravo vidíme, že s rostoucím počtem stupňů volnosti se blíží normované normální křivce. *Neexistuje hranice, od které by byl rozdíl nulový; pravidlo „od 30 je to normální“ je jen hrubé přiblížení.*
 
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_t_rozdeleni.qmd) nastavíte 1 až 100 stupňů volnosti a uvidíte, jak se *t*-rozdělení blíží normovanému normálnímu a jak velkou chybu by přinesla náhrada *t*-rozdělení normálním modelem.
+
 - **Otázka k zamyšlení:** *Proč s rostoucím počtem pozorování mizí rozdíl mezi t-rozdělením a normovaným normálním rozdělením?*
 
   <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
@@ -413,6 +415,8 @@ Zvukový výklad provází snímky 1–32 a trvá 41 minut. Namluvil jej synteti
 - *Široký interval tu neznamená horší výběr, jen výběr, ve kterém se studenti náhodou lišili víc.* Úzký interval zase nezaručuje, že parametr zachytil: některé úzké intervaly vznikly z výběrů s malou *s* a minuly μ právě proto, že podcenily nejistotu.
 
 - Co kdybychom při neznámé σ ponechali násobek 1,96? Za normálního modelu lze pokrytí takového chybného postupu spočítat přesně: pro 25 lidí 93,8 %, pro 10 lidí 91,8 % a pro 5 lidí 87,8 %. *Čím menší výběr, tím víc chybný postup slibuje, než splní.* Jde o teoretické dlouhodobé pokrytí; simulace se sto opakováními se k takovým hodnotám jen přibližuje, stejně jako 94 a 96 k 95 %.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_pokryti_intervalu.qmd) vylosujete libovolný počet výběrů a na týchž výběrech porovnáte, jak často populační průměr zachytí interval se známou σ, interval s *t*-kvantilem a chybný postup s násobkem 1,96.
 
 - **Otázka k zamyšlení:** *Proč se při známé σ šířka intervalu mezi výběry neměnila, ale při výběrové směrodatné odchylce ano?*
 
@@ -707,6 +711,8 @@ Zvukový výklad provází snímky 1–32 a trvá 41 minut. Namluvil jej synteti
 - Tatáž hodnota 49,76 je horní mezí **90% oboustranného intervalu (42,24; 49,76)**: ten nechává 5 % v každém chvostu, takže jeho horní mez je přesně horní mezí 95% jednostranného intervalu. *Obecně jednostrannému testu na hladině α odpovídá jednostranný interval se spolehlivostí 1 − α a stejnou mez má oboustranný interval se spolehlivostí 1 − 2α.* Pozor na směr: pro alternativu „větší“ rozhoduje dolní mez.
 
 - Proč ve zprávách uvádíme spíše 90% oboustranný interval než jednostranný? Jednostranný interval (−∞; 49,76\] říká jen, že průměr je nejvýše 49,76; neříká, jak daleko pod normou může průměr ještě ležet. 90% interval odpovídá na obě otázky: horní mez rozhoduje test a dolní mez 42,24 ukazuje, že s daty je slučitelný i průměr téměř o 8 bodů pod normou. Tento vztah využijeme u testu ekvivalence.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_interval_a_test.qmd) měníte testovanou hodnotu, výběrový průměr, hladinu významnosti i směr testu. Uvidíte, že test nezamítá hodnoty uvnitř odpovídajícího intervalu a hodnoty mimo něj zamítá.
 
 - **Otázka k zamyšlení:** *Která mez kterého intervalu by rozhodovala jednostranný test „větší“ na hladině 0,01?*
 

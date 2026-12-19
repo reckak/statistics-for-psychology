@@ -12,7 +12,7 @@
    - soubory ke stažení, pokud existují: doprovodný sešit *_cviceni.xlsx, grafy k jeho řešení
      *_cviceni_grafy.pdf, sešit výkladu *_vyklad.xlsx a grafy k řešení jednotlivé úlohy
      prezentace *_uloha_N_*_grafy.pdf,
-   - název kapitoly z quarto/kapitola_NN.qmd.
+   - název kapitoly a její odkazy na interaktivní vizualizace z quarto/kapitola_NN.qmd.
    Výstup: quarto/prezentace_NN.qmd. Stránku negeneruje CI (PowerPoint ani DOCX tam nejsou);
    výsledek se commituje. S --kontrola jen porovná vygenerovaný obsah s uloženým souborem
    a skončí chybou, pokud se liší (zdroje se změnily bez nového vygenerování). */
@@ -35,6 +35,7 @@ const nn = String(kapitola).padStart(2, '0');
 const rel = p => path.relative(ROOT, p).split(path.sep).join('/');
 const fail = msg => { console.error(`Chyba: ${msg}`); process.exit(1); };
 const RELEASE = 'https://github.com/reckak/statistics-for-psychology/releases/download/prezentace-audio/';
+const WEB = 'https://reckak.github.io/statistics-for-psychology/quarto/';
 // Textové soubory hashujeme s konci řádků LF, aby hash nezávisel na core.autocrlf.
 const sha = file => {
   let data = fs.readFileSync(file);
@@ -82,7 +83,8 @@ if (!web || !web.url || !web.bytes || !web.duration_seconds) fail(`manifest ${re
 const starts = web.chapter_starts;
 if (!Array.isArray(starts) || !starts.length) fail(`manifest ${rel(manifestPath)} nemá web_audio.chapter_starts`);
 const tituly = new Map(((manifest.audio && manifest.audio.chapter_starts) || []).map(c => [c.slide, c.title]));
-const nazevKapitoly = (fs.readFileSync(kapQmd, 'utf8').match(/^# (.+?)\s*\{#sec-kapitola-\d+\}/m) || [])[1];
+const kapText = fs.readFileSync(kapQmd, 'utf8');
+const nazevKapitoly = (kapText.match(/^# (.+?)\s*\{#sec-kapitola-\d+\}/m) || [])[1];
 if (!nazevKapitoly) fail(`v ${rel(kapQmd)} nenalezen nadpis kapitoly`);
 
 // --- Poznámky z DOCX ------------------------------------------------------------
@@ -144,6 +146,16 @@ const otazka = b => {
   if (!m) fail(`otázku k zamyšlení se nepodařilo rozdělit na otázku a odpověď: ${b.slice(0, 120)}`);
   return `- ${m[1]}\n\n  <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>\n\n  ${m[2].replace(/\n/g, '\n  ')}\n\n  </details>`;
 };
+// Odkazy na interaktivní vizualizace mají v DOCX úplnou adresu webu, na stránce vedou na soubor knihy.
+// Každá vizualizace smí být v jedné prezentaci odkázána jen jednou.
+const vizualizace = new Map();
+const naVizualizace = (b, cislo) => b.replace(/\]\(([^)\s]*\bviz_[^)\s]*)\)/g, (_, adresa) => {
+  const viz = (adresa.startsWith(WEB) && adresa.slice(WEB.length).match(/^(viz_[a-z0-9_]+)\.html$/) || [])[1];
+  if (!viz || !fs.existsSync(path.join(ROOT, `quarto/${viz}.qmd`))) fail(`snímek ${cislo} odkazuje na neznámou vizualizaci: ${adresa}`);
+  if (vizualizace.has(viz)) fail(`na vizualizaci ${viz} odkazují snímky ${vizualizace.get(viz)} a ${cislo}; v prezentaci smí být jen jednou`);
+  vizualizace.set(viz, cislo);
+  return `](${viz}.qmd)`;
+});
 let otazek = 0, vynechano = 0;
 const telo = s => s.telo.split(/\n{2,}/).filter(b => {
   const pokyn = ORGANIZACE.test(b.trim());
@@ -151,7 +163,7 @@ const telo = s => s.telo.split(/\n{2,}/).filter(b => {
   return !pokyn;
 }).map(b => {
   if (OTAZKA.test(b.trim())) otazek += 1;
-  return otazka(b.trim());
+  return naVizualizace(otazka(b.trim()), s.cislo);
 }).join('\n\n').trim();
 // Poznámky k úlohám a k sešitu obsahují řešení, proto jsou sbalené. Ostatní snímky bez zvuku (úvod
 // „Procvičování“, popis cvičné studie) řešení nemají a jejich poznámky zůstávají vidět.
@@ -201,6 +213,9 @@ for (const s of seznam) {
 out.push(':::', '');
 out.push('```{=html}', '<script src="../assets/prezentace/prehravac.js" defer></script>', '```', '');
 const text = out.join('\n');
+for (const viz of new Set([...kapText.matchAll(/\]\((viz_[a-z0-9_]+)\.qmd/g)].map(m => m[1]))) {
+  if (!vizualizace.has(viz)) console.warn(`Upozornění: kapitola odkazuje na vizualizaci ${viz}, poznámky prezentace ne.`);
+}
 
 const cil = path.join(ROOT, `quarto/prezentace_${nn}.qmd`);
 if (jenKontrola) {
@@ -209,7 +224,7 @@ if (jenKontrola) {
   console.log(`${rel(cil)} odpovídá zdrojům.`);
 } else {
   fs.writeFileSync(cil, text);
-  console.log(`${rel(cil)}: ${seznam.length} snímků, se zvukem ${seznam.length - procvicovani.length}, procvičování ${procvicovani.length}, otázek k zamyšlení ${otazek}, vynechaných organizačních pokynů ${vynechano}.`);
+  console.log(`${rel(cil)}: ${seznam.length} snímků, se zvukem ${seznam.length - procvicovani.length}, procvičování ${procvicovani.length}, otázek k zamyšlení ${otazek}, vynechaných organizačních pokynů ${vynechano}, odkazů na vizualizace ${vizualizace.size}.`);
   const bezReseni = procvicovani.filter(s => !maReseni(s)).map(s => `${s.cislo} („${s.titulek}“)`);
   if (bezReseni.length) console.log(`  Procvičování s viditelnými poznámkami (bez bloku „Ukázat řešení“): ${bezReseni.join(', ')}.`);
 }
