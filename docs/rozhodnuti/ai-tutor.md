@@ -157,6 +157,17 @@ není součástí PDF ani balíčku tutora. Upřesňuje [R64](#r64-pravidla-ai-t
 [AITUTORS.md](../AITUTORS.md#verze-a-vydání), postup v
 [provozním návodu](../provoz/ai-tutor.md#vydani-ai-tutora-na-githubu).
 
+<a id="r79-upresneni-2026-12-19"></a>
+
+### Upřesnění R79 — Přímý odkaz na dovednost v Gemini, 2026-12-19
+
+Autor popsal postup aktualizace na všech třech platformách, dodal
+[přímý odkaz na sdílenou dovednost v Gemini](https://gemini.google.com/customize/skills/d/1yxUi30YXEM7OxCMaA-yjdXcMZmgD3Wdk?usp=sharing)
+a napsal: „Ten bych tam vložil jako nejjednodušší alternativu, jednodušší než
+postup přes samostatné stažení a nahrání.“ Stránka učebnice proto u Gemini
+uvádí nejprve tento odkaz a potom soubor z vydání na GitHubu. Ostatní části
+R79 se nemění. Sdílenou dovednost je třeba po každém vydání nahradit zvlášť.
+
 <a id="r85-tutor-kapitoly-obrazky-tempo"></a>
 
 ## R85 — Tutor 0.4.0: všechny kapitoly, tempo výkladu, obrázky v odpovědi a data ke grafům

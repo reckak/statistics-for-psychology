@@ -34,6 +34,24 @@ změnil jen tento skript.
 
 **Omezení:** neověřeno v Safari ani na iPhonu.
 
+<a id="aktualizace-tutora-2026-12-19"></a>
+
+## 2026-12-19 – AI tutor: postup přechodu na novou verzi
+
+Podle popisu a snímků autora upraven oddíl „Přechod na novou verzi“ na stránce
+[AI tutor](ai_tutor.qmd#sec-ai-tutor-nova-verze): starou verzi není nutné předem mazat. U Gemini
+stránka nově uvádí jako nejjednodušší cestu přímý odkaz na sdílenou dovednost, a to i při první
+instalaci ([upřesnění R79](../docs/rozhodnuti/ai-tutor.md#r79-upresneni-2026-12-19)).
+Postup vydání doplněn o nahrazení sdílené dovednosti v Gemini.
+
+Odkaz jsem otevřel v přihlášeném účtu: zobrazí dovednost jen pro čtení a volba **Nahradit dovednost**
+je u ní neaktivní. Dovednost už v účtu byla nainstalovaná, takže obrazovka prvního přidání zůstala
+neověřená, stejně jako verze za odkazem a to, zda se přidaná dovednost po vydání aktualizuje sama.
+Postupy v ChatGPT a Claude jsem nezkoušel; vycházejí ze snímků a popisu autora.
+
+Vykreslena jen tato stránka. Na šířce 1360 a 375 px nepřetéká a odkazy uvnitř stránky mají cíl;
+`check-doc-maps.cjs --require-sources` prošel bez chyb. Úplná kontrola webu `check-html.cjs` neběžela.
+
 <a id="prezentace-s-vykladem-opravy-2026-12-18"></a>
 
 ## 2026-12-18 – Prezentace s výkladem: oslovení v řešeních a grafy k úloze 4
