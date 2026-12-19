@@ -118,6 +118,18 @@ vyučujícího ani odkaz na příslušný oddíl kapitoly v nich neuváděj
 - Rozsah poznámek přizpůsob významu a obtížnosti tématu. Neprodlužuj
   je opakováním stejné myšlenky.
 
+<a id="odkazy-na-vizualizace"></a>
+
+- Na každou interaktivní vizualizaci, na kterou odkazuje kapitola, odkaž
+  i v podrobných poznámkách její prezentace, **v jedné prezentaci vždy jen
+  jednou**
+  ([upřesnění R96](rozhodnuti/postupy-a-dokumentace.md#r96-upresneni-2026-12-19)).
+  Vyber snímek, na kterém už je vyložené to, co vizualizace ukazuje.
+  Odkaz patří do samostatné odrážky „**Vyzkoušejte si:** V interaktivní
+  vizualizaci …“ před otázkou k zamyšlení a vede na úplnou adresu stránky
+  vizualizace na webu. Jedna až dvě věty řeknou, co student nastaví
+  a čeho si všimne.
+
 ## Otázky, procvičování a řešení
 
 - Ke každému výkladovému slidu navrhni jednu krátkou otázku

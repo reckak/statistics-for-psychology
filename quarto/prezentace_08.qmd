@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 8; neupravujte ručně.
      Zdroje: presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru.pptx (sha256 c949d1ec5e186eef32ab048966d9f50b3c746bc8ad7b0a59509d4f855d0d3172),
-     presentations/kapitola_08/kapitola_08_poznamky.docx (sha256 5f6b7b6474156cc723f33920ed1a3da42cbef5b0909a36b49f2633d7b62004f2),
-     presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json (sha256 d80376a899f90a7fb052d1bb56bb078d6e90d9a5b55a863bbb0c36d21a7cf7ae). -->
+     presentations/kapitola_08/kapitola_08_poznamky.docx (sha256 802536edd7cd4e99d38eba6e15bd9ff03ced2655463792e76e0208df88123342),
+     presentations/kapitola_08/kapitola_08_porovnani_dvou_prumeru_scenar_manifest.json (sha256 c45db13f3149d85c0223b3db423d390357a313f9a3e2a610ce7232394e9f2820). -->
 
 # Kapitola 8: Porovnání dvou průměrů {#sec-prezentace-08 .unnumbered}
 
@@ -388,6 +388,8 @@ Zvukový výklad provází snímky 1–31 a trvá 42 minut. Namluvil jej synteti
 
 - Párová studie odhadne průměrný rozdíl velmi přesně, jestliže se hodnoty jednotlivých lidí mezi měřeními mění přibližně o stejný kus. U opakovaného měření téhož testu je to běžné, ale je dobré to ověřit pohledem na data, jako na tomto grafu.
 
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_prinos_parovani.qmd) nastavíte, jak velké jsou stabilní rozdíly mezi lidmi a jak moc kolísá výkon téhož člověka mezi měřeními. Uvidíte, kdy a o kolik párová analýza odhad průměrného rozdílu zpřesní.
+
 - **Otázka k zamyšlení:** *Jak by vypadal graf, ve kterém by párování nepomohlo?*
 
   <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
@@ -698,7 +700,7 @@ Zvukový výklad provází snímky 1–31 a trvá 42 minut. Namluvil jej synteti
 
 - Smysl společné směrodatné odchylky stojí na předpokladu shodných rozptylů. Liší-li se rozptyly výrazně, jako ve variantě B, je lepší *d* vztáhnout k jedné zvolené skupině, nejčastěji kontrolní, a výslovně to uvést. Ve variantě B je to skupina po běžném spánku: *d* = 8,00 / 7,97 ≈ 1,00. Průměr skupiny po krátkém spánku byl nižší přibližně o jednu směrodatnou odchylku skóru běžně spících studentů.
 
-- Na webu učebnice je interaktivní vizualizace, ve které lze *d* nastavit posuvníkem a vidět, jak se obě rozdělení překrývají.
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_cohenovo_d.qmd) nastavíte *d* posuvníkem a uvidíte, jak se obě rozdělení překrývají a co takový rozdíl znamená pro jednotlivé lidi.
 
 - **Otázka k zamyšlení:** *Co se stane s t a co s d, když studii zopakujeme s dvojnásobným počtem lidí a průměry i směrodatné odchylky vyjdou podobně?*
 
@@ -785,6 +787,8 @@ Zvukový výklad provází snímky 1–31 a trvá 42 minut. Namluvil jej synteti
 - U párových dat je situace ještě jednoznačnější. Třetí a čtvrtý panel ukazují dvanáct studentů z varianty A: intervaly obou podmínek se překrývají téměř celé, a přesto interval průměrného párového rozdílu (1,98; 5,02) leží daleko od nuly. Ze dvou samostatných intervalů totiž nevyčteme, jak spolu hodnoty uvnitř dvojic souvisejí.
 
 - **Častý omyl:** „intervaly se překrývají, tedy se průměry neliší“. *Správně: o rozdílu rozhodujeme podle intervalu pro rozdíl nebo podle odpovídajícího testu.* Grafy průměrů s intervaly jsou užitečné, ukazují, kde průměry leží a jak přesně jsou odhadnuty; na otázku po rozdílu ale odpovídá jen interval rozdílu.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_dva_intervaly.qmd) měníte průměry, směrodatné odchylky a velikosti skupin a sledujete, kdy se oba intervaly překrývají, a rozdíl průměrů je přesto statisticky významný.
 
 - **Otázka k zamyšlení:** *Platí aspoň opačné pravidlo, že když se intervaly dvou nezávislých skupin vůbec nepřekrývají, je rozdíl statisticky významný?*
 

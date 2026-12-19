@@ -58,8 +58,10 @@ z kořene repozitáře; příklady jsou pro kapitolu 10.
    ```
 
    Skript skončí chybou, když obrázky neodpovídají aktuálnímu PPTX, titulky v PPTX a DOCX se
-   liší, chybí poznámky, časy snímků nerostou nebo přesahují délku nahrávky. Změněný titulek
-   proti nahrávce jen ohlásí. Volba `--kontrola` nic nezapisuje a ověří, že uložená stránka
+   liší, chybí poznámky, časy snímků nerostou nebo přesahují délku nahrávky. Chybou je i odkaz
+   na neexistující vizualizaci a druhý odkaz na tutéž; adresy vizualizací na webu převede na
+   odkazy uvnitř knihy. Změněný titulek proti nahrávce a vizualizaci kapitoly, která v poznámkách
+   chybí, jen ohlásí. Volba `--kontrola` nic nezapisuje a ověří, že uložená stránka
    odpovídá zdrojům.
 5. **Kniha.** Novou stránku zařaďte do části „Prezentace s výkladem“ v `_quarto.yml` a doplňte
    v `check-html.cjs` seznam stránek této části. Soubory ke stažení zahrnují vzory mezi
@@ -143,7 +145,7 @@ existuje, obnovte a nahrávku ve vydání nahraďte současně.
   této části (tak běží v CI).
 
   Testovací server podává nahrávku zpomaleně a s „podepsanými“ adresami jako GitHub a ověří
-  shodu se zdroji, synchronizaci, ovládání, procvičování, konec nahrávky, obnovu po HTTP 403,
+  shodu se zdroji, odkazy na vizualizace, synchronizaci, ovládání, procvičování, konec nahrávky, obnovu po HTTP 403,
   shodu délky nahrávky se stránkou a varování při jiné délce, uloženou pozici a rozložení
   na počítači i mobilu. Vzácné souběhy při obnově zdroje (pozastavení těsně před obnovou,
   neprovedený posun po ní) vyvolá uměle. Snímky obrazovky ukládá do `tmp/verification/`.

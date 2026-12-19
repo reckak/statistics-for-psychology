@@ -47,6 +47,10 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
   „Ukázat řešení“. Týká se snímků s titulkem „Úloha N“ a „Práce v Excelu“.
   Poznámky ostatních snímků procvičování (úvod, popis cvičné studie) řešení
   nemají a zůstávají vidět.
+- **Odkazy na interaktivní vizualizace** jsou v podrobných poznámkách
+  v odrážce „Vyzkoušejte si:“ podle
+  [PREZENTACE.md](PREZENTACE.md#odkazy-na-vizualizace). Na stránce vedou
+  na stránku vizualizace v knize.
 - **Soubory ke stažení:** vedle nahrávky stránka nabízí doprovodný sešit
   k procvičování (`*_cviceni.xlsx`), grafy k jeho řešení
   (`*_cviceni_grafy.pdf`), sešit výkladu (`*_vyklad.xlsx`) a grafy k řešení
@@ -67,14 +71,17 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 ## Přehrávač
 
 - **Ovládání:** přehrát a pozastavit, posun o 10 s, předchozí a další
-  snímek, osnova s titulky snímků, rychlost 0,75–2× posuvníkem s krokem 0,05
-  a časová osa se značkami začátků snímků. Mezerník spouští a pozastavuje,
-  šipky přecházejí mezi snímky. Popisky ovládání jsou české.
+  snímek, osnova s titulky snímků, rychlost a časová osa se značkami začátků
+  snímků. Mezerník spouští a pozastavuje, šipky přecházejí mezi snímky.
+  Popisky ovládání jsou české.
+- **Rychlost:** číselné pole 0,75–2× s tlačítky po 0,01 (podržené tlačítko
+  krokuje dál). Hodnotu lze i zapsat, s čárkou nebo tečkou. V poli fungují
+  šipky nahoru a dolů po 0,01 a Page Up a Page Down po 0,1. Hodnota mimo
+  rozmezí se upraví na mez, nečitelný zápis se vrátí na platnou rychlost.
 - **Šipky pod snímkem:** v pruhu pod obrázkem jsou dvě stejně široká
-  tlačítka na předchozí a další snímek a mezi nimi číslo snímku
-  s ukazatelem postupu (hlavně pro procvičování a prohlížení bez zvuku);
-  obrázek nezakrývají. V úzkém pruhu (mobil) je číslo zkrácené na
-  „49 / 55“. Stejně jako
+  tlačítka jen se šipkou na předchozí a další snímek. Zbylou šířku mezi
+  nimi zabírá ukazatel postupu s číslem snímku (hlavně pro procvičování
+  a prohlížení bez zvuku); obrázek nezakrývají. Stejně jako
   tlačítka nahoře posunou nahrávku na výklad cílového snímku a nemění, zda
   hraje; snímek procvičování nahrávku pozastaví, protože k němu výklad není.
 - **Otázky k zamyšlení:** v poznámkách zůstane vidět otázka, odpověď se
@@ -149,7 +156,10 @@ příkazy a závislosti jsou v [provozním návodu](provoz/prezentace-s-vykladem
 - **Generátor** ověřuje:
   - že obrázky odpovídají aktuálnímu PPTX;
   - shodu počtu a titulků snímků v PPTX a DOCX;
-  - že časy snímků rostou a nepřesahují délku nahrávky.
+  - že časy snímků rostou a nepřesahují délku nahrávky;
+  - že odkazy na vizualizace vedou na existující stránky a žádná se
+    neopakuje. Vizualizaci, na kterou odkazuje kapitola a poznámky ne,
+    jen ohlásí.
 - **Uložená stránka:** `--kontrola` ověří, že odpovídá zdrojům.
 - **Kniha:** po zařazení stránky vykresli celou knihu a spusť
   `check-html.cjs`.

@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 3; neupravujte ručně.
      Zdroje: presentations/kapitola_03/kapitola_03_poloha_a_variabilita.pptx (sha256 8c3774513c151967f9c0d63c69b89a6d92cee0263bf596a17b63e96d6460b42f),
-     presentations/kapitola_03/kapitola_03_poznamky.docx (sha256 13a91503f8ef186bd7301526ad2534cd762b20e3ac8d549de007cbe73c105748),
-     presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar_manifest.json (sha256 c059e7e3d22703cd34ea4c04ad356368ffe2d47201b40cd9f6c18e5dd7546d68). -->
+     presentations/kapitola_03/kapitola_03_poznamky.docx (sha256 5781d489f1adaf1067a677d006b6d1d151116d0bffe0c635d02bec6d4b9f2882),
+     presentations/kapitola_03/kapitola_03_poloha_a_variabilita_scenar_manifest.json (sha256 bf4ad8a9a7945970a4f9f60d9714fd6908bd5e89340a5d0febd84664e7ee3339). -->
 
 # Kapitola 3: Ukazatele polohy, variability a tvaru {#sec-prezentace-03 .unnumbered}
 
@@ -929,6 +929,8 @@ Zvukový výklad provází snímky 1–36 a trvá 46 minut. Namluvil jej synteti
 - Obecně: ukazatele polohy se převedou na *a* + *b* krát původní hodnota; směrodatná odchylka, rozpětí i mezikvartilové rozpětí se násobí absolutní hodnotou *b* a rozptyl *b*^2^. Při **obrácení skórování** (*reverse scoring*), například „10 minus původní skór“, je *b* = −1: obrátí se pořadí hodnot a 1. a 3. kvartil si vymění role, ale směrodatná odchylka i rozpětí zůstanou stejné.
 
 - **Nelineární transformace** (*nonlinear transformation*), například druhá mocnina, tato pravidla nesplňuje. Průměr čtverců hodnot 4, 5, 5, 6 a 10 je 40,4, ne 6^2^ = 36. Medián lichého počtu hodnot je přímo jednou z hodnot, a proto se převede prostě na 5^2^ = 25. Interpolovaný 90. percentil však vychází 74,4, ne 8,4^2^ = 70,56. Po nelineárním převodu statistiky počítáme znovu z převedených hodnot.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_posun_a_jednotky.qmd) zvolíte posun *a* a násobitel *b* a uvidíte, jak se převedou jednotlivé hodnoty i ukazatele polohy a variability. Pro srovnání lze zvolit i nelineární převod.
 
 - **Otázka k zamyšlení:** *Může násobení záporným číslem vytvořit zápornou směrodatnou odchylku?*
 

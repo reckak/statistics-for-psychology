@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 5; neupravujte ručně.
      Zdroje: presentations/kapitola_05/kapitola_05_pravdepodobnost.pptx (sha256 c72fdfa22c7144fe292ca8e3f666fb7c383a1428e8b67fcc1850da4513c57000),
-     presentations/kapitola_05/kapitola_05_poznamky.docx (sha256 fe48b700002e63b49aaeb2e193844bea22069433987bda6229100825db197ebd),
-     presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar_manifest.json (sha256 5036b70241c2e9f2fb642fb3d48360a0a997c6cf8b95ae49aa7f94fde1c23d09). -->
+     presentations/kapitola_05/kapitola_05_poznamky.docx (sha256 b3ba4d5f0ee9db449f0e1f09a37d654d5d730ec58a4d4ae30529f50340c5ab18),
+     presentations/kapitola_05/kapitola_05_pravdepodobnost_scenar_manifest.json (sha256 41dfb02cde54215865cf30d2b978de6ed16d9e1bd50c07f5cc96e5a0a43ac892). -->
 
 # Kapitola 5: Pravděpodobnost {#sec-prezentace-05 .unnumbered}
 
@@ -698,6 +698,8 @@ Zvukový výklad provází snímky 1–35 a trvá 50 minut. Namluvil jej synteti
 
 - *„Před novou informací“ neznamená „bez podkladů“:* apriorní pravděpodobnost jsme stanovili podle prevalence. Aposteriorní pravděpodobnost se může stát apriorní pro další vyšetření, ale stejnou informaci nesmíme započítat dvakrát.
 
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_bayesova_veta.qmd) měníte prevalenci, senzitivitu a specificitu a sledujete, jak se mění počty pozitivních výsledků a prediktivní hodnota pozitivního testu. Poslední část ukazuje, jak pravděpodobnost poruchy změní druhé vyšetření.
+
 - **Otázka k zamyšlení:** *Proč by plošný screening vzácné poruchy měl obvykle pokračovat druhým, přesnějším vyšetřením pozitivních?*
 
   <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
@@ -939,6 +941,8 @@ Zvukový výklad provází snímky 1–35 a trvá 50 minut. Namluvil jej synteti
 - V Excelu počítá binomické pravděpodobnosti **BINOM.DIST** se čtyřmi argumenty: počet úspěchů, počet pokusů, pravděpodobnost úspěchu a logická hodnota. NEPRAVDA vrátí pravděpodobnost právě *k* úspěchů, PRAVDA kumulativní pravděpodobnost nejvýše *k*. Alespoň 10: =1-BINOM.DIST(9;20;0,25;PRAVDA). Totéž vrátí BINOM.DIST.RANGE(20;0,25;10;20).
 
 - **Co výsledek říká:** kdyby student jen tipoval, dosáhl by 10 a více bodů asi v jednom případě ze sedmdesáti. To je důvod pochybovat, že jen tipoval. *Výpočet ale nedokazuje, že látku umí* (z 500 tipujících by takový výsledek mělo v průměru asi sedm), *neříká, s jakou pravděpodobností tipoval* (to je obrácená podmínka), *a platí jen za předpokladů modelu*. Jak z toho udělat rozhodovací pravidlo, je tématem testování hypotéz v další kapitole.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_binomicke_rozdeleni.qmd) zvolíte počet pokusů a pravděpodobnost úspěchu a uvidíte pravděpodobnost právě, nejvýše nebo alespoň *k* úspěchů jako součet sloupců. Zapnout lze i normální aproximaci, které se věnuje další část prezentace.
 
 - **Otázka k zamyšlení:** *Proč se k posouzení výkonu hodí „alespoň 10“, a ne „právě 10“?*
 

@@ -2093,5 +2093,25 @@
       }
     ],
     "date": "2026-12-18"
-  }
+  },
+  "post_audio_presentation_edits": [
+    {
+      "date": "2026-12-19",
+      "slide": 10,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_t_rozdeleni.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    },
+    {
+      "date": "2026-12-19",
+      "slide": 13,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_pokryti_intervalu.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    },
+    {
+      "date": "2026-12-19",
+      "slide": 23,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_interval_a_test.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    }
+  ]
 }

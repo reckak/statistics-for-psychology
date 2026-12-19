@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 9; neupravujte ručně.
      Zdroje: presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data.pptx (sha256 a0d4df6bc01c5bb38709dffa56968228ac7f14c729df52846c4510f3a4c923fd),
-     presentations/kapitola_09/kapitola_09_poznamky.docx (sha256 946fd1aee69ed7ddcd95fdfe0650d9c0a2d6b91d6bc81b35e408a1fb1cc30e6c),
-     presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_manifest.json (sha256 d71a860ee3434138d0d343baf1a228fd2a9c8aed2e231221ed11d58826acbb54). -->
+     presentations/kapitola_09/kapitola_09_poznamky.docx (sha256 303f37cb37abf7ec203bdbbebac68f91e0fd1072a3fbb3e09df93c36ee53f994),
+     presentations/kapitola_09/kapitola_09_podily_a_kategorialni_data_scenar_manifest.json (sha256 c68e6eec324e28d6d69da814fefc0859ee4df7391e8463c2eaa60ce2f1044812). -->
 
 # Kapitola 9: Podíly a kategoriální data {#sec-prezentace-09 .unnumbered}
 
@@ -215,6 +215,8 @@ Zvukový výklad provází snímky 1–30 a trvá 46 minut. Namluvil jej synteti
 - Meze ověříme dosazením. Z dolní meze 0,299 je směrodatná chyba 0,1024 a výsledek 0,50 leží (0,50 − 0,299) / 0,1024 ≈ 1,96 chyby nad ní. Pro π = 0,40 uvnitř intervalu vychází vzdálenost 0,91, pro 0,25 vně intervalu 2,58.
 
 - Grafy ukazují skutečné pokrytí pro *n* = 10, 20, 50 a 100. Četnosti jsou diskrétní a Wilsonův interval využívá normální přiblížení. Jeho pokrytí proto kolísá kolem 95 %. Při výběrovém podílu 0,5 se střed intervalu neposouvá. Pokrytí Waldova intervalu u krajních podílů prudce klesá; při *n* = 20 a π = 0,05 na 64 %.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_interval_podilu.qmd) zadáte počet úspěchů a počet pokusů a porovnáte Waldův a Wilsonův interval i skutečné pokrytí obou postupů pro všechny hodnoty π.
 
 - **Otázka k zamyšlení:** *Člověk spal 87 % doby strávené v posteli. Lze pro toto procento spočítat Wilsonův interval?*
 
@@ -524,6 +526,8 @@ Zvukový výklad provází snímky 1–30 a trvá 46 minut. Namluvil jej synteti
 
 - Senioři × řešení problému: *f* = 10, *e* = 18,816, rozdíl −8,816. Pearsonovo reziduum je −8,816 / 4,338 ≈ −2,03, standardizované −8,816 / √(18,816 × 135/190 × 125/190) = −8,816 / 2,966 ≈ **−2,97**. Rezidua popisují vzorec odchylek; o jednotlivých buňkách rozhodujeme jen s korekcí pro více testů, například Holmovou.
 
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_chi_kvadrat.qmd) měníte četnosti v tabulce z tohoto příkladu a sledujete, jak se s nimi mění očekávané četnosti, obě rezidua, statistika chí-kvadrát a *p*-hodnota.
+
 - **Otázka k zamyšlení:** *Co znamená reziduum −2,97?*
 
   <details class="prez-odpoved"><summary>Zobrazit odpověď</summary>
@@ -685,6 +689,8 @@ Zvukový výklad provází snímky 1–30 a trvá 46 minut. Namluvil jej synteti
 - Statistika chí-kvadrát roste s počtem pozorování. Po vydělení největší možnou hodnotou a odmocnění dostaneme míru mezi 0 a 1: **koeficient φ** pro tabulku 2 × 2, u Danielsové √(16,06 / 257) = 0,25, a **Cramérovo *V*** pro větší tabulky, u zvládání stresu √(11,78 / 380) = 0,18.
 
 - Obě míry závisejí i na okrajových součtech a neříkají, které kategorie se liší. U aspirinu je φ = 0,034, ačkoli rozdíl je pro prevenci infarktu podstatný. *Uvádíme je vedle podílů, ne místo nich.*
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_miry_souvislosti.qmd) zadáte četnosti tabulky 2 × 2 a uvidíte vedle sebe rozdíl podílů, poměr rizik, poměr šancí i koeficient φ.
 
 - **Otázka k zamyšlení:** *Tabulka má stejné podíly, ale čtyřikrát více lidí. Co se stane?*
 

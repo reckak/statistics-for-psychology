@@ -9,6 +9,7 @@
    „podepsanou“ adresu místní webové verze MP3 z manifestu a podává ji s HTTP Range. Přesměrování
    v serveru místo zachytávání požadavků Playwrightem: WebKit požadavky přehrávače nezachytí. Ověří:
    - shodu stránky se zdroji: počet snímků, obrázky, titulky a časy podle manifestu, poznámky z DOCX;
+   - odkazy na interaktivní vizualizace: každá z kapitoly právě jednou a cíl je ve webu;
    - synchronizaci: čas nahrávky zobrazí snímek a poznámky, přechod na snímek posune nahrávku;
    - ovládání tlačítky, osnovou, posuvníkem, rychlostí a klávesnicí;
    - procvičování bez zvuku se sbalenými řešeními a událost „prez-zobraz“;
@@ -115,6 +116,43 @@ const cekej = async (page, fn, arg, popis, timeout = 15000) => {
 };
 const startOf = n => starts.find(c => c.slide === n).start_seconds;
 
+// Pole rychlosti: zápis s čárkou i tečkou, meze, neplatný zápis, klávesy a tlačítka po 0,01.
+async function zkontrolujRychlost(page) {
+  const pole = page.locator('input[aria-label="Rychlost přehrávání"]');
+  const over = async (hodnota, popis) => {
+    const r = await page.evaluate(() => { const p = document.querySelector('.prez-rychlost input'); return [p.value, document.querySelector('.prehravac audio').playbackRate, Number(p.getAttribute('aria-valuenow'))]; });
+    assert.deepEqual(r, [hodnota.toFixed(2).replace('.', ','), hodnota, hodnota], popis);
+  };
+  const zapis = async (text, hodnota) => { await pole.fill(text); await pole.press('Enter'); await over(hodnota, `Rychlost zapsaná jako „${text}“`); };
+  await over(1, 'Výchozí rychlost');
+  for (const [text, hodnota] of [['1,37', 1.37], ['1.5', 1.5], ['1,256', 1.26], ['3', 2], ['0,1', 0.75], ['abc', 0.75], ['', 0.75], ['1,25×', 1.25]]) await zapis(text, hodnota);
+  // Platná hodnota platí už při psaní, rozepsaná ne.
+  await pole.fill('1,4');
+  assert.equal((await stav(page)).rate, 1.4, 'Rychlost se mění už při psaní');
+  await pole.fill('0');
+  assert.equal((await stav(page)).rate, 1.4, 'Rozepsaná hodnota mimo rozmezí se nepoužije');
+  await zapis('1,25', 1.25);
+  for (const [klavesa, hodnota] of [['ArrowUp', 1.26], ['ArrowDown', 1.25], ['PageUp', 1.35], ['PageDown', 1.25]]) { await pole.press(klavesa); await over(hodnota, `Klávesa ${klavesa}`); }
+  const [rychleji, pomaleji] = ['Zrychlit o 0,01', 'Zpomalit o 0,01'].map(name => page.getByRole('button', { name }));
+  await rychleji.click(); await over(1.26, 'Tlačítko přidá 0,01');
+  await pomaleji.click(); await pomaleji.click(); await over(1.24, 'Tlačítko ubere 0,01');
+  // Podržené tlačítko krokuje opakovaně, zastaví se na mezi a po uvolnění už rychlost nemění.
+  await zapis('1,95', 1.95);
+  await rychleji.hover();
+  await page.mouse.down();
+  await cekej(page, () => document.querySelector('.prehravac audio').playbackRate === 2, null, 'podržené tlačítko dojde na mez 2×');
+  await page.mouse.up();
+  assert(await rychleji.isDisabled(), 'Na horní mezi je zrychlení vypnuté');
+  await pomaleji.click(); await over(1.99, 'Po podržení tlačítka krok zpět');
+  await page.waitForTimeout(300); await over(1.99, 'Krokování po uvolnění skončilo');
+  // Zvolená rychlost se uloží a po novém načtení obnoví.
+  await zapis('1,33', 1.33);
+  await page.reload();
+  await page.waitForSelector('.prez-aktivni');
+  await over(1.33, 'Obnovení uložené rychlosti');
+  await zapis('1', 1);
+}
+
 async function zkontroluj(nazev) {
   const browser = await pw[nazev].launch({ headless: true });
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -165,6 +203,15 @@ async function zkontroluj(nazev) {
     .map(li => ({ id: li.closest('.prez-snimek').id, odpoved: !!li.querySelector(':scope > details.prez-odpoved:not([open]) > summary') })));
   assert(otazky.length > 0 && otazky.every(o => o.odpoved), 'Každá otázka k zamyšlení má sbalenou odpověď');
 
+  // Interaktivní vizualizace: poznámky odkazují na každou vizualizaci kapitoly právě jednou.
+  const vizKapitoly = [...new Set([...fs.readFileSync(`quarto/kapitola_${nn}.qmd`, 'utf8').matchAll(/\]\((viz_[a-z0-9_]+)\.qmd/g)].map(m => `${m[1]}.html`))].sort();
+  const vizOdkazy = await page.evaluate(() => [...document.querySelectorAll('.prez-poznamky a[href*="viz_"]')].map(a => a.href));
+  assert.deepEqual(vizOdkazy.map(h => path.posix.basename(new URL(h).pathname)).sort(), vizKapitoly, 'Odkazy na interaktivní vizualizace');
+  for (const h of vizOdkazy) {
+    assert(h.startsWith(base + prefix), `Odkaz na vizualizaci vede uvnitř knihy: ${h}`);
+    assert.equal((await page.request.get(h)).status(), 200, `Vizualizace je ve webu: ${h}`);
+  }
+
   // Výchozí stav a rozložení na počítači.
   let s = await stav(page);
   assert.deepEqual(s.viditelne, [1], 'Na začátku je vidět jen snímek 1');
@@ -185,10 +232,18 @@ async function zkontroluj(nazev) {
   assert(pruh1.y >= obr1.y + obr1.height, 'Pruh se šipkami je pod obrázkem snímku');
   const sirky = await page.evaluate(() => [...document.querySelectorAll('#snimek-01 .prez-navigace .prez-sipka')].map(b => b.getBoundingClientRect().width));
   assert(Math.abs(sirky[0] - sirky[1]) < 0.5, `Obě šipky mají stejnou šířku (${sirky})`);
+  assert.equal((await page.locator('#snimek-01 .prez-navigace .prez-sipka').allInnerTexts()).join('').trim(), '', 'Tlačítka v pruhu mají jen šipku');
+  // Ukazatel postupu zabírá všechno místo mezi tlačítky kromě mezer.
+  const volnoVPruhu = () => page.evaluate(() => {
+    const w = e => e.getBoundingClientRect().width, pruh = document.querySelector('#snimek-01 .prez-navigace');
+    return w(pruh) - w(pruh.querySelector('.prez-postup')) - [...pruh.querySelectorAll('.prez-sipka')].reduce((a, b) => a + w(b), 0);
+  });
+  assert(await volnoVPruhu() < 32, 'Ukazatel postupu vyplňuje pruh na počítači');
   assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `Snímek 1 z ${data.length}`, 'Číslo snímku v pruhu na počítači');
   // Ukazatel postupu pod číslem snímku: podíl odpovídá pořadí snímku.
   const postup = await page.evaluate(() => [...document.querySelectorAll('.prez-postup')].map(p => [Number(p.getAttribute('aria-valuenow')), p.firstElementChild.style.width]));
   assert(postup.length === data.length && postup.every(([n, w], i) => n === i + 1 && Math.abs(parseFloat(w) - 100 * (i + 1) / data.length) < 0.01), 'Ukazatel postupu u každého snímku');
+  await zkontrolujRychlost(page);
   const sipka = (n, smer) => page.locator(`#snimek-${String(n).padStart(2, '0')} .prez-sipka-${smer}`);
   await page.locator('.prez-ovladani').getByRole('button', { name: 'Další snímek' }).click();
   s = await stav(page);
@@ -224,18 +279,15 @@ async function zkontroluj(nazev) {
     const zpet = [...starts].reverse().find(c => c.start_seconds <= startOf(zkusebni) - 10).slide;
     await page.getByRole('button', { name: 'O 10 sekund zpět' }).click();
     await cekej(page, n => !document.querySelector(`#snimek-${n}`).hidden, String(zpet).padStart(2, '0'), `zpět o 10 s na snímek ${zpet}`);
-    // Rychlost: posuvník s krokem 0,05; šipky na něm mění rychlost, ne snímek.
+    // Rychlost během přehrávání: šipky a mezerník v poli nemění snímek ani nepozastaví nahrávku.
     const rychlost = page.locator('input[aria-label="Rychlost přehrávání"]');
-    await rychlost.fill('1.5');
-    assert.equal((await stav(page)).rate, 1.5, 'Rychlost 1,5×');
     const predRychlosti = (await stav(page)).viditelne;
-    await rychlost.focus();
-    await page.keyboard.press('ArrowRight');
-    assert.equal((await stav(page)).rate, 1.55, 'Šipka na posuvníku zvýší rychlost o 0,05');
-    assert.equal(await page.locator('.prez-rychlost-hodnota').textContent(), '1,55×');
-    assert.deepEqual((await stav(page)).viditelne, predRychlosti, 'Šipka na posuvníku rychlosti nemění snímek');
-    await page.keyboard.press('ArrowLeft');
-    assert.equal((await stav(page)).rate, 1.5, 'Rychlost zpět 1,5×');
+    await rychlost.fill('1,5');
+    for (const k of ['ArrowLeft', 'ArrowRight', ' ', 'Enter']) await page.keyboard.press(k);
+    s = await stav(page);
+    assert.equal(s.rate, 1.5, 'Rychlost 1,5×');
+    assert.equal(s.paused, false, 'Mezerník v poli rychlosti nepozastaví nahrávku');
+    assert.deepEqual(s.viditelne, predRychlosti, 'Šipky v poli rychlosti nemění snímek');
     // Klávesnice: šipka vpravo a mezerník (fokus mimo ovládací prvky).
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.keyboard.press('ArrowRight');
@@ -350,7 +402,8 @@ async function zkontroluj(nazev) {
   await page.setViewportSize({ width: 375, height: 812 });
   const [mi, mp] = [await page.locator('#snimek-01 .prez-obraz').boundingBox(), await page.locator('#snimek-01 .prez-poznamky').boundingBox()];
   assert(mp.y >= mi.y + mi.height - 1, 'Na mobilu jsou poznámky pod snímkem');
-  assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `1 / ${data.length}`, 'Na mobilu je číslo snímku zkrácené');
+  assert.equal((await page.locator('#snimek-01 .prez-navigace-cislo').innerText()).trim(), `Snímek 1 z ${data.length}`, 'Číslo snímku v pruhu na mobilu');
+  assert(await volnoVPruhu() < 32, 'Ukazatel postupu vyplňuje pruh na mobilu');
   const [mn, mt] = [await page.locator('#snimek-01 .prez-navigace').boundingBox(), await page.locator('#snimek-01 .prez-sipka-vpravo').boundingBox()];
   assert(mn.height < 50 && Math.abs(mt.height - mn.height) < 12, `Pruh se šipkami se na mobilu vejde na jeden řádek (${JSON.stringify([mn, mt])})`);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Bez přetečení na mobilu');

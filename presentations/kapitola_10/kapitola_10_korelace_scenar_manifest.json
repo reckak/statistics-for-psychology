@@ -1717,6 +1717,12 @@
       "slide": 36,
       "change": "Poznámky v PPTX a DOCX podle kapitoly (commit 1ecde85): přeskupování určuje nulovou hypotézu, koeficient citlivost testu; zamítnutí jako doklad proti nezávislosti místo „proměnné nejspíš souvisejí“; nezamítnutí nedokazuje nezávislost (slabá souvislost, malý výběr, tvar) a vede k bodovému grafu.",
       "audio": "Nahrávka uvádí zamítnutí nezávislosti a citlivost testu na monotónní vztah; s novým textem je v souladu, rozlišení dvou kroků neobsahuje."
+    },
+    {
+      "date": "2026-12-19",
+      "slide": 15,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_korelace.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
     }
   ]
 }

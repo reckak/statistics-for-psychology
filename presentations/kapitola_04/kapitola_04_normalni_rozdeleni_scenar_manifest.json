@@ -1337,5 +1337,13 @@
       }
     ],
     "date": "2026-12-18"
-  }
+  },
+  "post_audio_presentation_edits": [
+    {
+      "date": "2026-12-19",
+      "slide": 17,
+      "change": "Podrobné poznámky v DOCX: před otázku k zamyšlení doplněna odrážka „Vyzkoušejte si“ s odkazem na interaktivní vizualizaci viz_normalni_rozdeleni.",
+      "audio": "Nahrávka vizualizaci nezmiňuje; výklad snímku platí beze změny."
+    }
+  ]
 }

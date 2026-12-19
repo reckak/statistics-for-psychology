@@ -9,8 +9,8 @@ format:
 
 <!-- Generováno skriptem scripts/prezentace-prehravac.cjs --kapitola 6; neupravujte ručně.
      Zdroje: presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani.pptx (sha256 3028600c7ab13d3df199584131b109495b698f0c571717f465a3aab12b7b9b8f),
-     presentations/kapitola_06/kapitola_06_poznamky.docx (sha256 4e27b8b24d4e4cb09ccbd09edca11df50193c865e5d7894eeb6df9d624742131),
-     presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json (sha256 3f103db2153d74994720014189d688c6ffcb2338be2cd981b47d45e1480e1806). -->
+     presentations/kapitola_06/kapitola_06_poznamky.docx (sha256 d9d103141a0a476b29e774afb39a034ab3aaabda4b37c32e0af51f3dc99f8470),
+     presentations/kapitola_06/kapitola_06_vyberove_rozdeleni_a_testovani_scenar_manifest.json (sha256 1aa43b8e5f70124d37c14f793e93741041eab252ba87a1aac299fd60085731c6). -->
 
 # Kapitola 6: Výběrové rozdělení a testování hypotéz {#sec-prezentace-06 .unnumbered}
 
@@ -253,6 +253,8 @@ Zvukový výklad provází snímky 1–31 a trvá 48 minut. Namluvil jej synteti
 - V simulaci vystupují dvě čísla, která se snadno zamění. **Velikost výběru** (5, 30, 100) říká, kolik řidičů je v jednom výběru; je to vlastnost studie a mění samotné výběrové rozdělení. **Počet opakování** (10 000) říká, kolik výběrů vylosoval počítač; je to vlastnost našeho výpočtu. *Více opakování vede jen k hladšímu obrázku téhož rozdělení.* Ve skutečném výzkumu je počet opakování roven jedné.
 
 - Simulace má konečnou přesnost: kdyby počítač losoval znovu, vyšla by čísla 6,77 nebo 2,74 o něco jinak. Při 10 000 opakováních jsou odchylky jen v řádu setin sekundy.
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_vyberove_rozdeleni_prumeru.qmd) můžete sami losovat výběry z téhož výukového modelu, měnit velikost výběru i počet opakování a sledovat, jak se mění šířka a tvar rozdělení průměrů.
 
 - **Otázka k zamyšlení:** *Co by se stalo s histogramem pro výběry po 30 řidičích, kdybychom místo 10 000 vylosovali 100 000 výběrů?*
 
@@ -795,6 +797,8 @@ Zvukový výklad provází snímky 1–31 a trvá 48 minut. Namluvil jej synteti
 - Sílu ovlivňuje několik okolností. **Velikost skutečného rozdílu:** čím větší, tím vyšší síla. **Velikost výběru:** větší výběr zúží křivku; při 400 řidičích ve skupině by síla pro 3 s vzrostla z 0,29 na 0,81. **Variabilita:** přesnější měření zmenší směrodatnou chybu stejně jako větší výběr. **Hladina:** přísnější hladina sníží sílu; *obě chyby nelze při stejném výběru zmenšit současně.* **Směr:** jednostranný test má v předem zvoleném směru vyšší sílu (pro 3 s 0,41), ale rozdíl opačným směrem neodhalí.
 
 - *Statistická síla tedy není vlastností „testu“ jako takového, ale konkrétního testu v konkrétní studii vzhledem ke konkrétní velikosti rozdílu.*
+
+- **Vyzkoušejte si:** V [interaktivní vizualizaci](viz_statisticka_sila.qmd) porovnáte dvě situace vedle sebe. Měníte skutečný rozdíl, velikost výběru, směrodatnou odchylku, hladinu významnosti i směr testu a sledujete, jak se mění statistická síla a pravděpodobnost chyby II. druhu.
 
 - **Otázka k zamyšlení:** *Proč je užitečné znát sílu ještě před sběrem dat?*
 
