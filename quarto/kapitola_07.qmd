@@ -913,12 +913,12 @@ c)  (i) Obecná konvence pro „střední účinek“ nevychází z použití do
 
 Vstupy v [sešitu ke kapitole](../data/kapitola_07.xlsx): `U10_spokojenost` B2:B6.
 
-Škála životní spokojenosti má podle norem průměr 25 bodů. Výzkumníci ověřují, zda zkrácená verze škály dává v průměru stejné výsledky, a předem stanovili hranice ekvivalence 23 a 27 bodů. Ve studii se 150 studenty vyšel průměr zkrácené verze 25,6 bodu s výběrovou směrodatnou odchylkou 6 bodů.
+Škála životní spokojenosti má podle norem průměr 25 bodů. Výzkumníci ověřují, zda zkrácená verze škály dává v průměru stejné výsledky, a předem stanovili hranice ekvivalence 23 a 27 bodů. Ve studii se 150 studenty vyšel průměr zkrácené verze 25,6 bodu s výběrovou směrodatnou odchylkou 6 bodů. Vlastní výpočet můžete zkontrolovat na listu `Ekvivalence`: do žlutých buněk B2:B6 přepište hodnoty z listu `U10_spokojenost`, které jsou ve stejném pořadí. Předvyplněná čísla patří k jiné studii.
 
 a)  Zapište hypotézy testu ekvivalence.
 b)  Spočítejte 90% interval spolehlivosti a rozhodněte o ekvivalenci.
 c)  Spočítejte 95% interval a rozhodněte o testu rozdílu od 25 bodů. Kterou ze čtyř kombinací výsledků studie představuje?
-d)  Zopakujte b) a c) pro menší studii se 30 studenty se stejným průměrem i směrodatnou odchylkou. Co se změnilo a proč?
+d)  Zopakujte b) a c) pro menší studii se 30 studenty se stejným průměrem i směrodatnou odchylkou (při kontrole na listu `Ekvivalence` změňte velikost výběru v B6). Co se změnilo a proč?
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
 a)  $H_0{:}\ \mathrm{μ}\le23$ nebo $\mathrm{μ}\ge27$; $H_1{:}\ 23<\mathrm{μ}<27$, kde μ je populační průměr zkrácené verze.

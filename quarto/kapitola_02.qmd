@@ -709,12 +709,12 @@ Ve skupině A je podíl $30/40=0{,}750$, tedy 75,0 %, v B $32/80=0{,}400$, tedy 
 
 ### Úloha 10: Ověření v Excelu {#sec-uloha-02-10}
 
-Vstupy v [sešitu ke kapitole](../data/kapitola_02.xlsx): `Data` A2:E37.
+Vstupy v [sešitu ke kapitole](../data/kapitola_02.xlsx): `Data` A2:E37. Tabulky a grafy: `Cetnosti` (odpočatost) a `Histogram` (spánek).
 
-Pracujte v kopii sešitu ke kapitole. Na listu `Data` změňte odpočatost P01 v E2 z 2 na 3. Před přepočtem předpovězte změnu absolutních a kumulativních četností i grafu. Potom obnovte původní hodnotu. Samostatně změňte spánek P01 v B2 z 6 na 7 a předpovězte přesun mezi intervaly. Proč se nesmí změnit počet platných údajů?
+Pracujte v kopii sešitu ke kapitole. Na listu `Data` změňte odpočatost P01 v E2 z 2 na 3. Před změnou předpovězte, jak se změní absolutní a kumulativní četnosti i graf. Předpověď ověřte na listu `Cetnosti`, kde je tabulka i graf; samotný list `Data` graf neobsahuje. Potom v E2 obnovte původní hodnotu. Samostatně změňte spánek P01 v B2 z 6 na 7, předpovězte přesun mezi intervaly a ověřte jej na listu `Histogram`. Mění se odpověď jediného člověka, proto se výška dotčených sloupců změní jen o jedničku. Proč se nesmí změnit počet platných údajů?
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
-Po změně odpočatosti dostaneme četnosti 4, 9, 15 a 8; jejich součet zůstává 36. Kumulativní absolutní četnosti jsou 4, 13, 28 a 36. Druhý sloupec grafu klesne o jeden a třetí vzroste o jeden. Relativní četnosti jsou zobrazeny jako 0,111; 0,250; 0,417; 0,222. Po obnovení E2 na 2 se vrátí původní výsledky.
+Po změně odpočatosti dostaneme četnosti 4, 9, 15 a 8; jejich součet zůstává 36. Kumulativní absolutní četnosti jsou 4, 13, 28 a 36. Druhý sloupec grafu na listu `Cetnosti` klesne z 10 na 9 a třetí vzroste ze 14 na 15. Relativní četnosti jsou zobrazeny jako 0,111; 0,250; 0,417; 0,222. Po obnovení E2 na 2 se vrátí původní výsledky.
 
-Změna spánku z 6 na 7 přesune jeden údaj z intervalu více než 5 až 6 včetně do intervalu více než 6 až 7 včetně. Četnosti budou 3, 4, 9, 10, 5 a 2. Počet platných údajů zůstane 33, protože jsme platný údaj nahradili jiným platným údajem. Hodnota přesně 7 patří do intervalu končícího sedmičkou. Po obnovení B2 na 6 se vrátí četnosti 3, 5, 8, 10, 5 a 2.
+Změna spánku z 6 na 7 přesune jeden údaj z intervalu více než 5 až 6 včetně do intervalu více než 6 až 7 včetně. Četnosti budou 3, 4, 9, 10, 5 a 2; v grafu na listu `Histogram` druhý sloupec klesne z 5 na 4 a třetí vzroste z 8 na 9. Počet platných údajů zůstane 33, protože jsme platný údaj nahradili jiným platným údajem. Hodnota přesně 7 patří do intervalu končícího sedmičkou. Po obnovení B2 na 6 se vrátí četnosti 3, 5, 8, 10, 5 a 2.
 :::

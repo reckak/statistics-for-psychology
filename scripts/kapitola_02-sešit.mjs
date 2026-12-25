@@ -55,7 +55,8 @@ const notes=[
  'cast_dne: dopoledne před 12:00, odpoledne od 12:00.',
  'odpocatost: Jak odpočatě se právě cítíte? Odpověď před úlohou.',
  '1 = vůbec, 2 = trochu, 3 = dost, 4 = zcela.',
- 'Změny čísel v původních 36 řádcích se promítnou do tabulek a grafů.',
+ 'Změny čísel v původních 36 řádcích se projeví v tabulkách a grafech na jiných listech:',
+ 'odpocatost na listu Cetnosti, spanek_h na listu Histogram.',
  'Při přidání dalších řádků je potřeba rozšířit oblasti ve vzorcích.'
 ];notes.forEach((v,i)=>note(d,`G${i+3}`,v));
 d.getRange('E2:E37').dataValidation={rule:{type:'whole',operator:'between',formula1:1,formula2:4}};

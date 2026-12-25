@@ -34,7 +34,7 @@ export const inputs = {
     item('Podpora','Zavádějící graf; cvičení 9',['Skupina','Ano','Celkem'],[['A',30,40],['B',32,80]])
   ],
   3: [
-    vector('Zaklad_data','Střed, odchylky, percentilové pořadí','Doba (min)',[4,5,5,6,10],'Samostatné vstupy k procvičení. Hotové výpočty jsou na listu Priklad. Varianta: nahraďte 10 hodnotou 30.'),
+    vector('Zaklad_data','Střed, odchylky, percentilové pořadí','Doba (min)',[4,5,5,6,10],'Samostatné vstupy k procvičení. Hotové výpočty jsou na listu Priklad a na změny zde nereagují. Variantu s hodnotou 30 místo 10 vyzkoušejte přímo na listu Priklad v buňce A6; potom obnovte 10.'),
     item('Stejny_prumer','Obrázek: stejný průměr, různá variabilita',['Soubor A (min)','Soubor B (min)'],[5,6,6,6,7].map((v,i)=>[v,[2,4,6,8,10][i]])),
     vector('Dva_mody','Výklad modu','Hodnota',[4,4,6,6,9]),
     vector('Sudy_median','Výklad mediánu','Doba (min)',[4,5,6,10]),
@@ -127,7 +127,7 @@ export const inputs = {
     vector('U07_uzkost','Cvičení 7','Skór zkouškové úzkosti (body)',[18,22,25,19,24,21,27,17,23,20,26,22,19,28,21,24,18,25,23,22],'Autorské ilustrační údaje; řádek je jeden student. Norma pro studenty je 20 bodů.'),
     item('U08_intervaly','Cvičení 8: intervaly k posouzení',['Studie','Interval','Dolní mez (ms)','Horní mez (ms)'],[['a','95%',480,495],['b','95%',490,515],['c','95%',500,520],['d','95%',505,540],['e','90%',492,498]],'Autorské modelové výsledky pěti smyšlených studií; testovaná hodnota 500 ms. Řádek je studie.'),
     item('U09_deprese','Cvičení 9',['Vstup','Hodnota'],[['Průměr podle norem (body)',15],['Směrodatná odchylka podle norem (body)',6],['Hranice pro pozvání: více než (body)',25],['Nejvyšší přípustná změna podílu pozvaných (procentní body)',2]],'Smyšlený screeningový dotazník; normální model.'),
-    item('U10_spokojenost','Cvičení 10 a 13',['Vstup','Hodnota'],[['Průměr podle norem (body)',25],['Hranice ekvivalence Δ (body)',2],['Výběrový průměr (body)',25.6],['Výběrová směrodatná odchylka (body)',6],['Velikost výběru',150]],'V části d) změňte velikost výběru na 30 a poté obnovte 150.'),
+    item('U10_spokojenost','Cvičení 10 a 13',['Vstup','Hodnota'],[['Průměr podle norem (body)',25],['Hranice ekvivalence Δ (body)',2],['Výběrový průměr (body)',25.6],['Výběrová směrodatná odchylka (body)',6],['Velikost výběru',150]],'Pořadí vstupů odpovídá buňkám B2:B6 listu Ekvivalence, který na změny zde nereaguje. Ke kontrole výpočtu přepište hodnoty tam; v části d) změňte na listu Ekvivalence B6 na 30.'),
     item('U11_studie','Cvičení 11: intervaly pěti studií',['Studie','95% interval: dolní mez (ms)','95% interval: horní mez (ms)','90% interval: dolní mez (ms)','90% interval: horní mez (ms)'],[['P',473.6,511.4,476.6,508.4],['Q',503,512,503.7,511.3],['R',488,506,489.4,504.6],['S',525,560,527.8,557.2],['T',505,535,507.4,532.6]],'Autorské modelové výsledky; norma 500 ms, hranice ekvivalence 480 a 520 ms. Řádek je studie.'),
     item('U14_noninferiorita','Nepovinné cvičení 14',['Vstup','Hodnota'],[['Referenční průměr po osmitýdenním tréninku (body)',55],['Mez noninferiority Δ (body)',3],['Výběrový průměr po kratším tréninku (body)',53.2],['Výběrová směrodatná odchylka (body)',10],['Velikost výběru',200]],'Smyšlená studie. Referenční hodnota 55 je pevná hodnota z dřívějších studií. Vyšší skór znamená lepší pozornost.'),
   ],
@@ -145,7 +145,7 @@ export const inputs = {
     item('U06_hudba','Cvičení 6',['Hudba v pozadí: doba řešení (s)','Ticho: doba řešení (s)'],[[78,52],[41,48],[95,61],[62,44],[54,57],[88,50],[47,46],[71,55],[39,49],[66,63],[null,51],[null,45],[null,58],[null,53],[null,47],[null,60],[null,50],[null,54],[null,42],[null,56],[null,49],[null,52],[null,59],[null,48],[null,51]],'Autorské ilustrační údaje; každá hodnota je jiný student, hodnoty ve stejném řádku k sobě nepatří (10 a 25 studentů).'),
     item('U07_standardizace','Cvičení 7 a 14',['Vstup','Hodnota'],[['Počet lidí',25],['Směrodatná odchylka skóru před kurzem (body)',6],['Směrodatná odchylka skóru po kurzu (body)',6],['Průměrná změna po − před (body)',3],['Směrodatná odchylka změn (body)',3]]),
     item('U09_zmeny','Cvičení 9',['Vstup','Paměťová skupina','Kontrolní skupina'],[['Počet seniorů',20,20],['Průměrná změna po − před (body)',3.1,1.2],['Směrodatná odchylka změn (body)',5,5.2]]),
-    item('U10_verze','Cvičení 10',['Vstup','Hodnota'],[['Hranice ekvivalence Δ (body)',2],['Průměr tabletové verze (body)',30.6],['Směrodatná odchylka, tablet (body)',8],['Počet lidí, tablet',250],['Průměr papírové verze (body)',30],['Směrodatná odchylka, papír (body)',8],['Počet lidí, papír',250]],'Pořadí vstupů odpovídá buňkám B2:B8 listu Ekvivalence_skupin. V části c) změňte oba počty na 40.'),
+    item('U10_verze','Cvičení 10',['Vstup','Hodnota'],[['Hranice ekvivalence Δ (body)',2],['Průměr tabletové verze (body)',30.6],['Směrodatná odchylka, tablet (body)',8],['Počet lidí, tablet',250],['Průměr papírové verze (body)',30],['Směrodatná odchylka, papír (body)',8],['Počet lidí, papír',250]],'Pořadí vstupů odpovídá buňkám B2:B8 listu Ekvivalence_skupin, který na změny zde nereaguje. Přepište hodnoty tam; v části c) změňte na listu Ekvivalence_skupin B5 a B8 na 40.'),
   ],
   9: [
     item('Stres','Výklad: dva podíly a test nezávislosti; tabulka 9.1',['Pohlaví','Zvýšený stres','Nízký stres'],[['ženy',40,60],['muži',30,70]],'Autorský soubor 200 studentů z kapitoly 5, nyní chápaný jako náhodný výběr. Řádek tabulky četností není jeden student.'),
@@ -192,7 +192,7 @@ export async function addStudentInputs(wb,chapter,out) {
   const specs=[...inputs[chapter]];
   if(chapter===4){
     const q=(await fs.readFile('data/kapitola_04.csv','utf8')).trim().split(/\r?\n/).slice(1).map(l=>+l.split(',')[1]);
-    specs.push(vector('QQ_data','Výklad Q–Q; cvičení 9','Skór (body)',q,'Seřazené autorské skóry. Sestavte vlastní graf; hotová kontrola je na listu QQ. V úloze 9 změňte 65 na 90 a poté obnovte 65.'));
+    specs.push(vector('QQ_data','Výklad Q–Q; cvičení 9','Skór (body)',q,'Seřazené autorské skóry. Zkopírujte je na nový list a sestavte vlastní graf. Hotový graf na listu QQ na změny zde nereaguje; chcete-li v úloze 9 sledovat změnu na něm, přepište 65 na 90 na listu QQ v buňce B13 a poté obnovte 65.'));
     const sim=JSON.parse(await fs.readFile('tmp/sesity-simulace.json','utf8'));
     for(const [key,values] of Object.entries(sim))specs.push(vector(`Sim_${key}`,'Obrázky histogramů a Q–Q grafů; šikmost a exces','Simulovaný skór (body)',values,'Simulovaná data z obrázků kapitoly, 200 hodnot. Nejde o skutečný test ani o nezadaná individuální data cvičení 10.'));
   }
