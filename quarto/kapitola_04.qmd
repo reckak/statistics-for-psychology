@@ -860,14 +860,14 @@ Sten 8 sdružuje všechna $z$ větší než 1 a nejvýše 1,5. V modelu $N(50,10
 
 ### 9. Sestavení a kontrola Q–Q grafu
 
-Vstupy v [sešitu ke kapitole](../data/kapitola_04.xlsx): `QQ_data` A2:A13.
+Vstupy v [sešitu ke kapitole](../data/kapitola_04.xlsx): `QQ_data` A2:A13. Hotový graf ke kontrole: `QQ`.
 
-V Excelu znovu sestavte Q–Q graf pro dvanáct skórů z [výkladu](#sec-excel-qq). Zkontrolujte souřadnice prvního a posledního bodu. Potom změňte poslední skór z 65 na 90, přepočítejte graf a popište změnu. Vysvětlete, proč není správné použít pro poslední pořadí podíl $12/12$.
+V Excelu znovu sestavte Q–Q graf pro dvanáct skórů z [výkladu](#sec-excel-qq). Skóry z listu `QQ_data` zkopírujte na nový list a graf sestavte tam. Zkontrolujte souřadnice prvního a posledního bodu. Potom na svém listu změňte poslední skór z 65 na 90 a popište, jak se změnil graf. Pokud chcete změnu sledovat na hotovém grafu, přepište 65 přímo na listu `QQ` v buňce B13; změna na listu `QQ_data` se v něm neprojeví. Vysvětlete, proč není správné použít pro poslední pořadí podíl $12/12$.
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}
 Pro první pořadí je $p=0{,}5/12\approx0{,}041667$ a `=NORM.S.INV(0,5/12)` vrátí $z\approx-1{,}731664$. První bod má tedy souřadnice přibližně (−1,73; 35). Pro poslední pořadí je $p=11{,}5/12\approx0{,}958333$, $z\approx1{,}731664$ a bod (1,73; 65). Teoretické kvantily patří na osu X a pozorované skóry na osu Y; přímka používá vypočtené $m$ a $s$.
 
-Po nahrazení 65 hodnotou 90 se teoretická souřadnice posledního bodu nemění, protože počet a pořadí zůstaly stejné. Bod se posune svisle vzhůru na 90. Zároveň se změní $m$ na přibližně 52,08 a $s$ na 14,18, takže se posune i referenční přímka. Nejvyšší hodnota nyní vybočuje nad její pravý konec. Je třeba prověřit okolnosti tohoto výsledku; samotný obrázek neříká, zda je údaj chybný. Po pokusu vraťte 65.
+Po nahrazení 65 hodnotou 90 se teoretická souřadnice posledního bodu nemění, protože počet a pořadí zůstaly stejné. Bod se posune svisle vzhůru na 90. Zároveň se změní $m$ na přibližně 52,08 a $s$ na 14,18, takže se posune i referenční přímka. Nejvyšší hodnota nyní vybočuje nad její pravý konec. Je třeba prověřit okolnosti tohoto výsledku; samotný obrázek neříká, zda je údaj chybný. Pokud jste hodnotu měnili na listu `QQ`, vraťte do B13 původních 65.
 
 Podíl $12/12=1$ by požadoval konečný 100. percentil normálního modelu, který neexistuje. Proto naše konstrukce používá středy pořadových dílků, tedy $(i-0{,}5)/n$.
 :::

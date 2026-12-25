@@ -9,6 +9,34 @@ a předchozí měsíc; starší uzavřené měsíce jsou beze změny přesunuté
 
 Původní adresy přesunutých záznamů zachovává [rejstřík na konci souboru](#rejstrik-archivovanych-zaznamu).
 
+<a id="zmeny-vstupu-v-sesitech-2026-12-25"></a>
+
+## 2026-12-25 – Sešity: kde sledovat výsledek změny vstupu
+
+Studentka u úlohy 10 kapitoly 2 nahlásila, že se po změně dat nezměnil graf. Snímek ukázal graf
+přidaný do její kopie na list `Data` (součty slov a hodin spánku podle části dne); odpočatost v něm
+není. Hotové grafy na listech `Cetnosti` a `Histogram` v desktopovém Excelu na změny reagují, zadání
+ale neříkalo, kde je hledat.
+
+Kontrola ostatních sešitů kapitol a prezentací našla stejnou příčinu ještě u kapitol 3, 4, 7 a 8:
+vstupní listy úloh nejsou propojené s listy hotových výpočtů. Oddělení je záměrné a zůstává, upřesnily
+se jen pokyny:
+
+- **Zadání:** [úloha 10 kapitoly 2](kapitola_02.qmd#sec-uloha-02-10), úloha 9 kapitoly 4 a úlohy 10
+  kapitol 7 a 8 uvádějí, do kterého listu a buněk se hodnoty zapisují a kde se projeví.
+- **Poznámky v sešitech:** `Data` (kap. 2), `Zaklad_data` (kap. 3), `QQ_data` (kap. 4),
+  `U10_spokojenost` (kap. 7) a `U10_verze` (kap. 8).
+
+**Kontroly:** pět sešitů znovu sestaveno generátorem. Porovnání buňku po buňce s předchozími verzemi
+našlo jen uvedené poznámky; vzorce, výsledky, listy a vazby grafů jsou shodné. Prošly kontroly Excelu
+a R kapitol 2, 3, 4, 7 a 8, `check-workbooks-excel.ps1`, `jasp-datasety.py --check` a `check-jasp.R`.
+Upravené listy byly prohlédnuty v náhledu z Excelu. `check-workbooks.py` proběhl jen pro těchto pět
+sešitů, protože u ostatních chyběly pomocné soubory sestavení v `tmp/`. Grafy v sešitech k prezentacím
+byly posouzeny podle vazeb na buňky, jejich překreslení se nezkoušelo.
+
+Celá kniha se vykreslila bez varování. `check-html.cjs`, `check-table-layout.cjs` a `check-doc-maps.cjs`
+bez chyb; čtyři upravené úlohy na šířce 1360 a 375 px nepřetékají a řešení jsou sbalená.
+
 <a id="ovladani-prehravace-2026-12-19"></a>
 
 ## 2026-12-19 – Prezentace s výkladem: ovládání a odkazy na vizualizace

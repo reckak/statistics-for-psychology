@@ -1005,11 +1005,11 @@ c)  Závěr není oprávněný. Statisticky významná změna v jedné skupině 
 
 Vstupy v [sešitu ke kapitole](../data/kapitola_08.xlsx): `U10_verze` B2:B8.
 
-Dotazník pohody existuje v papírové a tabletové verzi. Autoři předem stanovili, že rozdíl průměrů menší než 2 body je pro použití dotazníku zanedbatelný. Ve studii bylo 250 lidí náhodně přiřazeno k tabletové a 250 k papírové verzi. Průměr tabletové verze byl 30,6 bodu, papírové 30,0 bodu, tedy rozdíl průměrů 0,6 bodu ve prospěch tabletové verze; výběrová směrodatná odchylka byla v obou skupinách 8 bodů. Použijte list `Ekvivalence_skupin`.
+Dotazník pohody existuje v papírové a tabletové verzi. Autoři předem stanovili, že rozdíl průměrů menší než 2 body je pro použití dotazníku zanedbatelný. Ve studii bylo 250 lidí náhodně přiřazeno k tabletové a 250 k papírové verzi. Průměr tabletové verze byl 30,6 bodu, papírové 30,0 bodu, tedy rozdíl průměrů 0,6 bodu ve prospěch tabletové verze; výběrová směrodatná odchylka byla v obou skupinách 8 bodů. Použijte list `Ekvivalence_skupin`: do žlutých buněk B2:B8 přepište hodnoty z listu `U10_verze`, které jsou ve stejném pořadí (první skupinou je tabletová verze). Předvyplněná čísla patří k jiné studii.
 
 a)  Zapište hypotézy testu ekvivalence.
 b)  Spočítejte 95% a 90% interval pro rozdíl a rozhodněte o testu rozdílu i o ekvivalenci.
-c)  Zopakujte výpočet pro studii se 40 lidmi v každé skupině a se stejnými průměry a směrodatnými odchylkami. Jaký je závěr?
+c)  Zopakujte výpočet pro studii se 40 lidmi v každé skupině a se stejnými průměry a směrodatnými odchylkami (na listu `Ekvivalence_skupin` změňte B5 a B8). Jaký je závěr?
 d)  Co závěr velké studie neříká?
 
 ::: {.callout-note collapse="true" title="Ukázat řešení"}

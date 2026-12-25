@@ -61,7 +61,7 @@ příklady; `Tvary` a `Podlaha_strop` zachovávají schematické četnosti obrá
 | 7 | Slovní / konceptuální zadání; individuální data nejsou zadána. |
 | 8 | `U08_stonek` A2:B4 |
 | 9 | `Podpora` A2:C3 |
-| 10 | `Data` A2:E37 |
+| 10 | `Data` A2:E37; tabulky a grafy k pozorování změn jsou na `Cetnosti` a `Histogram` |
 
 ## Kapitola 3
 
@@ -116,7 +116,7 @@ individuální data ke slovnímu cvičení 10.
 | 6 | `U06_zaokrouhleni` A2:B5 |
 | 7 | `U07_prevody` A2:A5 a `Skaly` A2:C5 |
 | 8 | `U08_pasmo` A2:A4 |
-| 9 | `QQ_data` A2:A13 |
+| 9 | `QQ_data` A2:A13; hotový graf je na `QQ` a na změny `QQ_data` nereaguje |
 | 10 | Slovní / konceptuální zadání; individuální data nejsou zadána. |
 
 ## Kapitola 5
@@ -266,7 +266,7 @@ normálního modelu; nejde o jednotlivá pozorování.
 | 7 | `U07_uzkost` A2:A21; ze stejných hodnot vzniká Q–Q graf ve sbaleném řešení, vstupní list neobsahuje hotové řešení. |
 | 8 | `U08_intervaly` A2:D6; zadané meze intervalů |
 | 9 | `U09_deprese` A2:B5; parametry normálního modelu |
-| 10 | `U10_spokojenost` A2:B6; k výpočtu lze použít list `Ekvivalence` |
+| 10 | `U10_spokojenost` A2:B6; ke kontrole lze vstupy přepsat do B2:B6 listu `Ekvivalence` |
 | 11 | `U11_studie` A2:E6; zadané meze intervalů |
 | 12 | Slovní / konceptuální zadání; individuální data nejsou zadána. |
 | 13 (nepovinné) | `U10_spokojenost` A2:B6; list `Ekvivalence` B22:B26 |
@@ -309,7 +309,7 @@ cvičení 1, 4, 8, 11 a 12 jsou slovní; jde o souhrny, nikoli o jednotlivá poz
 | 7 | `U07_standardizace` A2:B6 |
 | 8 | Slovní zadání; meze intervalů jsou v textu. |
 | 9 | `U09_zmeny` A2:C4 |
-| 10 | `U10_verze` A2:B8; pořadí odpovídá B2:B8 listu `Ekvivalence_skupin` |
+| 10 | `U10_verze` A2:B8; student je přepisuje do B2:B8 listu `Ekvivalence_skupin` |
 | 11, 12 | Slovní zadání. |
 | 13 | `U05_hrozba` A2:C4 (nepovinně) |
 | 14 | `U05_hrozba` a `U07_standardizace` (nepovinně) |
